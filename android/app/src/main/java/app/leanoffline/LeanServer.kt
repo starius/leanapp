@@ -24,7 +24,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 
 /*
- * The Lean side of lean4game's server (`server/src/lean/*.ts`, v4.36.0), running the
+ * The Lean side of lean4game's server (`server/src/lean/`, v4.36.0), running the
  * engine as a child process instead of `lake serve`:
  *  - one `lean --server` per instance, LSP over stdio,
  *  - a check writes a virtual document `import GameServer` + level source + `Runner …`
@@ -148,9 +148,9 @@ class LspConnection(
 class CheckSupersededException : ApiError(409, "Superseded by a newer check")
 class CheckTimeoutException : ApiError(504, "Proof check timed out")
 
-private class OpenDoc(val uri: String, var version: Int, var text: String)
+internal class OpenDoc(val uri: String, var version: Int, var text: String)
 
-private class QueuedCheck(
+internal class QueuedCheck(
     val task: () -> JSONObject,
     val onTimeout: () -> Unit,
     val result: CompletableFuture<JSONObject>,
@@ -174,8 +174,8 @@ class LeanInstance(
     // check queue (openDocuments.ts)
     val slotLock = Any()
     var running = false
-    var queued: QueuedCheck? = null
-    val openDocs = LinkedHashMap<String, OpenDoc>()
+    internal var queued: QueuedCheck? = null
+    internal val openDocs = LinkedHashMap<String, OpenDoc>()
 
     fun phase(): String {
         if (status == "exited") return "idle"
@@ -205,6 +205,8 @@ class LeanServer(
     private val homeDir: File,
     private val tmpDir: File,
     private val logDir: File,
+    /** a TZif file; Android has no /etc/localtime, which Lean reads otherwise */
+    private val tzFile: File?,
 ) {
     private val instances = ConcurrentHashMap<String, LeanInstance>()
     private val scheduler = Executors.newScheduledThreadPool(2)
@@ -232,6 +234,7 @@ class LeanServer(
         env["LD_LIBRARY_PATH"] = nativeLibDir.path
         env["HOME"] = homeDir.path
         env["TMPDIR"] = tmpDir.path
+        if (tzFile != null) env["TZ"] = ":" + tzFile.path
         tmpDir.mkdirs()
         val process = pb.start()
 

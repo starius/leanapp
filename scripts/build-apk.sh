@@ -60,5 +60,13 @@ export LEANAPP_VERSION_NAME="$VERSION_NAME" LEANAPP_VERSION_CODE="$VERSION_CODE"
 mkdir -p "$OUT_DIR"
 APK="$OUT_DIR/lean-offline-$VERSION_NAME.apk"
 cp app/build/outputs/apk/release/app-release.apk "$APK"
+# every ELF file in the APK must be 16 KiB aligned (16 KiB page-size devices)
+CHECK="$(mktemp -d)"
+unzip -q -o "$APK" 'lib/*' -d "$CHECK"
+for f in "$CHECK"/lib/*/*.so; do
+  bad=$("$READELF" -lW "$f" | awk '/LOAD/ {print $NF}' | while read -r a; do [ $((a)) -ge 16384 ] || echo "$a"; done)
+  [ -z "$bad" ] || { echo "error: $(basename "$f") in the APK has LOAD alignment $bad"; exit 1; }
+done
+rm -rf "$CHECK"
 ls -la "$APK"
-"$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "$APK" | head -3
+"$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs "$APK" | head -3

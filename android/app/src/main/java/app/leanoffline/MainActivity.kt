@@ -38,7 +38,7 @@ import java.util.concurrent.Executors
 /**
  * Hosts the upstream lean4game client in a WebView on the app-local origin
  * https://appassets.androidplatform.net. Static files come from the APK assets,
- * `/api/*` is answered by [ApiRouter] backed by the on-device Lean engine.
+ * requests to `/api/` are answered by [ApiRouter] backed by the on-device Lean engine.
  */
 class MainActivity : Activity() {
     private lateinit var content: ContentStore
@@ -123,6 +123,7 @@ class MainActivity : Activity() {
             homeDir = filesDir,
             tmpDir = File(cacheDir, "tmp"),
             logDir = File(filesDir, "logs"),
+            tzFile = installAsset("tz/UTC", File(filesDir, "tz/UTC")),
         )
         lean = server
         val games = content.games()
@@ -193,6 +194,17 @@ class MainActivity : Activity() {
         wv.layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         setContentView(wv)
         wv.loadUrl("$ORIGIN/")
+    }
+
+    private fun installAsset(name: String, dest: File): File? = try {
+        if (!dest.exists()) {
+            dest.parentFile?.mkdirs()
+            assets.open(name).use { input -> dest.outputStream().use { input.copyTo(it) } }
+        }
+        dest
+    } catch (e: IOException) {
+        Log.w(TAG, "could not install $name", e)
+        null
     }
 
     private fun onBridgeMessage(message: WebMessageCompat, reply: JavaScriptReplyProxy) {

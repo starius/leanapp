@@ -22,6 +22,7 @@ set -euo pipefail
 LEAN_VERSION="${LEAN_VERSION:-4.36.0}"
 LIBUV_VERSION="${LIBUV_VERSION:-v1.51.0}"
 OPENSSL_VERSION="${OPENSSL_VERSION:-openssl-3.5.4}"
+GMP_VERSION="${GMP_VERSION:-6.3.0}"
 API="${ANDROID_API:-29}"
 ABI="arm64-v8a"
 TRIPLE="aarch64-linux-android"
@@ -72,6 +73,18 @@ if [ ! -f "$BUILD/openssl-install/lib/libcrypto.a" ]; then
     && PATH="$BIN:$PATH" make install_dev >> "$BUILD/openssl.log" 2>&1 ) || die "openssl failed, see $BUILD/openssl.log"
 fi
 
+say "Building GMP"
+# Lean records the bignum encoding (GMP or native) in every .olean header, so the
+# engine must use GMP like the official toolchains that build the libraries.
+if [ ! -f "$BUILD/gmp-install/lib/libgmp.a" ]; then
+  [ -d "$BUILD/gmp-$GMP_VERSION" ] || curl -sSfL "https://ftp.gnu.org/gnu/gmp/gmp-$GMP_VERSION.tar.xz" | tar xJ -C "$BUILD"
+  ( cd "$BUILD/gmp-$GMP_VERSION" && ./configure --host=aarch64-linux-android --prefix="$BUILD/gmp-install" \
+      --enable-static --disable-shared --with-pic \
+      CC="$BIN/clang --target=$TRIPLE$API --sysroot=$SYSROOT" CFLAGS="-O2 -fPIC" > "$BUILD/gmp.log" 2>&1 \
+    && make -j"$JOBS" >> "$BUILD/gmp.log" 2>&1 && make install >> "$BUILD/gmp.log" 2>&1 ) \
+    || die "gmp failed, see $BUILD/gmp.log"
+fi
+
 say "Building CaDiCaL"
 # libcadical.a is linked into Lean's libraries (bv_decide). Lean's own sub-build
 # does not pass the NDK target flags, so build it here with the same recipe.
@@ -93,7 +106,7 @@ say "Writing cross-compilation shims"
 # compiled code with dlsym, so hiding them would break the frontend.
 cat > "$BUILD/ndk-cc.sh" <<SH
 #!/usr/bin/env bash
-exec $BIN/clang --target=$TRIPLE$API --sysroot=$SYSROOT -fPIC -I $BUILD/libuv/include -I $BUILD/openssl-install/include "\$@"
+exec $BIN/clang --target=$TRIPLE$API --sysroot=$SYSROOT -fPIC -I $BUILD/libuv/include -I $BUILD/openssl-install/include -I $BUILD/gmp-install/include "\$@"
 SH
 chmod +x "$BUILD/ndk-cc.sh"
 
@@ -110,12 +123,22 @@ Libs: -L\${libdir} -l:libuv.a
 Cflags: -I\${includedir}
 PC
 
+cat > "$BUILD/pkgcfg/gmp.pc" <<PC
+prefix=$BUILD/gmp-install
+libdir=\${prefix}/lib
+includedir=\${prefix}/include
+Name: GNU MP
+Description: GNU Multiple Precision Arithmetic Library
+Version: $GMP_VERSION
+Libs: -L\${libdir} -l:libgmp.a
+Cflags: -I\${includedir}
+PC
+
 say "Patching Lean sources"
 python3 "$HERE/patch-lean-sources.py" "$BUILD/lean4"
 
 say "Configuring stage1"
-if [ -n "${FORCE_CONFIGURE:-}" ] || [ ! -f "$BUILD/stage/CMakeCache.txt" ]; then
-rm -rf "$BUILD/stage"
+[ -z "${FORCE_CONFIGURE:-}" ] || rm -rf "$BUILD/stage"
 PKG_CONFIG_PATH="$BUILD/pkgcfg" PKG_CONFIG_LIBDIR="$BUILD/pkgcfg" \
 cmake -S "$BUILD/lean4" -B "$BUILD/stage" \
   -DSTAGE1_PREV_STAGE="$HOST_TOOLCHAIN" \
@@ -123,9 +146,11 @@ cmake -S "$BUILD/lean4" -B "$BUILD/stage" \
   -DCADICAL_INCLUDE_DIR="$CADICAL_SRC/src" \
   -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN" -DANDROID_ABI="$ABI" -DANDROID_PLATFORM="android-$API" \
   -DANDROID_STL=c++_shared \
-  -DUSE_MIMALLOC=OFF -DUSE_GMP=OFF -DLLVM=OFF -DCMAKE_BUILD_TYPE=Release \
+  -DUSE_MIMALLOC=OFF -DUSE_GMP=ON -DLLVM=OFF -DCMAKE_BUILD_TYPE=Release \
+  -DGMP_INCLUDE_DIR="$BUILD/gmp-install/include" -DGMP_LIBRARIES="$BUILD/gmp-install/lib/libgmp.a" \
+  -DSTAGE1_GMP_INCLUDE_DIR="$BUILD/gmp-install/include" -DSTAGE1_GMP_LIBRARIES="$BUILD/gmp-install/lib/libgmp.a" \
   -DSTAGE1_ANDROID_STL=c++_shared \
-  -DSTAGE1_USE_MIMALLOC=OFF -DSTAGE1_USE_GMP=OFF \
+  -DSTAGE1_USE_MIMALLOC=OFF -DSTAGE1_USE_GMP=ON \
   -DSTAGE1_LEAN_CC_EXE="$BUILD/ndk-cc.sh" \
   -DSTAGE1_OPENSSL_ROOT_DIR="$BUILD/openssl-install" \
   -DSTAGE1_OPENSSL_USE_STATIC_LIBS=ON \
@@ -135,7 +160,6 @@ cmake -S "$BUILD/lean4" -B "$BUILD/stage" \
   -DSTAGE1_LEANC_EXTRA_CC_FLAGS="--target=$TRIPLE$API --sysroot=$SYSROOT -fPIC -I$BUILD/libuv/include" \
   -DSTAGE1_LEAN_EXTRA_LINKER_FLAGS="$PAGE_FLAGS" \
   > "$BUILD/configure.log" 2>&1 || die "configure failed, see $BUILD/configure.log"
-fi
 
 say "Building stage1 (long)"
 # `lake` and other host-side tools need not link for Android; only lean + libs matter.
@@ -159,3 +183,5 @@ for f in "$OUT"/bin/* "$OUT"/lib/*; do
   "$BIN/llvm-readelf" -lW "$f" | awk '/LOAD/ {print "  LOAD align", $NF}' | sort -u
 done
 echo "githash: $SRC_HASH"
+"$BIN/llvm-readelf" -d "$OUT/lib/libleanshared.so" | grep -q gmp && die "libleanshared.so links GMP dynamically"
+"$BIN/llvm-nm" -D "$OUT/lib/libleanshared.so" | grep -q " __gmp_" || echo "warning: GMP symbols not found in libleanshared.so"

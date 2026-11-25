@@ -76,5 +76,5 @@ kotlin {
 
 dependencies {
     implementation("androidx.webkit:webkit:1.14.0")
-    implementation("com.github.luben:zstd-jni:1.5.7-29@aar")
+    implementation("com.github.luben:zstd-jni:1.5.7-6@aar")
 }
