@@ -138,7 +138,7 @@ class MainActivity : Activity() {
             javaScriptEnabled = true
             domStorageEnabled = true
             allowFileAccess = false
-            allowContentAccess = false
+            allowContentAccess = true // the file chooser hands the page content:// URIs
             mediaPlaybackRequiresUserGesture = true
             setSupportMultipleWindows(false)
             textZoom = 100

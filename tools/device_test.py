@@ -39,7 +39,8 @@ class DevTools:
     def eval(self, expr, timeout=600):
         self.n += 1
         self.ws.send(json.dumps({"id": self.n, "method": "Runtime.evaluate", "params": {
-            "expression": expr, "awaitPromise": True, "returnByValue": True, "timeout": timeout * 1000}}))
+            "expression": expr, "awaitPromise": True, "returnByValue": True, "userGesture": True,
+            "timeout": timeout * 1000}}))
         while True:
             msg = json.loads(self.ws.recv())
             if msg.get("id") == self.n:
