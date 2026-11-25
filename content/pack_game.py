@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Package a built lean4game game for the app.
+
+Collects exactly what the Lean engine reads for this game:
+  * the import closure of `Game` + `GameServer` (every module's .olean, .olean.server,
+    .olean.private, .ir, .ir.sig), grouped by package and revision so identical
+    dependencies can be shared between games,
+  * the game's level sources, `.lake/gamedata` and `.i18n/*/Game.json`,
+  * the Lean options Lake would pass to the server (`lake setup-file`), recorded in
+    `app-game.json` because the engine runs without Lake on the device.
+
+  pack_game.py --game DIR --owner OWNER --repo REPO --out OUT_DIR
+
+Requires the game to be built (`lake build`) with its toolchain available via elan.
+Writes OUT_DIR/tree/... (unpacked) and OUT_DIR/games.json (merged catalog entries).
+"""
+import argparse, json, os, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+ARTIFACT_EXTS = [".olean", ".olean.server", ".olean.private", ".ir", ".ir.sig"]
+
+
+def run(cmd, cwd, **kw):
+    return subprocess.run(cmd, cwd=cwd, check=True, text=True, capture_output=True, **kw)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--game", required=True)
+    ap.add_argument("--owner", required=True)
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    game = Path(a.game).resolve()
+    out = Path(a.out).resolve()
+    tree = out / "tree"
+    owner, repo = a.owner.lower(), a.repo.lower()
+
+    toolchain = (game / "lean-toolchain").read_text().strip()
+    lean_version = toolchain.split(":v")[-1]
+    libdir = Path(run(["lake", "env", "lean", "--print-libdir"], game).stdout.strip())
+    githash = run(["lake", "env", "lean", "--githash"], game).stdout.strip()
+
+    # 1. import closure of everything a check document can import
+    with tempfile.TemporaryDirectory() as td:
+        lst = Path(td) / "closure.txt"
+        src = Path(td) / "closure.lean"
+        src.write_text(
+            "import Game\nimport GameServer\nopen Lean in\n"
+            "#eval show CoreM Unit from do\n"
+            "  let env ← getEnv\n"
+            f"  IO.FS.writeFile \"{lst}\" (String.intercalate \"\\n\" "
+            "(env.allImportedModuleNames.toList.map toString))\n")
+        run(["lake", "env", "lean", str(src)], game)
+        modules = lst.read_text().split()
+
+    # 2. package roots, in LEAN_PATH order: game, dependencies, core
+    manifest = json.loads((game / "lake-manifest.json").read_text())
+    roots = [("game", game / ".lake" / "build" / "lib" / "lean")]
+    for p in manifest["packages"]:
+        d = game / ".lake" / "packages" / p["name"] / ".lake" / "build" / "lib" / "lean"
+        roots.append((f"{p['name']}@{p['rev'][:12]}", d))
+    roots.append((f"core@{githash[:12]}", libdir))
+
+    def dest_for(key):
+        if key == "game":
+            return tree / "games" / owner / repo / "lib"
+        return tree / "lean" / lean_version / key
+
+    used = []
+    counts = {}
+    for m in modules:
+        rel = m.replace(".", "/")
+        for key, root in roots:
+            if (root / (rel + ".olean")).exists():
+                for ext in ARTIFACT_EXTS:
+                    f = root / (rel + ext)
+                    if f.exists():
+                        d = dest_for(key) / (rel + ext)
+                        if not d.exists():
+                            d.parent.mkdir(parents=True, exist_ok=True)
+                            shutil.copy2(f, d)
+                counts[key] = counts.get(key, 0) + 1
+                if key not in used:
+                    used.append(key)
+                break
+        else:
+            sys.exit(f"module {m} not found in any package")
+    lean_path = [str(dest_for(k).relative_to(tree)) for k, _ in roots if k in used]
+
+    # 3. game files: sources (level documents are built from them), data, translations
+    gdir = tree / "games" / owner / repo
+    for f in list(game.glob("Game/**/*.lean")) + [game / "Game.lean"]:
+        d = gdir / f.relative_to(game)
+        d.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, d)
+    shutil.copytree(game / ".lake" / "gamedata", gdir / ".lake" / "gamedata", dirs_exist_ok=True)
+    for f in game.glob(".i18n/*/Game.json"):
+        d = gdir / f.relative_to(game)
+        d.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, d)
+    if (game / ".i18n" / "config.json").exists():
+        shutil.copy2(game / ".i18n" / "config.json", gdir / ".i18n" / "config.json")
+    for lic in ["LICENSE", "LICENSE.md", "README.md"]:
+        if (game / lic).exists():
+            shutil.copy2(game / lic, gdir / lic)
+
+    # 4. options Lake would hand to the server for a level file
+    gd = json.loads((game / ".lake" / "gamedata" / "game.json").read_text())
+    some_level = next(iter(sorted((game / ".lake" / "gamedata").glob("level__*__1.json"))))
+    module = json.loads(some_level.read_text())["module"]
+    header = {"isModule": False, "imports": [
+        {"module": "GameServer", "importAll": False, "isExported": True, "isMeta": False}]}
+    setup = json.loads(run(["lake", "setup-file", module.replace(".", "/") + ".lean", "-",
+                            "--no-build", "--no-cache"], game, input=json.dumps(header)).stdout)
+    rev = run(["git", "rev-parse", "HEAD"], game).stdout.strip()
+    entry = {
+        "owner": owner, "repo": repo,
+        "title": (gd.get("tile") or {}).get("title") or gd.get("title") or repo,
+        "dir": str(gdir.relative_to(tree)),
+        "leanPath": lean_path,
+        "options": setup.get("options", {}),
+        "toolchain": toolchain, "leanGithash": githash, "revision": rev,
+        "modules": counts,
+    }
+    (gdir / "app-game.json").write_text(json.dumps(entry, indent=1))
+    cat = out / "games.json"
+    games = json.loads(cat.read_text()) if cat.exists() else []
+    games = [g for g in games if (g["owner"], g["repo"]) != (owner, repo)] + [entry]
+    cat.write_text(json.dumps(games, indent=1))
+    print(json.dumps(entry, indent=1))
+
+
+if __name__ == "__main__":
+    main()

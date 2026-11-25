@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Run a lean4game proof check exactly like the lean4game v4.36 server does.
+
+Used to validate the app's Lake-less engine setup against upstream `lake serve`.
+
+  check_level.py --game DIR --world W --level N --tactic 'rfl' [--tactic ...]
+                 [--mode lake|lean] [--lean PATH] [--lean-path P1:P2] [--arg -Dx=y ...]
+
+Prints the `Game.checkProof` result as JSON.
+"""
+import argparse, json, os, subprocess, sys, threading, time
+from pathlib import Path
+
+
+class Lsp:
+    def __init__(self, cmd, cwd, env):
+        self.p = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.next_id = 1
+        self.pending = {}
+        self.lock = threading.Lock()
+        threading.Thread(target=self._read, daemon=True).start()
+        threading.Thread(target=self._stderr, daemon=True).start()
+
+    def _stderr(self):
+        for line in self.p.stderr:
+            sys.stderr.write("[lean] " + line.decode(errors="replace"))
+
+    def _read(self):
+        f = self.p.stdout
+        while True:
+            headers = {}
+            while True:
+                line = f.readline()
+                if not line:
+                    return
+                line = line.decode().strip()
+                if not line:
+                    break
+                k, v = line.split(":", 1)
+                headers[k.lower()] = v.strip()
+            body = json.loads(f.read(int(headers["content-length"])))
+            if "id" in body and "method" in body:  # server -> client request
+                self._send({"jsonrpc": "2.0", "id": body["id"], "result": None})
+            elif "id" in body:
+                ev = self.pending.pop(body["id"], None)
+                if ev:
+                    ev[1].append(body)
+                    ev[0].set()
+
+    def _send(self, msg):
+        data = json.dumps(msg).encode()
+        with self.lock:
+            self.p.stdin.write(b"Content-Length: %d\r\n\r\n" % len(data) + data)
+            self.p.stdin.flush()
+
+    def request(self, method, params, timeout=600):
+        i = self.next_id
+        self.next_id += 1
+        ev = (threading.Event(), [])
+        self.pending[i] = ev
+        self._send({"jsonrpc": "2.0", "id": i, "method": method, "params": params})
+        if not ev[0].wait(timeout):
+            raise TimeoutError(method)
+        r = ev[1][0]
+        if "error" in r:
+            raise RuntimeError(json.dumps(r["error"]))
+        return r.get("result")
+
+    def notify(self, method, params):
+        self._send({"jsonrpc": "2.0", "method": method, "params": params})
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--game", required=True)
+    ap.add_argument("--world", required=True)
+    ap.add_argument("--level", type=int, required=True)
+    ap.add_argument("--tactic", action="append", default=[])
+    ap.add_argument("--difficulty", type=int, default=2)
+    ap.add_argument("--mode", choices=["lake", "lean"], default="lake")
+    ap.add_argument("--lean", default="lean")
+    ap.add_argument("--lean-path", default="")
+    ap.add_argument("--src-path", default="")
+    ap.add_argument("--cwd", default=None)
+    ap.add_argument("--arg", action="append", default=[])
+    a = ap.parse_args()
+
+    game = Path(a.game).resolve()
+    gd = game / ".lake" / "gamedata"
+    level = json.loads((gd / f"level__{a.world}__{a.level}.json").read_text())
+    gname = json.loads((gd / "game.json").read_text())["name"]
+    inventory = json.loads((gd / "inventory.json").read_text())
+    inv = [t["name"] for k in ("tactics", "theorems", "definitions") for t in inventory.get(k, [])]
+    mod_path = level["module"].replace(".", "/") + ".lean"
+    original = (game / mod_path).read_text()
+
+    steps = [t.rstrip().split("\n") for t in a.tactic]
+    steps = [s for s in steps if any(l.strip() for l in s)]
+    block = "\n".join("  " + l for s in steps for l in s)
+    invf = "[" + ", ".join(json.dumps(n) for n in inv) + "]"
+    header = ("import GameServer\n" + original + "\n\n" +
+              f'Runner "{gname}" "{a.world}" {a.level} (difficulty := {a.difficulty}) '
+              f"(inventory := {invf}) := by\n")
+    content = header + block + "\n"
+    start_line = len(header.split("\n")) - 1
+    uri = (game / mod_path).as_uri()
+
+    env = dict(os.environ)
+    if a.mode == "lake":
+        cmd, cwd = ["lake", "serve", "--"], str(game)
+    else:
+        cmd = [a.lean, "--server"] + a.arg
+        cwd = a.cwd or "/"
+        env["LEAN_PATH"] = a.lean_path
+        if a.src_path:
+            env["LEAN_SRC_PATH"] = a.src_path
+        env.pop("LAKE", None)
+    t0 = time.time()
+    lsp = Lsp(cmd, cwd, env)
+    lsp.request("initialize", {"processId": os.getpid(), "rootUri": None, "capabilities": {}})
+    lsp.notify("initialized", {})
+    lsp.notify("textDocument/didOpen", {
+        "textDocument": {"uri": uri, "languageId": "lean4", "version": 1, "text": content},
+        "dependencyBuildMode": "never"})
+    lsp.request("textDocument/waitForDiagnostics", {"uri": uri, "version": 1})
+    t1 = time.time()
+    sid = lsp.request("$/lean/rpc/connect", {"uri": uri})["sessionId"]
+    res = lsp.request("$/lean/rpc/call", {
+        "textDocument": {"uri": uri}, "position": {"line": start_line, "character": 0},
+        "sessionId": sid, "method": "Game.checkProof",
+        "params": {"gameId": gname, "worldId": a.world, "levelId": a.level,
+                   "proofStartLine": start_line, "stepLines": [len(s) for s in steps],
+                   "hovers": False}})
+    sys.stderr.write(f"[check] load+elab {t1-t0:.1f}s, rpc {time.time()-t1:.1f}s\n")
+    print(json.dumps(res, indent=1, ensure_ascii=False, sort_keys=True))
+    lsp.p.kill()
+
+
+if __name__ == "__main__":
+    main()
