@@ -1,7 +1,7 @@
 # Lean Offline for Android — implementation plan
 
 Companion to [PLAN.md](PLAN.md) (requirements and research). This file is the
-engineering plan we execute against. Status: **M1 in progress**.
+engineering plan we execute against. Status: **M1 delivered for user testing (v0.1.0)**.
 
 ## Guiding decisions
 
@@ -97,6 +97,31 @@ attempted by any component.
    non-app origins are blocked and logged.
 4. **Delivery:** the APK download URL is fetched successfully from a different
    machine before it is given to the user.
+
+## M1 results (v0.1.0)
+
+Verified on an Android 14 arm64 userspace with the installed, signed APK:
+
+- First launch extracts 442 MB of bundles into 2.1 GB of library files in ~10 s.
+- The upstream lean4game v4.36.0 client runs unchanged; UI language switching and
+  NNG4's German translation verified.
+- Engine gate passed: Tutorial L1 `rfl` completes with goal and hint (2.2 s for the
+  first check, ~0.2 s afterwards); L2 `rw [h]` leaves the expected goal; `exact foo`
+  reports `Unknown identifier`; Addition L1 induction proof completes. On the build
+  host, Lake-less checks gave byte-identical `Game.checkProof` results to `lake serve`.
+- Typing a tactic in the UI and executing it completes the level.
+- Save export → import through the system document pickers restores identical progress.
+- Memory: proof worker ~130 MB anonymous; the 2 GB of `.olean` files are mapped
+  read-only (reclaimable).
+
+Fixes found during the engine gate: bionic heap pointer tagging must be disabled
+after libc initialization (constructor in `libleanshared`), the engine must use GMP
+(the `.olean` header records the bignum encoding), and Android has no
+`/etc/localtime` (`TZ` points at a bundled UTC zone file).
+
+Known follow-ups: a timed-out check's late cleanup could race a newer check
+(isolate or restart the worker on timeout); the landing page still says
+"Lean Game Server"; WebView remote debugging is enabled in test builds.
 
 ## Milestones
 
