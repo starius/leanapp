@@ -59,19 +59,21 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setupSystemBars()
-        content = ContentStore(this)
+        content = ContentStore.get(this)
         setContentView(View(this).apply { setBackgroundColor(Color.WHITE) })
-        io.execute {
-            // before anything uses the files: finish or undo interrupted installs, remove
-            // bundles of older versions
-            content.recover()
-            val ready = content.eagerMissing().isEmpty()
-            main.post { if (ready) startApp() else prepareContent() }
-        }
+        prepareContent()
     }
 
-    // ---- first-launch preparation ----
+    /** Runs [block] on the main thread unless this activity is gone meanwhile. */
+    private fun onMain(block: () -> Unit) = main.post { if (!isDestroyed) block() }
 
+    // ---- preparation: recovery, then first-launch install ----
+
+    /**
+     * Waits for [ContentStore.prepare], which every activity of the process shares: a
+     * recreated activity attaches to the running work instead of starting its own. The
+     * progress screen appears only when there is something to install.
+     */
     private fun prepareContent() {
         val pad = (24 * resources.displayMetrics.density).toInt()
         val title = TextView(this).apply { textSize = 20f; text = getString(R.string.preparing_title) }
@@ -86,38 +88,37 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.WHITE)
             addView(title); addView(detail); addView(bar); addView(status); addView(retry)
         }
-        setContentView(edgeToEdge(layout))
+        var shown = false
+        content.progressListener = { done, total ->
+            onMain {
+                if (!shown) { setContentView(edgeToEdge(layout)); shown = true }
+                bar.progress = if (total > 0) (done * 1000 / total).toInt() else 0
+                status.text = getString(
+                    R.string.progress_of,
+                    Formatter.formatShortFileSize(this, done),
+                    Formatter.formatShortFileSize(this, total),
+                )
+            }
+        }
 
         fun run() {
             retry.visibility = android.view.View.GONE
-            io.execute {
-                try {
-                    content.installEager { done, total ->
-                        main.post {
-                            bar.progress = if (total > 0) (done * 1000 / total).toInt() else 0
-                            status.text = getString(
-                                R.string.progress_of,
-                                Formatter.formatShortFileSize(this, done),
-                                Formatter.formatShortFileSize(this, total),
-                            )
-                        }
+            content.prepare().whenComplete { _, err ->
+                val e = if (err is java.util.concurrent.CompletionException) err.cause ?: err else err
+                onMain {
+                    if (e == null) {
+                        content.progressListener = null
+                        startApp()
+                        return@onMain
                     }
-                    main.post { startApp() }
-                } catch (e: NotEnoughStorage) {
-                    main.post {
-                        status.text = getString(
-                            R.string.error_storage,
-                            Formatter.formatShortFileSize(this, e.needed),
-                            Formatter.formatShortFileSize(this, e.available),
-                        )
-                        retry.visibility = android.view.View.VISIBLE
-                    }
-                } catch (e: Exception) {
                     Log.e(TAG, "content install failed", e)
-                    main.post {
-                        status.text = getString(R.string.error_prepare, e.message ?: e.javaClass.simpleName)
-                        retry.visibility = android.view.View.VISIBLE
-                    }
+                    if (!shown) { setContentView(edgeToEdge(layout)); shown = true }
+                    status.text = if (e is NotEnoughStorage) getString(
+                        R.string.error_storage,
+                        Formatter.formatShortFileSize(this, e.needed),
+                        Formatter.formatShortFileSize(this, e.available),
+                    ) else getString(R.string.error_prepare, e.message ?: e.javaClass.simpleName)
+                    retry.visibility = android.view.View.VISIBLE
                 }
             }
         }
@@ -129,7 +130,7 @@ class MainActivity : Activity() {
 
     /** A game's libraries could not be installed: say why, offer to try again. */
     private fun showInstallError(game: GameEntry, e: Throwable) {
-        if (isFinishing || installErrorDialog?.isShowing == true) return
+        if (isFinishing || isDestroyed || installErrorDialog?.isShowing == true) return
         val message = if (e is NotEnoughStorage) getString(
             R.string.error_storage,
             Formatter.formatShortFileSize(this, e.needed),
@@ -157,7 +158,7 @@ class MainActivity : Activity() {
             logDir = File(filesDir, "logs"),
             tzFile = installAsset("tz/UTC", File(filesDir, "tz/UTC")),
             ensureGame = { g -> content.ensureGame(g) },
-            onInstallError = { g, e -> main.post { showInstallError(g, e) } },
+            onInstallError = { g, e -> onMain { showInstallError(g, e) } },
         )
         lean = server
         val games = content.games
@@ -315,7 +316,7 @@ class MainActivity : Activity() {
                         .put("status", r.status)
                         .put("contentType", r.contentType)
                         .put("body", r.body?.toString(Charsets.UTF_8) ?: "")
-                    main.post { reply.postMessage(out.toString()) }
+                    onMain { reply.postMessage(out.toString()) }
                 }
             }
             "download" -> {

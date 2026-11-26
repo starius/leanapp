@@ -11,6 +11,13 @@
                                  place; relaunch: recovery, then Robo works
   multigame_test.py storage      clear data; too little storage for Robo: dialog, NNG still
                                  works; free space, Retry: Robo works
+  multigame_test.py record-kill  killed after a bundle's record is written, before its journal is
+                                 deleted: the finished bundle is kept, not rolled back
+  multigame_test.py rollback-kill  killed during promotion, then again while recovery rolls
+                                 that bundle back: the next start finishes recovery
+  multigame_test.py recreate     the activity is destroyed and recreated (process alive) during
+                                 the first-launch install and during Robo's install
+  (these three need a test build: pauses come from files/test-hooks.json)
   multigame_test.py upgrade-interrupted OLD.apk NEW.apk
                                  fresh OLD, killed while Robo's files are moved into place, then
                                  upgraded to NEW whose bundles differ: recovery, consistent
@@ -54,10 +61,24 @@ def lean_procs():
     return [p for p in adb(S, "shell", "pidof liblean.so", check=False).split() if p]
 
 
-def launch(clear=False):
+HOOKS = f"/data/data/{PKG}/files/test-hooks.json"
+
+
+def set_hooks(hooks):
+    """Pauses for the next app start (test builds), e.g. {"afterRecord": 8000}; None removes."""
+    if hooks is None:
+        sh(f"rm -f {HOOKS}")
+    else:
+        # as the app's user: a root-owned files/ would make the app's own writes fail
+        sh(f"d=/data/data/{PKG}; u=$(stat -c %u $d); mkdir -p $d/files && echo '{json.dumps(hooks)}' > {HOOKS} "
+           f"&& chown $u:$u $d/files {HOOKS} && chmod 644 {HOOKS}; restorecon -R $d/files 2>/dev/null")
+
+
+def launch(clear=False, hooks=None):
     if clear:
         adb(S, "shell", "am", "force-stop", PKG)
         adb(S, "shell", "pm", "clear", PKG)
+    set_hooks(hooks)
     adb(S, "logcat", "-c")
     t0 = time.time()
     adb(S, "shell", "am", "start", "-n", f"{PKG}/.MainActivity")
@@ -294,6 +315,136 @@ def t_upgrade_interrupted(old, new):
     consistent("after reinstalling Robo")
 
 
+def kill_at_log(pattern, timeout=600):
+    """Kills the app (SIGKILL) as soon as its log shows `pattern`; returns the .bundles listing."""
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        if pattern in adb(S, "logcat", "-d", "-s", "LeanContent:*"):
+            listing = sh(f"ls {LIB}/.bundles")
+            sh(f"kill -9 $(pidof {PKG})")
+            time.sleep(1)
+            return listing.split()
+        time.sleep(0.2)
+    sys.exit(f"timeout waiting for '{pattern}'")
+
+
+def start_activity():
+    adb(S, "logcat", "-c")
+    adb(S, "shell", "am", "start", "-n", f"{PKG}/.MainActivity")
+
+
+def wait_up(timeout=600):
+    t0 = time.time()
+    while "webview_devtools_remote" not in adb(S, "shell", "cat", "/proc/net/unix"):
+        if time.time() - t0 > timeout:
+            sys.exit("timeout waiting for the WebView")
+        time.sleep(0.5)
+    time.sleep(3)
+    return api(DevTools(S))
+
+
+def t_record_kill():
+    adb(S, "shell", "am", "force-stop", PKG)
+    adb(S, "shell", "pm", "clear", PKG)
+    set_hooks({"afterRecord": 8000})
+    start_activity()
+    listing = kill_at_log("pause afterRecord")
+    journals = [f.removesuffix(".journal") for f in listing if f.endswith(".journal")]
+    print("killed after the record of", journals)
+    expect(len(journals) == 1 and journals[0] + ".json" in listing, "record and journal both present")
+    set_hooks(None)
+    dt = api(launch())
+    names = sh(f"ls {LIB}/.bundles").split()
+    expect(journals[0] + ".json" in names and not any(n.endswith(".journal") for n in names),
+           "the finished bundle's record is kept, the journal removed")
+    reinstalled = [l for l in adb(S, "logcat", "-d", "-s", "LeanContent:*").splitlines()
+                   if "installed " + journals[0] in l]
+    expect(not reinstalled, "the finished bundle was not installed again")
+    consistent("after recovery")
+    st, iid = start(dt, NNG)
+    r = dt.eval(f"__t.check('{iid}', '{NNG}', 'Tutorial', 1, ['rfl'])")
+    expect(r["completed"], "NNG works")
+
+
+def t_rollback_kill():
+    adb(S, "shell", "am", "force-stop", PKG)
+    adb(S, "shell", "pm", "clear", PKG)
+    set_hooks({"beforePromote": 8000})
+    start_activity()
+    listing = kill_at_log("pause beforePromote")
+    expect(any(f.endswith(".journal") for f in listing), "killed during promotion (journal present)")
+    set_hooks({"duringRollback": 8000})
+    start_activity()
+    listing = kill_at_log("pause duringRollback")
+    expect(any(f.endswith(".journal") for f in listing), "killed during the rollback (journal still present)")
+    set_hooks(None)
+    dt = api(launch())
+    names = sh(f"ls {LIB}/.bundles").split()
+    expect(not any(n.endswith(".journal") for n in names), "the next start finished the recovery")
+    consistent("after two interruptions")
+    st, iid = start(dt, ROBO)
+    phases, j = poll_phases(dt, iid)
+    r = dt.eval(f"__t.check('{iid}', '{ROBO}', 'Logo', 1, {json.dumps(robo_reference(*ROBO_L1))})")
+    expect(r["completed"], "Robo works")
+    consistent("after Robo")
+
+
+def recreate():
+    """HOME then the launcher intent: with always_finish_activities the activity is destroyed
+    and a new one created, in the same process."""
+    pid = adb(S, "shell", "pidof", PKG).strip()
+    adb(S, "shell", "input", "keyevent", "KEYCODE_HOME")
+    time.sleep(1.5)
+    adb(S, "shell", "am", "start", "-n", f"{PKG}/.MainActivity")
+    time.sleep(1)
+    return pid
+
+
+def t_recreate():
+    adb(S, "shell", "settings", "put", "global", "always_finish_activities", "1")
+    try:
+        adb(S, "shell", "am", "force-stop", PKG)
+        adb(S, "shell", "pm", "clear", PKG)
+        set_hooks({"beforePromote": 3000})
+        start_activity()
+        t0 = time.time()
+        while "pause beforePromote" not in adb(S, "logcat", "-d", "-s", "LeanContent:*"):
+            time.sleep(0.2)
+            if time.time() - t0 > 120:
+                sys.exit("no install started")
+        pid = recreate()
+        expect(adb(S, "shell", "pidof", PKG).strip() == pid, "same process after recreating during the first-launch install")
+        dt = wait_up()
+        log = adb(S, "logcat", "-d", "-s", "LeanContent:*", "ActivityTaskManager:I")
+        expect("preparing the content failed" not in log, "no failure in the first-launch install")
+        consistent("after recreation during the first-launch install")
+        st, iid = start(dt, NNG)
+        r = dt.eval(f"__t.check('{iid}', '{NNG}', 'Tutorial', 1, ['rfl'])")
+        expect(r["completed"], "NNG works")
+        # Robo's install, interrupted by recreation (the old activity's Lean instance is stopped)
+        adb(S, "logcat", "-c")
+        dt.eval(f"__t.start('{ROBO}')")
+        t0 = time.time()
+        while "pause beforePromote" not in adb(S, "logcat", "-d", "-s", "LeanContent:*"):
+            time.sleep(0.2)
+            if time.time() - t0 > 120:
+                sys.exit("no Robo install started")
+        pid = recreate()
+        expect(adb(S, "shell", "pidof", PKG).strip() == pid, "same process after recreating during Robo's install")
+        dt = wait_up()
+        st, iid = start(dt, ROBO)
+        phases, j = poll_phases(dt, iid)
+        print("phases:", phases)
+        r = dt.eval(f"__t.check('{iid}', '{ROBO}', 'Logo', 1, {json.dumps(robo_reference(*ROBO_L1))})")
+        expect(r["completed"], "Robo works after recreation during its install")
+        time.sleep(2)
+        expect(len(lean_procs()) <= 2, "no Lean process left from the destroyed activity")
+        consistent("after recreation during Robo's install")
+    finally:
+        adb(S, "shell", "settings", "put", "global", "always_finish_activities", "0")
+        set_hooks(None)
+
+
 def t_storage():
     dt = api(launch(clear=True))
     free = int(sh("df -k /data | tail -1").split()[3]) * 1024
@@ -342,7 +493,8 @@ def t_storage():
 
 if __name__ == "__main__":
     {"fresh": t_fresh, "robo": t_robo, "switch": t_switch, "concurrent": t_concurrent,
-     "interrupt": t_interrupt, "storage": t_storage,
+     "interrupt": t_interrupt, "storage": t_storage, "record-kill": t_record_kill,
+     "rollback-kill": t_rollback_kill, "recreate": t_recreate,
      "upgrade-interrupted": t_upgrade_interrupted}[sys.argv[1]](*sys.argv[2:])
     print("FAILED:" if failed else "all expectations met", failed if failed else "")
     sys.exit(1 if failed else 0)

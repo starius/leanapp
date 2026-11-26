@@ -54,7 +54,7 @@ class NotEnoughStorage(val needed: Long, val available: Long) :
  * [recover] runs before anything else uses the files: it removes the files of interrupted
  * installs (journals) and of bundles that are no longer in the index or changed.
  */
-class ContentStore(private val context: Context) {
+class ContentStore private constructor(private val context: Context) {
     val root = File(context.filesDir, "lib")
     private val records = File(root, ".bundles")
     private val staging = File(root, ".staging")
@@ -99,9 +99,32 @@ class ContentStore(private val context: Context) {
         }
     }
 
-    /** Installs run one at a time, off the caller's thread. */
+    /**
+     * Recovery and installs run one at a time on this thread, recovery first ([prepare]); one
+     * store per process, so a recreated activity never touches files under a running install.
+     */
     private val installer = Executors.newSingleThreadExecutor { Thread(it, "content-install") }
     private val gameFutures = HashMap<String, CompletableFuture<Unit>>()
+    private var prepared: CompletableFuture<Unit>? = null
+    private var recovered = false
+    /** receives (done, total) compressed bytes of the first-launch install; set by the activity */
+    @Volatile var progressListener: ((Long, Long) -> Unit)? = null
+
+    /** Test builds only: pauses at named points, from `files/test-hooks.json` (root-written). */
+    private val hooks: JSONObject? by lazy {
+        if (!BuildConfig.WEBVIEW_DEBUG) null
+        else File(context.filesDir, "test-hooks.json").takeIf { it.isFile }?.let {
+            try { JSONObject(it.readText()) } catch (_: Exception) { null }
+        }
+    }
+
+    private fun pause(point: String) {
+        val ms = hooks?.optLong(point, 0) ?: 0
+        if (ms > 0) {
+            Log.i(TAG, "test hook: pause $point ${ms}ms")
+            Thread.sleep(ms)
+        }
+    }
 
     private fun recordFile(b: String) = File(records, "$b.json")
     private fun journalFile(b: String) = File(records, "$b.journal")
@@ -118,13 +141,25 @@ class ContentStore(private val context: Context) {
      * interrupted installs, removes bundles that are gone or changed, and the pre-0.3 layout.
      */
     @Synchronized
-    fun recover() {
+    private fun recover() {
+        if (recovered) return
         File(context.filesDir, "content").takeIf { it.exists() }?.deleteRecursively() // v0.1/v0.2
         staging.deleteRecursively()
         records.mkdirs()
-        // an interrupted install: its files may be partly in place, the record is missing
+        // an interrupted install. With a record of the same contents it had finished (killed
+        // before the journal was deleted): keep it. Otherwise invalidate any record first, then
+        // remove the files, then the journal; each step can be redone after another interruption.
         records.listFiles { f -> f.name.endsWith(".journal") }?.forEach { j ->
-            deleteListed(j)
+            val name = j.name.removeSuffix(".journal")
+            val record = recordFile(name)
+            val done = sha(j) != null && sha(j) == sha(record)
+            if (!done) {
+                if (record.exists()) {
+                    deleteListed(record)
+                    record.delete()
+                }
+                deleteListed(j, rollback = true)
+            }
             j.delete()
         }
         // unfinished record or journal writes (a journal is written before any file moves)
@@ -141,11 +176,18 @@ class ContentStore(private val context: Context) {
             }
         }
         pruneEmptyDirs(root)
+        recovered = true
     }
 
-    private fun deleteListed(recordOrJournal: File) {
+    private fun sha(recordOrJournal: File): String? =
+        try { JSONObject(recordOrJournal.readText()).getString("sha256") } catch (_: Exception) { null }
+
+    private fun deleteListed(recordOrJournal: File, rollback: Boolean = false) {
         val files = try { strings(JSONObject(recordOrJournal.readText()).getJSONArray("files")) } catch (_: Exception) { return }
-        for (path in files) LeanServer.safeChild(root, path)?.delete()
+        for ((i, path) in files.withIndex()) {
+            if (rollback && i == files.size / 2) pause("duringRollback")
+            LeanServer.safeChild(root, path)?.delete()
+        }
     }
 
     private fun pruneEmptyDirs(dir: File): Boolean {
@@ -203,12 +245,14 @@ class ContentStore(private val context: Context) {
 
         val list = JSONObject().put("sha256", b.sha256).put("files", JSONArray(files))
         writeAtomically(journalFile(b.file), list.toString())
+        pause("beforePromote")
         for (path in files) {
             val dest = LeanServer.safeChild(root, path) ?: throw IOException("bad path $path")
             dest.parentFile?.mkdirs()
             if (!File(stage, path).renameTo(dest)) throw IOException("could not move $path into place")
         }
         writeAtomically(recordFile(b.file), list.toString())
+        pause("afterRecord")
         journalFile(b.file).delete()
         stage.deleteRecursively()
         Log.i(TAG, "installed ${b.file} (${files.size} files)")
@@ -220,8 +264,27 @@ class ContentStore(private val context: Context) {
         if (!tmp.renameTo(f)) throw IOException("could not write $f")
     }
 
-    /** First launch: the bundles every game needs and the games' data, on the caller's thread. */
-    fun installEager(progress: (Long, Long) -> Unit) = installAll(eagerMissing(), progress)
+    /**
+     * Recovery (once per process), then the bundles every game needs and the games' data.
+     * Every activity gets the same future; a failed one is forgotten, so calling again retries.
+     */
+    fun prepare(): CompletableFuture<Unit> = synchronized(gameFutures) {
+        prepared?.takeIf { !it.isCompletedExceptionally }?.let { return it }
+        val f = CompletableFuture<Unit>()
+        prepared = f
+        installer.execute {
+            try {
+                recover()
+                installAll(eagerMissing()) { done, total -> progressListener?.invoke(done, total) }
+                f.complete(Unit)
+            } catch (e: Throwable) {
+                Log.w(TAG, "preparing the content failed", e)
+                synchronized(gameFutures) { if (prepared === f) prepared = null }
+                f.completeExceptionally(e)
+            }
+        }
+        f
+    }
 
     fun missingFor(game: GameEntry): List<Bundle> =
         game.bundles.mapNotNull { bundles[it] }.filter { !isInstalled(it) }
@@ -236,6 +299,7 @@ class ContentStore(private val context: Context) {
         gameFutures[game.id] = f
         installer.execute {
             try {
+                recover() // a no-op after prepare(), which the activity always runs first
                 val missing = missingFor(game)
                 if (missing.isNotEmpty()) Log.i(TAG, "installing ${missing.size} bundles for ${game.id}")
                 installAll(missing) { _, _ -> }
@@ -269,6 +333,13 @@ class ContentStore(private val context: Context) {
 
     companion object {
         private const val TAG = "LeanContent"
+
+        @Volatile private var instance: ContentStore? = null
+
+        /** The process-wide store. */
+        fun get(context: Context): ContentStore = instance ?: synchronized(this) {
+            instance ?: ContentStore(context.applicationContext).also { instance = it }
+        }
         private const val MARGIN = 64L * 1024 * 1024
 
         private fun strings(a: JSONArray) = (0 until a.length()).map { a.getString(it) }

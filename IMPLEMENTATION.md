@@ -187,10 +187,18 @@ rest when a game is first opened (Robo: 122 MB → 613 MB, about 3 s on the test
 4. moving the files into place;
 5. writing the bundle record, then deleting the journal.
 
-On every start, before Lean runs, `recover()`:
-- deletes the files of interrupted installs (journals);
+There is one `ContentStore` per process. Recovery and every install run on its single
+installer thread, recovery first and once per process. A recreated activity attaches to that
+work rather than starting its own, and callbacks posted to a destroyed activity are dropped.
+
+`recover()`:
+- keeps a journal's files when the bundle record of the same contents exists (the install
+  had finished);
+- otherwise invalidates any record, deletes the journal's files, then the journal;
 - deletes the files of bundles that are gone or changed;
 - deletes the v0.1/v0.2 layout.
+
+Every step can be redone after another interruption.
 
 Opening a game prefetches its bundles. `start` returns at once with phase `loading`, which
 the client shows as "Loading the libraries of the game…". The process is spawned under the
@@ -211,6 +219,12 @@ Gates:
   - prefetch and start at the same time;
   - the app killed while files are moved into place;
   - that kill followed by an upgrade to an APK with changed bundles;
+  - killed after a record is written but before its journal is deleted;
+  - killed again while recovery rolls an interrupted bundle back;
+  - the activity recreated, in the same process, during the first-launch install and during
+    Robo's install.
+  The windows are hit exactly through pauses that test builds read from a root-written
+  `files/test-hooks.json`.
   - insufficient storage (dialog, NNG still works, Retry after freeing space).
 - `upgrade_test.py` checks the upgrade from v0.2.0; save round trips run for both games.
 
