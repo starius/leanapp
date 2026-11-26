@@ -163,6 +163,60 @@ Further size options, not done: strip IR bodies of natively compiled core functi
 the APK); `-Os`/LTO for `libleanshared` (54 MB compressed); narrowing GameServer's
 `import Lean`; xz instead of zstd (−11%, slower unpacking).
 
+## Several games, libraries installed per game (v0.3.0)
+
+Games are listed in `content/games.json`, pinned to upstream commits, and built with the
+versions of their own `lake-manifest.json` (`content/build_game.py`: clone, `lake exe cache
+get`, `lake build`, `pack_game.py`; no `lake update`). v0.3.0 has NNG4 and Robo. Robo is
+taken from its authors' branch `main-for-leangame3`, their port to Lean v4.36 and the
+v4.36 game server. That port changed levels: Mathlib v4.36 made `Set` a structure, so
+Cantor's old level 10 became levels 10 and 11, and Quantus level 9 got new hints. Saves
+from the official server's Lean v4.35 Robo may therefore not line up in world Cantor.
+
+Lean finds a package through the first search-path root that contains it, so a package
+cannot be spread over several roots. `make_bundles.py` splits each package by the set of
+games that use each file (from `OUT/closures/`, written by `pack_game.py`). All bundles of a
+package extract into the package's one directory; a module's files share a bundle.
+Bundles needed by every game, and every game's data, are installed on first launch; the
+rest when a game is first opened (Robo: 122 MB → 613 MB, about 3 s on the test rig).
+
+`ContentStore` installs a bundle by:
+1. extracting it to `lib/.staging/`;
+2. checking the asset's SHA-256 and the file count;
+3. writing a journal of the destination paths;
+4. moving the files into place;
+5. writing the bundle record, then deleting the journal.
+
+On every start, before Lean runs, `recover()`:
+- deletes the files of interrupted installs (journals);
+- deletes the files of bundles that are gone or changed;
+- deletes the v0.1/v0.2 layout.
+
+Opening a game prefetches its bundles. `start` returns at once with phase `loading`, which
+the client shows as "Loading the libraries of the game…". The process is spawned under the
+lifecycle lock, and only if the instance is still current. Checks wait for installation and
+the LSP before their 120 s timeout starts. A failed installation returns 507/500, and a
+native dialog offers Retry.
+
+Gates:
+- `tools/run_gates.py` installs the bundles as the app does (`install_emulate.py`). For each
+  game it runs `check_ir_refs` and `diff_check` against Lake's own build of the game, with no
+  fallback to stock libraries. Hint `varNames` lists are compared as sets: their order
+  follows Lean's internal variable ids, which shift with the reduced library, and the client
+  only looks names up.
+- `tools/multigame_test.py` on the arm64 rig covers:
+  - a fresh install;
+  - Robo's lazy install (phases, checks, UI solve, five languages, images);
+  - Robo → NNG → Robo switching while installing;
+  - prefetch and start at the same time;
+  - the app killed while files are moved into place;
+  - that kill followed by an upgrade to an APK with changed bundles;
+  - insufficient storage (dialog, NNG still works, Retry after freeing space).
+- `upgrade_test.py` checks the upgrade from v0.2.0; save round trips run for both games.
+
+Sizes: APK 356 MB. Installed after first launch: about 1.4 GB with the APK; plus 613 MB
+once Robo is opened.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).

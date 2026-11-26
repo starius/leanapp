@@ -22,11 +22,13 @@ import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
 
 /*
  * The Lean side of lean4game's server (`server/src/lean/`, v4.36.0), running the
  * engine as a child process instead of `lake serve`:
- *  - one `lean --server` per instance, LSP over stdio,
+ *  - one `lean --server` per instance, LSP over stdio, started once the game's libraries
+ *    are installed (ContentStore.ensureGame); until then the instance is `loading`,
  *  - a check writes a virtual document `import GameServer` + level source + `Runner …`
  *    and calls the `Game.checkProof` RPC,
  *  - one running check per instance; a newer check replaces a queued one (409),
@@ -146,6 +148,8 @@ class LspConnection(
 }
 
 class CheckSupersededException : ApiError(409, "Superseded by a newer check")
+/** Installing the game's libraries failed; 507 when storage ran out. */
+class InstallException(status: Int, message: String) : ApiError(status, message)
 class CheckTimeoutException : ApiError(504, "Proof check timed out")
 
 internal class OpenDoc(val uri: String, var version: Int, var text: String)
@@ -159,13 +163,19 @@ internal class QueuedCheck(
 class LeanInstance(
     val id: String,
     val game: GameEntry,
-    val process: Process,
-    val lsp: LspConnection,
     val startedAt: Date,
 ) {
     @Volatile var status = "starting"
     @Volatile var exitCode: Int? = null
+    /** the game's libraries are being installed; no process yet */
+    @Volatile var installing = true
+    /** why the instance ended before its process started, e.g. not enough storage */
+    @Volatile var error: ApiError? = null
+    /** set once, under the server's lifecycle lock */
+    @Volatile var process: Process? = null
+    @Volatile var lsp: LspConnection? = null
     @Volatile var ready = false
+    /** completes when the libraries are installed and the LSP is initialized; fails on stop */
     val lspReady = CompletableFuture<Unit>()
     /** first lines Lean is still processing, by document URI (`$/lean/fileProgress`) */
     val processing = ConcurrentHashMap<String, List<Int>>()
@@ -179,6 +189,7 @@ class LeanInstance(
 
     fun phase(): String {
         if (status == "exited") return "idle"
+        if (installing) return "loading"
         if (!ready) return "starting"
         val lines = processing.values.flatten()
         if (lines.contains(0)) return "loading"
@@ -192,6 +203,7 @@ class LeanInstance(
         .put("startedAt", iso(startedAt))
         .put("exitCode", exitCode ?: JSONObject.NULL)
         .put("phase", phase())
+        .apply { error?.let { put("error", it.message) } }
 
     companion object {
         fun iso(d: Date): String = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US)
@@ -207,6 +219,10 @@ class LeanServer(
     private val logDir: File,
     /** a TZif file; Android has no /etc/localtime, which Lean reads otherwise */
     private val tzFile: File?,
+    /** installs the game's libraries if needed, see ContentStore.ensureGame */
+    private val ensureGame: (GameEntry) -> CompletableFuture<Unit>,
+    /** tells the user that a game could not be prepared */
+    private val onInstallError: (GameEntry, Throwable) -> Unit,
 ) {
     private val instances = ConcurrentHashMap<String, LeanInstance>()
     private val scheduler = Executors.newScheduledThreadPool(2)
@@ -216,45 +232,87 @@ class LeanServer(
         scheduler.scheduleWithFixedDelay({ cleanup() }, 30, 30, TimeUnit.SECONDS)
     }
 
+    /** guards which instance is current and the start/stop of processes */
+    private val lifecycle = Any()
+    private var current: LeanInstance? = null
+
+    /**
+     * Creates the instance at once (`loading`), stopping any other: one active engine at a
+     * time keeps memory use acceptable on phones. The process starts once the game's
+     * libraries are installed, unless the instance was stopped or replaced meanwhile.
+     */
     fun start(game: GameEntry): LeanInstance {
-        // one active engine at a time keeps memory use acceptable on phones
-        instances.values.filter { it.status != "exited" }.forEach { stop(it.id) }
-
-        val args = mutableListOf(leanExe.path, "--server")
-        val opts = game.options
-        for (k in opts.keys()) args += "-D$k=${opts.get(k)}"
-        val pb = ProcessBuilder(args).directory(game.dir)
-        val env = pb.environment()
-        env.remove("LEAN_SYSROOT")
-        env.remove("LAKE")
-        env["LEAN_PATH"] = game.leanPath.joinToString(":") { it.path }
-        // module names of documents, as Lake would derive them
-        env["LEAN_SRC_PATH"] = game.dir.path
-        env["LEAN_WORKER_PATH"] = leanExe.path
-        env["LD_LIBRARY_PATH"] = nativeLibDir.path
-        env["HOME"] = homeDir.path
-        env["TMPDIR"] = tmpDir.path
-        if (tzFile != null) env["TZ"] = ":" + tzFile.path
-        tmpDir.mkdirs()
-        val process = pb.start()
-
-        val id = UUID.randomUUID().toString()
-        lateinit var instance: LeanInstance
-        val lsp = LspConnection(process.inputStream, process.outputStream) { method, params ->
-            if (method == "\$/lean/fileProgress" && params != null) {
-                val uri = params.getJSONObject("textDocument").getString("uri")
-                val ps = params.optJSONArray("processing") ?: JSONArray()
-                val lines = (0 until ps.length()).map {
-                    ps.getJSONObject(it).getJSONObject("range").getJSONObject("start").getInt("line")
-                }
-                if (lines.isEmpty()) instance.processing.remove(uri) else instance.processing[uri] = lines
-            }
+        val instance = LeanInstance(UUID.randomUUID().toString(), game, Date())
+        synchronized(lifecycle) {
+            instances.values.filter { it.status != "exited" }.forEach { stopLocked(it) }
+            instances[instance.id] = instance
+            current = instance
         }
-        instance = LeanInstance(id, game, process, lsp, Date())
-        instances[id] = instance
-        logStderr(instance)
-        instance.status = "running"
+        ensureGame(game).whenComplete { _, e ->
+            if (e != null) fail(instance, unwrap(e)) else workers.execute { launch(instance) }
+        }
+        return instance
+    }
 
+    private fun fail(instance: LeanInstance, e: Throwable) {
+        val err = when (e) {
+            is NotEnoughStorage -> InstallException(507, "Could not prepare ${instance.game.title}. ${e.message}")
+            else -> InstallException(500, "Could not prepare ${instance.game.title}: ${e.message}")
+        }
+        synchronized(lifecycle) {
+            instance.installing = false
+            if (instance.status == "exited") return // stopped meanwhile: nobody waits for it
+            instance.error = err
+            instance.status = "exited"
+            if (current === instance) current = null
+        }
+        instance.lspReady.completeExceptionally(err)
+        onInstallError(instance.game, e)
+    }
+
+    /** Starts the process of [instance] if it is still the current one. */
+    private fun launch(instance: LeanInstance) {
+        val lsp: LspConnection
+        synchronized(lifecycle) {
+            instance.installing = false
+            if (current !== instance || instance.status == "exited") return
+            val process = try {
+                spawn(instance.game)
+            } catch (e: IOException) {
+                instance.status = "exited"
+                current = null
+                instance.lspReady.completeExceptionally(e)
+                Log.e(TAG, "could not start Lean", e)
+                return
+            }
+            lsp = LspConnection(process.inputStream, process.outputStream) { method, params ->
+                if (method == "\$/lean/fileProgress" && params != null) {
+                    val uri = params.getJSONObject("textDocument").getString("uri")
+                    val ps = params.optJSONArray("processing") ?: JSONArray()
+                    val lines = (0 until ps.length()).map {
+                        ps.getJSONObject(it).getJSONObject("range").getJSONObject("start").getInt("line")
+                    }
+                    if (lines.isEmpty()) instance.processing.remove(uri) else instance.processing[uri] = lines
+                }
+            }
+            instance.process = process
+            instance.lsp = lsp
+            instance.status = "running"
+            logStderr(instance, process)
+            Thread({
+                val code = process.waitFor()
+                instance.status = "exited"
+                if (instance.exitCode == null) instance.exitCode = code
+                instance.lspReady.completeExceptionally(IOException("Lean server exited with code $code"))
+                synchronized(instance.slotLock) {
+                    instance.queued?.result?.completeExceptionally(IOException("Lean server exited"))
+                    instance.queued = null
+                    instance.openDocs.clear()
+                }
+                Log.i(TAG, "instance ${instance.id} exited with $code")
+            }, "lean-wait-${instance.id}").apply { isDaemon = true }.start()
+        }
+        // the handshake runs outside the lock
         lsp.request(
             "initialize",
             JSONObject().put("processId", android.os.Process.myPid()).put("rootUri", JSONObject.NULL)
@@ -271,20 +329,26 @@ class LeanServer(
                 }
             }
         }
+    }
 
-        Thread({
-            val code = process.waitFor()
-            instance.status = "exited"
-            if (instance.exitCode == null) instance.exitCode = code
-            instance.lspReady.completeExceptionally(IOException("Lean server exited with code $code"))
-            synchronized(instance.slotLock) {
-                instance.queued?.result?.completeExceptionally(IOException("Lean server exited"))
-                instance.queued = null
-                instance.openDocs.clear()
-            }
-            Log.i(TAG, "instance $id exited with $code")
-        }, "lean-wait-$id").apply { isDaemon = true }.start()
-        return instance
+    private fun spawn(game: GameEntry): Process {
+        val args = mutableListOf(leanExe.path, "--server")
+        val opts = game.options
+        for (k in opts.keys()) args += "-D$k=${opts.get(k)}"
+        val pb = ProcessBuilder(args).directory(game.dir)
+        val env = pb.environment()
+        env.remove("LEAN_SYSROOT")
+        env.remove("LAKE")
+        env["LEAN_PATH"] = game.leanPath.joinToString(":") { it.path }
+        // module names of documents, as Lake would derive them
+        env["LEAN_SRC_PATH"] = game.dir.path
+        env["LEAN_WORKER_PATH"] = leanExe.path
+        env["LD_LIBRARY_PATH"] = nativeLibDir.path
+        env["HOME"] = homeDir.path
+        env["TMPDIR"] = tmpDir.path
+        if (tzFile != null) env["TZ"] = ":" + tzFile.path
+        tmpDir.mkdirs()
+        return pb.start()
     }
 
     fun get(id: String): LeanInstance? = instances[id]
@@ -300,12 +364,20 @@ class LeanServer(
 
     fun stop(id: String): Boolean {
         val i = instances[id] ?: return false
-        if (i.status != "exited") {
-            i.status = "exited"
-            i.process.destroy()
-            scheduler.schedule({ if (i.process.isAlive) i.process.destroyForcibly() }, 3, TimeUnit.SECONDS)
-        }
+        synchronized(lifecycle) { stopLocked(i) }
         return true
+    }
+
+    private fun stopLocked(i: LeanInstance) {
+        if (i.status == "exited") return
+        i.status = "exited"
+        if (current === i) current = null
+        i.process?.let { p ->
+            p.destroy()
+            scheduler.schedule({ if (p.isAlive) p.destroyForcibly() }, 3, TimeUnit.SECONDS)
+        }
+        // releases checks still waiting for the installation or the LSP
+        i.lspReady.completeExceptionally(IOException("Lean server stopped"))
     }
 
     fun stopAll() = instances.keys.forEach { stop(it) }
@@ -322,14 +394,14 @@ class LeanServer(
         }
     }
 
-    private fun logStderr(instance: LeanInstance) {
+    private fun logStderr(instance: LeanInstance, process: Process) {
         logDir.mkdirs()
         logDir.listFiles()?.sortedBy { it.lastModified() }?.dropLast(5)?.forEach { it.delete() }
         val log = File(logDir, "lean-${instance.id}.log")
         Thread({
             try {
                 FileWriter(log).use { w ->
-                    instance.process.errorStream.bufferedReader().forEachLine { line ->
+                    process.errorStream.bufferedReader().forEachLine { line ->
                         Log.w(TAG, "[lean] $line")
                         w.write(line); w.write("\n"); w.flush()
                     }
@@ -364,11 +436,7 @@ class LeanServer(
     }
 
     private fun checkAux(instance: LeanInstance, input: JSONObject, current: CheckDoc): JSONObject {
-        try {
-            instance.lspReady.get()
-        } catch (e: ExecutionException) {
-            throw e.cause ?: e
-        }
+        val lsp = lspOf(instance)
         val world = input.getString("world")
         val level = input.getInt("level")
         val difficulty = input.optInt("difficulty", 2)
@@ -408,9 +476,9 @@ class LeanServer(
         try {
             val doc = syncDoc(instance, uri, content)
             current.doc = doc
-            await(instance.lsp.request("textDocument/waitForDiagnostics", JSONObject().put("uri", uri).put("version", doc.version)))
+            await(lsp.request("textDocument/waitForDiagnostics", JSONObject().put("uri", uri).put("version", doc.version)))
             val position = JSONObject().put("line", proofStartLine).put("character", 0)
-            val session = await(instance.lsp.request("\$/lean/rpc/connect", JSONObject().put("uri", uri))) as JSONObject
+            val session = await(lsp.request("\$/lean/rpc/connect", JSONObject().put("uri", uri))) as JSONObject
             val params = JSONObject()
                 .put("gameId", gameName)
                 .put("worldId", world)
@@ -419,7 +487,7 @@ class LeanServer(
                 .put("stepLines", JSONArray(steps.map { it.size }))
                 .put("hovers", hovers)
             val result = await(
-                instance.lsp.request(
+                lsp.request(
                     "\$/lean/rpc/call",
                     JSONObject()
                         .put("textDocument", JSONObject().put("uri", uri))
@@ -456,24 +524,33 @@ class LeanServer(
 
     private fun runCheck(instance: LeanInstance, check: QueuedCheck) {
         val done = AtomicBoolean(false)
-        var timer: ScheduledFuture<*>? = null
+        val timer = AtomicReference<ScheduledFuture<*>?>(null)
         fun finish() {
             if (!done.compareAndSet(false, true)) return
-            timer?.cancel(false)
+            timer.get()?.cancel(false)
             synchronized(instance.slotLock) {
                 val next = instance.queued
                 instance.queued = null
                 if (next != null) runCheck(instance, next) else instance.running = false
             }
         }
-        timer = scheduler.schedule({
-            if (!done.get()) {
-                try { check.onTimeout() } catch (_: Exception) {}
-                check.result.completeExceptionally(CheckTimeoutException())
-                finish()
-            }
-        }, CHECK_TIMEOUT_MS, TimeUnit.MILLISECONDS)
         workers.execute {
+            // the timeout covers the check, not installing the libraries and starting Lean;
+            // a stop or a failed installation ends this wait
+            try {
+                instance.lspReady.get()
+            } catch (e: ExecutionException) {
+                check.result.completeExceptionally(e.cause ?: e)
+                finish()
+                return@execute
+            }
+            timer.set(scheduler.schedule({
+                if (!done.get()) {
+                    try { check.onTimeout() } catch (_: Exception) {}
+                    check.result.completeExceptionally(CheckTimeoutException())
+                    finish()
+                }
+            }, CHECK_TIMEOUT_MS, TimeUnit.MILLISECONDS))
             try {
                 check.result.complete(check.task())
             } catch (e: Throwable) {
@@ -484,6 +561,9 @@ class LeanServer(
         }
     }
 
+    private fun lspOf(instance: LeanInstance): LspConnection =
+        instance.lsp ?: throw IOException("Lean server is not running")
+
     private fun closeDoc(instance: LeanInstance, uri: String, expected: OpenDoc?) {
         synchronized(instance.openDocs) {
             val docs = instance.openDocs
@@ -492,7 +572,7 @@ class LeanServer(
         }
         instance.processing.remove(uri)
         try {
-            instance.lsp.notify("textDocument/didClose", JSONObject().put("textDocument", JSONObject().put("uri", uri)))
+            lspOf(instance).notify("textDocument/didClose", JSONObject().put("textDocument", JSONObject().put("uri", uri)))
         } catch (_: Exception) {}
     }
 
@@ -504,7 +584,7 @@ class LeanServer(
             var d = docs[uri]
             if (d == null) {
                 d = OpenDoc(uri, 1, text)
-                instance.lsp.notify(
+                lspOf(instance).notify(
                     "textDocument/didOpen",
                     JSONObject()
                         .put("textDocument", JSONObject().put("uri", uri).put("languageId", "lean4").put("version", d.version).put("text", text))
@@ -514,7 +594,7 @@ class LeanServer(
             } else if (d.text != text) {
                 d.version++
                 d.text = text
-                instance.lsp.notify(
+                lspOf(instance).notify(
                     "textDocument/didChange",
                     JSONObject()
                         .put("textDocument", JSONObject().put("uri", uri).put("version", d.version))

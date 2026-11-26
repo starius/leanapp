@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Build the games listed in games.json and package them for the app.
+
+For each game: clone it at the pinned commit into SRC_DIR/<repo>-<commit>, fetch Mathlib's
+prebuilt files if the game uses Mathlib (`lake exe cache get`), `lake build` with the
+dependency versions pinned in the game's lake-manifest.json (no `lake update`), then
+pack_game.py into OUT_DIR. Requires git, elan and zstd.
+
+  build_game.py --src SRC_DIR --out OUT_DIR [--game REPO ...]
+"""
+import argparse, json, subprocess, sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def run(cmd, cwd=None):
+    print("+", " ".join(cmd), flush=True)
+    subprocess.run(cmd, cwd=cwd, check=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--game", action="append", default=[])
+    a = ap.parse_args()
+    games = json.loads((HERE / "games.json").read_text())["games"]
+    if a.game:
+        games = [g for g in games if g["repo"] in a.game]
+        if len(games) != len(a.game):
+            sys.exit("unknown game in --game")
+    src = Path(a.src).resolve()
+    src.mkdir(parents=True, exist_ok=True)
+    for g in games:
+        d = src / f"{g['repo']}-{g['commit'][:12]}"
+        if not d.exists():
+            run(["git", "clone", "--filter=blob:none", "--no-checkout", g["url"], str(d)])
+        run(["git", "-c", "advice.detachedHead=false", "checkout", "-q", g["commit"]], cwd=d)
+        manifest = json.loads((d / "lake-manifest.json").read_text())
+        if any(p["name"] == "mathlib" for p in manifest["packages"]):
+            run(["lake", "exe", "cache", "get"], cwd=d)
+        run(["lake", "build"], cwd=d)
+        run([sys.executable, str(HERE / "pack_game.py"), "--game", str(d), "--owner", g["owner"],
+             "--repo", g["repo"], "--out", a.out])
+
+
+if __name__ == "__main__":
+    main()

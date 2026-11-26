@@ -13,7 +13,9 @@ Collects exactly what the Lean engine reads for this game:
   pack_game.py --game DIR --owner OWNER --repo REPO --out OUT_DIR
 
 Requires the game to be built (`lake build`) with its toolchain available via elan.
-Writes OUT_DIR/tree/... (unpacked) and OUT_DIR/games.json (merged catalog entries).
+Writes OUT_DIR/tree/... (unpacked), OUT_DIR/games.json (merged catalog entries) and
+OUT_DIR/closures/<owner>__<repo>.json (the library files the game uses, per package, which
+make_bundles.py uses to split shared packages by the games that need each file).
 """
 import argparse, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -71,14 +73,18 @@ def main():
 
     used = []
     counts = {}
+    closure = {}
     for m in modules:
         rel = m.replace(".", "/")
         for key, root in roots:
             if (root / (rel + ".olean")).exists():
                 for ext in ARTIFACT_EXTS:
+                    f = root / (rel + ext)
+                    is_module = (root / (rel + ".olean.server")).exists()
+                    if key != "game" and (f.exists() or (ext == ".olean.private" and is_module)):
+                        closure.setdefault(key, []).append(rel + ext)
                     if ext == ".olean.private" and key != "game":
                         continue  # library packages: stubs are written by slim_oleans below
-                    f = root / (rel + ext)
                     if f.exists():
                         d = dest_for(key) / (rel + ext)
                         if not d.exists():
@@ -133,6 +139,9 @@ def main():
         "modules": counts,
     }
     (gdir / "app-game.json").write_text(json.dumps(entry, indent=1))
+    (out / "closures").mkdir(exist_ok=True)
+    (out / "closures" / f"{owner}__{repo}.json").write_text(json.dumps(
+        {str(dest_for(k).relative_to(tree)): sorted(v) for k, v in closure.items()}, indent=0))
     cat = out / "games.json"
     games = json.loads(cat.read_text()) if cat.exists() else []
     games = [g for g in games if (g["owner"], g["repo"]) != (owner, repo)] + [entry]

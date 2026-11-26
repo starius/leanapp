@@ -4,15 +4,22 @@ import android.content.Context
 import android.os.StatFs
 import android.util.Log
 import com.github.luben.zstd.ZstdInputStream
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
+import java.security.DigestInputStream
+import java.security.MessageDigest
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.Executors
 
 /** A game bundled with the app, from `assets/content/index.json`. */
 data class GameEntry(
+    /** `owner/repo`, lower case */
+    val id: String,
     val owner: String,
     val repo: String,
     val title: String,
@@ -22,85 +29,224 @@ data class GameEntry(
     val leanPath: List<File>,
     /** Lean options Lake would pass for the game's files */
     val options: JSONObject,
+    /** the bundles the game needs, see [ContentStore] */
+    val bundles: List<String>,
 )
 
-class NotEnoughStorage(val needed: Long, val available: Long) : IOException("not enough storage")
+class NotEnoughStorage(val needed: Long, val available: Long) :
+    IOException("Not enough storage: ${needed / 1_000_000} MB needed, ${available / 1_000_000} MB free")
 
 /**
- * The Lean libraries and games ship as zstd-compressed tar bundles in the APK assets.
- * They are extracted once per content version into app-private persistent storage
- * (Lean memory-maps its `.olean` files, so they must be real files).
+ * The Lean libraries and games ship as zstd-compressed tar bundles in the APK assets. Lean
+ * memory-maps its `.olean` files, so they are extracted into app-private storage, under
+ * `files/lib/` with the layout of the build tree: one directory per package revision
+ * (`lean/<version>/<pkg@rev>/`) and per game (`games/<owner>/<repo>/`).
+ *
+ * A package used by several games is split into bundles by the set of games that need each
+ * file, all extracting into the package's one directory (Lean finds a package through the
+ * first search-path root containing it, so a package cannot be spread over several roots).
+ * Bundles needed by every game, and the games' own data, are installed on first launch;
+ * the others when a game is first opened ([ensureGame]).
+ *
+ * Installing a bundle: extract into `.staging/<bundle>/`, verify the asset's SHA-256 and the
+ * file count, write the journal `.bundles/<bundle>.journal` (the destination paths), move
+ * every file into place, write the record `.bundles/<bundle>.json`, delete the journal.
+ * [recover] runs before anything else uses the files: it removes the files of interrupted
+ * installs (journals) and of bundles that are no longer in the index or changed.
  */
 class ContentStore(private val context: Context) {
-    private val root = File(context.filesDir, "content")
+    val root = File(context.filesDir, "lib")
+    private val records = File(root, ".bundles")
+    private val staging = File(root, ".staging")
+
+    class Bundle(
+        val file: String, val sha256: String, val size: Long, val unpacked: Long, val files: Int,
+        val eager: Boolean,
+    )
 
     private val index: JSONObject by lazy {
         context.assets.open("content/index.json").use { JSONObject(it.readBytes().decodeToString()) }
     }
 
-    val version: String get() = index.getString("version")
-    private val installDir: File get() = File(root, version)
-    private val marker: File get() = File(installDir, ".installed")
-
-    fun isInstalled(): Boolean = marker.exists()
-
-    /** Bytes the bundles take once extracted. */
-    fun unpackedSize(): Long {
-        val bundles = index.getJSONArray("bundles")
-        return (0 until bundles.length()).sumOf { bundles.getJSONObject(it).getLong("unpacked") }
-    }
-
-    /**
-     * Extracts all bundles. [progress] receives (done, total) in compressed bytes.
-     * Safe to call again after an interruption: an unfinished install is redone.
-     */
-    @Synchronized
-    fun install(progress: (Long, Long) -> Unit) {
-        if (isInstalled()) return
-        root.mkdirs()
-        // remove other versions and any partial install first
-        root.listFiles()?.forEach { it.deleteRecursively() }
-        val needed = unpackedSize()
-        val available = StatFs(root.path).availableBytes
-        if (available < needed + 64L * 1024 * 1024) throw NotEnoughStorage(needed, available)
-
-        val tmp = File(root, "$version.partial")
-        tmp.mkdirs()
-        val bundles = index.getJSONArray("bundles")
-        val total = (0 until bundles.length()).sumOf { bundles.getJSONObject(it).getLong("size") }
-        var done = 0L
-        for (i in 0 until bundles.length()) {
-            val b = bundles.getJSONObject(i)
-            val name = b.getString("file")
-            val start = done
-            context.assets.open("content/$name").use { raw ->
-                val counting = CountingInputStream(raw) { n -> progress(start + n, total) }
-                ZstdInputStream(BufferedInputStream(counting, 1 shl 20)).use { z ->
-                    untar(BufferedInputStream(z, 1 shl 20), tmp)
-                }
-            }
-            done += b.getLong("size")
-            progress(done, total)
-            Log.i(TAG, "extracted $name")
-        }
-        if (!tmp.renameTo(installDir)) throw IOException("could not finalize $tmp")
-        marker.writeText(version)
-    }
-
-    fun games(): List<GameEntry> {
-        val games = index.getJSONArray("games")
-        return (0 until games.length()).map { i ->
-            val g = games.getJSONObject(i)
-            val lp = g.getJSONArray("leanPath")
-            GameEntry(
-                owner = g.getString("owner"),
-                repo = g.getString("repo"),
-                title = g.optString("title", g.getString("repo")),
-                dir = File(installDir, g.getString("dir")),
-                leanPath = (0 until lp.length()).map { File(installDir, lp.getString(it)) },
-                options = g.optJSONObject("options") ?: JSONObject(),
+    val bundles: Map<String, Bundle> by lazy {
+        val arr = index.getJSONArray("bundles")
+        (0 until arr.length()).associate { i ->
+            val b = arr.getJSONObject(i)
+            b.getString("file") to Bundle(
+                b.getString("file"), b.getString("sha256"), b.getLong("size"), b.getLong("unpacked"),
+                b.getInt("files"), b.getBoolean("eager"),
             )
         }
+    }
+
+    val games: List<GameEntry> by lazy {
+        val arr = index.getJSONArray("games")
+        (0 until arr.length()).map { i ->
+            val g = arr.getJSONObject(i)
+            val lp = g.getJSONArray("leanPath")
+            val owner = g.getString("owner")
+            val repo = g.getString("repo")
+            GameEntry(
+                id = "$owner/$repo".lowercase(),
+                owner = owner,
+                repo = repo,
+                title = g.optString("title", repo),
+                dir = File(root, g.getString("dir")),
+                leanPath = (0 until lp.length()).map { File(root, lp.getString(it)) },
+                options = g.optJSONObject("options") ?: JSONObject(),
+                bundles = strings(g.getJSONArray("bundles")),
+            )
+        }
+    }
+
+    /** Installs run one at a time, off the caller's thread. */
+    private val installer = Executors.newSingleThreadExecutor { Thread(it, "content-install") }
+    private val gameFutures = HashMap<String, CompletableFuture<Unit>>()
+
+    private fun recordFile(b: String) = File(records, "$b.json")
+    private fun journalFile(b: String) = File(records, "$b.journal")
+
+    fun isInstalled(b: Bundle): Boolean {
+        val r = recordFile(b.file)
+        return r.isFile && try { JSONObject(r.readText()).getString("sha256") == b.sha256 } catch (_: Exception) { false }
+    }
+
+    fun eagerMissing(): List<Bundle> = bundles.values.filter { it.eager && !isInstalled(it) }
+
+    /**
+     * Brings the files in line with the index before anything uses them: finishes off
+     * interrupted installs, removes bundles that are gone or changed, and the pre-0.3 layout.
+     */
+    @Synchronized
+    fun recover() {
+        File(context.filesDir, "content").takeIf { it.exists() }?.deleteRecursively() // v0.1/v0.2
+        staging.deleteRecursively()
+        records.mkdirs()
+        // an interrupted install: its files may be partly in place, the record is missing
+        records.listFiles { f -> f.name.endsWith(".journal") }?.forEach { j ->
+            deleteListed(j)
+            j.delete()
+        }
+        // unfinished record or journal writes (a journal is written before any file moves)
+        records.listFiles { f -> f.name.endsWith(".tmp") }?.forEach { it.delete() }
+        // bundles no longer in the index, or with other contents
+        records.listFiles { f -> f.name.endsWith(".json") }?.forEach { r ->
+            val name = r.name.removeSuffix(".json")
+            val b = bundles[name]
+            val sha = try { JSONObject(r.readText()).getString("sha256") } catch (_: Exception) { null }
+            if (b == null || b.sha256 != sha) {
+                Log.i(TAG, "removing bundle $name")
+                deleteListed(r)
+                r.delete()
+            }
+        }
+        pruneEmptyDirs(root)
+    }
+
+    private fun deleteListed(recordOrJournal: File) {
+        val files = try { strings(JSONObject(recordOrJournal.readText()).getJSONArray("files")) } catch (_: Exception) { return }
+        for (path in files) LeanServer.safeChild(root, path)?.delete()
+    }
+
+    private fun pruneEmptyDirs(dir: File): Boolean {
+        var empty = true
+        dir.listFiles()?.forEach { f ->
+            if (f.isDirectory) {
+                if (f == records) { empty = false; return@forEach }
+                if (pruneEmptyDirs(f)) f.delete() else empty = false
+            } else empty = false
+        }
+        return empty
+    }
+
+    /** Installs [list]. [progress] receives (done, total) in compressed bytes. */
+    private fun installAll(list: List<Bundle>, progress: (Long, Long) -> Unit) {
+        if (list.isEmpty()) return
+        root.mkdirs()
+        val needed = list.sumOf { it.unpacked }
+        val available = StatFs(root.path).availableBytes
+        if (available < needed + MARGIN) throw NotEnoughStorage(needed + MARGIN, available)
+        val total = list.sumOf { it.size }
+        var done = 0L
+        for (b in list) {
+            val start = done
+            install(b) { n -> progress(start + n, total) }
+            done += b.size
+            progress(done, total)
+        }
+    }
+
+    @Synchronized
+    private fun install(b: Bundle, progress: (Long) -> Unit) {
+        if (isInstalled(b)) return
+        val stage = File(staging, b.file)
+        stage.deleteRecursively()
+        stage.mkdirs()
+        val digest = MessageDigest.getInstance("SHA-256")
+        val files = mutableListOf<String>()
+        context.assets.open("content/${b.file}").use { raw ->
+            val counting = CountingInputStream(DigestInputStream(raw, digest), progress)
+            val z = ZstdInputStream(BufferedInputStream(counting, 1 shl 20))
+            try {
+                untar(BufferedInputStream(z, 1 shl 20), stage) { files += it }
+                // read the rest of the asset (after the end of the archive) so that the
+                // digest covers all of it; bytes buffered above already went through it
+                val buf = ByteArray(1 shl 16)
+                while (counting.read(buf) >= 0) {}
+            } finally {
+                z.close()
+            }
+        }
+        val sha = digest.digest().joinToString("") { "%02x".format(it) }
+        if (sha != b.sha256) throw IOException("bundle ${b.file} is corrupt (SHA-256 mismatch)")
+        if (files.size != b.files) throw IOException("bundle ${b.file}: ${files.size} files, expected ${b.files}")
+
+        val list = JSONObject().put("sha256", b.sha256).put("files", JSONArray(files))
+        writeAtomically(journalFile(b.file), list.toString())
+        for (path in files) {
+            val dest = LeanServer.safeChild(root, path) ?: throw IOException("bad path $path")
+            dest.parentFile?.mkdirs()
+            if (!File(stage, path).renameTo(dest)) throw IOException("could not move $path into place")
+        }
+        writeAtomically(recordFile(b.file), list.toString())
+        journalFile(b.file).delete()
+        stage.deleteRecursively()
+        Log.i(TAG, "installed ${b.file} (${files.size} files)")
+    }
+
+    private fun writeAtomically(f: File, text: String) {
+        val tmp = File(f.path + ".tmp")
+        FileOutputStream(tmp).use { it.write(text.toByteArray(Charsets.UTF_8)); it.fd.sync() }
+        if (!tmp.renameTo(f)) throw IOException("could not write $f")
+    }
+
+    /** First launch: the bundles every game needs and the games' data, on the caller's thread. */
+    fun installEager(progress: (Long, Long) -> Unit) = installAll(eagerMissing(), progress)
+
+    fun missingFor(game: GameEntry): List<Bundle> =
+        game.bundles.mapNotNull { bundles[it] }.filter { !isInstalled(it) }
+
+    /**
+     * Installs what [game] still needs, in the background. Callers share one future per game;
+     * a failed one is forgotten, so the next call tries again.
+     */
+    fun ensureGame(game: GameEntry): CompletableFuture<Unit> = synchronized(gameFutures) {
+        gameFutures[game.id]?.takeIf { !it.isCompletedExceptionally }?.let { return it }
+        val f = CompletableFuture<Unit>()
+        gameFutures[game.id] = f
+        installer.execute {
+            try {
+                val missing = missingFor(game)
+                if (missing.isNotEmpty()) Log.i(TAG, "installing ${missing.size} bundles for ${game.id}")
+                installAll(missing) { _, _ -> }
+                f.complete(Unit)
+            } catch (e: Throwable) {
+                Log.w(TAG, "installing ${game.id} failed", e)
+                synchronized(gameFutures) { if (gameFutures[game.id] === f) gameFutures.remove(game.id) }
+                f.completeExceptionally(e)
+            }
+        }
+        f
     }
 
     private class CountingInputStream(private val inner: InputStream, private val report: (Long) -> Unit) :
@@ -123,9 +269,15 @@ class ContentStore(private val context: Context) {
 
     companion object {
         private const val TAG = "LeanContent"
+        private const val MARGIN = 64L * 1024 * 1024
 
-        /** Minimal tar reader: regular files and directories, ustar/PAX/GNU long names. */
-        fun untar(input: InputStream, dest: File) {
+        private fun strings(a: JSONArray) = (0 until a.length()).map { a.getString(it) }
+
+        /**
+         * Minimal tar reader: regular files and directories, ustar/PAX/GNU long names.
+         * [onFile] receives the path of every regular file, relative to [dest].
+         */
+        fun untar(input: InputStream, dest: File, onFile: (String) -> Unit = {}) {
             val header = ByteArray(512)
             val buf = ByteArray(1 shl 20)
             val destPath = dest.canonicalPath + File.separator
@@ -169,6 +321,7 @@ class ContentStore(private val context: Context) {
                             }
                         }
                         skipPadding(input, size)
+                        onFile(name)
                     }
                     '5' -> out.mkdirs()
                     else -> { readData(input, size) } // links etc. are not used

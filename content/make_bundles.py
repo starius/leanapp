@@ -1,17 +1,49 @@
 #!/usr/bin/env python3
 """Turn OUT_DIR/tree into zstd-compressed tar bundles + index.json for the APK.
 
-One bundle per Lean package directory (lean/<version>/<pkg@rev>) and per game
-(games/<owner>/<repo>), so shared dependencies are stored once.
+Every game's data (games/<owner>/<repo>) is one bundle. A Lean package directory
+(lean/<version>/<pkg@rev>) is split by the set of games that use each file (from
+OUT_DIR/closures/, written by pack_game.py): one bundle per (package, set of games). All
+bundles of a package extract into the package's directory; the files of a module always
+share a bundle. Bundles needed by every game, and the games' data, are `eager` (installed on
+first launch); the others are installed when a game that needs them is first opened.
 
   make_bundles.py --out OUT_DIR --assets ASSETS_CONTENT_DIR
 """
-import argparse, hashlib, json, os, subprocess, tarfile
+import argparse, hashlib, json, subprocess, sys, tarfile
 from pathlib import Path
 
 
-def dir_size(p):
-    return sum(f.stat().st_size for f in p.rglob("*") if f.is_file())
+def game_id(g):
+    return f"{g['owner']}/{g['repo']}".lower()
+
+
+def bundle(tree, assets, name, files, level, h):
+    """Writes ASSETS/name (unless unchanged) and returns its index entry."""
+    stamp = assets / (name + ".src")
+    src_digest = hashlib.sha256("\n".join(
+        f"{f.relative_to(tree)} {f.stat().st_size} {f.stat().st_mtime_ns}" for f in files).encode()).hexdigest()
+    unpacked = sum(f.stat().st_size for f in files)
+    if not ((assets / name).exists() and stamp.exists() and stamp.read_text() == src_digest):
+        tar_path = assets / name[:-4]
+        with tarfile.open(tar_path, "w", format=tarfile.PAX_FORMAT) as t:
+            for f in files:
+                info = t.gettarinfo(str(f), arcname=str(f.relative_to(tree)))
+                info.uid = info.gid = 0
+                info.uname = info.gname = ""
+                info.mtime = 0
+                with open(f, "rb") as fh:
+                    t.addfile(info, fh)
+        subprocess.run(["zstd", "-q", "-f", "--rm", f"-{level}", "-T0", "--long=27", str(tar_path),
+                        "-o", str(assets / name)], check=True)
+        stamp.write_text(src_digest)
+        print(f"{name}: {unpacked/1e6:.1f} MB -> {(assets / name).stat().st_size/1e6:.1f} MB")
+    else:
+        print(f"{name}: unchanged")
+    digest = hashlib.sha256((assets / name).read_bytes()).hexdigest()
+    h.update(digest.encode())
+    return {"file": name, "size": (assets / name).stat().st_size, "unpacked": unpacked,
+            "files": len(files), "sha256": digest}
 
 
 def main():
@@ -25,51 +57,62 @@ def main():
     assets = Path(a.assets).resolve()
     assets.mkdir(parents=True, exist_ok=True)
 
-    units = sorted(p for p in (tree / "lean").glob("*/*") if p.is_dir())
-    units += sorted(p for p in (tree / "games").glob("*/*") if p.is_dir())
-    bundles = []
-    keep = set()
+    games = json.loads((out / "games.json").read_text())
+    all_ids = frozenset(game_id(g) for g in games)
+    # which games use each library file: {unit: {path in unit: set of game ids}}
+    users = {}
+    for g in games:
+        closure = json.loads((out / "closures" / f"{g['owner']}__{g['repo']}.json").read_text())
+        for unit, paths in closure.items():
+            for p in paths:
+                users.setdefault(unit, {}).setdefault(p, set()).add(game_id(g))
+
+    bundles, keep = [], set()
     h = hashlib.sha256()
-    for u in units:
-        rel = u.relative_to(tree)
-        name = str(rel).replace("/", "__").replace("@", "_") + ".tar.zst"
-        tar_path = assets / (name[:-4])
-        files = sorted(f for f in u.rglob("*") if f.is_file())
-        src_digest = hashlib.sha256("\n".join(
-            f"{f.relative_to(tree)} {f.stat().st_size} {f.stat().st_mtime_ns}" for f in files).encode()).hexdigest()
-        stamp = assets / (name + ".src")
+    game_bundles = {gid: [] for gid in all_ids}
+    for u in sorted(p for p in (tree / "lean").glob("*/*") if p.is_dir()):
+        unit = str(u.relative_to(tree))
+        used = users.get(unit, {})
+        by_set = {}
+        for f in sorted(f for f in u.rglob("*") if f.is_file()):
+            rel = str(f.relative_to(u))
+            if rel not in used:
+                sys.exit(f"{unit}/{rel} is used by no game: rebuild the tree (stale file)")
+            by_set.setdefault(frozenset(used[rel]), []).append(f)
+        missing = [p for p in used if not (u / p).is_file()]
+        if missing:
+            sys.exit(f"{unit}: {len(missing)} files of game closures are missing, e.g. {missing[0]}")
+        for ids, files in sorted(by_set.items(), key=lambda kv: sorted(kv[0])):
+            tag = "all" if ids == all_ids else "+".join(sorted(i.replace("/", "_") for i in ids))
+            name = unit.replace("/", "__").replace("@", "_") + f"__{tag}.tar.zst"
+            entry = bundle(tree, assets, name, files, a.level, h)
+            entry.update({"unit": unit, "games": sorted(ids), "eager": ids == all_ids})
+            bundles.append(entry)
+            keep.add(name)
+            for gid in ids:
+                game_bundles[gid].append(name)
+    for g in games:
+        unit = g["dir"]
+        files = sorted(f for f in (tree / unit).rglob("*") if f.is_file())
+        name = unit.replace("/", "__") + ".tar.zst"
+        entry = bundle(tree, assets, name, files, a.level, h)
+        entry.update({"unit": unit, "games": [game_id(g)], "eager": True})
+        bundles.append(entry)
         keep.add(name)
-        if (assets / name).exists() and stamp.exists() and stamp.read_text() == src_digest:
-            digest = hashlib.sha256((assets / name).read_bytes()).hexdigest()
-            h.update(digest.encode())
-            bundles.append({"file": name, "path": str(rel), "size": (assets / name).stat().st_size,
-                            "unpacked": dir_size(u), "sha256": digest})
-            print(f"{name}: unchanged")
-            continue
-        with tarfile.open(tar_path, "w", format=tarfile.PAX_FORMAT) as t:
-            for f in sorted(u.rglob("*")):
-                if f.is_file():
-                    info = t.gettarinfo(str(f), arcname=str(f.relative_to(tree)))
-                    info.uid = info.gid = 0
-                    info.uname = info.gname = ""
-                    info.mtime = 0
-                    with open(f, "rb") as fh:
-                        t.addfile(info, fh)
-        subprocess.run(["zstd", "-q", "-f", "--rm", f"-{a.level}", "-T0", "--long=27", str(tar_path),
-                        "-o", str(assets / name)], check=True)
-        stamp.write_text(src_digest)
-        digest = hashlib.sha256((assets / name).read_bytes()).hexdigest()
-        h.update(digest.encode())
-        bundles.append({"file": name, "path": str(rel), "size": (assets / name).stat().st_size,
-                        "unpacked": dir_size(u), "sha256": digest})
-        print(f"{name}: {dir_size(u)/1e6:.1f} MB -> {(assets / name).stat().st_size/1e6:.1f} MB")
+        game_bundles[game_id(g)].append(name)
     for old in assets.glob("*.tar.zst*"):
         if old.name.removesuffix(".src") not in keep:
             old.unlink()
-    games = json.loads((out / "games.json").read_text())
-    index = {"version": h.hexdigest()[:16], "bundles": bundles, "games": games}
+    index_games = [dict(g, bundles=game_bundles[game_id(g)]) for g in games]
+    index = {"version": h.hexdigest()[:16], "bundles": bundles, "games": index_games}
     (assets / "index.json").write_text(json.dumps(index, indent=1))
-    print("content version", index["version"])
+    eager = sum(b["size"] for b in bundles if b["eager"])
+    print(f"content version {index['version']}: {len(bundles)} bundles, "
+          f"{sum(b['size'] for b in bundles)/1e6:.0f} MB ({eager/1e6:.0f} MB eager)")
+    for g in index_games:
+        lazy = [b for b in bundles if b["file"] in g["bundles"] and not b["eager"]]
+        print(f"  {game_id(g)}: {len(g['bundles'])} bundles, lazy {sum(b['size'] for b in lazy)/1e6:.0f} MB "
+              f"-> {sum(b['unpacked'] for b in lazy)/1e6:.0f} MB")
 
 
 if __name__ == "__main__":

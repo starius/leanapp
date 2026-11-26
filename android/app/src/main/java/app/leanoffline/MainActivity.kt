@@ -2,6 +2,7 @@ package app.leanoffline
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
@@ -59,7 +60,14 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setupSystemBars()
         content = ContentStore(this)
-        if (content.isInstalled()) startApp() else prepareContent()
+        setContentView(View(this).apply { setBackgroundColor(Color.WHITE) })
+        io.execute {
+            // before anything uses the files: finish or undo interrupted installs, remove
+            // bundles of older versions
+            content.recover()
+            val ready = content.eagerMissing().isEmpty()
+            main.post { if (ready) startApp() else prepareContent() }
+        }
     }
 
     // ---- first-launch preparation ----
@@ -84,7 +92,7 @@ class MainActivity : Activity() {
             retry.visibility = android.view.View.GONE
             io.execute {
                 try {
-                    content.install { done, total ->
+                    content.installEager { done, total ->
                         main.post {
                             bar.progress = if (total > 0) (done * 1000 / total).toInt() else 0
                             status.text = getString(
@@ -117,6 +125,25 @@ class MainActivity : Activity() {
         run()
     }
 
+    private var installErrorDialog: AlertDialog? = null
+
+    /** A game's libraries could not be installed: say why, offer to try again. */
+    private fun showInstallError(game: GameEntry, e: Throwable) {
+        if (isFinishing || installErrorDialog?.isShowing == true) return
+        val message = if (e is NotEnoughStorage) getString(
+            R.string.error_storage,
+            Formatter.formatShortFileSize(this, e.needed),
+            Formatter.formatShortFileSize(this, e.available),
+        ) else getString(R.string.error_prepare, e.message ?: e.javaClass.simpleName)
+        installErrorDialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.game_prepare_failed, game.title))
+            .setMessage(message)
+            // reloading restarts the game's Lean instance, which installs again
+            .setPositiveButton(R.string.retry) { _, _ -> webView?.reload() }
+            .setNegativeButton(R.string.close, null)
+            .show()
+    }
+
     // ---- the game client ----
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -129,10 +156,12 @@ class MainActivity : Activity() {
             tmpDir = File(cacheDir, "tmp"),
             logDir = File(filesDir, "logs"),
             tzFile = installAsset("tz/UTC", File(filesDir, "tz/UTC")),
+            ensureGame = { g -> content.ensureGame(g) },
+            onInstallError = { g, e -> main.post { showInstallError(g, e) } },
         )
         lean = server
-        val games = content.games()
-        router = ApiRouter({ games }, server)
+        val games = content.games
+        router = ApiRouter({ games }, server, prefetch = { g -> content.ensureGame(g) })
 
         if (0 != (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) || BuildConfig.WEBVIEW_DEBUG) {
             WebView.setWebContentsDebuggingEnabled(true)

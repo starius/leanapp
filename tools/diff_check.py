@@ -24,6 +24,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_level import run_check  # noqa: E402
 
 
+# lean4game commands (and common Lean ones) that can follow a level's proof
+COMMAND = re.compile(
+    r"(Disabled|New|Only)(Hidden)?(Tactic|Theorem|Lemma|Definition)\b|(Theorem|Lemma)Tab\b|"
+    r"(Theorem|Lemma|Tactic|Definition)Doc\b|(Conclusion|Introduction|Statement|Title|Level|World)\b|"
+    r"(attribute|open|namespace|end|section|theorem|lemma|def|example|instance)\b")
+
+
 def strip_string(text, i):
     """Index just past the Lean string literal starting at text[i] == '"'."""
     i += 1
@@ -37,14 +44,43 @@ def strip_string(text, i):
     return i
 
 
+def strip_comments(text):
+    """`text` without Lean comments (`-- …` and nested `/- … -/`), keeping string literals."""
+    out, i, depth = [], 0, 0
+    while i < len(text):
+        if depth:
+            if text.startswith("/-", i):
+                depth, i = depth + 1, i + 2
+            elif text.startswith("-/", i):
+                depth, i = depth - 1, i + 2
+            else:
+                if text[i] == "\n":
+                    out.append("\n")  # keep the line structure
+                i += 1
+        elif text.startswith("/-", i):
+            depth, i = 1, i + 2
+        elif text.startswith("--", i):
+            j = text.find("\n", i)
+            i = len(text) if j < 0 else j
+        elif text[i] == '"':
+            j = strip_string(text, i)
+            out.append(text[i:j])
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
 def reference_solution(source):
-    """Tactic lines of the `Statement ... := by` proof, with `Hint` and `Branch` removed."""
+    """Tactic lines of the `Statement ... := by` proof, without comments, `Hint` and `Branch`."""
     m = re.search(r"^Statement\b.*?:=\s*by[ \t]*\n", source, re.S | re.M)
     if not m:
         return None
     lines = []
-    for line in source[m.end():].split("\n"):
-        if line.strip() and not line.startswith(" "):
+    for line in strip_comments(source[m.end():]).split("\n"):
+        # the proof ends at the next command, which may be indented too
+        if line.strip() and (not line.startswith(" ") or COMMAND.match(line.strip())):
             break
         lines.append(line)
     text = "\n".join(lines)
@@ -71,8 +107,12 @@ def reference_solution(source):
         if line.strip() == "Branch":
             skip_indent = indent
             continue
+        if line.strip() == "· Branch":  # a branch as the first tactic of a bullet
+            skip_indent = indent + 2
+            kept.append(line[:indent] + "·")
+            continue
         kept.append(line)
-    lines = [l for l in kept if l.strip()]
+    lines = [l.rstrip() for l in kept if l.strip()]
     # bullets that only held hints are now empty: drop "·" lines without content below
     base = min(len(l) - len(l.lstrip()) for l in lines) if lines else 0
     lines = [l[base:] for l in lines]
@@ -109,7 +149,21 @@ def levels_of(game):
 
 
 def normalize(res):
-    return json.dumps(res, sort_keys=True, ensure_ascii=False)
+    """The result as canonical JSON. A hint's `varNames` (hint variable -> player variable) is
+    sorted when its hint variables are distinct: the game server lists it in the iteration order
+    of a hash map keyed by Lean's internal variable ids, which depend on how many fresh names
+    elaboration used before (e.g. fewer library declarations to try), and the client only looks
+    names up in it. With a repeated name the order decides the lookup, so it is kept."""
+    def walk(x):
+        if isinstance(x, dict):
+            vn = x.get("varNames")
+            if isinstance(vn, list) and len({v[0] for v in vn}) == len(vn):
+                x = dict(x, varNames=sorted(vn))
+            return {k: walk(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        return x
+    return json.dumps(walk(res), sort_keys=True, ensure_ascii=False)
 
 
 def main():

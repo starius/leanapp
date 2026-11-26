@@ -23,7 +23,12 @@ class ApiResponse(val status: Int, val body: ByteArray?, val contentType: String
  * The routes of lean4game's Node server (`server/src/index.ts`, v4.36.0) that the client
  * uses, answered locally from the installed content and the Lean engine.
  */
-class ApiRouter(private val games: () -> List<GameEntry>, private val lean: LeanServer) {
+class ApiRouter(
+    private val games: () -> List<GameEntry>,
+    private val lean: LeanServer,
+    /** starts installing a game's libraries in the background when the game is opened */
+    private val prefetch: (GameEntry) -> Unit,
+) {
 
     private fun findGame(owner: String, repo: String): GameEntry? =
         games().firstOrNull { it.owner.equals(owner, true) && it.repo.equals(repo, true) }
@@ -81,7 +86,10 @@ class ApiRouter(private val games: () -> List<GameEntry>, private val lean: Lean
         val rest = p.drop(3)
         fun child(name: String) = LeanServer.safeChild(gd, name)?.let { ApiResponse.file(it) } ?: ApiResponse.error(404, "Not found")
         return when {
-            rest == listOf("game") -> child("game.json")
+            rest == listOf("game") -> {
+                prefetch(g)
+                child("game.json")
+            }
             rest == listOf("inventory") -> child("inventory.json")
             rest.size == 3 && rest[0] == "level" -> child("level__${rest[1]}__${rest[2]}.json")
             rest.size == 3 && rest[0] == "doc" -> child("doc__${rest[1].lowercase()}__${rest[2]}.json")
@@ -98,11 +106,8 @@ class ApiRouter(private val games: () -> List<GameEntry>, private val lean: Lean
         // /api/lean/start/:owner/:game
         if (method == "POST" && p.size == 3 && p[0] == "start") {
             val g = findGame(p[1], p[2]) ?: return ApiResponse.error(404, "Game not found")
-            val i = try {
-                lean.start(g)
-            } catch (e: IOException) {
-                return ApiResponse.error(500, "Failed to start Lean server: ${e.message}")
-            }
+            // returns at once; the process starts when the game's libraries are installed
+            val i = lean.start(g)
             return ApiResponse.json(
                 201,
                 JSONObject().put("id", i.id).put("status", i.status).put("startedAt", LeanInstance.iso(i.startedAt)),

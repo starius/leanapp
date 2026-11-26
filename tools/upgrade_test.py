@@ -15,12 +15,13 @@ DATA = f"/data/data/{PKG}"
 
 
 def storage():
-    """Sizes of the unpacked content versions, the APK and the extracted native libraries. Needs
+    """Sizes of the unpacked content (files/content up to v0.2, files/lib since v0.3), the APK and
+    the extracted native libraries. Needs
     root: runs inside the redroid container (`docker exec`), as the adb shell user cannot read
     app data."""
     return subprocess.run(["sudo", "docker", "exec", "redroid", "sh", "-c",
-                           f"du -sm {DATA}/files/content/* /data/app/*/{PKG}*/base.apk "
-                           f"/data/app/*/{PKG}*/lib"], capture_output=True, text=True).stdout
+                           f"du -sm {DATA}/files/content {DATA}/files/lib /data/app/*/{PKG}*/base.apk "
+                           f"/data/app/*/{PKG}*/lib 2>&1"], capture_output=True, text=True).stdout
 
 
 def wait_prepared(t0, what):
