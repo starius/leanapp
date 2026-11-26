@@ -123,6 +123,46 @@ Known follow-ups: a timed-out check's late cleanup could race a newer check
 (isolate or restart the worker on timeout); the landing page still says
 "Lean Game Server"; WebView remote debugging is enabled in test builds.
 
+## Reduced library environment (v0.2.0)
+
+Where the size went (v0.1.1, unpacked / zstd-19): core `.olean.private` 1326 / 285 MB,
+`.ir` 366 / 57 MB, `.olean` 330 / 69 MB, `.olean.server` 32 / 5 MB. Lean 4.36 maps all
+three `.olean` parts of every `module` file and, because the check document is not a
+`module`, takes the private part (every proof, private declaration and compiler record).
+
+`content/slim_oleans.lean` rewrites each library module (not the game's own modules) so
+that its private part is a stub aliasing the server part: the check document then gets
+the exported declarations plus server-level extension data. No Lean patch is involved;
+`.olean`/`.olean.server` come out byte-identical. This is a reduced environment, not
+the official server's: a player proof that needs a private lemma or the body of a
+definition that is not exposed may behave differently. Each game is therefore gated by:
+
+- `tools/diff_check.py`: every level, run on the stock and the packaged library, with
+  the reference solution (also with hovers), half of it, a wrong proof and
+  `simp`/`decide`/`omega`/`rfl`/`trivial`; full `Game.checkProof` results must be
+  identical, every reference solution must complete, and no check may error.
+  NNG4: 79 levels, 0 differences.
+- `content/check_ir_refs.lean`: every function called from interpreted code resolves
+  to an IR declaration (NNG4: 34,953 callees, none missing).
+
+`.ir` files stay: without them the compiler cannot compile code that inlines library
+functions (`Unknown constant _private...Array.mapMUnsafe.map`) and every check fails.
+
+Measured on the arm64 rig: APK 503 → 208 MB; installed 2.8 → 1.2 GB (839 MB library);
+first-launch unpacking 8 → 4 s; first check 2.2 → 1.6 s; file-backed memory of the
+proof worker 2 GB → 0.86 GB. Upgrading from v0.1.1 keeps progress and deletes the old
+library.
+
+Related work: lean-optimizations (Lean 4.33 patch that loads private and IR parts on
+demand; lowers memory, not storage) and lean4-wasm-in-browser (Lean in WebAssembly;
+ships its core library without private parts; its NNG port checks proofs with `Init`
+only and handles hints outside Lean).
+
+Further size options, not done: strip IR bodies of natively compiled core functions
+(the interpreter calls the native code; needs native-symbol verification, ~50 MB of
+the APK); `-Os`/LTO for `libleanshared` (54 MB compressed); narrowing GameServer's
+`import Lean`; xz instead of zstd (−11%, slower unpacking).
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).

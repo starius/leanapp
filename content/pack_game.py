@@ -3,7 +3,8 @@
 
 Collects exactly what the Lean engine reads for this game:
   * the import closure of `Game` + `GameServer` (every module's .olean, .olean.server,
-    .olean.private, .ir, .ir.sig), grouped by package and revision so identical
+    .olean.private, .ir, .ir.sig; library packages get stub .olean.private files, see
+    slim_oleans.lean), grouped by package and revision so identical
     dependencies can be shared between games,
   * the game's level sources, `.lake/gamedata` and `.i18n/*/Game.json`,
   * the Lean options Lake would pass to the server (`lake setup-file`), recorded in
@@ -18,6 +19,7 @@ import argparse, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ARTIFACT_EXTS = [".olean", ".olean.server", ".olean.private", ".ir", ".ir.sig"]
+SLIM = Path(__file__).resolve().parent / "slim_oleans.lean"
 
 
 def run(cmd, cwd, **kw):
@@ -74,6 +76,8 @@ def main():
         for key, root in roots:
             if (root / (rel + ".olean")).exists():
                 for ext in ARTIFACT_EXTS:
+                    if ext == ".olean.private" and key != "game":
+                        continue  # library packages: stubs are written by slim_oleans below
                     f = root / (rel + ext)
                     if f.exists():
                         d = dest_for(key) / (rel + ext)
@@ -87,6 +91,11 @@ def main():
         else:
             sys.exit(f"module {m} not found in any package")
     lean_path = [str(dest_for(k).relative_to(tree)) for k, _ in roots if k in used]
+    # library packages (not the game itself): replace the private parts of `module` files
+    # (1.3 GB for core) by stubs aliasing the server parts; a reduced environment that must be
+    # validated per game with tools/diff_check.py
+    run(["lake", "env", "lean", "--run", str(SLIM)] +
+        [str(dest_for(k)) for k, _ in roots if k in used and k != "game"], game)
 
     # 3. game files: sources (level documents are built from them), data, translations
     gdir = tree / "games" / owner / repo
