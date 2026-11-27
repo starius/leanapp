@@ -4,9 +4,9 @@
 Expects the app installed with progress in the game (e.g. after ui_test.py completed NNG
 level 1).   save_roundtrip_test.py [OWNER/REPO]   (default leanprover-community/nng4)
   1. menu "Download" -> system save dialog -> Save (file lands in the picker's folder)
-  2. progress is wiped in localStorage
+  2. the game's progress is wiped in localStorage (other games' progress stays)
   3. menu "Upload" -> file input -> system open dialog -> pick the file -> "Load selected file"
-  4. the restored progress must equal the exported one
+  4. the progress of all games must equal the one before the export
 """
 import json, re, subprocess, sys, time
 import xml.etree.ElementTree as ET
@@ -67,7 +67,8 @@ print("returned to app:", PKG in adb(S, "shell", "dumpsys", "activity", "activit
 
 # 2. wipe
 dt = DevTools(S)
-dt.eval("localStorage.removeItem('game_progress'); location.reload(); true")
+dt.eval(f"""(() => {{ const p = JSON.parse(localStorage.getItem('game_progress')); delete p.games['g/{GAME}'];
+  localStorage.setItem('game_progress', JSON.stringify(p)); location.reload(); return true }})()""")
 time.sleep(6)
 dt = DevTools(S)
 print("progress after wipe:", dt.eval("localStorage.getItem('game_progress')"))

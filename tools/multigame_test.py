@@ -20,11 +20,24 @@
   (these three need a test build: pauses come from files/test-hooks.json)
   multigame_test.py upgrade-interrupted OLD.apk NEW.apk
                                  fresh OLD, killed while Robo's files are moved into place, then
-                                 upgraded to NEW whose bundles differ: recovery, consistent
-                                 files, Robo works
+                                 upgraded to NEW whose bundles differ: recovery, every record a
+                                 bundle of NEW, consistent files, Robo works
+  multigame_test.py all-games    clear data; every installed game in turn: lazy install, the
+                                 reference solution of a first level completes, a wrong proof
+                                 fails, a library theorem the level does not allow is refused, its
+                                 page renders in every language; files match records
+  multigame_test.py world-map    clear data; every installed game's world map: worlds, paths,
+                                 top-down layout, spacing; level 1 opened by clicking the map
+  multigame_test.py solve GAME   (data kept) solve GAME's first level through the UI: progress
+                                 for save_roundtrip_test.py
+  multigame_test.py upgrade-full OLD.apk NEW.apk
+                                 OLD with NNG progress (ui_test.py) and NNG's and Robo's libraries
+                                 installed, upgraded to NEW: progress kept, every record a bundle
+                                 of NEW, consistent files, NNG and Robo work (Robo refuses a
+                                 library theorem it does not allow), then all games work
 Each prints its observations and exits 1 on a failed expectation.
 """
-import json, re, subprocess, sys, time
+import json, re, subprocess, sys, time, zipfile
 import xml.etree.ElementTree as ET
 sys.path.insert(0, ".")
 from device_test import DevTools, adb, PKG
@@ -98,10 +111,12 @@ window.__t = {
   async start(game) { const r = await fetch(`/api/lean/start/${game}`, {method: 'POST'}); return [r.status, await r.json()] },
   async inst(id) { return await (await fetch(`/api/lean/instances/${id}`)).json() },
   async inv(game) { const j = await (await fetch(`/api/data/${game}/inventory`)).json(); return [...j.tactics, ...j.theorems, ...j.definitions].map(t => t.name) },
-  async check(id, game, world, level, tactics) {
+  // inventory as the client sends it: the items locked in this level that the player unlocked
+  // elsewhere; none for a player who completed the levels before this one
+  async check(id, game, world, level, tactics, inventory = []) {
     const t = Date.now()
     const r = await fetch(`/api/lean/instances/${id}/check`, {method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({world, level, difficulty: 2, inventory: await this.inv(game), tactics})})
+      body: JSON.stringify({world, level, difficulty: 2, inventory, tactics})})
     const text = await r.text(); let j = null; try { j = JSON.parse(text) } catch (e) {}
     return {status: r.status, ms: Date.now() - t, completed: j && j.completed, error: r.status !== 200 ? text.slice(0, 300) : undefined,
       diagnostics: j && j.steps ? j.steps.flatMap(s => s.diagnostics.map(d => d.message.slice(0, 100))) : undefined}
@@ -137,12 +152,46 @@ def poll_phases(dt, iid, until_ready=True, timeout=600):
 ROBO_L1 = ("Logo", 1)
 
 
-def robo_reference(world, level):
+def reference(gid, world, level):
     """The reference solution, as diff_check.py extracts it, from the installed level file."""
-    meta = json.loads(sh(f"cat {LIB}/games/hhu-adam/robo/.lake/gamedata/level__{world}__{level}.json"))
-    src = sh(f"cat '{LIB}/games/hhu-adam/robo/{meta['module'].replace('.', '/')}.lean'")
+    meta = json.loads(sh(f"cat {LIB}/games/{gid}/.lake/gamedata/level__{world}__{level}.json"))
+    src = sh(f"cat '{LIB}/games/{gid}/{meta['module'].replace('.', '/')}.lean'")
     from diff_check import reference_solution
-    return reference_solution(src)
+    return reference_solution(src, meta["statementName"])
+
+
+def robo_reference(world, level):
+    return reference(ROBO, world, level)
+
+
+def installed_games():
+    return sorted(sh(f"cd {LIB}/games && ls -d */*").split())
+
+
+def first_level(gid):
+    """Level 1 of the first world without prerequisites (by name)."""
+    worlds = json.loads(sh(f"cat {LIB}/games/{gid}/.lake/gamedata/game.json"))["worlds"]
+    targets = {e[1] for e in worlds["edges"]}
+    return sorted(w for w in worlds["nodes"] if w not in targets)[0], 1
+
+
+# types a tactic into the level's input and clicks Execute
+TYPE_AND_EXECUTE = r"""(async (text) => {
+  const input = document.querySelector('input[type=text], textarea, [contenteditable=true]')
+  if (!input) return 'no input'
+  input.focus()
+  if (input.isContentEditable) document.execCommand('insertText', false, text)
+  else { const set = Object.getOwnPropertyDescriptor(input.__proto__, 'value').set; set.call(input, text); input.dispatchEvent(new Event('input', {bubbles: true})) }
+  await new Promise(r => setTimeout(r, 300))
+  const btn = [...document.querySelectorAll('button')].find(b => /Execute/.test(b.innerText))
+  if (!btn) return 'no button'; btn.click(); return 'clicked' })"""
+
+
+def page_text(dt, url, lang):
+    dt.eval(f"localStorage.setItem('i18nextLng','{lang}'); location.href='{url}'; true")
+    time.sleep(7)
+    dt = api(DevTools(S))
+    return dt, dt.eval("document.body.innerText") or ""
 
 
 def t_fresh():
@@ -188,15 +237,7 @@ def t_robo():
     dt.eval("localStorage.setItem('i18nextLng','en'); location.href='/g/hhu-adam/robo/logo/1'; true")
     time.sleep(8)
     dt = DevTools(S)
-    typed = dt.eval(r"""(async (text) => {
-      const input = document.querySelector('input[type=text], textarea, [contenteditable=true]')
-      if (!input) return 'no input'
-      input.focus()
-      if (input.isContentEditable) document.execCommand('insertText', false, text)
-      else { const set = Object.getOwnPropertyDescriptor(input.__proto__, 'value').set; set.call(input, text); input.dispatchEvent(new Event('input', {bubbles: true})) }
-      await new Promise(r => setTimeout(r, 300))
-      const btn = [...document.querySelectorAll('button')].find(b => /Execute/.test(b.innerText))
-      if (!btn) return 'no button'; btn.click(); return 'clicked' })""" + f"({json.dumps(ref[0])})")
+    typed = dt.eval(TYPE_AND_EXECUTE + f"({json.dumps(ref[0])})")
     print("typed:", typed)
     time.sleep(10)
     shot("21-robo-solved")
@@ -273,6 +314,30 @@ def ui_nodes():
     return list(ET.fromstring(adb(S, "shell", "cat", "/sdcard/ui.xml")).iter("node"))
 
 
+def library_theorem_refused(dt, iid, gid, world, level):
+    """A core theorem no game allows (`Nat.le_refl`) is refused by the game server's inventory
+    check, which only applies to constants that are theorems in the environment."""
+    r = dt.eval(f"__t.check('{iid}', '{gid}', '{world}', {level}, ['have := @Nat.le_refl'])")
+    return any("'Nat.le_refl'" in d and ("not available" in d or "not unlocked" in d or "disabled" in d)
+               for d in r.get("diagnostics") or [])
+
+
+def records_of_new(new, label):
+    """Every bundle record names a bundle of NEW with the same SHA-256."""
+    new_idx = apk_index(new)
+    names = sh(f"ls {LIB}/.bundles").split()
+    records = {n[:-len(".json")]: json.loads(sh(f"cat {LIB}/.bundles/{n}"))["sha256"]
+               for n in names if n.endswith(".json")}
+    stale = sorted(b for b, sha in records.items() if new_idx.get(b) != sha)
+    expect(not stale, f"every bundle record is a bundle of NEW ({label}; stale: {stale})")
+
+
+def apk_index(apk):
+    """bundle file -> SHA-256, from the APK's content index"""
+    with zipfile.ZipFile(apk) as z:
+        return {b["file"]: b["sha256"] for b in json.loads(z.read("assets/content/index.json"))["bundles"]}
+
+
 def consistent(label):
     """Every file under lib/ belongs to exactly one installed bundle record, and vice versa."""
     names = sh(f"ls {LIB}/.bundles").split()
@@ -295,14 +360,17 @@ def t_upgrade_interrupted(old, new):
         f"ls {LIB}/.bundles/; kill -9 $(pidof {PKG})"], stdout=subprocess.PIPE, text=True)
     start(dt, ROBO)
     out, _ = watcher.communicate(timeout=600)
-    expect(any(f.endswith(".journal") for f in out.split()), "killed while a journal existed")
-    robo_sha_old = json.loads(sh(f"cat {LIB}/.bundles/games__hhu-adam__robo.tar.zst.json"))["sha256"]
+    journals = [f[:-len(".journal")] for f in out.split() if f.endswith(".journal")]
+    expect(bool(journals), "killed while a journal existed")
+    old_idx, new_idx = apk_index(old), apk_index(new)
+    for b in journals:
+        print(f"interrupted: {b}:", "unchanged in NEW" if new_idx.get(b) == old_idx.get(b) else
+              "changed in NEW" if b in new_idx else "not in NEW")
     print(adb(S, "install", "-r", new).strip())
     dt = api(launch())
     names = sh(f"ls {LIB}/.bundles").split()
     expect(not any(n.endswith(".journal") for n in names), "recovery removed the journal")
-    robo_sha_new = json.loads(sh(f"cat {LIB}/.bundles/games__hhu-adam__robo.tar.zst.json"))["sha256"]
-    expect(robo_sha_new != robo_sha_old, "the changed Robo bundle was replaced")
+    records_of_new(new, "after upgrade")
     consistent("after upgrade")
     st, iid = start(dt, ROBO)
     phases, j = poll_phases(dt, iid)
@@ -445,6 +513,194 @@ def t_recreate():
         set_hooks(None)
 
 
+def t_all_games():
+    dt = api(launch(clear=True))
+    lib_state("after first launch (eager bundles)")
+    for gid in installed_games():
+        print(f"== {gid}")
+        world, level = first_level(gid)
+        ref = reference(gid, world, level)
+        st, iid = start(dt, gid)
+        phases, j = poll_phases(dt, iid)
+        print("phases:", phases)
+        expect(st == 201 and j is not None and j["status"] == "running", f"{gid}: Lean starts")
+        r = dt.eval(f"__t.check('{iid}', '{gid}', '{world}', {level}, {json.dumps(ref)})")
+        print(f"{world} {level} reference {ref}: {r}")
+        expect(bool(ref) and r["completed"], f"{gid}: {world} {level} reference solution completes")
+        w = dt.eval(f"__t.check('{iid}', '{gid}', '{world}', {level}, ['exact foo'])")
+        expect(not w["completed"] and bool(w["diagnostics"]), f"{gid}: a wrong proof reports an error")
+        expect(library_theorem_refused(dt, iid, gid, world, level),
+               f"{gid}: a library theorem the level does not allow is refused")
+        tile = json.loads(sh(f"cat {LIB}/games/{gid}/.lake/gamedata/game.json")).get("tile") or {}
+        texts = {}
+        for lang in ["en"] + sorted(set(tile.get("languages") or []) - {"en"}):
+            dt, texts[lang] = page_text(dt, f"/g/{gid}", lang)
+            shot(f"30-{gid.replace('/', '_')}-{lang}")
+            print(f"[{lang}]", texts[lang][:140].replace("\n", " | "))
+            expect(len(texts[lang]) > 50 and "[Game]" not in texts[lang], f"{gid}: page renders ({lang})")
+            if lang != "en":
+                expect(texts[lang] != texts["en"], f"{gid}: page translated ({lang})")
+        dt = api(DevTools(S))
+    lib_state("after all games")
+    consistent("after all games")
+    print(sh(f"du -sm {LIB}"))
+
+
+WORLD_MAP = r"""(() => {
+  const svg = [...document.querySelectorAll('svg')].find(s => s.querySelector('foreignObject'))
+  if (!svg) return null
+  const vb = svg.viewBox.baseVal
+  const worlds = [...svg.children].filter(c => c.tagName === 'g').map(g => {
+    const c = g.querySelector('circle'), l = g.querySelector('foreignObject')
+    return {x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), r: +c.getAttribute('r'),
+            circles: [...g.querySelectorAll('circle')].map(e => [+e.getAttribute('cx'), +e.getAttribute('cy')]),
+            label: [+l.getAttribute('x'), +l.getAttribute('y')], title: l.textContent.trim()}
+  })
+  const box = svg.getBoundingClientRect()
+  return {vb: [vb.x, vb.y, vb.width, vb.height], worlds,
+          visible: box.width > 0 && box.height > 0 && (!svg.checkVisibility || svg.checkVisibility()),
+          lines: [...svg.children].filter(c => c.tagName === 'line').length,
+          links: [...svg.querySelectorAll('a')].map(a => a.getAttribute('href'))}
+})()"""
+
+CLICK_LINK = r"""((href) => {
+  const a = [...document.querySelectorAll('svg a')].find(a => a.getAttribute('href') === href)
+  if (!a) return 'no link'
+  a.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, button: 0}))
+  return 'clicked' })"""
+
+CLICK_START = r"""(() => {
+  const b = [...document.querySelectorAll('button, a')].find(e => (e.textContent || '').trim() === 'Start')
+  if (!b) return null
+  const href = b.getAttribute('href')
+  b.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, button: 0}))
+  return href || 'button' })()"""
+
+
+def t_world_map():
+    """Every game's world map, as a new player sees it (clear data: no progress). The game's
+    introduction covers the map on a phone; its Start button shows the map. The map has one world
+    per world of the game and one line per edge, laid out top-down with every world and level
+    inside the drawing, worlds at least 200 units apart (dagre's and klay's spacing). Level 1 of
+    the first world opens the world's introduction (unread), whose Start button opens level 1."""
+    dt = api(launch(clear=True))
+    for gid in installed_games():
+        print(f"== {gid}")
+        graph = json.loads(sh(f"cat {LIB}/games/{gid}/.lake/gamedata/game.json"))["worlds"]
+        ids = list(graph["nodes"])
+        tag = gid.replace('/', '_')
+        dt.eval(f"localStorage.setItem('i18nextLng','en'); location.href='/g/{gid}'; true")
+        time.sleep(7)
+        dt = api(DevTools(S))
+        print("game intro start:", dt.eval(CLICK_START))
+        time.sleep(2)
+        m = dt.eval(WORLD_MAP)
+        shot(f"40-{tag}-map")
+        expect(m is not None and m["visible"], f"{gid}: world map shown after the introduction")
+        if m is None:
+            continue
+        pos = dict(zip(ids, m["worlds"]))
+        print(f"{len(m['worlds'])} worlds, {m['lines']} lines, viewBox {[round(v) for v in m['vb']]}:",
+              {w: (round(p["x"]), round(p["y"])) for w, p in pos.items()})
+        expect(len(m["worlds"]) == len(ids) and m["lines"] == len(graph["edges"]),
+               f"{gid}: {len(ids)} worlds and {len(graph['edges'])} paths drawn")
+        expect(all(pos[t]["y"] > pos[s]["y"] for s, t in graph["edges"]),
+               f"{gid}: every world below the worlds it depends on")
+        x0, y0, w, h = m["vb"]
+        inside = all(x0 <= x <= x0 + w and y0 <= y <= y0 + h
+                     for p in m["worlds"] for x, y in p["circles"])
+        expect(inside, f"{gid}: every world and level inside the drawing")
+        d = min((((a["x"] - b["x"]) ** 2 + (a["y"] - b["y"]) ** 2) ** 0.5
+                 for i, a in enumerate(m["worlds"]) for b in m["worlds"][i + 1:]), default=1e9)
+        print(f"closest worlds {d:.0f} apart")
+        expect(d >= 200, f"{gid}: worlds at least 200 apart")
+        world = first_level(gid)[0]
+        intro = f"/g/{gid}/{world}".lower()
+        expect(intro in m["links"], f"{gid}: level 1 of {world} links to the world's introduction")
+        print("click:", dt.eval(CLICK_LINK + f"({json.dumps(intro)})"))
+        time.sleep(4)
+        dt = api(DevTools(S))
+        path = dt.eval("location.pathname")
+        shot(f"41-{tag}-intro")
+        expect(path == intro, f"{gid}: the map opens the introduction of {world} ({path})")
+        start = dt.eval(CLICK_START)
+        print("world intro start:", start)
+        time.sleep(6)
+        dt = api(DevTools(S))
+        path = dt.eval("location.pathname")
+        has_input = dt.eval("!!document.querySelector('input[type=text], textarea, [contenteditable=true]')")
+        shot(f"42-{tag}-level")
+        expect(start == intro + "/1" and path == intro + "/1" and has_input,
+               f"{gid}: its Start button opens level 1 ({path})")
+
+
+def t_solve(gid):
+    """Solves the first level of GID by typing its reference solution into the game UI (no data
+    cleared): progress in GID, e.g. for save_roundtrip_test.py."""
+    dt = api(launch())
+    world, level = first_level(gid)
+    ref = reference(gid, world, level)
+    st, iid = start(dt, gid)
+    poll_phases(dt, iid)
+    dt.eval(f"localStorage.setItem('i18nextLng','en'); location.href='/g/{gid}/{world.lower()}/{level}'; true")
+    time.sleep(8)
+    dt = DevTools(S)
+    for step in ref:
+        print("typed:", step, dt.eval(TYPE_AND_EXECUTE + f"({json.dumps(step)})"))
+        time.sleep(6)
+    shot(f"31-{gid.replace('/', '_')}-solved")
+    expect("Level completed" in (dt.eval("document.body.innerText") or ""),
+           f"{gid}: {world} {level} solved through the UI")
+    progress = dt.eval("localStorage.getItem('game_progress')") or ""
+    expect(gid.split("/")[1] in progress.lower(), f"{gid}: progress saved")
+
+
+def t_upgrade_full(old, new):
+    adb(S, "uninstall", PKG, check=False)
+    print(adb(S, "install", old).strip())
+    launch()
+    r = subprocess.run([sys.executable, "ui_test.py"], capture_output=True, text=True)
+    print("ui_test (old):", [l for l in r.stdout.splitlines() if l.startswith("after rfl")][:1])
+    dt = api(DevTools(S))
+    for gid in [NNG, ROBO]:
+        st, iid = start(dt, gid)
+        phases, j = poll_phases(dt, iid)
+        expect(j is not None and j["status"] == "running", f"old: {gid} installed and running")
+    before = dt.eval("localStorage.getItem('game_progress')")
+    old_records = set(sh(f"ls {LIB}/.bundles").split())
+    consistent("old, NNG and Robo installed")
+    lib_state("old")
+    print(adb(S, "install", "-r", new).strip())
+    dt = api(launch())
+    after = dt.eval("localStorage.getItem('game_progress')")
+    expect(bool(before) and json.loads(after or "null") == json.loads(before), "progress preserved")
+    new_records = set(sh(f"ls {LIB}/.bundles").split())
+    print("records kept from old:", sorted(old_records & new_records))
+    records_of_new(new, "after upgrade")
+    consistent("after upgrade")
+    lib_state("after upgrade")
+    st, iid = start(dt, NNG)
+    r = dt.eval(f"__t.check('{iid}', '{NNG}', 'Tutorial', 1, ['rfl'])")
+    expect(r["completed"], "NNG works after the upgrade")
+    st, iid = start(dt, ROBO)
+    phases, j = poll_phases(dt, iid)
+    print("Robo phases after upgrade:", phases)
+    r = dt.eval(f"__t.check('{iid}', '{ROBO}', 'Logo', 1, {json.dumps(robo_reference(*ROBO_L1))})")
+    expect(r["completed"], "Robo works after the upgrade")
+    expect(library_theorem_refused(dt, iid, ROBO, "Logo", 1),
+           "Robo refuses a library theorem the level does not allow after the upgrade")
+    consistent("after Robo")
+    for gid in installed_games():
+        if gid in (NNG, ROBO):
+            continue
+        world, level = first_level(gid)
+        st, iid = start(dt, gid)
+        phases, j = poll_phases(dt, iid)
+        r = dt.eval(f"__t.check('{iid}', '{gid}', '{world}', {level}, {json.dumps(reference(gid, world, level))})")
+        expect(r["completed"], f"{gid} works after the upgrade")
+    consistent("after all games")
+
+
 def t_storage():
     dt = api(launch(clear=True))
     free = int(sh("df -k /data | tail -1").split()[3]) * 1024
@@ -495,6 +751,7 @@ if __name__ == "__main__":
     {"fresh": t_fresh, "robo": t_robo, "switch": t_switch, "concurrent": t_concurrent,
      "interrupt": t_interrupt, "storage": t_storage, "record-kill": t_record_kill,
      "rollback-kill": t_rollback_kill, "recreate": t_recreate,
-     "upgrade-interrupted": t_upgrade_interrupted}[sys.argv[1]](*sys.argv[2:])
+     "upgrade-interrupted": t_upgrade_interrupted, "all-games": t_all_games,
+     "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map}[sys.argv[1]](*sys.argv[2:])
     print("FAILED:" if failed else "all expectations met", failed if failed else "")
     sys.exit(1 if failed else 0)

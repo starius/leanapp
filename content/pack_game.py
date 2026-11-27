@@ -3,7 +3,7 @@
 
 Collects exactly what the Lean engine reads for this game:
   * the import closure of `Game` + `GameServer` (every module's .olean, .olean.server,
-    .olean.private, .ir, .ir.sig; library packages get stub .olean.private files, see
+    .olean.private, .ir, .ir.sig; the private parts of library packages are slimmed, see
     slim_oleans.lean), grouped by package and revision so identical
     dependencies can be shared between games,
   * the game's level sources, `.lake/gamedata` and `.i18n/*/Game.json`,
@@ -12,7 +12,9 @@ Collects exactly what the Lean engine reads for this game:
 
   pack_game.py --game DIR --owner OWNER --repo REPO --out OUT_DIR
 
-Requires the game to be built (`lake build`) with its toolchain available via elan.
+Requires the game to be built (`lake build`) with its toolchain available via elan. OUT_DIR
+is shared by the games of a release and must be new for it: files already in OUT_DIR/tree are
+not copied again.
 Writes OUT_DIR/tree/... (unpacked), OUT_DIR/games.json (merged catalog entries) and
 OUT_DIR/closures/<owner>__<repo>.json (the library files the game uses, per package, which
 make_bundles.py uses to split shared packages by the games that need each file).
@@ -80,11 +82,8 @@ def main():
             if (root / (rel + ".olean")).exists():
                 for ext in ARTIFACT_EXTS:
                     f = root / (rel + ext)
-                    is_module = (root / (rel + ".olean.server")).exists()
-                    if key != "game" and (f.exists() or (ext == ".olean.private" and is_module)):
+                    if key != "game" and f.exists():
                         closure.setdefault(key, []).append(rel + ext)
-                    if ext == ".olean.private" and key != "game":
-                        continue  # library packages: stubs are written by slim_oleans below
                     if f.exists():
                         d = dest_for(key) / (rel + ext)
                         if not d.exists():
@@ -97,9 +96,9 @@ def main():
         else:
             sys.exit(f"module {m} not found in any package")
     lean_path = [str(dest_for(k).relative_to(tree)) for k, _ in roots if k in used]
-    # library packages (not the game itself): replace the private parts of `module` files
-    # (1.3 GB for core) by stubs aliasing the server parts; a reduced environment that must be
-    # validated per game with tools/diff_check.py
+    # library packages (not the game itself): slim the private parts of `module` files (1.4 GB
+    # for core) to declarations without proofs plus the entries elaboration reads; a reduced
+    # environment that is validated per game (content/check_env.lean, tools/diff_check.py)
     run(["lake", "env", "lean", "--run", str(SLIM)] +
         [str(dest_for(k)) for k, _ in roots if k in used and k != "game"], game)
 
@@ -115,8 +114,9 @@ def main():
         d.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(f, d)
     if (game / ".i18n" / "config.json").exists():
+        (gdir / ".i18n").mkdir(exist_ok=True)  # also for a game without translations
         shutil.copy2(game / ".i18n" / "config.json", gdir / ".i18n" / "config.json")
-    for lic in ["LICENSE", "LICENSE.md", "README.md"]:
+    for lic in ["LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING", "README.md"]:
         if (game / lic).exists():
             shutil.copy2(game / lic, gdir / lic)
 

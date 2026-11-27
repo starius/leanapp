@@ -1,0 +1,75 @@
+# Licenses
+
+This repository, the app's own code, is under the MIT License ([LICENSE](LICENSE)). The APK
+also contains the parts below, each under its own license.
+
+Each release is published with two companion files:
+- `lean-offline-VERSION-source.tar.xz`, the source of every part at the revision that was
+  built, with its license files (listed in its `SOURCES.md`);
+- `lean-offline-VERSION-notices.txt`, this file followed by the license texts of every part.
+
+[BUILDING.md](BUILDING.md) describes how to rebuild the APK from them.
+
+| Part | In the APK | License |
+|---|---|---|
+| This app | `classes.dex`, `assets/web/bridge.js` | MIT |
+| lean4game client | `assets/client` | GPL-3.0 |
+| npm packages bundled into the client | `assets/client` | their own, mostly MIT (in the source archive under `client/npm`) |
+| GameServer (lean4game's Lean package) | compiled into every game's bundles | GPL-3.0 |
+| Set Theory Game (STG4) | its game bundle | GPL-3.0 |
+| Natural Number Game, Robo; Mathlib, Batteries, Aesop, Qq, ProofWidgets, Plausible, LeanSearchClient, importGraph, i18n, CSLib | bundles | Apache-2.0 |
+| A Lean Intro to Logic, Reintroduction to Proofs, Knights and Knaves, Linear Algebra Game, Number Theory Game, Introduction to Program Verification, Hilbert Geometry Game, Vector Calculus in Lean; Cli | bundles | MIT |
+| Lean 4 (engine and core library) | `lib/arm64-v8a/liblean*.so`, `libInit_shared.so`, bundles | Apache-2.0 |
+| libuv | `libleanshared.so` | MIT |
+| OpenSSL | `libleanshared.so` | Apache-2.0 |
+| CaDiCaL | `libleanshared.so` | MIT |
+| GMP | `libleanshared.so`, linked statically | LGPL-3.0 (GMP is dual-licensed under LGPLv3 or GPLv2; used here under LGPLv3) |
+| LLVM libc++ (Android NDK) | `libc++_shared.so` | Apache-2.0 with LLVM Exceptions |
+| zstd-jni, with Zstandard | `libzstd-jni-1.5.7-6.so`, `classes.dex` | BSD-2-Clause; Zstandard BSD-3-Clause |
+| AndroidX (webkit, core, annotation, lifecycle, versionedparcelable), Kotlin standard library | `classes.dex` | Apache-2.0 |
+
+## The GPL-3.0 parts and what the app changes
+
+- **The lean4game client** is built from its source with `client/world-layout-dagre.patch`
+  (`client/build-client.sh`). The patch has the world map laid out by dagre (MIT) instead of
+  klay. Upstream lean4game uses klay, whose klayjs is under EPL-1.0, which is not compatible
+  with GPL-3.0.
+
+  The app serves the client from the APK and loads
+  `android/app/src/main/assets/web/bridge.js` into its page (`MainActivity.kt`), which
+  connects it to the Lean server on the device instead of a remote one. The client, with the
+  patch and `bridge.js`, is distributed under GPL-3.0.
+- **GameServer and STG4** are compiled unmodified by Lake. As in every library package,
+  `content/slim_oleans.lean` replaces the theorem proofs in the private part of their compiled
+  modules (`.olean.private`) with `sorryAx`.
+- **Corresponding source.** The corresponding source of these parts is in the source archive:
+  - their sources at the built revisions;
+  - the npm packages bundled into the client;
+  - this repository's scripts that build, change and package them (`content/`, `engine/`,
+    `scripts/`, `android/`, `client/`).
+
+  This repository's MIT license is compatible with GPL-3.0.
+
+## GMP (LGPL-3.0)
+
+GMP 6.3.0 is linked statically into the engine library `libleanshared.so`, together with Lean,
+libuv, OpenSSL and CaDiCaL. You may:
+- modify the engine for your own use;
+- relink it with a modified GMP;
+- reverse engineer it to debug such modifications.
+
+The source archive contains GMP's release tarball and the complete source of the rest of the
+engine, with the scripts and patches that build it. [BUILDING.md](BUILDING.md) describes how to
+rebuild the engine with another GMP and install the result.
+
+## Installing a modified version
+
+Android installs an APK signed with any key. A version signed with a different key cannot
+update the installed app: uninstall it first. Uninstalling deletes the app's data, so before
+that download each game's progress from the game's menu, and upload it again afterwards.
+
+## What the reduced libraries mean for checking
+
+To save space, the library modules installed on the device keep every declaration but not the
+proofs of library theorems. A proof checked in the app relies on those theorems as stated: the
+app checks your proof as the game server does, but it cannot be used to audit the libraries.

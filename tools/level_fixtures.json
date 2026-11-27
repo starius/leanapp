@@ -1,0 +1,255 @@
+{
+ "comment": "Solutions for the levels whose upstream reference solution does not complete on the stock game server (for a player who completed the levels before), written with only the tactics and theorems the level allows and checked on stock. diff_check.py uses them as the level's `ref` (and `hovers`, `half`) and still compares the upstream reference as `ref-upstream`. They show that the level can be solved; `why` says what is wrong with the upstream reference. Each game's entry names its commit and each level's statement (name and hash of the `Statement` text); diff_check.py fails on a mismatch.",
+ "games": {
+  "jadabouhawili/knightsandknaves-lean4game": {
+   "commit": "5a6dd29c71eade66256db010eedadc74d98c31bf",
+   "levels": {
+    "DSL_Knights_Knaves/10": {
+     "statementName": "[anonymous]",
+     "statement_sha256": "5ab773ba1b39d3a07b6d299fe3f14c936fb35a269de3db8e5132d5b425a1c6d2",
+     "why": "The reference uses `not_false`, which the next level introduces (\"You have not unlocked the theorem/definition 'not_false' yet!\"). `fun f => f` proves `¬False` as well.",
+     "steps": [
+      "knight_or_knave B",
+      "have all := knight_said stB h",
+      "cases all ; assumption",
+      "contradiction",
+      "knight_interp at h",
+      "simp [h] at stA",
+      "have := said_knave stA (fun f => f)",
+      "assumption"
+     ]
+    },
+    "DSL_Knights_Knaves/4": {
+     "statementName": "[anonymous]",
+     "statement_sha256": "5e4bae034b651114fda9a0c3e1d259813b60e342380061811ff169bc71a89a44",
+     "why": "The reference writes `isKnave A or isKnave B`: the v4.36 game server takes the word `or` for a tactic name (\"The tactic 'or' is not available in this game!\"), so a player writing `or` gets this error too. `∨` works.",
+     "steps": [
+      "have AKnight : A.isKnight",
+      "knave_interp",
+      "intro AKnave",
+      "have orexp: isKnave A ∨ isKnave B",
+      "left",
+      "assumption",
+      "have AKnight := said_knight stA orexp",
+      "contradiction",
+      "have orexp := knight_said stA AKnight",
+      "knight_interp at orexp",
+      "simp [AKnight] at orexp",
+      "knave_interp at orexp",
+      "constructor",
+      "assumption ; assumption"
+     ]
+    },
+    "KnightsAndKnaves2/8": {
+     "statementName": "[anonymous]",
+     "statement_sha256": "97ca1caceef5c579cfae4db7be8bb2904585be8e25e167e6105d275b0290fab5",
+     "why": "The reference contains `#check` lines, one of them naming `iff_true`, which the level does not allow (\"The theorem/definition 'iff_true' is not available in this game!\"). Without the `#check` lines the proof is the same.",
+     "steps": [
+      "have hC : C",
+      "by_contra nC",
+      "rw [iff_true_right nC] at stB",
+      "rw [eq_true nC] at stA",
+      "rw [true_implies (¬B)] at stA",
+      "rw [stB] at stA",
+      "exact not_iff_self stA.symm",
+      "rw [eq_true hC] at stA",
+      "rw [not_true] at stA",
+      "rw [false_implies] at stA",
+      "rw [iff_true_right True.intro] at stA",
+      "simp [hC] at stB",
+      "rw [iff_not_comm] at stB",
+      "have nB := stB.mp stA",
+      "exact ⟨stA,nB,hC⟩"
+     ]
+    },
+    "SetTheory_Knights_Knaves/10": {
+     "statementName": "[anonymous]",
+     "statement_sha256": "9cb5553010bbb167b90fda2c7b37e8f682c4e99f24865852459a86485a1026f5",
+     "why": "The reference uses `rcases`, which the level does not allow; `cases ... with` does the same.",
+     "steps": [
+      "knight_interp",
+      "intro AKnight",
+      "have allKNight := stA.mp AKnight",
+      "have : B ∈ Knight",
+      "rw [allKNight] ; simp",
+      "have oneKnave := stB.mp this",
+      "cases oneKnave with\n| inl h =>\n  have : A ∈ Knave\n  rw [h] ; simp ; exact disjoint AKnight this\n| inr h =>\n  have : B ∈ Knave\n  rw [h] ; simp ; contradiction"
+     ]
+    },
+    "SetTheory_Knights_Knaves/4": {
+     "statementName": "[anonymous]",
+     "statement_sha256": "9271e33bad95993a7074e68ebffbe40ae2f3e55cca8ce0151216462c8463df45",
+     "why": "As DSL_Knights_Knaves/4: `or` is taken for a tactic name; `∨` works.",
+     "steps": [
+      "have AKnight : A ∈ Knight",
+      "knave_interp",
+      "intro AKnave",
+      "have orexp: A ∈ Knave ∨ B ∈ Knave",
+      "left",
+      "assumption",
+      "have AKnight := stA.mpr orexp",
+      "contradiction",
+      "have orexp := stA.mp AKnight",
+      "knight_interp at orexp",
+      "simp [AKnight] at orexp",
+      "knave_interp at orexp",
+      "constructor",
+      "assumption ; assumption"
+     ]
+    },
+    "SetTheory_Knights_Knaves/9": {
+     "statementName": "[anonymous]",
+     "statement_sha256": "1a26b9e0cfb61afa121078e5c0345dfb7b3c73405fa9b84081d055199711751b",
+     "why": "The reference uses `rcases`, which the level does not allow; `cases ... with` does the same.",
+     "steps": [
+      "cases h with\n| inl AKnight =>\n  have BKnave := stA.mp AKnight\n  knave_interp at stB\n  have diff := stB.mp BKnave\n  rw [not_iff] at diff\n  knight_interp at diff\n  have CKnave := diff.mp AKnight\n  knave_interp at CKnave\n  assumption\n| inr AKnave =>\n  knave_interp at stA\n  have BKnight := stA.mp AKnave\n  knight_interp at BKnight\n  have same := stB.mp BKnight\n  knave_interp at same\n  exact same.mp AKnave"
+     ]
+    }
+   }
+  },
+  "emilyriehl/reintroductiontoproofs": {
+   "commit": "b11457b36cf13222f85a78eaaae8b3bc13d5b52a",
+   "levels": {
+    "NaturalNumbersWorld/10": {
+     "statementName": "ReintroductionToProofs.Nat.succ_injective",
+     "statement_sha256": "d99e1d144ea065b7405573d6b4668c54ccb74be16fbf39ca32c4a2e70df55a69",
+     "why": "In the reference, `rw [pred_comp_succ]` does not change the goal with Lean v4.36 (unused-tactic warning, and the level is not completed). Without it the proof goes through.",
+     "steps": [
+      "apply Function.Injective.of_comp succ pred",
+      "intro x y p",
+      "exact p"
+     ]
+    }
+   }
+  },
+  "zrtmrh/linearalgebragame": {
+   "commit": "288bce87a2088c5b1920d835608813ce00a1d22e",
+   "levels": {
+    "InnerProductWorld/3": {
+     "statementName": "LinearAlgebraGame.sca_mul",
+     "statement_sha256": "c9e5e277e36ef92d2f7b08dfee5b9b62b55a3f25ee99dc34c4ebd6b6315147b3",
+     "why": "The reference rewrites with `InnerProductSpace_v.inner_smul_left` (the class field; the game offers the theorem `inner_smul_left`) and `inner_smul_right_v`, neither of which the game makes available (\"The theorem/definition '…' is not available in this game!\"). `inner_smul_left` and `inner_conj_symm` give the same.",
+     "steps": [
+      "have h1 := norm_nonneg a",
+      "have h2 := norm_nonneg_v v",
+      "have g1 := Left.mul_nonneg h1 h2",
+      "have g2 := norm_nonneg_v (a • v)",
+      "apply (sq_eq_sq₀ g2 g1).1",
+      "ring_nf",
+      "repeat rw[norm_sq_eq]",
+      "rw [LinearAlgebraGame.inner_smul_left]",
+      "rw [LinearAlgebraGame.inner_conj_symm v (a • v), LinearAlgebraGame.inner_smul_left]",
+      "have hc : (starRingEnd ℂ) (a * ⟪v,v⟫) = (starRingEnd ℂ) a * ⟪v,v⟫ := by\n  nth_rw 2 [LinearAlgebraGame.inner_conj_symm v v]\n  simp",
+      "rw [hc]",
+      "rw[← mul_assoc]",
+      "rw[mul_conj]",
+      "rw[normSq_eq_norm_sq]",
+      "exact re_ofReal_mul (‖a‖ ^ 2) ⟪v,v⟫"
+     ]
+    },
+    "InnerProductWorld/5": {
+     "statementName": "LinearAlgebraGame.pythagorean",
+     "statement_sha256": "917867bbb4a85f4f0639b816c9606cbad7e33a5dd42e48e88286054ddeb60a72",
+     "why": "The reference uses `inner_add_right_v`, which the game does not make available; `inner_conj_symm` and `inner_add_left` give the same.",
+     "steps": [
+      "repeat rw[norm_sq_eq]",
+      "rw[LinearAlgebraGame.inner_add_left u v (u + v)]",
+      "rw [LinearAlgebraGame.inner_conj_symm u (u + v), LinearAlgebraGame.inner_add_left u v u]",
+      "rw [LinearAlgebraGame.inner_conj_symm v (u + v), LinearAlgebraGame.inner_add_left u v v]",
+      "rw[LinearAlgebraGame.inner_conj_symm v u]",
+      "unfold orthogonal at h",
+      "rw[h]",
+      "simp"
+     ]
+    },
+    "InnerProductWorld/6": {
+     "statementName": "LinearAlgebraGame.ortho_decom",
+     "statement_sha256": "3acf2675b9aea3ff16be7c65e11981f519a794bff659c16cd6129a476a0c2b77",
+     "why": "The reference uses `InnerProductSpace_v.inner_smul_left` (not available; `inner_smul_left` is) and ends with `grind` (marked TODO upstream), which the level does not allow; `simp` closes that goal.",
+     "steps": [
+      "unfold orthogonal",
+      "rw[inner_minus_left, LinearAlgebraGame.inner_smul_left]",
+      "unfold norm_v",
+      "norm_cast",
+      "rw[sq_sqrt (LinearAlgebraGame.inner_self_nonneg v), ← inner_self_real]",
+      "ring_nf",
+      "rw[mul_assoc]",
+      "suffices h_nonzero : ⟪v, v⟫ ≠ 0",
+      "· field_simp [h_nonzero]\n  simp",
+      "intro contr",
+      "apply h",
+      "exact (LinearAlgebraGame.inner_self_eq_zero v).1 contr"
+     ]
+    },
+    "InnerProductWorld/7": {
+     "statementName": "LinearAlgebraGame.Cauchy_Schwarz",
+     "statement_sha256": "84ff13ee9240d46513b4b79354ad18d715a0e04ed0c0be01459fd027ce4ab515",
+     "why": "The reference uses `left_smul_ortho` and `ortho_swap`, which the game does not make available; that step is proved with `inner_smul_left` and `inner_conj_symm`.",
+     "steps": [
+      "by_cases v_zero : v = 0",
+      "case pos =>\n  rw[v_zero]\n  rw [inner_zero_right_v]\n  have h := norm_zero_v (0:V)\n  simp at h\n  rw[h]\n  simp",
+      "case neg =>\n  let c := ⟪u,v⟫ / (‖v‖^2)\n  let w := u - c • v\n  have h3 : u = c • v + w := by simp [w]\n  have h4 : orthogonal w v := ortho_decom u v v_zero\n  have h5 : orthogonal (c • v) w := by\n    unfold orthogonal at h4 ⊢\n    rw [LinearAlgebraGame.inner_smul_left, LinearAlgebraGame.inner_conj_symm v w, h4]\n    simp\n  have g3 : 0 ≤ ‖u‖ * ‖v‖ := mul_nonneg (norm_nonneg_v u) (norm_nonneg_v v)\n  have u_norm_sq : ‖u‖^2 = ‖c • v‖^2 + ‖w‖^2 := norm_sq_decomposition u v w c h3 h5\n  have v_norm_zero : ‖v‖ ≠ 0 := norm_nonzero_of_nonzero v v_zero\n  have v_pos : 0 < ‖v‖ := norm_pos_of_nonzero v v_zero\n  have kt : ‖c • v‖^2 = ‖⟪u,v⟫‖^2/‖v‖^2 := norm_sq_scaled_eq u v c v_pos rfl\n  have cv_le_u : ‖c • v‖^2 ≤ ‖u‖^2 := scaled_norm_le_original u v w c u_norm_sq\n  rw [kt] at cv_le_u\n  have h_mul := mul_le_mul_of_nonneg_right cv_le_u (sq_nonneg ‖v‖)\n  simp [div_mul_cancel, v_norm_zero] at h_mul\n  have sq_ineq : ‖⟪u,v⟫‖^2 ≤ ‖u‖^2 * ‖v‖^2 := h_mul\n  have ts : ‖u‖^2 * ‖v‖^2 = (‖u‖ * ‖v‖)^2 := by (ring)\n  rw [ts] at sq_ineq\n  exact LinearAlgebraGame.le_of_sq_le_sq sq_ineq g3"
+     ]
+    },
+    "LinearIndependenceSpanWorld/7": {
+     "statementName": "LinearAlgebraGame.linear_combination_unique",
+     "statement_sha256": "75e9e536151cbbaf34b64064ab97f9758cb77d164d57fba9c01371b78eec5db6",
+     "why": "In the reference, `union_subset` also resolves to `Finset.union_subset`, which is not available (\"The theorem/definition 'Finset.union_subset' is not available in this game!\"); `Set.union_subset` is the one meant.",
+     "steps": [
+      "funext x",
+      "by_cases h : x ∈ (s ∪ t)",
+      "unfold linear_independent_v at hS",
+      "specialize hS (s ∪ t) (f - g)",
+      "rw[coe_union] at hS",
+      "specialize hS (Set.union_subset hs ht)",
+      "have lemmaSumDiffEqZero := sum_diff_eq_zero_of_equal_combinations K V s t f g hf0 hg0 heq",
+      "specialize hS lemmaSumDiffEqZero",
+      "specialize hS x h",
+      "exact sub_eq_zero.1 hS",
+      "rw[Finset.notMem_union] at h",
+      "cases' h with hxs hxt",
+      "rw[hf0 x hxs, hg0 x hxt]"
+     ]
+    },
+    "LinearIndependenceSpanWorld/9": {
+     "statementName": "LinearAlgebraGame.remove_redundant_span",
+     "statement_sha256": "c053a918df725535ffa8e068ce059717154a1b12e690efc3f3016339add4092f",
+     "why": "In the reference, `subset_insert` also resolves to `Finset.subset_insert`, which is not available; `Set.subset_insert` is the one meant.",
+     "steps": [
+      "apply eq_of_subset_of_subset",
+      "intro x hx",
+      "unfold span at *",
+      "unfold is_linear_combination at *",
+      "simp at *",
+      "obtain ⟨sw, hsw, fw, hfw⟩ := hcomb",
+      "obtain ⟨sx, hsx, fx, hfx⟩ := hx",
+      "by_cases hw : w ∈ sx",
+      "use sw ∪ (sx \\ {w})",
+      "constructor",
+      "rw[coe_union]",
+      "apply Set.union_subset hsw",
+      "simp",
+      "exact subset_trans hsx (Set.subset_insert w S)",
+      "have set_eq : sw ∪ (sx \\ {w}) = (sw ∪ sx) \\ {w} := union_diff_singleton_eq S sw sx w hsw",
+      "let fx' := fun v => (ite (v ∈ sx) (fx v) 0)",
+      "have hfx' : fx' = (fun v => (ite (v ∈ sx) (fx v) 0)) := rfl",
+      "have fx'_sum : x - (fx w • w) = (sw ∪ (sx \\ {w})).sum (fun v => fx' v • v) :=\n  LinearAlgebraGame.fx_sum_equality K V x w sw sx fx fx' hw hfx hfx' set_eq",
+      "let fw' := fun v => ite (v ∈ sw) (fx w * fw v) 0",
+      "have hfw' : fw' = (fun v => ite (v ∈ sw) (fx w * fw v) 0) := rfl",
+      "have fw'_sum : fx w • w = (sw ∪ (sx \\ {w})).sum (fun v => fw' v • v) :=\n  LinearAlgebraGame.fw_sum_equality K V w sw sx fx fw fw' hfw hfw'",
+      "use fun v => fx' v + fw' v",
+      "simp only [add_smul]",
+      "rw[sum_add_distrib, fx'_sum.symm, fw'_sum.symm]",
+      "simp",
+      "use sx",
+      "constructor",
+      "exact Set.subset_diff_singleton hsx hw",
+      "use fx",
+      "apply span_mono",
+      "exact Set.diff_subset"
+     ]
+    }
+   }
+  }
+ }
+}

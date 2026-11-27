@@ -84,6 +84,8 @@ def main():
             sys.exit(f"{unit}: {len(missing)} files of game closures are missing, e.g. {missing[0]}")
         for ids, files in sorted(by_set.items(), key=lambda kv: sorted(kv[0])):
             tag = "all" if ids == all_ids else "+".join(sorted(i.replace("/", "_") for i in ids))
+            if len(tag) > 80:  # file names are limited to 255 bytes
+                tag = f"{len(ids)}games-" + hashlib.sha256(" ".join(sorted(ids)).encode()).hexdigest()[:12]
             name = unit.replace("/", "__").replace("@", "_") + f"__{tag}.tar.zst"
             entry = bundle(tree, assets, name, files, a.level, h)
             entry.update({"unit": unit, "games": sorted(ids), "eager": ids == all_ids})

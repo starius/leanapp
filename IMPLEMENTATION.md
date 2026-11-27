@@ -148,6 +148,11 @@ definition that is not exposed may behave differently. Each game is therefore ga
 `.ir` files stay: without them the compiler cannot compile code that inlines library
 functions (`Unknown constant _private...Array.mapMUnsafe.map`) and every check fails.
 
+(v0.4.0 replaced the stub. The server part exports library theorems and the definitions
+that are not exposed as axioms, and the game server checks its inventory only for
+theorems. So v0.2.0 to v0.3.0 let players use library theorems that a level does not
+allow. See "Library environment" in the v0.4.0 section.)
+
 Measured on the arm64 rig: APK 503 → 208 MB; installed 2.8 → 1.2 GB (839 MB library);
 first-launch unpacking 8 → 4 s; first check 2.2 → 1.6 s; file-backed memory of the
 proof worker 2 GB → 0.86 GB. Upgrading from v0.1.1 keeps progress and deletes the old
@@ -231,6 +236,356 @@ Gates:
 Sizes: APK 356 MB. Installed after first launch: about 1.4 GB with the APK; plus 613 MB
 once Robo is opened.
 
+## The Lean v4.36 game catalog (v0.4.0)
+
+v0.4.0 has eleven games with 879 levels: every lean4game game found on Lean v4.36 and
+the v4.36 game server whose levels can all be completed (Real Analysis is left out,
+below). They include seven of the eight games featured by the upstream server
+(`server/config.json` of lean4game), and the landing page lists them in that order.
+
+| Game | Source (pinned in `content/games.json`) | Levels | Languages |
+|---|---|---|---|
+| Natural Number Game (`leanprover-community/NNG4`) | main | 79 | de, en, fr, it, ko, pt-BR, ru, uk, zh |
+| Robo (`hhu-adam/Robo`) | branch `main-for-leangame3` | 157 | de, en, es, ru, zh |
+| Set Theory Game (`djvelleman/STG4`) | main | 51 | en, es, ru |
+| A Lean Intro to Logic (`Trequetrum/lean4game-logic`) | PR #28 | 88 | en |
+| Reintroduction to Proofs (`emilyriehl/ReintroductionToProofs`) | PR #51 | 158 | en |
+| Knights and Knaves (`JadAbouHawili/KnightsAndKnaves-Lean4Game`) | PR #16 | 59 | en |
+| Linear Algebra Game (`ZRTMRH/LinearAlgebraGame`) | PR #34 | 43 | en |
+| Number Theory Game (`k88-b/NumberTheoryGame`) | PR #10 | 64 | en, ru |
+| Introduction to Program Verification (`GitHubAvailable/ProgramVerificationGame`) | PR #1 | 48 | en, zh |
+| Hilbert Geometry Game (`mmasdeu/geometry`) | PR #3 | 36 | en |
+| Vector Calculus in Lean (`andrewpringle/LEAN-Server-Vector-Calculus-Game`) | main | 96 | en |
+
+- The lean4game maintainers ported the official server's games to v4.36 in pull requests
+  to each game. Seven of these were still open when pinned. `games.json` pins their head
+  commits, and `build_game.py` fetches a commit by its `ref` when no branch contains it.
+  The save identity stays the upstream `owner/repo`. Saves from the official server (still
+  Lean v4.35 versions of these games) or from the eventually merged versions may not line
+  up where levels changed.
+- Vector Calculus is a community game outside the official catalog. It uses GameServer
+  `d35ca713145f`, NNG `3869431d71e8`, and every other game `8d7bd73afb67`. All Mathlib games
+  share one Mathlib (`fc4f59e577fe`), so their libraries overlap in bundles.
+- Not included:
+  - Real Analysis, The Game (open PR #131), until its port is fixed upstream. In 25
+    levels the author's solution uses tactics or theorems the level does not allow. In 4
+    levels the intended `push_neg` is deprecated in this Mathlib: its warning keeps the
+    level from completing. L24Pset level 2 ("Open Balls are Open") has no `Statement`, on
+    the game's main branch too, so the server cannot build a check for it (HTTP 500).
+  - RiemannGame (a mock-up, not a playable game).
+  - GameSkeleton and the repositories that are unchanged copies of it (LeanGameTest,
+    lean-bit-manipulation-game).
+  - Games still on Lean v4.35 or older with no port.
+- In thirteen levels the upstream solution does not complete on the stock server, for a
+  player who completed the levels before, but the level can be solved with what it allows.
+  `tools/level_fixtures.json` has a solution checked on stock for each, with the reason:
+  - Knights and Knaves DSL_Knights_Knaves/4 and SetTheory_Knights_Knaves/4: the v4.36
+    game server takes the word `or` in a proof for a tactic name ("The tactic 'or' is not
+    available in this game!"), so writing `A or B` there fails; `A ∨ B` works.
+  - Knights and Knaves SetTheory_Knights_Knaves/9 and /10: the solution uses `rcases`,
+    which the level does not allow; `cases … with` works.
+  - Knights and Knaves KnightsAndKnaves2/8: the solution has `#check` lines, one naming
+    `iff_true`, which the level does not allow.
+  - Knights and Knaves DSL_Knights_Knaves/10: the solution uses `not_false`, which the
+    next level introduces; `fun f => f` proves `¬False` too.
+  - Reintroduction NaturalNumbersWorld/10: `rw [pred_comp_succ]` no longer changes the goal
+    on v4.36.
+  - Linear Algebra InnerProductWorld/3, /5, /6, /7: the solutions use theorems the game
+    does not make available (`inner_smul_right_v`, `inner_add_right_v`, `left_smul_ortho`,
+    `ortho_swap`, the class field `InnerProductSpace_v.inner_smul_left`), and /6 ends with
+    `grind`, marked TODO in the port. The level's `inner_smul_left` and `inner_conj_symm`
+    give the same steps.
+  - Linear Algebra LinearIndependenceSpanWorld/7 and /9: `union_subset` and
+    `subset_insert` also resolve to their `Finset` versions, which are not available;
+    `Set.union_subset` and `Set.subset_insert` work.
+
+### Library environment
+
+v0.2.0 to v0.3.0 used the server part of each library module as its private part (see
+v0.2.0). The server part exports library theorems, and definitions that are not exposed,
+as axioms, and it has no private declarations. With `import Mathlib`:
+
+| Constant kind | Stock | v0.2–v0.3 |
+|---|---|---|
+| theorem | 553,320 | 33,792 |
+| axiom | 12 | 463,914 |
+| definition | 225,619 | 144,638 |
+| total | 807,065 | 667,064 |
+
+The game server checks a name in a proof against the level's inventory only when the
+name is a theorem in the environment (`GameServer/Runner.lean`). So v0.2.0 to v0.3.0
+accepted library theorems a level does not allow, where the official server refuses
+them. Example: Robo with any Mathlib theorem not in the level's inventory. Saves made
+with those versions are kept, but a level completed there may have used such a
+theorem. `unfold`, `rw` and `simp` with a library definition that is not exposed also
+failed (`Nat.gcd`, `Array.appendList`).
+
+Since v0.4.0, `content/slim_oleans.lean` builds the private part from the real one:
+- Every declaration is kept with its kind, universe parameters, type and value. This
+  includes definition bodies and private declarations.
+- Proofs of theorems are replaced by `sorryAx T false`.
+- The extension entries are those of the private part, except nine extensions that only
+  code generation reads. These are listed and justified in the file, and keep their
+  server-level entries.
+
+This is still not the official server's environment, and not one for auditing proofs:
+the library's theorems are there without their proofs. Sizes of the private parts:
+- core: 1395 MB stock → 259 MB (33 MB with the old stub; 66 MB zstd);
+- Mathlib: 3771 → 379 MB (108 MB with the old stub; 96 MB zstd).
+
+`content/check_env.lean`, run by `run_gates.py` for every game, imports `Game` and
+`GameServer` from the stock and from the installed tree. It normalizes every module's
+data as slim_oleans does and requires the two to be byte-identical: every declaration
+with all its fields, and every extension entry. On STG4 all 3,155 modules match. The
+old stub differs in 2,803 of them.
+
+### Gates
+
+`tools/run_gates.py` runs three checks for every game, on the installed bundles:
+- `check_ir_refs`;
+- `check_env`;
+- `diff_check`, which compares every level against Lake's own build of the game.
+
+Checks send the inventory of a player who completed the levels before. The client sends
+the names of the new items of every level its player completed; for that player these
+are the level's unlocked items. The game server reads the inventory only for locked items
+and for words that are not a tactic of the level: Reintroduction writes `Prop`, a
+definition of the game, in proofs, which an empty inventory refuses. Until v0.3.0 the
+checks sent the whole game's inventory, which unlocked everything.
+
+`diff_check` cases:
+- Every level: the reference solution (also with hovers), half of it, a wrong proof, and
+  `simp`/`decide`/`omega`/`rfl`/`trivial`.
+- Inventory probes in every level, each on its own, using `have := @T`:
+  - a core theorem (`Nat.le_refl`);
+  - a Mathlib theorem (`_root_.le_refl`);
+  - the level's first locked theorem;
+  - its first disabled theorem.
+
+  For the last two, only names that are theorems in the stock environment and exist at
+  the level count. check_env lists every declaration with its kind and module, and every
+  module's imports. The game server checks only theorems, and some tiles are constructors
+  such as `Exists.intro`. A game theorem that a later level states does not exist yet: in
+  Reintroduction `@And.curry` then elaborates as field notation on `And`, with no
+  message about the theorem. On stock each probe must get its inventory message, unless
+  the level allows the theorem or the constant does not exist at that level (Mathlib's
+  `le_refl` in a game without Mathlib). The summary counts the three outcomes per probe.
+- The first level of every world also gets:
+  - the core probe at difficulty 1 (warnings instead of errors);
+  - `unfold Nat.gcd`, `rw [Nat.gcd]` and `simp only [Array.appendList]`;
+  - `decide` and `native_decide` on `#[1, 2].all (· > 0)`.
+
+  On STG4 the probes for theorems and definitions all differ between stock and the old
+  stub; `decide` and `native_decide` do not.
+
+Results are compared as canonical JSON. Two orders that do not depend on the libraries are
+fixed first:
+- **A step's diagnostics are sorted.** Lean's language server collects messages in the
+  order their snapshot tasks finish. The game server's inventory message is logged by the
+  `Runner` command, while the tactic's own error comes from the proof, which is elaborated
+  in its own task. So either message can come first.
+- **A hint's variable names are sorted.**
+
+The gate fails when:
+- any case differs between stock and installed. A differing case also runs again on both,
+  one check at a time, and the report says whether the difference reproduces; it fails
+  either way. There are no exceptions;
+- any check errors;
+- a reference does not complete;
+- a level has no `Statement`;
+- a probe misses its message.
+
+A fixture replaces the reference of its level and the upstream reference still runs as
+`ref-upstream`. Fixtures name the game's commit and the level's statement (name and
+hash), and a mismatch fails.
+
+The reference extractor:
+- picks the level's `Statement` by its `statementName`, on comment-stripped source (Real
+  Analysis Lecture14/1 has two `Statement`s, Robo Saturn/5 one in a block comment);
+- blanks string literals, delimiters included, before looking for the end of the proof.
+  An STG4 hint line starting with "theorem" ended two proofs early, and a Knights and
+  Knaves hint's quote alone at column 0 ended others;
+- accepts attributes before `Statement` (Geometry's `@[simp] Statement`);
+- accepts proofs in braces (`by { … }`, Knights and Knaves).
+
+Compared with v0.3.0's extractor, it changes 2 levels of STG4, 2 of Geometry and 57 of
+Knights and Knaves, and none in the other games.
+
+Results on the APK's bundles, all gates passed:
+- check_env matches in every game (2,732 to 11,656 modules).
+- 879 levels, 21,792 checks: no differences, no errors, no level without `Statement`, and
+  no exceptions.
+- Every reference completes, the thirteen fixtures included.
+- Every probe gets its message. The core probe runs in all levels, the Mathlib probe in
+  the nine games with Mathlib.
+
+| Game | Levels | Checks | Locked (disabled) theorem probes |
+|---|---|---|---|
+| NNG | 79 | 1,858 | 12 (1) |
+| Robo | 157 | 3,938 | 156 (3) |
+| STG4 | 51 | 1,308 | 50 |
+| Logic | 88 | 1,984 | — |
+| Reintroduction | 158 | 3,944 | 149 (6) |
+| Knights and Knaves | 59 | 1,476 | 59 |
+| Linear Algebra | 43 | 1,096 | 43 |
+| Number Theory | 64 | 1,612 | 56 |
+| Program Verification | 48 | 1,196 | 48 |
+| Geometry | 36 | 898 | 33 |
+| Vector Calculus | 96 | 2,482 | 95 |
+
+The other levels have no locked theorem that exists there; NNG's theorems are mostly the
+statements of later levels. Logic's theorem tiles are all definitions
+(`GameLogic.and_comm`), which the game server does not check, as on the official server.
+
+The two full runs before diagnostics were sorted had three differences, about one in
+29,000 checks. Each had the same messages in a step in another order:
+
+| Case | Messages | Tree that gave the unusual order |
+|---|---|---|
+| Geometry TutorialWorld/2 `omega` | `omega`'s error, then "The tactic 'omega' is not available" | stock |
+| Number Theory DivRules/1 core probe | "Unexpected syntax", then twice "… 'Nat.le_refl' is not available" | stock |
+| Reintroduction ClassicalWorld/3 `rfl` | "You have not unlocked the tactic 'rfl' yet!", then `rfl`'s error | installed |
+
+In the first two, the same check on the stock tree gave each order once: once in the
+parallel run and once in the rerun. At that time a difference whose rerun agreed was
+accepted as flaky, and these were reported as messages missing under load, which was
+wrong. In 480 further runs of the Geometry check on stock (24 at a time, half with
+`server.reportDelayMs=0`) the order did not change. `tools/diff_check_test.py` checks the
+verdicts with a stubbed proof check, including that a difference which does not reproduce
+still fails.
+
+Also:
+- `pack_game.py` writes `.i18n/config.json` also for games without translations.
+- `make_bundles.py` names a bundle used by many games by their count and a hash, because
+  file names are limited to 255 bytes.
+- One `lake build` of Real Analysis was killed by the OOM killer at about 31 GB (two Lean
+  processes). A rerun peaked at 3 GB; the cause was not found.
+
+### Sizes
+
+- APK: 941 MB (v0.3.0: 356 MB). It holds 55 bundles, 880 MB compressed.
+- The 16 bundles installed at first launch are 278 MB → 1461 MB: Lean core (974 MB
+  unpacked), a few small packages all games use, and each game's own bundle (levels,
+  documentation, translations and the game's own modules; 433 MB together, 170 MB of it
+  Reintroduction's).
+- The 39 other bundles are 602 MB → 2709 MB. Each is installed when the first game that
+  needs it is opened. What opening a game first installs, compressed → unpacked (games
+  share bundles, so these do not add up):
+
+  | Game | Bundles installed on first opening |
+  |---|---|
+  | NNG | 7 MB → 39 MB |
+  | Reintroduction | 4 MB → 20 MB |
+  | STG4 | 46 MB → 254 MB |
+  | Knights and Knaves | 69 MB → 361 MB |
+  | Robo | 158 MB → 757 MB |
+  | Vector Calculus | 214 MB → 998 MB |
+  | Logic, Number Theory, Geometry | 250 MB → 1183 MB each |
+  | Program Verification | 251 MB → 1189 MB |
+  | Linear Algebra | 593 MB → 2664 MB (1335 MB used by no other game) |
+
+- On the test device: libraries take 1464 MB after first launch and 4140 MB with every game
+  opened. With `base.apk` (898 MB) and the extracted native libraries (175 MB), the app
+  takes about 2.5 GB after first launch and 5.2 GB with every game.
+
+Moving the games' own modules into the bundles installed on first opening would cut
+about 400 MB from first launch; not done.
+
+### Device tests (`multigame_test.py`)
+
+- `upgrade-full` from v0.3.0, with NNG progress and the libraries of both its games
+  installed:
+  - progress is kept;
+  - every bundle record is a bundle of the new APK;
+  - Robo refuses a library theorem its level does not allow;
+  - every game's first level completes.
+- `all-games`, for each game:
+  - lazy install;
+  - the first level's reference completes;
+  - a wrong proof and a library theorem the level does not allow are refused;
+  - the page renders in every language of the game, translated.
+- `world-map`, for each game, as a new player on a phone sees it:
+  - the game's introduction covers the map until its Start button is tapped;
+  - the map then shows one world per world of the game and one line per dependency, top-down;
+  - every world and level is inside the drawing, and worlds are at least 200 units apart;
+  - level 1 of the first world opens the world's introduction, whose Start button opens
+    level 1.
+- The regressions of v0.3.0: fresh, robo, switch, concurrent, interrupt, storage,
+  record-kill, rollback-kill and recreate.
+- `upgrade-interrupted` from v0.3.0. It now checks that every bundle record after recovery
+  is a bundle of the new APK with the same SHA-256. The old check expected Robo's game
+  bundle to change, which held only for the modified test APK.
+- Save round trips for three games, with progress in all three. Each round trip wipes only
+  its game and requires the progress of every game to be unchanged afterwards.
+  `multigame_test.py solve GAME` makes progress by typing the first level's reference
+  into the UI.
+
+All passed. After the client patch, these were run again on the published APK and passed:
+`upgrade-full`, `world-map`, `all-games`, `fresh`, `robo`, `ui_test.py`, `solve` and the save
+round trips. The others ran on the APK built before the patch, which differs only in the
+client (its script bundle and `index.html`).
+
+### Sources and licenses
+
+This repository is under the MIT License (`LICENSE`).
+
+The APK also contains GPLv3 parts:
+- the lean4game client;
+- GameServer, which every game compiles;
+- STG4.
+
+It links GMP (LGPLv3) statically into the engine. `LICENSES.md` covers:
+- every part of the APK and its license;
+- what the app changes in the GPLv3 parts: the client patch and `bridge.js`, and the
+  stubbed proofs in the compiled modules;
+- the right to modify and relink the engine with another GMP;
+- installing a modified APK;
+- that library proofs are not on the device, so the app cannot audit the libraries.
+
+The client is lean4game at a pinned revision with `client/world-layout-dagre.patch`, built by
+`client/build-client.sh`. Upstream lays out the world map with cytoscape-klay, which bundles
+klayjs (EPL-1.0, not compatible with the client's GPL-3.0). The patch lays it out with
+cytoscape-dagre and dagre (MIT), top-down, with node and rank spacing 20 like klay's
+defaults. On the world graphs of all eleven games:
+- the closest two worlds are 21 units apart, as with klay;
+- no edge points upward;
+- the maps are about as large: shorter, and some wider (Reintroduction 84 × 213 units,
+  against klay's 42 × 287).
+
+The patch changes the client's dependency, the layout call, its type declaration and the
+lockfile: klayjs and cytoscape-klay out; cytoscape-dagre, dagre and graphlib in; lodash no
+longer development-only. It has no other changes.
+
+`BUILDING.md` describes how to rebuild the APK, also from the source archive alone, and how
+to relink the engine with a modified GMP. For that, `engine/build-lean-android.sh` takes
+`LEAN_SRC_HASH` for a Lean source tree without git.
+
+Each release is published with two files made by `tools/make_source_archive.py`:
+- `lean-offline-VERSION-source.tar.xz`, which contains:
+  - this repository at the release commit;
+  - the lean4game client;
+  - the registry tarballs of the npm packages that can be bundled into the client, checked
+    against `package-lock.json`. Left out are development dependencies, native binaries
+    for a platform (build tools) and packages shipped inside another package;
+  - Lean, libuv, OpenSSL and CaDiCaL at the built revisions;
+  - GMP's release tarball, checked against its SHA-256;
+  - every game at its pinned commit;
+  - every Lake package of the games' manifests.
+
+  `SOURCES.md` inside lists each part's origin, revision and license files.
+- `lean-offline-VERSION-notices.txt`: `LICENSES.md`, then every distinct license text of
+  these parts, and those of the Android libraries and the NDK's `libc++` (`--notice`).
+
+For v0.4.0 the build inputs were checked against these sources:
+- **Client:** `client/build-client.sh` on the archive's client source (no git) gives the
+  APK's 72 client files byte for byte. They contain no klay code.
+- **Lean:** `engine/patch-lean-sources.py` on Lean v4.36.0 gives exactly the two patched
+  files of the engine build.
+- **GMP:** the engine build's GMP source is the release tarball's, file for file.
+- **Games and packages:** every game and Lake package was built at its pinned revision.
+  The only change in a checkout is the date in `.i18n/*/Game.pot`, which `lake build`
+  rewrites and the APK does not contain.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).
@@ -257,7 +612,9 @@ once Robo is opened.
 android/   Gradle project (Kotlin, Compose shell, WebView game host, engine service)
 engine/    scripts + patches: cross-compile Lean for Android
 content/   scripts: build games, collect olean closures, pack assets, catalog
-client/    scripts + small patches for the lean4game client build
+client/    build-client.sh and the patch for the lean4game client
+scripts/   build-apk.sh: assemble the APK (engine, client, content)
+tools/     tests and gates (device, differential checks), source archive
 ```
 
 Large artifacts (toolchains, build trees, oleans, APKs) are never committed.

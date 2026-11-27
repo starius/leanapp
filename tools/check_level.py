@@ -72,14 +72,17 @@ class Lsp:
 
 
 def run_check(game, world, level_no, tactics, difficulty=2, mode="lake", lean="lean",
-              lean_path="", src_path="", cwd=None, args=(), hovers=False):
-    """Check `tactics` (one string per step) and return (result, load seconds, rpc seconds)."""
+              lean_path="", src_path="", cwd=None, args=(), hovers=False, inventory=()):
+    """Check `tactics` (one string per step) and return (result, load seconds, rpc seconds).
+
+    `inventory` is what the client sends: the names of the items its player has unlocked (the
+    new items of every level they completed). For a player who completed the levels before this
+    one, the level's unlocked items (diff_check.level_inventory)."""
     game = Path(game).resolve()
     gd = game / ".lake" / "gamedata"
     level = json.loads((gd / f"level__{world}__{level_no}.json").read_text())
     gname = json.loads((gd / "game.json").read_text())["name"]
-    inventory = json.loads((gd / "inventory.json").read_text())
-    inv = [t["name"] for k in ("tactics", "theorems", "definitions") for t in inventory.get(k, [])]
+    inv = list(inventory)
     mod_path = level["module"].replace(".", "/") + ".lean"
     original = (game / mod_path).read_text()
 
@@ -140,9 +143,10 @@ def main():
     ap.add_argument("--cwd", default=None)
     ap.add_argument("--arg", action="append", default=[])
     ap.add_argument("--hovers", action="store_true")
+    ap.add_argument("--inventory", action="append", default=[], help="an item the player has unlocked")
     a = ap.parse_args()
     res, t_load, t_rpc = run_check(a.game, a.world, a.level, a.tactic, a.difficulty, a.mode, a.lean,
-                                   a.lean_path, a.src_path, a.cwd, a.arg, a.hovers)
+                                   a.lean_path, a.src_path, a.cwd, a.arg, a.hovers, a.inventory)
     sys.stderr.write(f"[check] load+elab {t_load:.1f}s, rpc {t_rpc:.1f}s\n")
     print(json.dumps(res, indent=1, ensure_ascii=False, sort_keys=True))
 

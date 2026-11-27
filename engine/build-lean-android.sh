@@ -16,6 +16,9 @@
 #   LEAN_HOST_TOOLCHAIN  host toolchain of the same version (default: elan's)
 #   BUILD_DIR         work directory (default: ./build/engine)
 #   JOBS              parallel jobs (default: nproc)
+#   LEAN_SRC_HASH     commit of $BUILD_DIR/lean4 when it is not a git checkout (e.g. from a
+#                     release's source archive, see BUILDING.md)
+#   FORCE_CONFIGURE   set to rebuild stage1 from scratch (e.g. to relink a modified GMP)
 
 set -euo pipefail
 
@@ -51,7 +54,7 @@ say "Fetching sources"
 [ -d "$BUILD/openssl" ] || git clone -q --depth 1 --branch "$OPENSSL_VERSION" https://github.com/openssl/openssl "$BUILD/openssl"
 
 HOST_HASH="$("$HOST_TOOLCHAIN/bin/lean" --githash)"
-SRC_HASH="$(git -C "$BUILD/lean4" rev-parse HEAD)"
+SRC_HASH="${LEAN_SRC_HASH:-$(git -C "$BUILD/lean4" rev-parse HEAD)}"
 [ "$HOST_HASH" = "$SRC_HASH" ] || die "host Lean githash $HOST_HASH != source $SRC_HASH (oleans would be incompatible)"
 
 say "Building libuv"
