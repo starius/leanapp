@@ -1,0 +1,173 @@
+diff --git a/client/src/GoalView/GoalTabs.tsx b/client/src/GoalView/GoalTabs.tsx
+index 9738ada6..19ac888f 100644
+--- a/client/src/GoalView/GoalTabs.tsx
++++ b/client/src/GoalView/GoalTabs.tsx
+@@ -1,9 +1,10 @@
+-import { useAtomValue } from 'jotai'
++import { useAtom, useAtomValue } from 'jotai'
+ import { useState } from 'react'
+ import { useTranslation } from 'react-i18next'
+ import { twMerge } from 'tailwind-merge'
+ 
+ import type { ApiGoal } from '../api'
++import { selectedGoalAtom } from '../Masks/Typewriter/typewriter-atoms'
+ import { mobileAtom } from '../state/preferences-atoms'
+ import { gameInfoAtom } from '../state/query-atoms'
+ import { HoverCode } from './HoverCode'
+@@ -11,19 +12,26 @@ import { HypGroup } from './Hypothesis'
+ 
+ /**
+  * The goals after the command, one tab per goal. With `insertable`, clicking the name of a
+- * hypothesis inserts it in the active mask.
++ * hypothesis inserts it in the active mask. With `controlsInput` (the step the next command
++ * continues from), the selected tab is `selectedGoalAtom`, which disables the input while it
++ * is not the first goal.
+  */
+ export function GoalTabs({
+   goals,
+   current,
+   insertable,
++  controlsInput = false,
+ }: {
+   goals: ApiGoal[]
+   current: boolean
+   insertable: boolean
++  controlsInput?: boolean
+ }) {
+   const { t } = useTranslation()
+-  const [selected, setSelected] = useState(0)
++  const [ownSelected, setOwnSelected] = useState(0)
++  const [inputSelected, setInputSelected] = useAtom(selectedGoalAtom)
++  const selected = controlsInput ? inputSelected : ownSelected
++  const setSelected = controlsInput ? setInputSelected : setOwnSelected
+   const goal = goals.at(selected) ?? goals.at(0)
+   if (!goal) return null
+   return (
+diff --git a/client/src/Masks/Typewriter/ProofStep.tsx b/client/src/Masks/Typewriter/ProofStep.tsx
+index 22bf62ef..cdbea76f 100644
+--- a/client/src/Masks/Typewriter/ProofStep.tsx
++++ b/client/src/Masks/Typewriter/ProofStep.tsx
+@@ -61,7 +61,14 @@ export function ProofStep({
+         </div>
+       )}
+       {mobile && !failed && <InlineHints step={index} />}
+-      {!failed && <GoalTabs goals={step.goals} current={current} insertable />}
++      {!failed && (
++        <GoalTabs
++          goals={step.goals}
++          current={current}
++          insertable
++          controlsInput={current}
++        />
++      )}
+     </div>
+   )
+ }
+diff --git a/client/src/Masks/Typewriter/Typewriter.tsx b/client/src/Masks/Typewriter/Typewriter.tsx
+index 319fec15..1b8ca9f3 100644
+--- a/client/src/Masks/Typewriter/Typewriter.tsx
++++ b/client/src/Masks/Typewriter/Typewriter.tsx
+@@ -28,7 +28,11 @@ import { HttpError } from '../../utils/fetch'
+ import { useGameTranslation } from '../../utils/translation'
+ import { LeanProgress } from '../LeanProgress'
+ import { ProofStep } from './ProofStep'
+-import { proofResultEffect, resetEditingStepEffect } from './typewriter-atoms'
++import {
++  proofResultEffect,
++  resetEditingStepEffect,
++  resetSelectedGoalEffect,
++} from './typewriter-atoms'
+ import { typewriterToastAtom } from './typewriter-insert-atoms'
+ import { TypewriterInput } from './TypewriterInput'
+ 
+@@ -45,6 +49,7 @@ export function Typewriter() {
+ 
+   useAtomValue(proofResultEffect)
+   useAtomValue(resetEditingStepEffect)
++  useAtomValue(resetSelectedGoalEffect)
+   useScrollToSelectedStep(scrollRef)
+ 
+   const checkStatus =
+diff --git a/client/src/Masks/Typewriter/TypewriterInput.tsx b/client/src/Masks/Typewriter/TypewriterInput.tsx
+index a32cd52e..20be21bb 100644
+--- a/client/src/Masks/Typewriter/TypewriterInput.tsx
++++ b/client/src/Masks/Typewriter/TypewriterInput.tsx
+@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
+ import { hasError, proofCheckAtom } from '../../state/proof-atoms'
+ import { CommandInput, focusAtEnd } from './CommandInput'
+ import {
++  selectedGoalAtom,
+   submitTacticAtom,
+   typewriterFocusAtom,
+   typewriterInputAtom,
+@@ -22,15 +23,17 @@ export function TypewriterInput() {
+   const focusRequest = useAtomValue(typewriterFocusAtom)
+   const { data, error, isFetching } = useAtomValue(proofCheckAtom)
+   const textareaRef = useRef<HTMLTextAreaElement>(null)
++  // a command applies to the first goal: not while another goal is shown
++  const otherGoal = useAtomValue(selectedGoalAtom) !== 0
+   // a new command must be based on the result of the previous one
+-  const disabled = isFetching || (!data && !error)
++  const disabled = isFetching || (!data && !error) || otherGoal
+ 
+   // nothing to do once there are no goals left
+   const last = data?.steps.at(-1)
+   const hidden =
+     last !== undefined && !hasError(last) && last.goals.length === 0
+   // while hidden, there is no goal to insert at, see `insertInTypewriterAtom`
+-  const insertion = useInsertion(textareaRef, input, setInput, !hidden)
++  const insertion = useInsertion(textareaRef, input, setInput, !hidden && !otherGoal)
+ 
+   // focus with the cursor at the end, also when it shows up again, e.g. after a retry
+   useEffect(() => {
+diff --git a/client/src/Masks/Typewriter/typewriter-atoms.ts b/client/src/Masks/Typewriter/typewriter-atoms.ts
+index 67831480..14939888 100644
+--- a/client/src/Masks/Typewriter/typewriter-atoms.ts
++++ b/client/src/Masks/Typewriter/typewriter-atoms.ts
+@@ -2,6 +2,7 @@ import { atom } from 'jotai'
+ import { atomEffect } from 'jotai-effect'
+ 
+ import { levelIdAtom, worldIdAtom } from '../../state/location-atoms'
++import { maskAtom } from '../mask-atoms'
+ import {
+   hasError,
+   proofAtom,
+@@ -14,6 +15,13 @@ import {
+ /** The text in the input line of the typewriter */
+ export const typewriterInputAtom = atom('')
+ 
++/**
++ * The goal tab shown after the step the next command continues from. A command applies to the
++ * first goal, so commands cannot be entered while another goal is shown. It is the first goal
++ * again for every new proof or result, level and mask, see `resetSelectedGoalEffect`.
++ */
++export const selectedGoalAtom = atom(0)
++
+ /** Incremented to focus the input line, e.g. after putting a command there to modify it */
+ export const typewriterFocusAtom = atom(0)
+ 
+@@ -29,6 +37,7 @@ export const editInTypewriterAtom = atom(null, (_get, set, text: string) => {
+  * changed, i.e. whether it is checked again.
+  */
+ export const submitTacticAtom = atom(null, (get, set, text: string) => {
++  if (get(selectedGoalAtom) !== 0) return false
+   const input = text.trimEnd()
+   if (input.trim().length === 0) return false
+   const steps = get(proofCheckAtom).data?.steps
+@@ -101,6 +110,16 @@ export const proofResultEffect = atomEffect((get, set) => {
+   }
+ })
+ 
++/** Shows the first goal again when the proof, its result, the level or the mask changes */
++export const resetSelectedGoalEffect = atomEffect((get, set) => {
++  get(proofAtom)
++  get(proofResultAtom)
++  get(worldIdAtom)
++  get(levelIdAtom)
++  get(maskAtom)
++  set(selectedGoalAtom, 0)
++})
++
+ /** Stops editing a step when going to another level */
+ export const resetEditingStepEffect = atomEffect((get, set) => {
+   get(worldIdAtom)

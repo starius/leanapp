@@ -11,6 +11,12 @@
 #
 # world-layout-dagre.patch: the world map is laid out by dagre (MIT) instead of klay, whose
 # klayjs is under EPL-1.0, a license not compatible with the client's GPL-3.0.
+# goal-tabs-input.patch: the command input is disabled while another goal than the first is
+# shown (a command applies to the first goal), as in the official server's client.
+# display-intermediate-goals.patch: lean4game's later commit d49ed9a3 (the message after a
+# command that solves a goal).
+# inventory-same-names.patch: inventory items that share a display name are shown by their
+# full names.
 set -euo pipefail
 
 REV=558cbc336809fe0e95a8382e67440fbe23420cbc

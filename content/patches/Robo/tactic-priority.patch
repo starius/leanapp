@@ -1,0 +1,52 @@
+diff --git a/Game/Metadata/Tactic/ByCases.lean b/Game/Metadata/Tactic/ByCases.lean
+index 979d33e..2b4defd 100644
+--- a/Game/Metadata/Tactic/ByCases.lean
++++ b/Game/Metadata/Tactic/ByCases.lean
+@@ -4,7 +4,7 @@ import Lean.Meta.Tactic.Intro
+ 
+ open Lean Meta Elab Tactic
+ 
+-syntax (name := Robo.by_cases) "by_cases " (atomic(ident " : "))? term : tactic
++syntax (name := Robo.by_cases) (priority := high) "by_cases " (atomic(ident " : "))? term : tactic
+ 
+ @[tactic Robo.by_cases] def evalByCases : Tactic := fun stx => withMainContext do
+   let h ← mkFreshBinderNameForTactic <| (stx[1].getArgs.getD 0 (mkIdent `h) |>.getId)
+diff --git a/Game/Metadata/Tactic/Constructor.lean b/Game/Metadata/Tactic/Constructor.lean
+index 48381d8..9ac9ceb 100644
+--- a/Game/Metadata/Tactic/Constructor.lean
++++ b/Game/Metadata/Tactic/Constructor.lean
+@@ -7,7 +7,7 @@ open Lean Meta Elab Tactic
+ namespace Game
+ 
+ @[inherit_doc Lean.Parser.Tactic.constructor]
+-macro (name := constructor) "constructor" : tactic =>
++macro (name := constructor) (priority := high) "constructor" : tactic =>
+   `(tactic| fconstructor)
+ 
+ extend_docs Game.constructor after "The variant used in the Robo game is called
+diff --git a/Game/Metadata/Tactic/Induction.lean b/Game/Metadata/Tactic/Induction.lean
+index 0d46af2..a588454 100644
+--- a/Game/Metadata/Tactic/Induction.lean
++++ b/Game/Metadata/Tactic/Induction.lean
+@@ -43,7 +43,7 @@ Usage: `induction n with d hd`.
+ 
+ *(The actual `induction` tactic has a more complex `with`-argument that works differently)*
+ -/
+-elab (name := Robo.induction) "induction " tgts:(Parser.Tactic.elimTarget,+)
++elab (name := Robo.induction) (priority := high) "induction " tgts:(Parser.Tactic.elimTarget,+)
+     usingArg:((" using " ident)?)
+     withArg:((" with" (ppSpace colGt binderIdent)+)?)
+     genArg:((" generalizing" (ppSpace colGt ident)+)?) : tactic => do
+diff --git a/Game/Metadata/Tactic/Ring.lean b/Game/Metadata/Tactic/Ring.lean
+index fa0066a..520c8d4 100644
+--- a/Game/Metadata/Tactic/Ring.lean
++++ b/Game/Metadata/Tactic/Ring.lean
+@@ -1,7 +1,7 @@
+ import Mathlib.Tactic.Ring
+ namespace Game
+ 
+-macro (name := ring) "ring" : tactic =>
++macro (name := ring) (priority := high) "ring" : tactic =>
+   `(tactic| first | ring1 | ring_nf)
+ macro "ring!" : tactic =>
+   `(tactic| first | ring1! | ring_nf!)

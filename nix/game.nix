@@ -1,0 +1,39 @@
+# One game of content/games.json, built and packaged for the app (content/pack_game.py) into
+# its own content tree: what content/build_game.py does for it, without network access.
+# The packages of its manifest are the fetched sources; Mathlib's and its dependencies' build
+# directories come from the Mathlib cache, as `lake exe cache get` would install them
+# (writable copies: Lake may rewrite files there).
+{ lib, stdenv, fetchFromGitHub, git, python3, tzdata, lake, mathlibCache, contentScripts, game
+, after ? null }:
+stdenv.mkDerivation {
+  pname = "game-${lib.toLower game.repo}";
+  version = lib.substring 0 12 game.rev;
+  src = fetchFromGitHub { inherit (game) owner repo rev hash; };
+  # content/games.json's "patches" of the game
+  patches = map (p: ../content/patches + "/${game.repo}/${p}") game.patches;
+  nativeBuildInputs = [ lake.lean git python3 ];
+  dontConfigure = true;
+  dontFixup = true;
+  # GameServer stamps the game's translation template (.i18n/*/Game.pot, not packaged) with the
+  # date in UTC
+  env.TZDIR = "${tzdata}/share/zoneinfo";
+  # One game at a time (each `lake build` uses every core and much memory): build after the
+  # previous game of games.json.
+  env.BUILD_AFTER = lib.optionalString (after != null) "${after}";
+  buildPhase = ''
+    export HOME=$TMPDIR
+    ${lake.setup game.packages}
+    for d in ${mathlibCache}/*; do
+      n=$(basename $d)
+      if [ -d .lake/packages/$n ]; then
+        mkdir -p .lake/packages/$n/.lake
+        cp -r --no-preserve=mode $d .lake/packages/$n/.lake/build
+      fi
+    done
+    lake build
+  '';
+  installPhase = ''
+    python3 ${contentScripts}/pack_game.py --game . --owner ${lib.head (lib.splitString "/" game.id)} \
+      --repo ${lib.last (lib.splitString "/" game.id)} --revision ${game.rev} --out $out
+  '';
+}

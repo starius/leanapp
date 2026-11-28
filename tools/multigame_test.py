@@ -28,6 +28,17 @@
                                  page renders in every language; files match records
   multigame_test.py world-map    clear data; every installed game's world map: worlds, paths,
                                  top-down layout, spacing; level 1 opened by clicking the map
+  multigame_test.py goal-tabs    clear data; Robo Babylon 5 with several goals: the input is
+                                 disabled while another goal than the first is shown (older
+                                 steps, insertion, Raw mask, other level); NNG: the message
+                                 "Intermediate goal solved"
+  multigame_test.py errors       clear data; commands whose errors Lean lost (ambiguous tactic
+                                 syntax) report them
+  multigame_test.py lost-retry   clear data; a lost error simulated (test hook): the app reports
+                                 that Lean stopped; correcting the command in the game works
+  multigame_test.py inventory-names  clear data; Robo's two "subset_iff" by their full names
+  multigame_test.py copy         clear data; tapping monospaced text copies it
+  multigame_test.py sideways     a sideways drag does not pull the proof off the screen
   multigame_test.py solve GAME   (data kept) solve GAME's first level through the UI: progress
                                  for save_roundtrip_test.py
   multigame_test.py upgrade-full OLD.apk NEW.apk
@@ -38,6 +49,7 @@
 Each prints its observations and exits 1 on a failed expectation.
 """
 import json, re, subprocess, sys, time, zipfile
+from pathlib import Path
 import xml.etree.ElementTree as ET
 sys.path.insert(0, ".")
 from device_test import DevTools, adb, PKG
@@ -119,7 +131,8 @@ window.__t = {
       body: JSON.stringify({world, level, difficulty: 2, inventory, tactics})})
     const text = await r.text(); let j = null; try { j = JSON.parse(text) } catch (e) {}
     return {status: r.status, ms: Date.now() - t, completed: j && j.completed, error: r.status !== 200 ? text.slice(0, 300) : undefined,
-      diagnostics: j && j.steps ? j.steps.flatMap(s => s.diagnostics.map(d => d.message.slice(0, 100))) : undefined}
+      diagnostics: j && j.steps ? j.steps.flatMap(s => s.diagnostics.map(d => d.message.slice(0, 100))) : undefined,
+      steps: j && j.steps ? j.steps.map(s => s.diagnostics.map(d => [d.severity, d.message.slice(0, 200)])) : undefined}
   },
 }; true
 """
@@ -634,6 +647,277 @@ def t_world_map():
                f"{gid}: its Start button opens level 1 ({path})")
 
 
+GOAL_STATE = r"""(() => {
+  const ta = document.querySelector('textarea')
+  const tabs = [...document.querySelectorAll('button')].map(b => b.innerText.trim())
+    .filter(t => /^(Active Goal|Goal \d+)$/.test(t))
+  return {disabled: ta ? ta.disabled : null, value: ta ? ta.value : null, tabs,
+          solved: (document.body.innerText.match(/Intermediate goal solved/g) || []).length} })()"""
+
+CLICK_NTH = r"""((label, n) => {
+  const bs = [...document.querySelectorAll('button, a')]
+    .filter(b => b.innerText.trim() === label || b.title === label)
+  const b = bs.at(n)
+  if (!b) return 'no ' + label + ' ' + n
+  b.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, button: 0}))
+  return 'clicked' })"""
+
+CLEAR_INPUT = r"""(() => { const ta = document.querySelector('textarea')
+  const set = Object.getOwnPropertyDescriptor(ta.__proto__, 'value').set
+  set.call(ta, ''); ta.dispatchEvent(new Event('input', {bubbles: true})); return true })()"""
+
+
+def t_goal_tabs():
+    """The goal tabs (clear data). Robo Babylon 5, a command that leaves several goals: the input
+    is enabled on the active goal and disabled while another goal of the current step is shown
+    (commands apply to the first goal, as in the official client), and clicking a hypothesis
+    inserts it only then; the tabs of an older step do not disable it; it is enabled again after
+    a new result, after going to the Raw mask and back, and on another level. NNG Addition 1:
+    a command that solves one of two goals shows "Intermediate goal solved! 🎉"."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+
+    def state():
+        s = api_eval("GOAL_STATE")
+        print(s)
+        return s
+
+    def api_eval(name, *args):
+        js = {"GOAL_STATE": GOAL_STATE, "CLEAR_INPUT": CLEAR_INPUT}.get(name)
+        if js is not None:
+            return dt.eval(js)
+        return dt.eval(CLICK_NTH + f"({json.dumps(args[0])}, {args[1]})")
+
+    def click(label, n=-1):
+        print("click", label, n, api_eval("CLICK", label, n))
+        time.sleep(1.5)
+
+    def type_cmd(text):
+        print("typed:", dt.eval(TYPE_AND_EXECUTE + f"({json.dumps(text)})"))
+        time.sleep(8)
+
+    dt.eval(f"localStorage.setItem('i18nextLng','en'); location.href='/g/{ROBO}/babylon/5'; true")
+    time.sleep(8)
+    dt = DevTools(S)
+    type_cmd("trans ∑ i ∈ { i ∈ I | Even i}, 2")
+    s = state()
+    expect(s["tabs"][-2:] == ["Active Goal", "Goal 2"] and s["disabled"] is False,
+           "several goals, input enabled on the active goal")
+    api_eval("CLEAR_INPUT")
+    click("Insert 'I'")
+    expect("I" in (state()["value"] or ""), "a hypothesis is inserted on the active goal")
+    api_eval("CLEAR_INPUT")
+    click("Goal 2")
+    shot("50-goal2-selected")
+    expect(state()["disabled"] is True, "input disabled while Goal 2 is shown")
+    click("Insert 'I'")
+    expect((state()["value"] or "") == "", "no insertion while Goal 2 is shown")
+    click("Active Goal")
+    expect(state()["disabled"] is False, "input enabled again on the active goal")
+
+    type_cmd("symm")
+    s = state()
+    expect(s["tabs"].count("Active Goal") >= 3 and s["disabled"] is False, "a second step with several goals")
+    click("Goal 2", 0)  # the older step's tab
+    expect(state()["disabled"] is False, "the tabs of an older step do not disable the input")
+
+    click("Goal 2")
+    expect(state()["disabled"] is True, "disabled while the current step's Goal 2 is shown")
+    click("Choose the interface")
+    click("Raw code")
+    click("Choose the interface")
+    click("Typewriter")
+    time.sleep(4)
+    expect(state()["disabled"] is False, "after the Raw mask and back: the first goal, input enabled")
+
+    click("Goal 2")
+    expect(state()["disabled"] is True, "disabled again on Goal 2")
+    print("previous level:", dt.eval(r"""(() => {
+      const a = [...document.querySelectorAll('a')].find(a => /\/babylon\/4$/.test(a.getAttribute('href') || ''))
+      if (!a) return 'no link'
+      a.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, button: 0})); return 'clicked' })()"""))
+    time.sleep(8)
+    s = state()
+    shot("51-other-level")
+    expect(dt.eval("location.pathname").endswith("/babylon/4") and s["disabled"] is False,
+           "on another level the input is enabled")
+
+    dt = api(DevTools(S))
+    st, iid = start(dt, NNG)
+    poll_phases(dt, iid)
+    dt.eval(f"location.href='/g/{NNG}/addition/1'; true")
+    time.sleep(8)
+    dt = DevTools(S)
+    solved = False
+    for step in reference(NNG, "Addition", 1):  # induction, then the base case is solved
+        type_cmd(step)
+        if state()["solved"] > 0:
+            solved = True
+            shot("52-intermediate-goal")
+            break
+    expect(solved, "\"Intermediate goal solved! 🎉\" after a command that solves one of two goals")
+
+
+def t_errors():
+    """Commands whose errors were lost (lost_errors.json), checked through the app: the last command
+    has the error, once, there is no warning about `sorry`, and the level is not completed."""
+    dt = api(launch(clear=True))
+    cases = json.loads((Path(__file__).resolve().parent / "lost_errors.json").read_text())["cases"]
+    for c in cases:
+        gid, world, level, commands, error = c["game"], c["world"], c["level"], c["commands"], c["error"]
+        st, iid = start(dt, gid)
+        poll_phases(dt, iid)
+        r = dt.eval(f"__t.check('{iid}', '{gid}', '{world}', {level}, {json.dumps(commands)})")
+        print(gid, world, level, r.get("steps"), r.get("completed"))
+        last = (r.get("steps") or [[]])[-1]
+        expect(any(sev == 1 and error in msg for sev, msg in last), f"{gid} {world} {level}: {error}")
+        expect(len({(sev, msg) for sev, msg in last}) == len(last),
+               f"{gid} {world} {level}: no repeated messages")
+        expect(not any("sorry" in msg for st in r.get("steps") or [] for _, msg in st),
+               f"{gid} {world} {level}: no warning about `sorry`")
+        expect(r.get("completed") is False, f"{gid} {world} {level}: not completed")
+
+
+STOPPED = "Lean stopped checking the proof at this command or an earlier one"
+
+
+def t_lost_retry():
+    """A lost error, simulated (test hook `loseError`: the app removes Lean's error for
+    `rw [zzz]` and counts the check as completed with warnings, as when Lean v4.36 loses an
+    error), NNG Tutorial 2, clear data. The check reports that Lean stopped at the last command
+    or an earlier one, also when more commands follow the one it stopped at, without a warning
+    about `sorry`; in the game the command is marked failed and put back into the input, and
+    the level is solved after correcting it."""
+    dt = api(launch(clear=True, hooks={"loseError": "Unknown identifier `zzz`"}))
+    st, iid = start(dt, NNG)
+    poll_phases(dt, iid)
+    ref = reference(NNG, "Tutorial", 2)
+    print("reference:", ref)
+    for commands in ([ref[0], "rw [zzz]"], ["rw [zzz]"] + ref):
+        r = dt.eval(f"__t.check('{iid}', '{NNG}', 'Tutorial', 2, {json.dumps(commands)})")
+        steps = r.get("steps") or [[]]
+        print(commands, steps, r.get("completed"))
+        expect(any(sev == 1 and STOPPED in msg for sev, msg in steps[-1]), f"{commands}: the error at the last command")
+        expect(not any(sev == 1 for st in steps[:-1] for sev, _ in st), f"{commands}: no error elsewhere")
+        expect(not any("sorry" in msg for st in steps for _, msg in st), f"{commands}: no warning about `sorry`")
+        expect(r.get("completed") is False, f"{commands}: not completed")
+
+    dt.eval(f"localStorage.setItem('i18nextLng','en'); location.href='/g/{NNG}/tutorial/2'; true")
+    time.sleep(8)
+    dt = DevTools(S)
+    for text in [ref[0], "rw [zzz]"]:
+        print("typed:", text, dt.eval(TYPE_AND_EXECUTE + f"({json.dumps(text)})"))
+        time.sleep(8)
+    shot("55-lost-error")
+    txt = dt.eval("document.body.innerText") or ""
+    value = dt.eval("(document.querySelector('textarea') || {}).value")
+    print("input:", repr(value))
+    expect(STOPPED in txt and "declaration uses" not in txt, "the game shows the error, not the warning about `sorry`")
+    expect((value or "").strip() == "rw [zzz]", "the failed command is put back into the input")
+    dt.eval(CLEAR_INPUT)
+    for text in ref[1:]:
+        print("typed:", text, dt.eval(TYPE_AND_EXECUTE + f"({json.dumps(text)})"))
+        time.sleep(8)
+    shot("56-lost-error-corrected")
+    expect("Level completed" in (dt.eval("document.body.innerText") or ""), "solved after correcting the command")
+
+
+def t_inventory_names():
+    """Robo Babylon 5 (clear data), inventory, theorems, Set: Robo calls both `Set.subset_iff`
+    and `Finset.subset_iff` "subset_iff"; they are shown by their full names."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    dt.eval(f"localStorage.setItem('i18nextLng','en'); location.href='/g/{ROBO}/babylon/5'; true")
+    time.sleep(8)
+    dt = DevTools(S)
+    for label in ["Open Inventory", "Theorems", "Set"]:
+        print("click", label, dt.eval(CLICK_NTH + f"({json.dumps(label)}, -1)"))
+        time.sleep(2)
+    shot("53-inventory-set")
+    names = dt.eval(r"""[...document.querySelectorAll('button')].map(b => b.innerText.trim())
+      .filter(t => /subset_iff$/.test(t))""")
+    print(names)
+    expect("Set.subset_iff" in names and "Finset.subset_iff" in names and "subset_iff" not in names,
+           "the two items called subset_iff are shown by their full names")
+
+
+def t_copy():
+    """Tapping monospaced text copies it (NNG Tutorial 1, clear data): the goal's expression and
+    a hypothesis line are copied (the app logs each copy); a tap on a hypothesis name inserts it
+    and copies nothing, and so does a tap on the input."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, NNG)
+    poll_phases(dt, iid)
+    dt.eval(f"localStorage.setItem('i18nextLng','en'); location.href='/g/{NNG}/tutorial/1'; true")
+    time.sleep(8)
+    dt = DevTools(S)
+
+    def copies():
+        return [l.split("copied ", 1)[1] for l in adb(S, "logcat", "-d", "-s", "LeanOffline:I").splitlines()
+                if "copied " in l]
+
+    def tap(js_find):
+        r = dt.eval(f"""(() => {{ const el = ({js_find})
+          if (!el) return 'not found'
+          el.dispatchEvent(new MouseEvent('click', {{bubbles: true, cancelable: true, button: 0}}))
+          return el.tagName }})()""")
+        time.sleep(1.5)
+        return r
+
+    adb(S, "logcat", "-c")
+    goal = "[...document.querySelectorAll('div.whitespace-pre-wrap')].filter(d => d.innerText.includes('37')).at(-1)"
+    print("goal:", tap(goal + "?.firstChild?.nodeType === 1 ? " + goal + ".firstChild : " + goal))
+    c = copies()
+    print(c)
+    expect(any(x.startswith(f"{len('37 * x + q = 37 * x + q')} ") for x in c), "the goal's expression is copied")
+    print("hypothesis type:", tap("[...document.querySelectorAll('strong')].filter(s => s.innerText.includes('x')).at(-1)?.parentElement"))
+    expect(len(copies()) == len(c) + 1, "a hypothesis line is copied")
+    n = len(copies())
+    dt.eval(CLEAR_INPUT)
+    print("name:", tap("[...document.querySelectorAll('button')].filter(b => b.title === \"Insert 'x'\").at(-1)"))
+    expect(len(copies()) == n and "x" in (dt.eval("document.querySelector('textarea').value") or ""),
+           "a hypothesis name is inserted, not copied")
+    print("input:", tap("document.querySelector('textarea')"))
+    expect(len(copies()) == n, "a tap on the input copies nothing")
+    shot("54-copied")
+
+
+PANELS = "main.overflow-y-auto, .min-h-0.flex-1.overflow-y-auto, .h-full.overflow-y-auto"
+
+
+def t_sideways():
+    """A sideways drag does not pull the proof off the screen, even when something in it is wider
+    than the screen (Robo Babylon 8, a 2000 px wide element put into the proof): no panel
+    scrolls sideways (bridge.js). As a control, with sideways scrolling allowed again, the same
+    drag moves a panel."""
+    dt = api(launch())
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    dt.eval(f"localStorage.setItem('i18nextLng','en'); location.href='/g/{ROBO}/babylon/8'; true")
+    time.sleep(8)
+    dt = DevTools(S)
+    print(dt.eval("""(() => { document.querySelector('.h-full.overflow-y-auto').insertAdjacentHTML('afterbegin',
+      '<div style="width: 2000px; height: 40px"></div>'); return true })()"""))
+
+    def drag():
+        dt.eval(f"[...document.querySelectorAll({json.dumps(PANELS)})].forEach(e => e.scrollLeft = 0); true")
+        adb(S, "shell", "input", "swipe", "600", "900", "100", "900", "600")
+        time.sleep(1)
+        return dt.eval(f"Math.max(...[...document.querySelectorAll({json.dumps(PANELS)})].map(e => e.scrollLeft), document.scrollingElement.scrollLeft)")
+
+    moved = drag()
+    print("scrolled sideways by", moved)
+    shot("64-sideways")
+    expect(moved == 0, "a sideways drag does not move the proof")
+    dt.eval(f"""(() => {{ const s = document.createElement('style')
+      s.textContent = {json.dumps(PANELS + " { overflow-x: auto !important }")}; document.head.appendChild(s); return true }})()""")
+    control = drag()
+    print("control: scrolled sideways by", control)
+    expect(control > 0, "control: with sideways scrolling allowed, the same drag moves a panel")
+
+
 def t_solve(gid):
     """Solves the first level of GID by typing its reference solution into the game UI (no data
     cleared): progress in GID, e.g. for save_roundtrip_test.py."""
@@ -752,6 +1036,8 @@ if __name__ == "__main__":
      "interrupt": t_interrupt, "storage": t_storage, "record-kill": t_record_kill,
      "rollback-kill": t_rollback_kill, "recreate": t_recreate,
      "upgrade-interrupted": t_upgrade_interrupted, "all-games": t_all_games,
-     "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map}[sys.argv[1]](*sys.argv[2:])
+     "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map,
+     "goal-tabs": t_goal_tabs, "errors": t_errors, "lost-retry": t_lost_retry,
+     "inventory-names": t_inventory_names, "copy": t_copy, "sideways": t_sideways}[sys.argv[1]](*sys.argv[2:])
     print("FAILED:" if failed else "all expectations met", failed if failed else "")
     sys.exit(1 if failed else 0)

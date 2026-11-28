@@ -1,0 +1,13 @@
+diff --git a/Game/Metadata.lean b/Game/Metadata.lean
+index 48db17b..bfe450b 100644
+--- a/Game/Metadata.lean
++++ b/Game/Metadata.lean
+@@ -17,7 +17,7 @@ which imports all its levels.
+ -- Workaround: lean4game doesn't show errors inside the proof term of  `have _ := _`,
+ -- so we disable it
+ 
+-syntax (name := gameHave) "have" letConfig letDecl : tactic
++syntax (name := gameHave) (priority := high) "have" letConfig letDecl : tactic
+ 
+ macro_rules (kind := gameHave)
+   | `(tactic| have $_:letId $_* : $_ :=%$tk $_) => do

@@ -97,6 +97,16 @@ def main():
         if r.returncode != 0:
             print("\n".join([l for l in r.stderr.splitlines() if "resource vanished" not in l][-20:]))
             failed.append(f"{gid}: diff_check")
+        # commands whose errors were lost (lost_errors.json), on the installed environment
+        cases = json.loads((TOOLS / "lost_errors.json").read_text())["cases"]
+        if any(c["game"] == gid for c in cases):
+            r = subprocess.run([sys.executable, str(TOOLS / "check_errors.py"), "--game", game_dir,
+                                "--game-id", gid, "--lean", a.lean, "--lean-path", lean_path] + args,
+                               capture_output=True, text=True)
+            print(r.stdout.rstrip())
+            if r.returncode != 0:
+                print(r.stderr[-2000:])
+                failed.append(f"{gid}: check_errors")
     print("FAILED: " + ", ".join(failed) if failed else "all gates passed")
     sys.exit(1 if failed else 0)
 

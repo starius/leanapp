@@ -83,7 +83,9 @@ if [ ! -f "$BUILD/gmp-install/lib/libgmp.a" ]; then
   [ -d "$BUILD/gmp-$GMP_VERSION" ] || curl -sSfL "https://ftp.gnu.org/gnu/gmp/gmp-$GMP_VERSION.tar.xz" | tar xJ -C "$BUILD"
   ( cd "$BUILD/gmp-$GMP_VERSION" && ./configure --host=aarch64-linux-android --prefix="$BUILD/gmp-install" \
       --enable-static --disable-shared --with-pic \
-      CC="$BIN/clang --target=$TRIPLE$API --sysroot=$SYSROOT" CFLAGS="-O2 -fPIC" > "$BUILD/gmp.log" 2>&1 \
+      CC="$BIN/clang --target=$TRIPLE$API --sysroot=$SYSROOT" CFLAGS="-O2 -fPIC" \
+      AR="$BIN/llvm-ar" RANLIB="$BIN/llvm-ranlib" NM="$BIN/llvm-nm" STRIP="$BIN/llvm-strip" \
+      > "$BUILD/gmp.log" 2>&1 \
     && make -j"$JOBS" >> "$BUILD/gmp.log" 2>&1 && make install >> "$BUILD/gmp.log" 2>&1 ) \
     || die "gmp failed, see $BUILD/gmp.log"
 fi
@@ -108,7 +110,7 @@ say "Writing cross-compilation shims"
 # baked into a wrapper. Symbols keep default visibility: the IR interpreter finds
 # compiled code with dlsym, so hiding them would break the frontend.
 cat > "$BUILD/ndk-cc.sh" <<SH
-#!/usr/bin/env bash
+#!$BASH
 exec $BIN/clang --target=$TRIPLE$API --sysroot=$SYSROOT -fPIC -I $BUILD/libuv/include -I $BUILD/openssl-install/include -I $BUILD/gmp-install/include "\$@"
 SH
 chmod +x "$BUILD/ndk-cc.sh"
@@ -141,10 +143,14 @@ say "Patching Lean sources"
 python3 "$HERE/patch-lean-sources.py" "$BUILD/lean4"
 
 say "Configuring stage1"
+# lean records the C compiler flags (for leanc); name the sysroot by a path in the build
+# directory, the same wherever the NDK is
+ln -sfn "$SYSROOT" "$BUILD/sysroot"
 [ -z "${FORCE_CONFIGURE:-}" ] || rm -rf "$BUILD/stage"
 PKG_CONFIG_PATH="$BUILD/pkgcfg" PKG_CONFIG_LIBDIR="$BUILD/pkgcfg" \
 cmake -S "$BUILD/lean4" -B "$BUILD/stage" \
   -DSTAGE1_PREV_STAGE="$HOST_TOOLCHAIN" \
+  -DLEANTAR="$HOST_TOOLCHAIN/bin/leantar" \
   -DCADICAL="$BUILD/cadical/cadical" -DCADICAL_LIB="$BUILD/cadical/libcadical.a" \
   -DCADICAL_INCLUDE_DIR="$CADICAL_SRC/src" \
   -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN" -DANDROID_ABI="$ABI" -DANDROID_PLATFORM="android-$API" \
@@ -160,7 +166,7 @@ cmake -S "$BUILD/lean4" -B "$BUILD/stage" \
   -DSTAGE1_OPENSSL_CRYPTO_LIBRARY="$BUILD/openssl-install/lib/libcrypto.a" \
   -DSTAGE1_OPENSSL_SSL_LIBRARY="$BUILD/openssl-install/lib/libssl.a" \
   -DSTAGE1_OPENSSL_INCLUDE_DIR="$BUILD/openssl-install/include" \
-  -DSTAGE1_LEANC_EXTRA_CC_FLAGS="--target=$TRIPLE$API --sysroot=$SYSROOT -fPIC -I$BUILD/libuv/include" \
+  -DSTAGE1_LEANC_EXTRA_CC_FLAGS="--target=$TRIPLE$API --sysroot=$BUILD/sysroot -fPIC -I$BUILD/libuv/include" \
   -DSTAGE1_LEAN_EXTRA_LINKER_FLAGS="$PAGE_FLAGS" \
   > "$BUILD/configure.log" 2>&1 || die "configure failed, see $BUILD/configure.log"
 

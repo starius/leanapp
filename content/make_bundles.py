@@ -32,6 +32,7 @@ def bundle(tree, assets, name, files, level, h):
                 info.uid = info.gid = 0
                 info.uname = info.gname = ""
                 info.mtime = 0
+                info.mode = 0o644  # the app ignores modes; this keeps the build's out of the bundle
                 with open(f, "rb") as fh:
                     t.addfile(info, fh)
         subprocess.run(["zstd", "-q", "-f", "--rm", f"-{level}", "-T0", "--long=27", str(tar_path),

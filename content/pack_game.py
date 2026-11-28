@@ -10,7 +10,7 @@ Collects exactly what the Lean engine reads for this game:
   * the Lean options Lake would pass to the server (`lake setup-file`), recorded in
     `app-game.json` because the engine runs without Lake on the device.
 
-  pack_game.py --game DIR --owner OWNER --repo REPO --out OUT_DIR
+  pack_game.py --game DIR --owner OWNER --repo REPO [--revision REV] --out OUT_DIR
 
 Requires the game to be built (`lake build`) with its toolchain available via elan. OUT_DIR
 is shared by the games of a release and must be new for it: files already in OUT_DIR/tree are
@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--game", required=True)
     ap.add_argument("--owner", required=True)
     ap.add_argument("--repo", required=True)
+    ap.add_argument("--revision", help="the game's commit (default: git rev-parse HEAD in DIR)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     game = Path(a.game).resolve()
@@ -88,7 +89,7 @@ def main():
                         d = dest_for(key) / (rel + ext)
                         if not d.exists():
                             d.parent.mkdir(parents=True, exist_ok=True)
-                            shutil.copy2(f, d)
+                            shutil.copyfile(f, d)
                 counts[key] = counts.get(key, 0) + 1
                 if key not in used:
                     used.append(key)
@@ -107,18 +108,19 @@ def main():
     for f in list(game.glob("Game/**/*.lean")) + [game / "Game.lean"]:
         d = gdir / f.relative_to(game)
         d.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(f, d)
-    shutil.copytree(game / ".lake" / "gamedata", gdir / ".lake" / "gamedata", dirs_exist_ok=True)
+        shutil.copyfile(f, d)
+    shutil.copytree(game / ".lake" / "gamedata", gdir / ".lake" / "gamedata", dirs_exist_ok=True,
+                    copy_function=shutil.copyfile)
     for f in game.glob(".i18n/*/Game.json"):
         d = gdir / f.relative_to(game)
         d.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(f, d)
+        shutil.copyfile(f, d)
     if (game / ".i18n" / "config.json").exists():
         (gdir / ".i18n").mkdir(exist_ok=True)  # also for a game without translations
-        shutil.copy2(game / ".i18n" / "config.json", gdir / ".i18n" / "config.json")
+        shutil.copyfile(game / ".i18n" / "config.json", gdir / ".i18n" / "config.json")
     for lic in ["LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING", "README.md"]:
         if (game / lic).exists():
-            shutil.copy2(game / lic, gdir / lic)
+            shutil.copyfile(game / lic, gdir / lic)
 
     # 4. options Lake would hand to the server for a level file
     gd = json.loads((game / ".lake" / "gamedata" / "game.json").read_text())
@@ -128,7 +130,7 @@ def main():
         {"module": "GameServer", "importAll": False, "isExported": True, "isMeta": False}]}
     setup = json.loads(run(["lake", "setup-file", module.replace(".", "/") + ".lean", "-",
                             "--no-build", "--no-cache"], game, input=json.dumps(header)).stdout)
-    rev = run(["git", "rev-parse", "HEAD"], game).stdout.strip()
+    rev = a.revision or run(["git", "rev-parse", "HEAD"], game).stdout.strip()
     entry = {
         "owner": owner, "repo": repo,
         "title": (gd.get("tile") or {}).get("title") or gd.get("title") or repo,

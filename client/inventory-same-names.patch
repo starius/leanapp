@@ -1,0 +1,98 @@
+diff --git a/client/src/Inventory/Documentation.tsx b/client/src/Inventory/Documentation.tsx
+index b02d1662..5bb4e4ce 100644
+--- a/client/src/Inventory/Documentation.tsx
++++ b/client/src/Inventory/Documentation.tsx
+@@ -17,6 +17,7 @@ import {
+   docAtomFamily,
+   inventoryAtom,
+   inventoryTabAtom,
++  sharedDisplayNamesAtom,
+ } from './inventory-atoms'
+ 
+ const iconButtonClass = twMerge(
+@@ -43,6 +44,7 @@ export function Documentation({ tile }: { tile: ApiInventoryTile }) {
+   const closeDoc = useSetAtom(closeDocAtom)
+   // on the easiest difficulty, everything can be used
+   const locked = difficulty > 0 && tile.locked
++  const shared = useAtomValue(sharedDisplayNamesAtom)
+   const worldTitle = (world: string) =>
+     gameT(gameInfo?.worlds?.nodes[world]?.title ?? world)
+   /** a link to the level, closing the documentation */
+@@ -93,7 +95,7 @@ export function Documentation({ tile }: { tile: ApiInventoryTile }) {
+               <span className="sr-only">{t('inventory.notUnlocked')}</span>
+             </span>
+           ))}
+-        {tile.displayName}
++        {shared.has(tile.displayName) ? tile.name : tile.displayName}
+       </h1>
+       {doc?.statement && (
+         <p className="mb-2">
+diff --git a/client/src/Inventory/Inventory.tsx b/client/src/Inventory/Inventory.tsx
+index e106d940..83fe382b 100644
+--- a/client/src/Inventory/Inventory.tsx
++++ b/client/src/Inventory/Inventory.tsx
+@@ -20,6 +20,7 @@ import {
+   inventoryTabNewTilesAtom,
+   inventoryTabRecentTilesAtom,
+   selectedDocTileAtom,
++  sharedDisplayNamesAtom,
+ } from './inventory-atoms'
+ 
+ const tabTitles = {
+@@ -185,6 +186,9 @@ function InventoryItem({
+   const isTactic = useAtomValue(inventoryTabAtom) === InventoryTab.tactic
+   const levelId = useAtomValue(levelIdAtom)
+   const locked = !enableAll && tile.locked
++  const name = useAtomValue(sharedDisplayNamesAtom).has(tile.displayName)
++    ? tile.name
++    : tile.displayName
+   const insertable =
+     (levelId ?? 0) > 0 && (enableAll || !(tile.locked || tile.disabled))
+   // the `altTitle` of theorems has the form `Namespace.name (x y : Nat) : some type`
+@@ -216,7 +220,7 @@ function InventoryItem({
+         {!locked && tile.disabled && (
+           <FontAwesomeIcon icon={faBan} className="mr-1" />
+         )}
+-        {tile.displayName}
++        {name}
+       </button>
+       {insertable && (
+         <button
+@@ -226,8 +230,8 @@ function InventoryItem({
+             'mr-1 flex h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center',
+             'rounded border border-(--text) text-xs text-gray-400 hover:text-primary',
+           )}
+-          title={t('inventory.insert', { name: tile.displayName })}
+-          aria-label={t('inventory.insert', { name: tile.displayName })}
++          title={t('inventory.insert', { name })}
++          aria-label={t('inventory.insert', { name })}
+           onClick={() =>
+             insert(
+               isTactic
+diff --git a/client/src/Inventory/inventory-atoms.ts b/client/src/Inventory/inventory-atoms.ts
+index 897b0fcd..3095ac01 100644
+--- a/client/src/Inventory/inventory-atoms.ts
++++ b/client/src/Inventory/inventory-atoms.ts
+@@ -155,6 +155,22 @@ export const inventoryCurrentTabRecentTilesAtom = atom(get => {
+   return get(inventoryTabRecentTilesAtom)[tab]
+ })
+ 
++/**
++ * Display names that several items of the current tab share, e.g. `subset_iff` for
++ * `Set.subset_iff` and `Finset.subset_iff`: these items are shown by their full names
++ */
++export const sharedDisplayNamesAtom = atom(get => {
++  const tab = get(inventoryTabAtom)
++  const seen = new Set<string>()
++  const shared = new Set<string>()
++  for (const tile of get(inventoryTilesAtom)[tab]) {
++    if (tile.hidden) continue
++    if (seen.has(tile.displayName)) shared.add(tile.displayName)
++    seen.add(tile.displayName)
++  }
++  return shared
++})
++
+ /** All subtabs of current tab */
+ export const inventorySubtabOptionsAtom = atom(get => {
+   const tab = get(inventoryTabAtom)

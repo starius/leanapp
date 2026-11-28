@@ -1,14 +1,83 @@
 # Building the APK
 
-The APK is assembled from three inputs, each built by a script in this repository:
+The APK is assembled from three parts, each built from pinned sources:
 
-| Input | Built by | From |
+| Part | Built by | From |
 |---|---|---|
 | engine: `lean` and its libraries for Android arm64 | `engine/build-lean-android.sh` | Lean, libuv, OpenSSL, CaDiCaL, GMP |
 | web client | `client/build-client.sh` | lean4game, with `client/*.patch` |
-| content: games and libraries | `content/build_game.py` | the games pinned in `content/games.json` and their Lake packages |
+| content: games and libraries | `content/build_game.py`, `content/pack_game.py` | the games pinned in `content/games.json` and their Lake packages |
 
-`scripts/build-apk.sh` then builds the APK from these three inputs and `android/`.
+`scripts/apk-inputs.sh` puts them where the Gradle build in `android/` reads them, and
+`scripts/check-apk.sh` checks the APK. The version is in `android/version.properties`.
+
+## With Nix
+
+On Linux (x86_64 or aarch64) with Nix, flakes enabled:
+
+    nix build .
+
+builds the unsigned APK, `result/lean-offline-VERSION-unsigned.apk`. Sign it with your key,
+outside the Nix store:
+
+    nix run .#sign -- lean-offline-VERSION.apk --ks my-release.jks --ks-key-alias release
+
+The options after the file name are `apksigner sign`'s; without `--ks-pass` it asks for the
+password. It checks the APK's alignment, signs a copy and verifies it. To install the result
+in place of the published app, uninstall that app first ([LICENSES.md](LICENSES.md)).
+
+Building accepts the license of the Android SDK (the flake sets
+`android_sdk.accept_license`).
+
+### What it builds
+
+Every part is a package of the flake (`nix build .#NAME`):
+
+| Package | |
+|---|---|
+| `engine` | `engine/build-lean-android.sh` with the pinned sources in place (no network) |
+| `client` | lean4game with `client/*.patch`, its npm packages fetched by hash |
+| `mathlibCache` | Mathlib's prebuilt files, as `lake exe cache get` downloads them |
+| `game-REPO` | one game, built with `lake build` offline and packed by `pack_game.py` |
+| `content` | the games' trees merged, in the order of `content/games.json` |
+| `apk` (default) | the unsigned APK: `apk-inputs.sh`, Gradle offline, `check-apk.sh` |
+| `lean`, `ndk`, `aapt2`, `androidSdk` | the tools |
+
+The games are built one after another: a game's `lake build` uses every core and a lot of
+memory. `nix flake check` runs `toolchain-test`, which exercises the Android tools.
+
+Google ships the NDK's compiler toolchain and `aapt2` only for x86_64 Linux. On an aarch64
+host the flake runs these same programs under QEMU user-mode emulation (`nix/x86-64.nix`,
+`nix/ndk.nix`). Both kinds of host build the same APK, byte for byte; on aarch64 the engine
+takes longer.
+
+A build needs about 50 GB of disk (Nix store and build directories) and 16 GB of memory. On
+16 cores it takes about 1¼ hours on x86_64 and 1½ hours on aarch64, where the engine alone
+takes an hour.
+
+### Pinned inputs
+
+- `flake.lock`: nixpkgs.
+- `nix/sources.json`: every source with its hash: Lean (source, and the release toolchains
+  that build the games), libuv, OpenSSL, CaDiCaL, GMP, lean4game, each game and each Lake
+  package of their manifests. `nix/update-sources.py` regenerates it from
+  `content/games.json` and the games' `lake-manifest.json`.
+- `nix/hashes.json`: hashes known only from a build: the Mathlib cache and the client's npm
+  packages. To update one, set it to `""` and build: Nix reports the new hash.
+- `nix/gradle-deps.json`: the Gradle and Maven artifacts (nixpkgs' Gradle support). To update
+  it: `nix build .#apk.mitmCache.updateScript -o fetch-deps && ./fetch-deps`.
+
+### Relinking with a modified GMP
+
+GMP is linked statically into `libleanshared.so`. To build the APK with a modified GMP (a
+directory, or a tarball that unpacks to `gmp-6.3.0`):
+
+    nix build --impure --expr '
+      let p = (builtins.getFlake (toString ./.)).packages.${builtins.currentSystem}; in
+      p.apk.override (a: { inputs = a.inputs // {
+        engine = p.engine.override { gmpSrc = /path/to/modified-gmp; }; }; })'
+
+## Without Nix
 
 The scripts fetch each source at its pinned revision from its upstream repository. A
 release's source archive, `lean-offline-VERSION-source.tar.xz`, contains:
@@ -18,13 +87,13 @@ release's source archive, `lean-offline-VERSION-source.tar.xz`, contains:
 Below, `$A` is the unpacked archive.
 
 Requirements:
-- Linux x86_64 with git, curl, python3, zstd, cmake, ninja, make and perl;
-- Android SDK with platform 36 and build-tools, and NDK r29 (29.0.14206865);
+- Linux x86_64 with git, curl, python3, zstd, cmake, ninja, make, m4 and perl;
+- Android SDK with platform 36 and build-tools 35.0.0, and NDK r29 (29.0.14206865);
 - JDK 17, and Gradle 8.14.3 (only to create the Gradle wrapper);
 - elan with the Lean toolchain v4.36.0;
 - Node.js 20 or newer.
 
-## 1. Engine
+### 1. Engine
 
     ANDROID_NDK_HOME=/path/to/ndk BUILD_DIR=build/engine engine/build-lean-android.sh
 
@@ -41,31 +110,33 @@ To build from the archive's sources instead, put them where the script would clo
     cp -r $A/engine/lean4 $A/engine/libuv $A/engine/openssl build/engine/
     cp -r $A/engine/cadical build/engine/cadical/src/cadical
     tar xJf $A/engine/gmp-6.3.0.tar.xz -C build/engine
-    LEAN_SRC_HASH=<the revision of engine/lean4 in SOURCES.md> \
-      ANDROID_NDK_HOME=/path/to/ndk BUILD_DIR=build/engine engine/build-lean-android.sh
+    mkdir -p build/engine/lean4/.git/objects build/engine/lean4/.git/refs
+    echo <revision> > build/engine/lean4/.git/HEAD
+    LEAN_SRC_HASH=<revision> ANDROID_NDK_HOME=/path/to/ndk BUILD_DIR=build/engine \
+      engine/build-lean-android.sh
 
-### Relinking with a modified GMP
+`<revision>` is the revision of `engine/lean4` in `SOURCES.md`; Lean's build embeds the
+revision it reads from `.git/HEAD`.
 
-GMP is built from `build/engine/gmp-6.3.0` into `build/engine/gmp-install` and linked
-statically into `libleanshared.so`. To use a modified GMP:
+To relink with a modified GMP: GMP is built from `build/engine/gmp-6.3.0` into
+`build/engine/gmp-install`.
 
     rm -rf build/engine/gmp-6.3.0 build/engine/gmp-install
     cp -r /path/to/modified-gmp build/engine/gmp-6.3.0
     FORCE_CONFIGURE=1 ANDROID_NDK_HOME=/path/to/ndk BUILD_DIR=build/engine engine/build-lean-android.sh
 
-For another GMP version, set `GMP_VERSION` and use `build/engine/gmp-$GMP_VERSION`. Then build
-the APK (step 4) with the new engine and the same client and content.
+For another GMP version, set `GMP_VERSION` and use `build/engine/gmp-$GMP_VERSION`.
 
-## 2. Client
+### 2. Client
 
     client/build-client.sh $A/client/lean4game    # or a new directory: it clones lean4game
 
-This applies `client/world-layout-dagre.patch` to lean4game at the pinned revision, then runs
+This applies the patches in `client/` to lean4game at the pinned revision, then runs
 `npm ci` and `npm run build:client`. The client is written to `client/dist` in that
 directory. `$A/client/npm` has the registry tarballs of the npm packages that can be bundled
 into it, matching `package-lock.json` as patched.
 
-## 3. Content
+### 3. Content
 
     content/build_game.py --src build/src --out build/content
 
@@ -77,14 +148,12 @@ For every game of `content/games.json`, this:
 
 The archive's `games/` and `lake/` hold the same sources.
 
-## 4. APK
+### 4. APK
 
     ENGINE_OUT=build/engine/out CLIENT_DIST=$A/client/lean4game/client/dist \
-    CONTENT_OUT=build/content SIGNING=my-signing.properties VERSION_NAME=0.4.0 VERSION_CODE=7 \
+    CONTENT_OUT=build/content SIGNING=my-signing.properties \
     ANDROID_HOME=/path/to/sdk ANDROID_NDK_HOME=/path/to/ndk GRADLE=/path/to/gradle \
       scripts/build-apk.sh
 
 `my-signing.properties` names your own key: `storeFile`, `storePassword`, `keyAlias` and
-`keyPassword`. The APK is written to `build/dist`.
-
-To install it in place of the published app, uninstall that app first ([LICENSES.md](LICENSES.md)).
+`keyPassword`; without it the APK is unsigned. The APK is written to `build/dist`.

@@ -288,8 +288,10 @@ below). They include seven of the eight games featured by the upstream server
     `iff_true`, which the level does not allow.
   - Knights and Knaves DSL_Knights_Knaves/10: the solution uses `not_false`, which the
     next level introduces; `fun f => f` proves `¬False` too.
-  - Reintroduction NaturalNumbersWorld/10: `rw [pred_comp_succ]` no longer changes the goal
-    on v4.36.
+  - Reintroduction NaturalNumbersWorld/10: `pred_comp_succ` in `rw [pred_comp_succ]` does
+    not resolve there (the theorem is `ReintroductionToProofs.Nat.pred_comp_succ`). In v0.4.0
+    this was described as "no longer changes the goal": Lean lost the error, see "Errors Lean
+    did not report" below.
   - Linear Algebra InnerProductWorld/3, /5, /6, /7: the solutions use theorems the game
     does not make available (`inner_smul_right_v`, `inner_add_right_v`, `left_smul_ortho`,
     `ortho_swap`, the class field `InnerProductSpace_v.inner_smul_left`), and /6 ends with
@@ -586,6 +588,197 @@ For v0.4.0 the build inputs were checked against these sources:
   The only change in a checkout is the date in `.i18n/*/Game.pot`, which `lake build`
   rewrites and the APK does not contain.
 
+## Building with Nix
+
+`nix build .` builds the unsigned APK on x86_64 and aarch64 Linux (`BUILDING.md`). The flake
+pins nixpkgs (nixos-26.05). Every part is a derivation, and the existing scripts do the work:
+- `engine`: `engine/build-lean-android.sh`, with the pinned sources put in place;
+- `client`: lean4game with `client/*.patch`, its npm packages fetched by hash;
+- `mathlibCache`, `game-REPO` (one per game) and `content` (their trees merged);
+- `apk`: `scripts/apk-inputs.sh`, then Gradle offline, `scripts/check-apk.sh` and the JVM unit
+  tests.
+
+Signing is separate (`nix run .#sign`).
+
+### Android tools on aarch64
+
+Google ships the NDK's compiler toolchain and `aapt2` only for x86_64 Linux. On aarch64 the
+flake runs these same programs under QEMU user-mode emulation (qemu-user 10.2.4), with an
+x86_64 glibc from nixpkgs (`nix/x86-64.nix`).
+
+The NDK's `bin/` holds a wrapper script per program on both hosts (`nix/ndk.nix`):
+- clang starts itself (cc1, when it also links) and the linker as subprocesses, which an
+  emulated program cannot exec. With `-no-canonical-prefixes` it takes its directory from
+  `argv[0]`, the wrapper's, so these subprocesses go through the wrappers too.
+- The NDK's store path differs between the hosts, and the NDK's CMake toolchain compiles with
+  `-g`. The path would end up in debug information and so in the build ID, which stripping
+  keeps. When compiling, the wrapper maps it to `/android-ndk` (`-ffile-prefix-map`).
+
+`toolchain-test` (`nix flake check`) compiles C and C++, links, archives, strips, builds a CMake
+project with the NDK's toolchain file and runs `aapt2` (also as a daemon). All its outputs are
+identical on both hosts.
+
+### Building offline
+
+- **Lean's build without git.** Lean's CMake embeds the commit from `.git/HEAD`, which the
+  derivation writes. It would download `leantar`; the host toolchain's is used
+  (`-DLEANTAR`). It runs `/usr/bin/env bash`, which is rewritten in Lean's build templates.
+  The engine script names the sysroot by a link in the build directory, because `lean`
+  records the C compiler flags (for `leanc`) and the NDK's path would end up in the engine.
+  GMP gets the NDK's `llvm-ar`/`llvm-ranlib`/`llvm-nm`, not the host's binutils.
+- **Mathlib.** A fixed-output derivation of what `lake exe cache get` downloads: the build
+  directories of Mathlib and the packages of its manifest. Its hash is the same on both hosts.
+  It unpacks every file from the cache (`cache unpack!`), also those the cache tool needed
+  itself, and leaves out the cache tool's own files, which name the toolchain's store path.
+- **Games.** `lake build` offline. The Lake packages are fetched sources whose `.git/HEAD`
+  names the manifest's revision, so Lake does not fetch them, plus writable copies of the
+  Mathlib cache. The games build one after another (each `lake build` uses every core).
+  `pack_game.py` takes the revision as an argument.
+- **Gradle.** Gradle runs through nixpkgs' setup hook with the Maven artefacts recorded in
+  `nix/gradle-deps.json`. They were recorded on both hosts, with the same result. `aapt2` comes
+  from the Nix store (`android.aapt2FromMavenOverride`).
+
+### Results
+
+First with v0.4.0's inputs (before the fixes below):
+- **Content:** byte-identical to v0.4.0's: 62,926 files, `games.json` and the closures. The
+  v0.4.0 gates therefore hold for it.
+- **Client:** identical to v0.4.0's 72 files.
+- **Engine:** differs from v0.4.0's only in build paths. The installation check covers:
+  AArch64, `linker64`, no store paths in the dynamic section, the githash, 16 KiB alignment.
+- **Unsigned APK:** byte-identical on x86_64 and aarch64 (941,257,450 bytes, sha256
+  `5d0038d2…`).
+- **Against the published v0.4.0 APK:** the same 240 entries. The differences:
+  - the engine's two libraries;
+  - Gradle's version in `kotlin-tooling-metadata.json`;
+  - the bundles whose files had other modes than 0644 (contents identical; the bundles' tar
+    entries now always have 0644, which the app's untar ignores);
+  - the bundle index and the bundles' `.src` stamps.
+
+  The published APKs have WebView remote debugging on (the device tests drive the app
+  through it), and so does the Nix build.
+- **v0.4.1 (with the fixes below):** the unsigned APK is again byte-identical on both hosts
+  (941,265,014 bytes, sha256 `8812145a…`).
+- **Times on 16 cores:**
+
+  | | Engine | Eleven games (in turn) | APK |
+  |---|---|---|---|
+  | x86_64 | 11 min | 35 min | 15 min |
+  | aarch64 | 63 min (emulated toolchain) | 34 min | 12 min |
+
+  The engine builds while the games do.
+
+## Fixes from playing v0.4.0 (v0.4.1)
+
+### Errors Lean did not report
+
+In Robo (Babylon 5) `by_cases h : Even i` showed only "declaration uses `sorry`" (`i` is only
+bound inside a sum). In NNG and Reintroduction, `rw [h]` with an unknown `h` did the same.
+The official server with these games behaves the same.
+
+Cause: these games declare their own versions of built-in tactics with exactly the built-in
+syntax. Every such command then parses two ways, and Lean v4.36 loses the error of the failing
+alternative: the tactic block stops there without a message. A 15-line example without any
+game or Mathlib shows it (draft report for Lean).
+
+Fix: `content/patches/REPO/tactic-priority.patch` adds `(priority := high)` to the game's 21
+such declarations (`content/games.json` lists the patches; `build_game.py` and the Nix build
+apply them):
+
+| Game | Declarations |
+|---|---|
+| NNG | `rw`, `use`, `induction`, `cases`, `decide`, `left`, `right`, `rfl`, `have`, `let`, `suffices` |
+| Reintroduction | `rw`, `use`, `induction`, `constructor` |
+| Robo | `by_cases`, `induction`, `constructor`, `ring` |
+| Number Theory | `have` |
+| STG4 | `push_neg` |
+
+Number Theory's `ring` already had it.
+
+`tools/prio_variants.py` compares each patched game with the unpatched one, each built and
+checked in its own Lake workspace. It runs every case of the gates plus, for each reference
+step using a patched tactic: the step alone, the step twice, and the step with an unknown
+name. Every reference solution completes in both variants, and nothing is unexplained:
+
+| Game | Cases | Same | Lost errors (now reported) | Explained differences |
+|---|---|---|---|---|
+| NNG | 1,381 | 1,204 | 134 | 43 |
+| Number Theory | 993 | 769 | 0 | 224 |
+| Reintroduction | 2,060 | 1,992 | 46 | 22 |
+| Robo | 1,887 | 1,879 | 3 | 5 |
+| STG4 | 624 | 624 | 0 | 0 |
+
+- **Lost errors:** all are "Unknown identifier", for `zzz` or for a hypothesis used before it
+  exists (`by_cases h : a ≤ b` alone, `rw [hk]` alone). Among them is Reintroduction
+  NaturalNumbersWorld 10's upstream solution (above): its `pred_comp_succ` does not resolve.
+- **Explained differences:** all are at commands that fail in both variants. The patched
+  variant:
+  - adds the error the unpatched one lost (e.g. ``Unknown identifier `zzz` `` besides
+    "induction failed");
+  - drops the duplicate of an inventory message. The game server's check walked both
+    readings of an ambiguous command, so e.g. "You have not unlocked the tactic 'have' yet!"
+    came twice; these are the 224 of Number Theory;
+  - shows other goals after the failed command, which the typewriter does not show.
+
+  `prio_variants.py` accepts only these.
+
+A first run of this comparison was wrong: both variants ran the unpatched game, because Lean's
+server sets itself up with the Lake configuration of the level file's workspace and ignores the
+given `LEAN_PATH`. Each variant now runs in its own workspace. (The gates of `run_gates.py`
+compare installed trees, which have no Lake configuration, and were not affected.)
+
+`tools/lost_errors.json` holds the reported cases. `tools/check_errors.py` (part of
+`run_gates.py`) and `multigame_test.py errors` (on the device) require their error, no
+warning about `sorry`, and an incomplete level.
+
+The app also explains a check that Lean stops without an error (`CheckResults.kt`). In such a
+result goals remain after the last command but no command has an error; otherwise the hidden
+"unsolved goals" error is always there. Which command Lean stopped at is not known: the
+commands from that one on show the goals from before it, but so does a command that changes
+nothing. So the last command, usually the one just entered, gets the error "Lean stopped
+checking the proof at this command or an earlier one without giving a reason …" (in the
+client's language). The client then treats it as failed and puts it back into the input. The
+warning about `sorry` is dropped unless the player wrote `sorry` or `admit`. The app
+also drops repeated diagnostics of a step (same severity, message and position). Robo's
+`by_cases` elaborates the player's proposition three times, so its error came three times.
+JVM unit tests cover the cases (`android/app/src/test`, run by the Nix build).
+
+### The client
+
+Patches in `client/`:
+- `goal-tabs-input.patch`: while another goal than the first is shown, the input is disabled
+  and inserting hypotheses is off, as in the official site's client (a command applies to the
+  first goal). The selection is reset for every new proof, result, level and mask.
+- `display-intermediate-goals.patch`: lean4game's own later commit d49ed9a3, "Intermediate
+  goal solved! 🎉" after a command that solves a goal.
+- `inventory-same-names.patch`: items of an inventory tab that share their display name are
+  shown by their full names (Robo calls both `Set.subset_iff` and `Finset.subset_iff`
+  "subset_iff").
+
+The app (`bridge.js`): tapping monospaced text copies it to the clipboard, as selecting it by
+hand is hard on a phone. That covers `code` in texts, a goal's expression, a line of
+hypotheses and a command. Buttons, links, inputs and tabs keep their function. The text
+flashes; Android 13 and later confirm the copy themselves, and the app shows "Copied" before
+that.
+
+The panels do not scroll sideways either (also `bridge.js`). The page, a panel's body, the
+proof, the chat and the inventory scrolled sideways as soon as something in them was wider than
+the screen, so a sideways drag pulled the proof off the screen and showed the background. Long
+lines wrap, and hints and messages scroll sideways in their own boxes. In the device test, a
+2000 px wide element in the proof and a sideways drag move it by 236 px without the rule and by
+0 px with it.
+
+Device tests:
+- `goal-tabs`: Robo Babylon 5 with several goals (older steps, insertion, the Raw mask, another
+  level), and NNG's intermediate goal message;
+- `inventory-names`;
+- `errors`;
+- `lost-retry`: with the test hook `loseError` (test builds), the app removes Lean's error
+  for `rw [zzz]` as Lean v4.36 loses one; the check reports that Lean stopped, and the command
+  can be corrected in the game;
+- `copy`;
+- `sideways` (with a control run in which the panels may scroll sideways again).
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).
@@ -613,8 +806,10 @@ android/   Gradle project (Kotlin, Compose shell, WebView game host, engine serv
 engine/    scripts + patches: cross-compile Lean for Android
 content/   scripts: build games, collect olean closures, pack assets, catalog
 client/    build-client.sh and the patch for the lean4game client
-scripts/   build-apk.sh: assemble the APK (engine, client, content)
+scripts/   build-apk.sh: assemble the APK (apk-inputs.sh, Gradle, check-apk.sh)
 tools/     tests and gates (device, differential checks), source archive
+flake.nix  the Nix build (`nix build .`) for x86_64 and aarch64 Linux hosts
+nix/       its derivations, pinned sources and hashes
 ```
 
 Large artifacts (toolchains, build trees, oleans, APKs) are never committed.

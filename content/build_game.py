@@ -2,7 +2,8 @@
 """Build the games listed in games.json and package them for the app.
 
 For each game: clone it at the pinned commit into SRC_DIR/<repo>-<commit> (a commit that is
-only on a pull request is fetched by the entry's "ref", e.g. refs/pull/28/head), fetch Mathlib's
+only on a pull request is fetched by the entry's "ref", e.g. refs/pull/28/head), apply the
+entry's "patches" (content/patches/<repo>/), fetch Mathlib's
 prebuilt files if the game uses Mathlib (`lake exe cache get`), `lake build` with the
 dependency versions pinned in the game's lake-manifest.json (no `lake update`), then
 pack_game.py into OUT_DIR. Requires git, elan and zstd.
@@ -42,6 +43,11 @@ def main():
         if not have and g.get("ref"):
             run(["git", "fetch", "-q", "origin", g["ref"]], cwd=d)
         run(["git", "-c", "advice.detachedHead=false", "checkout", "-q", g["commit"]], cwd=d)
+        for patch in g.get("patches", []):  # content/patches/REPO/, see games.json
+            f = HERE / "patches" / g["repo"] / patch
+            if subprocess.run(["git", "apply", "--check", "-R", str(f)], cwd=d,
+                              capture_output=True).returncode != 0:  # not applied yet
+                run(["git", "apply", str(f)], cwd=d)
         manifest = json.loads((d / "lake-manifest.json").read_text())
         if any(p["name"] == "mathlib" for p in manifest["packages"]):
             run(["lake", "exe", "cache", "get"], cwd=d)

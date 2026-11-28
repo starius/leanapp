@@ -118,6 +118,9 @@ class ContentStore private constructor(private val context: Context) {
         }
     }
 
+    /** Test builds only: the test hook NAME's text, e.g. `loseError` (see LeanServer) */
+    fun testHook(name: String): String? = hooks?.optString(name, "")?.ifEmpty { null }
+
     private fun pause(point: String) {
         val ms = hooks?.optLong(point, 0) ?: 0
         if (ms > 0) {

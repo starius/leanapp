@@ -223,6 +223,10 @@ class LeanServer(
     private val ensureGame: (GameEntry) -> CompletableFuture<Unit>,
     /** tells the user that a game could not be prepared */
     private val onInstallError: (GameEntry, Throwable) -> Unit,
+    /** the error for a command Lean stopped at without one, in a language (see CheckResults) */
+    private val stoppedMessage: (language: String) -> String,
+    /** test builds: errors containing this are made lost, see CheckResults.loseError */
+    private val loseError: String? = null,
 ) {
     private val instances = ConcurrentHashMap<String, LeanInstance>()
     private val scheduler = Executors.newScheduledThreadPool(2)
@@ -422,11 +426,15 @@ class LeanServer(
                 current.uri?.let { closeDoc(instance, it, current.doc) }
             },
         )
-        try {
-            return f.get()
+        val result = try {
+            f.get()
         } catch (e: ExecutionException) {
             throw e.cause ?: e
         }
+        val tactics = input.optJSONArray("tactics")?.let { a -> (0 until a.length()).map { a.optString(it) } }
+        val checked = loseError?.let { CheckResults.loseError(result, it) } ?: result
+        return CheckResults.explainSilentStop(CheckResults.dropDuplicates(checked), tactics ?: emptyList(),
+            stoppedMessage(input.optString("language", "en")))
     }
 
     private class CheckDoc {

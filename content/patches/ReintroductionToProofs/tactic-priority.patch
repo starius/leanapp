@@ -1,0 +1,52 @@
+diff --git a/Game/Metadata/Tactic/Constructor.lean b/Game/Metadata/Tactic/Constructor.lean
+index e99a451..0c0209d 100644
+--- a/Game/Metadata/Tactic/Constructor.lean
++++ b/Game/Metadata/Tactic/Constructor.lean
+@@ -7,7 +7,7 @@ open Lean Meta Elab Tactic
+ namespace Game
+ 
+ @[inherit_doc Lean.Parser.Tactic.constructor]
+-macro (name := constructor) "constructor" : tactic =>
++macro (name := constructor) (priority := high) "constructor" : tactic =>
+   `(tactic| fconstructor)
+ 
+ extend_docs Game.constructor after "The variant used in the ReintroductionToProofs game is called
+diff --git a/Game/Metadata/Tactic/Induction.lean b/Game/Metadata/Tactic/Induction.lean
+index aa965f7..cc07a10 100644
+--- a/Game/Metadata/Tactic/Induction.lean
++++ b/Game/Metadata/Tactic/Induction.lean
+@@ -42,7 +42,7 @@ Usage: `induction n with d hd`.
+ 
+ *(The actual `induction` tactic has a more complex `with`-argument that works differently)*
+ -/
+-elab (name := induction) "induction " tgts:(Parser.Tactic.elimTarget,+)
++elab (name := induction) (priority := high) "induction " tgts:(Parser.Tactic.elimTarget,+)
+     usingArg:((" using " ident)?)
+     withArg:((" with" (ppSpace colGt binderIdent)+)?)
+     genArg:((" generalizing" (ppSpace colGt ident)+)?) : tactic => do
+diff --git a/Game/Metadata/Tactic/Rw.lean b/Game/Metadata/Tactic/Rw.lean
+index 2663816..23b49ab 100644
+--- a/Game/Metadata/Tactic/Rw.lean
++++ b/Game/Metadata/Tactic/Rw.lean
+@@ -17,7 +17,7 @@ open Lean.Meta Lean.Elab.Tactic Lean.Parser.Tactic
+ /--
+ Modified `rw` tactic. For this game, `rw` works exactly like `rewrite`.
+ -/
+-syntax (name := rewriteSeq) "rw" (config)? rwRuleSeq (location)? : tactic
++syntax (name := rewriteSeq) (priority := high) "rw" (config)? rwRuleSeq (location)? : tactic
+ 
+ @[tactic MyNat.rewriteSeq] def evalRewriteSeq : Tactic := fun stx => do
+   let cfg ← elabRewriteConfig stx[1]
+diff --git a/Game/Metadata/Tactic/Use.lean b/Game/Metadata/Tactic/Use.lean
+index d0b90ec..fce7970 100644
+--- a/Game/Metadata/Tactic/Use.lean
++++ b/Game/Metadata/Tactic/Use.lean
+@@ -19,7 +19,7 @@ Note that the version for this game is somewhat weaker than the real one. For ex
+ automatically tries to apply `rfl` afterwards.
+ -/
+ -- @[inherit_doc Mathlib.Tactic.useSyntax]
+-elab (name := MyNat.useSyntax) "use" ppSpace args:term,+ : tactic => do
++elab (name := MyNat.useSyntax) (priority := high) "use" ppSpace args:term,+ : tactic => do
+   -- use Mathlib's `use` without any discharger
+   let discharger := evalTactic (← `(tactic|skip))
+   runUse false discharger args.getElems.toList

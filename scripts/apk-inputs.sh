@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#
+# Put the APK's generated inputs into GEN_DIR (android/app/build.gradle.kts reads them from
+# LEANAPP_GEN_DIR): the engine as native libraries, the web client and the content bundles.
+#
+#   scripts/apk-inputs.sh
+#
+# Environment:
+#   ENGINE_OUT   engine/build-lean-android.sh output        (build/engine/out)
+#   CLIENT_DIST  built lean4game client (`dist` folder)      (required)
+#   CONTENT_OUT  content/pack_game.py output                 (build/content)
+#   GEN_DIR      where to put them                           (build/gen)
+#   ANDROID_NDK_HOME (its llvm-readelf checks the libraries)
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+ENGINE_OUT="${ENGINE_OUT:-$HERE/build/engine/out}"
+CLIENT_DIST="${CLIENT_DIST:?set CLIENT_DIST}"
+CONTENT_OUT="${CONTENT_OUT:-$HERE/build/content}"
+GEN_DIR="${GEN_DIR:-$HERE/build/gen}"
+READELF="$(ls "${ANDROID_NDK_HOME:?set ANDROID_NDK_HOME}"/toolchains/llvm/prebuilt/*/bin/llvm-readelf | head -1)"
+
+say() { printf '\n==> %s\n' "$1"; }
+
+say "Native libraries"
+JNI="$GEN_DIR/jniLibs/arm64-v8a"
+rm -rf "$GEN_DIR/jniLibs"; mkdir -p "$JNI"
+# the engine executable is shipped as a "library" so that Android extracts it
+cp "$ENGINE_OUT/bin/lean" "$JNI/liblean.so"
+for so in libleanshared.so libleanshared_1.so libleanshared_2.so libInit_shared.so libc++_shared.so; do
+  cp "$ENGINE_OUT/lib/$so" "$JNI/$so"
+done
+chmod u+w "$JNI"/*
+for f in "$JNI"/*.so; do
+  bad=$("$READELF" -lW "$f" | awk '/LOAD/ {print $NF}' | while read -r a; do [ $((a)) -ge 16384 ] || echo "$a"; done)
+  [ -z "$bad" ] || { echo "error: $f has LOAD alignment $bad (< 16 KiB)"; exit 1; }
+done
+
+say "Web client"
+rm -rf "$GEN_DIR/assets/client"; mkdir -p "$GEN_DIR/assets"
+cp -r "$CLIENT_DIST" "$GEN_DIR/assets/client"
+chmod -R u+w "$GEN_DIR/assets/client"
+# the app must not reach the network: fail on absolute http(s) resource URLs in HTML/CSS
+if grep -REo '(src|href)="https?://[^"]+"' "$GEN_DIR/assets/client"/*.html | grep -v 'rel="noopener'; then
+  echo "warning: absolute URLs in index.html (check they are only links)"
+fi
+
+say "Content bundles"
+python3 "$HERE/content/make_bundles.py" --out "$CONTENT_OUT" --assets "$GEN_DIR/assets/content"

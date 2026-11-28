@@ -145,6 +145,13 @@ class MainActivity : Activity() {
             .show()
     }
 
+    /** The app's resources in LANGUAGE (a language tag of the client, e.g. `pt-BR`) */
+    private fun localized(language: String): android.content.Context {
+        val config = android.content.res.Configuration(resources.configuration)
+        config.setLocale(java.util.Locale.forLanguageTag(language.ifEmpty { "en" }))
+        return createConfigurationContext(config)
+    }
+
     // ---- the game client ----
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -159,6 +166,8 @@ class MainActivity : Activity() {
             tzFile = installAsset("tz/UTC", File(filesDir, "tz/UTC")),
             ensureGame = { g -> content.ensureGame(g) },
             onInstallError = { g, e -> onMain { showInstallError(g, e) } },
+            stoppedMessage = { lang -> localized(lang).getString(R.string.check_stopped) },
+            loseError = content.testHook("loseError"),
         )
         lean = server
         val games = content.games
@@ -317,6 +326,16 @@ class MainActivity : Activity() {
                         .put("contentType", r.contentType)
                         .put("body", r.body?.toString(Charsets.UTF_8) ?: "")
                     onMain { reply.postMessage(out.toString()) }
+                }
+            }
+            "copy" -> {
+                val text = msg.optString("text")
+                getSystemService(android.content.ClipboardManager::class.java)
+                    ?.setPrimaryClip(android.content.ClipData.newPlainText("Lean", text))
+                Log.i(TAG, "copied ${text.length} characters")
+                // Android 13 and later confirm copies themselves
+                if (android.os.Build.VERSION.SDK_INT < 33) {
+                    android.widget.Toast.makeText(this, R.string.copied, android.widget.Toast.LENGTH_SHORT).show()
                 }
             }
             "download" -> {

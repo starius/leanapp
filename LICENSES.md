@@ -30,18 +30,32 @@ Each release is published with two companion files:
 
 ## The GPL-3.0 parts and what the app changes
 
-- **The lean4game client** is built from its source with `client/world-layout-dagre.patch`
-  (`client/build-client.sh`). The patch has the world map laid out by dagre (MIT) instead of
-  klay. Upstream lean4game uses klay, whose klayjs is under EPL-1.0, which is not compatible
-  with GPL-3.0.
+- **The lean4game client** is built from its source with the patches in `client/`
+  (`client/build-client.sh`):
+  - `world-layout-dagre.patch` has the world map laid out by dagre (MIT) instead of klay.
+    Upstream lean4game uses klay, whose klayjs is under EPL-1.0, which is not compatible with
+    GPL-3.0.
+  - `goal-tabs-input.patch` disables the command input while another goal than the first is
+    shown, as the official server's client does (a command applies to the first goal).
+  - `display-intermediate-goals.patch` is lean4game's own later fix (commit d49ed9a3), which
+    shows "Intermediate goal solved! 🎉" after a command that solves a goal.
+  - `inventory-same-names.patch` shows items of the inventory that share their display name
+    (e.g. Robo's `Set.subset_iff` and `Finset.subset_iff`, both "subset_iff") by their full
+    names.
 
   The app serves the client from the APK and loads
   `android/app/src/main/assets/web/bridge.js` into its page (`MainActivity.kt`), which
   connects it to the Lean server on the device instead of a remote one. The client, with the
   patch and `bridge.js`, is distributed under GPL-3.0.
-- **GameServer and STG4** are compiled unmodified by Lake. As in every library package,
+- **GameServer** is compiled unmodified by Lake. **STG4** is compiled with
+  `content/patches/STG4/tactic-priority.patch` (below). As in every library package,
   `content/slim_oleans.lean` replaces the theorem proofs in the private part of their compiled
   modules (`.olean.private`) with `sorryAx`.
+- **Game patches.** Five games (NNG, Robo, STG4, Reintroduction to Proofs, Number Theory) are
+  built with `content/patches/REPO/tactic-priority.patch` (listed in `content/games.json`). The
+  patch gives the game's own versions of tactics such as `rw` priority over the built-in
+  tactics of the same syntax. Otherwise Lean v4.36 parses such a command both ways and can lose
+  its error message (e.g. NNG's `rw [h]` with an unknown `h` showed no error).
 - **Corresponding source.** The corresponding source of these parts is in the source archive:
   - their sources at the built revisions;
   - the npm packages bundled into the client;

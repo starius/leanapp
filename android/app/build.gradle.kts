@@ -5,6 +5,9 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// The version of a release (environment variables override it).
+val versionProps = Properties().apply { file("../version.properties").inputStream().use { load(it) } }
+
 // Release signing comes from a properties file outside the repository.
 val signingProps = Properties().apply {
     val f = file(System.getenv("LEANAPP_SIGNING") ?: "../signing.properties")
@@ -14,13 +17,14 @@ val signingProps = Properties().apply {
 android {
     namespace = "app.leanoffline"
     compileSdk = 36
+    buildToolsVersion = "35.0.0"
 
     defaultConfig {
         applicationId = "app.leanoffline"
         minSdk = 29
         targetSdk = 36
-        versionCode = (System.getenv("LEANAPP_VERSION_CODE") ?: "1").toInt()
-        versionName = System.getenv("LEANAPP_VERSION_NAME") ?: "0.1.0"
+        versionCode = (System.getenv("LEANAPP_VERSION_CODE") ?: versionProps.getProperty("versionCode")).toInt()
+        versionName = System.getenv("LEANAPP_VERSION_NAME") ?: versionProps.getProperty("versionName")
         ndk { abiFilters += listOf("arm64-v8a") }
         // remote debugging of the WebView (useful while testing pre-release builds)
         buildConfigField("boolean", "WEBVIEW_DEBUG", System.getenv("LEANAPP_WEBVIEW_DEBUG") ?: "false")
@@ -77,4 +81,7 @@ kotlin {
 dependencies {
     implementation("androidx.webkit:webkit:1.14.0")
     implementation("com.github.luben:zstd-jni:1.5.7-6@aar")
+    testImplementation("junit:junit:4.13.2")
+    // Android's org.json is a stub in local unit tests
+    testImplementation("org.json:json:20240303")
 }
