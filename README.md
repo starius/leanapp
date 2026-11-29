@@ -1,0 +1,113 @@
+# Lean Offline
+
+Lean 4 games on Android, with every proof checked by Lean on the phone. No internet
+connection is needed: the APK contains Lean v4.36, the games and the libraries they use,
+Mathlib included.
+
+The app runs the interface of the games' website, the
+[lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
+proof as the game server does: goals, errors, hints and completed levels.
+
+Version 0.4.1. The app has the games only for now. A Lean console, offline books and
+importing Lean projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
+
+## Games
+
+Eleven games, 879 levels:
+
+| Game | Levels | Languages |
+|---|---|---|
+| [Natural Number Game](https://github.com/leanprover-community/NNG4) | 79 | de, en, fr, it, ko, pt-BR, ru, uk, zh |
+| [Robo](https://github.com/hhu-adam/Robo) | 157 | de, en, es, ru, zh |
+| [Set Theory Game](https://github.com/djvelleman/STG4) | 51 | en, es, ru |
+| [A Lean Intro to Logic](https://github.com/Trequetrum/lean4game-logic) | 88 | en |
+| [Reintroduction to Proofs](https://github.com/emilyriehl/ReintroductionToProofs) | 158 | en |
+| [Knights and Knaves](https://github.com/JadAbouHawili/KnightsAndKnaves-Lean4Game) | 59 | en |
+| [Linear Algebra Game](https://github.com/ZRTMRH/LinearAlgebraGame) | 43 | en |
+| [Number Theory Game](https://github.com/k88-b/NumberTheoryGame) | 64 | en, ru |
+| [Introduction to Program Verification](https://github.com/GitHubAvailable/ProgramVerificationGame) | 48 | en, zh |
+| [Hilbert Geometry Game](https://github.com/mmasdeu/geometry) | 36 | en |
+| [Vector Calculus in Lean](https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game) | 96 | en |
+
+These are all the lean4game games we found that run on Lean v4.36 and whose levels can all
+be completed. For seven of them the app has the lean4game maintainers' ports to Lean v4.36,
+which were still open pull requests to the games when they were pinned.
+`content/games.json` pins each game to a commit.
+
+## Using the app
+
+- Requires Android 10 or newer on a 64-bit ARM device (arm64-v8a).
+- Storage: the APK is about 940 MB. The first launch unpacks Lean, the libraries every game
+  uses and each game's own levels and modules (about 1.5 GB). The first time you open a
+  game, the other libraries it needs are unpacked. With every game opened, the app takes
+  about 5.2 GB.
+- Each release has three files: the APK, `lean-offline-VERSION-source.tar.xz` and
+  `lean-offline-VERSION-notices.txt`. The source archive has the app, Lean and the libraries
+  linked into it, the client with its npm packages, and every game with its Lake packages,
+  at the revisions built. The notices file has the license texts of every part, including
+  the prebuilt Android libraries and the NDK's C++ runtime, whose source is not in the
+  archive.
+- Progress is kept on the phone. From a game's menu you can download it as a file and
+  upload it again, in the website's format. Where a game's levels differ between the
+  website and the version in the app, progress may not line up.
+
+## How it works
+
+- **Engine**: Lean v4.36.0, cross-compiled for Android arm64 with the NDK (`engine/`). The
+  app starts `lean --server` as a child process.
+- **Client**: the lean4game client, built from source with a few patches (`client/`). It
+  runs in a WebView, served from the APK. `bridge.js` connects it to the app instead of to a
+  server. Nothing listens on a network port.
+- **Game server**: the app's Kotlin code (`android/`) does what lean4game's server does:
+  it serves the game data and checks proofs with `Game.checkProof`.
+- **Content**: each game is built with Lake (`content/`) and packed into compressed bundles
+  that games share. To save space, the libraries keep every declaration but not the proofs
+  of library theorems ([LICENSES.md](LICENSES.md#what-the-reduced-libraries-mean-for-checking)).
+
+[IMPLEMENTATION.md](IMPLEMENTATION.md) has the design, and the results of every version.
+
+## Building
+
+On Linux (x86_64 or aarch64) with Nix and flakes:
+
+    nix build .
+
+builds the unsigned APK in `result/`. Both kinds of host build the same APK, byte for byte.
+A build needs about 50 GB of disk and 16 GB of memory. On 16 cores it takes about 1¼ hours
+on x86_64 and 1½ hours on aarch64. To sign the
+APK with your own key:
+
+    nix run .#sign -- lean-offline.apk --ks my-release.jks --ks-key-alias release
+
+[BUILDING.md](BUILDING.md) explains the build, and how to build without Nix.
+
+## Tests
+
+- The JVM unit tests (`android/app/src/test`) run as part of the Nix build.
+- `tools/run_gates.py` compares the reduced libraries with a normal build of each game. It
+  installs the bundles the way the app does, then checks that both have the same
+  declarations, apart from the proofs of theorems. In every level it checks the reference
+  solution, part of it, wrong proofs and theorems the level does not allow, with both, and
+  requires the same results. For 13 levels whose upstream reference solution does not
+  complete, it uses a solution from `tools/level_fixtures.json` instead.
+- `tools/device_test.py`, `ui_test.py`, `multigame_test.py`, `upgrade_test.py` and
+  `save_roundtrip_test.py` test the APK on an Android device or container. They drive the
+  client through the WebView's debugging protocol, so they need a test build
+  (`LEANAPP_WEBVIEW_DEBUG=true`).
+
+## Documents
+
+- [BUILDING.md](BUILDING.md): building the APK, with or without Nix.
+- [LICENSES.md](LICENSES.md): the parts of the APK, their licenses and what the app changes
+  in them.
+- [PLAN.md](PLAN.md): the requirements and the research before the first version.
+- [IMPLEMENTATION.md](IMPLEMENTATION.md): the design and the results of each version.
+
+## License
+
+This repository is under the MIT License ([LICENSE](LICENSE)). The APK also contains parts
+under their own licenses, among them GPL-3.0 (the lean4game client, GameServer, Set Theory
+Game) and LGPL-3.0 (GMP). See [LICENSES.md](LICENSES.md).
+
+Lean Offline is an independent project. It is not affiliated with the Lean FRO, lean4game
+or the authors of the games.

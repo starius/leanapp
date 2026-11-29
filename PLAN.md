@@ -17,7 +17,7 @@ The user explicitly requires:
 5. A **Lean REPL/console** for experimentation while learning.
 6. **Compatible JSON game saves**, with import and export between the app and the existing games.
 7. **Lean project import and export**, preserving useful interoperability with a PC.
-8. A written plan in `/home/user/leanapp`; this phase is research and design, not implementation.
+8. A written plan in this repository; this phase is research and design, not implementation.
 
 The internal technical prototype can be small. That is a way to establish feasibility before packaging the broad library, not a change to the requested final scope.
 
@@ -270,11 +270,11 @@ Maintain an autosaved working copy and use explicit export/save-back actions. Pr
 
 ## 11. How Robo and Lean4Game fit
 
-The earlier source analysis examined `/home/user/Robo/in-browser` and the exact engine pin `9f0aadcc19cb9edc808ff29f38210cac3eec20d6`, rather than assuming the latest engine has the same architecture.
+The earlier source analysis examined Robo's in-browser version and the exact engine pin `9f0aadcc19cb9edc808ff29f38210cac3eec20d6`, rather than assuming the latest engine has the same architecture.
 
 At that pin, the browser uses WebSocket communication, and the relay starts native `lake serve`. More significantly, the [relay](https://github.com/leanprover-community/lean4game/blob/9f0aadcc19cb9edc808ff29f38210cac3eec20d6/relay/src/serverProcess.ts#L255-L353) constructs the imported level document with `LevelScope` and `Runner`, adds difficulty/inventory, and translates source positions. The local adapter must preserve this behavior and the game proof-state RPC, not merely replace the network connection.
 
-Robo's active game code has custom `simp`, `ring`, induction, constructor behavior, and matrix presentation. A generic Lean example checker alone does not preserve those semantics. Its shared metadata imports broad mathematical libraries even for early levels; see [local imports](/home/user/Robo/in-browser/Game/Metadata/FromMathlib.lean:20).
+Robo's active game code has custom `simp`, `ring`, induction, constructor behavior, and matrix presentation. A generic Lean example checker alone does not preserve those semantics. Its shared metadata imports broad mathematical libraries even for early levels; see Robo's `Game/Metadata/FromMathlib.lean`.
 
 Prototype with the actual Robo environment: show the initial goal in Logo level 2, accept `rfl`, reject invalid input, preserve hint behavior and disabled tactics. Then check automation, custom simplification, induction, intermediate goals, and matrix levels. These are representative engineering checks before the full catalog validation.
 

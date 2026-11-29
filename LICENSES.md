@@ -5,7 +5,8 @@ also contains the parts below, each under its own license.
 
 Each release is published with two companion files:
 - `lean-offline-VERSION-source.tar.xz`, the source of every part at the revision that was
-  built, with its license files (listed in its `SOURCES.md`);
+  built, with its license files (listed in its `SOURCES.md`), except the prebuilt Android
+  libraries (AndroidX, the Kotlin standard library, zstd-jni) and the NDK's C++ runtime;
 - `lean-offline-VERSION-notices.txt`, this file followed by the license texts of every part.
 
 [BUILDING.md](BUILDING.md) describes how to rebuild the APK from them.
