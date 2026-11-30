@@ -39,6 +39,22 @@
   multigame_test.py inventory-names  clear data; Robo's two "subset_iff" by their full names
   multigame_test.py copy         clear data; tapping monospaced text copies it
   multigame_test.py sideways     a sideways drag does not pull the proof off the screen
+  multigame_test.py lost-instance  Lean killed, then stopped as when idle: a command still gets its
+                                 result, Lean starts again by itself, no error shown
+  multigame_test.py crash-loop   Lean killed three times: no automatic start; the page says why and
+                                 its button starts Lean again
+  multigame_test.py worker-crash a worker killed while loading a level: checked again, no error
+  multigame_test.py level-switch Robo levels back and forth, a command on each visit: same imports
+                                 quick; other imports (Cantor 1, 2) work; at most two workers
+  multigame_test.py prepare      a world's first level, and the next level, loaded ahead of time
+  multigame_test.py timeout      a check past the timeout (test hooks): 504 with "Check again", its
+                                 Lean processes gone, the next levels work on a new instance
+  multigame_test.py single-doc   test hook maxDocs 1: back and forth works with one worker, same
+                                 imports still quick
+  multigame_test.py trim         Android reports low memory: documents opened ahead of time, then
+                                 all but the current one, are closed; checks go on
+  multigame_test.py loading-view while a level loads: introduction, statement, input saying so
+  multigame_test.py fence        Robo's funext documentation: its code blocks end where they should
   multigame_test.py solve GAME   (data kept) solve GAME's first level through the UI: progress
                                  for save_roundtrip_test.py
   multigame_test.py upgrade-full OLD.apk NEW.apk
@@ -662,7 +678,7 @@ CLICK_NTH = r"""((label, n) => {
   b.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, button: 0}))
   return 'clicked' })"""
 
-CLEAR_INPUT = r"""(() => { const ta = document.querySelector('textarea')
+CLEAR_INPUT = r"""(() => { const ta = document.querySelector('textarea'); if (!ta) return false
   const set = Object.getOwnPropertyDescriptor(ta.__proto__, 'value').set
   set.call(ta, ''); ta.dispatchEvent(new Event('input', {bubbles: true})); return true })()"""
 
@@ -1031,6 +1047,448 @@ def t_storage():
     expect(r["completed"], "Robo works after freeing space")
 
 
+# ---- loading levels, recovering Lean (v0.4.2) ----
+
+GO = r"""((path) => { history.pushState({}, '', path); dispatchEvent(new PopStateEvent('popstate', {state: {}}));
+  return location.pathname })"""
+# what the level page shows: ready = input enabled; errors as the client words them
+PAGE = r"""(() => {
+  const ta = document.querySelector('textarea')
+  const txt = document.body.innerText
+  const pre = [...document.querySelectorAll('pre')].map(p => p.innerText)
+  return {path: location.pathname, ready: !!ta && !ta.disabled, disabled: ta ? ta.disabled : null,
+          placeholder: ta ? ta.placeholder : null, value: ta ? ta.value : null,
+          checkError: /could not be checked/.test(txt), startError: /could not be started/.test(txt),
+          completed: /Level completed/.test(txt), tabs: (txt.match(/Active Goal/g) || []).length,
+          statement: pre.filter(t => /^(theorem|def|example) /.test(t)).length,
+          buttons: [...document.querySelectorAll('button')].map(b => b.innerText.trim()).filter(t => t),
+          text: txt} })()"""
+ROBO_W = f"/g/{ROBO}"
+
+
+def page(dt):
+    return dt.eval(PAGE)
+
+
+def go(dt, path):
+    print("go", dt.eval(GO + f"({json.dumps(path)})"), flush=True)
+
+
+def wait_ready(dt, path, timeout=120, errors=None):
+    """Seconds until the level at `path` shows its result with the input enabled (or its level
+    is completed); None on timeout. `errors` collects the error texts seen meanwhile."""
+    t0 = time.time()
+    time.sleep(0.3)
+    while time.time() - t0 < timeout:
+        p = page(dt)
+        if errors is not None and (p["checkError"] or p["startError"]):
+            errors.append(p["text"][-300:])
+        if p["path"] == path and (p["ready"] or p["completed"]) and not p["statement"]:
+            return round(time.time() - t0, 1)
+        time.sleep(0.2)
+    print("not ready:", {k: v for k, v in page(dt).items() if k != "text"})
+    return None
+
+
+def lean_tree():
+    """The Lean processes: [(pid, ppid, 'server' | 'worker')]"""
+    out = []
+    for line in sh("ps -A -o PID,PPID,ARGS | grep liblean.so | grep -v grep").splitlines():
+        cols = line.split()
+        if len(cols) >= 3:
+            out.append((cols[0], cols[1], "worker" if "--worker" in line else "server"))
+    return out
+
+
+def server_log():
+    return adb(S, "logcat", "-d", "-s", "LeanServer:*", check=False)
+
+
+def open_level(dt, path, lang="en"):
+    """Loads the page `path` (the client starts its own Lean instance)"""
+    dt.eval(f"localStorage.setItem('i18nextLng','{lang}'); location.href='{path}'; true")
+    time.sleep(3)
+    return DevTools(S)
+
+
+def typed(dt, text):
+    print("typed:", text, dt.eval(TYPE_AND_EXECUTE + f"({json.dumps(text)})"), flush=True)
+
+
+def t_lost_instance():
+    """Lean gone (NNG Tutorial 2, clear data): the Lean server process is killed, as Android may do,
+    and a command is executed: the app starts Lean again by itself, the command gets its result
+    and no error is shown at any time. The same after the instance was stopped, as after ten idle
+    minutes."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, NNG)
+    poll_phases(dt, iid)
+    path = f"/g/{NNG}/tutorial/2"
+    dt = open_level(dt, path)
+    expect(wait_ready(dt, path) is not None, "Tutorial 2 loads")
+    ref = reference(NNG, "Tutorial", 2)
+    servers = [p for p, _, k in lean_tree() if k == "server"]
+    print("servers:", servers)
+    sh(f"kill -9 {servers[0]}")
+    time.sleep(1)
+    errors = []
+    typed(dt, ref[0])
+    t = wait_ready(dt, path, errors=errors)
+    p = page(dt)
+    print("after the kill:", t, "s", {k: v for k, v in p.items() if k != "text"})
+    expect(t is not None and ref[0] in p["text"] and p["value"] == "", "the command's result arrives after Lean was killed")
+    expect(not errors, f"no error shown meanwhile {errors[:1]}")
+    new = [p for p, _, k in lean_tree() if k == "server"]
+    expect(bool(new) and new[0] != servers[0], "a new Lean server runs")
+
+    # as after ten idle minutes: the app stops the instance
+    dt.eval("""(() => { const f = window.fetch; window.__ids = new Set()
+      window.fetch = function (input, init) { const u = typeof input === 'string' ? input : input.url
+        const m = /instances\\/([^/]+)\\/check/.exec(u); if (m) window.__ids.add(m[1]); return f.apply(this, arguments) }
+      return true })()""")
+    typed(dt, "simp")  # fails in this level; it only makes the client name its instance
+    wait_ready(dt, path)
+    ids = dt.eval("[...window.__ids]")
+    print("instance:", ids)
+    dt.eval(f"fetch('/api/lean/instances/{ids[-1]}/stop', {{method: 'POST'}}).then(r => r.status)")
+    time.sleep(2)
+    errors = []
+    dt.eval(CLEAR_INPUT)
+    typed(dt, ref[-1])
+    t = wait_ready(dt, path, errors=errors)
+    p = page(dt)
+    expect(t is not None and p["completed"] and not p["checkError"],
+           f"after the instance was stopped, the last command completes the level ({t}s)")
+    expect(not errors, f"no error shown meanwhile {errors[:1]}")
+    shot("60-lost-instance")
+
+
+def t_crash_loop():
+    """Lean killed again and again (NNG Tutorial 2, clear data; test hook slowCheck): the third
+    time while a check waits on Lean and another waits behind it. After the third unexpected end
+    within ten minutes the app does not start Lean by itself any more: both checks answer 503,
+    the page says why and offers to start Lean again, no Lean process runs, also not after the
+    keepalive, and the client does not keep asking; the button starts Lean again."""
+    dt = api(launch(clear=True, hooks={"slowCheck": "slowmarker", "checkTimeoutMs": "90000"}))
+    st, iid = start(dt, NNG)
+    poll_phases(dt, iid)
+    path = f"/g/{NNG}/tutorial/2"
+    dt = open_level(dt, path)
+    expect(wait_ready(dt, path) is not None, "Tutorial 2 loads")
+    dt.eval("""(() => { const f = window.fetch; window.__ids = []; window.__count = 0
+      window.fetch = function (input, init) { const u = typeof input === 'string' ? input : input.url
+        if (/\\/api\\/lean/.test(u)) window.__count++
+        const m = /instances\\/([^/]+)\\/check/.exec(u); if (m) window.__ids.push(m[1])
+        return f.apply(this, arguments) }; return true })()""")
+    for i, cmd in enumerate(["rfl", "simp"]):
+        servers = [p for p, _, k in lean_tree() if k == "server"]
+        print(f"kill {i + 1}:", servers)
+        sh(f"kill -9 {servers[0]}")
+        time.sleep(1)
+        dt.eval(CLEAR_INPUT)
+        typed(dt, cmd)
+        expect(wait_ready(dt, path, timeout=60) is not None, f"after kill {i + 1}, Lean is started again")
+    # the third time: a check waits on Lean, another one waits behind it
+    dt.eval(CLEAR_INPUT)
+    typed(dt, "skip -- slowmarker")
+    time.sleep(2)
+    iid = dt.eval("window.__ids.at(-1)")
+    dt.eval(f"""(() => {{ window.__queued = null
+      fetch('/api/lean/instances/{iid}/check', {{method: 'POST', headers: {{'Content-Type': 'application/json'}},
+        body: JSON.stringify({{world: 'Tutorial', level: 2, difficulty: 2, inventory: [], tactics: ['rfl']}})}})
+        .then(r => {{ window.__queued = r.status }}); return true }})()""")
+    time.sleep(1)
+    servers = [p for p, _, k in lean_tree() if k == "server"]
+    print("kill 3:", servers)
+    sh(f"kill -9 {servers[0]}")
+    time.sleep(4)
+    queued = dt.eval("window.__queued")
+    print("the queued check answered", queued)
+    expect(queued == 503, f"the check waiting behind answers 503 ({queued})")
+    dt.eval("window.__count = 0")
+    time.sleep(5)
+    p = page(dt)
+    shot("61-crash-loop")
+    print({k: v for k, v in p.items() if k != "text"}, p["text"][-400:])
+    expect("several times" in p["text"], "the page says Lean was stopped repeatedly")
+    expect("Start Lean again" in p["buttons"], "with a button to start Lean again")
+    time.sleep(70)  # past a keepalive
+    expect(not lean_tree(), f"no Lean process runs by itself {lean_tree()}")
+    n = dt.eval("window.__count")
+    # a keepalive, and the client's retries of the start; a loop asked about 40 times a second
+    expect(n <= 20, f"the client does not keep asking ({n} requests in 75 s)")
+    p = page(dt)
+    expect("several times" in p["text"] and "Start Lean again" in p["buttons"], "still says why, after the keepalive")
+    print("click", dt.eval(CLICK_NTH + "('Start Lean again', -1)"))
+    time.sleep(10)
+    # (the proof still ends with the command that waits on Lean, so the level does not load)
+    p = page(dt)
+    shot("62-crash-loop-restarted")
+    expect(any(k == "server" for _, _, k in lean_tree()) and "several times" not in p["text"]
+           and not p["startError"], f"the button starts Lean ({lean_tree()})")
+
+
+def t_worker_crash():
+    """A Lean worker killed while it loads a level (Robo Babylon 4, clear data): the app checks
+    again on a fresh worker; the result arrives without an error."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    path = f"{ROBO_W}/babylon/4"
+    dt = open_level(dt, path)
+    killed = None
+    t0 = time.time()
+    while time.time() - t0 < 30 and not killed:
+        workers = [p for p, _, k in lean_tree() if k == "worker"]
+        if workers:
+            time.sleep(1)  # loading the imports
+            sh(f"kill -9 {workers[0]}")
+            killed = workers[0]
+        time.sleep(0.2)
+    print("killed worker", killed)
+    errors = []
+    t = wait_ready(dt, path, errors=errors)
+    p = page(dt)
+    log = server_log()
+    print("\n".join(l for l in log.splitlines() if "checking again" in l or "check failed" in l)[-800:])
+    expect(killed is not None, "a worker was killed while loading")
+    expect(t is not None and p["tabs"] >= 1 and not errors, f"the level loads without an error ({t}s, {errors[:1]})")
+    expect("checking again" in log, "the app checked again on a fresh worker")
+
+
+def timed_command(dt, path, cmd):
+    """Seconds from executing `cmd` in the level at `path` to its result (it may fail): a check
+    the client has not cached, unlike the result shown when going back to a level"""
+    dt.eval(CLEAR_INPUT)
+    t0 = time.time()
+    typed(dt, cmd)
+    t = wait_ready(dt, path)
+    return None if t is None else round(time.time() - t0, 1)
+
+
+def t_level_switch():
+    """Back and forth between levels (Robo, clear data), executing a new command on each visit.
+    Babylon 4, 5 and 6 import the same modules: after the first level, each command's result
+    comes in a few seconds, with one document (the next level may be loaded ahead of time).
+    Cantor 1 and 2 import different modules (2 imports 1): both work, with at most two Lean
+    workers."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    dt = open_level(dt, f"{ROBO_W}/babylon/4")
+    times = {"babylon/4 load": wait_ready(dt, f"{ROBO_W}/babylon/4")}
+    for i, lv in enumerate(["babylon/5", "babylon/6", "babylon/5", "babylon/4", "babylon/6"]):
+        path = f"{ROBO_W}/{lv}"
+        go(dt, path)
+        wait_ready(dt, path)
+        t = timed_command(dt, path, f"have h{i} : 1 = 1 := rfl")
+        times[f"{lv} #{i}"] = t
+        workers = [p for p, _, k in lean_tree() if k == "worker"]
+        expect(t is not None and t < 3.0, f"{lv}: same imports, a command's result in {t}s")
+        expect(len(workers) <= 2, f"{lv}: at most two workers ({workers})")
+    for i, lv in enumerate(["cantor/1", "cantor/2", "cantor/1", "cantor/2"]):
+        path = f"{ROBO_W}/{lv}"
+        go(dt, path)
+        wait_ready(dt, path)
+        t = timed_command(dt, path, f"have c{i} : 1 = 1 := rfl")
+        times[f"{lv} #{i}"] = t
+        workers = [p for p, _, k in lean_tree() if k == "worker"]
+        p = page(dt)
+        expect(t is not None and not p["checkError"] and p["tabs"] >= 1, f"{lv}: works ({t}s)")
+        expect(len(workers) <= 2, f"{lv}: at most two workers ({workers})")
+    print("times:", times)
+    shot("63-level-switch")
+
+
+def t_prepare():
+    """Loading ahead of time (Robo, clear data). On Babylon's introduction Lean starts and opens the
+    document of level 1 (the app's log says so); level 1 then opens in a few seconds. On Cantor 1,
+    once its result is there, level 2 (other imports) is opened ahead of time, and is then quick."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    dt = open_level(dt, f"{ROBO_W}/babylon")
+    time.sleep(20)  # reading the introduction
+    ahead = [l for l in server_log().splitlines() if "ahead of time" in l]
+    print("\n".join(ahead))
+    expect(len(ahead) == 1, "the world's first level is opened ahead of time")
+    go(dt, f"{ROBO_W}/babylon/1")
+    t = wait_ready(dt, f"{ROBO_W}/babylon/1")
+    expect(t is not None and t < 3.0, f"Babylon 1 is ready in {t}s")
+    go(dt, f"{ROBO_W}/cantor/1")
+    t1 = wait_ready(dt, f"{ROBO_W}/cantor/1")
+    print("Cantor 1:", t1)
+    time.sleep(20)  # solving level 1
+    ahead = [l for l in server_log().splitlines() if "ahead of time" in l]
+    print("\n".join(ahead))
+    expect(len(ahead) == 2, "Cantor 2 (other imports) is opened ahead of time")
+    go(dt, f"{ROBO_W}/cantor/2")
+    t = wait_ready(dt, f"{ROBO_W}/cantor/2")
+    expect(t is not None and t < 3.0, f"Cantor 2 is ready in {t}s")
+    shot("64-prepared")
+
+
+def t_timeout():
+    """A check that takes too long (test hooks: a check whose proof contains `slowmarker` waits
+    past a 15 s timeout), Robo Babylon 4, clear data: it answers that it timed out, with a button
+    to check again; the instance's Lean processes, server and workers, are gone; then Babylon 5
+    loads on a new instance, and Babylon 6 is quick again."""
+    dt = api(launch(clear=True, hooks={"slowCheck": "slowmarker", "checkTimeoutMs": "15000"}))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    path = f"{ROBO_W}/babylon/4"
+    dt = open_level(dt, path)
+    expect(wait_ready(dt, path) is not None, "Babylon 4 loads")
+    before = lean_tree()
+    typed(dt, "skip -- slowmarker")
+    t0 = time.time()
+    while time.time() - t0 < 60 and "timed out" not in page(dt)["text"]:
+        time.sleep(1)
+    p = page(dt)
+    shot("65-timeout")
+    expect("timed out" in p["text"] and "Check again" in p["buttons"], "the check timed out, with a button to check again")
+    time.sleep(5)
+    pids = {p for p, _, _ in lean_tree()}
+    expect(not pids & {p for p, _, _ in before}, f"the instance's Lean processes are gone ({before} -> {lean_tree()})")
+    go(dt, f"{ROBO_W}/babylon/5")
+    t = wait_ready(dt, f"{ROBO_W}/babylon/5")
+    expect(t is not None, f"Babylon 5 loads on a new instance ({t}s)")
+    go(dt, f"{ROBO_W}/babylon/6")
+    t = wait_ready(dt, f"{ROBO_W}/babylon/6")
+    expect(t is not None and t < 3.0, f"Babylon 6 is quick ({t}s)")
+
+
+def t_single_doc():
+    """One document at a time (test hook maxDocs 1, as when memory is low), Robo, clear data,
+    executing a new command on each visit: Cantor 1 and 2 (other imports) back and forth work,
+    with one worker; nothing is opened ahead of time; Babylon 4 to 5 (same imports) stays quick."""
+    dt = api(launch(clear=True, hooks={"maxDocs": "1"}))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    dt = open_level(dt, f"{ROBO_W}/cantor/1")
+    expect(wait_ready(dt, f"{ROBO_W}/cantor/1") is not None, "Cantor 1 loads")
+    for i, lv in enumerate(["cantor/2", "cantor/1", "cantor/2", "babylon/4", "babylon/5"]):
+        path = f"{ROBO_W}/{lv}"
+        go(dt, path)
+        wait_ready(dt, path)
+        t = timed_command(dt, path, f"have s{i} : 1 = 1 := rfl")
+        time.sleep(1)
+        workers = [p for p, _, k in lean_tree() if k == "worker"]
+        expect(t is not None and not page(dt)["checkError"], f"{lv} works ({t}s)")
+        expect(len(workers) <= 1, f"{lv}: one worker ({workers})")
+        if lv == "babylon/5":
+            expect(t < 3.0, f"same imports still quick ({t}s)")
+    expect("ahead of time" not in server_log(), "nothing opened ahead of time")
+
+
+def trim_memory(level):
+    out = adb(S, "shell", "am", "send-trim-memory", PKG, level, check=False)
+    print("send-trim-memory", level, out.strip())
+    time.sleep(2)
+
+
+def t_trim():
+    """Android reports low memory (am send-trim-memory), Robo, clear data. RUNNING_LOW closes the
+    document opened ahead of time (Cantor 2), and a command on Cantor 1 still gets its result
+    quickly in its open document. RUNNING_CRITICAL right after a command on Babylon 4 (the same
+    imports as Cantor 1) closes the other document (Cantor 2's) but not the one the check uses:
+    the result arrives without an error, with one Lean worker left."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    c1 = f"{ROBO_W}/cantor/1"
+    dt = open_level(dt, c1)
+    expect(wait_ready(dt, c1) is not None, "Cantor 1 loads")
+    time.sleep(15)  # Cantor 2 is loaded ahead of time
+    workers = [p for p, _, k in lean_tree() if k == "worker"]
+    expect(len(workers) == 2 and "ahead of time" in server_log(), f"Cantor 2 opened ahead of time ({workers})")
+    trim_memory("RUNNING_LOW")
+    workers = [p for p, _, k in lean_tree() if k == "worker"]
+    expect(len(workers) == 1, f"RUNNING_LOW: the document opened ahead of time is closed ({workers})")
+    t = timed_command(dt, c1, "have t0 : 1 = 1 := rfl")
+    expect(t is not None and t < 3.0 and not page(dt)["checkError"], f"Cantor 1 still quick in its document ({t}s)")
+    c2 = f"{ROBO_W}/cantor/2"
+    go(dt, c2)
+    expect(wait_ready(dt, c2) is not None, "Cantor 2 loads")
+    b4 = f"{ROBO_W}/babylon/4"
+    go(dt, b4)
+    expect(wait_ready(dt, b4) is not None, "Babylon 4 loads")
+    dt.eval(CLEAR_INPUT)
+    t0 = time.time()
+    typed(dt, "have t1 : 1 = 1 := rfl")
+    trim_memory("RUNNING_CRITICAL")
+    t = wait_ready(dt, b4)
+    p = page(dt)
+    time.sleep(1)
+    workers = [p for p, _, k in lean_tree() if k == "worker"]
+    print("after RUNNING_CRITICAL:", round(time.time() - t0, 1), "s", workers)
+    expect(t is not None and not p["checkError"] and "have t1" in p["text"], "the check during the trim gets its result")
+    expect(len(workers) == 1, f"RUNNING_CRITICAL: one worker left ({workers})")
+    t = timed_command(dt, b4, "have t2 : 1 = 1 := rfl")
+    expect(t is not None and t < 3.0, f"Babylon 4's document was kept ({t}s)")
+
+
+def t_loading_view():
+    """While Lean loads a level (Robo Samarkand 1, clear data, the page opened right away): the
+    level's introduction and its statement as Lean code are shown, and the input is disabled and
+    says what Lean is doing; once loaded, the goal replaces the statement."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    intro = json.loads(sh(f"cat {LIB}/games/{ROBO}/.i18n/en/Game.json")).get("Intro Samarkand L01", "")
+    print("intro:", intro[:80])
+    dt.eval(f"localStorage.setItem('i18nextLng','en'); location.href='{ROBO_W}/samarkand/1'; true")
+    time.sleep(0.5)
+    dt = DevTools(S)
+    seen = []
+    t0 = time.time()
+    while time.time() - t0 < 30:
+        try:
+            p = page(dt)
+        except Exception:  # noqa: BLE001 - the page is still loading
+            time.sleep(0.2)
+            continue
+        if p["ready"]:
+            break
+        if p["statement"]:
+            seen.append(p)
+            if len(seen) == 1:
+                shot("66-loading-view")
+        time.sleep(0.2)
+    print(len(seen), "samples while loading;", {k: v for k, v in (seen[-1] if seen else {}).items() if k != "text"})
+    phases = {"Starting Lean…", "Loading the libraries of the game…", "Checking the proof…"}
+    expect(bool(seen) and all(s["disabled"] for s in seen), "while loading: the statement is shown, the input disabled")
+    expect(any(s["placeholder"] in phases for s in seen), "the input says what Lean is doing")
+    plain = re.sub(r"[*_`]", "", intro)[:40]  # as rendered from Markdown
+    expect(any(plain in s["text"] for s in seen), "the introduction is shown while loading")
+    t = wait_ready(dt, f"{ROBO_W}/samarkand/1")
+    p = page(dt)
+    expect(t is not None and p["statement"] == 0 and p["tabs"] >= 1, "loaded: the goal replaces the statement")
+    expect(p["placeholder"] == "Enter a tactic", "the input asks for a tactic again")
+
+
+def t_fence():
+    """Robo's documentation of `funext` (game page, inventory, clear data): its code blocks end
+    where they should (Robo writes "```." at the end of a sentence): no ``` is shown and the text
+    after the blocks is not code."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    dt = open_level(dt, f"{ROBO_W}/vieta/5")
+    wait_ready(dt, f"{ROBO_W}/vieta/5")
+    for label in ["Open Inventory", "Tactics", "funext"]:
+        print("click", label, dt.eval(CLICK_NTH + f"({json.dumps(label)}, -1)"))
+        time.sleep(2)
+    shot("67-funext-doc")
+    doc = dt.eval(r"""(() => { const h = [...document.querySelectorAll('h1, h2, h3')].find(e => e.innerText.trim() === 'funext')
+      const box = h ? h.parentElement : document.body
+      return {text: box.innerText, pre: [...box.querySelectorAll('pre')].map(p => p.innerText)} })()""")
+    print(doc)
+    expect("f x = g x" in "".join(doc["pre"]), "the code block with f x = g x is shown")
+    expect("```" not in doc["text"], "no ``` is shown")
+    expect(not any("Further details" in p or "Introduced in" in p for p in doc["pre"]), "the text after it is not code")
+
+
 if __name__ == "__main__":
     {"fresh": t_fresh, "robo": t_robo, "switch": t_switch, "concurrent": t_concurrent,
      "interrupt": t_interrupt, "storage": t_storage, "record-kill": t_record_kill,
@@ -1038,6 +1496,10 @@ if __name__ == "__main__":
      "upgrade-interrupted": t_upgrade_interrupted, "all-games": t_all_games,
      "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map,
      "goal-tabs": t_goal_tabs, "errors": t_errors, "lost-retry": t_lost_retry,
-     "inventory-names": t_inventory_names, "copy": t_copy, "sideways": t_sideways}[sys.argv[1]](*sys.argv[2:])
+     "inventory-names": t_inventory_names, "copy": t_copy, "sideways": t_sideways,
+     "lost-instance": t_lost_instance, "crash-loop": t_crash_loop, "worker-crash": t_worker_crash,
+     "level-switch": t_level_switch, "prepare": t_prepare, "timeout": t_timeout,
+     "single-doc": t_single_doc, "loading-view": t_loading_view, "fence": t_fence,
+     "trim": t_trim}[sys.argv[1]](*sys.argv[2:])
     print("FAILED:" if failed else "all expectations met", failed if failed else "")
     sys.exit(1 if failed else 0)

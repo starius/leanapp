@@ -1,0 +1,117 @@
+diff --git a/client/src/pages/LevelPage.tsx b/client/src/pages/LevelPage.tsx
+index 864448a..a492537 100644
+--- a/client/src/pages/LevelPage.tsx
++++ b/client/src/pages/LevelPage.tsx
+@@ -14,6 +14,7 @@ import { mobileAtom } from '../state/preferences-atoms'
+ import { completedAtom } from '../state/progress-atoms'
+ import {
+   levelCompletedEffect,
++  prepareNextLevelEffect,
+   restartInstanceEffect,
+ } from '../state/proof-atoms'
+ 
+@@ -27,6 +28,7 @@ export function LevelPage() {
+   useAtomValue(unlockLevelItemsEffect)
+   useAtomValue(restartInstanceEffect)
+   useAtomValue(resetSelectedStepEffect)
++  useAtomValue(prepareNextLevelEffect)
+   useLeanKeepalive()
+   return (
+     <PanelLayout
+diff --git a/client/src/pages/WorldPage.tsx b/client/src/pages/WorldPage.tsx
+index 90ec826..27cf1d5 100644
+--- a/client/src/pages/WorldPage.tsx
++++ b/client/src/pages/WorldPage.tsx
+@@ -1,9 +1,12 @@
++import { useAtomValue } from 'jotai'
+ import { useTranslation } from 'react-i18next'
+ 
+ import { WorldChat, WorldConclusionChat } from '../Chat/Chat'
+ import { PanelLayout } from '../components/PanelLayout'
+ import { WorldImage } from '../components/WorldImage'
++import { useLeanKeepalive } from '../hooks/useLeanKeepalive'
+ import { Inventory } from '../Inventory/Inventory'
++import { prepareFirstLevelEffect } from '../state/proof-atoms'
+ 
+ /**
+  * A world of a game at `/owner/repo/world` with its introduction, or with its
+@@ -19,9 +22,17 @@ export function WorldPage({ conclusion = false }: { conclusion?: boolean }) {
+       center={
+         <div className="relative h-full bg-(--section-bg)">
+           <WorldImage />
++          {!conclusion && <PrepareFirstLevel />}
+         </div>
+       }
+       right={<Inventory />}
+     />
+   )
+ }
++
++/** While the world's introduction is read, Lean loads its first level */
++function PrepareFirstLevel() {
++  useAtomValue(prepareFirstLevelEffect)
++  useLeanKeepalive()
++  return null
++}
+diff --git a/client/src/state/proof-atoms.ts b/client/src/state/proof-atoms.ts
+index 230eaca..d49357e 100644
+--- a/client/src/state/proof-atoms.ts
++++ b/client/src/state/proof-atoms.ts
+@@ -23,7 +23,7 @@ import {
+   difficultyAtom,
+   levelProgressAtom,
+ } from './progress-atoms'
+-import { levelInfoAtom } from './query-atoms'
++import { gameInfoAtom, levelInfoAtom } from './query-atoms'
+ 
+ /**
+  * The steps of the proof of the current level as stored in local storage, which are sent
+@@ -213,6 +213,48 @@ const checkStatusAtom = atom(get => {
+   return error instanceof HttpError ? error.status : undefined
+ })
+ 
++/** The levels the server was asked to load ahead of time, as `instance/world/level` */
++const preparedLevels = new Set<string>()
++
++/**
++ * Asks the server to load the imports of a level ahead of time, so that it is ready when the
++ * player opens it (the offline app's server; the request only says what is likely next)
++ */
++function prepareLevel(instanceId: string, world: string, level: number) {
++  const key = `${instanceId}/${world}/${level}`
++  if (preparedLevels.has(key)) return
++  preparedLevels.add(key)
++  void fetch(`/api/lean/instances/${instanceId}/prepare`, {
++    method: 'POST',
++    headers: { 'Content-Type': 'application/json' },
++    body: JSON.stringify({ world, level }),
++  }).catch(() => undefined)
++}
++
++/** On a level, once its result is there: the next level of the world, which comes next */
++export const prepareNextLevelEffect = atomEffect(get => {
++  const instanceId = get(leanInstanceAtom).data?.id
++  const world = get(worldIdAtom)
++  const level = get(levelIdAtom)
++  if (instanceId === undefined || world === undefined || level === undefined)
++    return
++  const size = get(gameInfoAtom).data?.worldSize?.[world]
++  if (size === undefined || level >= size) return
++  if (get(proofResultAtom) !== undefined)
++    prepareLevel(instanceId, world, level + 1)
++})
++
++/**
++ * On a world's introduction: its first level, which its Start button opens. Reading the
++ * instance starts Lean for the game while the introduction is read.
++ */
++export const prepareFirstLevelEffect = atomEffect(get => {
++  const instanceId = get(leanInstanceAtom).data?.id
++  const world = get(worldIdAtom)
++  if (instanceId !== undefined && world !== undefined)
++    prepareLevel(instanceId, world, 1)
++})
++
+ /** Starts a new Lean instance if it is gone, e.g. stopped after being idle */
+ export const restartInstanceEffect = atomEffect(get => {
+   if (get(checkStatusAtom) === 404) void get.peek(leanInstanceAtom).refetch()

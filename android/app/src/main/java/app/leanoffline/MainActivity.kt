@@ -167,7 +167,9 @@ class MainActivity : Activity() {
             ensureGame = { g -> content.ensureGame(g) },
             onInstallError = { g, e -> onMain { showInstallError(g, e) } },
             stoppedMessage = { lang -> localized(lang).getString(R.string.check_stopped) },
-            loseError = content.testHook("loseError"),
+            stoppedRepeatedlyMessage = { getString(R.string.lean_stopped_repeatedly) },
+            memoryOk = { memoryForSecondWorker() },
+            hook = { name -> content.testHook(name) },
         )
         lean = server
         val games = content.games
@@ -448,6 +450,29 @@ class MainActivity : Activity() {
     override fun onBackPressed() {
         val wv = webView
         if (wv != null && wv.canGoBack()) wv.goBack() else super.onBackPressed()
+    }
+
+    /**
+     * Whether a second Lean worker fits: one with Mathlib takes about 250 MB of its own memory
+     * (its library files are shared). See LeanServer.maxDocs.
+     */
+    private fun memoryForSecondWorker(): Boolean {
+        val am = getSystemService(android.app.ActivityManager::class.java) ?: return false
+        val info = android.app.ActivityManager.MemoryInfo()
+        am.getMemoryInfo(info)
+        return !info.lowMemory && info.availMem >= 1_000_000_000L
+    }
+
+    /** Low memory: Lean keeps fewer documents open (not when the app is merely hidden) */
+    @Suppress("DEPRECATION") // the RUNNING_ levels, still sent before Android 14
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        val server = lean ?: return
+        // closing documents writes to Lean: not on the main thread
+        when {
+            level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_CRITICAL -> io.execute { server.trim(all = true) }
+            level == TRIM_MEMORY_RUNNING_LOW -> io.execute { server.trim(all = false) }
+        }
     }
 
     override fun onDestroy() {

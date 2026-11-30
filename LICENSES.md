@@ -43,11 +43,20 @@ Each release is published with two companion files:
   - `inventory-same-names.patch` shows items of the inventory that share their display name
     (e.g. Robo's `Set.subset_iff` and `Finset.subset_iff`, both "subset_iff") by their full
     names.
+  - `lean-errors.patch` shows the server's explanation of a failed request, starts a Lean
+    instance that is gone again without showing an error, and adds a button to check again or
+    to start Lean again.
+  - `level-loading.patch` shows a level's introduction and its statement while Lean loads it,
+    and says in the disabled input what Lean is doing.
+  - `markdown-fence.patch` ends a code block at a closing fence followed by punctuation
+    ("```."), which Robo's texts use.
+  - `prepare-levels.patch` asks the app's server to load a level's imports before the level is
+    opened: a world's first level on its introduction, and the next level of a world.
 
   The app serves the client from the APK and loads
   `android/app/src/main/assets/web/bridge.js` into its page (`MainActivity.kt`), which
   connects it to the Lean server on the device instead of a remote one. The client, with the
-  patch and `bridge.js`, is distributed under GPL-3.0.
+  patches and `bridge.js`, is distributed under GPL-3.0.
 - **GameServer** is compiled unmodified by Lake. **STG4** is compiled with
   `content/patches/STG4/tactic-priority.patch` (below). As in every library package,
   `content/slim_oleans.lean` replaces the theorem proofs in the private part of their compiled

@@ -8,7 +8,7 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.4.1. The app has the games only for now. A Lean console, offline books and
+Version 0.4.2. The app has the games only for now. A Lean console, offline books and
 importing Lean projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
@@ -59,7 +59,9 @@ which were still open pull requests to the games when they were pinned.
   runs in a WebView, served from the APK. `bridge.js` connects it to the app instead of to a
   server. Nothing listens on a network port.
 - **Game server**: the app's Kotlin code (`android/`) does what lean4game's server does:
-  it serves the game data and checks proofs with `Game.checkProof`.
+  it serves the game data and checks proofs with `Game.checkProof`. Levels with the same imports
+  share one Lean document, so going to another level does not load the libraries again, and
+  the next level is loaded ahead of time.
 - **Content**: each game is built with Lake (`content/`) and packed into compressed bundles
   that games share. To save space, the libraries keep every declaration but not the proofs
   of library theorems ([LICENSES.md](LICENSES.md#what-the-reduced-libraries-mean-for-checking)).

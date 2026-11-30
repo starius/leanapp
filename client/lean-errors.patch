@@ -1,0 +1,246 @@
+diff --git a/client/src/Masks/Typewriter/Typewriter.tsx b/client/src/Masks/Typewriter/Typewriter.tsx
+index 1b8ca9f..64f9e22 100644
+--- a/client/src/Masks/Typewriter/Typewriter.tsx
++++ b/client/src/Masks/Typewriter/Typewriter.tsx
+@@ -71,7 +71,11 @@ export function Typewriter() {
+   const steps = result?.steps ?? []
+   const failed = steps.length > 1 && hasError(steps.at(-1))
+   const last = steps.at(-1)
+-  const error = instance.error ?? (checkStatus === 409 ? null : check.error)
++  // a newer check replaced this one (409), or the instance is gone (404) and
++  // `restartInstanceEffect` starts a new one, which checks again
++  const error =
++    instance.error ??
++    (checkStatus === 409 || checkStatus === 404 ? null : check.error)
+ 
+   return (
+     <div className="relative flex-col h-full bg-(--section-bg) text-left">
+@@ -134,6 +138,10 @@ export function Typewriter() {
+                 <pre className="m-0 text-sm whitespace-pre-wrap">
+                   {error.message}
+                 </pre>
++                {/* 503: the app stopped starting Lean after it was stopped repeatedly */}
++                <RetryButton
++                  restart={!!instance.error || checkStatus === 503}
++                />
+               </div>
+             )}
+             {!result && !error && (
+@@ -155,6 +163,41 @@ export function Typewriter() {
+   )
+ }
+ 
++/**
++ * Tries again after an error: starts Lean again, also after it was stopped repeatedly (the
++ * offline app's server then waits for the player), or checks the proof again.
++ */
++function RetryButton({ restart }: { restart: boolean }) {
++  const { t } = useTranslation()
++  const gameId = useAtomValue(gameIdAtom)
++  const instance = useAtomValue(leanInstanceAtom)
++  const check = useAtomValue(proofCheckAtom)
++  async function retry() {
++    if (!restart) {
++      void check.refetch()
++      return
++    }
++    if (gameId !== undefined) {
++      await fetch(`/api/lean/unblock/${gameId.replace(/^g\//, '')}`, {
++        method: 'POST',
++      }).catch(() => undefined)
++    }
++    void instance.refetch()
++  }
++  return (
++    <button
++      type="button"
++      className={twMerge(
++        'mt-1.5 mb-0.5 cursor-pointer rounded-sm border border-error bg-(--bg) px-2.5 py-0.5',
++        'text-error hover:bg-error-bg',
++      )}
++      onClick={() => void retry()}
++    >
++      {restart ? t('typewriter.restartLean') : t('typewriter.checkAgain')}
++    </button>
++  )
++}
++
+ /**
+  * The statement of the level, e.g. `**Theorem** `name`: description`, followed by its
+  * Lean formulation.
+diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
+index 7bd3a13..1edf945 100644
+--- a/client/src/translations/de.ts
++++ b/client/src/translations/de.ts
+@@ -178,6 +178,8 @@ export const de: DeepPartialTranslation<typeof en> = {
+       'Wahrscheinlich hast du den Level mit Warnungen gelöst oder Lean hatte einen Fehler beim Parsen.',
+     startError: 'Der Lean-Server konnte nicht gestartet werden:',
+     checkError: 'Der Beweis konnte nicht überprüft werden:',
++    restartLean: 'Lean neu starten',
++    checkAgain: 'Erneut prüfen',
+   },
+   popup: {
+     close: 'Schließen',
+diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
+index a24549e..724f827 100644
+--- a/client/src/translations/en.ts
++++ b/client/src/translations/en.ts
+@@ -174,6 +174,8 @@ export const en = {
+       'This probably means you solved the level with warnings or Lean encountered a parsing error.',
+     startError: 'The Lean server could not be started:',
+     checkError: 'The proof could not be checked:',
++    restartLean: 'Start Lean again',
++    checkAgain: 'Check again',
+   },
+   popup: {
+     close: 'Close',
+diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
+index 284f5cd..06ad275 100644
+--- a/client/src/translations/es.ts
++++ b/client/src/translations/es.ts
+@@ -135,6 +135,8 @@ export const es: DeepPartialTranslation<typeof en> = {
+       'Probablemente esto significa que has resuelto el nivel con advertencias o que Lean ha encontrado un error de análisis sintáctico.',
+     startError: 'No se ha podido iniciar el servidor de Lean:',
+     checkError: 'No se ha podido comprobar la prueba:',
++    restartLean: 'Volver a iniciar Lean',
++    checkAgain: 'Comprobar de nuevo',
+   },
+   popup: {
+     close: 'Cerrar',
+diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
+index 9a548c9..5c0b615 100644
+--- a/client/src/translations/fr.ts
++++ b/client/src/translations/fr.ts
+@@ -136,6 +136,8 @@ export const fr: DeepPartialTranslation<typeof en> = {
+       "Cela signifie probablement que vous avez résolu le niveau avec des avertissements ou que Lean a rencontré une erreur d'analyse syntaxique.",
+     startError: "Le serveur Lean n'a pas pu être démarré :",
+     checkError: "La preuve n'a pas pu être vérifiée :",
++    restartLean: 'Relancer Lean',
++    checkAgain: 'Vérifier à nouveau',
+   },
+   popup: {
+     close: 'Fermer',
+diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
+index be72aea..e13f0f1 100644
+--- a/client/src/translations/it.ts
++++ b/client/src/translations/it.ts
+@@ -134,6 +134,8 @@ export const it: DeepPartialTranslation<typeof en> = {
+       'Probabilmente significa che hai risolto il livello con dei warning o che Lean ha riscontrato un errore di parsing.',
+     startError: 'Non è stato possibile avviare il server di Lean:',
+     checkError: 'Non è stato possibile verificare la dimostrazione:',
++    restartLean: 'Riavvia Lean',
++    checkAgain: 'Verifica di nuovo',
+   },
+   popup: {
+     close: 'Chiudi',
+diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
+index 3660073..f75c0a1 100644
+--- a/client/src/translations/ko.ts
++++ b/client/src/translations/ko.ts
+@@ -134,6 +134,8 @@ export const ko: DeepPartialTranslation<typeof en> = {
+       '아마도 경고가 있는 채로 단계를 풀었거나 린에서 구문 분석 오류가 발생했다는 뜻입니다.',
+     startError: '린 서버를 시작할 수 없습니다:',
+     checkError: '증명을 검사할 수 없습니다:',
++    restartLean: 'Lean 다시 시작',
++    checkAgain: '다시 검사',
+   },
+   popup: {
+     close: '닫기',
+diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
+index f7fa527..58dd1ab 100644
+--- a/client/src/translations/pt-BR.ts
++++ b/client/src/translations/pt-BR.ts
+@@ -136,6 +136,8 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+       'Isso provavelmente significa que você resolveu o nível com avisos ou que o Lean encontrou um erro de análise sintática.',
+     startError: 'Não foi possível iniciar o servidor Lean:',
+     checkError: 'Não foi possível verificar a prova:',
++    restartLean: 'Iniciar o Lean novamente',
++    checkAgain: 'Verificar novamente',
+   },
+   popup: {
+     close: 'Fechar',
+diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
+index 0e45288..1458f7b 100644
+--- a/client/src/translations/ru.ts
++++ b/client/src/translations/ru.ts
+@@ -135,6 +135,8 @@ export const ru: DeepPartialTranslation<typeof en> = {
+       'Вероятно, это значит, что вы прошли уровень с предупреждениями или Lean столкнулся с ошибкой синтаксического анализа.',
+     startError: 'Не удалось запустить сервер Lean:',
+     checkError: 'Не удалось проверить доказательство:',
++    restartLean: 'Запустить Lean снова',
++    checkAgain: 'Проверить снова',
+   },
+   popup: {
+     close: 'Закрыть',
+diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
+index 71962f6..6300b87 100644
+--- a/client/src/translations/uk.ts
++++ b/client/src/translations/uk.ts
+@@ -135,6 +135,8 @@ export const uk: DeepPartialTranslation<typeof en> = {
+       'Ймовірно, це означає, що ви пройшли рівень із попередженнями або Lean натрапив на помилку синтаксичного аналізу.',
+     startError: 'Не вдалося запустити сервер Lean:',
+     checkError: 'Не вдалося перевірити доказ:',
++    restartLean: 'Запустити Lean знову',
++    checkAgain: 'Перевірити знову',
+   },
+   popup: {
+     close: 'Закрити',
+diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
+index bc74399..19e214a 100644
+--- a/client/src/translations/zh.ts
++++ b/client/src/translations/zh.ts
+@@ -134,6 +134,8 @@ export const zh: DeepPartialTranslation<typeof en> = {
+       '这可能意味着你在带有警告的情况下完成了关卡，或者 Lean 遇到了解析错误。',
+     startError: '无法启动 Lean 服务器：',
+     checkError: '无法检查证明：',
++    restartLean: '重新启动 Lean',
++    checkAgain: '重新检查',
+   },
+   popup: {
+     close: '关闭',
+diff --git a/client/src/utils/fetch.ts b/client/src/utils/fetch.ts
+index ecbe1e7..e7237d3 100644
+--- a/client/src/utils/fetch.ts
++++ b/client/src/utils/fetch.ts
+@@ -10,10 +10,32 @@ export class HttpError extends Error {
+   }
+ }
+ 
++/**
++ * The `HttpError` of the error answer `res`. Its message is the server's explanation, the
++ * `error` of a JSON body, if it sent one; otherwise `url: status`.
++ */
++async function httpError(url: string, res: Response) {
++  const error = new HttpError(url, res)
++  try {
++    const body: unknown = await res.json()
++    if (
++      body !== null &&
++      typeof body === 'object' &&
++      'error' in body &&
++      typeof body.error === 'string' &&
++      body.error.trim()
++    )
++      error.message = body.error
++  } catch {
++    // not JSON: the message stays `url: status`
++  }
++  return error
++}
++
+ /** The parsed json of `url`, throws an `HttpError` if the server answers with an error */
+ export async function fetchJson<T>(url: string): Promise<T> {
+   const res = await fetch(url)
+-  if (!res.ok) throw new HttpError(url, res)
++  if (!res.ok) throw await httpError(url, res)
+   return res.json() as Promise<T>
+ }
+ 
+@@ -36,6 +58,6 @@ export async function postJson<T>(url: string, body?: unknown): Promise<T> {
+     headers: { 'Content-Type': 'application/json' },
+     body: JSON.stringify(body ?? {}),
+   })
+-  if (!res.ok) throw new HttpError(url, res)
++  if (!res.ok) throw await httpError(url, res)
+   return res.json() as Promise<T>
+ }

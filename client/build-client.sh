@@ -17,6 +17,16 @@
 # command that solves a goal).
 # inventory-same-names.patch: inventory items that share a display name are shown by their
 # full names.
+# lean-errors.patch: a failed request shows the server's explanation; a Lean instance that is
+# gone (404) is started again without showing an error; a button checks again or starts Lean
+# again (also after the app stopped starting it, see LeanServer.start).
+# level-loading.patch: while Lean loads a level, its introduction and its statement as Lean code
+# are shown, and the disabled input says what Lean is doing.
+# markdown-fence.patch: a code block closed by a fence followed by punctuation ("```.") ends
+# there (tools/fence_scan.mjs lists the texts this changes).
+# prepare-levels.patch: the app's server is asked to load a world's first level while its
+# introduction is read, and the next level once a level's result is there.
+# The patches apply in the order of their names.
 set -euo pipefail
 
 REV=558cbc336809fe0e95a8382e67440fbe23420cbc

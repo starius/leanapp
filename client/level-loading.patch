@@ -1,0 +1,106 @@
+diff --git a/client/src/Chat/Chat.tsx b/client/src/Chat/Chat.tsx
+index b60537d..8aaf4d1 100644
+--- a/client/src/Chat/Chat.tsx
++++ b/client/src/Chat/Chat.tsx
+@@ -480,6 +480,15 @@ export function InlineHints({ step }: { step: number }) {
+   )
+ }
+ 
++/**
++ * On mobile, where the chat is closed, the level's introduction while Lean loads the level,
++ * before the initial step shows it (see `InlineHints`)
++ */
++export function InlineIntroduction() {
++  const { data: levelInfo } = useAtomValue(levelInfoAtom)
++  return <IntroMessages text={levelInfo?.introduction} />
++}
++
+ /** On mobile, where the chat is closed, the level's conclusion below the proof */
+ export function InlineConclusion() {
+   const { data: levelInfo } = useAtomValue(levelInfoAtom)
+diff --git a/client/src/Masks/Typewriter/Typewriter.tsx b/client/src/Masks/Typewriter/Typewriter.tsx
+index 64f9e22..f81d7e4 100644
+--- a/client/src/Masks/Typewriter/Typewriter.tsx
++++ b/client/src/Masks/Typewriter/Typewriter.tsx
+@@ -5,7 +5,11 @@ import { useEffect, useRef } from 'react'
+ import { useTranslation } from 'react-i18next'
+ import { twMerge } from 'tailwind-merge'
+ 
+-import { InlineConclusion, InlineNextButton } from '../../Chat/Chat'
++import {
++  InlineConclusion,
++  InlineIntroduction,
++  InlineNextButton,
++} from '../../Chat/Chat'
+ import { Markdown } from '../../components/Markdown'
+ import { Toast } from '../../components/Toast'
+ import { WorldImage } from '../../components/WorldImage'
+@@ -144,6 +148,9 @@ export function Typewriter() {
+                 />
+               </div>
+             )}
++            {/* while Lean loads the level: what can be read already */}
++            {!result && !error && mobile && <InlineIntroduction />}
++            {!result && !error && <LevelStatement />}
+             {!result && !error && (
+               <div className="flex-col items-center gap-3 p-4">
+                 <FontAwesomeIcon
+@@ -163,6 +170,25 @@ export function Typewriter() {
+   )
+ }
+ 
++/**
++ * The statement of the level as Lean code, e.g. `theorem foo (n : ℕ) : n + 0 = n := by`,
++ * shown while Lean loads the level, before the initial step shows its goal
++ */
++function LevelStatement() {
++  const { data: levelInfo } = useAtomValue(levelInfoAtom)
++  if (!levelInfo?.descrFormat) return null
++  return (
++    <pre
++      className={twMerge(
++        'mx-2 my-2.5 rounded-sm bg-(--section-bg) px-2.5 py-1.5 font-mono text-sm',
++        'whitespace-pre-wrap text-(--text-h)',
++      )}
++    >
++      {levelInfo.descrFormat}
++    </pre>
++  )
++}
++
+ /**
+  * Tries again after an error: starts Lean again, also after it was stopped repeatedly (the
+  * offline app's server then waits for the player), or checks the proof again.
+diff --git a/client/src/Masks/Typewriter/TypewriterInput.tsx b/client/src/Masks/Typewriter/TypewriterInput.tsx
+index 20be21b..7c8c90b 100644
+--- a/client/src/Masks/Typewriter/TypewriterInput.tsx
++++ b/client/src/Masks/Typewriter/TypewriterInput.tsx
+@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
+ import { useTranslation } from 'react-i18next'
+ 
+ import { hasError, proofCheckAtom } from '../../state/proof-atoms'
++import { useLeanPhaseText } from '../LeanProgress'
+ import { CommandInput, focusAtEnd } from './CommandInput'
+ import {
+   selectedGoalAtom,
+@@ -26,7 +27,10 @@ export function TypewriterInput() {
+   // a command applies to the first goal: not while another goal is shown
+   const otherGoal = useAtomValue(selectedGoalAtom) !== 0
+   // a new command must be based on the result of the previous one
+-  const disabled = isFetching || (!data && !error) || otherGoal
++  const loading = !data && !error
++  const disabled = isFetching || loading || otherGoal
++  // while Lean loads the level, the input says so
++  const phaseText = useLeanPhaseText()
+ 
+   // nothing to do once there are no goals left
+   const last = data?.steps.at(-1)
+@@ -51,7 +55,7 @@ export function TypewriterInput() {
+       // unchanged proof is not checked again, the command just stays.
+       onSubmit={submitTactic}
+       disabled={disabled}
+-      placeholder={t('typewriter.inputPlaceholder')}
++      placeholder={loading ? phaseText : t('typewriter.inputPlaceholder')}
+       className="shrink-0"
+     />
+   )

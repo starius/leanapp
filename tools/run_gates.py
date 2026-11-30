@@ -5,7 +5,9 @@
   * check_env.lean: the stock and the installed environment have the same declarations (kinds,
     types, values except proofs) and extension entries; its listing of the declarations and
     module imports goes to diff_check,
-  * diff_check.py: Lake's own build of the game (stock libraries) vs the installed libraries.
+  * diff_check.py: Lake's own build of the game (stock libraries) vs the installed libraries,
+    checked by a document per level (as lean4game) and as the app checks them since v0.4.2
+    (levels with the same imports in one document, variants shared and shared-back),
 
   run_gates.py --assets ASSETS_CONTENT_DIR --inst SCRATCH_DIR --src GAMES_SRC_DIR --lean LEAN
                [--game owner/repo ...] [--jobs 14] [--results DIR]
@@ -88,6 +90,7 @@ def main():
         args = [f"--arg=-D{k}={str(v).lower() if isinstance(v, bool) else v}" for k, v in g["options"].items()]
         r = subprocess.run([sys.executable, str(TOOLS / "diff_check.py"), "--game", game_dir, "--lean", a.lean,
                             "--variant", f"stock={stock}", "--variant", f"installed={lean_path}",
+                            "--shared", f"shared={lean_path}",
                             "--jobs", str(a.jobs), "--out", str(Path(a.results) / f"diff-{g['repo']}.json"),
                             "--fixtures", str(TOOLS / "level_fixtures.json"), "--game-id", gid,
                             "--commit", p["commit"]] + (["--kinds", str(kinds), "--imports", str(imports)]

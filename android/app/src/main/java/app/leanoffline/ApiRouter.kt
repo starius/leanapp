@@ -113,6 +113,12 @@ class ApiRouter(
                 JSONObject().put("id", i.id).put("status", i.status).put("startedAt", LeanInstance.iso(i.startedAt)),
             )
         }
+        // /api/lean/unblock/:owner/:game: the player retries after Lean was stopped repeatedly
+        if (method == "POST" && p.size == 3 && p[0] == "unblock") {
+            val g = findGame(p[1], p[2]) ?: return ApiResponse.error(404, "Game not found")
+            lean.unblock(g)
+            return ApiResponse(204, null)
+        }
         if (p.firstOrNull() != "instances") return ApiResponse.error(404, "Not found")
         if (method == "GET" && p == listOf("instances", "count")) return ApiResponse.json(200, lean.countActive())
         if (p.size < 2) return ApiResponse.error(404, "Not found")
@@ -137,10 +143,19 @@ class ApiRouter(
                     ApiResponse.error(e.status, e.message ?: "error")
                 } catch (e: Exception) {
                     Log.w(TAG, "check failed", e)
-                    ApiResponse.error(500, "Failed to check proof: ${e.message}")
+                    // the client shows it after its own "Failed to check the proof"
+                    ApiResponse.error(500, e.message ?: e.javaClass.simpleName)
                 } finally {
                     lean.touch(id)
                 }
+            }
+            // loads a level's imports ahead of time (not in lean4game's server; see LeanServer.prepare)
+            method == "POST" && action == "prepare" -> {
+                val instance = lean.get(id) ?: return ApiResponse.error(404, "Instance not found")
+                lean.touch(id)
+                val input = JSONObject(body ?: "{}")
+                lean.prepare(instance, input.getString("world"), input.getInt("level"))
+                ApiResponse(204, null)
             }
             else -> ApiResponse.error(404, "Not found")
         }

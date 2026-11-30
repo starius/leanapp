@@ -17,6 +17,7 @@ but need not complete. Fixtures name the game's commit (--commit) and each level
 
   diff_check.py --game DIR --lean LEAN --variant stock=P1:P2 --variant slim=Q1:Q2
                 [--arg -Dk=v ...] [--jobs 12] [--levels World/N,...] [--out results.json]
+                [--shared NAME=Q1:Q2]
 
 Inventory probes, in every level (`have := @T`): a core theorem (`Nat.le_refl`), a Mathlib
 theorem (`le_refl`), the first locked and the first disabled theorem of the level (with --kinds,
@@ -48,7 +49,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_level import run_check  # noqa: E402
+from check_level import SharedSession, document_for, run_check  # noqa: E402
 
 
 # lean4game commands (and common Lean ones) that can follow a level's proof
@@ -374,6 +375,24 @@ def normalize(res):
     return json.dumps(walk(res), sort_keys=True, ensure_ascii=False)
 
 
+def hygienic(out, game, meta):
+    """`out` with the main module in Lean's generated (hygienic) names replaced, where it is the
+    level's own module or the module of the document that checks it in the app (see
+    check_level.document_for): `x._@.Game.Levels.W.L01.123._hygCtx._hyg.4`. The app checks a
+    level in the document of another module with the same imports; nothing else of the result
+    depends on it. The number of a context (`123`) is a hash of the command's text or of its
+    declaration's name, and the Runner's `the_theorem` has a hygienic name with the module in it
+    (`inst✝` of its statement: LinearAlgebra, VectorSpaceWorld 1), so the contexts are numbered
+    in the order they first appear."""
+    src_file = game / (meta["module"].replace(".", "/") + ".lean")
+    _, doc = document_for(game, src_file.read_text(), src_file)
+    for m in {meta["module"], str(doc.relative_to(game).with_suffix("")).replace("/", ".")}:
+        out = re.sub(r"\._@\." + re.escape(m) + r"\.(?=(\d+\.)?_hyg)", "._@.<module>.", out)
+    contexts = {}
+    return re.sub(r"\._@\.<module>\.(\d+)\._hygCtx",
+                  lambda x: f"._@.<module>.<ctx{contexts.setdefault(x[1], len(contexts))}>._hygCtx", out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--game", required=True)
@@ -388,6 +407,9 @@ def main():
     ap.add_argument("--commit", default="", help="the game's commit, which its fixtures must name")
     ap.add_argument("--kinds", default="", help="check_env.lean's digest.txt of the stock environment")
     ap.add_argument("--imports", default="", help="check_env.lean's imports.txt (with --kinds)")
+    ap.add_argument("--shared", default="", help="NAME=LEAN_PATH: also check as the app does, "
+                    "levels with the same imports in one document (variants NAME and NAME-back)")
+    ap.add_argument("--chunk", type=int, default=8, help="consecutive levels per shared session")
     a = ap.parse_args()
     if a.kinds:
         for line in Path(a.kinds).read_text().splitlines():
@@ -410,8 +432,8 @@ def main():
             fixtures = entry["levels"]
     game = Path(a.game).resolve()
     variants = [v.split("=", 1) for v in a.variant]
-    if len(variants) < 2 or len({n for n, _ in variants}) != len(variants):
-        sys.exit("need at least two distinctly named variants")
+    if len(variants) < (1 if a.shared else 2) or len({n for n, _ in variants}) != len(variants):
+        sys.exit("need at least two distinctly named variants, or one and --shared")
     levels = levels_of(game)
     if a.levels:
         want = {tuple(x.split("/")) for x in a.levels.split(",")}
@@ -461,6 +483,41 @@ def main():
             if (i + 1) % 50 == 0:
                 print(f"  {i + 1}/{len(jobs)} checks, {time.time() - t0:.0f}s", file=sys.stderr)
 
+    # As the app checks: consecutive levels in game order share one Lean server, in which levels
+    # with the same imports share a document. Every case of every level of a chunk, forwards and
+    # then backwards (variant NAME-back), so that each level is checked after other levels, with
+    # the same or other imports, and again after coming back to it.
+    shared = []
+    if a.shared:
+        sname, spath = a.shared.split("=", 1)
+        shared = [sname, sname + "-back"]
+        order = sorted(levels, key=lambda wl: (wl[0], wl[1]))
+        chunks = [order[i:i + a.chunk] for i in range(0, len(order), a.chunk)]
+
+        def run_chunk(chunk):
+            out = {}
+            sess = SharedSession(game, a.lean, spath, str(game), a.arg)
+            try:
+                for name, seq in [(sname, chunk), (sname + "-back", list(reversed(chunk)))]:
+                    for world, level in seq:
+                        for case, steps in cases[(world, level)].items():
+                            t = time.time()
+                            try:
+                                res = sess.check(world, level, steps, difficulty=DIFFICULTY.get(case, 2),
+                                                 hovers=case == "hovers", inventory=inventories[(world, level)])
+                                o = normalize(res)
+                            except Exception as e:  # noqa: BLE001 - recorded, and fails the run
+                                res, o = None, "ERROR " + str(e)[:500]
+                            out[(world, level, case, name)] = (res, o, time.time() - t)
+            finally:
+                sess.close()
+            return out
+
+        with ThreadPoolExecutor(a.jobs) as ex:
+            for i, out in enumerate(ex.map(run_chunk, chunks)):
+                results.update(out)
+                print(f"  shared: {i + 1}/{len(chunks)} chunks, {time.time() - t0:.0f}s", file=sys.stderr)
+
     bad = 0
     ref_name = variants[0][0]
     summary = {"levels": len(levels), "checks": len(jobs), "differences": [], "ref_failures": [],
@@ -484,9 +541,11 @@ def main():
                 counts[st] = counts.get(st, 0) + 1
             elif st:
                 summary["probe_failures"].append({"level": f"{world}/{level}", "case": case, "why": st[:300]})
-            for name, path in variants[1:]:
+            for name, path in variants[1:] + [(n, None) for n in shared]:
                 other = results[(world, level, case, name)]
                 if other[1] == base[1]:
+                    continue
+                if path is None and hygienic(base[1], game, meta) == hygienic(other[1], game, meta):
                     continue
                 # around the first divergence
                 k = next((i for i, (x, y) in enumerate(zip(base[1], other[1])) if x != y),
@@ -494,15 +553,17 @@ def main():
                 entry = {"level": f"{world}/{level}", "case": case, "variant": name, "at": k,
                          ref_name: base[1][max(0, k - 300):k + 600], name: other[1][max(0, k - 300):k + 600]}
                 # again, one check at a time, to tell whether it only appears under load; it fails
-                # either way
-                again = {n: run((world, level, case, cases[(world, level)][case], n, pth))[1][1]
-                         for n, pth in [(ref_name, variants[0][1]), (name, path)]}
-                entry["rerun"] = {"reproduced": again[ref_name] != again[name],
-                                  "changed": [n for n, o in [(ref_name, base[1]), (name, other[1])] if again[n] != o],
-                                  "errors": [n for n, o in again.items() if o.startswith("ERROR ")]}
+                # either way (not for the shared variants, whose result depends on the sequence)
+                if path is not None:
+                    again = {n: run((world, level, case, cases[(world, level)][case], n, pth))[1][1]
+                             for n, pth in [(ref_name, variants[0][1]), (name, path)]}
+                    entry["rerun"] = {"reproduced": again[ref_name] != again[name],
+                                      "changed": [n for n, o in [(ref_name, base[1]), (name, other[1])]
+                                                  if again[n] != o],
+                                      "errors": [n for n, o in again.items() if o.startswith("ERROR ")]}
                 bad += 1
                 summary["differences"].append(entry)
-    for name, _ in variants:
+    for name in [n for n, _ in variants] + shared:
         ts = [v[2] for k, v in results.items() if k[3] == name]
         summary["seconds"][name] = round(sum(ts) / len(ts), 2)
     completed = sum(1 for k, v in results.items() if k[2] == "ref" and k[3] == ref_name

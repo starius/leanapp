@@ -1,15 +1,94 @@
 #!/usr/bin/env python3
 """Run a lean4game proof check exactly like the lean4game v4.36 server does.
 
-Used to validate the app's Lake-less engine setup against upstream `lake serve`.
+Used to validate the app's Lake-less engine setup against upstream `lake serve`. `SharedSession`
+checks levels the way the app does since v0.4.2: levels with the same imports in one document
+(the rules of LevelDocuments.kt, mirrored by `header`, `imports` and `document_for`).
 
   check_level.py --game DIR --world W --level N --tactic 'rfl' [--tactic ...]
                  [--mode lake|lean] [--lean PATH] [--lean-path P1:P2] [--arg -Dx=y ...]
 
 Prints the `Game.checkProof` result as JSON.
 """
-import argparse, json, os, subprocess, sys, threading, time
+import argparse, json, os, re, subprocess, sys, threading, time
 from pathlib import Path
+
+_IMPORT = re.compile(r"import[ \t]+([^\s]+?)[ \t]*(--.*)?")
+_UNSUPPORTED = re.compile(r"(import|prelude|module|public|private|meta|/-)\b.*|/-.*")
+
+
+def header(source):
+    """LevelHeaders.header: the text up to the first character of the first command, if only
+    `import M` lines, blank lines and line comments come before it; else None."""
+    start = 0
+    while start < len(source):
+        nl = source.find("\n", start)
+        end = len(source) if nl < 0 else nl + 1
+        line = source[start:end].rstrip("\n\r")
+        text = line.strip()
+        # Kotlin's trim() and Python's strip() agree on the whitespace of these files (ASCII)
+        if not text or text.startswith("--") or _IMPORT.fullmatch(text):
+            pass
+        elif _UNSUPPORTED.fullmatch(text):
+            return None
+        else:
+            return source[:start + (len(line) - len(line.lstrip()))]
+        start = end
+    return None
+
+
+def imports(source):
+    """LevelHeaders.imports: the modules of the import lines of a supported header; else None"""
+    h = header(source)
+    if h is None:
+        return None
+    return [m.group(1) for m in (_IMPORT.fullmatch(l.strip()) for l in h.split("\n")) if m]
+
+
+def module_of(game, f):
+    return str(Path(f).relative_to(game).with_suffix("")).replace(os.sep, ".")
+
+
+_canonical = {}
+
+
+def document_for(game, source, source_file):
+    """GameDocuments.documentFor: (key, file) of the document that checks this level"""
+    game = Path(game).resolve()
+    if game not in _canonical:
+        by = {}
+        files = sorted((game / "Game").rglob("*.lean")) + [f for f in [game / "Game.lean"] if f.is_file()]
+        for f in files:
+            imps = imports(f.read_text())
+            if imps is None:
+                continue
+            m = module_of(game, f)
+            if tuple(imps) not in by or m < by[tuple(imps)][0]:
+                by[tuple(imps)] = (m, f)
+        _canonical[game] = {k: f for k, (m, f) in by.items()}
+    imps = imports(source)
+    if imps is None or tuple(imps) not in _canonical[game]:
+        return "module:" + str(source_file), Path(source_file)
+    return "imports:" + " ".join(imps), _canonical[game][tuple(imps)]
+
+
+def level_document(game, world, level_no, tactics, difficulty=2, inventory=()):
+    """The virtual document of a check as lean4game builds it: (text, proof start line, lines of
+    each step, game name, source text, source file)"""
+    game = Path(game).resolve()
+    gd = game / ".lake" / "gamedata"
+    level = json.loads((gd / f"level__{world}__{level_no}.json").read_text())
+    gname = json.loads((gd / "game.json").read_text())["name"]
+    src_file = game / (level["module"].replace(".", "/") + ".lean")
+    original = src_file.read_text()
+    steps = [t.rstrip().split("\n") for t in tactics]
+    steps = [s for s in steps if any(l.strip() for l in s)]
+    block = "\n".join("  " + l for s in steps for l in s)
+    invf = "[" + ", ".join(json.dumps(n) for n in inventory) + "]"
+    head = ("import GameServer\n" + original + "\n\n" +
+            f'Runner "{gname}" "{world}" {level_no} (difficulty := {difficulty}) '
+            f"(inventory := {invf}) := by\n")
+    return head + block + "\n", len(head.split("\n")) - 1, [len(s) for s in steps], gname, original, src_file
 
 
 class Lsp:
@@ -79,23 +158,9 @@ def run_check(game, world, level_no, tactics, difficulty=2, mode="lake", lean="l
     new items of every level they completed). For a player who completed the levels before this
     one, the level's unlocked items (diff_check.level_inventory)."""
     game = Path(game).resolve()
-    gd = game / ".lake" / "gamedata"
-    level = json.loads((gd / f"level__{world}__{level_no}.json").read_text())
-    gname = json.loads((gd / "game.json").read_text())["name"]
-    inv = list(inventory)
-    mod_path = level["module"].replace(".", "/") + ".lean"
-    original = (game / mod_path).read_text()
-
-    steps = [t.rstrip().split("\n") for t in tactics]
-    steps = [s for s in steps if any(l.strip() for l in s)]
-    block = "\n".join("  " + l for s in steps for l in s)
-    invf = "[" + ", ".join(json.dumps(n) for n in inv) + "]"
-    header = ("import GameServer\n" + original + "\n\n" +
-              f'Runner "{gname}" "{world}" {level_no} (difficulty := {difficulty}) '
-              f"(inventory := {invf}) := by\n")
-    content = header + block + "\n"
-    start_line = len(header.split("\n")) - 1
-    uri = (game / mod_path).as_uri()
+    content, start_line, step_lines, gname, _, src_file = level_document(
+        game, world, level_no, tactics, difficulty, list(inventory))
+    uri = src_file.as_uri()
 
     env = dict(os.environ)
     if mode == "lake":
@@ -122,11 +187,66 @@ def run_check(game, world, level_no, tactics, difficulty=2, mode="lake", lean="l
             "textDocument": {"uri": uri}, "position": {"line": start_line, "character": 0},
             "sessionId": sid, "method": "Game.checkProof",
             "params": {"gameId": gname, "worldId": world, "levelId": level_no,
-                       "proofStartLine": start_line, "stepLines": [len(s) for s in steps],
+                       "proofStartLine": start_line, "stepLines": step_lines,
                        "hovers": hovers}})
         return res, t1 - t0, time.time() - t1
     finally:
         lsp.p.kill()
+
+
+class SharedSession:
+    """One Lean server checking levels as the app does: a document per import header (see
+    `document_for`), changed in place for the next level or proof, at most `max_docs` open (the
+    least recently used is closed)."""
+
+    def __init__(self, game, lean, lean_path, src_path, args=(), max_docs=2):
+        self.game = Path(game).resolve()
+        env = dict(os.environ)
+        env["LEAN_PATH"] = lean_path
+        env["LEAN_SRC_PATH"] = src_path or str(self.game)
+        env.pop("LAKE", None)
+        self.lsp = Lsp([lean, "--server"] + list(args), str(self.game), env)
+        self.lsp.request("initialize", {"processId": os.getpid(), "rootUri": None, "capabilities": {}})
+        self.lsp.notify("initialized", {})
+        self.docs = {}  # key -> [uri, version, text], least recently used first
+        self.max_docs = max_docs
+
+    def check(self, world, level_no, tactics, difficulty=2, hovers=False, inventory=()):
+        content, start_line, step_lines, gname, source, src_file = level_document(
+            self.game, world, level_no, tactics, difficulty, list(inventory))
+        key, f = document_for(self.game, source, src_file)
+        uri = Path(f).as_uri()
+        d = self.docs.pop(key, None)
+        if d is None:
+            d = [uri, 1, content]
+            self.lsp.notify("textDocument/didOpen", {
+                "textDocument": {"uri": uri, "languageId": "lean4", "version": 1, "text": content},
+                "dependencyBuildMode": "never"})
+        elif d[2] != content:
+            d[1] += 1
+            d[2] = content
+            self.lsp.notify("textDocument/didChange", {"textDocument": {"uri": uri, "version": d[1]},
+                                                       "contentChanges": [{"text": content}]})
+        self.docs[key] = d
+        while len(self.docs) > self.max_docs:
+            old = next(iter(self.docs))
+            self.lsp.notify("textDocument/didClose", {"textDocument": {"uri": self.docs.pop(old)[0]}})
+        try:
+            self.lsp.request("textDocument/waitForDiagnostics", {"uri": uri, "version": d[1]})
+            sid = self.lsp.request("$/lean/rpc/connect", {"uri": uri})["sessionId"]
+            return self.lsp.request("$/lean/rpc/call", {
+                "textDocument": {"uri": uri}, "position": {"line": start_line, "character": 0},
+                "sessionId": sid, "method": "Game.checkProof",
+                "params": {"gameId": gname, "worldId": world, "levelId": level_no,
+                           "proofStartLine": start_line, "stepLines": step_lines, "hovers": hovers}})
+        except Exception:
+            # as the app: a fresh document for the next check
+            self.docs.pop(key, None)
+            self.lsp.notify("textDocument/didClose", {"textDocument": {"uri": uri}})
+            raise
+
+    def close(self):
+        self.lsp.p.kill()
 
 
 def main():

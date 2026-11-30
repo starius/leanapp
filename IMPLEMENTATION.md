@@ -779,6 +779,145 @@ Device tests:
 - `copy`;
 - `sideways` (with a control run in which the panels may scroll sideways again).
 
+## Loading levels, and Lean that is gone (v0.4.2)
+
+### Lean that is gone
+
+A check on an instance whose Lean process had ended answered 500 ("Lean server exited"). The
+app stops an instance after ten idle minutes, e.g. while it is in the background (the client
+sends keepalives only from a level page, and not while hidden), and Android may kill Lean. The
+client starts a new instance only after a 404, which the next keepalive got: up to a minute
+later. Meanwhile the level showed "The proof could not be checked: …/check: 500", and then it
+loaded. Now:
+- a check on such an instance answers 404, also when the process ends during the check; the
+  client starts a new instance and checks again. Its patch shows neither 404 nor 409, so the
+  page shows that Lean is loading;
+- a check that takes longer than the timeout (120 s) ends its instance: it answers 504, and
+  no later check shares a document with Lean requests it may still make;
+- a check whose Lean worker crashed or exited (LSP errors -32902, -32901) is checked once more
+  on a fresh document, within the same timeout;
+- after three unexpected ends of a game's Lean within ten minutes, the app does not start it
+  again (503 with an explanation) until the player taps "Start Lean again". Otherwise a system
+  that keeps killing Lean, e.g. for lack of memory, would have the client start it endlessly.
+  Checks of the dead instance then answer 503 too: with 404 the client asked to start Lean,
+  got 503 and checked again, about 40 times a second (found by the device test);
+- a Lean process that cannot be started is an error shown with the check (500), for the same
+  reason;
+- the client shows the server's explanation of a failed request, with a button to check again
+  or to start Lean again.
+
+### Levels with the same imports share a document
+
+lean4game checks each level in a document of its own, the level's source file. Going to
+another level starts a new Lean worker, which loads all the imports again: for a game with
+Mathlib, most of a check's time. Now the levels whose sources import the same modules share one
+document (`LevelDocuments.kt`): going to another of them changes the document's text after the
+imports, and Lean keeps the imports it has loaded. 234 of Robo's source files import only
+`Game.Metadata`. On the build host (Robo, `lake serve`) a level switch took 0.3 s instead of
+5–7 s, also between levels whose sources differ in the blank lines after the imports.
+- The key is the list of imported modules. A header of other syntax (block comments, `prelude`,
+  `module`, several imports on a line) keeps the level in a document of its own. Were Lean to
+  load the imports again, the check would only take longer.
+- The document's file is that of the game module with the smallest name among those with the
+  same imports: a real file of the game, which these imports cannot reach (the game's build
+  would have an import cycle). Its module name appears only in Lean's generated (hygienic)
+  names, e.g. a hint's `varNames` entry for an inaccessible variable.
+- Up to two documents stay open (the least recently used is closed), one when the device has
+  less than 1 GB available or is low on memory. A second Robo worker takes about 240 MB of its
+  own memory; its 1.6 GB of library files are shared. When Android reports low memory, the app
+  closes documents opened ahead of time and, if needed, all but the current one.
+
+### Loading ahead of time
+
+`POST /api/lean/instances/:id/prepare {world, level}` (not in lean4game's server) opens the
+document of a level ahead of time, so that Lean loads its imports while the player reads. The
+client asks for a world's first level on its introduction (which starts Lean for the game) and
+for the next level once a level's result is there. The request waits until no check runs or
+waits, then holds the check slot for a moment: a check that comes meanwhile waits for it. It
+opens a document only if none has the level's imports yet and memory allows a second worker,
+never closes the current document, and its failures are only logged. With the same imports
+there is nothing to load.
+
+### While a level loads
+
+The page shows the level's introduction (on a phone; on a wider screen the chat shows it) and
+its statement as Lean code (`descrFormat` of the level data, e.g. `theorem
+image_preimage_subset … := by`), above the progress. The input is disabled and says what Lean is
+doing ("Loading the libraries of the game…").
+
+### Code blocks closed by "```."
+
+Robo's documentation of `funext` ends a code block with "```." and its translations do the
+same in two more places (`ExistsUnique` in English and Russian, "```," in `rw` in English).
+Markdown does not take such a line as a closing fence, so the rest of the text showed as code.
+`markdown-fence.patch` closes the block there and drops the punctuation: only inside an open
+block, at most three spaces of indentation, at least as many of the opening fence's characters,
+nothing but sentence punctuation after them. `tools/fence_scan.mjs` runs the client's function
+over every text of the 11 games in every language: it changes exactly these 5 texts.
+
+### Results
+
+**Gates.** `run_gates.py` now also runs every case of `diff_check.py` as the app checks: the
+levels of a world in chunks of 8 consecutive levels, each chunk in one Lean server that keeps
+up to two documents, forwards (`shared`) and backwards (`shared-back`). Every result must equal
+that of the level's own document, except the main module in hygienic names. On the installed
+libraries of all 11 games, 0 differences and 0 errors, and every reference solution completes:
+
+| Game | Levels | Cases | Own document (s) | Shared (s) | Shared, backwards (s) |
+|---|---|---|---|---|---|
+| Robo | 157 | 1,969 | 4.06 | 0.32 | 0.27 |
+| Reintroduction | 158 | 1,972 | 2.16 | 0.31 | 0.26 |
+| NNG | 79 | 929 | 1.73 | 0.29 | 0.26 |
+| STG4 | 51 | 654 | 2.27 | 0.32 | 0.29 |
+| Number Theory | 64 | 806 | 4.02 | 0.51 | 0.35 |
+| Logic | 88 | 992 | 4.61 | 0.24 | 0.20 |
+| Knights and Knaves | 59 | 738 | 2.95 | 0.30 | 0.25 |
+| Linear Algebra | 43 | 548 | 8.11 | 0.71 | 0.53 |
+| Program Verification | 48 | 598 | 4.34 | 0.48 | 0.40 |
+| Geometry | 36 | 449 | 2.71 | 0.30 | 0.27 |
+| Vector Calculus | 96 | 1,241 | 3.95 | 0.39 | 0.35 |
+
+The times are the mean of a check, ten at a time on the build host; a shared document's first
+check includes loading the imports. In Linear Algebra's VectorSpaceWorld 1 (all 18 cases,
+both directions), the hygienic names of the statement's instances (`inst✝`) also differed in
+a number: their context is named after the Runner's `the_theorem`, whose own hygienic name
+contains the main module, and Lean names a declaration's context by a hash of its name. Shared
+and backwards agree exactly, and nothing else differs; `diff_check.py` now numbers the contexts
+in the order they appear.
+
+**Device tests** (`multigame_test.py`; test hooks of test builds slow a check, shorten the
+timeout or keep one document):
+- `lost-instance`: NNG Tutorial 2. Lean killed while a command waits: its result arrives
+  without an error shown. The instance stopped as after ten idle minutes: the last command
+  completes the level (2.0 s).
+- `crash-loop`: Lean killed three times; the third time a slowed check runs and another waits.
+  The waiting check answers 503, the page says why and offers "Start Lean again", nothing
+  starts Lean by itself, and the client makes 10 requests in 75 s. The button starts Lean.
+- `worker-crash`: a worker killed while the level loads: the app checks again on a fresh one,
+  and the level loads without an error (4.2 s).
+- `level-switch`: Robo Babylon 4, 5, 6 and Cantor 1, 2, back and forth, with at most two
+  workers: a new command's result in 0.6–1.6 s. Once 4.1 s, for Cantor 1 after its document
+  was closed to open Cantor 3 ahead of time.
+- `prepare`: a world's introduction opens its first level (Babylon 1 then ready in 0.3 s); a
+  result opens the next level, of other imports (Cantor 2 then ready in 0.3 s).
+- `timeout`: a check longer than the timeout offers to check again, and the instance's Lean
+  processes end; the next level loads on a new instance (3.6 s), the one after in 0.9 s.
+- `single-doc`: with one document, one worker; nothing is opened ahead of time; levels with
+  the same imports still take 0.6 s.
+- `trim` (`am send-trim-memory`): RUNNING_LOW closes the document opened ahead of time;
+  RUNNING_CRITICAL leaves one worker and keeps the current level's document (0.8 s); a check
+  during the trim gets its result.
+- `loading-view`: Robo Samarkand 1 opened as Lean starts: while it loads, the introduction and
+  the statement are shown, the input is disabled and says what Lean is doing; then the goal
+  replaces the statement.
+- `fence`: Robo's `funext` in the inventory: the code block, no "```", the text after it not
+  code.
+
+All passed on the final APK, and so did the regressions: `lost-retry`, `errors`, `goal-tabs`,
+`copy`, `inventory-names`, `sideways`, `fresh`, `ui_test.py`, `solve` (STG4), `all-games`,
+`world-map` and `upgrade-full` from the published v0.4.1. The unsigned APK has 941,285,702
+bytes, sha256 `614b8998…`.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).

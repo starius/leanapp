@@ -1,0 +1,64 @@
+diff --git a/client/src/components/Markdown.tsx b/client/src/components/Markdown.tsx
+index d4d8858..c2f55bf 100644
+--- a/client/src/components/Markdown.tsx
++++ b/client/src/components/Markdown.tsx
+@@ -5,6 +5,8 @@ import remarkGfm from 'remark-gfm'
+ import remarkMath from 'remark-math'
+ import { twMerge } from 'tailwind-merge'
+ 
++import { closeFences } from '../utils/close-fences'
++
+ /**
+  * Renders Markdown with GitHub extensions and `$…$` math. For texts of a game, pass its
+  * `owner/repo` as `game`, so that images like `images/cover.png` load from the game.
+@@ -49,7 +51,7 @@ export function Markdown({
+             : defaultUrlTransform(url)
+         }
+       >
+-        {children}
++        {closeFences(children)}
+       </ReactMarkdown>
+     </div>
+   )
+diff --git a/client/src/utils/close-fences.ts b/client/src/utils/close-fences.ts
+new file mode 100644
+index 0000000..ffb29fd
+--- /dev/null
++++ b/client/src/utils/close-fences.ts
+@@ -0,0 +1,36 @@
++/**
++ * Closes a fenced code block whose closing fence is followed by punctuation, like "```." at
++ * the end of a sentence (Robo's `funext`). Markdown does not take such a line as the end of the
++ * block, so the rest of the text would show as code. Only a line inside an open block, indented
++ * by at most three spaces, with at least as many of the opening fence's characters and nothing
++ * after them but sentence punctuation; the punctuation is dropped. Every other text stays as it
++ * is (tools/fence_scan.mjs checks this function against the texts of all games).
++ */
++export function closeFences(text: string): string {
++  if (!text.includes('```') && !text.includes('~~~')) return text
++  let fence: { char: string; length: number } | undefined
++  return text
++    .split('\n')
++    .map(line => {
++      const m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
++      if (!m) return line
++      const [, run, rest] = m
++      if (fence === undefined) {
++        // the info string of a backtick fence has no backticks
++        if (!(run[0] === '`' && rest.includes('`')))
++          fence = { char: run[0], length: run.length }
++        return line
++      }
++      if (run[0] !== fence.char || run.length < fence.length) return line
++      if (rest.trim() === '') {
++        fence = undefined
++        return line
++      }
++      if (/^[.,;:!?。，；：！？]+$/.test(rest.trim())) {
++        fence = undefined
++        return line.slice(0, line.length - rest.length)
++      }
++      return line
++    })
++    .join('\n')
++}
