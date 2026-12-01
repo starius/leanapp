@@ -55,6 +55,12 @@
                                  all but the current one, are closed; checks go on
   multigame_test.py loading-view while a level loads: introduction, statement, input saying so
   multigame_test.py fence        Robo's funext documentation: its code blocks end where they should
+  multigame_test.py docs         the inventory's Mathlib links open the offline documentation: tactic
+                                 and theorem anchors, find, search, MathJax, pages that are not
+                                 included; back returns to the level as it was
+  multigame_test.py resume       the app opens on the last page after a force stop, a kill in the
+                                 background and an update that removed it; rotation and a Lean
+                                 gone in the background keep the page
   multigame_test.py solve GAME   (data kept) solve GAME's first level through the UI: progress
                                  for save_roundtrip_test.py
   multigame_test.py upgrade-full OLD.apk NEW.apk
@@ -1489,6 +1495,234 @@ def t_fence():
     expect(not any("Further details" in p or "Introduced in" in p for p in doc["pre"]), "the text after it is not code")
 
 
+DOCS = "https://appassets.androidplatform.net/mathlib4_docs"
+
+
+def docs_tools(timeout=30):
+    """The offline documentation's WebView (DocsActivity)"""
+    t0 = time.time()
+    while True:
+        try:
+            return DevTools(S, port=9223, want=lambda u: "/mathlib4_docs" in u)
+        except StopIteration:
+            if time.time() - t0 > timeout:
+                raise
+            time.sleep(0.5)
+
+
+DOC_PAGE = r"""(async (anchor) => {
+  for (let i = 0; i < 100 && document.readyState !== 'complete'; i++) await new Promise(r => setTimeout(r, 100))
+  const e = anchor ? document.getElementById(anchor) : null
+  const r = e ? e.getBoundingClientRect() : null
+  const external = performance.getEntriesByType('resource').map(x => x.name).filter(n => !n.startsWith(location.origin))
+  return {href: location.href, title: document.title, found: !!e, top: r && r.top, height: innerHeight,
+          text: e ? e.innerText.slice(0, 300) : document.body.innerText.slice(0, 300), external,
+          h1: [...document.querySelectorAll('h1')].map(h => h.innerText.trim()).find(t => t), what: (document.getElementById('what') || {}).textContent,
+          online: (document.getElementById('online') || {}).href} })"""
+
+
+def doc_goto(ddt, url, anchor, wait=20):
+    """Load URL in the documentation's WebView; its state once ANCHOR (or the page) is there"""
+    ddt.eval(f"location.href = {json.dumps(url)}; true")
+    t0 = time.time()
+    while True:
+        time.sleep(1)
+        try:
+            d = ddt.eval(DOC_PAGE + f"({json.dumps(anchor)})")
+        except Exception as e:  # noqa: BLE001 - the page is changing
+            d = {"error": str(e)[:100]}
+        if d.get("found") or time.time() - t0 > wait:
+            return d
+
+
+def blocked():
+    return [l for l in adb(S, "logcat", "-d", check=False).splitlines() if "blocked request" in l]
+
+
+def t_docs():
+    """Robo Vieta 5 (clear data): the inventory's "Mathlib documentation" of a tactic opens the
+    offline documentation at the tactic; a theorem's link (find) lands at the theorem, also as a
+    fragment-only find; MathJax renders a docstring's math; the search page finds a theorem; the
+    directory index works; a name the documentation leaves out and a page that is not included get
+    the app's page with the online link; nothing is requested from outside the app; back returns
+    to the level without reloading it, with the same Lean."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    path = f"{ROBO_W}/vieta/5"
+    dt = open_level(dt, path)
+    expect(wait_ready(dt, path) is not None, "Vieta 5 loads")
+    dt.eval("window.__marker = 42; true")
+    servers = [p for p, _, k in lean_tree() if k == "server"]
+    for label in ["Open Inventory", "Tactics", "funext"]:
+        print("click", label, dt.eval(CLICK_NTH + f"({json.dumps(label)}, -1)"))
+        time.sleep(2)
+    link = dt.eval(r"""(() => { const a = [...document.querySelectorAll('a')].find(a => /mathlib4_docs/.test(a.href))
+      if (!a) return null; a.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, button: 0})); return a.href })()""")
+    print("link:", link)
+    expect(link == "https://leanprover-community.github.io/mathlib4_docs/tactics.html#userName-funext",
+           f"funext's documentation links to the tactic ({link})")
+    ddt = docs_tools()
+    t0 = time.time()
+    while time.time() - t0 < 20:
+        d = ddt.eval(DOC_PAGE + "('userName-funext')")
+        if d["found"]:
+            break
+        time.sleep(1)
+    shot("70-docs-tactic")
+    print("tactic:", {k: v for k, v in d.items() if k != "text"})
+    expect(d["href"] == f"{DOCS}/tactics.html#userName-funext" and d["found"] and 0 <= d["top"] < d["height"],
+           "the documentation opens in the app at the tactic, in view")
+    expect("funext" in d["text"], "with the tactic's documentation")
+
+    d = doc_goto(ddt, f"{DOCS}/find/?pattern=Finset.sum_insert#doc", "Finset.sum_insert")
+    print("find:", {k: v for k, v in d.items() if k != "text"})
+    expect(d["found"] and d["href"].startswith(f"{DOCS}/Mathlib/") and d["href"].endswith("#Finset.sum_insert"),
+           "a theorem's link (find) lands at the theorem")
+    d = doc_goto(ddt, f"{DOCS}/find/#doc/Fin", "Fin")
+    expect(d["found"] and d["href"] == f"{DOCS}/Init/Prelude.html#Fin", f"a fragment-only find, and Fin is there ({d['href']})")
+
+    d = doc_goto(ddt, f"{DOCS}/find/?pattern=Finset.Icc#doc", "Finset.Icc")
+    t0 = time.time()
+    while time.time() - t0 < 20:
+        mj = ddt.eval(r"""(() => ({version: window.MathJax && MathJax.version,
+          math: document.querySelectorAll('mjx-container').length,
+          raw: [...document.querySelectorAll('.decl')].some(e => /\$[^$]+\$/.test(e.innerText))}))()""")
+        if mj["math"]:
+            break
+        time.sleep(1)
+    shot("71-docs-math")
+    print("MathJax:", mj)
+    expect(mj.get("version") == "3.2.2" and mj["math"] > 0, "MathJax (the app's copy) renders the docstrings' math")
+
+    d = doc_goto(ddt, f"{DOCS}/search.html?q=sum_insert", None, wait=3)
+    t0 = time.time()
+    while time.time() - t0 < 20:
+        res = ddt.eval(r"""(() => { const sr = document.querySelector('#search_results')
+          return {state: sr && sr.getAttribute('state'), links: sr ? [...sr.querySelectorAll('a')].map(a => a.href).slice(0, 5) : []} })()""")
+        if res["state"] == "done" and res["links"]:
+            break
+        time.sleep(1)
+    print("search:", res)
+    expect(any(l.endswith("#Finset.sum_insert") and l.startswith(DOCS) for l in res["links"]), "the search page finds the theorem")
+
+    d = doc_goto(ddt, f"{DOCS}/", None, wait=3)
+    expect("documentation" in (d["h1"] or "").lower(), f"the documentation's index ({d['h1']})")
+
+    d = doc_goto(ddt, f"{DOCS}/find/?pattern=Bool.noConfusion#doc", None, wait=6)
+    shot("72-docs-excluded")
+    print("excluded:", {k: v for k, v in d.items() if k != "text"})
+    expect(d["h1"] == "Not in the offline documentation" and d["what"] == "Bool.noConfusion"
+           and d["online"] == "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Bool.noConfusion#doc",
+           "a name the documentation leaves out: the app's page, with the online link")
+    d = doc_goto(ddt, f"{DOCS}/Mathlib/Order/Basic.html#le_refl", None, wait=4)
+    print("not included:", {k: v for k, v in d.items() if k != "text"})
+    expect(d["h1"] == "Not in the offline documentation"
+           and d["online"] == "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Basic.html#le_refl",
+           "a page that is not included: the app's page, with the online link")
+    out = blocked()
+    expect(not out, f"nothing requested from outside the app {out[:2]}")
+
+    for _ in range(12):
+        adb(S, "shell", "input", "keyevent", "4")
+        time.sleep(0.7)
+        if "DocsActivity" not in adb(S, "shell", "dumpsys", "activity", "activities", check=False).split("mResumedActivity")[-1][:300]:
+            break
+    time.sleep(1)
+    dt = DevTools(S)
+    p = page(dt)
+    marker = dt.eval("window.__marker")
+    expect(p["path"] == path and marker == 42, f"back at the level, not reloaded ({p['path']}, {marker})")
+    expect([p for p, _, k in lean_tree() if k == "server"] == servers, "with the same Lean")
+    typed(dt, "rfl")
+    expect(wait_ready(dt, path) is not None, "and a command gets its result")
+
+
+PREFS = f"/data/data/{PKG}/shared_prefs/app.xml"
+
+
+def path_after_start(clear=False):
+    adb(S, "shell", "am", "force-stop", PKG)
+    dt = launch(clear=clear)
+    time.sleep(2)
+    return dt, dt.eval("location.pathname")
+
+
+def t_resume():
+    """The app opens on the client's last page: a level after a force stop, the world map, the
+    list of games; a level after Android killed the app in the background (it loads, with a new
+    Lean); a level that an update removed gives its world map, a game that is gone the list.
+    Rotation, and Lean gone while the app was in the background, keep the page as it is."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, ROBO)
+    poll_phases(dt, iid)
+    level = f"{ROBO_W}/babylon/5"
+    dt = open_level(dt, level)
+    expect(wait_ready(dt, level) is not None, "Babylon 5 loads")
+    dt, p = path_after_start()
+    expect(p == level, f"after a force stop: the level ({p})")
+    expect(wait_ready(dt, level) is not None, "and it loads")
+    go(dt, ROBO_W)
+    time.sleep(2)
+    dt, p = path_after_start()
+    expect(p == ROBO_W, f"the world map ({p})")
+    go(dt, "/")
+    time.sleep(2)
+    dt, p = path_after_start()
+    expect(p == "/", f"the list of games ({p})")
+
+    level = f"{ROBO_W}/babylon/4"
+    dt = open_level(dt, level)
+    wait_ready(dt, level)
+    adb(S, "shell", "input", "keyevent", "3")  # home
+    time.sleep(2)
+    adb(S, "shell", "am", "kill", PKG)
+    time.sleep(2)
+    gone = not adb(S, "shell", "pidof", PKG, check=False).strip()
+    dt = launch()
+    p = dt.eval("location.pathname")
+    expect(gone and p == level, f"killed in the background: the level again ({gone}, {p})")
+    typed(dt, "rfl")
+    expect(wait_ready(dt, level) is not None, "it loads and checks, with a new Lean")
+
+    dt.eval("window.__marker = 7; true")
+    adb(S, "shell", "settings", "put", "system", "accelerometer_rotation", "0")
+    for rot in ["1", "0"]:
+        adb(S, "shell", "settings", "put", "system", "user_rotation", rot)
+        time.sleep(3)
+    dt = DevTools(S)
+    expect(dt.eval("window.__marker") == 7 and dt.eval("location.pathname") == level, "rotation keeps the page")
+
+    adb(S, "shell", "input", "keyevent", "3")
+    time.sleep(1)
+    for pid, _, k in lean_tree():
+        if k == "server":
+            sh(f"kill -9 {pid}")
+    time.sleep(1)
+    adb(S, "shell", "am", "start", "-n", f"{PKG}/.MainActivity")
+    time.sleep(3)
+    dt = DevTools(S)
+    expect(dt.eval("window.__marker") == 7, "Lean gone in the background: back at the same page")
+    typed(dt, "rfl")
+    expect(wait_ready(dt, level) is not None, "a command gets its result")
+
+    def saved(route):
+        adb(S, "shell", "am", "force-stop", PKG)
+        sh(f"d=/data/data/{PKG}; u=$(stat -c %u $d); mkdir -p $d/shared_prefs && printf '%s' "
+           f"\"<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\\\"page\\\">{route}</string></map>\" "
+           f"> {PREFS} && chown $u:$u $d/shared_prefs {PREFS} && chmod 660 {PREFS}; restorecon -R $d/shared_prefs 2>/dev/null")
+        print(sh(f"cat {PREFS}"))
+        dt = launch()
+        time.sleep(2)
+        return dt.eval("location.pathname")
+    p = saved(f"{ROBO_W}/babylon/99")
+    expect(p == ROBO_W, f"a level an update removed: the world map ({p})")
+    p = saved("/g/someone/gone/w/1")
+    expect(p == "/", f"a game no longer there: the list of games ({p})")
+    p = saved("/g/hhu-adam/../robo")
+    expect(p == "/", f"a malformed route: the list of games ({p})")
+
+
 if __name__ == "__main__":
     {"fresh": t_fresh, "robo": t_robo, "switch": t_switch, "concurrent": t_concurrent,
      "interrupt": t_interrupt, "storage": t_storage, "record-kill": t_record_kill,
@@ -1500,6 +1734,6 @@ if __name__ == "__main__":
      "lost-instance": t_lost_instance, "crash-loop": t_crash_loop, "worker-crash": t_worker_crash,
      "level-switch": t_level_switch, "prepare": t_prepare, "timeout": t_timeout,
      "single-doc": t_single_doc, "loading-view": t_loading_view, "fence": t_fence,
-     "trim": t_trim}[sys.argv[1]](*sys.argv[2:])
+     "trim": t_trim, "docs": t_docs, "resume": t_resume}[sys.argv[1]](*sys.argv[2:])
     print("FAILED:" if failed else "all expectations met", failed if failed else "")
     sys.exit(1 if failed else 0)

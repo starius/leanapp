@@ -918,6 +918,116 @@ All passed on the final APK, and so did the regressions: `lost-retry`, `errors`,
 `world-map` and `upgrade-full` from the published v0.4.1. The unsigned APK has 941,285,702
 bytes, sha256 `614b8998…`.
 
+## Offline Mathlib documentation, and opening where the player was (v0.4.3)
+
+### The documentation the games link to
+
+GameServer gives an inventory item from Mathlib, Lean, Batteries or their dependencies a link to
+the online documentation: `…/mathlib4_docs/find/?pattern=NAME#doc`, or
+`…/tactics.html#userName-TACTIC` for a tactic. The client shows it as "Mathlib
+documentation". The app has no network access, so these links needed one in the browser.
+
+The eleven games link to 315 declarations and 60 tactics; texts add three anchors of
+`Init/Prelude.html` and the documentation's start page. All games use the same Mathlib,
+Batteries and core, so one set of pages serves them. `docgen/build_docs.py`:
+1. collects every link from every game's data and translations;
+2. finds the modules of the declarations and of the tactics with Mathlib's environment
+   (`docgen/modules.lean`; a tactic by its documentation name, the first keyword, as Lean's
+   tactic documentation and doc-gen4 name it): 121 modules;
+3. documents exactly these with doc-gen4 (the tag of the Lean version), one module at a time
+   into its database (`single`, or `genCore` for Lean's own), then renders them (`fromDb`):
+   the complete module pages, `tactics.html`, the search index and pages;
+4. loads nothing from the network. MathJax 3.2.2 comes from its npm package, with the parts its
+   loader may load next to it (TeX extensions, CHTML fonts, the menu's accessibility parts).
+   JuliaMono is lean4game's copy. The polyfill is dropped, and Lato falls back to the system's
+   sans-serif font;
+5. checks that every link of every game reaches its target offline (the search index has the
+   declaration and its page the anchor, `tactics.html` the tactic, a page the anchor), and
+   that no page refers to a script, style or font elsewhere.
+
+doc-gen4 documents a module in an environment of that module alone. For a module of `Init`
+that lacks the notation of later modules (the coercion arrow of `Init.Coe`), so it left out
+what it could not print: `Fin`, for one. `docgen/doc-gen4-init.patch` loads all of `Init`
+too, as when `Init` is documented at once, as the online documentation is. One linked
+declaration remains outside: `Bool.noConfusion` (doc-gen4 leaves out the `noConfusion`
+declarations, so the online documentation lacks it too). It is listed in `EXCLUDED` with the
+reason; the check fails if it appears or another goes missing.
+
+The result has 237 files, 48 MB (5 MB compressed): the 121 module pages, 8 MB of MathJax and
+3 MB of JuliaMono. Its pages link to about 300 other pages, which are not included; 487 of
+138,800 links. In Nix it is the package `docs` (doc-gen4 and its five Lake packages pinned in
+`nix/sources.json`, built offline; Mathlib's prebuilt files), without Nix
+`docgen/build-docs.sh`. Both give the same files.
+
+The app (`DocsActivity`): a link into the online documentation opens a screen of its own, at
+the same path under `https://appassets.androidplatform.net/mathlib4_docs/`, served from the
+assets `docs/`. The level stays as it is behind it, with its Lean, and back returns to it. The
+screen's WebView has no bridge to the app and no file access. It serves only plain paths
+inside the documentation; every other request is blocked, and other links open in the browser.
+A page that is not included, and doc-gen4's page for a name it does not have (`404.html`), get
+the app's page in the app's language: "Not in the offline documentation", what was asked for,
+and a link to it online.
+
+### Opening where the player was
+
+When Android ends the app (in the background, or after a force stop, an update or back on the
+first page), it started on the list of games. Now it opens the client's last page
+(`ResumePath.kt`): every change of the WebView's history saves the route if it is one of the
+client's game routes (`/g/OWNER/REPO`, with a world, a level or `conclusion`), or `/`. Only
+exactly these shapes are kept: segments of letters, digits, `_`, `-` and `.`, not `.` or `..`,
+no escapes. At start a saved route is used if its game is in the catalog. If its world or
+level no longer has a level file (an update changed the game), or the game is not installed,
+the app opens the game's world map instead. The documentation's screen does not change it.
+
+### A build on a new machine
+
+The Gradle dependencies recorded for v0.4.1 (`nix/gradle-deps.json`) included three files that
+Google changes over time: the Play SDK index (`dl.google.com/play-sdk/index/snapshot.gz`) and
+the indexes of maven.google.com. The release build's lint (`lintVital`) downloads them to
+check the versions of the SDK and libraries. A build host that had them in its Nix store built
+as before, but a new one failed on their hashes. The release build no longer runs lint
+(`checkReleaseBuilds = false`, which does not change the APK) and the three entries are gone.
+
+### Results
+
+- **Documentation:** 379 links in the 11 games (315 declarations, 60 tactics, 3 anchors of
+  `Init/Prelude.html`, the start page) reach their target, `Bool.noConfusion` excepted; 121
+  modules, 237 files, 47.9 MB. The Nix package takes 2¾ minutes on 16 cores; without Nix
+  (`docgen/build-docs.sh`'s steps) the files are the same.
+- **APK:** 946,430,220 bytes unsigned (5.1 MB more than v0.4.2), sha256 `425b87fc…`. Without
+  lint in the release build it is byte-identical to the build with lint.
+- **Both kinds of build host:** from an empty Nix store, an aarch64 host (16 cores, 1¼ hours)
+  built the same unsigned APK, byte for byte, as the x86_64 host (the tree before the last
+  change of `DocsActivity`, `bf4a197a…` on both).
+- **JVM tests:** `ResumePathTest` (the routes kept, malformed ones, a level or game that is
+  gone) and `DocsPathsTest` (which links open in the app, which requests get files).
+- **Device tests** (`multigame_test.py`):
+  - `docs`: Robo Vieta 5's inventory, `funext`: its "Mathlib documentation" opens the app's
+    documentation at the tactic, in view. A theorem's link (`find`) lands at the theorem,
+    also as a fragment-only find (`Fin`, which the patch brings back). MathJax 3.2.2 renders
+    `Finset.Icc`'s docstring. The search page finds `Finset.sum_insert`; the start page
+    opens. `Bool.noConfusion` and a page that is not included
+    (`Mathlib/Order/Basic.html#le_refl`) get the app's page with the right online link.
+    Nothing is requested from outside the app. Back returns to the level without a reload,
+    with the same Lean, and a command gets its result.
+  - `resume`: after a force stop the app opens on the level (which loads), on the world map,
+    on the list of games. Killed in the background, it opens on the level, which loads and
+    checks with a new Lean. Rotation keeps the page; with Lean killed while the app was in the
+    background, the page stays and a command gets its result. A saved level an update removed
+    opens the world map, a game no longer there or a malformed route the list of games.
+  - The device found three faults on the way: doc-gen4 asks for
+    `SITE_ROOT + "/declarations/…"` (a double slash, which a web server merges, so the app's
+    documentation now does too); the long pages' first scroll to the target landed elsewhere
+    once they reflowed (the screen scrolls to it again when the page is complete); and code
+    showed the fallback font's empty boxes until JuliaMono had loaded (`font-display: block`).
+  - On the final APK, `docs`, `resume` and every test of v0.4.2 passed: `level-switch`,
+    `prepare`, `worker-crash`, `single-doc`, `loading-view`, `fence`, `timeout`,
+    `lost-instance`, `crash-loop`, `trim`, `lost-retry`, `errors`, `goal-tabs`, `copy`,
+    `inventory-names`, `sideways`, `fresh`, `ui_test.py`, `solve` (STG4), `all-games`,
+    `world-map` and `upgrade-full` from the published v0.4.2.
+
+## Milestones
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).

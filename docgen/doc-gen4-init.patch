@@ -1,0 +1,16 @@
+diff --git a/DocGen4/Load.lean b/DocGen4/Load.lean
+index 03d6c27..e4f1949 100644
+--- a/DocGen4/Load.lean
++++ b/DocGen4/Load.lean
+@@ -20,7 +20,10 @@ to process for documentation.
+ -/
+ def load (task : Process.AnalyzeTask) : IO Process.AnalyzerResult := do
+   initSearchPath (← findSysroot)
+-  let env ← envOfImports task.getLoad
++  -- with the whole of Init, as when Init is documented at once: a module of Init alone lacks
++  -- the notation of later ones (e.g. the coercion arrow of Init.Coe), and without it doc-gen4
++  -- leaves out the declarations it cannot print (e.g. `Fin` of Init.Prelude)
++  let env ← envOfImports (task.getLoad.push `Init)
+   let config := {
+     -- TODO: parameterize maxHeartbeats
+     maxHeartbeats := 100000000,

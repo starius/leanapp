@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Assemble the APK from the built engine, web client and content (without Nix; the flake does
+# Assemble the APK from the built engine, web client, documentation and content (without Nix; the flake does
 # the same with scripts/apk-inputs.sh and scripts/check-apk.sh, see BUILDING.md).
 #
 #   scripts/build-apk.sh
@@ -9,6 +9,7 @@
 #   ENGINE_OUT   engine/build-lean-android.sh output        (build/engine/out)
 #   CLIENT_DIST  built lean4game client (`dist` folder)      (required)
 #   CONTENT_OUT  content/pack_game.py output                 (build/content)
+#   DOCS_OUT     docgen/build_docs.py output                 (build/docs)
 #   GEN_DIR      generated APK inputs                        (build/gen)
 #   SIGNING      signing properties file                     (signing.properties; without it the
 #                APK is unsigned)

@@ -8,7 +8,7 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.4.2. The app has the games only for now. A Lean console, offline books and
+Version 0.4.3. The app has the games only for now. A Lean console, offline books and
 importing Lean projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
@@ -50,6 +50,10 @@ which were still open pull requests to the games when they were pinned.
 - Progress is kept on the phone. From a game's menu you can download it as a file and
   upload it again, in the website's format. Where a game's levels differ between the
   website and the version in the app, progress may not line up.
+- The app opens where you were: the level, world or game you last had open.
+- The inventory's links to the Mathlib documentation open in the app: it has doc-gen4's pages
+  of the declarations and tactics the games link to, with their modules (searchable, with
+  their math). Other pages of the documentation open online.
 
 ## How it works
 
@@ -62,6 +66,8 @@ which were still open pull requests to the games when they were pinned.
   it serves the game data and checks proofs with `Game.checkProof`. Levels with the same imports
   share one Lean document, so going to another level does not load the libraries again, and
   the next level is loaded ahead of time.
+- **Documentation**: doc-gen4, the generator of the Mathlib documentation, documents the
+  modules the games link to (`docgen/`).
 - **Content**: each game is built with Lake (`content/`) and packed into compressed bundles
   that games share. To save space, the libraries keep every declaration but not the proofs
   of library theorems ([LICENSES.md](LICENSES.md#what-the-reduced-libraries-mean-for-checking)).

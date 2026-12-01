@@ -72,6 +72,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { buildConfig = true }
+
+    // The release build's lint (lintVital) downloads Google's SDK index and Maven indexes,
+    // which change over time: a build from pinned inputs cannot have them. Lint does not
+    // change the APK.
+    lint { checkReleaseBuilds = false }
 }
 
 kotlin {

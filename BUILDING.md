@@ -1,12 +1,13 @@
 # Building the APK
 
-The APK is assembled from three parts, each built from pinned sources:
+The APK is assembled from four parts, each built from pinned sources:
 
 | Part | Built by | From |
 |---|---|---|
 | engine: `lean` and its libraries for Android arm64 | `engine/build-lean-android.sh` | Lean, libuv, OpenSSL, CaDiCaL, GMP |
 | web client | `client/build-client.sh` | lean4game, with `client/*.patch` |
 | content: games and libraries | `content/build_game.py`, `content/pack_game.py` | the games pinned in `content/games.json` and their Lake packages |
+| offline Mathlib documentation | `docgen/build_docs.py` | doc-gen4 (the tag of the Lean version) with its Lake packages, MathJax's npm package, Mathlib's build and the games' links |
 
 `scripts/apk-inputs.sh` puts them where the Gradle build in `android/` reads them, and
 `scripts/check-apk.sh` checks the APK. The version is in `android/version.properties`.
@@ -40,6 +41,7 @@ Every part is a package of the flake (`nix build .#NAME`):
 | `mathlibCache` | Mathlib's prebuilt files, as `lake exe cache get` downloads them |
 | `game-REPO` | one game, built with `lake build` offline and packed by `pack_game.py` |
 | `content` | the games' trees merged, in the order of `content/games.json` |
+| `docs` | doc-gen4 built offline, then `docgen/build_docs.py` with Mathlib's prebuilt files |
 | `apk` (default) | the unsigned APK: `apk-inputs.sh`, Gradle offline, `check-apk.sh` |
 | `lean`, `ndk`, `aapt2`, `androidSdk` | the tools |
 
@@ -60,8 +62,9 @@ takes an hour.
 - `flake.lock`: nixpkgs.
 - `nix/sources.json`: every source with its hash: Lean (source, and the release toolchains
   that build the games), libuv, OpenSSL, CaDiCaL, GMP, lean4game, each game and each Lake
-  package of their manifests. `nix/update-sources.py` regenerates it from
-  `content/games.json` and the games' `lake-manifest.json`.
+  package of their manifests, doc-gen4 with the packages of its manifest, and MathJax.
+  `nix/update-sources.py` regenerates it from `content/games.json` and the games' and
+  doc-gen4's `lake-manifest.json`.
 - `nix/hashes.json`: hashes known only from a build: the Mathlib cache and the client's npm
   packages. To update one, set it to `""` and build: Nix reports the new hash.
 - `nix/gradle-deps.json`: the Gradle and Maven artifacts (nixpkgs' Gradle support). To update
@@ -148,10 +151,20 @@ For every game of `content/games.json`, this:
 
 The archive's `games/` and `lake/` hold the same sources.
 
-### 4. APK
+### 4. Offline documentation
+
+    CLIENT_SRC=$A/client/lean4game docgen/build-docs.sh
+
+This clones doc-gen4 at the revision pinned in `nix/sources.json` into `build/docgen`
+(the archive's `docgen/doc-gen4` and `lake/` hold it and its packages), applies
+`docgen/doc-gen4-init.patch` and builds it; downloads MathJax's npm package (also in the
+archive's `docgen/`) and checks its hash; then documents the modules of what the games in
+`build/content` link to, with the Mathlib of a game built in `build/src`, into `build/docs`.
+
+### 5. APK
 
     ENGINE_OUT=build/engine/out CLIENT_DIST=$A/client/lean4game/client/dist \
-    CONTENT_OUT=build/content SIGNING=my-signing.properties \
+    CONTENT_OUT=build/content DOCS_OUT=build/docs SIGNING=my-signing.properties \
     ANDROID_HOME=/path/to/sdk ANDROID_NDK_HOME=/path/to/ndk GRADLE=/path/to/gradle \
       scripts/build-apk.sh
 

@@ -23,7 +23,9 @@ def adb(serial, *args, check=True, capture=True):
 
 
 class DevTools:
-    def __init__(self, serial, port=9222):
+    """The page of the app's WebView whose URL `want` accepts; by default the game's, not the
+    offline documentation's (DocsActivity has a WebView of its own)."""
+    def __init__(self, serial, port=9222, want=lambda url: "/mathlib4_docs" not in url):
         pid = adb(serial, "shell", "pidof", PKG).strip().split()[0]
         sockets = adb(serial, "shell", "cat", "/proc/net/unix")
         names = re.findall(r"@(webview_devtools_remote_\d+)", sockets)
@@ -31,7 +33,7 @@ class DevTools:
         adb(serial, "forward", f"tcp:{port}", f"localabstract:{name}")
         import urllib.request
         pages = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/json"))
-        page = next(p for p in pages if p.get("type") == "page")
+        page = next(p for p in pages if p.get("type") == "page" and want(p.get("url", "")))
         self.ws = websocket.create_connection(page["webSocketDebuggerUrl"], timeout=600,
                                               suppress_origin=True)
         self.n = 0

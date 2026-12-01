@@ -4,8 +4,10 @@
 From content/games.json and the lake-manifest.json of each game (at its pinned commit) it
 lists the games, every Lake package of their manifests (one entry per repository and
 revision) and, per game, the packages of its workspace. It also pins Lean (source and the
-release toolchains), libuv, OpenSSL, CaDiCaL (the tag Lean's CMakeLists.txt names), GMP and
-the lean4game client. Needs network access and `nix`.
+release toolchains), libuv, OpenSSL, CaDiCaL (the tag Lean's CMakeLists.txt names), GMP, the
+lean4game client, and for the offline documentation (docgen/) doc-gen4 at the tag of the Lean
+version with the packages of its manifest, and MathJax's npm package. Needs network access
+and `nix`.
 
 Hashes that are known only from a build (the Mathlib cache, the client's npm dependencies)
 are in nix/hashes.json (see BUILDING.md).
@@ -23,6 +25,8 @@ LIBUV_TAG = "v1.51.0"
 OPENSSL_TAG = "openssl-3.5.4"
 GMP = ("6.3.0", "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898")
 LEAN4GAME = ("leanprover-community", "lean4game", "558cbc336809fe0e95a8382e67440fbe23420cbc")
+DOCGEN4_TAG = f"v{LEAN_VERSION}"
+MATHJAX = "3.2.2"
 TOOLCHAIN_ASSETS = {"x86_64-linux": "linux", "aarch64-linux": "linux_aarch64"}
 
 
@@ -59,6 +63,19 @@ def owner_repo(url):
     return m.group(1), m.group(2)
 
 
+def lake_package(s, p, who):
+    """The key of the Lake package P of a manifest in s["lake"], added if new"""
+    if p["type"] != "git":
+        sys.exit(f"{who}: package {p['name']} is not a git package")
+    key = f"{p['name']}@{p['rev'][:12]}"
+    if key not in s["lake"]:
+        po, pr = owner_repo(p["url"])
+        s["lake"][key] = github(po, pr, p["rev"]) | {"name": p["name"], "url": p["url"],
+                                                    "subDir": p.get("subDir")}
+        print(key, file=sys.stderr)
+    return key
+
+
 def main():
     games_cfg = json.loads((ROOT / "content" / "games.json").read_text())["games"]
 
@@ -92,17 +109,7 @@ def main():
     for g in games_cfg:
         owner, repo = owner_repo(g["url"])
         manifest = json.loads(get(f"https://raw.githubusercontent.com/{owner}/{repo}/{g['commit']}/lake-manifest.json"))
-        pkgs = []
-        for p in manifest["packages"]:
-            if p["type"] != "git":
-                sys.exit(f"{repo}: package {p['name']} is not a git package")
-            key = f"{p['name']}@{p['rev'][:12]}"
-            if key not in s["lake"]:
-                po, pr = owner_repo(p["url"])
-                s["lake"][key] = github(po, pr, p["rev"]) | {"name": p["name"], "url": p["url"],
-                                                            "subDir": p.get("subDir")}
-                print(key, file=sys.stderr)
-            pkgs.append(key)
+        pkgs = [lake_package(s, p, repo) for p in manifest["packages"]]
         s["games"].append(github(owner, repo, g["commit"]) | {"id": f"{g['owner']}/{g['repo']}",
                                                              "packages": pkgs,
                                                              "patches": g.get("patches", [])})
@@ -118,6 +125,15 @@ def main():
                 sys.exit(f"Mathlib {rev[:12]} needs {k}, which no game manifest has")
             deps.append(k)
         s["lake"][key]["packages"] = deps
+    # the offline documentation: doc-gen4 for the Lean version, with its packages, and MathJax
+    dg_rev = tag_rev("leanprover", "doc-gen4", DOCGEN4_TAG)
+    manifest = json.loads(get(f"https://raw.githubusercontent.com/leanprover/doc-gen4/{dg_rev}/lake-manifest.json"))
+    mathjax_url = f"https://registry.npmjs.org/mathjax/-/mathjax-{MATHJAX}.tgz"
+    s["docgen"] = {
+        "doc-gen4": github("leanprover", "doc-gen4", dg_rev) | {
+            "tag": DOCGEN4_TAG, "packages": [lake_package(s, p, "doc-gen4") for p in manifest["packages"]]},
+        "mathjax": {"version": MATHJAX, "url": mathjax_url, "hash": nix_hash(mathjax_url, False)},
+    }
     OUT.write_text(json.dumps(s, indent=1) + "\n")
     print(f"wrote {OUT}", file=sys.stderr)
 

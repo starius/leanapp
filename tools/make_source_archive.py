@@ -4,19 +4,22 @@
 The archive has this repository at the release commit, the lean4game client with the npm
 packages bundled into it (as the lockfile is after app/client's patches), the Lean engine and the libraries linked into it (libuv, OpenSSL, GMP,
 CaDiCaL), every bundled game at its pinned commit and every Lake package of the games' manifests
-at its pinned revision. SOURCES.md inside lists each part's origin, revision and license files.
+at its pinned revision, and what builds the offline documentation (doc-gen4 with its packages,
+MathJax's npm package). SOURCES.md inside lists each part's origin, revision and license files.
 The notices file is LICENSES.md followed by the license texts of every part.
 
   make_source_archive.py --app-archive APP.tar --games-src DIR --client DIR --engine-build DIR
-                         [--notice 'PART=FILE' ...] --out lean-offline-VERSION-source.tar.xz
+                         --docgen DIR [--notice 'PART=FILE' ...] --out lean-offline-VERSION-source.tar.xz
                          --notices lean-offline-VERSION-notices.txt
 
 APP.tar is `git archive` of the release commit; --games-src is build_game.py's --src; --client is
 the lean4game checkout the client was built from; --engine-build is the engine build directory of
-engine/build-lean-android.sh (its lean4, libuv, openssl and CaDiCaL checkouts). --notice adds the
+engine/build-lean-android.sh (its lean4, libuv, openssl and CaDiCaL checkouts); --docgen is the
+doc-gen4 checkout docgen/build-docs.sh built (with its packages in .lake/packages). --notice adds the
 license text of a part of the APK whose source is not in the archive (Android libraries, the
-NDK's C++ runtime). GMP's release tarball and the client's npm packages are downloaded and
-checked against GMP's published SHA-256 and the integrity hashes of package-lock.json.
+NDK's C++ runtime). GMP's release tarball, the client's npm packages and MathJax's are downloaded
+and checked against GMP's published SHA-256, the integrity hashes of package-lock.json and the
+hash in nix/sources.json.
 """
 import argparse, base64, hashlib, io, json, subprocess, sys, tarfile, tempfile, urllib.request
 from pathlib import Path
@@ -70,6 +73,7 @@ def main():
     ap.add_argument("--games-src", required=True)
     ap.add_argument("--client", required=True)
     ap.add_argument("--engine-build", required=True)
+    ap.add_argument("--docgen", required=True)
     ap.add_argument("--notice", action="append", default=[], help="PART=FILE")
     ap.add_argument("--out", required=True)
     ap.add_argument("--notices", required=True)
@@ -109,6 +113,9 @@ def main():
                      "LICENSE, LICENSES.md"))
 
         add_git(Path(a.client), "HEAD", "client/lean4game", "lean4game client (patched at build time by app/client)")
+        # the fonts it ships (JuliaMono also in the offline documentation) have their own licenses
+        for f in sorted((stage / "client" / "lean4game" / "client" / "src" / "assets" / "fonts").glob("LICENSE*")):
+            add_text(f"font {f.name.removeprefix('LICENSE-')} (lean4game client)", f.read_text())
         # the npm packages of the lockfile as app/client's patches leave it
         lock = Path(tmp) / "lock"
         lock.mkdir()
@@ -169,6 +176,28 @@ def main():
                 seen.add(key)
                 add_git(src / ".lake" / "packages" / p["name"], p["rev"], f"lake/{p['name']}-{p['rev'][:12]}",
                         f"Lake package {p['name']}")
+
+        # the offline documentation: doc-gen4 (its scripts and styles are in the APK) and the
+        # packages it is built with, and MathJax
+        pins = json.loads((app / "nix" / "sources.json").read_text())["docgen"]
+        dg = Path(a.docgen)
+        add_git(dg, pins["doc-gen4"]["rev"], f"docgen/doc-gen4",
+                "doc-gen4 (patched at build time by app/docgen; builds the offline documentation)")
+        for p in json.loads((dg / "lake-manifest.json").read_text())["packages"]:
+            if (p["name"], p["rev"]) not in seen:
+                seen.add((p["name"], p["rev"]))
+                add_git(dg / ".lake" / "packages" / p["name"], p["rev"], f"lake/{p['name']}-{p['rev'][:12]}",
+                        f"Lake package {p['name']} (builds doc-gen4)")
+        mj = pins["mathjax"]
+        data = fetch(mj["url"])
+        algo, _, digest = mj["hash"].partition("-")
+        if base64.b64encode(hashlib.new(algo, data).digest()).decode() != digest:
+            sys.exit(f"{mj['url']}: unexpected hash")
+        (stage / "docgen" / f"mathjax-{mj['version']}.tgz").write_bytes(data)
+        with tarfile.open(fileobj=io.BytesIO(data)) as t:
+            add_text("MathJax", t.extractfile("package/LICENSE").read().decode())
+        rows.append(("MathJax (in the offline documentation)", f"docgen/mathjax-{mj['version']}.tgz", mj["url"],
+                     mj["hash"], "package/LICENSE (in the tarball)"))
 
         for n in a.notice:
             part, _, path = n.partition("=")

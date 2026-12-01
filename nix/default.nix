@@ -48,6 +48,10 @@ let
     npmDepsHash = orFake hashes.clientNpmDeps;
     clientPatches = lib.fileset.toList (lib.fileset.fileFilter (f: f.hasExt "patch") ../client);
   };
+  docs = callPackage ./docs.nix {
+    inherit lake mathlibCache sources mathlibKey content;
+    docgenScripts = dir ../docgen;
+  };
   content = pkgs.runCommand "lean-offline-content" { nativeBuildInputs = [ pkgs.python3 ]; } ''
     python3 ${./merge-content.py} $out ${lib.concatStringsSep " " games}
   '';
@@ -57,11 +61,11 @@ let
   };
   apk = callPackage ./apk.nix {
     inherit androidSdk aapt2 ndk appSrc;
-    inputs = { inherit engine client content; };
+    inputs = { inherit engine client content docs; };
   };
 in
 {
-  inherit ndk aapt2 androidSdk mathlibCache engine client content apk;
+  inherit ndk aapt2 androidSdk mathlibCache engine client content docs apk;
   default = apk;
   sign = callPackage ./sign.nix { inherit androidSdk apk; };
   lean = lake.lean;

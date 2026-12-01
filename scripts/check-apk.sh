@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Check a built APK: every ELF file in it is 16 KiB aligned (16 KiB page-size devices), and,
-# with SIGNED set, its signatures verify.
+# Check a built APK: every ELF file in it is 16 KiB aligned (16 KiB page-size devices), it has
+# the offline documentation, and, with SIGNED set, its signatures verify.
 #
 #   scripts/check-apk.sh APK
 #
@@ -15,6 +15,10 @@ unzip -q -o "$APK" 'lib/*' -d "$CHECK"
 for f in "$CHECK"/lib/*/*.so; do
   bad=$("$READELF" -lW "$f" | awk '/LOAD/ {print $NF}' | while read -r a; do [ $((a)) -ge 16384 ] || echo "$a"; done)
   [ -z "$bad" ] || { echo "error: $(basename "$f") in the APK has LOAD alignment $bad"; exit 1; }
+done
+# the offline Mathlib documentation (scripts/apk-inputs.sh)
+for f in assets/docs/index.html assets/docs/offline-docs.json assets/docs/mathjax/es5/tex-mml-chtml.js; do
+  unzip -l "$APK" "$f" > /dev/null || { echo "error: no $f in the APK"; exit 1; }
 done
 ls -la "$APK"
 if [ -n "${SIGNED:-}" ]; then

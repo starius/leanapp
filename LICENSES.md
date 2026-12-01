@@ -16,6 +16,10 @@ Each release is published with two companion files:
 | This app | `classes.dex`, `assets/web/bridge.js` | MIT |
 | lean4game client | `assets/client` | GPL-3.0 |
 | npm packages bundled into the client | `assets/client` | their own, mostly MIT (in the source archive under `client/npm`) |
+| Fonts of the lean4game client: JuliaMono, Noto Color Emoji (subset) | `assets/client`; JuliaMono also `assets/docs/fonts` | SIL Open Font License 1.1 |
+| Font of the lean4game client: Roboto Slab | `assets/client` | Apache-2.0 |
+| Offline Mathlib documentation: doc-gen4's scripts and styles, and the pages it generated from the declarations and docstrings of Lean, Mathlib, Batteries and their dependencies | `assets/docs` | Apache-2.0 |
+| MathJax | `assets/docs/mathjax` | Apache-2.0 |
 | GameServer (lean4game's Lean package) | compiled into every game's bundles | GPL-3.0 |
 | Set Theory Game (STG4) | its game bundle | GPL-3.0 |
 | Natural Number Game, Robo; Mathlib, Batteries, Aesop, Qq, ProofWidgets, Plausible, LeanSearchClient, importGraph, i18n, CSLib | bundles | Apache-2.0 |
@@ -73,6 +77,16 @@ Each release is published with two companion files:
     `scripts/`, `android/`, `client/`).
 
   This repository's MIT license is compatible with GPL-3.0.
+
+## The offline documentation
+
+The pages in `assets/docs` are doc-gen4's output for the modules the games link to
+(`docgen/build_docs.py`), with these changes: MathJax and JuliaMono are loaded from the APK
+instead of from the network, a polyfill script is dropped, and the Lato font falls back to
+the system's. doc-gen4 is built with `docgen/doc-gen4-init.patch` (it documents a module of
+Lean's core with all of `Init` loaded). The source archive has doc-gen4 and the Lake packages
+it is built with (leansqlite with SQLite, UnicodeBasic, BibtexQuery, MD4Lean with md4c, Cli;
+Apache-2.0, MIT and SQLite's public domain dedication), and MathJax's npm package.
 
 ## GMP (LGPL-3.0)
 
