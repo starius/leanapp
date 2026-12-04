@@ -695,6 +695,11 @@ apply them):
 
 Number Theory's `ring` already had it.
 
+Upstream since:
+
+- NNG4 has the same change (NNG4 #216, commit 777d1c2); the app pins that commit and no longer
+  patches NNG4.
+
 `tools/prio_variants.py` compares each patched game with the unpatched one, each built and
 checked in its own Lake workspace. It runs every case of the gates plus, for each reference
 step using a patched tactic: the step alone, the step twice, and the step with an unknown

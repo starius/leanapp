@@ -65,7 +65,7 @@ Each release is published with two companion files:
   `content/patches/STG4/tactic-priority.patch` (below). As in every library package,
   `content/slim_oleans.lean` replaces the theorem proofs in the private part of their compiled
   modules (`.olean.private`) with `sorryAx`.
-- **Game patches.** Five games (NNG, Robo, STG4, Reintroduction to Proofs, Number Theory) are
+- **Game patches.** Four games (Robo, STG4, Reintroduction to Proofs, Number Theory) are
   built with `content/patches/REPO/tactic-priority.patch` (listed in `content/games.json`). The
   patch gives the game's own versions of tactics such as `rw` priority over the built-in
   tactics of the same syntax. Otherwise Lean v4.36 parses such a command both ways and can lose
