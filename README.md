@@ -21,7 +21,7 @@ Eleven games, 879 levels:
 | [Robo](https://github.com/hhu-adam/Robo) | 157 | de, en, es, ru, zh |
 | [Set Theory Game](https://github.com/djvelleman/STG4) | 51 | en, es, ru |
 | [A Lean Intro to Logic](https://github.com/Trequetrum/lean4game-logic) | 88 | en |
-| [Reintroduction to Proofs](https://github.com/emilyriehl/ReintroductionToProofs) | 158 | en |
+| [Reintroduction to Proofs](https://github.com/emilyriehl/ReintroductionToProofs) | 158 | en, ru |
 | [Knights and Knaves](https://github.com/JadAbouHawili/KnightsAndKnaves-Lean4Game) | 59 | en |
 | [Linear Algebra Game](https://github.com/ZRTMRH/LinearAlgebraGame) | 43 | en |
 | [Number Theory Game](https://github.com/k88-b/NumberTheoryGame) | 64 | en, ru |
@@ -31,7 +31,7 @@ Eleven games, 879 levels:
 
 These are all the lean4game games we found that run on Lean v4.36 and whose levels can all
 be completed. For seven of them the app has the lean4game maintainers' ports to Lean v4.36;
-for six, the port was still an open pull request to the game when it was pinned.
+for five, the port was still an open pull request to the game when it was pinned.
 `content/games.json` pins each game to a commit.
 
 ## Using the app

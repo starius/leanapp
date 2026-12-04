@@ -108,12 +108,12 @@
    }
   },
   "emilyriehl/reintroductiontoproofs": {
-   "commit": "b11457b36cf13222f85a78eaaae8b3bc13d5b52a",
+   "commit": "cca2b5de08d5ac0f265e04013572605edec6cee4",
    "levels": {
     "NaturalNumbersWorld/10": {
      "statementName": "ReintroductionToProofs.Nat.succ_injective",
      "statement_sha256": "d99e1d144ea065b7405573d6b4668c54ccb74be16fbf39ca32c4a2e70df55a69",
-     "why": "In the reference, `rw [pred_comp_succ]` does not change the goal with Lean v4.36 (unused-tactic warning, and the level is not completed). Without it the proof goes through.",
+     "why": "In the reference, `rw [pred_comp_succ]` fails: `pred_comp_succ` does not resolve there (the theorem is `ReintroductionToProofs.Nat.pred_comp_succ`). Without that step the proof goes through.",
      "steps": [
       "apply Function.Injective.of_comp succ pred",
       "intro x y p",
