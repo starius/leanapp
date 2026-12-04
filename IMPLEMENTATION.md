@@ -252,7 +252,7 @@ below). They include seven of the eight games featured by the upstream server
 | Reintroduction to Proofs (`emilyriehl/ReintroductionToProofs`) | PR #51 | 158 | en |
 | Knights and Knaves (`JadAbouHawili/KnightsAndKnaves-Lean4Game`) | PR #16 | 59 | en |
 | Linear Algebra Game (`ZRTMRH/LinearAlgebraGame`) | PR #34 | 43 | en |
-| Number Theory Game (`k88-b/NumberTheoryGame`) | PR #10 | 64 | en, ru |
+| Number Theory Game (`k88-b/NumberTheoryGame`) | main | 64 | en, ru |
 | Introduction to Program Verification (`GitHubAvailable/ProgramVerificationGame`) | PR #1 | 48 | en, zh |
 | Hilbert Geometry Game (`mmasdeu/geometry`) | PR #3 | 36 | en |
 | Vector Calculus in Lean (`andrewpringle/LEAN-Server-Vector-Calculus-Game`) | main | 96 | en |
@@ -260,6 +260,7 @@ below). They include seven of the eight games featured by the upstream server
 - The lean4game maintainers ported the official server's games to v4.36 in pull requests
   to each game. Seven of these were still open when pinned. `games.json` pins their head
   commits, and `build_game.py` fetches a commit by its `ref` when no branch contains it.
+  Number Theory's was merged since, and the app pins `main` for it.
   The save identity stays the upstream `owner/repo`. Saves from the official server (still
   Lean v4.35 versions of these games) or from the eventually merged versions may not line
   up where levels changed.

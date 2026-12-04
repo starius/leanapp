@@ -30,8 +30,8 @@ Eleven games, 879 levels:
 | [Vector Calculus in Lean](https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game) | 96 | en |
 
 These are all the lean4game games we found that run on Lean v4.36 and whose levels can all
-be completed. For seven of them the app has the lean4game maintainers' ports to Lean v4.36,
-which were still open pull requests to the games when they were pinned.
+be completed. For seven of them the app has the lean4game maintainers' ports to Lean v4.36;
+for six, the port was still an open pull request to the game when it was pinned.
 `content/games.json` pins each game to a commit.
 
 ## Using the app
