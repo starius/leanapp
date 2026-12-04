@@ -61,12 +61,11 @@ Each release is published with two companion files:
   `android/app/src/main/assets/web/bridge.js` into its page (`MainActivity.kt`), which
   connects it to the Lean server on the device instead of a remote one. The client, with the
   patches and `bridge.js`, is distributed under GPL-3.0.
-- **GameServer** is compiled unmodified by Lake. **STG4** is compiled with
-  `content/patches/STG4/tactic-priority.patch` (below). As in every library package,
-  `content/slim_oleans.lean` replaces the theorem proofs in the private part of their compiled
-  modules (`.olean.private`) with `sorryAx`.
-- **Game patches.** Four games (Robo, STG4, Reintroduction to Proofs, Number Theory) are
-  built with `content/patches/REPO/tactic-priority.patch` (listed in `content/games.json`). The
+- **GameServer** and **STG4** are compiled unmodified by Lake. As in every library package,
+  `content/slim_oleans.lean` replaces the theorem proofs in the private part of their
+  compiled modules (`.olean.private`) with `sorryAx`.
+- **Game patches.** Three games (Robo, Reintroduction to Proofs, Number Theory) are built
+  with `content/patches/REPO/tactic-priority.patch` (listed in `content/games.json`). The
   patch gives the game's own versions of tactics such as `rw` priority over the built-in
   tactics of the same syntax. Otherwise Lean v4.36 parses such a command both ways and can lose
   its error message (e.g. NNG's `rw [h]` with an unknown `h` showed no error).

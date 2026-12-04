@@ -264,8 +264,9 @@ below). They include seven of the eight games featured by the upstream server
   Lean v4.35 versions of these games) or from the eventually merged versions may not line
   up where levels changed.
 - Vector Calculus is a community game outside the official catalog. It uses GameServer
-  `d35ca713145f`, NNG `3869431d71e8`, and every other game `8d7bd73afb67`. All Mathlib games
-  share one Mathlib (`fc4f59e577fe`), so their libraries overlap in bundles.
+  `d35ca713145f`, NNG `3869431d71e8`, STG4 `5a20d428de38`, and every other game
+  `8d7bd73afb67`. All Mathlib games share one Mathlib (`fc4f59e577fe`), so their libraries
+  overlap in bundles.
 - Not included:
   - Real Analysis, The Game (open PR #131), until its port is fixed upstream. In 25
     levels the author's solution uses tactics or theorems the level does not allow. In 4
@@ -699,6 +700,8 @@ Upstream since:
 
 - NNG4 has the same change (NNG4 #216, commit 777d1c2); the app pins that commit and no longer
   patches NNG4.
+- STG4 replaced its `push_neg` macro with Mathlib's `push Not` (f169d44); the app pins a477a63
+  and no longer patches STG4.
 
 `tools/prio_variants.py` compares each patched game with the unpatched one, each built and
 checked in its own Lake workspace. It runs every case of the gates plus, for each reference
