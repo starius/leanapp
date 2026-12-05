@@ -33,7 +33,7 @@
                                  steps, insertion, Raw mask, other level); NNG: the message
                                  "Intermediate goal solved"
   multigame_test.py errors       clear data; commands whose errors Lean lost (ambiguous tactic
-                                 syntax) report them
+                                 syntax) or games feared lost (`have`'s proof) report them
   multigame_test.py lost-retry   clear data; a lost error simulated (test hook): the app reports
                                  that Lean stopped; correcting the command in the game works
   multigame_test.py inventory-names  clear data; Robo's two "subset_iff" by their full names

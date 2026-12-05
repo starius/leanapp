@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the cases of lost_errors.json of a game: commands whose error Lean v4.36 lost while the
-game's tactic had the syntax of a built-in one. The last command must report the error, no
+game's tactic had the syntax of a built-in one, or that a game feared would lose it (an error in
+`have`'s proof, Number Theory). The last command must report the error, no
 command the warning "declaration uses `sorry`", and the level must not be completed. Run like
 diff_check.py, on one built variant of the game (run_gates.py runs it on the installed one).
 

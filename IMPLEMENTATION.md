@@ -703,6 +703,9 @@ Upstream since:
   patches NNG4.
 - STG4 replaced its `push_neg` macro with Mathlib's `push Not` (f169d44); the app pins a477a63
   and no longer patches STG4.
+- Number Theory removed its own `have` (db68e7d), which refused `have h : T := proof` because
+  lean4game did not show errors in its proof; the app pins 700156b and no longer patches Number
+  Theory. Such an error is shown now, and `lost_errors.json` has a case for it.
 
 `tools/prio_variants.py` compares each patched game with the unpatched one, each built and
 checked in its own Lake workspace. It runs every case of the gates plus, for each reference

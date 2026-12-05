@@ -1,11 +1,13 @@
 {
- "comment": "Commands whose error Lean v4.36 lost while the game's tactic had a built-in tactic's syntax (content/patches/*/tactic-priority.patch). The last command must report the error, there must be no warning about `sorry`, and the level must not be completed. Used by check_errors.py (gates) and multigame_test.py errors (device).",
+ "comment": "Commands whose error Lean v4.36 lost while the game's tactic had a built-in tactic's syntax (content/patches/*/tactic-priority.patch), and an error in the proof of `have h : T := proof`, which Number Theory refused until db68e7d because lean4game did not show such errors. The last command must report the error, there must be no warning about `sorry`, and the level must not be completed. Used by check_errors.py (gates) and multigame_test.py errors (device).",
  "cases": [
   {"game": "hhu-adam/robo", "world": "Babylon", "level": 5,
    "commands": ["trans ∑ i ∈ { i ∈ I | Even i}, 2", "by_cases h : Even i"], "error": "Unknown identifier `i`"},
   {"game": "leanprover-community/nng4", "world": "Tutorial", "level": 2,
    "commands": ["rw [zzz]"], "error": "Unknown identifier `zzz`"},
   {"game": "emilyriehl/reintroductiontoproofs", "world": "AdvancedFunctionWorld", "level": 4,
-   "commands": ["rw [zzz]"], "error": "Unknown identifier `zzz`"}
+   "commands": ["rw [zzz]"], "error": "Unknown identifier `zzz`"},
+  {"game": "k88-b/numbertheorygame", "world": "Congruence", "level": 4,
+   "commands": ["have h : (1 : ℤ) = 2 := rfl"], "error": "Type mismatch"}
  ]
 }
