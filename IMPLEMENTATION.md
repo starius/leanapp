@@ -948,7 +948,10 @@ Batteries and core, so one set of pages serves them. `docgen/build_docs.py`:
    tactic documentation and doc-gen4 name it): 121 modules;
 3. documents exactly these with doc-gen4 (the tag of the Lean version), one module at a time
    into its database (`single`, or `genCore` for Lean's own), then renders them (`fromDb`):
-   the complete module pages, `tactics.html`, the search index and pages;
+   the complete module pages, `tactics.html`, the search index and pages. The first module
+   is documented alone, the others in parallel: doc-gen4 stores the schema's hashes in a new
+   database outside a transaction, and two processes starting together can both try to (one
+   build failed with "UNIQUE constraint failed: schema_meta.key");
 4. loads nothing from the network. MathJax 3.2.2 comes from its npm package, with the parts its
    loader may load next to it (TeX extensions, CHTML fonts, the menu's accessibility parts).
    JuliaMono is lean4game's copy. The polyfill is dropped, and Lato falls back to the system's

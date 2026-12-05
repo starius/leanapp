@@ -183,8 +183,12 @@ def main():
             sys.exit(f"{m}: no --source for {root}")
         run(cmd, log, env=env, cwd=work)
 
+    # The first alone: doc-gen4 creates the database's tables atomically, but then reads
+    # schema_meta and inserts the schema's hashes outside a transaction, so two processes on a new
+    # database can both insert them, and one fails ("UNIQUE constraint failed: schema_meta.key").
+    document(modules[0])
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
-        list(pool.map(document, modules))
+        list(pool.map(document, modules[1:]))
     run([doc_gen4, "fromDb", "-b", str(build), str(build / "api-docs.db")], work / "logs/fromDb.txt", env=env, cwd=work)
 
     # 4. the pages, without network resources
