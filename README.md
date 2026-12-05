@@ -102,6 +102,8 @@ APK with your own key:
   `save_roundtrip_test.py` test the APK on an Android device or container. They drive the
   client through the WebView's debugging protocol, so they need a test build
   (`LEANAPP_WEBVIEW_DEBUG=true`).
+- `tools/console_probe.py` uses the app's Lean on a device as the planned console would,
+  and compares its answers with stock Lean (`--stock`).
 
 ## Documents
 

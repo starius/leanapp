@@ -1035,7 +1035,150 @@ as before, but a new one failed on their hashes. The release build no longer run
     `inventory-names`, `sideways`, `fresh`, `ui_test.py`, `solve` (STG4), `all-games`,
     `world-map` and `upgrade-full` from the published v0.4.2.
 
-## Milestones
+## Lean console (M3): design
+
+PLAN.md §8 asks for a stateful Lean session: what one command defines, the next can use,
+with outputs, errors, undo, reset and cancellation; and a scratchpad for ordinary source.
+
+### The engine as a console (measured)
+
+`tools/console_probe.py` runs the app's engine (`liblean.so --server` with the environment of
+`LeanServer.spawn`) and the installed libraries on the arm64 rig (Android 14, 8 cores, 32 GB),
+the way a console would: one Lean document, each command appended to it, undo by removing the
+last commands. With `--stock` it sends the same commands to stock Lean and Mathlib on the
+build host.
+
+- **Answers:** without imports, 22 answers (the sequence of PLAN.md §8, 15 more commands:
+  errors, an unfinished proof, `sorry`, Unicode, `IO.println`, `#print axioms`, `omega`,
+  `decide`, a recursive definition; and two after undo). 21 are stock Lean's messages. The
+  other is `#print` of a library theorem, which shows `sorry` as the proof (the reduced
+  libraries). With `import Mathlib`, 11 of 12 commands give the stock messages: `ring`,
+  `positivity`, `norm_num`, `linarith`, `decide`, `#eval` over a `Finset`, `#check`, and
+  `#print axioms`, which lists `propext`, `Classical.choice` and `Quot.sound` as stock Lean
+  does. The twelfth is `exact?`, below.
+- **Time:** every command is answered in about 0.2 s, on the device as on the build host,
+  with or without Mathlib: Lean checks only the new command. Undo takes the same. The first
+  answer of a session, by header (warm file cache; memory of the Lean worker):
+
+  | Header | First answer | Memory (not file-backed) |
+  |---|---|---|
+  | none | 0.45 s | 333 MB (48 MB) |
+  | `import Mathlib.Data.Real.Basic` | 1.7 s | 1.1 GB (135 MB) |
+  | `import Mathlib.Tactic` | 3.2 s | 2.0 GB (254 MB) |
+  | `import Mathlib` | 5.7 s | 3.7 GB (418 MB) |
+
+  The file-backed part is the mapped library files, which Android can reclaim. With a cold
+  file cache (the first `import Mathlib` after the rig started), it took 46 s and 48 s.
+- **Libraries:** the games' libraries together have all 8,712 modules of Mathlib, so
+  `import Mathlib` works once every library bundle is installed: 2.7 GB more unpacked than
+  on first launch, 4.2 GB in all. A module that is not there gets Lean's error ("object file
+  … does not exist").
+- **Restart:** a new server, opening the saved source again (`import Mathlib` and three
+  commands), answers after 6.0 s.
+- **Cancellation:** a command that does not end can be removed by an edit like any other:
+  the next command is answered in 0.25 s. But Lean does not interrupt a pure loop (`#eval
+  spin 0` of a `partial def`): its thread keeps a core busy until the worker ends. An
+  elaboration that reaches `maxRecDepth` ends by itself, and a removed `IO.sleep` uses no CPU.
+- **`exact?` with `import Mathlib` ends the worker** ("INTERNAL PANIC: out of memory").
+  Observed: the number of memory mappings of the process grows to at least 1,027,006 (the
+  highest sample; the rig's limit is 1,048,576); at 338,735 mappings, 141,375 were blocks of
+  bionic's allocator, Scudo (`[anon:scudo:secondary]`), each with a guard mapping, and the
+  process had 8.7 GB that was not file-backed. Stock Lean, which uses mimalloc, peaks at
+  55,777 mappings and 8.6 GB (file-backed included). The likely cause: running out of
+  mappings, because the engine is built with `USE_MIMALLOC=OFF` (since M1; the reason is not
+  recorded), so Lean's large objects come from Scudo, which maps each large block
+  separately. Building with mimalloc would show it (below). With `import Mathlib.Tactic`,
+  `exact?` works on the device (3.9 GB at most, 2.1 GB not file-backed) and gives the stock
+  answer.
+- **Memory mappings:** Lean maps five files of every module, so `import Mathlib` alone has
+  56,620 mappings. Linux's default limit (`vm.max_map_count`) is 65,530; the rig has
+  1,048,576, and a phone has what its kernel sets. For the games, a document importing
+  `GameServer` and the game's `Game.Metadata` has at most 28,463 (Number Theory Game; Robo,
+  Linear Algebra Game and Vector Calculus measured too).
+
+### Design
+
+**Session.** A console session is a header (import lines) and the commands entered so far,
+kept as one Lean document: the header, then the commands, separated by blank lines. Lean runs
+a command only when the player asks for it.
+- Run: the command is appended and the session saved (before Lean checks it, so that nothing
+  is lost), the document is sent (`didChange`), and Lean's answer is `waitForDiagnostics` for
+  that version. Each version's diagnostics, all of them, are given to the header and to each
+  command by their lines, and replace what these showed before: an import error shows at the
+  header, and no earlier answer stays stale. They are Lean's text: the output of `#eval`,
+  `#check` and `#print`, warnings, errors with their goals.
+- Undo removes the last command, Reset all of them; a changed header starts the session over
+  (Lean loads the new imports). When every command has its answer, this is an edit of the
+  document. When a command that is removed has no answer yet, the console ends its Lean (the
+  server and its worker), as Stop does: Lean may not interrupt a command, and an edit leaves
+  it running (above).
+- Every answer carries its document version; an answer for an older version is dropped.
+- Stop (the Stop button, or no answer after a while) ends the console's Lean and starts a new
+  one with the header only. The commands before the stopped one keep their saved answers and
+  are checked again on Continue.
+- After the app was killed, the saved session opens with its saved answers, and Lean loads
+  the header only. Continue checks the saved commands again, all of them. Elaborating a
+  command can run code (`#eval`, `run_cmd`, macros, elaborators), so the console never checks
+  saved commands without the player asking (PLAN.md §8: no automatic replay of side effects).
+  With `import Mathlib`, Continue takes about as long as loading the header (6 s for three
+  commands, above). Until Continue, Run is disabled and Undo only edits the saved commands.
+- Export: the session as a `.lean` file, through the document picker.
+
+**Lean instance.** Lean's language server, not the community `repl`: the app already runs
+and talks to `lean --server`, the scratchpad needs it anyway, and there is no second program
+to cross-build for each Lean version. The console has its own `lean --server`, apart from
+the games': using the console does not touch a level, its document or its inventory, and a
+game's check does not wait for the console. It starts as in `LeanServer.spawn`, with
+- `LEAN_PATH`: core and every installed library package except `GameServer` and `i18n` (one
+  revision of each: all games use the same Mathlib and its dependencies);
+- no options of a game, and a working directory without a lakefile.
+
+The console asks `ContentStore` for the library bundles its header needs: none for Lean
+only; for Mathlib, every library bundle (they are split by the games that use each file),
+with the same progress display and storage check as a game. There is one console instance at
+most; the app ends it when the console is not used for a while (as `trim` does for games),
+and the saved session brings it back.
+
+**Header.** Lean only (no imports; always installed; 0.45 s), or Mathlib, with
+`import Mathlib.Tactic` by default (3.2 s, 2 GB), or any import lines. `import Mathlib` is
+allowed, with a note that `exact?` and similar searches over all of Mathlib can need more
+memory than the phone has.
+
+**Phone UI.** A new page of the app, not part of the lean4game client:
+- the commands and their answers as a list, newest at the bottom, monospaced, tap to copy
+  as in the games;
+- an input box at the bottom: several lines, Lean's Unicode abbreviations (`\to` → `→`,
+  vscode-lean4's table, Apache-2.0), Run, history (up and down);
+- Undo, Stop, Reset, header and export in a menu, and Continue while saved commands wait
+  to be checked;
+- light or dark as the system is.
+
+A list of commands is easier on a phone than a text editor: lean4web's own phone layout
+replaces its Monaco editor with CodeMirror, which "has no Lean-integration".
+
+**Scratchpad (second part of M3).** A multi-line `.lean` document with the goals at the cursor
+(`$/lean/plainGoal`), messages, hovers and completion, on the same kind of Lean instance. The
+editor (CodeMirror 6 with an LSP client, or lean4monaco) is chosen after the console, by
+trying both on a phone.
+
+**Engine (before or with the console).** Build the engine with mimalloc, as stock Lean is
+(`USE_MIMALLOC=ON`): fewer memory mappings, and the official server's allocator. It changes
+every check, so it needs every gate, the device suite and the console probe again. If it
+does not work on Android, the console keeps the limits above.
+
+**Tests.**
+- JVM: a session's document (each command's lines, diagnostics to the header and commands,
+  undo, saving, opening a saved session without checking it).
+- Device: through the UI, the sequence of PLAN.md §8, undo, an import error, Stop and Undo on
+  a loop (no Lean process left running), killing the app and reopening the session (nothing
+  runs before Continue), a header change, export, and a level and the console used at the
+  same time, each keeping its own state.
+- The console's answers to the tests' commands compared with stock Lean
+  (`console_probe.py --stock`).
+
+**Not in M3:** an OS terminal or stdin for programs, compiling native code, Lean projects
+(M5), "try in console" links (M4), a game's own modules as a header (possible later, with the
+game's `LEAN_PATH`).
 
 ## Milestones
 
@@ -1048,8 +1191,8 @@ as before, but a new one failed on their hashes. The release build no longer run
 - **M2 — feedback round + more games:** incorporate feedback; add more lean4game
   games, grouped by Lean version family (bundle one engine per family only when
   migration is unreasonable); catalog with tested status per game.
-- **M3 — Lean console (REPL) and scratchpad:** stateful console on the same engine
-  (community `repl` or LSP-based), environment selector (core / Mathlib / game).
+- **M3 — Lean console (REPL) and scratchpad:** stateful console on the same engine, through
+  Lean's language server; header: Lean only or Mathlib (see "Lean console (M3): design").
 - **M4 — Learning library:** offline HTML books (Lean reference manual, TPIL, FPIL,
   MIL, València course PDF/HTML), local search, "try in console" links.
 - **M5 — Projects:** import/export `.lean` files and project ZIPs via SAF, multi-file
