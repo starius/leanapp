@@ -102,12 +102,20 @@ class ContentStore private constructor(private val context: Context) {
         }
     }
 
+    /** The Lean console's `LEAN_PATH` entries (core first) and its bundles, see make_bundles.py */
+    val consoleLeanPath: List<File> by lazy {
+        index.optJSONObject("console")?.optJSONArray("leanPath")?.let { a -> strings(a).map { File(root, it) } } ?: emptyList()
+    }
+    val consoleBundles: List<String> by lazy {
+        index.optJSONObject("console")?.optJSONArray("bundles")?.let { strings(it) } ?: emptyList()
+    }
+
     /**
      * Recovery and installs run one at a time on this thread, recovery first ([prepare]); one
      * store per process, so a recreated activity never touches files under a running install.
      */
     private val installer = Executors.newSingleThreadExecutor { Thread(it, "content-install") }
-    private val gameFutures = HashMap<String, CompletableFuture<Unit>>()
+    private val installs = HashMap<String, CompletableFuture<Unit>>()
     private var prepared: CompletableFuture<Unit>? = null
     private var recovered = false
     /** receives (done, total) compressed bytes of the first-launch install; set by the activity */
@@ -274,7 +282,7 @@ class ContentStore private constructor(private val context: Context) {
      * Recovery (once per process), then the bundles every game needs and the games' data.
      * Every activity gets the same future; a failed one is forgotten, so calling again retries.
      */
-    fun prepare(): CompletableFuture<Unit> = synchronized(gameFutures) {
+    fun prepare(): CompletableFuture<Unit> = synchronized(installs) {
         prepared?.takeIf { !it.isCompletedExceptionally }?.let { return it }
         val f = CompletableFuture<Unit>()
         prepared = f
@@ -285,39 +293,48 @@ class ContentStore private constructor(private val context: Context) {
                 f.complete(Unit)
             } catch (e: Throwable) {
                 Log.w(TAG, "preparing the content failed", e)
-                synchronized(gameFutures) { if (prepared === f) prepared = null }
+                synchronized(installs) { if (prepared === f) prepared = null }
                 f.completeExceptionally(e)
             }
         }
         f
     }
 
-    fun missingFor(game: GameEntry): List<Bundle> =
-        game.bundles.mapNotNull { bundles[it] }.filter { !isInstalled(it) }
+    fun missingFor(game: GameEntry): List<Bundle> = missing(game.bundles)
+
+    fun missing(names: List<String>): List<Bundle> = names.mapNotNull { bundles[it] }.filter { !isInstalled(it) }
 
     /**
      * Installs what [game] still needs, in the background. Callers share one future per game;
      * a failed one is forgotten, so the next call tries again.
      */
-    fun ensureGame(game: GameEntry): CompletableFuture<Unit> = synchronized(gameFutures) {
-        gameFutures[game.id]?.takeIf { !it.isCompletedExceptionally }?.let { return it }
-        val f = CompletableFuture<Unit>()
-        gameFutures[game.id] = f
-        installer.execute {
-            try {
-                recover() // a no-op after prepare(), which the activity always runs first
-                val missing = missingFor(game)
-                if (missing.isNotEmpty()) Log.i(TAG, "installing ${missing.size} bundles for ${game.id}")
-                installAll(missing) { _, _ -> }
-                f.complete(Unit)
-            } catch (e: Throwable) {
-                Log.w(TAG, "installing ${game.id} failed", e)
-                synchronized(gameFutures) { if (gameFutures[game.id] === f) gameFutures.remove(game.id) }
-                f.completeExceptionally(e)
+    fun ensureGame(game: GameEntry): CompletableFuture<Unit> = ensureBundles(game.id, game.bundles)
+
+    /**
+     * Installs the bundles of [names] that are missing, in the background; [progress] gets
+     * (done, total) compressed bytes. Callers with the same [key] share one future (and the first
+     * caller's [progress]); a failed one is forgotten, so the next call tries again.
+     */
+    fun ensureBundles(key: String, names: List<String>, progress: (Long, Long) -> Unit = { _, _ -> }): CompletableFuture<Unit> =
+        synchronized(installs) {
+            installs[key]?.takeIf { !it.isCompletedExceptionally }?.let { return it }
+            val f = CompletableFuture<Unit>()
+            installs[key] = f
+            installer.execute {
+                try {
+                    recover() // a no-op after prepare(), which the activities always run first
+                    val missing = missing(names)
+                    if (missing.isNotEmpty()) Log.i(TAG, "installing ${missing.size} bundles for $key")
+                    installAll(missing, progress)
+                    f.complete(Unit)
+                } catch (e: Throwable) {
+                    Log.w(TAG, "installing $key failed", e)
+                    synchronized(installs) { if (installs[key] === f) installs.remove(key) }
+                    f.completeExceptionally(e)
+                }
             }
+            f
         }
-        f
-    }
 
     private class CountingInputStream(private val inner: InputStream, private val report: (Long) -> Unit) :
         InputStream() {

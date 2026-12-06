@@ -1,0 +1,564 @@
+// The Lean console's page (IMPLEMENTATION.md, "Lean console"). The app's ConsoleEngine keeps
+// the session and talks to Lean; this page shows its state, which the app sends after every
+// change, and sends the player's requests (`console` messages) through the `LeanBridge` channel
+// of ConsoleActivity.
+
+import { AbbreviationInput, candidates } from './input.js'
+import { lang, seconds, size, t } from './i18n.js'
+
+const $ = id => document.getElementById(id)
+const bridge = window.LeanBridge
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag)
+  if (cls) e.className = cls
+  if (text !== undefined) e.textContent = text
+  return e
+}
+
+// ---- talking to the app ----
+
+const pending = new Map()
+let nextId = 1
+
+function send(msg) {
+  bridge.postMessage(JSON.stringify(msg))
+}
+
+/** Sends a request; resolves with the app's reply ({ok, status, error}) */
+function request(action, extra = {}) {
+  const id = nextId++
+  return new Promise(resolve => {
+    pending.set(id, resolve)
+    send({ type: 'console', id, action, ...extra })
+  })
+}
+
+bridge.onmessage = event => {
+  let m
+  try {
+    m = JSON.parse(event.data)
+  } catch (e) {
+    return
+  }
+  if (m.type === 'state') update(m.state)
+  else if (m.type === 'reply') {
+    const resolve = pending.get(m.id)
+    pending.delete(m.id)
+    if (resolve) resolve(m)
+  }
+}
+
+// ---- the page ----
+
+document.documentElement.lang = lang
+document.title = t('title')
+$('title').textContent = t('title')
+$('back').setAttribute('aria-label', t('back'))
+$('menu-button').setAttribute('aria-label', t('menu'))
+$('run').textContent = t('run')
+$('prev').setAttribute('aria-label', t('previous'))
+$('next').setAttribute('aria-label', t('next'))
+$('continue').textContent = t('continue')
+$('continue-text').textContent = t('waiting')
+const input = $('input')
+input.placeholder = t('placeholder')
+
+const MENU = [
+  ['undo', () => request('undo').then(showError)],
+  ['stop', () => request('stop').then(showError)],
+  ['reset', () => {
+    if (confirm(t('resetConfirm'))) request('reset').then(showError)
+  }],
+  ['imports', () => openImports()],
+  ['export', () => send({ type: 'export', name: 'Console.lean' })],
+  ['start', () => request('start').then(showError)],
+]
+for (const [key, action] of MENU) {
+  const b = el('button', 'menu-item', t(key))
+  b.id = 'menu-' + key
+  b.addEventListener('click', () => {
+    closeMenu()
+    action()
+  })
+  $('menu').append(b)
+}
+
+function closeMenu() {
+  $('menu').hidden = true
+}
+$('menu-button').addEventListener('click', event => {
+  event.stopPropagation()
+  $('menu').hidden = !$('menu').hidden
+})
+document.addEventListener('click', event => {
+  if (!$('menu').hidden && !$('menu').contains(event.target)) closeMenu()
+})
+$('back').addEventListener('click', () => send({ type: 'close' }))
+$('header-chip').addEventListener('click', () => openImports())
+$('continue').addEventListener('click', () => request('continue').then(showError))
+
+// ---- state ----
+
+let state = null
+let receivedAt = 0
+let first = true
+let seenReturned = 0
+let seenNote = 0
+/** a note for the player, until the next request or a while */
+let note = null
+let noteTimer = 0
+
+function update(s) {
+  // a state can arrive after a newer one (the one asked for on attach): the newest counts
+  if (state && s.rev < state.rev) return
+  const before = state
+  state = s
+  receivedAt = Date.now()
+  let returnedTo = null
+  if (first) {
+    // what happened before the page was loaded is in the session already
+    first = false
+    if (!input.value && s.draft) abbr.set(s.draft)
+    seenReturned = s.returned ? s.returned.id : 0
+    seenNote = s.note ? s.note.id : 0
+  } else {
+    if (s.returned && s.returned.id > seenReturned) {
+      seenReturned = s.returned.id
+      // before Run's reply the input still has the command, unless the player changed it: it stays
+      if (sending) sending.returned = true
+      if (sending && input.value === sending.text) returnedTo = 'backInInput'
+      else if (!input.value.trim()) {
+        abbr.set(s.returned.text)
+        returnedTo = 'backInInput'
+      } else returnedTo = 'inHistory'
+    }
+    if (s.note && s.note.id > seenNote) {
+      seenNote = s.note.id
+      const key = { stopped: 'noteStopped', timeout: 'noteTimeout', crashed: 'noteCrashed' }[s.note.kind]
+      showNote([t(key, { detail: s.note.detail || '' }), returnedTo && t(returnedTo)].filter(Boolean).join(' '))
+    }
+  }
+  render(before)
+}
+
+function showNote(text) {
+  note = text
+  clearTimeout(noteTimer)
+  noteTimer = setTimeout(() => {
+    note = null
+    renderStatus()
+  }, 10000)
+}
+
+/** Shows why a request failed, if it did */
+function showError(reply) {
+  if (!reply || reply.ok) return
+  const e = reply.error || ''
+  const word = e.match(/^(\w+) belongs in the imports/)
+  if (reply.status === 400 && word) showNote(t('headerWord', { word: word[1] }))
+  else if (reply.status === 400 && /import/.test(e)) showNote(t('importsOnly'))
+  else if (reply.status === 409 && /Continue/.test(e)) showNote(t('continueFirst'))
+  else if (reply.status === 409) showNote(t('busy'))
+  else if (reply.status === 507) showNote(t('saveFailed', { detail: e.replace(/^Could not save the session: /, '') }))
+  else showNote(e)
+  renderStatus()
+}
+
+// ---- rendering ----
+
+const SEVERITY = { 1: 'sevError', 2: 'sevWarning', 3: 'sevInfo', 4: 'sevInfo' }
+
+function answer(messages, multiline) {
+  const box = el('div', 'answer')
+  for (const m of messages) {
+    const row = el('div', 'msg sev' + m.severity)
+    row.setAttribute('aria-label', t(SEVERITY[m.severity] || 'sevInfo'))
+    if (multiline) row.append(el('span', 'pos', t('line', { n: m.line + 1 })))
+    row.append(el('pre', 'text', m.text))
+    box.append(row)
+  }
+  return box
+}
+
+function entry(cls, source, messages, opts = {}) {
+  const e = el('section', 'entry ' + cls)
+  if (source !== null) e.append(el('pre', 'source', source))
+  else e.append(el('p', 'source none', t('leanOnly')))
+  if (opts.label) e.append(el('p', 'label', opts.label))
+  if (messages && messages.length) e.append(answer(messages, opts.multiline))
+  else if (messages && opts.checked) e.append(el('p', 'ok', '✓ ' + t('noMessages')))
+  if (opts.running) {
+    const r = el('p', 'running')
+    r.append(el('span', 'spinner'), el('span', 'elapsed'))
+    e.append(r)
+  }
+  return e
+}
+
+function render(before) {
+  const s = state
+  const log = $('log')
+  const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40
+  log.replaceChildren()
+  log.append(entry('header', s.header || null, s.headerAnswer, { multiline: s.header.includes('\n') }))
+  s.commands.forEach((c, i) => {
+    const running = s.busy === 'run' && i === s.commands.length - 1 && !c.checked
+    const saved = !c.checked && c.answer && !running
+    log.append(entry('command' + (c.checked ? '' : ' unchecked') + (running ? ' is-running' : ''), c.text,
+      running ? null : c.answer, {
+        multiline: c.text.includes('\n'),
+        checked: c.checked,
+        running,
+        label: saved ? t('saved') : undefined,
+      }))
+  })
+  const grew = !before || s.commands.length !== before.commands.length
+  const headerError = !!s.error && s.error.kind === 'header'
+  // Lean's message about the imports is at the top
+  if (headerError && !(before && before.error && before.error.kind === 'header')) log.scrollTop = 0
+  else if (atBottom || grew) log.scrollTop = log.scrollHeight
+  $('header-chip').textContent = shortHeader(s.header)
+  // with imports Lean cannot load, Continue would fail again: the status offers Imports
+  $('continue-bar').hidden = !s.waiting || headerError
+  $('continue').disabled = !!s.busy
+  renderStatus()
+  renderButtons()
+  tick()
+}
+
+function shortHeader(header) {
+  const modules = header.split('\n').flatMap(l => {
+    const m = l.replace(/--.*/, '').trim().match(/^import\s+(.*)$/)
+    return m ? m[1].split(/\s+/) : []
+  })
+  if (!modules.length) return t('leanOnly')
+  return modules.length === 1 ? modules[0] : `${modules[0]} +${modules.length - 1}`
+}
+
+function renderStatus() {
+  const s = state
+  if (!s) return
+  const box = $('status')
+  box.replaceChildren()
+  const line = (text, cls) => box.append(el('p', cls, text))
+  const button = (text, action) => {
+    const b = el('button', 'inline', text)
+    b.addEventListener('click', action)
+    box.append(b)
+  }
+  if (s.phase === 'installing' && s.install) {
+    line(t('installing', { done: size(s.install.done), total: size(s.install.total) }))
+    const bar = el('progress')
+    bar.max = s.install.total || 1
+    bar.value = s.install.done
+    box.append(bar)
+  } else if (s.phase === 'starting' && !s.busy) line(t('starting'), 'busy')
+  else if (s.phase === 'loading' && !s.busy) line(t('loading'), 'busy')
+  if (s.busy) {
+    const p = el('p', 'busy')
+    p.append(el('span', 'spinner'), el('span', 'elapsed-status'))
+    box.append(p)
+    button(t('stop'), () => request('stop').then(showError))
+  }
+  if (s.phase === 'stopped' && !s.busy) {
+    const e = s.error
+    if (e) {
+      const texts = {
+        storage: () => t('errStorage', { needed: size(e.needed), available: size(e.available) }),
+        install: () => t('errInstall', { detail: e.detail || '' }),
+        start: () => t('errStart', { detail: e.detail || '' }),
+        header: () => t('errHeader'),
+        'header-crash': () => t('errHeaderCrash', { detail: e.detail || '' }),
+        'header-timeout': () => t('errHeaderTimeout'),
+      }
+      line((texts[e.kind] || (() => e.kind))(), 'error')
+      if (e.kind === 'header') button(t('imports'), () => openImports())
+      else button(t('tryAgain'), () => request('start').then(showError))
+    } else {
+      line(t('stopped'))
+      button(t('start'), () => request('start').then(showError))
+    }
+  }
+  if (s.saveError) line(t('saveFailed', { detail: s.saveError }), 'error')
+  if (note) line(note, 'note')
+  box.hidden = !box.childElementCount
+}
+
+function renderButtons() {
+  const s = state
+  const has = s.commands.length > 0
+  const typed = input.value.trim().length > 0
+  $('run').disabled = !!s.busy || s.waiting || !typed
+  $('prev').disabled = !s.history.length
+  $('next').disabled = historyPos === null
+  const enable = (key, on) => {
+    $('menu-' + key).disabled = !on
+  }
+  enable('undo', has && s.busy !== 'edit')
+  enable('stop', !!s.busy || ['installing', 'starting', 'loading'].includes(s.phase))
+  enable('reset', has && s.busy !== 'edit')
+  enable('imports', !s.busy)
+  enable('export', has || !!s.header)
+  enable('start', !s.busy && ['off', 'stopped'].includes(s.phase))
+}
+
+/** The seconds Lean has been checking */
+function tick() {
+  if (!state || !state.busy) return
+  const text = t('checking', { time: seconds((state.busyFor + Date.now() - receivedAt) / 1000) })
+  for (const e of document.querySelectorAll('.elapsed, .elapsed-status')) e.textContent = text
+}
+setInterval(tick, 1000)
+
+// ---- the input ----
+
+const abbr = new AbbreviationInput(input, () => {
+  grow()
+  suggest()
+  if (state) renderButtons()
+  saveDraftSoon()
+})
+
+function grow() {
+  input.style.height = 'auto'
+  const line = parseFloat(getComputedStyle(input).lineHeight) || 20
+  input.style.height = Math.min(input.scrollHeight + 2, line * 6 + 16) + 'px'
+}
+// the width can change (rotation, a new window size when the screen is recreated)
+window.addEventListener('resize', grow)
+
+function suggest() {
+  const box = $('suggestions')
+  box.replaceChildren()
+  const a = abbr.typed()
+  if (a && a.abbreviation) {
+    for (const c of candidates(a.abbreviation, 8)) {
+      const b = el('button', 'suggestion')
+      b.append(el('span', 'symbol', c.symbol.replace('$CURSOR', '')), el('span', 'abbreviation', '\\' + c.abbreviation))
+      // keeps the keyboard open
+      b.addEventListener('pointerdown', event => event.preventDefault())
+      b.addEventListener('click', () => abbr.complete(c.abbreviation))
+      box.append(b)
+    }
+  }
+  box.hidden = !box.childElementCount
+}
+
+let draftTimer = 0
+let draftSent = null
+/**
+ * While Run waits for the app's reply: {text: the input as sent, returned: the command came back
+ * meanwhile (Stop, a crash, the imports)}. The input still has the command, which is not a draft.
+ */
+let sending = null
+function saveDraftSoon() {
+  clearTimeout(draftTimer)
+  draftTimer = setTimeout(saveDraft, 500)
+}
+function saveDraft() {
+  clearTimeout(draftTimer)
+  if (sending) return
+  if (input.value !== draftSent && state) {
+    draftSent = input.value
+    request('draft', { text: input.value })
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveDraft()
+})
+
+// history: ▲ goes back from the input to older commands, ▼ forward to the input again
+let historyPos = null
+let stash = ''
+function historyMove(step) {
+  const h = (state && state.history) || []
+  if (!h.length) return
+  if (historyPos === null) {
+    if (step > 0) return
+    stash = input.value
+    historyPos = h.length
+  }
+  historyPos = Math.max(0, historyPos + step)
+  if (historyPos >= h.length) {
+    historyPos = null
+    abbr.set(stash)
+  } else abbr.set(h[historyPos])
+  input.focus()
+}
+input.addEventListener('input', () => {
+  historyPos = null
+})
+$('prev').addEventListener('pointerdown', event => event.preventDefault())
+$('next').addEventListener('pointerdown', event => event.preventDefault())
+$('prev').addEventListener('click', () => historyMove(-1))
+$('next').addEventListener('click', () => historyMove(1))
+
+/**
+ * The import lines a text starts with (Lean would read them as its header): {imports, rest},
+ * or null. Comments and blank lines among them are left out.
+ */
+function leadingImports(text) {
+  const lines = text.split('\n')
+  let i = 0
+  const imports = []
+  for (; i < lines.length; i++) {
+    const l = lines[i].trim()
+    if (/^import\s/.test(l)) imports.push(l.replace(/\s+--.*$/, ''))
+    else if (l && !l.startsWith('--')) break
+  }
+  return imports.length ? { imports, rest: lines.slice(i).join('\n').trim() } : null
+}
+
+async function run() {
+  if (!state || state.busy || state.waiting || sending) return
+  const text = (await abbr.finish()).trim()
+  if (!text) return
+  // import lines go to the imports: the dialog with them; once applied, the rest stays in the input
+  const lead = leadingImports(text)
+  if (lead) {
+    const header = state.header.trim()
+    const have = new Set(header.split('\n').map(l => l.trim()))
+    const added = lead.imports.filter(l => !have.has(l))
+    const typed = input.value
+    openImports([header, ...added].filter(Boolean).join('\n'), () => {
+      if (input.value === typed) abbr.set(lead.rest)
+    })
+    return
+  }
+  const sent = { text: input.value, returned: false }
+  sending = sent
+  clearTimeout(draftTimer)
+  let reply
+  try {
+    reply = await request('run', { text })
+  } finally {
+    sending = null
+  }
+  if (reply.ok) {
+    historyPos = null
+    // the app cleared the draft with the command. The input is saved as the draft, unless it
+    // is still the command, now Lean's; a command that came back meanwhile stays, with its note
+    draftSent = ''
+    if (sent.returned) saveDraftSoon()
+    else {
+      note = null
+      if (input.value === sent.text) abbr.set('')
+      else saveDraftSoon()
+    }
+  } else {
+    showError(reply)
+    saveDraftSoon()
+  }
+}
+$('run').addEventListener('pointerdown', event => event.preventDefault())
+$('run').addEventListener('click', run)
+
+input.addEventListener('keydown', event => {
+  // with a keyboard: Ctrl+Enter or Shift+Enter runs; Enter makes a new line
+  if (event.key === 'Enter' && (event.ctrlKey || event.shiftKey || event.metaKey)) {
+    event.preventDefault()
+    run()
+    return
+  }
+  const { selectionStart: a, selectionEnd: b, value } = input
+  if (a !== b) return
+  if (event.key === 'ArrowUp' && !value.slice(0, a).includes('\n')) {
+    event.preventDefault()
+    historyMove(-1)
+  } else if (event.key === 'ArrowDown' && !value.slice(a).includes('\n') && historyPos !== null) {
+    event.preventDefault()
+    historyMove(1)
+  }
+})
+
+// tapping a command or a message copies it, as in the games
+$('log').addEventListener('click', event => {
+  const selection = window.getSelection()
+  if (selection && !selection.isCollapsed) return
+  const pre = event.target.closest('pre')
+  if (!pre) return
+  send({ type: 'copy', text: pre.textContent })
+  pre.classList.add('copied')
+  setTimeout(() => pre.classList.remove('copied'), 400)
+})
+
+// ---- imports ----
+
+const CHOICES = [
+  ['lean', '', 'choiceLean'],
+  ['tactic', 'import Mathlib.Tactic', 'choiceTactic'],
+  ['mathlib', 'import Mathlib', 'choiceMathlib'],
+  ['other', null, 'choiceOther'],
+]
+
+/** The imports dialog, with `proposed` imports (else the session's) chosen; `applied()` after Apply */
+function openImports(proposed, applied) {
+  if (!state) return
+  const dialog = $('imports')
+  const form = el('form')
+  form.method = 'dialog'
+  form.append(el('h2', null, t('importsTitle')))
+  const header = proposed ?? state.header
+  const current = header.trim()
+  let chosen = CHOICES.find(c => c[1] !== null && c[1] === current)
+  if (!chosen) chosen = CHOICES[3]
+  const other = el('textarea', 'other')
+  other.rows = 3
+  other.spellcheck = false
+  other.setAttribute('autocapitalize', 'off')
+  other.value = chosen[0] === 'other' ? header : 'import Mathlib.Tactic\n'
+  const installNote = el('p', 'install-note')
+  const memoryNote = el('p', 'memory-note', t('mathlibNote'))
+  const error = el('p', 'error')
+  const value = () => {
+    const c = form.querySelector('input[name=imports]:checked').value
+    return c === 'other' ? other.value : CHOICES.find(x => x[0] === c)[1]
+  }
+  const refresh = () => {
+    const v = value()
+    const imports = /^\s*import\b/m.test(v)
+    installNote.textContent = imports && state.missing.size > 0 ? t('installNote', { unpacked: size(state.missing.unpacked) }) : ''
+    memoryNote.hidden = !/^\s*import\s+Mathlib\s*$/m.test(v)
+    other.disabled = form.querySelector('input[name=imports]:checked').value !== 'other'
+  }
+  for (const [key, , label] of CHOICES) {
+    const l = el('label', 'choice')
+    const r = el('input')
+    r.type = 'radio'
+    r.name = 'imports'
+    r.value = key
+    r.checked = key === chosen[0]
+    r.addEventListener('change', refresh)
+    l.append(r, el('span', null, t(label)))
+    form.append(l)
+    if (key === 'mathlib') form.append(memoryNote)
+  }
+  other.addEventListener('input', refresh)
+  form.append(other, installNote)
+  if (state.commands.length) form.append(el('p', 'keeps', t('keepsCommands')))
+  form.append(error)
+  const buttons = el('div', 'buttons')
+  const cancel = el('button', null, t('cancel'))
+  cancel.type = 'button'
+  cancel.addEventListener('click', () => dialog.close())
+  const apply = el('button', 'primary', t('apply'))
+  apply.type = 'submit'
+  buttons.append(cancel, apply)
+  form.append(buttons)
+  form.addEventListener('submit', async event => {
+    event.preventDefault()
+    const reply = await request('header', { text: value() })
+    if (reply.ok) {
+      dialog.close()
+      if (applied) applied()
+    }
+    else error.textContent = reply.status === 400 ? t('importsOnly') : reply.error || ''
+  })
+  dialog.replaceChildren(form)
+  refresh()
+  dialog.showModal()
+}
+
+send({ type: 'attach' })
+grow()

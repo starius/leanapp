@@ -6,6 +6,7 @@ let
   hashes = lib.importJSON ./hashes.json;
   orFake = h: if h == null || h == "" then lib.fakeHash else h;
   dir = d: lib.fileset.toSource { root = d; fileset = d; };
+  clientPatches = lib.fileset.toList (lib.fileset.fileFilter (f: f.hasExt "patch") ../client);
 
   x86 = import ./x86-64.nix { inherit pkgs; };
   ndk = callPackage ./ndk.nix { inherit x86; };
@@ -44,9 +45,12 @@ let
     engineScripts = dir ../engine;
   };
   client = callPackage ./client.nix {
-    inherit sources;
+    inherit sources clientPatches;
     npmDepsHash = orFake hashes.clientNpmDeps;
-    clientPatches = lib.fileset.toList (lib.fileset.fileFilter (f: f.hasExt "patch") ../client);
+  };
+  console = callPackage ./console.nix {
+    inherit sources client clientPatches;
+    consoleSrc = dir ../console;
   };
   docs = callPackage ./docs.nix {
     inherit lake mathlibCache sources mathlibKey content;
@@ -61,11 +65,11 @@ let
   };
   apk = callPackage ./apk.nix {
     inherit androidSdk aapt2 ndk appSrc;
-    inputs = { inherit engine client content docs; };
+    inputs = { inherit engine client console content docs; };
   };
 in
 {
-  inherit ndk aapt2 androidSdk mathlibCache engine client content docs apk;
+  inherit ndk aapt2 androidSdk mathlibCache engine client console content docs apk;
   default = apk;
   sign = callPackage ./sign.nix { inherit androidSdk apk; };
   lean = lake.lean;

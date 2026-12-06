@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- The Lean console's page (console/src/main.js), served by the app's ConsoleActivity -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Lean console</title>
+    <link rel="stylesheet" href="console.css" />
+  </head>
+  <body>
+    <header id="bar">
+      <button id="back" class="icon" type="button">&#x2190;</button>
+      <div class="titles">
+        <h1 id="title"></h1>
+        <button id="header-chip" class="chip" type="button"></button>
+      </div>
+      <button id="menu-button" class="icon" type="button">&#x22EE;</button>
+      <div id="menu" hidden></div>
+    </header>
+    <div id="status" role="status" hidden></div>
+    <main id="log"></main>
+    <div id="continue-bar" hidden>
+      <p id="continue-text"></p>
+      <button id="continue" class="primary" type="button"></button>
+    </div>
+    <footer id="input-area">
+      <div id="suggestions" hidden></div>
+      <div class="row">
+        <div class="history">
+          <button id="prev" class="icon small" type="button">&#x25B2;</button>
+          <button id="next" class="icon small" type="button">&#x25BC;</button>
+        </div>
+        <textarea id="input" rows="1" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+        <button id="run" class="primary" type="button"></button>
+      </div>
+    </footer>
+    <dialog id="imports"></dialog>
+    <script src="console.js"></script>
+  </body>
+</html>

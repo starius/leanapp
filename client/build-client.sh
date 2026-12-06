@@ -13,6 +13,8 @@
 # klayjs is under EPL-1.0, a license not compatible with the client's GPL-3.0.
 # goal-tabs-input.patch: the command input is disabled while another goal than the first is
 # shown (a command applies to the first goal), as in the official server's client.
+# console-link.patch: the menu's "Lean console" opens the app's Lean console (/console, a screen
+# of the app's own, see IMPLEMENTATION.md).
 # display-intermediate-goals.patch: lean4game's later commit d49ed9a3 (the message after a
 # command that solves a goal).
 # inventory-same-names.patch: inventory items that share a display name are shown by their

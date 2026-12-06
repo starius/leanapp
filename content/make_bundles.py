@@ -7,7 +7,8 @@ OUT_DIR/closures/, written by pack_game.py): one bundle per (package, set of gam
 bundles of a package extract into the package's directory; the files of a module always
 share a bundle. Bundles needed by every game, and the games' data, are `eager` (installed on
 first launch); the others are installed when a game that needs them is first opened.
-index.json lists the games in the order of games.json's "catalog", each with its "group".
+index.json lists the games in the order of games.json's "catalog", each with its "group", and
+under "console" the Lean console's libraries (`leanPath` and the bundles of these packages).
 
   make_bundles.py --out OUT_DIR --assets ASSETS_CONTENT_DIR
 """
@@ -71,6 +72,24 @@ def bundle(tree, assets, name, files, level, h):
             "files": len(files), "sha256": digest}
 
 
+def console_libraries(tree, bundles):
+    """The Lean console's libraries: `leanPath`, core and every other package of the games but
+    their own (GameServer, i18n), and the `bundles` of these packages."""
+    units = sorted(str(u.relative_to(tree)) for u in (tree / "lean").glob("*/*") if u.is_dir())
+    by_name = {}
+    for unit in units:
+        name = unit.rsplit("/", 1)[1].split("@")[0]
+        if name in ("GameServer", "i18n"):
+            continue
+        if name in by_name:
+            sys.exit(f"two revisions of {name} for the console: {by_name[name]}, {unit}")
+        by_name[name] = unit
+    if "core" not in by_name:
+        sys.exit("no core library for the console")
+    lean_path = [by_name.pop("core")] + sorted(by_name.values())
+    return {"leanPath": lean_path, "bundles": [b["file"] for b in bundles if b["unit"] in lean_path]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -132,9 +151,13 @@ def main():
         if old.name.removesuffix(".src") not in keep:
             old.unlink()
     index_games = [dict(g, bundles=game_bundles[game_id(g)]) for g in listed]
-    index = {"version": h.hexdigest()[:16], "bundles": bundles, "games": index_games}
+    index = {"version": h.hexdigest()[:16], "bundles": bundles, "games": index_games,
+             "console": console_libraries(tree, bundles)}
     (assets / "index.json").write_text(json.dumps(index, indent=1))
     eager = sum(b["size"] for b in bundles if b["eager"])
+    lazy = [b for b in bundles if b["file"] in index["console"]["bundles"] and not b["eager"]]
+    print(f"console: {len(index['console']['leanPath'])} packages, lazy {sum(b['size'] for b in lazy)/1e6:.0f} MB "
+          f"-> {sum(b['unpacked'] for b in lazy)/1e6:.0f} MB")
     print(f"content version {index['version']}: {len(bundles)} bundles, "
           f"{sum(b['size'] for b in bundles)/1e6:.0f} MB ({eager/1e6:.0f} MB eager)")
     for g in index_games:

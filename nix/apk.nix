@@ -1,4 +1,4 @@
-# The unsigned APK: scripts/apk-inputs.sh puts the engine, client, offline documentation and
+# The unsigned APK: scripts/apk-inputs.sh puts the engine, client, console page, offline documentation and
 # content bundles where the Gradle build reads them, Gradle (nixpkgs' setup hook) builds the
 # release APK offline from the Maven artifacts recorded in gradle-deps.json, and
 # scripts/check-apk.sh checks it. Signing is done outside Nix (nix run .#sign, BUILDING.md).
@@ -42,8 +42,8 @@ let
     '';
     preBuild = lib.optionalString (inputs != null) ''
       export GEN_DIR=$TMPDIR/gen LEANAPP_GEN_DIR=$TMPDIR/gen
-      ENGINE_OUT=${inputs.engine} CLIENT_DIST=${inputs.client} CONTENT_OUT=${inputs.content} \
-        DOCS_OUT=${inputs.docs} bash scripts/apk-inputs.sh
+      ENGINE_OUT=${inputs.engine} CLIENT_DIST=${inputs.client} CONSOLE_DIST=${inputs.console} \
+        CONTENT_OUT=${inputs.content} DOCS_OUT=${inputs.docs} bash scripts/apk-inputs.sh
     '' + ''
       cd android
     '';

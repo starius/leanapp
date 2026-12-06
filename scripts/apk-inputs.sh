@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 #
 # Put the APK's generated inputs into GEN_DIR (android/app/build.gradle.kts reads them from
-# LEANAPP_GEN_DIR): the engine as native libraries, the web client, the offline Mathlib
-# documentation and the content bundles.
+# LEANAPP_GEN_DIR): the engine as native libraries, the web client, the Lean console's page, the
+# offline Mathlib documentation and the content bundles.
 #
 #   scripts/apk-inputs.sh
 #
 # Environment:
 #   ENGINE_OUT   engine/build-lean-android.sh output        (build/engine/out)
 #   CLIENT_DIST  built lean4game client (`dist` folder)      (required)
+#   CONSOLE_DIST the Lean console's page (console/build-console.sh output)  (required)
 #   CONTENT_OUT  content/pack_game.py output                 (build/content)
 #   DOCS_OUT     docgen/build_docs.py output                 (build/docs)
 #   GEN_DIR      where to put them                           (build/gen)
@@ -17,6 +18,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 ENGINE_OUT="${ENGINE_OUT:-$HERE/build/engine/out}"
 CLIENT_DIST="${CLIENT_DIST:?set CLIENT_DIST}"
+CONSOLE_DIST="${CONSOLE_DIST:?set CONSOLE_DIST}"
 CONTENT_OUT="${CONTENT_OUT:-$HERE/build/content}"
 DOCS_OUT="${DOCS_OUT:-$HERE/build/docs}"
 GEN_DIR="${GEN_DIR:-$HERE/build/gen}"
@@ -46,6 +48,12 @@ chmod -R u+w "$GEN_DIR/assets/client"
 if grep -REo '(src|href)="https?://[^"]+"' "$GEN_DIR/assets/client"/*.html | grep -v 'rel="noopener'; then
   echo "warning: absolute URLs in index.html (check they are only links)"
 fi
+
+say "Lean console"
+[ -f "$CONSOLE_DIST/console.js" ] || { echo "error: no console.js in $CONSOLE_DIST (console/build-console.sh)"; exit 1; }
+rm -rf "$GEN_DIR/assets/console"
+cp -r "$CONSOLE_DIST" "$GEN_DIR/assets/console"
+chmod -R u+w "$GEN_DIR/assets/console"
 
 say "Offline Mathlib documentation"
 [ -f "$DOCS_OUT/offline-docs.json" ] || { echo "error: no documentation in $DOCS_OUT (docgen/build_docs.py)"; exit 1; }

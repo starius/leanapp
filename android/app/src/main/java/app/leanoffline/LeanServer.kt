@@ -5,7 +5,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.File
-import java.io.FileWriter
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -247,13 +246,7 @@ class LeanInstance(
 }
 
 class LeanServer(
-    private val leanExe: File,
-    private val nativeLibDir: File,
-    private val homeDir: File,
-    private val tmpDir: File,
-    private val logDir: File,
-    /** a TZif file; Android has no /etc/localtime, which Lean reads otherwise */
-    private val tzFile: File?,
+    private val launcher: LeanLauncher,
     /** installs the game's libraries if needed, see ContentStore.ensureGame */
     private val ensureGame: (GameEntry) -> CompletableFuture<Unit>,
     /** tells the user that a game could not be prepared */
@@ -353,7 +346,7 @@ class LeanServer(
             instance.installing = false
             if (current !== instance || instance.status == "exited") return
             val process = try {
-                spawn(instance.game)
+                launcher.start(instance.game.dir, instance.game.leanPath, instance.game.options)
             } catch (e: IOException) {
                 val err = LaunchException("Could not start Lean: ${e.message}")
                 instance.error = err
@@ -376,7 +369,7 @@ class LeanServer(
             instance.process = process
             instance.lsp = lsp
             instance.status = "running"
-            logStderr(instance, process)
+            launcher.logStderr("lean-${instance.id}", process)
             Thread({
                 val code = process.waitFor()
                 val unexpected: Boolean
@@ -417,26 +410,6 @@ class LeanServer(
                 }
             }
         }
-    }
-
-    private fun spawn(game: GameEntry): Process {
-        val args = mutableListOf(leanExe.path, "--server")
-        val opts = game.options
-        for (k in opts.keys()) args += "-D$k=${opts.get(k)}"
-        val pb = ProcessBuilder(args).directory(game.dir)
-        val env = pb.environment()
-        env.remove("LEAN_SYSROOT")
-        env.remove("LAKE")
-        env["LEAN_PATH"] = game.leanPath.joinToString(":") { it.path }
-        // module names of documents, as Lake would derive them
-        env["LEAN_SRC_PATH"] = game.dir.path
-        env["LEAN_WORKER_PATH"] = leanExe.path
-        env["LD_LIBRARY_PATH"] = nativeLibDir.path
-        env["HOME"] = homeDir.path
-        env["TMPDIR"] = tmpDir.path
-        if (tzFile != null) env["TZ"] = ":" + tzFile.path
-        tmpDir.mkdirs()
-        return pb.start()
     }
 
     fun get(id: String): LeanInstance? = instances[id]
@@ -496,22 +469,6 @@ class LeanServer(
                 docs.filter { it.speculative || (all && it !== keep) }.forEach { closeLocked(i, it) }
             }
         }
-    }
-
-    private fun logStderr(instance: LeanInstance, process: Process) {
-        logDir.mkdirs()
-        logDir.listFiles()?.sortedBy { it.lastModified() }?.dropLast(5)?.forEach { it.delete() }
-        val log = File(logDir, "lean-${instance.id}.log")
-        Thread({
-            try {
-                FileWriter(log).use { w ->
-                    process.errorStream.bufferedReader().forEachLine { line ->
-                        Log.w(TAG, "[lean] $line")
-                        w.write(line); w.write("\n"); w.flush()
-                    }
-                }
-            } catch (_: IOException) {}
-        }, "lean-stderr").apply { isDaemon = true }.start()
     }
 
     /**

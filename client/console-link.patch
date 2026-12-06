@@ -1,0 +1,157 @@
+diff --git a/client/src/Navigation/AppBar.tsx b/client/src/Navigation/AppBar.tsx
+index 38d8593..494adb9 100644
+--- a/client/src/Navigation/AppBar.tsx
++++ b/client/src/Navigation/AppBar.tsx
+@@ -7,6 +7,7 @@ import {
+   faHome,
+   faLock,
+   faLockOpen,
++  faTerminal,
+   faUnlock,
+   faUpload,
+   faXmark,
+@@ -174,6 +175,7 @@ function CommonMenuEntries({
+   const gameId = useAtomValue(gameIdAtom)
+   const worldId = useAtomValue(worldIdAtom)
+   const downloadProgress = useSetAtom(downloadProgressAtom)
++  const setNavOpen = useSetAtom(navOpenAtom)
+   return (
+     <>
+       {/* in a world or level, back to the game overview */}
+@@ -214,6 +216,16 @@ function CommonMenuEntries({
+           />
+         </>
+       )}
++      {/* the app's Lean console, a screen of its own: the page stays as it is */}
++      <NavButton
++        icon={faTerminal}
++        text={t('appBar.console')}
++        title={t('appBar.console')}
++        onClick={() => {
++          setNavOpen(false)
++          window.location.assign('/console')
++        }}
++      />
+       <NavButton
+         icon={faCircleInfo}
+         text={t('appBar.impressum')}
+diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
+index 4b88cfc..8c12a1d 100644
+--- a/client/src/translations/de.ts
++++ b/client/src/translations/de.ts
+@@ -57,6 +57,7 @@ export const de: DeepPartialTranslation<typeof en> = {
+     impressum: 'Impressum',
+     privacy: 'Datenschutzerklärung',
+     preferences: 'Einstellungen',
++    console: 'Lean-Konsole',
+     github: 'Den Lean-Game-Server auf GitHub ansehen',
+     openMenu: 'Menü öffnen',
+     closeMenu: 'Menü schließen',
+diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
+index ffeec3c..6ef7507 100644
+--- a/client/src/translations/en.ts
++++ b/client/src/translations/en.ts
+@@ -54,6 +54,7 @@ export const en = {
+     impressum: 'Impressum',
+     privacy: 'Privacy Policy',
+     preferences: 'Preferences',
++    console: 'Lean console',
+     github: 'View the Lean Game Server on GitHub',
+     openMenu: 'Open menu',
+     closeMenu: 'Close menu',
+diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
+index b6051e9..861c64e 100644
+--- a/client/src/translations/es.ts
++++ b/client/src/translations/es.ts
+@@ -57,6 +57,7 @@ export const es: DeepPartialTranslation<typeof en> = {
+     impressum: 'Impressum',
+     privacy: 'Política de privacidad',
+     preferences: 'Preferencias',
++    console: 'Consola de Lean',
+     github: 'Ver el servidor de juegos de Lean en GitHub',
+     openMenu: 'Abrir menú',
+     closeMenu: 'Cerrar menú',
+diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
+index c01a93e..244b9b4 100644
+--- a/client/src/translations/fr.ts
++++ b/client/src/translations/fr.ts
+@@ -57,6 +57,7 @@ export const fr: DeepPartialTranslation<typeof en> = {
+     impressum: 'Mentions légales',
+     privacy: 'Politique de confidentialité',
+     preferences: 'Préférences',
++    console: 'Console Lean',
+     github: 'Voir le serveur de jeux Lean sur GitHub',
+     openMenu: 'Ouvrir le menu',
+     closeMenu: 'Fermer le menu',
+diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
+index a5aba3e..cf39bf0 100644
+--- a/client/src/translations/it.ts
++++ b/client/src/translations/it.ts
+@@ -56,6 +56,7 @@ export const it: DeepPartialTranslation<typeof en> = {
+     impressum: 'Impressum',
+     privacy: 'Informativa sulla privacy',
+     preferences: 'Preferenze',
++    console: 'Console di Lean',
+     github: 'Vedi il Lean Game Server su GitHub',
+     openMenu: 'Apri menu',
+     closeMenu: 'Chiudi menu',
+diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
+index 821c097..74ea085 100644
+--- a/client/src/translations/ko.ts
++++ b/client/src/translations/ko.ts
+@@ -56,6 +56,7 @@ export const ko: DeepPartialTranslation<typeof en> = {
+     impressum: '관리자 정보',
+     privacy: '사생활 정책',
+     preferences: '기본 설정',
++    console: 'Lean 콘솔',
+     github: '깃허브에서 린 게임 서버 보기',
+     openMenu: '메뉴 열기',
+     closeMenu: '메뉴 닫기',
+diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
+index 842d4cb..072c129 100644
+--- a/client/src/translations/pt-BR.ts
++++ b/client/src/translations/pt-BR.ts
+@@ -57,6 +57,7 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+     impressum: 'Impressum',
+     privacy: 'Política de privacidade',
+     preferences: 'Preferências',
++    console: 'Console do Lean',
+     github: 'Ver o servidor de jogos Lean no GitHub',
+     openMenu: 'Abrir menu',
+     closeMenu: 'Fechar menu',
+diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
+index 9b9c449..220ac2a 100644
+--- a/client/src/translations/ru.ts
++++ b/client/src/translations/ru.ts
+@@ -57,6 +57,7 @@ export const ru: DeepPartialTranslation<typeof en> = {
+     impressum: 'Юридическая информация',
+     privacy: 'Политика конфиденциальности',
+     preferences: 'Настройки',
++    console: 'Консоль Lean',
+     github: 'Посмотреть Lean Game Server на GitHub',
+     openMenu: 'Открыть меню',
+     closeMenu: 'Закрыть меню',
+diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
+index 8361136..c76b983 100644
+--- a/client/src/translations/uk.ts
++++ b/client/src/translations/uk.ts
+@@ -57,6 +57,7 @@ export const uk: DeepPartialTranslation<typeof en> = {
+     impressum: 'Імпресум',
+     privacy: 'Політика конфіденційності',
+     preferences: 'Уподобання',
++    console: 'Консоль Lean',
+     github: 'Переглянути Lean Game Server на GitHub',
+     openMenu: 'Відкрити меню',
+     closeMenu: 'Закрити меню',
+diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
+index 3f218a7..8203314 100644
+--- a/client/src/translations/zh.ts
++++ b/client/src/translations/zh.ts
+@@ -56,6 +56,7 @@ export const zh: DeepPartialTranslation<typeof en> = {
+     impressum: '版权声明',
+     privacy: '隐私政策',
+     preferences: '偏好设置',
++    console: 'Lean 控制台',
+     github: '在 GitHub 上查看 Lean 游戏服务器',
+     openMenu: '打开菜单',
+     closeMenu: '关闭菜单',

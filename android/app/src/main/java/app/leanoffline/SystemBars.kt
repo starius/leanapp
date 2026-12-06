@@ -18,32 +18,35 @@ val BAR_COLOR = Color.rgb(0x10, 0x70, 0xb0)
  * the bars, display cutouts and the keyboard ourselves.
  */
 @Suppress("DEPRECATION")
-fun Activity.setupSystemBars() {
+fun Activity.setupSystemBars(dark: Boolean = false) {
     window.decorView // creates the decor; the insets controller needs it
     window.statusBarColor = Color.TRANSPARENT
     window.navigationBarColor = Color.TRANSPARENT
     if (Build.VERSION.SDK_INT >= 30) {
         window.setDecorFitsSystemWindows(false)
-        // white status bar icons on the blue strip, dark navigation icons on white
+        // white status bar icons on the blue strip, dark navigation icons on white (light ones when dark)
         window.insetsController?.setSystemBarsAppearance(
-            WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+            if (dark) 0 else WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
         )
     } else {
         window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
             View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
-            View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            (if (dark) 0 else View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR)
     }
 }
 
-/** [content] between a strip under the status bar and one under the navigation bar or keyboard. */
+/**
+ * [content] between a strip under the status bar and one under the navigation bar or keyboard
+ * (of [background], the content's background).
+ */
 @Suppress("DEPRECATION")
-fun Activity.edgeToEdge(content: View): View {
+fun Activity.edgeToEdge(content: View, background: Int = Color.WHITE): View {
     val top = View(this).apply { setBackgroundColor(BAR_COLOR) }
-    val bottom = View(this).apply { setBackgroundColor(Color.WHITE) }
+    val bottom = View(this).apply { setBackgroundColor(background) }
     val root = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setBackgroundColor(Color.WHITE)
+        setBackgroundColor(background)
         addView(top, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0))
         addView(content, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         addView(bottom, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0))

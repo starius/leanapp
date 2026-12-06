@@ -1133,8 +1133,8 @@ a command only when the player asks for it.
   commands, above). Until Continue, Run is disabled and Undo only edits the saved commands.
 - Export: the session as a `.lean` file, through the document picker.
 
-**Lean instance.** Lean's language server, not the community `repl`: the app already runs
-and talks to `lean --server`, the scratchpad needs it anyway, and there is no second program
+**Lean instance.** Lean's language server (in the end its file worker, see "Lean console:
+implementation"), not the community `repl`: the app already runs and talks to `lean --server`, the scratchpad needs it anyway, and there is no second program
 to cross-build for each Lean version. The console has its own `lean --server`, apart from
 the games': using the console does not touch a level, its document or its inventory, and a
 game's check does not wait for the console. It starts as in `LeanServer.spawn`, with
@@ -1187,6 +1187,99 @@ measurements above are of the engine before.
 **Not in M3:** an OS terminal or stdin for programs, compiling native code, Lean projects
 (M5), "try in console" links (M4), a game's own modules as a header (possible later, with the
 game's `LEAN_PATH`).
+
+## Lean console: implementation (v0.5.0)
+
+The design above, with one change: the console runs Lean's file worker itself, not `lean
+--server`.
+
+**Lean.** `lean --worker file://…/Console.lean` (`LeanLauncher.start`, the environment of the
+games' Lean). With `lean --server`, the server's watchdog starts a worker that crashed again at
+the next change of the document, with the whole document, so the saved commands would run again
+without the player asking. The worker alone reads `initialize`, which it does not answer, and
+`didOpen`, and it ends when its input ends. A crash ends the process (the console sees its
+output end). A header that Lean cannot parse or import is a "fatal error" of the document
+(`$/lean/fileProgress` with kind 2; Lean's `isFatal`, set only for the header), and Lean
+publishes the error before it answers `waitForDiagnostics`: the console shows the error at the
+imports and ends Lean.
+
+**Engine.** `ConsoleEngine`, one per app process, apart from the games' `LeanServer`:
+- Every change happens under one lock and is saved (`files/console/session.json`, written to a
+  temporary file and renamed) before the lock is released and before Lean sees it. A command
+  that cannot be saved is not run (507, "could not save the session").
+- Lean is talked to on one thread. Each request has a number: a reply to a request that was
+  replaced (Stop, Undo, a new header) is dropped, as is a diagnostic of an older version.
+- A check: the new version (`didChange`, the whole document), then `waitForDiagnostics` for
+  it. Lean publishes a version's diagnostics, all of them, before it answers (its
+  `waitForDiagnostics` waits for the reporter; without `incrementalDiagnosticSupport` every
+  publication has all of them). `ConsoleSession.assign` gives each message to the header or
+  to the command whose lines, with the blank line after, contain its start; a message past the
+  end to the last command. Lean reports an unfinished command's parse error at the command's
+  last token, so it stays with that command.
+- Lean ends on Stop, after 5 minutes without an answer, on a crash, a header change, low memory
+  while the console is not shown (`onTrimMemory`), or after 10 minutes in the background.
+  Every command is then unchecked: the next Lean loads the header only, and Continue checks the
+  commands again. Loading a header has its own limit (5 minutes, the time to install libraries
+  not counted); a header with an error, or that ends Lean, is not loaded again by itself.
+- Stop during Run gives the command back: into the input if it is empty, and into the history.
+- A command may not start with `import`, `prelude` or `module` (after comments): as the first
+  command Lean would read it as part of the header. The page opens the imports dialog with
+  import lines typed into the input, the rest of the input stays.
+
+**Libraries.** `index.json` has a `console` part (`content/make_bundles.py`): the console's
+`LEAN_PATH` (core, then every library package but GameServer and i18n, one revision of each)
+and the bundles with these packages' files. A header with an import installs all of them
+(`ContentStore.ensureBundles`, with the games' progress and storage check), so that Lean needs
+nothing more.
+
+**Page.** `console/`: plain JavaScript, bundled by esbuild with vscode-lean4's
+@leanprover/unicode-input into `assets/console/console.js` (`console/build-console.sh`, with
+the client's npm packages). `ConsoleActivity` shows it at
+`https://appassets.androidplatform.net/__app/console/`, the client's origin, so that it has
+the client's language (`i18nextLng`), and serves only `assets/console/` and JuliaMono. The
+client's menu opens it (`client/console-link.patch`: `/console`, which `MainActivity` opens as
+the activity). The page and the app talk through `LeanBridge`
+(`WebViewCompat.addWebMessageListener`, for that origin only): the page sends requests (run,
+continue, stop, start, undo, reset, header, draft), copy, export and close; the app sends the
+state after every change. Every state has a number, larger than the one before, and the page
+shows no state older than the one it shows (a reply and a state sent after a change can arrive
+in either order). Run leaves the command in the input until the app has saved it; text typed
+meanwhile stays, and is then saved as the draft, and a command that comes back meanwhile (Stop,
+a crash, imports that cannot be loaded) stays too. The abbreviations' adapter for a textarea
+is the app's own (the client's is GPL-3.0 and written for its editor); it tells the rewriter
+every change, and does not replace an abbreviation while a keyboard composes a word.
+
+**Tests.** JVM (`ConsoleSessionTest`, `ConsoleEngineTest` with a fake file worker on pipes):
+the document and the messages' assignment, saving, Stop, Undo and Reset while Lean checks,
+crashes, timeouts, fatal errors, installations that end after Stop, low memory, a session that
+cannot be saved. On the device, `tools/console_test.py` (below).
+
+### On the device
+
+`tools/console_test.py` uses the console's page through DevTools as a player does (the
+input, the buttons, the menu), on the arm64 rig, with the test APK:
+- **Answers:** the 22 commands of `console_probe.py`'s `core`, typed into a fresh session, give
+  the answers of stock Lean on the build host, but for the known `#print Nat.add_comm`; about
+  0.3 s each, all from one Lean process. With `import Mathlib` (from the menu's Imports
+  dialog: 590 MB of bundles, 2.7 GB unpacked, installed with the games' progress and loaded
+  in 20 to 22 s in all), the 12 commands of `mathlib` give the stock answers, `exact?` too (12.4 s,
+  with the engine of "The engine with mimalloc"). An import that does not exist shows
+  Lean's error ("object file … of module Mathlib.NoSuchModule does not exist") below the
+  import lines, and no Continue.
+- **Stop, Undo, timeout:** a command that does not end is stopped, or undone, at once; no Lean
+  process is left, and the commands before it wait for Continue. A command stopped before the
+  page has Run's reply (the replies held back), or run with imports that cannot be loaded,
+  comes back to the input.
+- **No replay:** with the app killed, and with Lean killed, the session comes back with its
+  answers and nothing runs before Continue (a command that writes a file shows it); a command
+  handed back by Stop is still in the input.
+- **Input:** abbreviations as typed, as tapped in the suggestions, during a keyboard's
+  composition and unfinished at Run; history; Ctrl+Enter; import lines typed into the input;
+  the draft after a restart; a slow reply to Run (the page's messages delayed by 1.5 s) and a
+  reload of the page while a command runs.
+- **Both:** a level and the console at the same time; the game's Lean processes are not
+  touched by the console's.
+- The menu entry, export through the document picker, the ten languages and dark mode.
 
 ## The engine with mimalloc (v0.4.4)
 
@@ -1424,6 +1517,7 @@ Results on the arm64 rig:
   migration is unreasonable); catalog with tested status per game.
 - **M3 — Lean console (REPL) and scratchpad:** stateful console on the same engine, through
   Lean's language server; header: Lean only or Mathlib (see "Lean console (M3): design").
+  The console is done ("Lean console: implementation"); the scratchpad is next.
 - **M4 — Learning library:** offline HTML books (Lean reference manual, TPIL, FPIL,
   MIL, València course PDF/HTML), local search, "try in console" links.
 - **M5 — Projects:** import/export `.lean` files and project ZIPs via SAF, multi-file
@@ -1438,6 +1532,7 @@ android/   Gradle project (Kotlin, Compose shell, WebView game host, engine serv
 engine/    scripts + patches: cross-compile Lean for Android
 content/   scripts: build games, collect olean closures, pack assets, catalog
 client/    build-client.sh and the patch for the lean4game client
+console/   the Lean console's page and build-console.sh
 scripts/   build-apk.sh: assemble the APK (apk-inputs.sh, Gradle, check-apk.sh)
 tools/     tests and gates (device, differential checks), source archive
 flake.nix  the Nix build (`nix build .`) for x86_64 and aarch64 Linux hosts

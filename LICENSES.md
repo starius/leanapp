@@ -16,6 +16,8 @@ Each release is published with two companion files:
 | This app | `classes.dex`, `assets/web/bridge.js` | MIT |
 | lean4game client | `assets/client` | GPL-3.0 |
 | npm packages bundled into the client | `assets/client` | their own, mostly MIT (in the source archive under `client/npm`) |
+| The Lean console's page | `assets/console` | MIT |
+| @leanprover/unicode-input (vscode-lean4's Unicode abbreviations and their table), bundled into the console's page | `assets/console/console.js` | Apache-2.0 (`assets/console/LICENSE-unicode-input.txt`) |
 | Fonts of the lean4game client: JuliaMono, Noto Color Emoji (subset) | `assets/client`; JuliaMono also `assets/docs/fonts` | SIL Open Font License 1.1 |
 | Font of the lean4game client: Roboto Slab | `assets/client` | Apache-2.0 |
 | Offline Mathlib documentation: doc-gen4's scripts and styles, and the pages it generated from the declarations and docstrings of Lean, Mathlib, Batteries and their dependencies | `assets/docs` | Apache-2.0 |
@@ -43,6 +45,9 @@ Each release is published with two companion files:
     GPL-3.0.
   - `goal-tabs-input.patch` disables the command input while another goal than the first is
     shown, as the official server's client does (a command applies to the first goal).
+  - `console-link.patch` adds "Lean console" to the menu, which opens the app's Lean console
+    (a screen of the app's own, not part of the client), and its name in the client's
+    languages.
   - `display-intermediate-goals.patch` is lean4game's own later fix (commit d49ed9a3), which
     shows "Intermediate goal solved! 🎉" after a command that solves a goal.
   - `inventory-same-names.patch` shows items of the inventory that share their display name

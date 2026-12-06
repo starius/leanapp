@@ -8,8 +8,8 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.4.4. The app has the games only for now. A Lean console, offline books and
-importing Lean projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
+Version 0.5.0. The app has the games and a Lean console. Offline books and importing Lean
+projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
 
@@ -34,6 +34,21 @@ These are all the lean4game games we found that run on Lean v4.36 and whose leve
 be completed. For seven of them the app has the lean4game maintainers' ports to Lean v4.36;
 for five, the port was still an open pull request to the game when it was pinned.
 `content/games.json` pins each game to a commit.
+
+## Lean console
+
+"Lean console" in the menu: Lean commands one after another, as in a REPL. What one command
+defines, the next can use, and each gets Lean's answer: the output of `#eval`, `#check` and
+`#print`, warnings, errors with their goals.
+
+- Imports: Lean alone, Mathlib's tactics (`import Mathlib.Tactic`), all of Mathlib, or other
+  modules of the games' libraries. The first import unpacks the libraries no game opened so
+  far has (up to 2.7 GB). With all of Mathlib, Lean can need several GB of memory.
+- Undo (the last command), Reset (all of them), Stop (a command that takes too long; it goes
+  back into the input), history, Lean's Unicode abbreviations (`\to` becomes `→`), and export
+  as a `.lean` file. Tap a command or an answer to copy it.
+- The session is kept. After the app was closed, the commands show their saved answers, and
+  Lean checks them again only when you tap Continue: a command can run code.
 
 ## Using the app
 

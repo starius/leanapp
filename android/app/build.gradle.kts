@@ -72,6 +72,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { buildConfig = true }
+    // the console's JVM tests run code that logs (android.util.Log is a stub there)
+    testOptions { unitTests.isReturnDefaultValues = true }
 
     // The release build's lint (lintVital) downloads Google's SDK index and Maven indexes,
     // which change over time: a build from pinned inputs cannot have them. Lint does not

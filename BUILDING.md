@@ -1,11 +1,12 @@
 # Building the APK
 
-The APK is assembled from four parts, each built from pinned sources:
+The APK is assembled from five parts, each built from pinned sources:
 
 | Part | Built by | From |
 |---|---|---|
 | engine: `lean` and its libraries for Android arm64 | `engine/build-lean-android.sh` | Lean, libuv, OpenSSL, CaDiCaL, mimalloc, GMP |
 | web client | `client/build-client.sh` | lean4game, with `client/*.patch` |
+| the Lean console's page | `console/build-console.sh` | `console/`, with @leanprover/unicode-input from the client's npm packages |
 | content: games and libraries | `content/build_game.py`, `content/pack_game.py` | the games pinned in `content/games.json` and their Lake packages |
 | offline Mathlib documentation | `docgen/build_docs.py` | doc-gen4 (the tag of the Lean version) with its Lake packages, MathJax's npm package, Mathlib's build and the games' links |
 
@@ -38,6 +39,7 @@ Every part is a package of the flake (`nix build .#NAME`):
 |---|---|
 | `engine` | `engine/build-lean-android.sh` with the pinned sources in place (no network) |
 | `client` | lean4game with `client/*.patch`, its npm packages fetched by hash |
+| `console` | the Lean console's page, bundled with the client's npm packages |
 | `mathlibCache` | Mathlib's prebuilt files, as `lake exe cache get` downloads them |
 | `game-REPO` | one game, built with `lake build` offline and packed by `pack_game.py` |
 | `content` | the games' trees merged, in the order of `content/games.json` |
@@ -139,6 +141,11 @@ This applies the patches in `client/` to lean4game at the pinned revision, then 
 directory. `$A/client/npm` has the registry tarballs of the npm packages that can be bundled
 into it, matching `package-lock.json` as patched.
 
+The Lean console's page is bundled with esbuild and @leanprover/unicode-input from the same
+`node_modules`:
+
+    console/build-console.sh $A/client/lean4game build/console
+
 ### 3. Content
 
     content/build_game.py --src build/src --out build/content
@@ -164,7 +171,7 @@ archive's `docgen/`) and checks its hash; then documents the modules of what the
 ### 5. APK
 
     ENGINE_OUT=build/engine/out CLIENT_DIST=$A/client/lean4game/client/dist \
-    CONTENT_OUT=build/content DOCS_OUT=build/docs SIGNING=my-signing.properties \
+    CONSOLE_DIST=build/console CONTENT_OUT=build/content DOCS_OUT=build/docs SIGNING=my-signing.properties \
     ANDROID_HOME=/path/to/sdk ANDROID_NDK_HOME=/path/to/ndk GRADLE=/path/to/gradle \
       scripts/build-apk.sh
 
