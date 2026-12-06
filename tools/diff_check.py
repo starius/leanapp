@@ -17,7 +17,7 @@ but need not complete. Fixtures name the game's commit (--commit) and each level
 
   diff_check.py --game DIR --lean LEAN --variant stock=P1:P2 --variant slim=Q1:Q2
                 [--arg -Dk=v ...] [--jobs 12] [--levels World/N,...] [--out results.json]
-                [--shared NAME=Q1:Q2]
+                [--shared NAME=Q1:Q2] [--lean-for NAME=LEAN ...] [--shared-jobs N]
 
 Inventory probes, in every level (`have := @T`): a core theorem (`Nat.le_refl`), a Mathlib
 theorem (`le_refl`), the first locked and the first disabled theorem of the level (with --kinds,
@@ -410,6 +410,10 @@ def main():
     ap.add_argument("--shared", default="", help="NAME=LEAN_PATH: also check as the app does, "
                     "levels with the same imports in one document (variants NAME and NAME-back)")
     ap.add_argument("--chunk", type=int, default=8, help="consecutive levels per shared session")
+    ap.add_argument("--lean-for", action="append", default=[],
+                    help="NAME=LEAN: the lean of variant NAME (or of the --shared variant) instead of --lean, "
+                    "e.g. device_lean.py")
+    ap.add_argument("--shared-jobs", type=int, default=0, help="shared sessions at a time (default --jobs)")
     a = ap.parse_args()
     if a.kinds:
         for line in Path(a.kinds).read_text().splitlines():
@@ -434,6 +438,9 @@ def main():
     variants = [v.split("=", 1) for v in a.variant]
     if len(variants) < (1 if a.shared else 2) or len({n for n, _ in variants}) != len(variants):
         sys.exit("need at least two distinctly named variants, or one and --shared")
+    lean_for = dict(x.split("=", 1) for x in a.lean_for)
+    if set(lean_for) - {n for n, _ in variants} - {a.shared.split("=", 1)[0]}:
+        sys.exit("--lean-for names an unknown variant")
     levels = levels_of(game)
     if a.levels:
         want = {tuple(x.split("/")) for x in a.levels.split(",")}
@@ -466,7 +473,8 @@ def main():
         world, level, case, steps, name, path = job
         t = time.time()
         try:
-            res, _, _ = run_check(game, world, level, steps, mode="lean", lean=a.lean, lean_path=path,
+            res, _, _ = run_check(game, world, level, steps, mode="lean", lean=lean_for.get(name, a.lean),
+                                  lean_path=path,
                                   src_path=str(game), cwd=str(game), args=a.arg,
                                   hovers=case == "hovers", difficulty=DIFFICULTY.get(case, 2),
                                   inventory=inventories[(world, level)])
@@ -496,7 +504,7 @@ def main():
 
         def run_chunk(chunk):
             out = {}
-            sess = SharedSession(game, a.lean, spath, str(game), a.arg)
+            sess = SharedSession(game, lean_for.get(sname, a.lean), spath, str(game), a.arg)
             try:
                 for name, seq in [(sname, chunk), (sname + "-back", list(reversed(chunk)))]:
                     for world, level in seq:
@@ -513,7 +521,7 @@ def main():
                 sess.close()
             return out
 
-        with ThreadPoolExecutor(a.jobs) as ex:
+        with ThreadPoolExecutor(a.shared_jobs or a.jobs) as ex:
             for i, out in enumerate(ex.map(run_chunk, chunks)):
                 results.update(out)
                 print(f"  shared: {i + 1}/{len(chunks)} chunks, {time.time() - t0:.0f}s", file=sys.stderr)

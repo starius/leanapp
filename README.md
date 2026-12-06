@@ -98,6 +98,9 @@ APK with your own key:
   solution, part of it, wrong proofs and theorems the level does not allow, with both, and
   requires the same results. For 13 levels whose upstream reference solution does not
   complete, it uses a solution from `tools/level_fixtures.json` instead.
+- With `--device-lean tools/device_lean.py`, `run_gates.py` tests the engine instead: Lean on an
+  Android device checks every level as the app does, with the installed libraries, and must
+  give the same results as Lean on the build host with the same libraries.
 - `tools/device_test.py`, `ui_test.py`, `multigame_test.py`, `upgrade_test.py` and
   `save_roundtrip_test.py` test the APK on an Android device or container. They drive the
   client through the WebView's debugging protocol, so they need a test build

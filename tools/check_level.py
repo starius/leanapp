@@ -149,6 +149,16 @@ class Lsp:
     def notify(self, method, params):
         self._send({"jsonrpc": "2.0", "method": method, "params": params})
 
+    def close(self):
+        """End the server: close its stdin, then kill the process. A server started through adb or
+        sudo (device_lean.py) is not the process killed, and ends when its stdin closes."""
+        try:
+            self.p.stdin.close()
+        except OSError:
+            pass
+        self.p.kill()
+        self.p.wait()
+
 
 def run_check(game, world, level_no, tactics, difficulty=2, mode="lake", lean="lean",
               lean_path="", src_path="", cwd=None, args=(), hovers=False, inventory=()):
@@ -191,7 +201,7 @@ def run_check(game, world, level_no, tactics, difficulty=2, mode="lake", lean="l
                        "hovers": hovers}})
         return res, t1 - t0, time.time() - t1
     finally:
-        lsp.p.kill()
+        lsp.close()
 
 
 class SharedSession:
@@ -246,7 +256,7 @@ class SharedSession:
             raise
 
     def close(self):
-        self.lsp.p.kill()
+        self.lsp.close()
 
 
 def main():
