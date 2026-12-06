@@ -57,6 +57,9 @@ Each release is published with two companion files:
     ("```."), which Robo's texts use.
   - `prepare-levels.patch` asks the app's server to load a level's imports before the level is
     opened: a world's first level on its introduction, and the next level of a world.
+  - `tile-groups.patch` shows a heading before the first game of each group of the app's list
+    of games (`group` in the app's `/api/games`), and the headings' texts in the client's
+    languages.
 
   The app serves the client from the APK and loads
   `android/app/src/main/assets/web/bridge.js` into its page (`MainActivity.kt`), which

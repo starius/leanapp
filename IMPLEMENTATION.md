@@ -241,7 +241,8 @@ once Robo is opened.
 v0.4.0 has eleven games with 879 levels: every lean4game game found on Lean v4.36 and
 the v4.36 game server whose levels can all be completed (Real Analysis is left out,
 below). They include seven of the eight games featured by the upstream server
-(`server/config.json` of lean4game), and the landing page lists them in that order.
+(`server/config.json` of lean4game), and the landing page lists them in that order (since
+changed, see "The order of the games").
 
 | Game | Source (pinned in `content/games.json`) | Levels | Languages |
 |---|---|---|---|
@@ -1296,6 +1297,116 @@ only `libleanshared.so` differs), on the arm64 rig (Android 14, 8 cores, 32 GB):
   entry (type 0x70000001) of `libc++_shared.so`; the library is the NDK's, as before.
 - **Both kinds of build host:** the engine built on an aarch64 host is byte-identical to the
   x86_64 host's (the same NAR hash; 58 minutes on 16 cores, from an empty store).
+
+## The order of the games
+
+The app listed the games in the order of the official server's landing page (`featuredGames`
+in its configuration), with Robo second. The server's maintainers set that order by hand; it
+is roughly the order in which the games were published, and no reason for it is documented
+([server.md](https://github.com/leanprover-community/lean4game/blob/main/doc/server/server.md),
+[publish_game.md](https://github.com/leanprover-community/lean4game/blob/main/doc/game/publish_game.md)).
+A player who took the list as a path met Robo second, harder than the Set Theory Game after
+it. lean4game's `Prerequisites` field was meant to name other games but "has never been used
+in practise" ([lean4game#623](https://github.com/leanprover-community/lean4game/pull/623)).
+The community's only advice is to start with the Natural Number Game
+([learn page](https://leanprover-community.github.io/learn.html)).
+
+Every game starts from zero: players can arrive at any game from the landing page, so its
+first level introduces one tactic and nothing else is unlocked. No order keeps games from
+teaching `rfl`, `exact` and `intro` again; an order can raise the mathematics and the amount
+of Lean gradually.
+
+### What the games expect, and how they relate
+
+- **Natural Number Game** (Kevin Buzzard; Lean 4 version with Jon Eugster, 2023): "a good
+  first introduction to Lean". The Lean 4 version dropped the Lean 3 version's logic worlds,
+  leaving "plenty of room for a logic game"
+  ([Zulip](https://leanprover-community.github.io/archive/stream/187764-Lean-for-teaching/topic/Natural.20numbers.20game.20Lean4.html)).
+- **A Lean Intro to Logic** (Mark Fischer, November 2023), started the day after that thread
+  proposed a separate logic game: the logic tactics every later game uses.
+- **Set Theory Game** (Daniel Velleman, author of *How To Prove It*, November 2023): "based on
+  the Natural Numbers Game", subtitled "An introduction to mathematical proof".
+- **Knights and Knaves** (Jad Abou Hawili, 2024): logic puzzles that need "no pre-requisite
+  knowledge"; its last world uses sets.
+- **Number Theory Game** (Konstantin Belyanin, 2026): in the Natural Number Game's style, from
+  divisibility to the Chinese Remainder Theorem, on the integers.
+- **Hilbert Geometry** (Marc Masdeu, for a 2024 summer school): axiomatic geometry, "No Lean
+  experience needed".
+- **Reintroduction to Proofs** (Emily Riehl, for a first-year seminar, 2025): proofs in
+  dependent type theory; the longest game, 158 levels.
+- **Robo** ("Scribble" in English; the ADAM project, HHU Düsseldorf): topics of the first
+  year of a bachelor's degree in mathematics, in the order in which they are taught. Upstream
+  main now fills its Prerequisites: "Linear Algebra, Analysis, Set Theory, Logic" (after the
+  app's pin).
+- **Linear Algebra Game** (Duke University): Axler's *Linear Algebra Done Right*; loads all of
+  Mathlib.
+- **Introduction to Program Verification** (2026): automata, invariants, sorting; "Some basic
+  Lean tactic experience helps".
+- **Vector Calculus in Lean** (Andrew Pringle, 2026): requires "Completion of the Natural
+  Number Game and single-variable calculus".
+
+From the games' data (`.lake/gamedata` and the reference solutions the engine gate uses):
+
+| Game | Levels | Tactics introduced | Steps of a reference solution (median / 90%) | Level text (median characters) | Mathlib modules loaded |
+|---|---|---|---|---|---|
+| Natural Number Game | 79 | 21 | 3 / 8 | 245 | 58 |
+| A Lean Intro to Logic | 88 | 14 | 2 / 6 | 292 | 2,884 |
+| Set Theory Game | 51 | 17 | 6 / 26 | 363 | 329 |
+| Knights and Knaves | 59 | 23 | 6 / 19 | 252 | 633 |
+| Number Theory Game | 64 | 9 | 4 / 8 | 469 | 2,884 |
+| Hilbert Geometry | 36 | 14 | 3 / 10 | 717 | 2,884 |
+| Reintroduction to Proofs | 158 | 18 | 4 / 12 | 530 | 44 |
+| Robo | 157 | 36 | 3 / 6 | 65 | 1,749 |
+| Linear Algebra Game | 43 | 38 (and 109 theorems) | 4 / 13 | 1,056 | 8,713 |
+| Program Verification | 48 | 31 | 3 / 6 | 847 | 2,890 |
+| Vector Calculus | 96 | 15 | 3 / 5 | 600 | 2,565 |
+
+Solution length compares games poorly: Robo's and Vector Calculus's solutions are short
+because their tactics are strong and the mathematics is in the statements. Robo introduces
+the most tactics after Linear Algebra and explains the least in its level texts (its
+explanations are in the inventory); its first level is `tauto` on
+`¬((¬B ∨ ¬C) ∨ (A → B)) → (¬A ∨ B) ∧ ¬(B ∧ C)`.
+
+### Three groups
+
+The list of games now has three groups, easiest first, each under a heading. The order
+within a group is a judgment.
+
+- **Start here**, "No Lean experience and no university mathematics needed": Natural Number
+  Game, A Lean Intro to Logic, Set Theory Game, Knights and Knaves.
+- **Proofs and foundations of mathematics**, "Still no Lean experience needed; more
+  mathematical content or more abstract topics": Number Theory Game, Hilbert Geometry,
+  Reintroduction to Proofs.
+- **University courses**, "Topics from university courses in mathematics or computer
+  science": Robo, Linear Algebra Game, Introduction to Program Verification, Vector Calculus
+  in Lean.
+
+How it is done:
+- `content/games.json` has a `catalog`: the groups in order, each with its games. The games
+  still build in the order of `games`, each after the one before (`nix/default.nix`), so a
+  new order does not rebuild them.
+- `make_bundles.py` lists the games in `index.json` in the catalog's order, each with its
+  `group`; every game of `games.json` must be in exactly one group. The bundles and the
+  content version do not change, so an update installs nothing for it.
+- `/api/games` passes each game's group to the client, and `tile-groups.patch` puts the
+  group's heading (a title and what the games expect) across the grid before its first game.
+  The headings are in all ten languages of the client; the translations name the field
+  ("Grundlagen der Mathematik", "основания математики", "数学的逻辑基础", ...) so that
+  "foundations" does not read as "basics". Not every translation has been checked by a native
+  speaker.
+- Saves are kept by game, not by position, so progress is unaffected.
+
+Results on the arm64 rig:
+- The APK differs from the one before only in the client (its script bundle, style sheet and
+  `index.html`), `index.json` and `classes.dex`; the content version and the bundles are the
+  same.
+- `multigame_test.py catalog` (new): `/api/games` lists the games in the catalog's order with
+  their groups; in English and German, each group's heading comes before its first game, with
+  its title and description, on a row of its own. On v0.4.3 the test fails, as it should.
+- `fresh`, `world-map`, `all-games`, `ui_test.py` and `upgrade-full` from v0.4.3 (with
+  progress) passed, on a build whose headings had earlier texts (the only difference).
+- The headings were looked at in all ten languages on the device; titles of up to 47
+  characters take two lines on a phone 360 dp wide.
 
 ## Milestones
 

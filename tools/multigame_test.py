@@ -28,6 +28,9 @@
                                  page renders in every language; files match records
   multigame_test.py world-map    clear data; every installed game's world map: worlds, paths,
                                  top-down layout, spacing; level 1 opened by clicking the map
+  multigame_test.py catalog [GAMES_JSON]  clear data; the list of games: a heading before each
+                                 group's first game (English, German), the games in the order of
+                                 GAMES_JSON's catalog (content/games.json) if given
   multigame_test.py goal-tabs    clear data; Robo Babylon 5 with several goals: the input is
                                  disabled while another goal than the first is shown (older
                                  steps, insertion, Raw mask, other level); NNG: the message
@@ -579,6 +582,58 @@ def t_all_games():
     lib_state("after all games")
     consistent("after all games")
     print(sh(f"du -sm {LIB}"))
+
+
+CATALOG = r"""(() => {
+  const first = document.querySelector('[data-group]') || document.querySelector('article')
+  if (!first) return null
+  const grid = first.parentElement
+  const box = e => { const r = e.getBoundingClientRect(); return {left: r.left, top: r.top, width: r.width, bottom: r.bottom} }
+  const cs = getComputedStyle(grid)
+  return {width: grid.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), items: [...grid.children].map(e => e.dataset.group !== undefined
+    ? {group: e.dataset.group, title: e.querySelector('h2')?.textContent.trim(), text: e.querySelector('p')?.textContent.trim(), box: box(e)}
+    : {game: (e.querySelector('a[href*="g/"]')?.getAttribute('href') || '').replace(/^.*g\//, '').toLowerCase(), box: box(e)})}
+})()"""
+GROUP_TITLES = {"en": {"start": "Start here", "foundations": "Proofs and foundations of mathematics",
+                       "university": "University courses"},
+                "de": {"start": "Hier anfangen", "foundations": "Beweise und Grundlagen der Mathematik",
+                       "university": "Universitätskurse"}}
+
+
+def t_catalog(games_json=None):
+    dt = api(launch(clear=True))
+    listed = [(f"{g['owner']}/{g['repo']}".lower(), g.get("group"))
+              for g in dt.eval("fetch('/api/games').then(r => r.json())")]
+    print("/api/games:", listed)
+    if games_json:
+        want = [(gid.lower(), c["group"]) for c in json.loads(Path(games_json).read_text())["catalog"]
+                for gid in c["games"]]
+        expect(listed == want, "/api/games: the games in the catalog's order, with their groups")
+    starts = [i for i, (_, grp) in enumerate(listed) if i == 0 or grp != listed[i - 1][1]]
+    groups = [listed[i][1] for i in starts]
+    expect(None not in groups and len(groups) == len(set(groups)), f"every game in a group, a group's games together: {groups}")
+    want_dom = [x for i, (gid, grp) in enumerate(listed) for x in ([("group", grp)] if i in starts else []) + [("game", gid)]]
+    for lang in ["en", "de"]:
+        dt.eval(f"localStorage.setItem('i18nextLng','{lang}'); location.href='/'; true")
+        time.sleep(7)
+        dt = api(DevTools(S))
+        page = dt.eval(CATALOG) or {"width": None, "items": []}
+        items = page["items"]
+        got = [("group", e["group"]) if "group" in e else ("game", e["game"]) for e in items]
+        expect(got == want_dom, f"[{lang}] a heading before each group's first game, then the games in order: {got}")
+        for i, e in enumerate(items):
+            if "group" not in e:
+                continue
+            print(f"[{lang}] {e['group']}: {e['title']!r} / {e['text']!r}")
+            expect(e["title"] == GROUP_TITLES[lang].get(e["group"]) and bool(e["text"]),
+                   f"[{lang}] the heading of {e['group']}: its title and description")
+            nxt = items[i + 1]["box"] if i + 1 < len(items) else None
+            expect(abs(e["box"]["width"] - page["width"]) < 1 and nxt is not None
+                   and nxt["top"] >= e["box"]["bottom"], f"[{lang}] the heading of {e['group']}: a row of its own")
+            dt.eval(f"document.querySelector('[data-group=\"{e['group']}\"]').scrollIntoView(); true")
+            time.sleep(1)
+            shot(f"40-catalog-{lang}-{e['group']}")
+    dt.eval("localStorage.setItem('i18nextLng','en'); true")
 
 
 WORLD_MAP = r"""(() => {
@@ -1730,7 +1785,7 @@ if __name__ == "__main__":
      "interrupt": t_interrupt, "storage": t_storage, "record-kill": t_record_kill,
      "rollback-kill": t_rollback_kill, "recreate": t_recreate,
      "upgrade-interrupted": t_upgrade_interrupted, "all-games": t_all_games,
-     "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map,
+     "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map, "catalog": t_catalog,
      "goal-tabs": t_goal_tabs, "errors": t_errors, "lost-retry": t_lost_retry,
      "inventory-names": t_inventory_names, "copy": t_copy, "sideways": t_sideways,
      "lost-instance": t_lost_instance, "crash-loop": t_crash_loop, "worker-crash": t_worker_crash,

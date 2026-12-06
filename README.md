@@ -13,21 +13,22 @@ importing Lean projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#miles
 
 ## Games
 
-Eleven games, 879 levels:
+Eleven games, 879 levels. The app lists them in three groups, easiest first
+([why](IMPLEMENTATION.md#the-order-of-the-games)):
 
-| Game | Levels | Languages |
-|---|---|---|
-| [Natural Number Game](https://github.com/leanprover-community/NNG4) | 79 | de, en, fr, it, ko, pt-BR, ru, uk, zh |
-| [Robo](https://github.com/hhu-adam/Robo) | 157 | de, en, es, ru, zh |
-| [Set Theory Game](https://github.com/djvelleman/STG4) | 51 | en, es, ru |
-| [A Lean Intro to Logic](https://github.com/Trequetrum/lean4game-logic) | 88 | en |
-| [Reintroduction to Proofs](https://github.com/emilyriehl/ReintroductionToProofs) | 158 | en, ru |
-| [Knights and Knaves](https://github.com/JadAbouHawili/KnightsAndKnaves-Lean4Game) | 59 | en |
-| [Linear Algebra Game](https://github.com/ZRTMRH/LinearAlgebraGame) | 43 | en |
-| [Number Theory Game](https://github.com/k88-b/NumberTheoryGame) | 64 | en, ru |
-| [Introduction to Program Verification](https://github.com/GitHubAvailable/ProgramVerificationGame) | 48 | en, zh |
-| [Hilbert Geometry Game](https://github.com/mmasdeu/geometry) | 36 | en |
-| [Vector Calculus in Lean](https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game) | 96 | en |
+| Group | Game | Levels | Languages |
+|---|---|---|---|
+| Start here | [Natural Number Game](https://github.com/leanprover-community/NNG4) | 79 | de, en, fr, it, ko, pt-BR, ru, uk, zh |
+|  | [A Lean Intro to Logic](https://github.com/Trequetrum/lean4game-logic) | 88 | en |
+|  | [Set Theory Game](https://github.com/djvelleman/STG4) | 51 | en, es, ru |
+|  | [Knights and Knaves](https://github.com/JadAbouHawili/KnightsAndKnaves-Lean4Game) | 59 | en |
+| Proofs and foundations of mathematics | [Number Theory Game](https://github.com/k88-b/NumberTheoryGame) | 64 | en, ru |
+|  | [Hilbert Geometry Game](https://github.com/mmasdeu/geometry) | 36 | en |
+|  | [Reintroduction to Proofs](https://github.com/emilyriehl/ReintroductionToProofs) | 158 | en, ru |
+| University courses | [Robo](https://github.com/hhu-adam/Robo) | 157 | de, en, es, ru, zh |
+|  | [Linear Algebra Game](https://github.com/ZRTMRH/LinearAlgebraGame) | 43 | en |
+|  | [Introduction to Program Verification](https://github.com/GitHubAvailable/ProgramVerificationGame) | 48 | en, zh |
+|  | [Vector Calculus in Lean](https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game) | 96 | en |
 
 These are all the lean4game games we found that run on Lean v4.36 and whose levels can all
 be completed. For seven of them the app has the lean4game maintainers' ports to Lean v4.36;

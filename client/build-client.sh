@@ -26,6 +26,8 @@
 # there (tools/fence_scan.mjs lists the texts this changes).
 # prepare-levels.patch: the app's server is asked to load a world's first level while its
 # introduction is read, and the next level once a level's result is there.
+# tile-groups.patch: the landing page shows a heading before the first game of each group of the
+# app's catalog (`group` in /api/games), so that players see roughly what a game expects.
 # The patches apply in the order of their names.
 set -euo pipefail
 

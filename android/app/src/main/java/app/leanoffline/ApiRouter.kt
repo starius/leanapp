@@ -74,7 +74,9 @@ class ApiRouter(
                     .put("repo", g.repo)
                     .put("featured", true)
                     .put("tile", data.opt("tile") ?: JSONObject.NULL)
-                    .put("settings", data.opt("settings") ?: JSONObject.NULL),
+                    .put("settings", data.opt("settings") ?: JSONObject.NULL)
+                    // the client shows a heading before a group's first game (a null puts no key)
+                    .put("group", g.group),
             )
         }
         return arr

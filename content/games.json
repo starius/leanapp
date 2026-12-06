@@ -1,5 +1,33 @@
 {
- "comment": "The games bundled with the app, pinned to upstream commits. build_game.py builds and packages them with the dependency versions of their lake-manifest.json. owner/repo is the upstream game (the save identity); a commit that is only on an upstream pull request is fetched by its \"ref\". \"patches\" are applied to the checkout in order (content/patches/REPO/).",
+ "comment": "The games bundled with the app, pinned to upstream commits. build_game.py builds and packages them with the dependency versions of their lake-manifest.json. owner/repo is the upstream game (the save identity); a commit that is only on an upstream pull request is fetched by its \"ref\". \"patches\" are applied to the checkout in order (content/patches/REPO/). \"catalog\" is the app's list of games: its groups, easiest first, each with a heading in the app (client/tile-groups.patch), and the order of the games in them. It is kept apart from the order of \"games\", in which the games build, each after the one before, so that changing the list does not rebuild the games.",
+ "catalog": [
+  {
+   "group": "start",
+   "games": [
+    "leanprover-community/NNG4",
+    "Trequetrum/lean4game-logic",
+    "djvelleman/STG4",
+    "JadAbouHawili/KnightsAndKnaves-Lean4Game"
+   ]
+  },
+  {
+   "group": "foundations",
+   "games": [
+    "k88-b/NumberTheoryGame",
+    "mmasdeu/geometry",
+    "emilyriehl/ReintroductionToProofs"
+   ]
+  },
+  {
+   "group": "university",
+   "games": [
+    "hhu-adam/Robo",
+    "ZRTMRH/LinearAlgebraGame",
+    "GitHubAvailable/ProgramVerificationGame",
+    "andrewpringle/LEAN-Server-Vector-Calculus-Game"
+   ]
+  }
+ ],
  "games": [
   {
    "owner": "leanprover-community",

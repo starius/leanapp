@@ -31,6 +31,8 @@ data class GameEntry(
     val options: JSONObject,
     /** the bundles the game needs, see [ContentStore] */
     val bundles: List<String>,
+    /** its group in the list of games (content/games.json's catalog), if any */
+    val group: String? = null,
 )
 
 class NotEnoughStorage(val needed: Long, val available: Long) :
@@ -95,6 +97,7 @@ class ContentStore private constructor(private val context: Context) {
                 leanPath = (0 until lp.length()).map { File(root, lp.getString(it)) },
                 options = g.optJSONObject("options") ?: JSONObject(),
                 bundles = strings(g.getJSONArray("bundles")),
+                group = g.optString("group").ifEmpty { null },
             )
         }
     }

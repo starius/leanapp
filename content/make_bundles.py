@@ -7,6 +7,7 @@ OUT_DIR/closures/, written by pack_game.py): one bundle per (package, set of gam
 bundles of a package extract into the package's directory; the files of a module always
 share a bundle. Bundles needed by every game, and the games' data, are `eager` (installed on
 first launch); the others are installed when a game that needs them is first opened.
+index.json lists the games in the order of games.json's "catalog", each with its "group".
 
   make_bundles.py --out OUT_DIR --assets ASSETS_CONTENT_DIR
 """
@@ -14,8 +15,31 @@ import argparse, hashlib, json, subprocess, sys, tarfile
 from pathlib import Path
 
 
+GAMES_JSON = Path(__file__).resolve().parent / "games.json"
+
+
 def game_id(g):
     return f"{g['owner']}/{g['repo']}".lower()
+
+
+def in_catalog_order(games):
+    """The games in the order of games.json's "catalog", each with its "group". Every game of
+    games.json must be in exactly one group (the content may have fewer, see build_game.py
+    --game)."""
+    cfg = json.loads(GAMES_JSON.read_text())
+    place = {}  # game id: (position, group)
+    for grp in cfg["catalog"]:
+        for gid in grp["games"]:
+            if gid.lower() in place:
+                sys.exit(f"games.json: {gid} is in the catalog twice")
+            place[gid.lower()] = (len(place), grp["group"])
+    configured = {game_id(g) for g in cfg["games"]}
+    if configured != place.keys():
+        sys.exit(f"games.json: games not in the catalog {sorted(configured - place.keys())}, "
+                 f"catalog entries that are not games {sorted(place.keys() - configured)}")
+    if unknown := sorted({game_id(g) for g in games} - configured):
+        sys.exit(f"games not in games.json: {unknown}")
+    return [dict(g, group=place[game_id(g)][1]) for g in sorted(games, key=lambda g: place[game_id(g)][0])]
 
 
 def bundle(tree, assets, name, files, level, h):
@@ -59,6 +83,7 @@ def main():
     assets.mkdir(parents=True, exist_ok=True)
 
     games = json.loads((out / "games.json").read_text())
+    listed = in_catalog_order(games)  # before the bundles: a catalog error ends the build at once
     all_ids = frozenset(game_id(g) for g in games)
     # which games use each library file: {unit: {path in unit: set of game ids}}
     users = {}
@@ -106,7 +131,7 @@ def main():
     for old in assets.glob("*.tar.zst*"):
         if old.name.removesuffix(".src") not in keep:
             old.unlink()
-    index_games = [dict(g, bundles=game_bundles[game_id(g)]) for g in games]
+    index_games = [dict(g, bundles=game_bundles[game_id(g)]) for g in listed]
     index = {"version": h.hexdigest()[:16], "bundles": bundles, "games": index_games}
     (assets / "index.json").write_text(json.dumps(index, indent=1))
     eager = sum(b["size"] for b in bundles if b["eager"])
@@ -114,7 +139,7 @@ def main():
           f"{sum(b['size'] for b in bundles)/1e6:.0f} MB ({eager/1e6:.0f} MB eager)")
     for g in index_games:
         lazy = [b for b in bundles if b["file"] in g["bundles"] and not b["eager"]]
-        print(f"  {game_id(g)}: {len(g['bundles'])} bundles, lazy {sum(b['size'] for b in lazy)/1e6:.0f} MB "
+        print(f"  {game_id(g)} ({g['group']}): {len(g['bundles'])} bundles, lazy {sum(b['size'] for b in lazy)/1e6:.0f} MB "
               f"-> {sum(b['unpacked'] for b in lazy)/1e6:.0f} MB")
 
 
