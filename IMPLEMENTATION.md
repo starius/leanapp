@@ -802,7 +802,9 @@ sends keepalives only from a level page, and not while hidden), and Android may 
 client starts a new instance only after a 404, which the next keepalive got: up to a minute
 later. Meanwhile the level showed "The proof could not be checked: …/check: 500", and then it
 loaded. Now:
-- a check on such an instance answers 404, also when the process ends during the check; the
+- a check on such an instance answers 404, also when the process ends during the check (its
+  output ends a moment before the app sees the process end: the check waits for that, at
+  most 5 s, else it would answer "Lean server exited", found by the device test); the
   client starts a new instance and checks again. Its patch shows neither 404 nor 409, so the
   page shows that Lean is loading;
 - a check that takes longer than the timeout (120 s) ends its instance: it answers 504, and

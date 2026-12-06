@@ -49,7 +49,9 @@ class LspConnection(
 ) {
     private val nextId = AtomicLong(1)
     private val pending = ConcurrentHashMap<Long, CompletableFuture<Any?>>()
-    @Volatile private var closed = false
+    /** Lean's output ended */
+    @Volatile var closed = false
+        private set
 
     init {
         Thread({ readLoop() }, "lean-lsp-reader").apply { isDaemon = true }.start()
@@ -520,7 +522,9 @@ class LeanServer(
      */
     private fun ended(instance: LeanInstance): ApiError? {
         val process = instance.process
-        if (instance.status != "exited" && process?.isAlive != false) return null
+        // Lean's output ends a moment before the process is seen to end: a check that failed
+        // because of it must wait for the end, which may block the game, as well
+        if (instance.status != "exited" && process?.isAlive != false && instance.lsp?.closed != true) return null
         instance.error?.let { return it }
         // a process that has just ended: first its end is recorded, which may block the game
         if (process != null) {
