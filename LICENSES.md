@@ -28,6 +28,7 @@ Each release is published with two companion files:
 | libuv | `libleanshared.so` | MIT |
 | OpenSSL | `libleanshared.so` | Apache-2.0 |
 | CaDiCaL | `libleanshared.so` | MIT |
+| mimalloc | `libleanshared.so` | MIT |
 | GMP | `libleanshared.so`, linked statically | LGPL-3.0 (GMP is dual-licensed under LGPLv3 or GPLv2; used here under LGPLv3) |
 | LLVM libc++ (Android NDK) | `libc++_shared.so` | Apache-2.0 with LLVM Exceptions |
 | zstd-jni, with Zstandard | `libzstd-jni-1.5.7-6.so`, `classes.dex` | BSD-2-Clause; Zstandard BSD-3-Clause |
@@ -90,7 +91,7 @@ Apache-2.0, MIT and SQLite's public domain dedication), and MathJax's npm packag
 ## GMP (LGPL-3.0)
 
 GMP 6.3.0 is linked statically into the engine library `libleanshared.so`, together with Lean,
-libuv, OpenSSL and CaDiCaL. You may:
+libuv, OpenSSL, CaDiCaL and mimalloc. You may:
 - modify the engine for your own use;
 - relink it with a modified GMP;
 - reverse engineer it to debug such modifications.

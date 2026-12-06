@@ -24,6 +24,7 @@ stdenv.mkDerivation {
     cp -r ${gh sources.libuv} $B/libuv
     cp -r ${gh sources.openssl} $B/openssl
     cp -r ${gh sources.cadical} $B/cadical/src/cadical
+    cp -r ${gh sources.mimalloc} $B/mimalloc
     if [ -d ${gmpSrc} ]; then cp -r ${gmpSrc} $B/gmp-${sources.gmp.version}
     else tar xf ${gmpSrc} -C $B; fi
     chmod -R u+w $B
@@ -59,5 +60,9 @@ stdenv.mkDerivation {
       [[ $d != *"/nix/store"* ]] || { echo "$f: store path in its dynamic section"; exit 1; }
     done
     grep -q ${rev} $out/lib/libleanshared.so || { echo "githash ${rev} not in libleanshared.so"; exit 1; }
+    # built with mimalloc: the runtime's allocation entry point that only its mimalloc variant
+    # defines, and mimalloc itself
+    s=$(${ndk}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm -D --defined-only $out/lib/libleanshared.so)
+    [[ $s == *" lean_alloc_small_object_core"* && $s == *" mi_malloc"* ]] || { echo "libleanshared.so has no mimalloc"; exit 1; }
   '';
 }

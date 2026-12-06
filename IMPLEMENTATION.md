@@ -571,7 +571,7 @@ Each release is published with two files made by `tools/make_source_archive.py`:
   - the registry tarballs of the npm packages that can be bundled into the client, checked
     against `package-lock.json`. Left out are development dependencies, native binaries
     for a platform (build tools) and packages shipped inside another package;
-  - Lean, libuv, OpenSSL and CaDiCaL at the built revisions;
+  - Lean, libuv, OpenSSL, CaDiCaL and mimalloc at the built revisions;
   - GMP's release tarball, checked against its SHA-256;
   - every game at its pinned commit;
   - every Lake package of the games' manifests.
@@ -1093,9 +1093,9 @@ build host.
   55,777 mappings and 8.6 GB (file-backed included). The likely cause: running out of
   mappings, because the engine is built with `USE_MIMALLOC=OFF` (since M1; the reason is not
   recorded), so Lean's large objects come from Scudo, which maps each large block
-  separately. Building with mimalloc would show it (below). With `import Mathlib.Tactic`,
-  `exact?` works on the device (3.9 GB at most, 2.1 GB not file-backed) and gives the stock
-  answer.
+  separately. With `import Mathlib.Tactic`, `exact?` works on the device (3.9 GB at most,
+  2.1 GB not file-backed) and gives the stock answer. The engine built with mimalloc answers
+  `exact?` with `import Mathlib` too (see "The engine with mimalloc").
 - **Memory mappings:** Lean maps five files of every module, so `import Mathlib` alone has
   56,620 mappings. Linux's default limit (`vm.max_map_count`) is 65,530; the rig has
   1,048,576, and a phone has what its kernel sets. For the games, a document importing
@@ -1147,8 +1147,8 @@ and the saved session brings it back.
 
 **Header.** Lean only (no imports; always installed; 0.45 s), or Mathlib, with
 `import Mathlib.Tactic` by default (3.2 s, 2 GB), or any import lines. `import Mathlib` is
-allowed, with a note that `exact?` and similar searches over all of Mathlib can need more
-memory than the phone has.
+allowed, with a note that `exact?` and similar searches over all of Mathlib can need several
+GB of memory (2.1 GB not file-backed on the device, with mimalloc).
 
 **Phone UI.** A new page of the app, not part of the lean4game client:
 - the commands and their answers as a list, newest at the bottom, monospaced, tap to copy
@@ -1167,10 +1167,9 @@ replaces its Monaco editor with CodeMirror, which "has no Lean-integration".
 editor (CodeMirror 6 with an LSP client, or lean4monaco) is chosen after the console, by
 trying both on a phone.
 
-**Engine (before or with the console).** Build the engine with mimalloc, as stock Lean is
-(`USE_MIMALLOC=ON`): fewer memory mappings, and the official server's allocator. It changes
-every check, so it needs every gate, the device suite and the console probe again. If it
-does not work on Android, the console keeps the limits above.
+**Engine (before the console).** Built with mimalloc, as stock Lean is: done, with every
+gate, the device suite and the console probe again (see "The engine with mimalloc"). The
+measurements above are of the engine before.
 
 **Tests.**
 - JVM: a session's document (each command's lines, diagnostics to the header and commands,
@@ -1185,6 +1184,118 @@ does not work on Android, the console keeps the limits above.
 **Not in M3:** an OS terminal or stdin for programs, compiling native code, Lean projects
 (M5), "try in console" links (M4), a game's own modules as a header (possible later, with the
 game's `LEAN_PATH`).
+
+## The engine with mimalloc
+
+Lean's official toolchains allocate Lean's objects with mimalloc. The engine was built with
+`USE_MIMALLOC=OFF` from M1 on, so its objects came from bionic's allocator, Scudo, which maps
+every large block on its own; `exact?` with `import Mathlib` then ran out of memory mappings
+(see "The engine as a console (measured)"). The engine is now built with mimalloc.
+
+### Build
+
+- `USE_MIMALLOC=ON` and `STAGE1_USE_MIMALLOC=ON`. Lean's CMake fetches mimalloc (v3.4.5 for
+  Lean v4.36.0) while it configures; the build brings it instead, so that nothing is
+  downloaded. `nix/sources.json` pins the tag that Lean's `CMakeLists.txt` names
+  (`update-sources.py` reads it there), CMake gets the checkout as
+  `FETCHCONTENT_SOURCE_DIR_MIMALLOC`, and Lean's runtime, which reads mimalloc from a fixed
+  path in the build directory, through a link at that path. `build-lean-android.sh` clones
+  the same tag.
+- Lean's runtime compiles mimalloc into `libleanshared.so`, without replacing `malloc`: Lean's
+  objects come from mimalloc, and libuv, OpenSSL, GMP and C++ still use bionic's `malloc`
+  (so the engine still turns off heap pointer tagging at startup).
+- The build fails unless stage1's `config.h` defines `LEAN_MIMALLOC` and `libleanshared.so`
+  defines `mi_malloc` and `lean_alloc_small_object_core` (which only the runtime built with
+  mimalloc has).
+- `libleanshared.so` is 177.2 MB (181.0 MB before); the unsigned test APK is 2.1 MB smaller.
+  mimalloc is MIT-licensed, and the source archive has it.
+
+### The engine's gate on a device
+
+`run_gates.py --device-lean tools/device_lean.py` tests the engine rather than the libraries.
+`device_lean.py` is a `lean` that runs the app's `liblean.so` on an Android device over adb,
+with the environment the app gives it. The build host installs the APK's bundles at the
+app's own path (`/data/data/app.leanoffline/files/lib`), and every file installed there must
+be on the device with the same SHA-256 (the app installs them as each game is opened). Then
+for every game, Lean on the device and Lean on the build host check the same levels with
+the same libraries, and `diff_check.py` requires the same results:
+- every case of every level, as the app checks them (levels with the same imports in one
+  document, in game order and backwards);
+- the cases of the first level of every world, each with a server of its own;
+- `check_errors.py`, on the device.
+
+At most six servers run on the device at a time, and none may still run 30 s after a game.
+
+### Results
+
+The test APK with the new engine against the same APK with the old one (the same content;
+only `libleanshared.so` differs), on the arm64 rig (Android 14, 8 cores, 32 GB):
+- **Engine gate:** all 11 games passed: 879 levels, 10,896 checks as the app checks them,
+  and 3,710 checks of 106 levels each with a server of its own; no difference from Lean on
+  the build host, every reference completes, and the commands of `lost_errors.json` report
+  their errors (3 hours). With the old engine, NNG4 and Number Theory passed the same way.
+- **Time per check** on the device (mean; old engine in brackets):
+
+  | | As the app checks | A server per case |
+  |---|---|---|
+  | NNG4 | 1.21 s (1.24 s) | 3.09 s (3.61 s) |
+  | Number Theory | 1.30 s (1.37 s) | 4.91 s (5.84 s) |
+
+  Loading is faster: in `level-switch`, Robo's Babylon 4 is ready 0.3 s after it is opened
+  (1.3 s and 1.7 s in two earlier runs with the old engine), and going back to Cantor 1
+  takes 2.8 s (3.8 s and 4.1 s).
+- **Device tests:** every test of v0.4.3 passed (`device_test.py`, `ui_test.py`, the 28
+  `multigame_test.py` tests, `solve` and the save round trip of NNG4, Robo and STG4,
+  `upgrade-interrupted`, `upgrade-full` from v0.3.0 and v0.4.0, `upgrade_test.py` from
+  v0.4.3, `all-games`). Two tests had assumed slower loading and were fixed: `worker-crash`
+  killed the worker a second after it appeared, by when it could have loaded the level, so
+  there was no check to repeat (it now kills it at once); `docs` measured the tactic's
+  position before the long page's last reflow (it now waits for the target to be in view,
+  which took up to 2.1 s).
+- **Memory** (`tools/mem_probe.py`: one server as the app's, every level's reference solution
+  twice, sampling every Lean process after each check and after a minute idle; the old
+  engine in brackets). Lean's worker at most:
+
+  | | Not file-backed | RSS | PSS | Mappings | Both rounds |
+  |---|---|---|---|---|---|
+  | Number Theory (128 checks) | 183 MB (285 MB) | 2.41 GB (2.51 GB) | 2.32 GB (2.43 GB) | 28,549 (28,591) | 535 s (660 s) |
+  | NNG4 (158 checks) | 90 MB (132 MB) | 1.21 GB (1.26 GB) | 1.13 GB (1.18 GB) | 13,377 (13,401) | 413 s (475 s) |
+
+  After a minute idle the workers keep 178 MB and 87 MB not file-backed (279 MB and 130 MB).
+  The server's own memory not file-backed is 12 MB (26 MB). Only reserved address space
+  grows: the server's virtual size is 17.4 GB (16.4 GB); the worker's stays about 25 GB. On
+  16 KB pages, Number Theory's worker is alike (187 MB not file-backed, 28,492 mappings).
+- **Console** (`console_probe.py`, all scenarios): `exact?` with `import Mathlib` now answers
+  as stock Lean does (`exact Nat.lt_two_pow_self`, after 12 s), so all 12 Mathlib commands
+  give stock Lean's messages; the 22 commands without imports give the same as before.
+  Checked as a file (`lean FILE`), it peaks at 55,931 mappings (stock Lean 55,777), 5.6 GB
+  RSS (stock 8.6 GB) and 2.1 GB not file-backed. With `import Mathlib.Tactic` it peaks at
+  2.9 GB, 0.9 GB not file-backed (3.9 GB and 2.1 GB before). The first answer, by header
+  (before → now):
+
+  | Header | First answer | Memory (not file-backed) |
+  |---|---|---|
+  | none | 0.44 → 0.32 s | 48 → 33 MB |
+  | `import Mathlib.Data.Real.Basic` | 1.7 → 1.3 s | 135 → 88 MB |
+  | `import Mathlib.Tactic` | 3.1 → 2.5 s | 253 → 158 MB |
+  | `import Mathlib` | 5.7 → 4.6 s | 418 → 266 MB |
+
+  A restart with `import Mathlib` and three commands answers after 4.7 s (5.9 s). `import
+  Mathlib` alone has 55,859 mappings (56,620).
+- **16 KB pages:** Android 15 and later allow devices with 16 KB memory pages. In a chroot
+  with the system of Android 17's 16 KB arm64 emulator image (its page-size-agnostic linker
+  and libc), on an arm64 Linux kernel with 16 KB pages, the engine runs (page size 16,384),
+  and the engine gate passed for NNG4 and Number Theory: 1,735 checks as the app checks them
+  and 588 with a server per case, no difference (and in NNG4's rerun with the 30 s allowance,
+  no Lean process left).
+- **Android 10 (API 29, the app's minimum):** the redroid image of Android 10 does not start
+  on the test rig, whose arm64 CPU cannot run its 32-bit zygote. In a chroot with the system of
+  Android 10's arm64 emulator image (its linker and bionic, the runtime APEX), the engine gate
+  passed for NNG4 and Number Theory: 1,735 checks as the app checks them and 588 with a server
+  per case, no difference, no Lean process left. Android 10's linker warns about an unused
+  entry (type 0x70000001) of `libc++_shared.so`; the library is the NDK's, as before.
+- **Both kinds of build host:** the engine built on an aarch64 host is byte-identical to the
+  x86_64 host's (the same NAR hash; 58 minutes on 16 cores, from an empty store).
 
 ## Milestones
 

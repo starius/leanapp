@@ -4,7 +4,7 @@ The APK is assembled from four parts, each built from pinned sources:
 
 | Part | Built by | From |
 |---|---|---|
-| engine: `lean` and its libraries for Android arm64 | `engine/build-lean-android.sh` | Lean, libuv, OpenSSL, CaDiCaL, GMP |
+| engine: `lean` and its libraries for Android arm64 | `engine/build-lean-android.sh` | Lean, libuv, OpenSSL, CaDiCaL, mimalloc, GMP |
 | web client | `client/build-client.sh` | lean4game, with `client/*.patch` |
 | content: games and libraries | `content/build_game.py`, `content/pack_game.py` | the games pinned in `content/games.json` and their Lake packages |
 | offline Mathlib documentation | `docgen/build_docs.py` | doc-gen4 (the tag of the Lean version) with its Lake packages, MathJax's npm package, Mathlib's build and the games' links |
@@ -61,8 +61,8 @@ takes an hour.
 
 - `flake.lock`: nixpkgs.
 - `nix/sources.json`: every source with its hash: Lean (source, and the release toolchains
-  that build the games), libuv, OpenSSL, CaDiCaL, GMP, lean4game, each game and each Lake
-  package of their manifests, doc-gen4 with the packages of its manifest, and MathJax.
+  that build the games), libuv, OpenSSL, CaDiCaL, mimalloc, GMP, lean4game, each game and
+  each Lake package of their manifests, doc-gen4 with the packages of its manifest, and MathJax.
   `nix/update-sources.py` regenerates it from `content/games.json` and the games' and
   doc-gen4's `lake-manifest.json`.
 - `nix/hashes.json`: hashes known only from a build: the Mathlib cache and the client's npm
@@ -101,8 +101,8 @@ Requirements:
     ANDROID_NDK_HOME=/path/to/ndk BUILD_DIR=build/engine engine/build-lean-android.sh
 
 The script:
-1. clones Lean v4.36.0, libuv v1.51.0 and OpenSSL 3.5.4, plus CaDiCaL at the tag named in
-   Lean's `CMakeLists.txt`;
+1. clones Lean v4.36.0, libuv v1.51.0 and OpenSSL 3.5.4, plus CaDiCaL and mimalloc at the
+   tags named in Lean's `CMakeLists.txt`;
 2. downloads GMP 6.3.0;
 3. patches Lean with `engine/patch-lean-sources.py`;
 4. cross-compiles everything to `build/engine/out`.
@@ -110,7 +110,7 @@ The script:
 To build from the archive's sources instead, put them where the script would clone them:
 
     mkdir -p build/engine/cadical/src
-    cp -r $A/engine/lean4 $A/engine/libuv $A/engine/openssl build/engine/
+    cp -r $A/engine/lean4 $A/engine/libuv $A/engine/openssl $A/engine/mimalloc build/engine/
     cp -r $A/engine/cadical build/engine/cadical/src/cadical
     tar xJf $A/engine/gmp-6.3.0.tar.xz -C build/engine
     mkdir -p build/engine/lean4/.git/objects build/engine/lean4/.git/refs

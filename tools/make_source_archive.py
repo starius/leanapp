@@ -3,7 +3,7 @@
 
 The archive has this repository at the release commit, the lean4game client with the npm
 packages bundled into it (as the lockfile is after app/client's patches), the Lean engine and the libraries linked into it (libuv, OpenSSL, GMP,
-CaDiCaL), every bundled game at its pinned commit and every Lake package of the games' manifests
+CaDiCaL, mimalloc), every bundled game at its pinned commit and every Lake package of the games' manifests
 at its pinned revision, and what builds the offline documentation (doc-gen4 with its packages,
 MathJax's npm package). SOURCES.md inside lists each part's origin, revision and license files.
 The notices file is LICENSES.md followed by the license texts of every part.
@@ -14,7 +14,7 @@ The notices file is LICENSES.md followed by the license texts of every part.
 
 APP.tar is `git archive` of the release commit; --games-src is build_game.py's --src; --client is
 the lean4game checkout the client was built from; --engine-build is the engine build directory of
-engine/build-lean-android.sh (its lean4, libuv, openssl and CaDiCaL checkouts); --docgen is the
+engine/build-lean-android.sh (its lean4, libuv, openssl, CaDiCaL and mimalloc checkouts); --docgen is the
 doc-gen4 checkout docgen/build-docs.sh built (with its packages in .lake/packages). --notice adds the
 license text of a part of the APK whose source is not in the archive (Android libraries, the
 NDK's C++ runtime). GMP's release tarball, the client's npm packages and MathJax's are downloaded
@@ -149,6 +149,7 @@ def main():
         add_git(eng / "libuv", "HEAD", "engine/libuv", "libuv")
         add_git(eng / "openssl", "HEAD", "engine/openssl", "OpenSSL")
         add_git(eng / "cadical" / "src" / "cadical", "HEAD", "engine/cadical", "CaDiCaL")
+        add_git(eng / "mimalloc", "HEAD", "engine/mimalloc", "mimalloc")
         ver, sha = GMP
         url = f"https://ftp.gnu.org/gnu/gmp/gmp-{ver}.tar.xz"
         data = fetch(url)

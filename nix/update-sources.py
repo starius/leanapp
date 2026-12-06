@@ -4,10 +4,10 @@
 From content/games.json and the lake-manifest.json of each game (at its pinned commit) it
 lists the games, every Lake package of their manifests (one entry per repository and
 revision) and, per game, the packages of its workspace. It also pins Lean (source and the
-release toolchains), libuv, OpenSSL, CaDiCaL (the tag Lean's CMakeLists.txt names), GMP, the
-lean4game client, and for the offline documentation (docgen/) doc-gen4 at the tag of the Lean
-version with the packages of its manifest, and MathJax's npm package. Needs network access
-and `nix`.
+release toolchains), libuv, OpenSSL, CaDiCaL and mimalloc (at the tags Lean's CMakeLists.txt
+names), GMP, the lean4game client, and for the offline documentation (docgen/) doc-gen4 at the
+tag of the Lean version with the packages of its manifest, and MathJax's npm package. Needs
+network access and `nix`.
 
 Hashes that are known only from a build (the Mathlib cache, the client's npm dependencies)
 are in nix/hashes.json (see BUILDING.md).
@@ -82,6 +82,8 @@ def main():
     lean_rev = tag_rev("leanprover", "lean4", f"v{LEAN_VERSION}")
     cmake = get(f"https://raw.githubusercontent.com/leanprover/lean4/{lean_rev}/CMakeLists.txt").decode()
     cadical_tag = re.search(r"GIT_TAG\s+(rel-[0-9.]+)", cmake).group(1)
+    mimalloc_tag = re.search(r"GIT_REPOSITORY https://github\.com/microsoft/mimalloc\s.*?GIT_TAG\s+(v[0-9.]+)",
+                             cmake, re.S).group(1)
     release = json.loads(get(f"https://api.github.com/repos/leanprover/lean4/releases/tags/v{LEAN_VERSION}"))
     assets = {a["name"]: a for a in release["assets"]}
     toolchains = {}
@@ -99,6 +101,7 @@ def main():
         "libuv": github("libuv", "libuv", tag_rev("libuv", "libuv", LIBUV_TAG)) | {"tag": LIBUV_TAG},
         "openssl": github("openssl", "openssl", tag_rev("openssl", "openssl", OPENSSL_TAG)) | {"tag": OPENSSL_TAG},
         "cadical": github("arminbiere", "cadical", tag_rev("arminbiere", "cadical", cadical_tag)) | {"tag": cadical_tag},
+        "mimalloc": github("microsoft", "mimalloc", tag_rev("microsoft", "mimalloc", mimalloc_tag)) | {"tag": mimalloc_tag},
         "gmp": {"version": GMP[0], "url": f"https://ftp.gnu.org/gnu/gmp/gmp-{GMP[0]}.tar.xz",
                 "hash": subprocess.run(["nix", "hash", "convert", "--hash-algo", "sha256", "--to", "sri", GMP[1]],
                                        check=True, capture_output=True, text=True).stdout.strip()},

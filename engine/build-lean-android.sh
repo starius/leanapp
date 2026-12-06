@@ -8,6 +8,10 @@
 #
 # Output: $OUT/{bin/lean, lib/*.so} ready to be copied to jniLibs/arm64-v8a.
 #
+# Lean is built with mimalloc, as the official toolchains are. Lean's CMake fetches mimalloc
+# while configuring; the script clones it first, at the tag Lean names, and points the build at
+# that checkout.
+#
 #   engine/build-lean-android.sh
 #
 # Environment:
@@ -104,6 +108,11 @@ if [ ! -f "$BUILD/cadical/libcadical.a" ]; then
     || die "cadical failed, see $BUILD/cadical.log"
 fi
 
+say "Fetching mimalloc"
+MIMALLOC_TAG="$(sed -n '/GIT_REPOSITORY https:\/\/github.com\/microsoft\/mimalloc/,/GIT_TAG/s/^ *GIT_TAG \(v[0-9.]*\).*/\1/p' "$BUILD/lean4/CMakeLists.txt")"
+[ -n "$MIMALLOC_TAG" ] || die "no mimalloc tag in Lean's CMakeLists.txt"
+[ -d "$BUILD/mimalloc" ] || git clone -q --depth 1 --branch "$MIMALLOC_TAG" https://github.com/microsoft/mimalloc "$BUILD/mimalloc"
+
 say "Writing cross-compilation shims"
 # Lake compiles generated C by invoking $LEAN_CC directly (not via leanc.sh), and
 # Lean's CMake never folds CMAKE_C_FLAGS into it, so the NDK target/sysroot must be
@@ -147,6 +156,9 @@ say "Configuring stage1"
 # directory, the same wherever the NDK is
 ln -sfn "$SYSROOT" "$BUILD/sysroot"
 [ -z "${FORCE_CONFIGURE:-}" ] || rm -rf "$BUILD/stage"
+# Lean's runtime build reads mimalloc from this path in the build directory
+mkdir -p "$BUILD/stage/mimalloc/src"
+ln -sfn "$BUILD/mimalloc" "$BUILD/stage/mimalloc/src/mimalloc"
 PKG_CONFIG_PATH="$BUILD/pkgcfg" PKG_CONFIG_LIBDIR="$BUILD/pkgcfg" \
 cmake -S "$BUILD/lean4" -B "$BUILD/stage" \
   -DSTAGE1_PREV_STAGE="$HOST_TOOLCHAIN" \
@@ -155,11 +167,11 @@ cmake -S "$BUILD/lean4" -B "$BUILD/stage" \
   -DCADICAL_INCLUDE_DIR="$CADICAL_SRC/src" \
   -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN" -DANDROID_ABI="$ABI" -DANDROID_PLATFORM="android-$API" \
   -DANDROID_STL=c++_shared \
-  -DUSE_MIMALLOC=OFF -DUSE_GMP=ON -DLLVM=OFF -DCMAKE_BUILD_TYPE=Release \
+  -DUSE_MIMALLOC=ON -DFETCHCONTENT_SOURCE_DIR_MIMALLOC="$BUILD/mimalloc" -DUSE_GMP=ON -DLLVM=OFF -DCMAKE_BUILD_TYPE=Release \
   -DGMP_INCLUDE_DIR="$BUILD/gmp-install/include" -DGMP_LIBRARIES="$BUILD/gmp-install/lib/libgmp.a" \
   -DSTAGE1_GMP_INCLUDE_DIR="$BUILD/gmp-install/include" -DSTAGE1_GMP_LIBRARIES="$BUILD/gmp-install/lib/libgmp.a" \
   -DSTAGE1_ANDROID_STL=c++_shared \
-  -DSTAGE1_USE_MIMALLOC=OFF -DSTAGE1_USE_GMP=ON \
+  -DSTAGE1_USE_MIMALLOC=ON -DSTAGE1_USE_GMP=ON \
   -DSTAGE1_LEAN_CC_EXE="$BUILD/ndk-cc.sh" \
   -DSTAGE1_OPENSSL_ROOT_DIR="$BUILD/openssl-install" \
   -DSTAGE1_OPENSSL_USE_STATIC_LIBS=ON \
@@ -178,6 +190,7 @@ say "Building stage1 (long)"
 S1="$BUILD/stage/stage1"
 [ -f "$S1/bin/lean" ] || ( cd "$S1" && make lean -j"$JOBS" >> "$BUILD/build.log" 2>&1 ) || true
 [ -f "$S1/bin/lean" ] || die "lean was not produced, see $BUILD/build.log"
+grep -q '^#define LEAN_MIMALLOC' "$S1/include/lean/config.h" || die "stage1 is not configured with mimalloc"
 
 say "Collecting output"
 OUT="$BUILD/out"
@@ -194,3 +207,6 @@ done
 echo "githash: $SRC_HASH"
 "$BIN/llvm-readelf" -d "$OUT/lib/libleanshared.so" | grep -q gmp && die "libleanshared.so links GMP dynamically"
 "$BIN/llvm-nm" -D "$OUT/lib/libleanshared.so" | grep -q " __gmp_" || echo "warning: GMP symbols not found in libleanshared.so"
+# the runtime's allocation entry point that only its mimalloc variant defines, and mimalloc
+NM="$("$BIN/llvm-nm" -D --defined-only "$OUT/lib/libleanshared.so")"
+[[ $NM == *" lean_alloc_small_object_core"* && $NM == *" mi_malloc"* ]] || die "libleanshared.so has no mimalloc"
