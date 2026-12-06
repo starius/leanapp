@@ -1247,7 +1247,7 @@ def t_worker_crash():
     while time.time() - t0 < 30 and not killed:
         workers = [p for p, _, k in lean_tree() if k == "worker"]
         if workers:
-            time.sleep(1)  # loading the imports
+            # at once: a worker loads Babylon 4's imports in less than a second
             sh(f"kill -9 {workers[0]}")
             killed = workers[0]
         time.sleep(0.2)
@@ -1564,13 +1564,15 @@ def t_docs():
            f"funext's documentation links to the tactic ({link})")
     ddt = docs_tools()
     t0 = time.time()
+    # until the target is in view: the app scrolls to it again once the page is complete (the
+    # long page reflows while it loads)
     while time.time() - t0 < 20:
         d = ddt.eval(DOC_PAGE + "('userName-funext')")
-        if d["found"]:
+        if d["found"] and d["top"] is not None and 0 <= d["top"] < d["height"]:
             break
         time.sleep(1)
     shot("70-docs-tactic")
-    print("tactic:", {k: v for k, v in d.items() if k != "text"})
+    print("tactic:", {k: v for k, v in d.items() if k != "text"}, f"after {time.time() - t0:.1f}s")
     expect(d["href"] == f"{DOCS}/tactics.html#userName-funext" and d["found"] and 0 <= d["top"] < d["height"],
            "the documentation opens in the app at the tactic, in view")
     expect("funext" in d["text"], "with the tactic's documentation")
