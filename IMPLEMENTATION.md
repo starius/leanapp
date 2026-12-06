@@ -1265,7 +1265,8 @@ only `libleanshared.so` differs), on the arm64 rig (Android 14, 8 cores, 32 GB):
   After a minute idle the workers keep 178 MB and 87 MB not file-backed (279 MB and 130 MB).
   The server's own memory not file-backed is 12 MB (26 MB). Only reserved address space
   grows: the server's virtual size is 17.4 GB (16.4 GB); the worker's stays about 25 GB. On
-  16 KB pages, Number Theory's worker is alike (187 MB not file-backed, 28,492 mappings).
+  16 KB pages, Number Theory's worker is alike (187 MB not file-backed, 28,488 mappings), and
+  Lean ends a second after the session closes.
 - **Console** (`console_probe.py`, all scenarios): `exact?` with `import Mathlib` now answers
   as stock Lean does (`exact Nat.lt_two_pow_self`, after 12 s), so all 12 Mathlib commands
   give stock Lean's messages; the 22 commands without imports give the same as before.
@@ -1287,8 +1288,8 @@ only `libleanshared.so` differs), on the arm64 rig (Android 14, 8 cores, 32 GB):
   with the system of Android 17's 16 KB arm64 emulator image (its page-size-agnostic linker
   and libc), on an arm64 Linux kernel with 16 KB pages, the engine runs (page size 16,384),
   and the engine gate passed for NNG4 and Number Theory: 1,735 checks as the app checks them
-  and 588 with a server per case, no difference (and in NNG4's rerun with the 30 s allowance,
-  no Lean process left).
+  and 588 with a server per case, no difference, no Lean process left 30 s after each game
+  (rerun with this version's APK; the first run had looked for Lean processes at once).
 - **Android 10 (API 29, the app's minimum):** the redroid image of Android 10 does not start
   on the test rig, whose arm64 CPU cannot run its 32-bit zygote. In a chroot with the system of
   Android 10's arm64 emulator image (its linker and bionic, the runtime APEX), the engine gate

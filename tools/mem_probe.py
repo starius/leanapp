@@ -8,7 +8,8 @@ One shared session (check_level.SharedSession through device_lean.py), every lev
 solution in game order, `--rounds` times; after every check it samples every liblean.so process
 on the device: VmSize, VmRSS, RssAnon, RssFile, VmHWM (/proc/PID/status), Pss and Pss_Anon
 (/proc/PID/smaps_rollup), and the number of mappings (/proc/PID/maps). Then it waits `--idle`
-seconds and samples again (memory kept after idle). GAME_DIR and LP are paths on the device,
+seconds and samples again (memory kept after idle), closes the session and reports Lean
+processes still running 30 seconds later. GAME_DIR and LP are paths on the device,
 which the host has too (install_emulate.py --dest /data/data/app.leanoffline/files/lib).
 """
 import argparse, json, os, shlex, subprocess, sys, time
@@ -82,8 +83,11 @@ def main():
         log.append({"round": "idle", "at": round(time.time() - t0, 1), "procs": sample()})
     finally:
         sess.close()
-    time.sleep(3)
-    left = adb_shell("pidof liblean.so").split()
+    # Lean ends when its input closes, not at once: as run_gates.py, allow it 30 seconds
+    closed = time.time()
+    while (left := adb_shell("pidof liblean.so").split()) and time.time() - closed < 30:
+        time.sleep(1)
+    ended_after = round(time.time() - closed, 1)
 
     def peak(key, role):
         vals = [p.get(key, 0) for e in log for p in e["procs"] if role(p, e)]
@@ -95,7 +99,7 @@ def main():
     summary = {"levels": len(levels), "rounds": a.rounds, "checks": sum(1 for e in log if e["round"] != "idle"),
                "failed": [e["level"] for e in log if e.get("completed") is not True and e["round"] != "idle"],
                "seconds_total": round(sum(e.get("s", 0) for e in log), 1),
-               "left_running": left}
+               "left_running": left, "seconds_to_end": None if left else ended_after}
     for role, f in [("worker", worker), ("server", server)]:
         summary[role] = {k: peak(k, f) for k in ["maps", "VmSize", "VmRSS", "RssAnon", "RssFile", "VmHWM", "Pss", "Pss_Anon"]}
     last = [e for e in log if e["round"] != "idle"][-1]["procs"]
