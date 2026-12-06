@@ -8,13 +8,13 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.4.3. The app has the games only for now. A Lean console, offline books and
+Version 0.4.4. The app has the games only for now. A Lean console, offline books and
 importing Lean projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
 
 Eleven games, 879 levels. The app lists them in three groups, easiest first
-([why](IMPLEMENTATION.md#the-order-of-the-games)):
+([why](IMPLEMENTATION.md#the-order-of-the-games-v044)):
 
 | Group | Game | Levels | Languages |
 |---|---|---|---|
@@ -38,7 +38,7 @@ for five, the port was still an open pull request to the game when it was pinned
 ## Using the app
 
 - Requires Android 10 or newer on a 64-bit ARM device (arm64-v8a).
-- Storage: the APK is about 940 MB. The first launch unpacks Lean, the libraries every game
+- Storage: the APK is about 950 MB. The first launch unpacks Lean, the libraries every game
   uses and each game's own levels and modules (about 1.5 GB). The first time you open a
   game, the other libraries it needs are unpacked. With every game opened, the app takes
   about 5.2 GB.

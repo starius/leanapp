@@ -1186,7 +1186,7 @@ measurements above are of the engine before.
 (M5), "try in console" links (M4), a game's own modules as a header (possible later, with the
 game's `LEAN_PATH`).
 
-## The engine with mimalloc
+## The engine with mimalloc (v0.4.4)
 
 Lean's official toolchains allocate Lean's objects with mimalloc. The engine was built with
 `USE_MIMALLOC=OFF` from M1 on, so its objects came from bionic's allocator, Scudo, which maps
@@ -1299,7 +1299,7 @@ only `libleanshared.so` differs), on the arm64 rig (Android 14, 8 cores, 32 GB):
 - **Both kinds of build host:** the engine built on an aarch64 host is byte-identical to the
   x86_64 host's (the same NAR hash; 58 minutes on 16 cores, from an empty store).
 
-## The order of the games
+## The order of the games (v0.4.4)
 
 The app listed the games in the order of the official server's landing page (`featuredGames`
 in its configuration), with Robo second. The server's maintainers set that order by hand; it
