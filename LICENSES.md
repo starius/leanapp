@@ -1,13 +1,17 @@
 # Licenses
 
 This repository, the app's own code, is under the MIT License ([LICENSE](LICENSE)). The APK
-also contains the parts below, each under its own license.
+also contains the parts below, each under its own license. The app's About page lists them with
+their authors and links (`assets/credits.json`, from `credits/components.json`,
+`content/games.json` and the client's npm packages), and opens the notices file
+(`assets/notices.txt`, `credits/make_credits.py`).
 
 Each release is published with two companion files:
 - `lean-offline-VERSION-source.tar.xz`, the source of every part at the revision that was
   built, with its license files (listed in its `SOURCES.md`), except the prebuilt Android
   libraries (AndroidX, the Kotlin standard library, zstd-jni) and the NDK's C++ runtime;
-- `lean-offline-VERSION-notices.txt`, this file followed by the license texts of every part.
+- `lean-offline-VERSION-notices.txt`, this file followed by the license texts of every part:
+  the APK's `assets/notices.txt`.
 
 [BUILDING.md](BUILDING.md) describes how to rebuild the APK from them.
 
@@ -18,6 +22,7 @@ Each release is published with two companion files:
 | npm packages bundled into the client | `assets/client` | their own, mostly MIT (in the source archive under `client/npm`) |
 | The Lean console's page | `assets/console` | MIT |
 | @leanprover/unicode-input (vscode-lean4's Unicode abbreviations and their table), bundled into the console's page | `assets/console/console.js` | Apache-2.0 (`assets/console/LICENSE-unicode-input.txt`) |
+| Robo's illustrations by Dušan Pavlić ([hhu-adam/Robo-Images](https://github.com/hhu-adam/Robo-Images)), in the lean4game client and in Robo | `assets/client` (`RoboSurprised.png`, `logo192.png`, `logo512.png`), Robo's game bundle | CC BY 4.0 |
 | Fonts of the lean4game client: JuliaMono, Noto Color Emoji (subset) | `assets/client`; JuliaMono also `assets/docs/fonts` | SIL Open Font License 1.1 |
 | Font of the lean4game client: Roboto Slab | `assets/client` | Apache-2.0 |
 | Offline Mathlib documentation: doc-gen4's scripts and styles, and the pages it generated from the declarations and docstrings of Lean, Mathlib, Batteries and their dependencies | `assets/docs` | Apache-2.0 |
@@ -25,7 +30,8 @@ Each release is published with two companion files:
 | GameServer (lean4game's Lean package) | compiled into every game's bundles | GPL-3.0 |
 | Set Theory Game (STG4) | its game bundle | GPL-3.0 |
 | Natural Number Game, Robo; Mathlib, Batteries, Aesop, Qq, ProofWidgets, Plausible, LeanSearchClient, importGraph, i18n, CSLib | bundles | Apache-2.0 |
-| A Lean Intro to Logic, Reintroduction to Proofs, Knights and Knaves, Linear Algebra Game, Number Theory Game, Introduction to Program Verification, Hilbert Geometry Game, Vector Calculus in Lean; Cli | bundles | MIT |
+| A Lean Intro to Logic, Reintroduction to Proofs, Knights and Knaves, Linear Algebra Game, Number Theory Game, Introduction to Program Verification, Hilbert Geometry Game, Vector Calculus in Lean (the app shows its cover's chart only: `cover_crop` in `content/games.json`) | bundles | MIT |
+| Translations of games made for this app (`content/i18n`, e.g. the Natural Number Game in Spanish, A Lean Intro to Logic in Russian) | the game's bundle | the license of the game they translate |
 | Lean 4 (engine and core library) | `lib/arm64-v8a/liblean*.so`, `libInit_shared.so`, bundles | Apache-2.0 |
 | libuv | `libleanshared.so` | MIT |
 | OpenSSL | `libleanshared.so` | Apache-2.0 |
@@ -34,7 +40,7 @@ Each release is published with two companion files:
 | GMP | `libleanshared.so`, linked statically | LGPL-3.0 (GMP is dual-licensed under LGPLv3 or GPLv2; used here under LGPLv3) |
 | LLVM libc++ (Android NDK) | `libc++_shared.so` | Apache-2.0 with LLVM Exceptions |
 | zstd-jni, with Zstandard | `libzstd-jni-1.5.7-6.so`, `classes.dex` | BSD-2-Clause; Zstandard BSD-3-Clause |
-| AndroidX (webkit, core, annotation, lifecycle, versionedparcelable), Kotlin standard library | `classes.dex` | Apache-2.0 |
+| AndroidX (webkit, core, annotation and annotation-experimental, lifecycle, versionedparcelable, collection, arch core), Kotlin standard library, JetBrains Java Annotations | `classes.dex` | Apache-2.0 |
 
 ## The GPL-3.0 parts and what the app changes
 
@@ -62,9 +68,20 @@ Each release is published with two companion files:
     ("```."), which Robo's texts use.
   - `prepare-levels.patch` asks the app's server to load a level's imports before the level is
     opened: a world's first level on its introduction, and the next level of a world.
-  - `tile-groups.patch` shows a heading before the first game of each group of the app's list
-    of games (`group` in the app's `/api/games`), and the headings' texts in the client's
-    languages.
+  - `tile-groups.patch` shows each group of the app's list of games (`group` in the app's
+    `/api/games`) as a panel of its own colour under its numbered title, which stays at the top
+    while the group's games scroll by, and the groups' texts in the client's languages.
+  - `zz-app-texts.patch` replaces the texts about the website (its server, its capacity, its
+    hosting, its contact) with texts about the app, adds an About page that lists the app and
+    every part of it with its authors, a link and its license (from the app's `/api/credits`;
+    the old `/impressum` address opens it), and shows on each game's page and in its Game Info
+    who made the game, a link to the original and its translators. It is named to apply after
+    the others, as it edits the client's translations.
+  - `zz-mobile-only.patch` removes the settings page: the app shows the client's mobile layout
+    (the one that works on a phone) in the light theme, with the locked inventory items, and
+    languages by their codes (the flags, whose images were loaded from the web, and
+    react-country-flag are gone). A game's cover is shown whole, in its own proportions, and
+    its short description whole (it was cut to two lines).
 
   The app serves the client from the APK and loads
   `android/app/src/main/assets/web/bridge.js` into its page (`MainActivity.kt`), which
@@ -82,7 +99,7 @@ Each release is published with two companion files:
   - their sources at the built revisions;
   - the npm packages bundled into the client;
   - this repository's scripts that build, change and package them (`content/`, `engine/`,
-    `scripts/`, `android/`, `client/`).
+    `scripts/`, `android/`, `client/`, `credits/`).
 
   This repository's MIT license is compatible with GPL-3.0.
 

@@ -101,7 +101,9 @@ class MainActivity : Activity() {
         )
         lean = server
         val games = content.games
-        router = ApiRouter({ games }, server, prefetch = { g -> content.ensureGame(g) })
+        router = ApiRouter({ games }, server, prefetch = { g -> content.ensureGame(g) }, asset = { name ->
+            try { assets.open(name).use { it.readBytes() } } catch (_: IOException) { null }
+        })
 
         if (0 != (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) || BuildConfig.WEBVIEW_DEBUG) {
             WebView.setWebContentsDebuggingEnabled(true)

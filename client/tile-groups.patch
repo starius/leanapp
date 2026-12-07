@@ -1,5 +1,5 @@
 diff --git a/client/src/LandingPage/LandingPage.tsx b/client/src/LandingPage/LandingPage.tsx
-index 090536b1..f76166a8 100644
+index 090536b..c4cbd73 100644
 --- a/client/src/LandingPage/LandingPage.tsx
 +++ b/client/src/LandingPage/LandingPage.tsx
 @@ -1,6 +1,7 @@
@@ -10,64 +10,120 @@ index 090536b1..f76166a8 100644
  import { Trans, useTranslation } from 'react-i18next'
  import { twMerge } from 'tailwind-merge'
  
-@@ -118,6 +119,21 @@ function FeatureGamesList() {
+@@ -118,6 +119,31 @@ function FeatureGamesList() {
    const { t } = useTranslation()
    const mobile = useAtomValue(mobileAtom)
    const { data: games, isPending, isError } = useAtomValue(featuredGamesAtom)
-+  /** offline app: the groups of its catalog, each headed by its title and what it expects */
-+  const groups: Record<string, { title: string; description: string }> = {
++  /** offline app: the groups of its catalog, each headed by its title and what it expects, in
++   * a panel of its colour, with its number in a circle of a stronger one */
++  const groups: Record<
++    string,
++    { title: string; description: string; panel: string; badge: string }
++  > = {
 +    start: {
 +      title: t('landing.groups.start.title'),
 +      description: t('landing.groups.start.description'),
++      panel: 'bg-emerald-50 dark:bg-emerald-950',
++      badge: 'bg-emerald-600',
 +    },
 +    foundations: {
 +      title: t('landing.groups.foundations.title'),
 +      description: t('landing.groups.foundations.description'),
++      panel: 'bg-amber-50 dark:bg-amber-950',
++      badge: 'bg-amber-600',
 +    },
 +    university: {
 +      title: t('landing.groups.university.title'),
 +      description: t('landing.groups.university.description'),
++      panel: 'bg-violet-50 dark:bg-violet-950',
++      badge: 'bg-violet-600',
 +    },
 +  }
  
    if (isPending)
      return (
-@@ -158,9 +174,30 @@ function FeatureGamesList() {
-         mobile ? 'grid-cols-1' : 'grid-cols-2',
-       )}
-     >
+@@ -150,17 +176,69 @@ function FeatureGamesList() {
+       </Section>
+     )
+   }
++  // the games of each group together, in the catalog's order (games without a group: one run)
++  const runs: { group?: string; games: typeof tiles }[] = []
++  for (const game of tiles) {
++    const last = runs.at(-1)
++    if (last && last.group === game.group) last.games.push(game)
++    else runs.push({ group: game.group, games: [game] })
++  }
++  const headed = runs.filter(run => run.group !== undefined && run.group in groups)
+   return (
+-    <Section
+-      as="div"
+-      className={twMerge(
+-        'grid max-w-6xl gap-6',
+-        mobile ? 'grid-cols-1' : 'grid-cols-2',
+-      )}
+-    >
 -      {tiles.map(game => (
 -        <GameTile key={`${game.owner}/${game.repo}`} {...game} />
 -      ))}
-+      {tiles.map((game, i) => {
-+        // a heading before the first game of each group
-+        const heading =
-+          game.group !== undefined && game.group !== tiles[i - 1]?.group
-+            ? (groups[game.group] as (typeof groups)[string] | undefined)
-+            : undefined
-+        return (
-+          <Fragment key={`${game.owner}/${game.repo}`}>
-+            {heading && (
-+              <div
-+                className={twMerge(
-+                  'col-span-full flex flex-col gap-1',
-+                  i > 0 && 'mt-6',
-+                )}
-+                data-group={game.group}
-+              >
-+                <h2 className="m-0">{heading.title}</h2>
-+                <p className="m-0">{heading.description}</p>
-+              </div>
++    <Section as="div" className="flex max-w-6xl flex-col gap-8">
++      {runs.map(run => {
++        const grid = (
++          <div
++            className={twMerge(
++              'grid gap-6 [&>article]:bg-(--bg)',
++              mobile ? 'grid-cols-1' : 'grid-cols-2',
 +            )}
-+            <GameTile {...game} />
-+          </Fragment>
++          >
++            {run.games.map(game => (
++              <GameTile key={`${game.owner}/${game.repo}`} {...game} />
++            ))}
++          </div>
++        )
++        const heading =
++          run.group !== undefined
++            ? (groups[run.group] as (typeof groups)[string] | undefined)
++            : undefined
++        if (!heading) return <Fragment key={run.games[0].repo}>{grid}</Fragment>
++        // a group is a panel of its colour; its title, numbered from the easiest group, stays
++        // at the top while its games scroll by (`overflow-clip` rounds the panel's corners
++        // without making it the title's scroll container)
++        return (
++          <div
++            key={run.group}
++            data-group={run.group}
++            className={twMerge(
++              'flex flex-col overflow-clip rounded-2xl',
++              mobile ? 'px-2 pb-4' : 'px-4 pb-6',
++              heading.panel,
++            )}
++          >
++            <div
++              className={twMerge(
++                'sticky top-0 z-1 flex items-center gap-3 py-3',
++                heading.panel,
++              )}
++            >
++              <span
++                className={twMerge(
++                  'flex size-8 shrink-0 items-center justify-center rounded-full',
++                  'font-bold text-white',
++                  heading.badge,
++                )}
++              >
++                {headed.indexOf(run) + 1}
++              </span>
++              <h2 className="m-0">{heading.title}</h2>
++            </div>
++            <p className="m-0 mb-4">{heading.description}</p>
++            {grid}
++          </div>
 +        )
 +      })}
      </Section>
    )
  }
 diff --git a/client/src/api.ts b/client/src/api.ts
-index 099af323..2e0ee3c5 100644
+index 099af32..2e0ee3c 100644
 --- a/client/src/api.ts
 +++ b/client/src/api.ts
 @@ -122,6 +122,8 @@ export interface ApiGameInfo {
@@ -80,10 +136,10 @@ index 099af323..2e0ee3c5 100644
  
  /** The `tile` of a game's `game.json`, shown on the landing page */
 diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
-index 1edf9457..041b7a44 100644
+index 6462f86..8e9c50d 100644
 --- a/client/src/translations/de.ts
 +++ b/client/src/translations/de.ts
-@@ -252,6 +252,22 @@ export const de: DeepPartialTranslation<typeof en> = {
+@@ -253,6 +253,22 @@ export const de: DeepPartialTranslation<typeof en> = {
        levels: 'Level',
        languages: 'Sprachen',
      },
@@ -107,10 +163,10 @@ index 1edf9457..041b7a44 100644
        title: 'Server-Auslastung',
        description:
 diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
-index 724f827d..5e3549cd 100644
+index d0b8291..0a030c0 100644
 --- a/client/src/translations/en.ts
 +++ b/client/src/translations/en.ts
-@@ -248,6 +248,22 @@ export const en = {
+@@ -249,6 +249,22 @@ export const en = {
        levels: 'Levels',
        languages: 'Languages',
      },
@@ -134,10 +190,10 @@ index 724f827d..5e3549cd 100644
        title: 'Server capacity',
        description:
 diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
-index 06ad275b..52797e9d 100644
+index 128db4c..183c834 100644
 --- a/client/src/translations/es.ts
 +++ b/client/src/translations/es.ts
-@@ -209,6 +209,22 @@ export const es: DeepPartialTranslation<typeof en> = {
+@@ -210,6 +210,22 @@ export const es: DeepPartialTranslation<typeof en> = {
        levels: 'Niveles',
        languages: 'Idiomas',
      },
@@ -161,10 +217,10 @@ index 06ad275b..52797e9d 100644
        title: 'Capacidad del servidor',
        description:
 diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
-index 5c0b615f..66993d94 100644
+index 26c47a3..4fbb0df 100644
 --- a/client/src/translations/fr.ts
 +++ b/client/src/translations/fr.ts
-@@ -211,6 +211,23 @@ export const fr: DeepPartialTranslation<typeof en> = {
+@@ -212,6 +212,23 @@ export const fr: DeepPartialTranslation<typeof en> = {
        levels: 'Niveaux',
        languages: 'Langues',
      },
@@ -189,10 +245,10 @@ index 5c0b615f..66993d94 100644
        title: 'Capacité du serveur',
        description:
 diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
-index e13f0f15..100cb4cd 100644
+index 98d81d1..ca75cff 100644
 --- a/client/src/translations/it.ts
 +++ b/client/src/translations/it.ts
-@@ -209,6 +209,23 @@ export const it: DeepPartialTranslation<typeof en> = {
+@@ -210,6 +210,23 @@ export const it: DeepPartialTranslation<typeof en> = {
        levels: 'Livelli',
        languages: 'Lingue',
      },
@@ -217,10 +273,10 @@ index e13f0f15..100cb4cd 100644
        title: 'Capacità del Server',
        description:
 diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
-index f75c0a1f..d881feaf 100644
+index aaefc66..f6c9340 100644
 --- a/client/src/translations/ko.ts
 +++ b/client/src/translations/ko.ts
-@@ -208,6 +208,21 @@ export const ko: DeepPartialTranslation<typeof en> = {
+@@ -209,6 +209,21 @@ export const ko: DeepPartialTranslation<typeof en> = {
        levels: '단계',
        languages: '언어',
      },
@@ -243,10 +299,10 @@ index f75c0a1f..d881feaf 100644
        title: '서버 이용량',
        description:
 diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
-index 58dd1abc..cee2d6ae 100644
+index efeb6cb..8ac80b9 100644
 --- a/client/src/translations/pt-BR.ts
 +++ b/client/src/translations/pt-BR.ts
-@@ -211,6 +211,22 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+@@ -212,6 +212,22 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
        levels: 'Níveis',
        languages: 'Idiomas',
      },
@@ -270,10 +326,10 @@ index 58dd1abc..cee2d6ae 100644
        title: 'Capacidade do servidor',
        description:
 diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
-index 1458f7b7..b0f477b6 100644
+index c0c22c3..c415724 100644
 --- a/client/src/translations/ru.ts
 +++ b/client/src/translations/ru.ts
-@@ -210,6 +210,21 @@ export const ru: DeepPartialTranslation<typeof en> = {
+@@ -211,6 +211,21 @@ export const ru: DeepPartialTranslation<typeof en> = {
        levels: 'Уровни',
        languages: 'Языки',
      },
@@ -296,10 +352,10 @@ index 1458f7b7..b0f477b6 100644
        title: 'Мощность сервера',
        description:
 diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
-index 6300b871..dbc522b2 100644
+index e6f04f8..7ee6465 100644
 --- a/client/src/translations/uk.ts
 +++ b/client/src/translations/uk.ts
-@@ -209,6 +209,22 @@ export const uk: DeepPartialTranslation<typeof en> = {
+@@ -210,6 +210,22 @@ export const uk: DeepPartialTranslation<typeof en> = {
        levels: 'Рівні',
        languages: 'Мови',
      },
@@ -310,7 +366,7 @@ index 6300b871..dbc522b2 100644
 +          'Не потрібно знати ні Lean, ні університетську математику.',
 +      },
 +      foundations: {
-+        title: 'Доведення та основи математики',
++        title: 'Доведення та засади математики',
 +        description:
 +          'Знання Lean і далі не потрібне; більше математики або абстрактніші теми.',
 +      },
@@ -323,10 +379,10 @@ index 6300b871..dbc522b2 100644
        title: 'Потужність сервера',
        description:
 diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
-index 19e214a1..8a3a2894 100644
+index 4e2aead..9aad2a8 100644
 --- a/client/src/translations/zh.ts
 +++ b/client/src/translations/zh.ts
-@@ -208,6 +208,20 @@ export const zh: DeepPartialTranslation<typeof en> = {
+@@ -209,6 +209,20 @@ export const zh: DeepPartialTranslation<typeof en> = {
        levels: '关卡',
        languages: '语言',
      },
@@ -348,7 +404,7 @@ index 19e214a1..8a3a2894 100644
        title: '服务器容量',
        description:
 diff --git a/server/src/api.ts b/server/src/api.ts
-index 099af323..2e0ee3c5 100644
+index 099af32..2e0ee3c 100644
 --- a/server/src/api.ts
 +++ b/server/src/api.ts
 @@ -122,6 +122,8 @@ export interface ApiGameInfo {

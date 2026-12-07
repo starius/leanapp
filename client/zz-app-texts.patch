@@ -1,0 +1,2174 @@
+diff --git a/client/src/App.tsx b/client/src/App.tsx
+index c2bd1ea..b21b395 100644
+--- a/client/src/App.tsx
++++ b/client/src/App.tsx
+@@ -11,7 +11,7 @@ import { ImportPage } from './import/ImportPage'
+ import { LandingPage } from './LandingPage/LandingPage'
+ import { AppBar } from './Navigation/AppBar'
+ import { GameRoute } from './pages/GameRoute'
+-import { ImpressumPage } from './pages/ImpressumPage'
++import { AboutPage } from './pages/AboutPage'
+ import { LevelPage } from './pages/LevelPage'
+ import { PreferencesPage } from './pages/PreferencesPage'
+ import { PrivacyPage } from './pages/PrivacyPage'
+@@ -42,8 +42,10 @@ function Page() {
+   switch (route.page) {
+     case 'landing':
+       return <LandingPage />
++    // the offline app has no impressum (that was the server's); old links open About
+     case 'impressum':
+-      return <ImpressumPage />
++    case 'about':
++      return <AboutPage />
+     case 'privacy':
+       return <PrivacyPage />
+     case 'preferences':
+diff --git a/client/src/Chat/Chat.tsx b/client/src/Chat/Chat.tsx
+index 8aaf4d1..b252bf8 100644
+--- a/client/src/Chat/Chat.tsx
++++ b/client/src/Chat/Chat.tsx
+@@ -7,6 +7,7 @@ import { twMerge } from 'tailwind-merge'
+ 
+ import type { ApiHint } from '../api'
+ import { Button, LinkButton } from '../components/Button'
++import { GameCredits } from '../components/GameCredits'
+ import { Markdown } from '../components/Markdown'
+ import { gameCompletedAtom } from '../GamePage/world-tree-atoms'
+ import {
+@@ -332,6 +333,8 @@ export function GameChat() {
+       {gameCompleted && (
+         <IntroMessages text={gameInfo?.conclusion} variant="conclusion" />
+       )}
++      {/* the offline app: who made the game, and where the original is */}
++      <GameCredits />
+     </Chat>
+   )
+ }
+diff --git a/client/src/ErrorPage/ErrorMessage.tsx b/client/src/ErrorPage/ErrorMessage.tsx
+index 25f8353..dd5cece 100644
+--- a/client/src/ErrorPage/ErrorMessage.tsx
++++ b/client/src/ErrorPage/ErrorMessage.tsx
+@@ -43,10 +43,13 @@ export function ErrorMessage({ children }: { children: ReactNode }) {
+ }
+ 
+ /** Link to the issues of the lean4game repo, the text is passed by `<Trans>` */
++/** The offline app's repository: problems in the app are reported there */
++export const APP_REPO = 'https://github.com/starius/leanapp'
++
+ export function IssueLink({ children }: { children?: ReactNode }) {
+   return (
+     <a
+-      href="https://github.com/leanprover-community/lean4game/issues"
++      href={`${APP_REPO}/issues`}
+       target="_blank"
+       rel="noreferrer"
+     >
+diff --git a/client/src/LandingPage/LandingPage.tsx b/client/src/LandingPage/LandingPage.tsx
+index c4cbd73..3b5b53f 100644
+--- a/client/src/LandingPage/LandingPage.tsx
++++ b/client/src/LandingPage/LandingPage.tsx
+@@ -5,12 +5,13 @@ import { Fragment } from 'react'
+ import { Trans, useTranslation } from 'react-i18next'
+ import { twMerge } from 'tailwind-merge'
+ 
++import { Link } from '../components/Link'
++import { APP_REPO } from '../ErrorPage/ErrorMessage'
+ import { mobileAtom } from '../state/preferences-atoms'
+ import { Announcements } from './Announcements'
+ import { GameTile } from './GameTile'
+ import { featuredGamesAtom } from './landing-atoms'
+ import { Section } from './Section'
+-import { ServerCapacity } from './ServerCapacity'
+ 
+ export function LandingPage() {
+   const { t } = useTranslation()
+@@ -52,46 +53,27 @@ export function LandingPage() {
+       <div className="flex-col text-left [&>section:nth-of-type(odd)]:bg-(--section-bg)">
+         <Announcements />
+         <FeatureGamesList />
+-        <ServerCapacity />
+-        <Section title={t('landing.development.title')}>
++        {/* the offline app: what it is and where to report problems, instead of the server's
++            capacity, its development notes and how to add games to it */}
++        <Section title={t('landing.about.title')}>
+           <p>
+             <Trans
+-              i18nKey="landing.development.description"
++              i18nKey="landing.about.description"
+               components={{
+-                issueLink: (
+-                  <a
+-                    href="https://github.com/leanprover-community/lean4game/issues"
+-                    target="_blank"
+-                    rel="noreferrer"
+-                  />
+-                ),
+-              }}
+-            />
+-          </p>
+-        </Section>
+-        <Section title={t('landing.newGames.title')}>
+-          <p>
+-            <Trans
+-              i18nKey="landing.newGames.template"
+-              components={{
+-                skeletonLink: (
++                gameServerLink: (
+                   <a
+-                    href="https://github.com/hhu-adam/GameSkeleton"
++                    href="https://github.com/leanprover-community/lean4game"
+                     target="_blank"
+                     rel="noreferrer"
+                   />
+                 ),
+-                docsLink: (
+-                  <a
+-                    href="https://github.com/leanprover-community/lean4game/"
+-                    target="_blank"
+-                    rel="noreferrer"
+-                  />
++                aboutLink: <Link href="/about" />,
++                issueLink: (
++                  <a href={`${APP_REPO}/issues`} target="_blank" rel="noreferrer" />
+                 ),
+               }}
+             />
+           </p>
+-          <p>{t('landing.newGames.featured')}</p>
+         </Section>
+         <Section title={t('landing.funding.title')}>
+           <p>
+diff --git a/client/src/LandingPage/ServerCapacity.tsx b/client/src/LandingPage/ServerCapacity.tsx
+deleted file mode 100644
+index 59e11e2..0000000
+--- a/client/src/LandingPage/ServerCapacity.tsx
++++ /dev/null
+@@ -1,40 +0,0 @@
+-import { useAtomValue } from 'jotai'
+-import { Trans, useTranslation } from 'react-i18next'
+-
+-import { activePlayersAtom, serverLoadAtom } from './landing-atoms'
+-import { Section } from './Section'
+-
+-const percent = (value: number) => (100 * value).toFixed(0)
+-
+-/** The current load of the server, hidden if unavailable */
+-export function ServerCapacity() {
+-  const { t } = useTranslation()
+-  const { data: load } = useAtomValue(serverLoadAtom)
+-  const { data: players } = useAtomValue(activePlayersAtom)
+-  if (!load) return null
+-  return (
+-    <Section title={t('landing.capacity.title')}>
+-      <p>{t('landing.capacity.description')}</p>
+-      <p>
+-        {players !== undefined && (
+-          <>
+-            <Trans
+-              i18nKey="landing.capacity.players"
+-              values={{ count: players }}
+-            />
+-            <br />
+-          </>
+-        )}
+-        <Trans
+-          i18nKey="landing.capacity.memory"
+-          values={{ value: percent(load.memory) }}
+-        />
+-        <br />
+-        <Trans
+-          i18nKey="landing.capacity.cpu"
+-          values={{ value: percent(load.cpu) }}
+-        />
+-      </p>
+-    </Section>
+-  )
+-}
+diff --git a/client/src/Navigation/AppBar.tsx b/client/src/Navigation/AppBar.tsx
+index 494adb9..901c3d6 100644
+--- a/client/src/Navigation/AppBar.tsx
++++ b/client/src/Navigation/AppBar.tsx
+@@ -226,11 +226,12 @@ function CommonMenuEntries({
+           window.location.assign('/console')
+         }}
+       />
++      {/* the offline app: its credits instead of the server's impressum */}
+       <NavButton
+         icon={faCircleInfo}
+-        text={t('appBar.impressum')}
+-        title={t('appBar.impressum')}
+-        href="/impressum"
++        text={t('appBar.about')}
++        title={t('appBar.about')}
++        href="/about"
+       />
+       <NavButton
+         icon={faCircleInfo}
+diff --git a/client/src/Navigation/GameInfoPopup.tsx b/client/src/Navigation/GameInfoPopup.tsx
+index 909ec24..e1a15fd 100644
+--- a/client/src/Navigation/GameInfoPopup.tsx
++++ b/client/src/Navigation/GameInfoPopup.tsx
+@@ -2,6 +2,7 @@ import { useAtomValue } from 'jotai'
+ import type { ReactNode } from 'react'
+ import { Trans, useTranslation } from 'react-i18next'
+ 
++import { GameCredits } from '../components/GameCredits'
+ import { Markdown } from '../components/Markdown'
+ import { Popup } from '../components/Popup'
+ import { IssueLink } from '../ErrorPage/ErrorMessage'
+@@ -26,7 +27,7 @@ function ExternalLink({
+   )
+ }
+ 
+-/** The sections about the server below the game's info */
++/** The sections about the app and the game engine below the game's info */
+ const SECTIONS = [
+   'progressSaving',
+   'accessibility',
+@@ -34,7 +35,7 @@ const SECTIONS = [
+   'funding',
+ ] as const
+ 
+-/** The info about the current game from its `game.json`, and about the server */
++/** The info about the current game from its `game.json`, and about the app */
+ export function GameInfoPopup({
+   open,
+   onClose,
+@@ -53,6 +54,8 @@ export function GameInfoPopup({
+   return (
+     <Popup open={open} onClose={onClose} title={t('appBar.gameInfoTitle')}>
+       <div className="[&_h2]:mt-4 [&_h2]:mb-1 [&_h2]:text-lg [&_h2]:font-bold [&_p]:my-2">
++        {/* the offline app: who made the game, and where the original is */}
++        <GameCredits />
+         {gameInfo?.info && (
+           <Markdown game={gameId?.replace(/^g\//, '')}>
+             {gameT(gameInfo.info)}
+diff --git a/client/src/api.ts b/client/src/api.ts
+index 2e0ee3c..fd515b7 100644
+--- a/client/src/api.ts
++++ b/client/src/api.ts
+@@ -148,8 +148,42 @@ export interface ApiGameSettings {
+   printGoalText?: boolean
+ }
+ 
++/** The offline app: who made a game (content/games.json), with its translators */
++export interface ApiGameCredits {
++  title: string
++  /** the original game's repository */
++  url: string
++  license: string
++  authors: string[]
++  /**
++   * by language: its translators, and the app's machine translation and who reviewed it (`gaps`:
++   * of the texts the game's own translation lacks)
++   */
++  translations?: Record<
++    string,
++    { names?: string[]; app?: { reviewer: string; gaps?: boolean } }
++  >
++}
++
++/** The offline app's credits, see `/api/credits` and the About page */
++export interface ApiCredits {
++  games: (ApiGameCredits & { id: string })[]
++  groups: {
++    id: string
++    entries: {
++      name: string
++      url: string
++      license: string
++      authors: string
++      version?: string
++    }[]
++  }[]
++}
++
+ /** A game's `game.json`, see `/api/data/:owner/:game/game` */
+ export interface ApiGameData {
++  /** offline app: who made the game */
++  credits?: ApiGameCredits
+   title: null | string
+   introduction: null | string
+   info: null | string
+diff --git a/client/src/components/GameCredits.tsx b/client/src/components/GameCredits.tsx
+new file mode 100644
+index 0000000..cd94bdf
+--- /dev/null
++++ b/client/src/components/GameCredits.tsx
+@@ -0,0 +1,101 @@
++import type { TFunction } from 'i18next'
++import { useAtomValue } from 'jotai'
++import { useTranslation } from 'react-i18next'
++
++import type { ApiGameCredits } from '../api'
++import config from '../config.json'
++import { gameIdAtom } from '../state/location-atoms'
++import { gameInfoAtom } from '../state/query-atoms'
++import { useGameTranslation } from '../utils/translation'
++
++/** The name of a language of the interface, e.g. "Deutsch" for `de` */
++export function languageName(iso: string) {
++  return config.languages.find(l => l.iso === iso)?.name ?? iso
++}
++
++type Translators = NonNullable<ApiGameCredits['translations']>[string]
++
++/** Who translated a game into a language: its translators, then the app's machine translation */
++function translatorNames(tr: Translators, t: TFunction) {
++  return [
++    ...(tr.names ?? []),
++    ...(tr.app
++      ? [
++          t(tr.app.gaps ? 'credits.appGaps' : 'credits.appTranslation', {
++            reviewer: tr.app.reviewer,
++          }),
++        ]
++      : []),
++  ].join(', ')
++}
++
++/** The translators of a game into `lng`, as a text */
++export function translatorsText(
++  credits: ApiGameCredits,
++  lng: string,
++  t: TFunction,
++) {
++  const tr = credits.translations?.[lng]
++  const names = tr && translatorNames(tr, t)
++  return names
++    ? t('credits.translation', { language: languageName(lng), names })
++    : undefined
++}
++
++/**
++ * The translators of a game into all its languages, as lines: the languages with the same
++ * translators share a line (e.g. all the languages of the app's own translation)
++ */
++export function translationLines(credits: ApiGameCredits, t: TFunction) {
++  const languages = new Map<string, string[]>()
++  for (const [lng, tr] of Object.entries(credits.translations ?? {})) {
++    const names = translatorNames(tr, t)
++    if (names) languages.set(names, [...(languages.get(names) ?? []), languageName(lng)])
++  }
++  return [...languages].map(([names, lngs]) =>
++    t('credits.translation', { language: lngs.join(', '), names }),
++  )
++}
++
++/** A link's text: the URL without its scheme */
++export function shortUrl(url: string) {
++  return url.replace(/^https?:\/\//, '')
++}
++
++/**
++ * The offline app: who made the current game and where the original is, below its
++ * introduction and in its Game Info
++ */
++export function GameCredits() {
++  const { t, i18n } = useTranslation()
++  const gameId = useAtomValue(gameIdAtom)
++  const { data: gameInfo } = useAtomValue(gameInfoAtom)
++  const { t: gameT } = useGameTranslation(
++    gameId ?? '',
++    gameInfo?.settings?.allowEmptyTranslations,
++  )
++  const credits = gameInfo?.credits
++  if (!credits) return null
++  // the title in the player's language, as in the app bar
++  const title = gameInfo.title ? gameT(gameInfo.title) : credits.title
++  const lng = i18n.resolvedLanguage ?? i18n.language
++  const translators = translatorsText(credits, lng, t)
++  return (
++    <div className="my-2.5 px-2.5 text-sm text-(--text) [&_p]:my-1">
++      <p>
++        <strong>{title}</strong>
++        {credits.authors.length > 0 && (
++          <> · {t('credits.by', { authors: credits.authors.join(', ') })}</>
++        )}
++      </p>
++      <p>
++        {t('credits.original')}:{' '}
++        <a href={credits.url} target="_blank" rel="noreferrer">
++          {shortUrl(credits.url)}
++        </a>{' '}
++        · {t('credits.license', { license: credits.license })}
++      </p>
++      {translators && <p>{translators}</p>}
++    </div>
++  )
++}
+diff --git a/client/src/pages/AboutPage.tsx b/client/src/pages/AboutPage.tsx
+new file mode 100644
+index 0000000..be82685
+--- /dev/null
++++ b/client/src/pages/AboutPage.tsx
+@@ -0,0 +1,101 @@
++import { useAtomValue } from 'jotai'
++import { atomWithQuery } from 'jotai-tanstack-query'
++import { Trans, useTranslation } from 'react-i18next'
++
++import type { ApiCredits } from '../api'
++import { shortUrl, translationLines } from '../components/GameCredits'
++import { APP_REPO } from '../ErrorPage/ErrorMessage'
++import { fetchJson } from '../utils/fetch'
++import { useGameTranslation } from '../utils/translation'
++
++/** The credits of the app's parts, from the app */
++const creditsAtom = atomWithQuery<ApiCredits>(() => ({
++  queryKey: ['credits'],
++  queryFn: () => fetchJson<ApiCredits>('/api/credits'),
++  staleTime: Infinity,
++}))
++
++/** The offline app's About page: every part of the app with its authors, link and license */
++export function AboutPage() {
++  const { t } = useTranslation()
++  const { data } = useAtomValue(creditsAtom)
++  return (
++    <div className="mx-auto flex-col w-full max-w-3xl gap-2 p-8 text-left [&_h3]:mt-6 [&_li]:my-2">
++      <h2>{t('about.title')}</h2>
++      <p>
++        <Trans
++          i18nKey="about.intro"
++          components={{
++            appLink: <a href={APP_REPO} target="_blank" rel="noreferrer" />,
++            // the license texts are a file of the app, not a page of the client
++            noticesLink: <a href="/api/notices" />,
++          }}
++        />
++      </p>
++      {data && (
++        <>
++          {/* the app itself first, then the games and the other parts */}
++          {data.groups
++            .filter(group => group.id === 'app')
++            .map(group => (
++              <CreditsGroup key={group.id} {...group} />
++            ))}
++          <h3>{t('about.groups.games')}</h3>
++          <ul>
++            {data.games.map(g => (
++              <li key={g.id}>
++                <a href={g.url} target="_blank" rel="noreferrer">
++                  <GameTitle id={g.id} title={g.title} />
++                </a>
++                {g.authors.length > 0 && <> · {t('credits.by', { authors: g.authors.join(', ') })}</>}
++                {' · '}
++                {g.license}
++                {translationLines(g, t).map(line => (
++                  <div key={line} className="text-sm">
++                    {line}
++                  </div>
++                ))}
++              </li>
++            ))}
++          </ul>
++          {data.groups
++            .filter(group => group.id !== 'app')
++            .map(group => (
++              <CreditsGroup key={group.id} {...group} />
++            ))}
++        </>
++      )}
++    </div>
++  )
++}
++
++/**
++ * A game's title in the player's language, as its tile shows it: through the game's
++ * translation, as some games' titles are keys (Robo's "[Game] Title")
++ */
++function GameTitle({ id, title }: { id: string; title: string }) {
++  const { t: gameT } = useGameTranslation(`g/${id}`)
++  return <>{gameT(title)}</>
++}
++
++/** A group of the app's parts: its title, then each part with its version, authors and license */
++function CreditsGroup(group: ApiCredits['groups'][number]) {
++  const { t } = useTranslation()
++  return (
++    <section>
++      <h3>{t(`about.groups.${group.id}` as 'about.groups.games')}</h3>
++      <ul>
++        {group.entries.map(e => (
++          <li key={e.name + (e.version ?? '')}>
++            <a href={e.url} target="_blank" rel="noreferrer" title={shortUrl(e.url)}>
++              {e.name}
++            </a>
++            {e.version && <> {e.version}</>}
++            {e.authors && <> · {e.authors}</>}
++            {e.license && <> · {e.license}</>}
++          </li>
++        ))}
++      </ul>
++    </section>
++  )
++}
+diff --git a/client/src/pages/PrivacyPage.tsx b/client/src/pages/PrivacyPage.tsx
+index f517550..27f03a0 100644
+--- a/client/src/pages/PrivacyPage.tsx
++++ b/client/src/pages/PrivacyPage.tsx
+@@ -1,29 +1,14 @@
+-import { useAtomValue } from 'jotai'
+ import { useTranslation } from 'react-i18next'
+ 
+-import { ContactInfo, LegalPage } from '../components/LegalPage'
+-import { configAtom, localise } from '../state/config'
+-
++/** The offline app's privacy policy: nothing leaves the device */
+ export function PrivacyPage() {
+-  return <LegalPage Content={PrivacyPolicy} />
+-}
+-
+-function PrivacyPolicy({ lng }: { lng: string }) {
+-  const { t } = useTranslation(undefined, { lng })
+-  const serverLocation = useAtomValue(configAtom).data?.privacy?.serverLocation
++  const { t } = useTranslation()
+   return (
+-    <div className="max-w-3xl">
++    <div className="mx-auto flex-col w-full max-w-3xl gap-4 p-8 text-left">
+       <h2>{t('privacy.title')}</h2>
+-      <p>{t('privacy.collectedData')}</p>
+-      <p>{t('privacy.browserStorage')}</p>
+-      {serverLocation && (
+-        <p>
+-          {t('privacy.serverLocation', {
+-            location: localise(serverLocation, lng),
+-          })}
+-        </p>
+-      )}
+-      <ContactInfo lng={lng} />
++      <p>{t('privacy.network')}</p>
++      <p>{t('privacy.storage')}</p>
++      <p>{t('privacy.links')}</p>
+     </div>
+   )
+ }
+diff --git a/client/src/state/location-atoms.ts b/client/src/state/location-atoms.ts
+index 3495ae1..86e7c41 100644
+--- a/client/src/state/location-atoms.ts
++++ b/client/src/state/location-atoms.ts
+@@ -33,7 +33,7 @@ const pathSegmentsAtom = atom(get => {
+ })
+ 
+ /** The pages which are not part of a game */
+-const PAGES = ['impressum', 'privacy', 'preferences', 'import'] as const
++const PAGES = ['impressum', 'privacy', 'preferences', 'import', 'about'] as const
+ 
+ /**
+  * The page the URL points to. Game, world and level are lowercase, as they are
+diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
+index 8e9c50d..8fef143 100644
+--- a/client/src/translations/de.ts
++++ b/client/src/translations/de.ts
+@@ -30,11 +30,12 @@ export const de: DeepPartialTranslation<typeof en> = {
+   },
+   privacy: {
+     title: 'Datenschutzerklärung',
+-    collectedData:
+-      'Unser Server verarbeitet Metadaten (zum Beispiel IP-Adresse, Browser, Betriebssystem) sowie die Eingaben in den Editor. Diese Daten werden verwendet, um die Lean-Ausgabe zu berechnen und anzuzeigen. Die Informationen werden nur gespeichert, solange man auf unserer Webseite bleibt, und anschließend sofort gelöscht. Wir führen Log-Dateien, um die Software zu verbessern, aber die enthaltenen Daten sind anonymisiert.',
+-    browserStorage:
+-      'Wir verwenden keine Cookies, aber der Spielstand wird im Browser als „Website-Daten“ gespeichert. Der Spielstand wird nicht auf dem Server gespeichert; wird er im Browser gelöscht, kann er nicht wiederhergestellt werden.',
+-    serverLocation: 'Unser Server steht in {{location}}.',
++    network:
++      'Lean Offline funktioniert ohne Internetverbindung: Die App hat keine Berechtigung, das Netzwerk zu nutzen, und sendet nichts.',
++    storage:
++      'Sie speichert auf diesem Gerät, in ihrem eigenen Speicher: deinen Spielstand, deine Einstellungen sowie die Befehle, Antworten und den Verlauf der Lean-Konsole. Außerdem führt Android wie üblich ein Protokoll der App auf dem Gerät. Wenn du die App deinstallierst, wird alles in ihrem eigenen Speicher gelöscht.',
++    links:
++      'Links zu Webseiten, zum Beispiel zum Repository eines Spiels oder zur Online-Dokumentation, öffnen sich in deinem Browser; dort gilt die Datenschutzerklärung der jeweiligen Webseite.',
+   },
+   appBar: {
+     back: 'Zurück',
+@@ -56,6 +57,7 @@ export const de: DeepPartialTranslation<typeof en> = {
+     eraseTitle: 'Spielstand löschen',
+     impressum: 'Impressum',
+     privacy: 'Datenschutzerklärung',
++    about: 'Über die App',
+     preferences: 'Einstellungen',
+     console: 'Lean-Konsole',
+     github: 'Den Lean-Game-Server auf GitHub ansehen',
+@@ -75,8 +77,8 @@ export const de: DeepPartialTranslation<typeof en> = {
+     showLockedInventory: 'Gesperrte Inventar-Einträge anzeigen',
+     theme: 'Farbschema',
+     themes: { light: 'Hell', auto: 'Auto', dark: 'Dunkel' },
+-    browserStorage: 'Browserspeicher',
+-    savePreferences: 'Einstellungen im Browser speichern',
++    browserStorage: 'Speicher',
++    savePreferences: 'Meine Einstellungen speichern (auf diesem Gerät)',
+   },
+   import: {
+     title: 'Spiel importieren',
+@@ -189,22 +191,22 @@ export const de: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Spielstandspeicherung',
+       description:
+-        'Das Spiel speichert den Spielstand im lokalen Browserspeicher. Wird dieser gelöscht, ist der Spielstand nicht wiederherstellbar!<br/>Achtung: In üblichen Browsern bewirkt ein löschen von Cookies auch ein löschen des lokalen Browserspeichers (z.B. "local site data"). Der Spielstand sollte vorgehend heruntergeladen werden!',
++        'Die App speichert deinen Spielstand auf diesem Gerät. Wenn du die App deinstallierst oder ihre Daten löschst, ist er weg: Speichere ihn vorher mit <i>Herunterladen</i> im Menü in einer Datei und lade ihn danach mit <i>Laden</i> wieder.',
+     },
+     accessibility: {
+       title: 'Barrierefreiheit',
+       description:
+-        'Sollten Sie auf Barrieren stoßen, die Ihnen den Zugang erschweren, wenden Sie sich bitte an uns! Wir sind bestrebt, solche Barrieren nach besten Kräften zu beseitigen.',
++        'Wenn du auf Barrieren stößt, schreib uns bitte in einem <issueLink>Issue im Repository der App</issueLink>! Wir bemühen uns nach Kräften, solche Barrieren zu beseitigen.',
+     },
+     development: {
+       title: 'Entwicklung',
+       description:
+-        'Der Spieleserver wurde entwickelt von <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, unter der Leitung von <strong>Markus Zibrowius</strong>. Der Sourcecode dieses Lean-Game-Engine ist <githubLink>auf Github verfügbar</githubLink>. Bei Problemen, bitte einen <issueLink>Github-Issue</issueLink> ausfüllen oder direkt mit uns Kontakt aufnehmen.',
++        'Der Spieleserver wurde entwickelt von <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, unter der Leitung von <strong>Marcus Zibrowius</strong>. Der Sourcecode dieses Lean-Game-Engine ist <githubLink>auf Github verfügbar</githubLink>. Diese App führt die Engine auf deinem Handy aus: Wenn du auf Probleme stößt, eröffne bitte ein <issueLink>Issue im Repository der App</issueLink>.',
+     },
+     funding: {
+       title: 'Finanzierung',
+       description:
+-        'Dieser Spiele-Server wird bereitgestellt vom Zentrum für Informations- und Medientechnologie der Heinrich-Heine-Universität Düsseldorf. Die leangame-Software wurde im Rahmen des Projekts <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> entwickelt, finanziert durch das Programm <i>Freiraum 2022</i> der <i>Stiftung Innovation in der Hochschullehre</i>. Der laufende Betrieb des Servers und die Weiterentwicklung der Software werden durch Mittel des <i>AI for Math Fund</i> der Stiftung <i>Renaissance Philanthropy</i> ermöglicht.',
++        'Die leangame-Software wurde im Rahmen des Projekts <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> entwickelt, finanziert durch das Programm <i>Freiraum 2022</i> der <i>Stiftung Innovation in der Hochschullehre</i>. Die laufende Wartung und Weiterentwicklung der Software werden durch Mittel des <i>AI for Math Fund</i> der Stiftung <i>Renaissance Philanthropy</i> ermöglicht.',
+     },
+   },
+   progress: {
+@@ -236,7 +238,7 @@ export const de: DeepPartialTranslation<typeof en> = {
+     help: '<p>Die Spielregeln bestimmen, ob es erlaubt ist, Levels zu überspringen und ob das Spiel überprüft, welche Taktiken und Sätze freigeschaltet sind und nur diese im Beweis akzeptiert.</p><p>Bemerkung: "Freigeschaltete" Taktiken (und Sätze) werden durch zwei Faktoren bestimmt: Die Menge der Taktiken, die minimal notwendig sind, um den Level zu lösen, und dazu die Menge aller Taktiken, die in einem anderen Level freigeschaltet wurden. Das bedeutet, wenn <code>simp</code> in einem Level freigeschaltet wird, kann diese Taktik danach in jeglichen Levels verwendet werden.</p>',
+   },
+   landing: {
+-    title: 'Lean-Lern-Spiel-Server',
++    title: 'Lean Offline',
+     subtitle:
+       'Eine Sammlung von Lernspielen für den Beweisassistenten <leanLink>Lean</leanLink> <i>(Lean 4)</i> und dessen mathematische Bibliothek <mathlibLink>mathlib</mathlibLink>',
+     games: {
+@@ -269,30 +271,42 @@ export const de: DeepPartialTranslation<typeof en> = {
+           'Themen aus Universitätskursen in Mathematik oder Informatik.',
+       },
+     },
+-    capacity: {
+-      title: 'Server-Auslastung',
++    about: {
++      title: 'Über diese App',
+       description:
+-        'Dieser Server läuft auf universitärer Infrastruktur mit begrenzten Kapazitäten. Wir schätzen, dass unsere Konfiguration etwa 50 gleichzeitige Spiele mit hoher Leistung und bis zu 180 gleichzeitige Spiele mit geringerer Leistung unterstützt.',
+-      players: 'Aktive Spieler:innen: <strong>{{count}}</strong>',
+-      memory: 'RAM: <strong>{{value}} %</strong> belegt.',
+-      cpu: 'CPU: <strong>{{value}} %</strong> ausgelastet.',
+-    },
+-    development: {
+-      title: 'Entwicklungsstand',
+-      description:
+-        'Der Spieleserver und alle Spiele befinden sich in fortlaufender Entwicklung. Wir bitten darum, Fehler und Ungereimtheiten als <issueLink>GitHub Issue</issueLink> zu melden.',
+-    },
+-    newGames: {
+-      title: 'Neue Spiele hinzufügen',
+-      template:
+-        'Für alle, die selbst ein Spiel entwickeln möchten, gibt es das <skeletonLink>GameSkeleton GitHub Repo</skeletonLink> als Vorlage und die Anleitung <docsLink>How to Create a Game</docsLink>, die auch erklärt, wie ein Spiel auf den Server geladen und gespielt werden kann. Fragen dazu beantworten wir gern.',
+-      featured:
+-        'Auf dieser Seite ist nur eine kuratierte Auswahl an Spielen sichtbar. Wir erweitern diese Auswahl auf Anfrage sehr gerne.',
++        'Lean Offline führt Lean und diese Spiele auf deinem Handy aus, ohne Internetverbindung. Die App beruht auf dem <gameServerLink>Lean Game Server</gameServerLink> (lean4game) und auf den Spielen und Bibliotheken ihrer Autorinnen und Autoren, die auf der Seite jedes Spiels und auf der Seite <aboutLink>Über die App</aboutLink> genannt werden. Wenn in der App etwas nicht funktioniert, eröffne bitte ein <issueLink>Issue im Repository der App</issueLink>; für die Texte oder Level eines Spiels im Repository des Spiels.',
+     },
+     funding: {
+       title: 'Finanzierung',
+       description:
+-        'Dieser Spiele-Server wird von der Heinrich-Heine-Universität Düsseldorf bereitgestellt. Die leangame-Software wurde im Rahmen des Projekts <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> entwickelt, finanziert durch das Programm <i>Freiraum 2022</i> der <i>Stiftung Innovation in der Hochschullehre</i>. Der laufende Betrieb des Servers und die Weiterentwicklung der Software werden durch Mittel des <i>AI for Math Fund</i> der Stiftung <i>Renaissance Philanthropy</i> ermöglicht.',
++        'Die leangame-Software wurde im Rahmen des Projekts <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> entwickelt, finanziert durch das Programm <i>Freiraum 2022</i> der <i>Stiftung Innovation in der Hochschullehre</i>. Die laufende Wartung und Weiterentwicklung der Software werden durch Mittel des <i>AI for Math Fund</i> der Stiftung <i>Renaissance Philanthropy</i> ermöglicht.',
+     },
+   },
++  about: {
++    title: 'Über Lean Offline',
++    intro:
++      'Lean Offline führt den Beweisassistenten Lean und Lernspiele dafür auf deinem Handy aus, ohne Internetverbindung. Die App ist freie Software unter der MIT-Lizenz; ihr <appLink>Quellcode</appLink> liegt auf GitHub. Sie beruht auf der Arbeit der unten genannten Menschen und Projekte: vielen Dank! Jeder Teil steht unter seiner eigenen Lizenz; die <noticesLink>Lizenztexte</noticesLink> sind in der App enthalten.',
++    groups: {
++      app: 'Diese App',
++      games: 'Spiele',
++      lean: 'Lean und seine Bibliotheken',
++      gameEngine: 'Die Spiel-Engine',
++      docs: 'Offline-Dokumentation',
++      console: 'Lean-Konsole',
++      fonts: 'Schriftarten',
++      engine: 'Native Bibliotheken',
++      android: 'Android-Bibliotheken',
++      npm: 'Pakete des Web-Clients',
++    },
++  },
++  credits: {
++    title: 'Mitwirkende',
++    by: 'von {{authors}}',
++    original: 'Originalspiel',
++    license: 'Lizenz: {{license}}',
++    translation: 'Übersetzung ({{language}}): {{names}}',
++    appTranslation: 'maschinelle Übersetzung von Claude und Codex, geprüft von {{reviewer}}',
++    appGaps:
++      'fehlende Texte: maschinelle Übersetzung von Claude und Codex, geprüft von {{reviewer}}',
++  },
+ } as const
+diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
+index 0a030c0..7409244 100644
+--- a/client/src/translations/en.ts
++++ b/client/src/translations/en.ts
+@@ -27,11 +27,12 @@ export const en = {
+   },
+   privacy: {
+     title: 'Privacy Policy',
+-    collectedData:
+-      'Our server collects metadata (such as IP address, browser, operating system) and the data that the user enters into the editor. The data is used to compute the Lean output and display it to the user. The information will be stored as long as the user stays on our website and will be deleted immediately afterwards. We keep logs to improve our software, but the contained data is anonymized.',
+-    browserStorage:
+-      'We do not use cookies, but your game progress is stored in the browser as site data. Your game progress is not saved on the server; if you delete your browser storage, it is completely gone.',
+-    serverLocation: 'Our server is located in {{location}}.',
++    network:
++      'Lean Offline works without an internet connection: the app has no permission to use the network and sends nothing anywhere.',
++    storage:
++      'It keeps on this device, in its own storage: your progress in the games, your settings, and the commands, answers and history of the Lean console. Android also keeps its usual log of the app on the device. Uninstalling the app deletes everything in its own storage.',
++    links:
++      "Links to websites, for example to a game's repository or to the online documentation, open in your browser; the website's own privacy policy applies there.",
+   },
+   appBar: {
+     backToLanding: 'Back to games selection',
+@@ -53,6 +54,7 @@ export const en = {
+     eraseTitle: 'Clear progress',
+     impressum: 'Impressum',
+     privacy: 'Privacy Policy',
++    about: 'About',
+     preferences: 'Preferences',
+     console: 'Lean console',
+     github: 'View the Lean Game Server on GitHub',
+@@ -72,8 +74,8 @@ export const en = {
+     showLockedInventory: 'Show locked inventory items',
+     theme: 'Theme',
+     themes: { light: 'Light', auto: 'Auto', dark: 'Dark' },
+-    browserStorage: 'Browser Storage',
+-    savePreferences: 'Save my settings (in the browser storage)',
++    browserStorage: 'Storage',
++    savePreferences: 'Save my settings (on this device)',
+   },
+   import: {
+     title: 'Import a game',
+@@ -185,22 +187,22 @@ export const en = {
+     progressSaving: {
+       title: 'Progress saving',
+       description:
+-        'The game stores your progress in your local browser storage. If you delete it, your progress will be lost!<br/>Warning: In most browsers, deleting cookies will also clear the local storage (or "local site data"). Make sure to download your game progress first!',
++        'The app keeps your progress on this device. Uninstalling the app or clearing its data deletes it: first save it to a file with <i>Download</i> in the menu, and load it again with <i>Upload</i>.',
+     },
+     accessibility: {
+       title: 'Accessibility',
+       description:
+-        'If you experience any accessibilty barriers, please get in contact with us! We are dedicated to address such barriers to the best of our abilities.',
++        "If you experience any accessibility barriers, please tell us in an <issueLink>issue at the app's repository</issueLink>! We are dedicated to address such barriers to the best of our abilities.",
+     },
+     development: {
+       title: 'Development',
+       description:
+-        'The game engine has been created by <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, under the lead of <strong>Markus Zibrowius</strong>. The source code of this Lean game engine is <githubLink>available on Github</githubLink>. If you experience any problems, please file an <issueLink>Issue on Github</issueLink> or get directly in contact.',
++        "The game engine has been created by <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, under the lead of <strong>Marcus Zibrowius</strong>. The source code of this Lean game engine is <githubLink>available on Github</githubLink>. This app runs it on your phone: if you experience any problems, please file an <issueLink>issue at the app's repository</issueLink>.",
+     },
+     funding: {
+       title: 'Funding',
+       description:
+-        'This server is hosted at Heinrich Heine University Düsseldorf. The leangame software was developed as part of the project <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, funded by the programme <i>Freiraum 2022</i> of the <i>Stiftung Innovation in der Hochschullehre</i>. Ongoing maintenance and development are generously supported by <i>Renaissance Philanthropy</i> through the <i>AI for Math Fund</i>.',
++        'The leangame software was developed as part of the project <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, funded by the programme <i>Freiraum 2022</i> of the <i>Stiftung Innovation in der Hochschullehre</i>. Ongoing maintenance and development are generously supported by <i>Renaissance Philanthropy</i> through the <i>AI for Math Fund</i>.',
+     },
+   },
+   progress: {
+@@ -232,7 +234,7 @@ export const en = {
+     help: '<p>Game rules determine if it is allowed to skip levels and if the games runs checks to only allow unlocked tactics and theorems in proofs.</p><p>Note: "Unlocked" tactics (or theorems) are determined by two things: The set of minimal tactics needed to solve a level, plus any tactics you unlocked in another level. That means if you unlock <code>simp</code> in a level, you can use it henceforth in any level.</p>',
+   },
+   landing: {
+-    title: 'Lean Game Server',
++    title: 'Lean Offline',
+     subtitle:
+       'A repository of learning games for the proof assistant <leanLink>Lean</leanLink> <i>(Lean 4)</i> and its mathematical library <mathlibLink>mathlib</mathlibLink>',
+     games: {
+@@ -265,30 +267,41 @@ export const en = {
+           'Topics from university courses in mathematics or computer science.',
+       },
+     },
+-    capacity: {
+-      title: 'Server capacity',
++    about: {
++      title: 'About this app',
+       description:
+-        'As this server runs Lean on our university machines, it has a limited capacity. We estimate that our setup will support around 50 simultaneous games at high performance, and up to 180 simultaneous games at a slower pace.',
+-      players: 'Active players: <strong>{{count}}</strong>',
+-      memory: 'RAM: <strong>{{value}} %</strong> used.',
+-      cpu: 'CPU: <strong>{{value}} %</strong> used.',
+-    },
+-    development: {
+-      title: 'Development notes',
+-      description:
+-        'Most aspects of the games and the infrastructure are still in development. Feel free to file a <issueLink>GitHub Issue</issueLink> about any problems you experience!',
+-    },
+-    newGames: {
+-      title: 'Adding new games',
+-      template:
+-        'If you are considering writing your own game, you should use the <skeletonLink>GameSkeleton GitHub Repo</skeletonLink> as a template and read <docsLink>How to Create a Game</docsLink>, which also explains how to load your game into the server and play it. We encourage you to contact us if you have any questions.',
+-      featured:
+-        "Featured games on this page are added manually. Please get in contact and we'll happily add yours.",
++        "Lean Offline runs Lean and these games on your phone, without an internet connection. It is built on the <gameServerLink>Lean Game Server</gameServerLink> (lean4game) and on the games and libraries of their authors, who are credited on each game's page and on the <aboutLink>About</aboutLink> page. If something does not work in the app, please file an <issueLink>issue at the app's repository</issueLink>; for the texts or levels of a game, at the game's repository.",
+     },
+     funding: {
+       title: 'Funding',
+       description:
+-        'This server is hosted at Heinrich Heine University Düsseldorf. The leangame software was developed as part of the project <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, funded by the programme <i>Freiraum 2022</i> of the <i>Stiftung Innovation in der Hochschullehre</i>. Ongoing maintenance and development are generously supported by <i>Renaissance Philanthropy</i> through the <i>AI for Math Fund</i>.',
++        'The leangame software was developed as part of the project <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, funded by the programme <i>Freiraum 2022</i> of the <i>Stiftung Innovation in der Hochschullehre</i>. Ongoing maintenance and development are generously supported by <i>Renaissance Philanthropy</i> through the <i>AI for Math Fund</i>.',
+     },
+   },
++  about: {
++    title: 'About Lean Offline',
++    intro:
++      'Lean Offline runs the proof assistant Lean and learning games for it on your phone, without an internet connection. The app is free software under the MIT License; its <appLink>source code</appLink> is on GitHub. It is built on the work of the people and projects below: thank you! Each part is under its own license; the <noticesLink>license texts</noticesLink> come with the app.',
++    groups: {
++      app: 'This app',
++      games: 'Games',
++      lean: 'Lean and its libraries',
++      gameEngine: 'The game engine',
++      docs: 'Offline documentation',
++      console: 'Lean console',
++      fonts: 'Fonts',
++      engine: 'Native libraries',
++      android: 'Android libraries',
++      npm: 'Packages of the web client',
++    },
++  },
++  credits: {
++    title: 'Credits',
++    by: 'by {{authors}}',
++    original: 'Original game',
++    license: 'License: {{license}}',
++    translation: 'Translation ({{language}}): {{names}}',
++    appTranslation: 'machine translation by Claude and Codex, reviewed by {{reviewer}}',
++    appGaps: 'missing texts: machine translation by Claude and Codex, reviewed by {{reviewer}}',
++  },
+ } as const
+diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
+index 183c834..7c55f37 100644
+--- a/client/src/translations/es.ts
++++ b/client/src/translations/es.ts
+@@ -30,11 +30,12 @@ export const es: DeepPartialTranslation<typeof en> = {
+   },
+   privacy: {
+     title: 'Política de privacidad',
+-    collectedData:
+-      'Nuestro servidor recopila metadatos (como la dirección IP, el navegador o el sistema operativo) y los datos que el usuario introduce en el editor. Estos datos se utilizan para calcular la salida de Lean y mostrársela al usuario. La información se almacena mientras el usuario permanece en nuestro sitio web y se elimina inmediatamente después. Guardamos registros para mejorar nuestro software, pero los datos que contienen están anonimizados.',
+-    browserStorage:
+-      'No usamos cookies, pero tu progreso en el juego se guarda en el navegador como datos del sitio. Tu progreso no se guarda en el servidor; si borras el almacenamiento del navegador, se pierde por completo.',
+-    serverLocation: 'Ubicación de nuestro servidor: {{location}}.',
++    network:
++      'Lean Offline funciona sin conexión a internet: la aplicación no tiene permiso para usar la red y no envía nada a ningún sitio.',
++    storage:
++      'Guarda en este dispositivo, en su propio almacenamiento: tu progreso en los juegos, tus ajustes y los comandos, las respuestas y el historial de la consola de Lean. Android también guarda en el dispositivo su registro habitual de la aplicación. Al desinstalar la aplicación se borra todo lo que hay en su propio almacenamiento.',
++    links:
++      'Los enlaces a sitios web, por ejemplo al repositorio de un juego o a la documentación en línea, se abren en tu navegador; allí se aplica la política de privacidad de cada sitio.',
+   },
+   appBar: {
+     backToLanding: 'Volver a la selección de juegos',
+@@ -56,6 +57,7 @@ export const es: DeepPartialTranslation<typeof en> = {
+     eraseTitle: 'Borrar el progreso',
+     impressum: 'Impressum',
+     privacy: 'Política de privacidad',
++    about: 'Acerca de',
+     preferences: 'Preferencias',
+     console: 'Consola de Lean',
+     github: 'Ver el servidor de juegos de Lean en GitHub',
+@@ -83,8 +85,37 @@ export const es: DeepPartialTranslation<typeof en> = {
+       auto: 'Automático',
+       dark: 'Oscuro',
+     },
+-    browserStorage: 'Almacenamiento del navegador',
+-    savePreferences: 'Guardar mis ajustes (en el navegador)',
++    browserStorage: 'Almacenamiento',
++    savePreferences: 'Guardar mis ajustes (en este dispositivo)',
++  },
++  masks: {
++    select: 'Elige la interfaz',
++    proof: 'Prueba',
++    checking: 'Comprobando la prueba…',
++    phase: {
++      starting: 'Iniciando Lean…',
++      loading: 'Cargando las bibliotecas del juego…',
++      loadingHint: 'La primera vez puede tardar un poco.',
++      checking: 'Comprobando la prueba…',
++    },
++    elapsed: '{{seconds}} s',
++    transcript: 'Mensajes',
++    inserted: "Se ha insertado '{{text}}'",
++    noGoal: 'No hay ningún objetivo donde insertar',
++    copied: "Se ha copiado '{{text}}' al portapapeles",
++    copyFailed: "No se ha podido copiar '{{text}}' al portapapeles",
++    line: 'Línea {{line}}',
++    kinds: {
++      error: 'Error',
++      warning: 'Advertencia',
++      information: 'Información',
++      introduction: 'Introducción',
++      hint: 'Pista',
++      conclusion: 'Conclusión',
++    },
++    // the name of each mask, see `Mask`
++    name_typewriter: 'Máquina de escribir',
++    name_raw: 'Código fuente',
+   },
+   layout: {
+     openPanel: 'Abrir {{title}}',
+@@ -146,22 +177,22 @@ export const es: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Guardado del progreso',
+       description:
+-        'El juego guarda tu progreso en el almacenamiento local del navegador. Si lo borras, ¡perderás tu progreso!<br/>Advertencia: en la mayoría de los navegadores, borrar las cookies también borra el almacenamiento local (o "datos locales del sitio"). ¡Asegúrate de descargar antes tu progreso!',
++        'La aplicación guarda tu progreso en este dispositivo. Si desinstalas la aplicación o borras sus datos, se pierde: guárdalo antes en un archivo con <i>Descargar</i> en el menú y vuelve a cargarlo con <i>Subir</i>.',
+     },
+     accessibility: {
+       title: 'Accesibilidad',
+       description:
+-        'Si encuentras alguna barrera de accesibilidad, ¡ponte en contacto con nosotros! Nos comprometemos a eliminar esas barreras lo mejor que podamos.',
++        'Si encuentras alguna barrera de accesibilidad, cuéntanoslo en un <issueLink>issue en el repositorio de la aplicación</issueLink>. Haremos todo lo posible por eliminarla.',
+     },
+     development: {
+       title: 'Desarrollo',
+       description:
+-        'El motor del juego ha sido creado por <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, bajo la dirección de <strong>Markus Zibrowius</strong>. El código fuente de este motor de juegos de Lean está <githubLink>disponible en GitHub</githubLink>. Si tienes algún problema, crea un <issueLink>issue en GitHub</issueLink> o ponte en contacto directamente.',
++        'El motor del juego ha sido creado por <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, bajo la dirección de <strong>Marcus Zibrowius</strong>. El código fuente de este motor de juegos de Lean está <githubLink>disponible en GitHub</githubLink>. Esta aplicación lo ejecuta en tu teléfono: si tienes algún problema, abre un <issueLink>issue en el repositorio de la aplicación</issueLink>.',
+     },
+     funding: {
+       title: 'Financiación',
+       description:
+-        'Este servidor está alojado en la Universidad Heinrich Heine de Düsseldorf. El software leangame se desarrolló como parte del proyecto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financiado por el programa <i>Freiraum 2022</i> de la <i>Stiftung Innovation in der Hochschullehre</i>. El mantenimiento y el desarrollo continuos cuentan con el generoso apoyo de <i>Renaissance Philanthropy</i> a través del <i>AI for Math Fund</i>.',
++        'El software leangame se desarrolló como parte del proyecto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financiado por el programa <i>Freiraum 2022</i> de la <i>Stiftung Innovation in der Hochschullehre</i>. El mantenimiento y el desarrollo continuos cuentan con el generoso apoyo de <i>Renaissance Philanthropy</i> a través del <i>AI for Math Fund</i>.',
+     },
+   },
+   progress: {
+@@ -193,7 +224,7 @@ export const es: DeepPartialTranslation<typeof en> = {
+     help: '<p>Las reglas del juego determinan si puedes saltarte niveles y si puedes usar tácticas y teoremas aún no desbloqueados.</p><p>Nota: las tácticas o teoremas "Desbloqueados" están determinados por dos cosas: el conjunto mínimo de tácticas necesarias para resolver un nivel, más cualquier táctica que hayas desbloqueado en otro nivel. Esto significa que si desbloqueas <code>simp</code> en un nivel, puedes usarlo en cualquier otro nivel a partir de entonces.</p>',
+   },
+   landing: {
+-    title: 'Servidor de Juegos de Lean',
++    title: 'Lean Offline',
+     subtitle:
+       'Un repositorio de juegos educativos sobre el asistente de demostración <leanLink>Lean</leanLink> <i>(Lean 4)</i> y su librería matemática <mathlibLink>mathlib</mathlibLink>',
+     games: {
+@@ -226,30 +257,42 @@ export const es: DeepPartialTranslation<typeof en> = {
+           'Temas de cursos universitarios de matemáticas o informática.',
+       },
+     },
+-    capacity: {
+-      title: 'Capacidad del servidor',
+-      description:
+-        'Como este servidor corre en máquinas de nuestra universidad, tiene una capacidad limitada. Estimamos que nuestra configuración admitirá alrededor de 50 partidas simultáneas con un alto rendimiento y hasta 180 partidas simultáneas a un ritmo más lento.',
+-      players: 'Jugadores activos: <strong>{{count}}</strong>',
+-      memory: 'RAM: <strong>{{value}} %</strong> usada.',
+-      cpu: 'CPU: <strong>{{value}} %</strong> usada.',
+-    },
+-    development: {
+-      title: 'Notas de desarrollo',
++    about: {
++      title: 'Acerca de esta aplicación',
+       description:
+-        'La mayoría de los aspectos de los juegos y la infraestructura siguen en desarrollo. Por favor, reporta cualquier problema que encuentres en <issueLink>GitHub</issueLink>.',
+-    },
+-    newGames: {
+-      title: 'Cómo añadir juegos',
+-      template:
+-        'Si quieres escribir tu propio juego, utiliza el repositorio de GitHub <skeletonLink>GameSkeleton</skeletonLink> como plantilla y lee el tutorial sobre <docsLink>cómo crear un juego</docsLink>, que también explica cómo cargar tu juego en el servidor y jugarlo. Si tienes preguntas, puedes ponerte en contacto con nosotros.',
+-      featured:
+-        'Los juegos en esta página son añadidos manualmente. Por favor, contáctanos y añadiremos el tuyo con gusto.',
++        'Lean Offline ejecuta Lean y estos juegos en tu teléfono, sin conexión a internet. Se basa en el <gameServerLink>Lean Game Server</gameServerLink> (lean4game) y en los juegos y bibliotecas de sus autores, que aparecen en la página de cada juego y en la página <aboutLink>Acerca de</aboutLink>. Si algo no funciona en la aplicación, abre un <issueLink>issue en el repositorio de la aplicación</issueLink>; para los textos o los niveles de un juego, en el repositorio del juego.',
+     },
+     funding: {
+       title: 'Financiación',
+       description:
+-        'Este servidor está alojado en la Universidad Heinrich Heine de Düsseldorf. El software leangame se desarrolló como parte del proyecto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financiado por el programa <i>Freiraum 2022</i> de la <i>Stiftung Innovation in der Hochschullehre</i>. El mantenimiento y el desarrollo continuos cuentan con el generoso apoyo de <i>Renaissance Philanthropy</i> a través del <i>AI for Math Fund</i>.',
++        'El software leangame se desarrolló como parte del proyecto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financiado por el programa <i>Freiraum 2022</i> de la <i>Stiftung Innovation in der Hochschullehre</i>. El mantenimiento y el desarrollo continuos cuentan con el generoso apoyo de <i>Renaissance Philanthropy</i> a través del <i>AI for Math Fund</i>.',
+     },
+   },
++  about: {
++    title: 'Acerca de Lean Offline',
++    intro:
++      'Lean Offline ejecuta el asistente de demostración Lean y juegos para aprenderlo en tu teléfono, sin conexión a internet. La aplicación es software libre bajo la licencia MIT; su <appLink>código fuente</appLink> está en GitHub. Se basa en el trabajo de las personas y los proyectos que aparecen abajo: ¡gracias! Cada parte tiene su propia licencia; los <noticesLink>textos de las licencias</noticesLink> vienen con la aplicación.',
++    groups: {
++      app: 'Esta aplicación',
++      games: 'Juegos',
++      lean: 'Lean y sus bibliotecas',
++      gameEngine: 'El motor de juegos',
++      docs: 'Documentación sin conexión',
++      console: 'Consola de Lean',
++      fonts: 'Tipografías',
++      engine: 'Bibliotecas nativas',
++      android: 'Bibliotecas de Android',
++      npm: 'Paquetes del cliente web',
++    },
++  },
++  credits: {
++    title: 'Créditos',
++    by: 'de {{authors}}',
++    original: 'Juego original',
++    license: 'Licencia: {{license}}',
++    translation: 'Traducción ({{language}}): {{names}}',
++    appTranslation: 'traducción automática de Claude y Codex, revisada por {{reviewer}}',
++    appGaps:
++      'textos que faltaban: traducción automática de Claude y Codex, revisada por {{reviewer}}',
++  },
+ } as const
+diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
+index 4fbb0df..7f49b40 100644
+--- a/client/src/translations/fr.ts
++++ b/client/src/translations/fr.ts
+@@ -30,11 +30,12 @@ export const fr: DeepPartialTranslation<typeof en> = {
+   },
+   privacy: {
+     title: 'Politique de confidentialité',
+-    collectedData:
+-      "Notre serveur collecte des métadonnées (telles que l'adresse IP, le navigateur, le système d'exploitation) et les données que l'utilisateur saisit dans l'éditeur. Ces données servent à calculer la sortie de Lean et à l'afficher à l'utilisateur. Les informations sont conservées tant que l'utilisateur reste sur notre site web et sont supprimées immédiatement après. Nous conservons des journaux pour améliorer notre logiciel, mais les données qu'ils contiennent sont anonymisées.",
+-    browserStorage:
+-      "Nous n'utilisons pas de cookies, mais votre progression dans le jeu est stockée dans le navigateur en tant que données du site. Votre progression n'est pas enregistrée sur le serveur ; si vous supprimez le stockage de votre navigateur, elle est définitivement perdue.",
+-    serverLocation: 'Emplacement de notre serveur : {{location}}.',
++    network:
++      "Lean Offline fonctionne sans connexion internet : l'application n'a pas la permission d'utiliser le réseau et n'envoie rien nulle part.",
++    storage:
++      "Elle conserve sur cet appareil, dans son propre stockage : votre progression dans les jeux, vos réglages, ainsi que les commandes, les réponses et l'historique de la console Lean. Android tient aussi, comme d'habitude, un journal de l'application sur l'appareil. Désinstaller l'application supprime tout ce qui se trouve dans son propre stockage.",
++    links:
++      "Les liens vers des sites web, par exemple vers le dépôt d'un jeu ou vers la documentation en ligne, s'ouvrent dans votre navigateur ; la politique de confidentialité du site concerné s'y applique.",
+   },
+   appBar: {
+     backToLanding: 'Retour à la sélection des jeux',
+@@ -56,6 +57,7 @@ export const fr: DeepPartialTranslation<typeof en> = {
+     eraseTitle: 'Effacer la progression',
+     impressum: 'Mentions légales',
+     privacy: 'Politique de confidentialité',
++    about: 'À propos',
+     preferences: 'Préférences',
+     console: 'Console Lean',
+     github: 'Voir le serveur de jeux Lean sur GitHub',
+@@ -83,9 +85,37 @@ export const fr: DeepPartialTranslation<typeof en> = {
+       auto: 'Auto',
+       dark: 'Sombre',
+     },
+-    browserStorage: 'Stockage du navigateur',
+-    savePreferences:
+-      'Sauvegarder mes paramètres (dans le stockage du navigateur)',
++    browserStorage: 'Stockage',
++    savePreferences: 'Enregistrer mes réglages (sur cet appareil)',
++  },
++  masks: {
++    select: "Choisir l'interface",
++    proof: 'Preuve',
++    checking: 'Vérification de la preuve…',
++    phase: {
++      starting: 'Démarrage de Lean…',
++      loading: 'Chargement des bibliothèques du jeu…',
++      loadingHint: 'La première fois, cela peut prendre un moment.',
++      checking: 'Vérification de la preuve…',
++    },
++    elapsed: '{{seconds}} s',
++    transcript: 'Messages',
++    inserted: "'{{text}}' inséré",
++    noGoal: "Il n'y a aucun objectif où insérer",
++    copied: "'{{text}}' copié dans le presse-papiers",
++    copyFailed: "Impossible de copier '{{text}}' dans le presse-papiers",
++    line: 'Ligne {{line}}',
++    kinds: {
++      error: 'Erreur',
++      warning: 'Avertissement',
++      information: 'Information',
++      introduction: 'Introduction',
++      hint: 'Indice',
++      conclusion: 'Conclusion',
++    },
++    // the name of each mask, see `Mask`
++    name_typewriter: 'Machine à écrire',
++    name_raw: 'Code source',
+   },
+   layout: {
+     openPanel: 'Ouvrir {{title}}',
+@@ -147,22 +177,22 @@ export const fr: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Sauvegarde de la progression',
+       description:
+-        'Le jeu enregistre votre progression dans le stockage local de votre navigateur. Si vous le supprimez, votre progression sera perdue !<br/>Attention : dans la plupart des navigateurs, supprimer les cookies efface aussi le stockage local (ou « données locales du site »). Pensez à télécharger votre progression avant !',
++        "L'application conserve votre progression sur cet appareil. Désinstaller l'application ou effacer ses données la supprime : enregistrez-la d'abord dans un fichier avec <i>Télécharger</i> dans le menu, puis rechargez-la avec <i>Téléverser</i>.",
+     },
+     accessibility: {
+       title: 'Accessibilité',
+       description:
+-        "Si vous rencontrez des obstacles d'accessibilité, contactez-nous ! Nous nous engageons à les éliminer du mieux que nous pouvons.",
++        "Si vous rencontrez des obstacles d'accessibilité, signalez-les-nous dans une <issueLink>issue sur le dépôt de l'application</issueLink> ! Nous ferons de notre mieux pour les lever.",
+     },
+     development: {
+       title: 'Développement',
+       description:
+-        'Le moteur de jeu a été créé par <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, sous la direction de <strong>Markus Zibrowius</strong>. Le code source de ce moteur de jeux Lean est <githubLink>disponible sur GitHub</githubLink>. Si vous rencontrez un problème, veuillez créer un <issueLink>issue sur GitHub</issueLink> ou nous contacter directement.',
++        "Le moteur de jeu a été créé par <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, sous la direction de <strong>Marcus Zibrowius</strong>. Le code source de ce moteur de jeux Lean est <githubLink>disponible sur GitHub</githubLink>. Cette application l'exécute sur votre téléphone : si vous rencontrez un problème, merci d'ouvrir une <issueLink>issue sur le dépôt de l'application</issueLink>.",
+     },
+     funding: {
+       title: 'Financement',
+       description:
+-        "Ce serveur est hébergé à l'Université Heinrich Heine de Düsseldorf. Le logiciel leangame a été développé dans le cadre du projet <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financé par le programme <i>Freiraum 2022</i> de la <i>Stiftung Innovation in der Hochschullehre</i>. La maintenance et le développement continus sont généreusement soutenus par <i>Renaissance Philanthropy</i> via l'<i>AI for Math Fund</i>.",
++        "Le logiciel leangame a été développé dans le cadre du projet <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financé par le programme <i>Freiraum 2022</i> de la <i>Stiftung Innovation in der Hochschullehre</i>. La maintenance et le développement continus sont généreusement soutenus par <i>Renaissance Philanthropy</i> via l'<i>AI for Math Fund</i>.",
+     },
+   },
+   progress: {
+@@ -195,7 +225,7 @@ export const fr: DeepPartialTranslation<typeof en> = {
+     help: "<p>Les règles du jeu déterminent s'il est autorisé de passer des niveaux et si le jeu effectue des vérifications pour n'autoriser que les tactiques et théorèmes déverrouillés dans les preuves.</p><p>Remarque : Les tactiques (ou théorèmes) \"déverrouillées\" sont déterminées par deux choses : L'ensemble des tactiques minimales nécessaires pour résoudre un niveau, plus toutes les tactiques que vous avez déverrouillées dans un autre niveau. Cela signifie que si vous déverrouillez <code>simp</code> dans un niveau, vous pouvez l'utiliser désormais dans n'importe quel niveau.</p>",
+   },
+   landing: {
+-    title: 'Serveur de jeux Lean',
++    title: 'Lean Offline',
+     subtitle:
+       "Un répertoire de jeux d'apprentissage pour l'assistant de preuve <leanLink>Lean</leanLink> <i>(Lean 4)</i> et sa bibliothèque mathématique <mathlibLink>mathlib</mathlibLink>",
+     games: {
+@@ -229,30 +259,42 @@ export const fr: DeepPartialTranslation<typeof en> = {
+           'Des thèmes de cours universitaires de mathématiques ou d’informatique.',
+       },
+     },
+-    capacity: {
+-      title: 'Capacité du serveur',
+-      description:
+-        "Comme ce serveur exécute Lean sur nos machines universitaires, il a une capacité limitée. Nous estimons que notre configuration permettra de prendre en charge environ 50 parties simultanées à haute performance et jusqu'à 180 parties simultanées à un rythme plus lent.",
+-      players: 'Joueurs actifs : <strong>{{count}}</strong>',
+-      memory: 'RAM : <strong>{{value}} %</strong> utilisé.',
+-      cpu: 'CPU : <strong>{{value}} %</strong> utilisé.',
+-    },
+-    development: {
+-      title: 'Notes de développement',
++    about: {
++      title: 'À propos de cette application',
+       description:
+-        "La plupart des aspects des jeux et de l'infrastructure sont encore en développement. N'hésitez pas à créer un <issueLink>GitHub Issue</issueLink> pour tout problème que vous rencontrez !",
+-    },
+-    newGames: {
+-      title: 'Ajouter de nouveaux jeux',
+-      template:
+-        "Si vous envisagez d'écrire votre propre jeu, vous devriez utiliser le <skeletonLink>GameSkeleton GitHub Repo</skeletonLink> comme modèle et lire <docsLink>Comment créer un jeu</docsLink>, qui explique également comment charger votre jeu sur le serveur et y jouer. Nous vous encourageons à nous contacter si vous avez des questions.",
+-      featured:
+-        'Les jeux en vedette sur cette page sont ajoutés manuellement. Contactez-nous et nous ajouterons volontiers le vôtre.',
++        "Lean Offline exécute Lean et ces jeux sur votre téléphone, sans connexion internet. L'application repose sur le <gameServerLink>Lean Game Server</gameServerLink> (lean4game) et sur les jeux et bibliothèques de leurs auteurs, crédités sur la page de chaque jeu et sur la page <aboutLink>À propos</aboutLink>. Si quelque chose ne fonctionne pas dans l'application, merci d'ouvrir une <issueLink>issue sur le dépôt de l'application</issueLink> ; pour les textes ou les niveaux d'un jeu, sur le dépôt du jeu.",
+     },
+     funding: {
+       title: 'Financement',
+       description:
+-        "Ce serveur est hébergé à l'Université Heinrich Heine de Düsseldorf. Le logiciel leangame a été développé dans le cadre du projet <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financé par le programme <i>Freiraum 2022</i> de la <i>Stiftung Innovation in der Hochschullehre</i>. La maintenance et le développement continus sont généreusement soutenus par <i>Renaissance Philanthropy</i> via l'<i>AI for Math Fund</i>.",
++        "Le logiciel leangame a été développé dans le cadre du projet <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financé par le programme <i>Freiraum 2022</i> de la <i>Stiftung Innovation in der Hochschullehre</i>. La maintenance et le développement continus sont généreusement soutenus par <i>Renaissance Philanthropy</i> via l'<i>AI for Math Fund</i>.",
+     },
+   },
++  about: {
++    title: 'À propos de Lean Offline',
++    intro:
++      "Lean Offline exécute l'assistant de preuve Lean et des jeux pour l'apprendre sur votre téléphone, sans connexion internet. L'application est un logiciel libre sous licence MIT ; son <appLink>code source</appLink> est sur GitHub. Elle repose sur le travail des personnes et des projets ci-dessous : merci ! Chaque partie est sous sa propre licence ; les <noticesLink>textes des licences</noticesLink> sont fournis avec l'application.",
++    groups: {
++      app: 'Cette application',
++      games: 'Jeux',
++      lean: 'Lean et ses bibliothèques',
++      gameEngine: 'Le moteur de jeu',
++      docs: 'Documentation hors ligne',
++      console: 'Console Lean',
++      fonts: 'Polices',
++      engine: 'Bibliothèques natives',
++      android: 'Bibliothèques Android',
++      npm: 'Paquets du client web',
++    },
++  },
++  credits: {
++    title: 'Crédits',
++    by: 'par {{authors}}',
++    original: 'Jeu original',
++    license: 'Licence : {{license}}',
++    translation: 'Traduction ({{language}}) : {{names}}',
++    appTranslation: 'traduction automatique par Claude et Codex, relue par {{reviewer}}',
++    appGaps:
++      'textes manquants : traduction automatique par Claude et Codex, relue par {{reviewer}}',
++  },
+ } as const
+diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
+index ca75cff..a42d43f 100644
+--- a/client/src/translations/it.ts
++++ b/client/src/translations/it.ts
+@@ -29,11 +29,12 @@ export const it: DeepPartialTranslation<typeof en> = {
+   },
+   privacy: {
+     title: 'Informativa sulla privacy',
+-    collectedData:
+-      "Il nostro server raccoglie metadati (come indirizzo IP, browser, sistema operativo) e i dati che l'utente inserisce nell'editor. Questi dati vengono usati per calcolare l'output di Lean e mostrarlo all'utente. Le informazioni vengono conservate finché l'utente resta sul nostro sito web e vengono eliminate subito dopo. Conserviamo dei log per migliorare il nostro software, ma i dati in essi contenuti sono anonimizzati.",
+-    browserStorage:
+-      'Non usiamo cookie, ma il tuo progresso nel gioco viene salvato nel browser come dati del sito. Il tuo progresso non viene salvato sul server; se elimini la memoria del browser, va perso definitivamente.',
+-    serverLocation: 'Posizione del nostro server: {{location}}.',
++    network:
++      "Lean Offline funziona senza connessione a internet: l'app non ha il permesso di usare la rete e non invia nulla.",
++    storage:
++      "Conserva su questo dispositivo, nella propria memoria: i tuoi progressi nei giochi, le tue impostazioni e i comandi, le risposte e la cronologia della console di Lean. Android, come di consueto, tiene anche un registro dell'app sul dispositivo. Disinstallando l'app viene cancellato tutto ciò che si trova nella sua memoria.",
++    links:
++      "I link a siti web, per esempio al repository di un gioco o alla documentazione online, si aprono nel tuo browser; lì vale l'informativa sulla privacy del sito.",
+   },
+   appBar: {
+     backToLanding: 'Torna alla selezione dei giochi',
+@@ -55,6 +56,7 @@ export const it: DeepPartialTranslation<typeof en> = {
+     eraseTitle: 'Elimina progresso',
+     impressum: 'Impressum',
+     privacy: 'Informativa sulla privacy',
++    about: 'Informazioni',
+     preferences: 'Preferenze',
+     console: 'Console di Lean',
+     github: 'Vedi il Lean Game Server su GitHub',
+@@ -82,8 +84,37 @@ export const it: DeepPartialTranslation<typeof en> = {
+       auto: 'Auto',
+       dark: 'Scuro',
+     },
+-    browserStorage: 'Memoria del browser',
+-    savePreferences: 'Salva le mie opzioni (nella memoria del browser)',
++    browserStorage: 'Memoria',
++    savePreferences: 'Salva le mie impostazioni (su questo dispositivo)',
++  },
++  masks: {
++    select: "Scegli l'interfaccia",
++    proof: 'Dimostrazione',
++    checking: 'Verifica della dimostrazione…',
++    phase: {
++      starting: 'Avvio di Lean…',
++      loading: 'Caricamento delle librerie del gioco…',
++      loadingHint: "La prima volta può richiedere un po' di tempo.",
++      checking: 'Verifica della dimostrazione…',
++    },
++    elapsed: '{{seconds}} s',
++    transcript: 'Messaggi',
++    inserted: "Inserito '{{text}}'",
++    noGoal: "Non c'è nessun goal in cui inserire",
++    copied: "'{{text}}' copiato negli appunti",
++    copyFailed: "Impossibile copiare '{{text}}' negli appunti",
++    line: 'Riga {{line}}',
++    kinds: {
++      error: 'Errore',
++      warning: 'Avviso',
++      information: 'Informazione',
++      introduction: 'Introduzione',
++      hint: 'Suggerimento',
++      conclusion: 'Conclusione',
++    },
++    // the name of each mask, see `Mask`
++    name_typewriter: 'Macchina da scrivere',
++    name_raw: 'Codice sorgente',
+   },
+   layout: {
+     openPanel: 'Apri {{title}}',
+@@ -145,22 +176,22 @@ export const it: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Salvataggio del progresso',
+       description:
+-        'Il gioco salva il tuo progresso nella memoria locale del browser. Se la elimini, il tuo progresso andrà perso!<br/>Attenzione: nella maggior parte dei browser, eliminare i cookie cancella anche la memoria locale (o "dati locali dei siti"). Assicurati di scaricare prima il tuo progresso!',
++        "L'app conserva i tuoi progressi su questo dispositivo. Se disinstalli l'app o ne cancelli i dati, vanno persi: salvali prima in un file con <i>Scarica</i> nel menu e ricaricali con <i>Importa</i>.",
+     },
+     accessibility: {
+       title: 'Accessibilità',
+       description:
+-        'Se incontri barriere di accessibilità, contattaci! Ci impegniamo a eliminarle nel miglior modo possibile.',
++        "Se incontri barriere di accessibilità, segnalacele in una <issueLink>issue nel repository dell'app</issueLink>! Faremo del nostro meglio per eliminarle.",
+     },
+     development: {
+       title: 'Sviluppo',
+       description:
+-        'Il motore di gioco è stato creato da <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, sotto la guida di <strong>Markus Zibrowius</strong>. Il codice sorgente di questo motore di giochi Lean è <githubLink>disponibile su GitHub</githubLink>. Se riscontri problemi, apri una <issueLink>Issue su GitHub</issueLink> o contattaci direttamente.',
++        "Il motore di gioco è stato creato da <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, sotto la guida di <strong>Marcus Zibrowius</strong>. Il codice sorgente di questo motore di giochi Lean è <githubLink>disponibile su GitHub</githubLink>. Questa app lo esegue sul tuo telefono: se incontri problemi, apri una <issueLink>issue nel repository dell'app</issueLink>.",
+     },
+     funding: {
+       title: 'Fondi',
+       description:
+-        "Questo server è ospitato presso la Heinrich Heine University Düsseldorf. Il software leangame è stato sviluppato nell'ambito del progetto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, finanziato dal programma <i>Freiraum 2022</i> della <i>Stiftung Innovation in der Hochschullehre</i>. La manutenzione e lo sviluppo continui sono generosamente sostenuti da <i>Renaissance Philanthropy</i> tramite l'<i>AI for Math Fund</i>.",
++        "Il software leangame è stato sviluppato nell'ambito del progetto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, finanziato dal programma <i>Freiraum 2022</i> della <i>Stiftung Innovation in der Hochschullehre</i>. La manutenzione e lo sviluppo continui sono generosamente sostenuti da <i>Renaissance Philanthropy</i> tramite l'<i>AI for Math Fund</i>.",
+     },
+   },
+   progress: {
+@@ -192,7 +223,7 @@ export const it: DeepPartialTranslation<typeof en> = {
+     help: '<p>Le regole del gioco determinano se si possono saltare i livelli e se si possono usare le tattiche e i teoremi non ancora sbloccati nelle dimostrazioni.</p><p>Nota: Le tattiche "sbloccate" per un dato livello sono l\'insieme più piccolo di tattiche necessarie per risolvere il livello, più tutte le tattiche che hai sbloccato fino a quel punto nel gioco (lo stesso discorso vale per i teoremi). Ad esempio, se sblocchi la tattica <code>simp</code> in un livello, puoi usarla da lì in poi nel resto del gioco.</p>',
+   },
+   landing: {
+-    title: 'Lean Game Server',
++    title: 'Lean Offline',
+     subtitle:
+       'Un repository di giochi didattici per il proof assistant <leanLink>Lean</leanLink> <i>(Lean 4)</i> e la sua libreria matematica <mathlibLink>mathlib</mathlibLink>',
+     games: {
+@@ -227,30 +258,41 @@ export const it: DeepPartialTranslation<typeof en> = {
+           'Argomenti di corsi universitari di matematica o informatica.',
+       },
+     },
+-    capacity: {
+-      title: 'Capacità del Server',
+-      description:
+-        'Il server che esegue il codice Lean gira sulle macchine della nostra università, perciò ha una capacità limitata. Prevediamo che la nostra configurazione supporterà circa 50 partite simultanee ad alte prestazioni e fino a 180 partite simultanee a un ritmo più lento.',
+-      players: 'Giocatori attivi: <strong>{{count}}</strong>',
+-      memory: 'RAM: <strong>{{value}} %</strong> in uso.',
+-      cpu: 'CPU: <strong>{{value}} %</strong> in uso.',
+-    },
+-    development: {
+-      title: 'Note di sviluppo',
++    about: {
++      title: 'Informazioni su questa app',
+       description:
+-        "Molti aspetti dei giochi e dell'infrastruttura sono ancora in fase di sviluppo. Segnalaci qualsiasi problema con una <issueLink>Issue su GitHub</issueLink>.",
+-    },
+-    newGames: {
+-      title: 'Aggiungere nuovi giochi',
+-      template:
+-        'Se stai pensando di creare un nuovo gioco, ti consigliamo di usare il <skeletonLink>GameSkeleton disponibile su GitHub</skeletonLink> come punto di partenza e di leggere la guida <docsLink>How to Create a Game</docsLink>, che spiega anche come caricare il tuo gioco sul server e giocarci. Per qualsiasi altra domanda, ti invitiamo a contattarci.',
+-      featured:
+-        'I giochi in evidenza in questa pagina sono curati a mano da noi. Se vuoi vedere il tuo gioco, scrivici e lo aggiungeremo volentieri.',
++        "Lean Offline esegue Lean e questi giochi sul tuo telefono, senza connessione a internet. Si basa sul <gameServerLink>Lean Game Server</gameServerLink> (lean4game) e sui giochi e sulle librerie dei loro autori, citati nella pagina di ogni gioco e nella pagina <aboutLink>Informazioni</aboutLink>. Se qualcosa non funziona nell'app, apri una <issueLink>issue nel repository dell'app</issueLink>; per i testi o i livelli di un gioco, nel repository del gioco.",
+     },
+     funding: {
+       title: 'Fondi',
+       description:
+-        "Questo server è ospitato presso la Heinrich Heine University Düsseldorf. Il software leangame è stato sviluppato nell'ambito del progetto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, finanziato dal programma <i>Freiraum 2022</i> della <i>Stiftung Innovation in der Hochschullehre</i>. La manutenzione e lo sviluppo continui sono generosamente sostenuti da <i>Renaissance Philanthropy</i> tramite l'<i>AI for Math Fund</i>.",
++        "Il software leangame è stato sviluppato nell'ambito del progetto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, finanziato dal programma <i>Freiraum 2022</i> della <i>Stiftung Innovation in der Hochschullehre</i>. La manutenzione e lo sviluppo continui sono generosamente sostenuti da <i>Renaissance Philanthropy</i> tramite l'<i>AI for Math Fund</i>.",
+     },
+   },
++  about: {
++    title: 'Informazioni su Lean Offline',
++    intro:
++      "Lean Offline esegue l'assistente alla dimostrazione Lean e giochi per impararlo sul tuo telefono, senza connessione a internet. L'app è software libero con licenza MIT; il suo <appLink>codice sorgente</appLink> è su GitHub. Si basa sul lavoro delle persone e dei progetti elencati qui sotto: grazie! Ogni parte ha la propria licenza; i <noticesLink>testi delle licenze</noticesLink> sono inclusi nell'app.",
++    groups: {
++      app: 'Questa app',
++      games: 'Giochi',
++      lean: 'Lean e le sue librerie',
++      gameEngine: 'Il motore di gioco',
++      docs: 'Documentazione offline',
++      console: 'Console di Lean',
++      fonts: 'Caratteri',
++      engine: 'Librerie native',
++      android: 'Librerie Android',
++      npm: 'Pacchetti del client web',
++    },
++  },
++  credits: {
++    title: 'Riconoscimenti',
++    by: 'di {{authors}}',
++    original: 'Gioco originale',
++    license: 'Licenza: {{license}}',
++    translation: 'Traduzione ({{language}}): {{names}}',
++    appTranslation: 'traduzione automatica di Claude e Codex, rivista da {{reviewer}}',
++    appGaps: 'testi mancanti: traduzione automatica di Claude e Codex, rivista da {{reviewer}}',
++  },
+ } as const
+diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
+index f6c9340..d3e0d19 100644
+--- a/client/src/translations/ko.ts
++++ b/client/src/translations/ko.ts
+@@ -29,11 +29,10 @@ export const ko: DeepPartialTranslation<typeof en> = {
+   },
+   privacy: {
+     title: '사생활 정책',
+-    collectedData:
+-      '저희 서버는 메타데이터(IP 주소, 브라우저, 운영 체제 등)와 사용자가 편집기에 입력한 데이터를 수집합니다. 이 데이터는 린의 출력을 계산해 사용자에게 보여 주는 데 쓰입니다. 이 정보는 사용자가 저희 웹사이트에 머무는 동안에만 저장되며 그 뒤 바로 삭제됩니다. 소프트웨어를 개선하기 위해 로그를 보관하지만, 그 안의 데이터는 익명으로 처리됩니다.',
+-    browserStorage:
+-      '저희는 쿠키를 쓰지 않지만, 게임 진도는 사이트 데이터로 브라우저에 저장됩니다. 게임 진도는 서버에 저장되지 않으므로, 브라우저 저장소를 삭제하면 완전히 사라집니다.',
+-    serverLocation: '서버 위치: {{location}}.',
++    network: 'Lean Offline은 인터넷 연결 없이 작동합니다. 앱에는 네트워크 사용 권한이 없으며, 어디로도 아무것도 보내지 않습니다.',
++    storage:
++      '앱은 이 기기의 자체 저장 공간에 게임 진도, 설정, 그리고 Lean 콘솔의 명령, 응답, 기록을 보관합니다. 안드로이드도 평소처럼 기기에 앱 로그를 남깁니다. 앱을 삭제하면 앱 자체 저장 공간의 모든 내용이 지워집니다.',
++    links: '웹사이트 링크(예: 게임 저장소나 온라인 문서)는 브라우저에서 열리며, 그곳에서는 해당 웹사이트의 개인정보 처리방침이 적용됩니다.',
+   },
+   appBar: {
+     backToLanding: '게임 선택하러 돌아가기',
+@@ -55,6 +54,7 @@ export const ko: DeepPartialTranslation<typeof en> = {
+     eraseTitle: '진도 없애기',
+     impressum: '관리자 정보',
+     privacy: '사생활 정책',
++    about: '앱 정보',
+     preferences: '기본 설정',
+     console: 'Lean 콘솔',
+     github: '깃허브에서 린 게임 서버 보기',
+@@ -82,8 +82,37 @@ export const ko: DeepPartialTranslation<typeof en> = {
+       auto: '자동',
+       dark: '어둡게',
+     },
+-    browserStorage: '브라우저 저장소',
+-    savePreferences: '(브라우저에) 설정 저장하기',
++    browserStorage: '저장 공간',
++    savePreferences: '내 설정 저장(이 기기에)',
++  },
++  masks: {
++    select: '인터페이스 선택',
++    proof: '증명',
++    checking: '증명을 검사하는 중…',
++    phase: {
++      starting: 'Lean을 시작하는 중…',
++      loading: '게임의 라이브러리를 불러오는 중…',
++      loadingHint: '처음에는 시간이 좀 걸릴 수 있습니다.',
++      checking: '증명을 검사하는 중…',
++    },
++    elapsed: '{{seconds}}초',
++    transcript: '메시지',
++    inserted: "'{{text}}' 삽입됨",
++    noGoal: '삽입할 목표가 없습니다',
++    copied: "'{{text}}'을(를) 클립보드에 복사했습니다",
++    copyFailed: "'{{text}}'을(를) 클립보드에 복사할 수 없습니다",
++    line: '{{line}}번째 줄',
++    kinds: {
++      error: '오류',
++      warning: '경고',
++      information: '정보',
++      introduction: '소개',
++      hint: '힌트',
++      conclusion: '마무리',
++    },
++    // the name of each mask, see `Mask`
++    name_typewriter: '타자기',
++    name_raw: '소스 코드',
+   },
+   layout: {
+     openPanel: '{{title}} 열기',
+@@ -145,22 +174,22 @@ export const ko: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: '진도 저장',
+       description:
+-        '이 게임은 진도를 브라우저의 로컬 저장소에 저장합니다. 이를 삭제하면 진도가 사라집니다!<br/>경고: 대부분의 브라우저에서는 쿠키를 삭제하면 로컬 저장소(또는 "로컬 사이트 데이터")도 지워집니다. 먼저 게임 진도를 내려받으십시오!',
++        '앱은 진도를 이 기기에 저장합니다. 앱을 삭제하거나 앱 데이터를 지우면 진도가 사라집니다. 먼저 메뉴의 <i>내려받기</i>로 파일에 저장해 두고, <i>업로드</i>로 다시 불러오세요.',
+     },
+     accessibility: {
+       title: '접근성',
+       description:
+-        '접근성에 어려움을 겪으면 저희에게 연락해 주세요! 저희는 그런 어려움을 해결하기 위해 최선을 다하겠습니다.',
++        '접근성에 어려움을 겪으면 <issueLink>앱 저장소에 이슈</issueLink>로 알려 주세요! 저희는 그런 어려움을 해결하기 위해 최선을 다하겠습니다.',
+     },
+     development: {
+       title: '개발',
+       description:
+-        '이 게임 엔진은 <strong>Markus Zibrowius</strong>의 지휘 아래 <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>가 만들었습니다. 이 린 게임 엔진의 소스 코드는 <githubLink>깃허브에서 볼 수 있습니다</githubLink>. 문제를 겪으면 <issueLink>깃허브 이슈</issueLink>를 제출하거나 저희에게 직접 연락해 주세요.',
++        '이 게임 엔진은 <strong>Marcus Zibrowius</strong>의 지휘 아래 <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>가 만들었습니다. 이 린 게임 엔진의 소스 코드는 <githubLink>깃허브에서 볼 수 있습니다</githubLink>. 이 앱은 엔진을 휴대전화에서 실행합니다. 문제를 겪으면 <issueLink>앱 저장소에 이슈</issueLink>를 올려 주세요.',
+     },
+     funding: {
+       title: '재정 지원',
+       description:
+-        "이 서버는 뒤셀도르프의 하인리히-하이네 대학에서 호스팅합니다. leangame 소프트웨어는 <i>Stiftung Innovation in der Hochschullehre</i>의 <i>Freiraum 2022</i> 프로그램이 재정을 지원한 <adamLink>'아담(ADAM): 수학의 디지털 시대 준비하기'</adamLink> 프로젝트의 일환으로 개발됐습니다. 지속적인 유지 보수와 개발은 <i>AI for Math Fund</i>를 통해 <i>Renaissance Philanthropy</i>가 아낌없이 지원하고 있습니다.",
++        "leangame 소프트웨어는 <i>Stiftung Innovation in der Hochschullehre</i>의 <i>Freiraum 2022</i> 프로그램이 재정을 지원한 <adamLink>'아담(ADAM): 수학의 디지털 시대 준비하기'</adamLink> 프로젝트의 일환으로 개발됐습니다. 지속적인 유지 보수와 개발은 <i>AI for Math Fund</i>를 통해 <i>Renaissance Philanthropy</i>가 아낌없이 지원하고 있습니다.",
+     },
+   },
+   progress: {
+@@ -192,7 +221,7 @@ export const ko: DeepPartialTranslation<typeof en> = {
+     help: "<p>게임 규칙에 따라, 단계들을 건너뛰어도 되는지 그리고 증명을 작성할 때 잠금 해제가 된 전략과 정리만 이용할 수 있는지가 정해집니다.</p><p>참고: '잠금 해제'가 된 전략이나 정리는 다음 두 부류로 정해집니다. (1) 해당 단계를 푸는 데 필요한 최소한의 전략이나 정리의 모임, (2) 다른 단계에서 잠금 해제를 한 전략이나 정리. 따라서 여러분이 <code>simp</code> 전략을 잠금 해제 하면, 그 뒤로 어느 단계에서든 이 전략을 이용할 수 있습니다.</p>",
+   },
+   landing: {
+-    title: '린 게임 서버',
++    title: 'Lean Offline',
+     subtitle:
+       '<leanLink>린(Lean 4)</leanLink> 증명 보조기와 그 수학 라이브러리 <mathlibLink>매스리브(mathlib)</mathlibLink>를 학습하기 위한 게임들의 저장소',
+     games: {
+@@ -224,30 +253,41 @@ export const ko: DeepPartialTranslation<typeof en> = {
+         description: '대학의 수학 또는 컴퓨터 과학 과목에서 다루는 주제입니다.',
+       },
+     },
+-    capacity: {
+-      title: '서버 이용량',
+-      description:
+-        '이 서버는 저희 대학의 여러 컴퓨터에서 린을 실행하므로 그 이용량이 제한돼 있습니다. 저희 구성은 고성능으로 약 50개의 동시 게임을 지원할 수 있으며, 속도를 낮출 경우 최대 180개의 동시 게임을 지원할 수 있을 것으로 예상됩니다.',
+-      players: '활동 중인 플레이어: <strong>{{count}}</strong>',
+-      memory: '램: <strong>{{value}} %</strong> 쓰임.',
+-      cpu: 'CPU: <strong>{{value}} %</strong> 쓰임.',
+-    },
+-    development: {
+-      title: '개발 노트',
++    about: {
++      title: '이 앱에 대하여',
+       description:
+-        '게임과 그 기반 시설의 상당 부분은 여전히 개발 중입니다. 문제를 겪으면 거리낌 없이 <issueLink>깃허브 이슈</issueLink>를 제출해 주세요!',
+-    },
+-    newGames: {
+-      title: '새 게임 추가하기',
+-      template:
+-        "여러분이 직접 게임을 작성할 생각이 있다면, <skeletonLink>GameSkeleton 깃허브 저장소</skeletonLink>를 양식[템플릿]으로 이용하고 <docsLink>'게임 만들기(Creating a Game)'</docsLink> 문서를 읽으십시오. 여러분의 게임을 서버에서 불러오고 그 게임을 하는 방법에 관한 세부 사항도 이 문서에 나와 있습니다. 궁금한 점이 있으면 저희에게 연락해 주십시오.",
+-      featured:
+-        '이 페이지에 실린 게임들은 수동으로 추가됐습니다. 저희에게 연락하시면 여러분의 게임을 기꺼이 추가하겠습니다.',
++        'Lean Offline은 인터넷 연결 없이 휴대전화에서 Lean과 이 게임들을 실행합니다. 이 앱은 <gameServerLink>Lean Game Server</gameServerLink>(lean4game)와, 각 게임 페이지와 <aboutLink>앱 정보</aboutLink> 페이지에 이름이 나와 있는 저자들의 게임과 라이브러리를 바탕으로 만들어졌습니다. 앱에서 무언가 작동하지 않으면 <issueLink>앱 저장소에 이슈</issueLink>를 올려 주세요. 게임의 글이나 레벨에 관한 문제는 그 게임의 저장소에 올려 주세요.',
+     },
+     funding: {
+       title: '재정 지원',
+       description:
+-        "이 서버는 뒤셀도르프의 하인리히-하이네 대학에서 호스팅합니다. leangame 소프트웨어는 <i>Stiftung Innovation in der Hochschullehre</i>의 <i>Freiraum 2022</i> 프로그램이 재정을 지원한 <adamLink>'아담(ADAM): 수학의 디지털 시대 준비하기'</adamLink> 프로젝트의 일환으로 개발됐습니다. 지속적인 유지 보수와 개발은 <i>AI for Math Fund</i>를 통해 <i>Renaissance Philanthropy</i>가 아낌없이 지원하고 있습니다.",
++        "leangame 소프트웨어는 <i>Stiftung Innovation in der Hochschullehre</i>의 <i>Freiraum 2022</i> 프로그램이 재정을 지원한 <adamLink>'아담(ADAM): 수학의 디지털 시대 준비하기'</adamLink> 프로젝트의 일환으로 개발됐습니다. 지속적인 유지 보수와 개발은 <i>AI for Math Fund</i>를 통해 <i>Renaissance Philanthropy</i>가 아낌없이 지원하고 있습니다.",
+     },
+   },
++  about: {
++    title: 'Lean Offline 정보',
++    intro:
++      'Lean Offline은 인터넷 연결 없이 휴대전화에서 증명 보조기 Lean과 Lean을 배우는 게임을 실행합니다. 이 앱은 MIT 라이선스의 자유 소프트웨어이며, <appLink>소스 코드</appLink>는 깃허브에 있습니다. 이 앱은 아래에 나오는 사람들과 프로젝트의 작업 덕분에 만들어졌습니다. 감사합니다! 각 부분에는 저마다의 라이선스가 있으며, <noticesLink>라이선스 전문</noticesLink>은 앱에 포함되어 있습니다.',
++    groups: {
++      app: '이 앱',
++      games: '게임',
++      lean: 'Lean과 라이브러리',
++      gameEngine: '게임 엔진',
++      docs: '오프라인 문서',
++      console: 'Lean 콘솔',
++      fonts: '글꼴',
++      engine: '네이티브 라이브러리',
++      android: '안드로이드 라이브러리',
++      npm: '웹 클라이언트 패키지',
++    },
++  },
++  credits: {
++    title: '만든 사람들',
++    by: '{{authors}} 지음',
++    original: '원본 게임',
++    license: '라이선스: {{license}}',
++    translation: '번역({{language}}): {{names}}',
++    appTranslation: 'Claude와 Codex의 기계 번역, {{reviewer}} 검토',
++    appGaps: '누락된 텍스트: Claude와 Codex의 기계 번역, {{reviewer}} 검토',
++  },
+ } as const
+diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
+index 8ac80b9..4476a1a 100644
+--- a/client/src/translations/pt-BR.ts
++++ b/client/src/translations/pt-BR.ts
+@@ -30,11 +30,12 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+   },
+   privacy: {
+     title: 'Política de privacidade',
+-    collectedData:
+-      'Nosso servidor coleta metadados (como endereço IP, navegador, sistema operacional) e os dados que o usuário digita no editor. Esses dados são usados para calcular a saída do Lean e exibi-la ao usuário. As informações ficam armazenadas enquanto o usuário permanece em nosso site e são excluídas logo em seguida. Mantemos registros (logs) para melhorar nosso software, mas os dados neles contidos são anonimizados.',
+-    browserStorage:
+-      'Não usamos cookies, mas seu progresso no jogo é guardado no navegador como dados do site. Seu progresso não é salvo no servidor; se você apagar o armazenamento do navegador, ele se perde por completo.',
+-    serverLocation: 'Localização do nosso servidor: {{location}}.',
++    network:
++      'O Lean Offline funciona sem conexão com a internet: o aplicativo não tem permissão para usar a rede e não envia nada para lugar nenhum.',
++    storage:
++      'Ele guarda neste dispositivo, em seu próprio armazenamento: seu progresso nos jogos, suas configurações e os comandos, as respostas e o histórico do console do Lean. O Android também mantém no dispositivo o registro habitual do aplicativo. Desinstalar o aplicativo apaga tudo o que está em seu próprio armazenamento.',
++    links:
++      'Links para sites, por exemplo para o repositório de um jogo ou para a documentação on-line, abrem no seu navegador; lá vale a política de privacidade de cada site.',
+   },
+   appBar: {
+     backToLanding: 'Voltar à seleção de jogos',
+@@ -56,6 +57,7 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+     eraseTitle: 'Limpar progresso',
+     impressum: 'Impressum',
+     privacy: 'Política de privacidade',
++    about: 'Sobre',
+     preferences: 'Preferências',
+     console: 'Console do Lean',
+     github: 'Ver o servidor de jogos Lean no GitHub',
+@@ -83,9 +85,37 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+       auto: 'Automático',
+       dark: 'Escuro',
+     },
+-    browserStorage: 'Armazenamento do navegador',
+-    savePreferences:
+-      'Salvar minhas configurações (no armazenamento do navegador)',
++    browserStorage: 'Armazenamento',
++    savePreferences: 'Salvar minhas configurações (neste dispositivo)',
++  },
++  masks: {
++    select: 'Escolha a interface',
++    proof: 'Prova',
++    checking: 'Verificando a prova…',
++    phase: {
++      starting: 'Iniciando o Lean…',
++      loading: 'Carregando as bibliotecas do jogo…',
++      loadingHint: 'Na primeira vez, isso pode demorar um pouco.',
++      checking: 'Verificando a prova…',
++    },
++    elapsed: '{{seconds}} s',
++    transcript: 'Mensagens',
++    inserted: "'{{text}}' inserido",
++    noGoal: 'Não há nenhum objetivo onde inserir',
++    copied: "'{{text}}' copiado para a área de transferência",
++    copyFailed: "Não foi possível copiar '{{text}}' para a área de transferência",
++    line: 'Linha {{line}}',
++    kinds: {
++      error: 'Erro',
++      warning: 'Aviso',
++      information: 'Informação',
++      introduction: 'Introdução',
++      hint: 'Dica',
++      conclusion: 'Conclusão',
++    },
++    // the name of each mask, see `Mask`
++    name_typewriter: 'Máquina de escrever',
++    name_raw: 'Código-fonte',
+   },
+   layout: {
+     openPanel: 'Abrir {{title}}',
+@@ -147,22 +177,22 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Salvamento do progresso',
+       description:
+-        'O jogo guarda seu progresso no armazenamento local do navegador. Se você apagá-lo, seu progresso será perdido!<br/>Atenção: na maioria dos navegadores, apagar os cookies também limpa o armazenamento local (ou "dados locais do site"). Baixe seu progresso antes!',
++        'O aplicativo guarda seu progresso neste dispositivo. Desinstalar o aplicativo ou apagar os dados dele apaga o progresso: salve-o antes em um arquivo com <i>Baixar</i> no menu e carregue-o de novo com <i>Enviar</i>.',
+     },
+     accessibility: {
+       title: 'Acessibilidade',
+       description:
+-        'Se você encontrar qualquer barreira de acessibilidade, entre em contato conosco! Temos o compromisso de resolver essas barreiras da melhor forma possível.',
++        'Se você encontrar alguma barreira de acessibilidade, conte para nós em uma <issueLink>issue no repositório do aplicativo</issueLink>! Faremos o possível para eliminá-la.',
+     },
+     development: {
+       title: 'Desenvolvimento',
+       description:
+-        'O motor do jogo foi criado por <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, sob a liderança de <strong>Markus Zibrowius</strong>. O código-fonte deste motor de jogos Lean está <githubLink>disponível no Github</githubLink>. Se você tiver algum problema, abra uma <issueLink>Issue no Github</issueLink> ou entre em contato diretamente.',
++        'O motor do jogo foi criado por <strong>Alexander Bentkamp</strong>, <strong>Jon Eugster</strong>, sob a liderança de <strong>Marcus Zibrowius</strong>. O código-fonte deste motor de jogos Lean está <githubLink>disponível no Github</githubLink>. Este aplicativo o executa no seu celular: se tiver algum problema, abra uma <issueLink>issue no repositório do aplicativo</issueLink>.',
+     },
+     funding: {
+       title: 'Financiamento',
+       description:
+-        'Este servidor é hospedado na Heinrich Heine University Düsseldorf. O software leangame foi desenvolvido como parte do projeto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financiado pelo programa <i>Freiraum 2022</i> da <i>Stiftung Innovation in der Hochschullehre</i>. A manutenção e o desenvolvimento contínuos contam com o generoso apoio da <i>Renaissance Philanthropy</i> por meio do <i>AI for Math Fund</i>.',
++        'O software leangame foi desenvolvido como parte do projeto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financiado pelo programa <i>Freiraum 2022</i> da <i>Stiftung Innovation in der Hochschullehre</i>. A manutenção e o desenvolvimento contínuos contam com o generoso apoio da <i>Renaissance Philanthropy</i> por meio do <i>AI for Math Fund</i>.',
+     },
+   },
+   progress: {
+@@ -195,7 +225,7 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+     help: '<p>As regras do jogo determinam se é permitido pular níveis e se o jogo verifica as provas para permitir apenas táticas e teoremas desbloqueados.</p><p>Observação: as táticas (ou teoremas) "desbloqueados" são determinados por duas coisas: o conjunto mínimo de táticas necessárias para resolver um nível, mais quaisquer táticas que você desbloqueou em outro nível. Ou seja, se você desbloquear <code>simp</code> em um nível, poderá usá-la daí em diante em qualquer nível.</p>',
+   },
+   landing: {
+-    title: 'Servidor de Jogos Lean',
++    title: 'Lean Offline',
+     subtitle:
+       'Um repositório de jogos de aprendizado para o assistente de provas <leanLink>Lean</leanLink> <i>(Lean 4)</i> e sua biblioteca matemática <mathlibLink>mathlib</mathlibLink>',
+     games: {
+@@ -228,30 +258,42 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+           'Temas de cursos universitários de matemática ou computação.',
+       },
+     },
+-    capacity: {
+-      title: 'Capacidade do servidor',
+-      description:
+-        'Como este servidor executa o Lean em máquinas da nossa universidade, ele tem capacidade limitada. Estimamos que nossa configuração suporte cerca de 50 jogos simultâneos com alto desempenho e até 180 jogos simultâneos em ritmo mais lento.',
+-      players: 'Jogadores ativos: <strong>{{count}}</strong>',
+-      memory: 'RAM: <strong>{{value}} %</strong> usado.',
+-      cpu: 'CPU: <strong>{{value}} %</strong> usado.',
+-    },
+-    development: {
+-      title: 'Notas de desenvolvimento',
++    about: {
++      title: 'Sobre este aplicativo',
+       description:
+-        'A maioria dos aspectos dos jogos e da infraestrutura ainda está em desenvolvimento. Fique à vontade para abrir uma <issueLink>Issue no GitHub</issueLink> sobre qualquer problema que você encontrar!',
+-    },
+-    newGames: {
+-      title: 'Adicionando novos jogos',
+-      template:
+-        'Se você está pensando em escrever seu próprio jogo, use o <skeletonLink>Repo GameSkeleton no GitHub</skeletonLink> como modelo e leia <docsLink>How to Create a Game</docsLink>, que também explica como carregar seu jogo no servidor e jogá-lo. Se tiver dúvidas, entre em contato conosco.',
+-      featured:
+-        'Os jogos em destaque nesta página são adicionados manualmente. Entre em contato e teremos prazer em adicionar o seu.',
++        'O Lean Offline executa o Lean e estes jogos no seu celular, sem conexão com a internet. Ele se baseia no <gameServerLink>Lean Game Server</gameServerLink> (lean4game) e nos jogos e bibliotecas de seus autores, creditados na página de cada jogo e na página <aboutLink>Sobre</aboutLink>. Se algo não funcionar no aplicativo, abra uma <issueLink>issue no repositório do aplicativo</issueLink>; para os textos ou os níveis de um jogo, no repositório do jogo.',
+     },
+     funding: {
+       title: 'Financiamento',
+       description:
+-        'Este servidor é hospedado na Heinrich Heine University Düsseldorf. O software leangame foi desenvolvido como parte do projeto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financiado pelo programa <i>Freiraum 2022</i> da <i>Stiftung Innovation in der Hochschullehre</i>. A manutenção e o desenvolvimento contínuos contam com o generoso apoio da <i>Renaissance Philanthropy</i> por meio do <i>AI for Math Fund</i>.',
++        'O software leangame foi desenvolvido como parte do projeto <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, financiado pelo programa <i>Freiraum 2022</i> da <i>Stiftung Innovation in der Hochschullehre</i>. A manutenção e o desenvolvimento contínuos contam com o generoso apoio da <i>Renaissance Philanthropy</i> por meio do <i>AI for Math Fund</i>.',
+     },
+   },
++  about: {
++    title: 'Sobre o Lean Offline',
++    intro:
++      'O Lean Offline executa o assistente de provas Lean e jogos para aprendê-lo no seu celular, sem conexão com a internet. O aplicativo é software livre sob a licença MIT; seu <appLink>código-fonte</appLink> está no GitHub. Ele se baseia no trabalho das pessoas e dos projetos abaixo: obrigado! Cada parte tem sua própria licença; os <noticesLink>textos das licenças</noticesLink> acompanham o aplicativo.',
++    groups: {
++      app: 'Este aplicativo',
++      games: 'Jogos',
++      lean: 'O Lean e suas bibliotecas',
++      gameEngine: 'O motor de jogos',
++      docs: 'Documentação off-line',
++      console: 'Console do Lean',
++      fonts: 'Fontes',
++      engine: 'Bibliotecas nativas',
++      android: 'Bibliotecas do Android',
++      npm: 'Pacotes do cliente web',
++    },
++  },
++  credits: {
++    title: 'Créditos',
++    by: 'de {{authors}}',
++    original: 'Jogo original',
++    license: 'Licença: {{license}}',
++    translation: 'Tradução ({{language}}): {{names}}',
++    appTranslation: 'tradução automática de Claude e Codex, revisada por {{reviewer}}',
++    appGaps:
++      'textos que faltavam: tradução automática de Claude e Codex, revisada por {{reviewer}}',
++  },
+ } as const
+diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
+index c415724..8d316e0 100644
+--- a/client/src/translations/ru.ts
++++ b/client/src/translations/ru.ts
+@@ -30,11 +30,12 @@ export const ru: DeepPartialTranslation<typeof en> = {
+   },
+   privacy: {
+     title: 'Политика конфиденциальности',
+-    collectedData:
+-      'Наш сервер собирает метаданные (например, IP-адрес, браузер, операционную систему), а также данные, которые пользователь вводит в редакторе. Эти данные используются для вычисления результата работы Lean и отображения его пользователю. Информация хранится, пока пользователь находится на нашем сайте, и удаляется сразу после этого. Мы ведём журналы для улучшения нашего программного обеспечения, однако содержащиеся в них данные обезличены.',
+-    browserStorage:
+-      'Мы не используем файлы cookie, однако ваш игровой прогресс сохраняется в браузере в виде данных сайта. Игровой прогресс не сохраняется на сервере; если вы очистите хранилище браузера, он будет полностью утерян.',
+-    serverLocation: 'Расположение нашего сервера: {{location}}.',
++    network:
++      'Lean Offline работает без подключения к интернету: у приложения нет разрешения на доступ к сети, и оно ничего никуда не отправляет.',
++    storage:
++      'Оно хранит на этом устройстве, в собственном хранилище: ваш прогресс в играх, ваши настройки, а также команды, ответы и историю консоли Lean. Кроме того, Android, как обычно, ведёт на устройстве журнал приложения. При удалении приложения удаляется всё, что находится в его собственном хранилище.',
++    links:
++      'Ссылки на сайты, например на репозиторий игры или на онлайн-документацию, открываются в браузере; там действует политика конфиденциальности соответствующего сайта.',
+   },
+   appBar: {
+     backToLanding: 'Вернуться к выбору игр',
+@@ -56,6 +57,7 @@ export const ru: DeepPartialTranslation<typeof en> = {
+     eraseTitle: 'Очистить прогресс',
+     impressum: 'Юридическая информация',
+     privacy: 'Политика конфиденциальности',
++    about: 'О приложении',
+     preferences: 'Настройки',
+     console: 'Консоль Lean',
+     github: 'Посмотреть Lean Game Server на GitHub',
+@@ -83,8 +85,37 @@ export const ru: DeepPartialTranslation<typeof en> = {
+       auto: 'Авто',
+       dark: 'Тёмная',
+     },
+-    browserStorage: 'Хранилище браузера',
+-    savePreferences: 'Сохранять мои настройки (в хранилище браузера)',
++    browserStorage: 'Хранилище',
++    savePreferences: 'Сохранять мои настройки (на этом устройстве)',
++  },
++  masks: {
++    select: 'Выберите интерфейс',
++    proof: 'Доказательство',
++    checking: 'Проверка доказательства…',
++    phase: {
++      starting: 'Запуск Lean…',
++      loading: 'Загрузка библиотек игры…',
++      loadingHint: 'В первый раз это может занять некоторое время.',
++      checking: 'Проверка доказательства…',
++    },
++    elapsed: '{{seconds}} с',
++    transcript: 'Сообщения',
++    inserted: 'Вставлено: «{{text}}»',
++    noGoal: 'Нет цели, в которую можно вставить',
++    copied: '«{{text}}» скопировано в буфер обмена',
++    copyFailed: 'Не удалось скопировать «{{text}}» в буфер обмена',
++    line: 'Строка {{line}}',
++    kinds: {
++      error: 'Ошибка',
++      warning: 'Предупреждение',
++      information: 'Информация',
++      introduction: 'Введение',
++      hint: 'Подсказка',
++      conclusion: 'Заключение',
++    },
++    // the name of each mask, see `Mask`
++    name_typewriter: 'Строчный режим',
++    name_raw: 'Исходный код',
+   },
+   layout: {
+     openPanel: 'Открыть: {{title}}',
+@@ -146,22 +177,22 @@ export const ru: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Сохранение прогресса',
+       description:
+-        'Игра сохраняет ваш прогресс в локальном хранилище браузера. Если вы его очистите, прогресс будет утерян!<br/>Внимание: в большинстве браузеров удаление файлов cookie также очищает локальное хранилище (или «локальные данные сайта»). Обязательно сначала скачайте файл с вашим игровым прогрессом!',
++        'Приложение хранит ваш прогресс на этом устройстве. Если удалить приложение или очистить его данные, прогресс пропадёт: сначала сохраните его в файл через пункт меню <i>Скачать</i>, а потом загрузите обратно через <i>Загрузить</i>.',
+     },
+     accessibility: {
+       title: 'Доступность',
+       description:
+-        'Если у вас возникли проблемы с доступностью интерфейса, свяжитесь с нами! Мы делаем всё возможное, чтобы наша платформа была удобна для всех.',
++        'Если вы сталкиваетесь с барьерами доступности, сообщите нам, пожалуйста, в <issueLink>issue в репозитории приложения</issueLink>! Мы сделаем всё возможное, чтобы их устранить.',
+     },
+     development: {
+       title: 'Разработка',
+       description:
+-        'Игровой движок создан <strong>Александром Бенткампом</strong> и <strong>Йон Ойґстер</strong> под руководством <strong>Маркуса Цибровиуса</strong>. Исходный код этого игрового движка Lean <githubLink>доступен на GitHub</githubLink>. Если у вас возникнут какие-либо проблемы, создайте <issueLink>issue на GitHub</issueLink> или свяжитесь с нами напрямую.',
++        'Игровой движок создан <strong>Александром Бенткампом</strong> и <strong>Йон Ойґстер</strong> под руководством <strong>Маркуса Цибровиуса</strong>. Исходный код этого игрового движка Lean <githubLink>доступен на GitHub</githubLink>. Это приложение запускает его на вашем телефоне: если возникнут проблемы, создайте, пожалуйста, <issueLink>issue в репозитории приложения</issueLink>.',
+     },
+     funding: {
+       title: 'Финансирование',
+       description:
+-        'Этот сервер размещён в Дюссельдорфском университете имени Генриха Гейне. Программное обеспечение leangame было разработано в рамках проекта <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> при финансовой поддержке программы <i>Freiraum 2022</i> фонда <i>Stiftung Innovation in der Hochschullehre</i>. Дальнейшая поддержка и разработка щедро финансируются организацией <i>Renaissance Philanthropy</i> в рамках фонда <i>AI for Math Fund</i>.',
++        'Программное обеспечение leangame было разработано в рамках проекта <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> при финансовой поддержке программы <i>Freiraum 2022</i> фонда <i>Stiftung Innovation in der Hochschullehre</i>. Дальнейшая поддержка и разработка щедро финансируются организацией <i>Renaissance Philanthropy</i> в рамках фонда <i>AI for Math Fund</i>.',
+     },
+   },
+   progress: {
+@@ -194,7 +225,7 @@ export const ru: DeepPartialTranslation<typeof en> = {
+     help: '<p>Правила игры определяют, можно ли пропускать уровни, и следит ли игра за тем, чтобы в доказательствах использовались только разблокированные тактики и теоремы.</p><p>Примечание: «разблокированные» тактики (или теоремы) определяются двумя факторами: набором минимальных тактик, необходимых для решения уровня, а также любыми тактиками, которые вы разблокировали на других уровнях. Это значит, что если вы разблокируете <code>simp</code> на одном уровне, то сможете использовать её в дальнейшем на любом уровне.</p>',
+   },
+   landing: {
+-    title: 'Игровой сервер Lean',
++    title: 'Lean Offline',
+     subtitle:
+       'Репозиторий обучающих игр для системы интерактивного доказательства теорем <leanLink>Lean</leanLink> <i>(Lean 4)</i> и её математической библиотеки <mathlibLink>mathlib</mathlibLink>',
+     games: {
+@@ -226,30 +257,41 @@ export const ru: DeepPartialTranslation<typeof en> = {
+         description: 'Темы университетских курсов математики или информатики.',
+       },
+     },
+-    capacity: {
+-      title: 'Мощность сервера',
+-      description:
+-        'Поскольку этот сервер работает на наших университетских машинах, его мощность ограничена. По нашей оценке, он поддерживает около 50 одновременных игр с высокой производительностью и до 180 одновременных игр в более медленном темпе.',
+-      players: 'Активные игроки: <strong>{{count}}</strong>',
+-      memory: 'RAM: <strong>{{value}} %</strong> использовано.',
+-      cpu: 'CPU: <strong>{{value}} %</strong> использовано.',
+-    },
+-    development: {
+-      title: 'Заметки о разработке',
++    about: {
++      title: 'О приложении',
+       description:
+-        'Большинство аспектов игр и инфраструктуры пока находятся в разработке. Не стесняйтесь открывать <issueLink>issue на GitHub</issueLink>, если столкнётесь с какими-либо проблемами!',
+-    },
+-    newGames: {
+-      title: 'Добавление новых игр',
+-      template:
+-        'Если вы планируете написать собственную игру, используйте <skeletonLink>репозиторий GameSkeleton на GitHub</skeletonLink> в качестве шаблона и прочитайте руководство «<docsLink>Как создать игру</docsLink>», в котором также объясняется, как загрузить игру на сервер и играть в неё. Будем рады, если вы свяжетесь с нами при возникновении вопросов.',
+-      featured:
+-        'Игры, представленные на этой странице, добавляются вручную. Свяжитесь с нами, и мы с радостью добавим вашу игру.',
++        'Lean Offline запускает Lean и эти игры на вашем телефоне без подключения к интернету. Приложение основано на <gameServerLink>Lean Game Server</gameServerLink> (lean4game) и на играх и библиотеках их авторов, которые указаны на странице каждой игры и на странице <aboutLink>О приложении</aboutLink>. Если в приложении что-то не работает, создайте, пожалуйста, <issueLink>issue в репозитории приложения</issueLink>; если дело в текстах или уровнях игры, то в репозитории игры.',
+     },
+     funding: {
+       title: 'Финансирование',
+       description:
+-        'Этот сервер размещён в Дюссельдорфском университете имени Генриха Гейне. Программное обеспечение leangame было разработано в рамках проекта <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> при финансовой поддержке программы <i>Freiraum 2022</i> фонда <i>Stiftung Innovation in der Hochschullehre</i>. Дальнейшая поддержка и разработка щедро финансируются организацией <i>Renaissance Philanthropy</i> в рамках фонда <i>AI for Math Fund</i>.',
++        'Программное обеспечение leangame было разработано в рамках проекта <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> при финансовой поддержке программы <i>Freiraum 2022</i> фонда <i>Stiftung Innovation in der Hochschullehre</i>. Дальнейшая поддержка и разработка щедро финансируются организацией <i>Renaissance Philanthropy</i> в рамках фонда <i>AI for Math Fund</i>.',
+     },
+   },
++  about: {
++    title: 'О Lean Offline',
++    intro:
++      'Lean Offline запускает на вашем телефоне без подключения к интернету систему доказательств Lean и обучающие игры для неё. Приложение является свободным программным обеспечением под лицензией MIT; его <appLink>исходный код</appLink> опубликован на GitHub. Оно основано на труде людей и проектов, перечисленных ниже: спасибо им! У каждой части своя лицензия; <noticesLink>тексты лицензий</noticesLink> входят в состав приложения.',
++    groups: {
++      app: 'Это приложение',
++      games: 'Игры',
++      lean: 'Lean и его библиотеки',
++      gameEngine: 'Игровой движок',
++      docs: 'Офлайн-документация',
++      console: 'Консоль Lean',
++      fonts: 'Шрифты',
++      engine: 'Нативные библиотеки',
++      android: 'Библиотеки Android',
++      npm: 'Пакеты веб-клиента',
++    },
++  },
++  credits: {
++    title: 'Авторы',
++    by: 'авторы: {{authors}}',
++    original: 'Оригинальная игра',
++    license: 'Лицензия: {{license}}',
++    translation: 'Перевод ({{language}}): {{names}}',
++    appTranslation: 'машинный перевод Claude и Codex, проверка: {{reviewer}}',
++    appGaps: 'недостающие тексты: машинный перевод Claude и Codex, проверка: {{reviewer}}',
++  },
+ } as const
+diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
+index 7ee6465..2632240 100644
+--- a/client/src/translations/uk.ts
++++ b/client/src/translations/uk.ts
+@@ -30,11 +30,12 @@ export const uk: DeepPartialTranslation<typeof en> = {
+   },
+   privacy: {
+     title: 'Політика конфіденційності',
+-    collectedData:
+-      'Наш сервер збирає метадані (такі як IP-адреса, браузер, операційна система) та дані, які користувач вводить у редактор. Ці дані використовуються для обчислення результату Lean і його відображення користувачеві. Інформація зберігається протягом часу перебування користувача на нашому вебсайті й одразу після цього видаляється. Ми ведемо журнали (логи) для вдосконалення нашого програмного забезпечення, але всі дані в них анонімізовані.',
+-    browserStorage:
+-      'Ми не використовуємо файли cookie, проте ваш ігровий прогрес зберігається в браузері як дані сайту. Ваш ігровий прогрес не зберігається на сервері; якщо ви видалите дані сховища браузера, він буде повністю втрачений.',
+-    serverLocation: 'Розташування нашого сервера: {{location}}.',
++    network:
++      'Lean Offline працює без підключення до інтернету: застосунок не має дозволу на доступ до мережі й нічого нікуди не надсилає.',
++    storage:
++      'Він зберігає на цьому пристрої, у власному сховищі: ваш прогрес в іграх, ваші налаштування, а також команди, відповіді та історію консолі Lean. Крім того, Android, як зазвичай, веде на пристрої журнал застосунку. Під час видалення застосунку видаляється все, що є в його власному сховищі.',
++    links:
++      'Посилання на сайти, наприклад на репозиторій гри чи на онлайн-документацію, відкриваються в браузері; там діє політика конфіденційності відповідного сайту.',
+   },
+   appBar: {
+     backToLanding: 'Повернутися до вибору ігор',
+@@ -56,6 +57,7 @@ export const uk: DeepPartialTranslation<typeof en> = {
+     eraseTitle: 'Очистити прогрес',
+     impressum: 'Імпресум',
+     privacy: 'Політика конфіденційності',
++    about: 'Про застосунок',
+     preferences: 'Уподобання',
+     console: 'Консоль Lean',
+     github: 'Переглянути Lean Game Server на GitHub',
+@@ -83,8 +85,37 @@ export const uk: DeepPartialTranslation<typeof en> = {
+       auto: 'Автоматично',
+       dark: 'Темна',
+     },
+-    browserStorage: 'Браузерне сховище',
+-    savePreferences: 'Зберегти мої налаштування (у сховищі браузера)',
++    browserStorage: 'Сховище',
++    savePreferences: 'Зберігати мої налаштування (на цьому пристрої)',
++  },
++  masks: {
++    select: 'Виберіть інтерфейс',
++    proof: 'Доказ',
++    checking: 'Перевірка доказу…',
++    phase: {
++      starting: 'Запуск Lean…',
++      loading: 'Завантаження бібліотек гри…',
++      loadingHint: 'Першого разу це може зайняти трохи часу.',
++      checking: 'Перевірка доказу…',
++    },
++    elapsed: '{{seconds}} с',
++    transcript: 'Повідомлення',
++    inserted: 'Вставлено: «{{text}}»',
++    noGoal: 'Немає мети, куди можна вставити',
++    copied: '«{{text}}» скопійовано в буфер обміну',
++    copyFailed: 'Не вдалося скопіювати «{{text}}» у буфер обміну',
++    line: 'Рядок {{line}}',
++    kinds: {
++      error: 'Помилка',
++      warning: 'Попередження',
++      information: 'Інформація',
++      introduction: 'Вступ',
++      hint: 'Підказка',
++      conclusion: 'Висновок',
++    },
++    // the name of each mask, see `Mask`
++    name_typewriter: 'Друкарська машинка',
++    name_raw: 'Вихідний код',
+   },
+   layout: {
+     openPanel: 'Відкрити: {{title}}',
+@@ -146,22 +177,22 @@ export const uk: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Збереження прогресу',
+       description:
+-        'Гра зберігає ваш прогрес у локальному сховищі браузера. Якщо ви видалите ці дані, прогрес буде втрачено!<br/>Попередження: у більшості браузерів видалення файлів cookie також призводить до очищення локального сховища (або «локальних даних сайту»). Обов’язково збережіть (завантажте) свій ігровий прогрес перед цим!',
++        'Застосунок зберігає ваш прогрес на цьому пристрої. Якщо видалити застосунок або очистити його дані, прогрес зникне: спершу збережіть його у файл через пункт меню <i>Скачати</i>, а потім завантажте назад через <i>Завантажити</i>.',
+     },
+     accessibility: {
+       title: 'Доступність',
+       description:
+-        'Якщо у вас виникли будь-які перешкоди з доступністю, зв’яжіться з нами! Ми докладаємо всіх зусиль, щоб усунути такі перешкоди.',
++        "Якщо ви стикаєтеся з бар'єрами доступності, повідомте нам, будь ласка, в <issueLink>issue в репозиторії застосунку</issueLink>! Ми зробимо все можливе, щоб їх усунути.",
+     },
+     development: {
+       title: 'Розробка',
+       description:
+-        'Ігровий рушій розробили <strong>Александер Бенткамп</strong> і <strong>Йон Ойґстер</strong> під керівництвом <strong>Маркуса Цібровіуса</strong>. Вихідний код цього ігрового рушія на базі Lean <githubLink>доступний на GitHub</githubLink>. Якщо ви зіткнетеся з будь-якими проблемами, будь ласка, створіть <issueLink>запит (Issue) на GitHub</issueLink> або зв’яжіться з нами безпосередньо.',
++        'Ігровий рушій розробили <strong>Александер Бенткамп</strong> і <strong>Йон Ойґстер</strong> під керівництвом <strong>Маркуса Цібровіуса</strong>. Вихідний код цього ігрового рушія на базі Lean <githubLink>доступний на GitHub</githubLink>. Цей застосунок запускає його на вашому телефоні: якщо виникнуть проблеми, створіть, будь ласка, <issueLink>issue в репозиторії застосунку</issueLink>.',
+     },
+     funding: {
+       title: 'Фінансування',
+       description:
+-        'Цей сервер розміщено в Heinrich Heine University Düsseldorf. Програмне забезпечення leangame було розроблено як частина проєкту <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, профінансованого програмою <i>Freiraum 2022</i> від <i>Stiftung Innovation in der Hochschullehre</i>. Поточна підтримка та розробка щедро підтримуються <i>Renaissance Philanthropy</i> через <i>AI for Math Fund</i>.',
++        'Програмне забезпечення leangame було розроблено як частина проєкту <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, профінансованого програмою <i>Freiraum 2022</i> від <i>Stiftung Innovation in der Hochschullehre</i>. Поточна підтримка та розробка щедро підтримуються <i>Renaissance Philanthropy</i> через <i>AI for Math Fund</i>.',
+     },
+   },
+   progress: {
+@@ -193,7 +224,7 @@ export const uk: DeepPartialTranslation<typeof en> = {
+     help: '<p>Правила гри визначають, чи можна пропускати рівні та чи перевіряються ігри, щоб дозволити лише розблоковані тактики та теореми в доказах.</p><p>Примітка. "Розблоковані" тактики (або теореми) визначаються двома речами: набором мінімальних тактик, необхідних для проходження рівня, плюс будь-які тактики, які ви розблокували на іншому рівні. Це означає, що якщо ви розблокуєте <code>simp</code> на рівні, ви зможете використовувати його на будь-якому рівні.</p>',
+   },
+   landing: {
+-    title: 'Ігровий сервер Lean',
++    title: 'Lean Offline',
+     subtitle:
+       'Репозиторій навчальних ігор для помічника з доказів <leanLink>Lean</leanLink> <i>(Lean 4)</i> і його математичної бібліотеки <mathlibLink>mathlib</mathlibLink>',
+     games: {
+@@ -226,30 +257,41 @@ export const uk: DeepPartialTranslation<typeof en> = {
+         description: 'Теми університетських курсів математики або інформатики.',
+       },
+     },
+-    capacity: {
+-      title: 'Потужність сервера',
+-      description:
+-        'Оскільки цей сервер запускає Lean на машинах нашого університету, він має обмежену потужність. Ми оцінюємо, що наша конфігурація буде підтримувати близько 50 одночасних ігор з високою продуктивністю і до 180 одночасних ігор з меншою швидкістю.',
+-      players: 'Активні гравці: <strong>{{count}}</strong>',
+-      memory: 'ОЗП: <strong>{{value}} %</strong> використовується.',
+-      cpu: 'ЦПУ: <strong>{{value}} %</strong> використовується.',
+-    },
+-    development: {
+-      title: 'Нотатки щодо розробки',
++    about: {
++      title: 'Про застосунок',
+       description:
+-        'Більшість аспектів ігор та інфраструктури все ще знаходяться в розробці. Не соромтеся надсилати <issueLink>GitHub issue</issueLink> про будь-які проблеми, які виникають!',
+-    },
+-    newGames: {
+-      title: 'Додавання нових ігор',
+-      template:
+-        'Якщо ви плануєте написати власну гру, вам слід використовувати <skeletonLink>репозиторій GameSkeleton на GitHub</skeletonLink> як шаблон і прочитати <docsLink>Як створити гру</docsLink>, де також пояснюється, як завантажити гру на сервер і грати в неї. Якщо у вас виникнуть запитання, зв’яжіться з нами.',
+-      featured:
+-        'Рекомендовані ігри на цій сторінці додаються вручну. Зв’яжіться з нами, і ми з радістю додамо ваші.',
++        'Lean Offline запускає Lean і ці ігри на вашому телефоні без підключення до інтернету. Застосунок побудовано на <gameServerLink>Lean Game Server</gameServerLink> (lean4game) та на іграх і бібліотеках їхніх авторів, яких зазначено на сторінці кожної гри та на сторінці <aboutLink>Про застосунок</aboutLink>. Якщо щось не працює в застосунку, створіть, будь ласка, <issueLink>issue в репозиторії застосунку</issueLink>; якщо йдеться про тексти чи рівні гри, то в репозиторії гри.',
+     },
+     funding: {
+       title: 'Фінансування',
+       description:
+-        'Цей сервер розміщено в Heinrich Heine University Düsseldorf. Програмне забезпечення leangame було розроблено як частина проєкту <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, профінансованого програмою <i>Freiraum 2022</i> від <i>Stiftung Innovation in der Hochschullehre</i>. Поточна підтримка та розробка щедро підтримуються <i>Renaissance Philanthropy</i> через <i>AI for Math Fund</i>.',
++        'Програмне забезпечення leangame було розроблено як частина проєкту <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink>, профінансованого програмою <i>Freiraum 2022</i> від <i>Stiftung Innovation in der Hochschullehre</i>. Поточна підтримка та розробка щедро підтримуються <i>Renaissance Philanthropy</i> через <i>AI for Math Fund</i>.',
+     },
+   },
++  about: {
++    title: 'Про Lean Offline',
++    intro:
++      'Lean Offline запускає на вашому телефоні без підключення до інтернету систему доведень Lean і навчальні ігри для неї. Застосунок є вільним програмним забезпеченням під ліцензією MIT; його <appLink>вихідний код</appLink> опубліковано на GitHub. Він побудований на праці людей і проєктів, наведених нижче: дякуємо їм! Кожна частина має власну ліцензію; <noticesLink>тексти ліцензій</noticesLink> входять до складу застосунку.',
++    groups: {
++      app: 'Цей застосунок',
++      games: 'Ігри',
++      lean: 'Lean і його бібліотеки',
++      gameEngine: 'Ігровий рушій',
++      docs: 'Офлайн-документація',
++      console: 'Консоль Lean',
++      fonts: 'Шрифти',
++      engine: 'Нативні бібліотеки',
++      android: 'Бібліотеки Android',
++      npm: 'Пакети вебклієнта',
++    },
++  },
++  credits: {
++    title: 'Автори',
++    by: 'автори: {{authors}}',
++    original: 'Оригінальна гра',
++    license: 'Ліцензія: {{license}}',
++    translation: 'Переклад ({{language}}): {{names}}',
++    appTranslation: 'машинний переклад Claude і Codex, перевірка: {{reviewer}}',
++    appGaps: 'відсутні тексти: машинний переклад Claude і Codex, перевірка: {{reviewer}}',
++  },
+ } as const
+diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
+index 9aad2a8..0084c06 100644
+--- a/client/src/translations/zh.ts
++++ b/client/src/translations/zh.ts
+@@ -29,11 +29,10 @@ export const zh: DeepPartialTranslation<typeof en> = {
+   },
+   privacy: {
+     title: '隐私政策',
+-    collectedData:
+-      '我们的服务器会收集元数据（例如 IP 地址、浏览器、操作系统）以及用户在编辑器中输入的数据。这些数据用于计算 Lean 的输出并显示给用户。这些信息仅在用户停留在我们网站期间保存，之后会立即删除。我们保留日志以改进软件，但其中的数据已匿名化。',
+-    browserStorage:
+-      '我们不使用 Cookie，但你的游戏进度会作为网站数据保存在浏览器中。你的游戏进度不会保存在服务器上；如果你删除浏览器存储，进度将彻底丢失。',
+-    serverLocation: '服务器所在地：{{location}}。',
++    network: 'Lean Offline 无需联网即可工作：应用没有使用网络的权限，也不会向任何地方发送任何内容。',
++    storage:
++      '它在本设备上、自己的存储空间中保存：你在游戏中的进度、你的设置，以及 Lean 控制台的命令、回答和历史记录。Android 也会照常在设备上保留应用的日志。卸载应用会删除其自身存储空间中的所有内容。',
++    links: '指向网站的链接（例如游戏的代码仓库或在线文档）会在你的浏览器中打开；在那里适用相应网站的隐私政策。',
+   },
+   appBar: {
+     backToLanding: '返回游戏选择',
+@@ -55,6 +54,7 @@ export const zh: DeepPartialTranslation<typeof en> = {
+     eraseTitle: '清除进度',
+     impressum: '版权声明',
+     privacy: '隐私政策',
++    about: '关于',
+     preferences: '偏好设置',
+     console: 'Lean 控制台',
+     github: '在 GitHub 上查看 Lean 游戏服务器',
+@@ -82,8 +82,37 @@ export const zh: DeepPartialTranslation<typeof en> = {
+       auto: '自动',
+       dark: '深色',
+     },
+-    browserStorage: '浏览器存储',
+-    savePreferences: '保存我的设置（在浏览器中存储）',
++    browserStorage: '存储',
++    savePreferences: '保存我的设置（在本设备上）',
++  },
++  masks: {
++    select: '选择界面',
++    proof: '证明',
++    checking: '正在检查证明…',
++    phase: {
++      starting: '正在启动 Lean…',
++      loading: '正在加载游戏的库…',
++      loadingHint: '第一次可能需要一些时间。',
++      checking: '正在检查证明…',
++    },
++    elapsed: '{{seconds}} 秒',
++    transcript: '消息',
++    inserted: '已插入“{{text}}”',
++    noGoal: '没有可以插入的目标',
++    copied: '已将“{{text}}”复制到剪贴板',
++    copyFailed: '无法将“{{text}}”复制到剪贴板',
++    line: '第 {{line}} 行',
++    kinds: {
++      error: '错误',
++      warning: '警告',
++      information: '信息',
++      introduction: '介绍',
++      hint: '提示',
++      conclusion: '总结',
++    },
++    // the name of each mask, see `Mask`
++    name_typewriter: '打字机',
++    name_raw: '源代码',
+   },
+   layout: {
+     openPanel: '打开{{title}}',
+@@ -144,23 +173,21 @@ export const zh: DeepPartialTranslation<typeof en> = {
+   gameInfo: {
+     progressSaving: {
+       title: '进度保存',
+-      description:
+-        '游戏会将你的进度保存在浏览器的本地存储中。如果你删除它，进度将会丢失！<br/>警告：在大多数浏览器中，删除 Cookie 也会清除本地存储（或“本地网站数据”）。请务必先下载你的游戏进度！',
++      description: '应用将你的进度保存在本设备上。卸载应用或清除其数据会删除进度：请先通过菜单中的<i>下载</i>将进度保存为文件，之后可通过<i>上传</i>重新载入。',
+     },
+     accessibility: {
+       title: '无障碍',
+-      description:
+-        '如果你遇到任何无障碍方面的困难，请与我们联系！我们将尽最大努力解决这些问题。',
++      description: '如果你遇到任何无障碍方面的障碍，请在<issueLink>应用的代码仓库中提交 issue</issueLink>告诉我们！我们会尽最大努力解决。',
+     },
+     development: {
+       title: '开发',
+       description:
+-        '游戏引擎由 <strong>Alexander Bentkamp</strong>、<strong>Jon Eugster</strong> 在 <strong>Markus Zibrowius</strong> 的领导下创建。此 Lean 游戏引擎的源代码<githubLink>可在 GitHub 上获取</githubLink>。如果你遇到任何问题，请<issueLink>在 GitHub 上提交 issue</issueLink>或直接与我们联系。',
++        '游戏引擎由 <strong>Alexander Bentkamp</strong>、<strong>Jon Eugster</strong> 在 <strong>Marcus Zibrowius</strong> 的领导下创建。此 Lean 游戏引擎的源代码<githubLink>可在 GitHub 上获取</githubLink>。本应用在你的手机上运行它：如果遇到任何问题，请在<issueLink>应用的代码仓库中提交 issue</issueLink>。',
+     },
+     funding: {
+       title: '资助',
+       description:
+-        '本服务器托管于杜塞尔多夫海因里希·海涅大学。leangame 软件是 <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> 项目的一部分，该项目由 <i>Stiftung Innovation in der Hochschullehre</i> 的 <i>Freiraum 2022</i> 计划资助。后续的维护和开发由 <i>Renaissance Philanthropy</i> 通过 <i>AI for Math Fund</i> 慷慨支持。',
++        'leangame 软件是 <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> 项目的一部分，该项目由 <i>Stiftung Innovation in der Hochschullehre</i> 的 <i>Freiraum 2022</i> 计划资助。后续的维护和开发由 <i>Renaissance Philanthropy</i> 通过 <i>AI for Math Fund</i> 慷慨支持。',
+     },
+   },
+   progress: {
+@@ -192,7 +219,7 @@ export const zh: DeepPartialTranslation<typeof en> = {
+     help: '<p>游戏规则决定是否允许跳过关卡，以及游戏是否只允许在证明中使用已解锁的策略和定理。</p><p>注意：“解锁”的策略（或定理）由两个因素决定：解决关卡所需的最小策略集合，加上你在其他关卡中解锁的任何策略。这意味着，如果你在某个关卡中解锁了<code>simp</code>，你可以在任何关卡中使用它。</p>',
+   },
+   landing: {
+-    title: 'Lean 游戏服务器',
++    title: 'Lean Offline',
+     subtitle:
+       '这是一个为证明助手 <leanLink>Lean</leanLink> <i>(Lean 4)</i> 及其数学库 <mathlibLink>mathlib</mathlibLink> 设计的学习游戏库',
+     games: {
+@@ -223,30 +250,41 @@ export const zh: DeepPartialTranslation<typeof en> = {
+         description: '大学数学或计算机科学课程中的主题。',
+       },
+     },
+-    capacity: {
+-      title: '服务器容量',
++    about: {
++      title: '关于本应用',
+       description:
+-        '由于此服务器在我们大学的机器上运行 Lean，其容量有限。我们估计当前配置可以高性能支持约 50 个同时进行的游戏，以较慢的速度最多支持 180 个。',
+-      players: '活跃玩家：<strong>{{count}}</strong>',
+-      memory: 'RAM：已使用 <strong>{{value}} %</strong>。',
+-      cpu: 'CPU：已使用 <strong>{{value}} %</strong>。',
+-    },
+-    development: {
+-      title: '开发笔记',
+-      description:
+-        '游戏和基础设施的大部分内容仍在开发中。如果遇到任何问题，欢迎提交 <issueLink>GitHub Issue</issueLink>！',
+-    },
+-    newGames: {
+-      title: '添加新游戏',
+-      template:
+-        '如果你打算编写自己的游戏，可以使用 <skeletonLink>GameSkeleton GitHub Repo</skeletonLink> 作为模板，并参阅 <docsLink>如何创建游戏</docsLink>，其中也详细介绍了如何将游戏加载到服务器并进行游戏。如果你有任何疑问，请随时联系我们。',
+-      featured:
+-        '本页上的精选游戏都是手动添加的。如果你想添加你的游戏，请与我们联系，我们非常欢迎。',
++        'Lean Offline 在你的手机上运行 Lean 和这些游戏，无需联网。它基于 <gameServerLink>Lean Game Server</gameServerLink>（lean4game）以及各位作者的游戏和库构建，作者们列在每个游戏的页面和<aboutLink>关于</aboutLink>页面上。如果应用中有功能无法正常工作，请在<issueLink>应用的代码仓库中提交 issue</issueLink>；如果是某个游戏的文本或关卡的问题，请在该游戏的代码仓库中提交。',
+     },
+     funding: {
+       title: '资助',
+       description:
+-        '本服务器托管于杜塞尔多夫海因里希·海涅大学。leangame 软件是 <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> 项目的一部分，该项目由 <i>Stiftung Innovation in der Hochschullehre</i> 的 <i>Freiraum 2022</i> 计划资助。后续的维护和开发由 <i>Renaissance Philanthropy</i> 通过 <i>AI for Math Fund</i> 慷慨支持。',
++        'leangame 软件是 <adamLink>ADAM: Anticipating the Digital Age of Mathematics</adamLink> 项目的一部分，该项目由 <i>Stiftung Innovation in der Hochschullehre</i> 的 <i>Freiraum 2022</i> 计划资助。后续的维护和开发由 <i>Renaissance Philanthropy</i> 通过 <i>AI for Math Fund</i> 慷慨支持。',
++    },
++  },
++  about: {
++    title: '关于 Lean Offline',
++    intro:
++      'Lean Offline 在你的手机上运行证明助手 Lean 以及学习 Lean 的游戏，无需联网。本应用是采用 MIT 许可证的自由软件；其<appLink>源代码</appLink>在 GitHub 上。它建立在下列人员和项目的工作之上，谢谢你们！每个部分都有各自的许可证；<noticesLink>许可证全文</noticesLink>随应用提供。',
++    groups: {
++      app: '本应用',
++      games: '游戏',
++      lean: 'Lean 及其库',
++      gameEngine: '游戏引擎',
++      docs: '离线文档',
++      console: 'Lean 控制台',
++      fonts: '字体',
++      engine: '原生库',
++      android: 'Android 库',
++      npm: 'Web 客户端的软件包',
+     },
+   },
++  credits: {
++    title: '致谢',
++    by: '作者：{{authors}}',
++    original: '原版游戏',
++    license: '许可证：{{license}}',
++    translation: '翻译（{{language}}）：{{names}}',
++    appTranslation: 'Claude 和 Codex 机器翻译，{{reviewer}} 审校',
++    appGaps: '缺失的文本：Claude 和 Codex 机器翻译，{{reviewer}} 审校',
++  },
+ } as const

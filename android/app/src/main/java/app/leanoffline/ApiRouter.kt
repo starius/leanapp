@@ -28,6 +28,8 @@ class ApiRouter(
     private val lean: LeanServer,
     /** starts installing a game's libraries in the background when the game is opened */
     private val prefetch: (GameEntry) -> Unit,
+    /** a file of the APK's assets, null if there is none */
+    private val asset: (String) -> ByteArray? = { null },
 ) {
 
     private fun findGame(owner: String, repo: String): GameEntry? =
@@ -50,6 +52,10 @@ class ApiRouter(
             method == "GET" && p == listOf("games") -> ApiResponse.json(200, listGames())
             method == "GET" && p == listOf("config") -> ApiResponse.json(200, JSONObject().put("announcements", JSONArray()))
             method == "GET" && p == listOf("load") -> ApiResponse.json(200, JSONObject().put("memory", 0).put("cpu", 0))
+            // the app's About page (client/zz-app-texts.patch) and the license texts it links to
+            method == "GET" && p == listOf("credits") -> ApiResponse.json(200, credits())
+            method == "GET" && p == listOf("notices") ->
+                asset("notices.txt")?.let { ApiResponse(200, it, "text/plain") } ?: ApiResponse.error(404, "Not found")
             p.firstOrNull() == "data" && method == "GET" && p.size >= 4 -> data(p)
             p.firstOrNull() == "i18n" && method == "GET" && p.size == 4 -> {
                 val g = findGame(p[1], p[2]) ?: return ApiResponse.error(404, "Game not found")
@@ -82,6 +88,18 @@ class ApiRouter(
         return arr
     }
 
+    /** A game's credits for the client: content/games.json's, with its title */
+    private fun gameCredits(g: GameEntry): JSONObject? =
+        g.credits?.let { JSONObject(it.toString()).put("title", g.title) }
+
+    /** The About page: the games' credits, and those of the app's other parts (credits/make_credits.py) */
+    private fun credits(): JSONObject {
+        val list = JSONArray()
+        for (g in games()) gameCredits(g)?.let { list.put(it.put("id", g.id)) }
+        val groups = asset("credits.json")?.let { JSONObject(it.decodeToString()).optJSONArray("groups") }
+        return JSONObject().put("games", list).put("groups", groups ?: JSONArray())
+    }
+
     private fun data(p: List<String>): ApiResponse {
         val g = findGame(p[1], p[2]) ?: return ApiResponse.error(404, "Game not found")
         val gd = File(g.dir, ".lake/gamedata")
@@ -90,7 +108,11 @@ class ApiRouter(
         return when {
             rest == listOf("game") -> {
                 prefetch(g)
-                child("game.json")
+                val credits = gameCredits(g)
+                val f = LeanServer.safeChild(gd, "game.json")
+                // the game's page and its Game Info show who made it (client/zz-app-texts.patch)
+                if (credits == null || f == null || !f.isFile) child("game.json")
+                else ApiResponse.json(200, JSONObject(f.readText()).put("credits", credits))
             }
             rest == listOf("inventory") -> child("inventory.json")
             rest.size == 3 && rest[0] == "level" -> child("level__${rest[1]}__${rest[2]}.json")

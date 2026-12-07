@@ -53,23 +53,48 @@ let
     consoleSrc = dir ../console;
   };
   docs = callPackage ./docs.nix {
-    inherit lake mathlibCache sources mathlibKey content;
+    inherit lake mathlibCache sources mathlibKey;
+    content = contentMerged;
     docgenScripts = dir ../docgen;
   };
-  content = pkgs.runCommand "lean-offline-content" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+  # the app's translations and text overrides, applied to the merged games (no game rebuilds)
+  contentFinalize = lib.fileset.toSource {
+    root = ../content;
+    fileset = lib.fileset.unions [ ../content/finalize_content.py ../content/i18n_po.py
+                                   ../content/games.json ../content/i18n ];
+  };
+  contentMerged = pkgs.runCommand "lean-offline-content-merged" { nativeBuildInputs = [ pkgs.python3 ]; } ''
     python3 ${./merge-content.py} $out ${lib.concatStringsSep " " games}
   '';
+  # a copy, so that a change of a translation neither rebuilds the games nor the documentation
+  # (which reads the merged games)
+  content = pkgs.runCommand "lean-offline-content" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+    cp -r --no-preserve=mode ${contentMerged} $out
+    python3 ${contentFinalize}/finalize_content.py $out --i18n ${contentFinalize}/i18n \
+      --games ${contentFinalize}/games.json
+  '';
+  # the About page's credits and the license texts in the APK (from the merged content: its Lake
+  # packages; a translation does not change them)
+  appCredits = lib.fileset.toSource {
+    root = ../.;
+    fileset = lib.fileset.unions [ ../LICENSE ../LICENSES.md ../credits ../content/games.json
+                                   ../android/version.properties ./sources.json ];
+  };
+  credits = callPackage ./credits.nix {
+    inherit sources lake client ndk appCredits;
+    content = contentMerged;
+  };
   appSrc = lib.fileset.toSource {
     root = ../.;
     fileset = lib.fileset.unions [ ../android ../scripts ../content ];
   };
   apk = callPackage ./apk.nix {
     inherit androidSdk aapt2 ndk appSrc;
-    inputs = { inherit engine client console content docs; };
+    inputs = { inherit engine client console content docs credits; };
   };
 in
 {
-  inherit ndk aapt2 androidSdk mathlibCache engine client console content docs apk;
+  inherit ndk aapt2 androidSdk mathlibCache engine client console contentMerged content docs credits apk;
   default = apk;
   sign = callPackage ./sign.nix { inherit androidSdk apk; };
   lean = lake.lean;

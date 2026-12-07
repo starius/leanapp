@@ -1,14 +1,15 @@
 # Building the APK
 
-The APK is assembled from five parts, each built from pinned sources:
+The APK is assembled from six parts, each built from pinned sources:
 
 | Part | Built by | From |
 |---|---|---|
 | engine: `lean` and its libraries for Android arm64 | `engine/build-lean-android.sh` | Lean, libuv, OpenSSL, CaDiCaL, mimalloc, GMP |
 | web client | `client/build-client.sh` | lean4game, with `client/*.patch` |
 | the Lean console's page | `console/build-console.sh` | `console/`, with @leanprover/unicode-input from the client's npm packages |
-| content: games and libraries | `content/build_game.py`, `content/pack_game.py` | the games pinned in `content/games.json` and their Lake packages |
+| content: games and libraries | `content/build_game.py`, `content/pack_game.py`, `content/finalize_content.py` | the games pinned in `content/games.json` and their Lake packages; the app's translations of them (`content/i18n`) |
 | offline Mathlib documentation | `docgen/build_docs.py` | doc-gen4 (the tag of the Lean version) with its Lake packages, MathJax's npm package, Mathlib's build and the games' links |
+| the About page's credits and the license texts | `credits/make_credits.py` | the sources of the other parts, `credits/components.json`, the games' credits in `content/games.json` |
 
 `scripts/apk-inputs.sh` puts them where the Gradle build in `android/` reads them, and
 `scripts/check-apk.sh` checks the APK. The version is in `android/version.properties`.
@@ -42,8 +43,10 @@ Every part is a package of the flake (`nix build .#NAME`):
 | `console` | the Lean console's page, bundled with the client's npm packages |
 | `mathlibCache` | Mathlib's prebuilt files, as `lake exe cache get` downloads them |
 | `game-REPO` | one game, built with `lake build` offline and packed by `pack_game.py` |
-| `content` | the games' trees merged, in the order of `content/games.json` |
+| `contentMerged` | the games' trees merged, in the order of `content/games.json` |
+| `content` | the merged games with the app's translations (`content/finalize_content.py`) |
 | `docs` | doc-gen4 built offline, then `docgen/build_docs.py` with Mathlib's prebuilt files |
+| `credits` | `credits/make_credits.py` with the pinned sources and the client's npm packages |
 | `apk` (default) | the unsigned APK: `apk-inputs.sh`, Gradle offline, `check-apk.sh` |
 | `lean`, `ndk`, `aapt2`, `androidSdk` | the tools |
 
@@ -156,7 +159,9 @@ For every game of `content/games.json`, this:
 3. builds it with the package versions in its `lake-manifest.json`;
 4. packs it with `content/pack_game.py`.
 
-The archive's `games/` and `lake/` hold the same sources.
+Then `content/finalize_content.py` applies the app's translations of the games and its changes
+to their texts (`content/i18n`, see its README). The archive's `games/` and `lake/` hold the
+same sources.
 
 ### 4. Offline documentation
 
@@ -168,10 +173,21 @@ This clones doc-gen4 at the revision pinned in `nix/sources.json` into `build/do
 archive's `docgen/`) and checks its hash; then documents the modules of what the games in
 `build/content` link to, with the Mathlib of a game built in `build/src`, into `build/docs`.
 
-### 5. APK
+### 5. Credits and license texts
+
+    credits/make_credits.py --sources $A --content build/content \
+      --ndk-notice /path/to/ndk/toolchains/llvm/prebuilt/linux-x86_64/NOTICE --out build/credits
+
+This writes the About page's list of the app's parts (`credits.json`) and the notices file
+(`notices.txt`: [LICENSES.md](LICENSES.md) and the license texts of every part) from the
+archive's sources and npm packages, `credits/components.json` and `content/games.json`. It
+fails if a part with a license text has no entry in the list, or the other way round.
+
+### 6. APK
 
     ENGINE_OUT=build/engine/out CLIENT_DIST=$A/client/lean4game/client/dist \
-    CONSOLE_DIST=build/console CONTENT_OUT=build/content DOCS_OUT=build/docs SIGNING=my-signing.properties \
+    CONSOLE_DIST=build/console CONTENT_OUT=build/content DOCS_OUT=build/docs CREDITS_OUT=build/credits \
+    SIGNING=my-signing.properties \
     ANDROID_HOME=/path/to/sdk ANDROID_NDK_HOME=/path/to/ndk GRADLE=/path/to/gradle \
       scripts/build-apk.sh
 

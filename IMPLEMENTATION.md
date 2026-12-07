@@ -1485,7 +1485,8 @@ How it is done:
   `group`; every game of `games.json` must be in exactly one group. The bundles and the
   content version do not change, so an update installs nothing for it.
 - `/api/games` passes each game's group to the client, and `tile-groups.patch` puts the
-  group's heading (a title and what the games expect) across the grid before its first game.
+  group's heading (a title and what the games expect) across the grid before its first game
+  (since v0.6.0 a panel per group, see below).
   The headings are in all ten languages of the client; the translations name the field
   ("Grundlagen der Mathematik", "основания математики", "数学的逻辑基础", ...) so that
   "foundations" does not read as "basics". Not every translation has been checked by a native
@@ -1503,6 +1504,144 @@ Results on the arm64 rig:
   progress) passed, on a build whose headings had earlier texts (the only difference).
 - The headings were looked at in all ten languages on the device; titles of up to 47
   characters take two lines on a phone 360 dp wide.
+
+### Groups as panels (v0.6.0)
+
+On a phone a game's tile is about a screen tall, so a heading between two tiles reads as one
+more caption, and while the games scroll by nothing says which group they are in. The user
+tried 0.5.0: "Groups are still not separated visually."
+
+What changed (`tile-groups.patch`):
+- Each group is a panel with rounded corners in a colour of its own (light emerald, amber
+  and violet; darker shades in the dark theme), with the group's games on it. The tiles have
+  the page's background, so they stand out from the panel.
+- The title has a round badge with the group's number (1, 2, 3, in the group's colour) and
+  stays at the top of the page's scrolling area while the group's games scroll by. It has
+  the panel's colour, so the tiles pass under it. The panel clips its content without making
+  a scroll container (`overflow-clip`), so the title sticks to the page's scrolling area.
+- The description follows the title and scrolls away with the games.
+- Games without a group, if a build has any, are shown as before.
+
+Results on the arm64 rig:
+- `multigame_test.py catalog` (extended), in English and German: the groups in order with
+  their games, each panel opaque and of another colour than the one before, its title bar of
+  the panel's colour, the number, title and description; scrolled to the middle of a group,
+  its title is at the top of the scrolling area (within 2 px).
+- `app_texts_test.py` passed on this build too. `upgrade-full` from 0.5.0 and the console's
+  tests passed on a build without this change; the two APKs differ only in the client's
+  script, style sheet and `index.html`.
+- In the dark theme (screenshots of each group, at its start and scrolled to its middle):
+  the panels are of three dark colours, the tiles stand out from them, and the title bar
+  hides the tiles that pass under it. (Since the settings page is gone, the app shows only the
+  light theme; see below.)
+
+### No settings page; covers and short texts whole (v0.6.0)
+
+The user tried a test build: the settings page offered nothing of use in the app. The language
+is chosen in the app bar; only the mobile layout works on a phone; the flags were empty boxes
+(react-country-flag loads their images from the web); locked inventory items are best shown;
+the dark theme does not look good; and "save my settings" had nothing to save, as the language
+(i18next's `i18nextLng`) and the progress (the games' own) are kept anyway. And the Vector
+Calculus cover was cut at both sides.
+
+`zz-mobile-only.patch`: the preferences are fixed (mobile layout, light theme, locked items
+shown, languages by their codes) and no longer stored; the settings page and its menu entry
+are gone, and its old address (e.g. as the last page) opens the games; react-country-flag is
+removed from the client's packages, and the flags from its languages. A game's cover is shown
+whole in its own proportions: the covers are made for the website's tile, 500 px wide (Vector
+Calculus's and Logic's are 500x200, the others 1.3 to 2.5 times as wide as tall), and the box
+of fixed height (200 px) with `object-cover` cut the sides off on a phone, more so since the
+group panels made the tiles narrower.
+
+In the second test build the user found the end of a game's short description over its cover
+(the Russian one of the Program Verification Game, three lines long): the box clamped it to two
+lines (`line-clamp-2`, height `2lh`) with padding below, and the clipped third line showed in
+the padding. The box now has a minimum height of two lines and grows with the text. And the user
+asked for only the chart of the Vector Calculus cover, as large as the tile allows: the cover's
+left part repeats the game's title, which the tile shows above it. games.json's `cover_crop` of
+the game, the viewBox `297 2 196 196` (the chart's grid is 180x164 at 305,18), makes
+finalize_content.py replace the SVG's viewBox, width and height (nothing else of the image), so
+the tile shows the chart square, as wide as the tile. The cover is the author's own artwork
+under the game's MIT license.
+
+Dropping the desktop layout's code and the dark styles was not done: the whole client is 7 MB
+(its script 1.9 MB) in an APK of about 950 MB, so it would save tens of KB for a large change to
+the upstream code.
+
+## Credits, texts about the website, and our translations (v0.6.0)
+
+The user asked for three things: no texts that make sense only on the website (its server, the
+university's hosting, saving in the browser); every author of every part credited with a link
+to the original, the games' on each game's page; and the missing translations of the games
+done by us (Claude and Codex translating and reviewing, the user supervising), natural in
+style, cross-checked with the closest languages, to be offered upstream later.
+
+### Credits
+
+- About page (client `zz-app-texts.patch`, `/api/credits`): the app itself first, then each
+  part with its version, authors, link and license, by group, then every game. The data is
+  `credits.json`, made in the build by `credits/make_credits.py` from
+  `credits/components.json`, the pinned sources and the client's npm packages, with the
+  notices (`notices.txt`: LICENSES.md and every license text), which the About page opens.
+  Each part of the notices belongs to an entry, and each entry has a license text unless it
+  says why not. The games are named as their tiles name them, through each game's translation
+  (Robo's title is a key of its translations: "Scribble" in English, «Знайка» in Russian).
+  A game's languages with the same translators share a line, so all the languages of our
+  translation of a game take one line.
+- Each game's page: its authors, original repository, license and translators
+  (`content/games.json` `credits`), and for our translations "machine translation by Claude
+  and Codex, reviewed by Boris Nagaev", or, where we filled the gaps of the game's own
+  translation, "missing texts: ..." after its translators.
+- `/impressum` (the server's legal page) opens About.
+
+### Texts about the website
+
+The privacy text speaks of the app's own storage. The games' "Progress saving" sections of
+Game Info (NNG4, Logic, Linear Algebra, Hilbert Geometry) are removed in every language by
+`content/i18n/OWNER/REPO/app-overrides.json` (exact passages, each occurring once; every
+language with a translation of the entry must be listed, so that none keeps the website's
+text). The app's own section about saving follows the game's info.
+
+### Our translations
+
+`content/i18n/OWNER/REPO/LANG/Game.po` (see its README): whole catalogs as upstream's would
+be, for the pinned commits; `content/finalize_content.py` applies them and the overrides to the
+packed games and adds LANG to the languages a game offers. The work, per game and language:
+`tools/i18n_tool.py worklist` (numbered entries, code as placeholders `§n`, references in the
+closest languages and the game's own translation if any), a translator (Claude) writing the
+texts, `build` and `check` (placeholders and code, links, tags, headings, paragraphs,
+backslashes), then Codex reviewing every entry; its fixes are applied before a catalog enters
+the app.
+
+- Russian: every game now offers it. Robo has its own; six are new, and four had gaps (NNG4
+  14 entries, Set Theory 24, Number Theory 1, Reintroduction to Proofs 6).
+- Ukrainian, Spanish, French, Italian, Brazilian Portuguese and German: every game now offers
+  them. New where the game had none (Robo and the Set Theory Game have their own Spanish,
+  Robo and NNG4 their own German); the Natural Number Game's gaps filled: fr 67, it 66, uk 67,
+  de 14, pt-BR 11 entries.
+- Chinese and Korean: only the games' own (NNG4, Robo and the Program Verification Game have
+  Chinese; NNG4 Korean); NNG4's gaps filled (zh 68, ko 57 entries). Ours for the other games
+  are not done yet.
+- Robo's original is German: its template's texts are rough English or keys, so ours are
+  translated from the German, checked against its English.
+
+What we found on the way:
+- NNG4's fr, it, uk, zh and ko catalogs are in the old format (code in the text, no `§n`).
+  The client still finds them (it falls back to the raw text as the key), but every entry with
+  code fails a check that expects placeholders. Converted mechanically where the code is
+  exactly the English's (208 to 235 entries per language); the rest had code errors (fr 7,
+  it 14, uk 11, zh 34, ko 13 entries: wrong or stale code, keywords translated inside code,
+  Cyrillic letters in code), fixed by the translators.
+- lean-i18n doubles the backslashes outside code in the template, and the client doubles a
+  text's backslashes to look it up, but shows a translation as it is: a backslash copied from
+  the template shows (before quotes, or instead of a hard line break, as in the last lines of
+  the Logic introduction in our Russian). The check now compares the backslashes with the
+  game's text; fixed in 71 entries of our Russian and 9 of NNG4's own pt-BR and ko.
+- Buttons the client no longer has: NNG4's English says "Show more help!" (now "Next hint"),
+  and old translations "Leave world" where the English says "Home". The translations use the
+  client's words.
+- Errors in the games' English, our deliberate differences from it, and typos are listed per
+  game for the pull requests upstream.
 
 ## Milestones
 

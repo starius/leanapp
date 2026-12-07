@@ -54,6 +54,8 @@ def main():
         run(["lake", "build"], cwd=d)
         run([sys.executable, str(HERE / "pack_game.py"), "--game", str(d), "--owner", g["owner"],
              "--repo", g["repo"], "--out", a.out])
+    # the app's translations and text overrides (content/i18n)
+    run([sys.executable, str(HERE / "finalize_content.py"), a.out])
 
 
 if __name__ == "__main__":

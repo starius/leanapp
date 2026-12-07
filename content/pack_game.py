@@ -15,9 +15,11 @@ Collects exactly what the Lean engine reads for this game:
 Requires the game to be built (`lake build`) with its toolchain available via elan. OUT_DIR
 is shared by the games of a release and must be new for it: files already in OUT_DIR/tree are
 not copied again.
-Writes OUT_DIR/tree/... (unpacked), OUT_DIR/games.json (merged catalog entries) and
+Writes OUT_DIR/tree/... (unpacked), OUT_DIR/games.json (merged catalog entries),
 OUT_DIR/closures/<owner>__<repo>.json (the library files the game uses, per package, which
-make_bundles.py uses to split shared packages by the games that need each file).
+make_bundles.py uses to split shared packages by the games that need each file) and
+OUT_DIR/templates/<owner>/<repo>/Game.pot (the game's translation template, see
+finalize_content.py).
 """
 import argparse, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -118,6 +120,16 @@ def main():
     if (game / ".i18n" / "config.json").exists():
         (gdir / ".i18n").mkdir(exist_ok=True)  # also for a game without translations
         shutil.copyfile(game / ".i18n" / "config.json", gdir / ".i18n" / "config.json")
+        # the translation template the build wrote, beside the tree (not in the APK):
+        # finalize_content.py checks the app's translations against it. Without its date, so
+        # that the output does not depend on the day of the build.
+        lang = json.loads((game / ".i18n" / "config.json").read_text()).get("sourceLang", "en")
+        pot = game / ".i18n" / lang / "Game.pot"
+        if pot.exists():
+            t = out / "templates" / owner / repo / "Game.pot"
+            t.parent.mkdir(parents=True, exist_ok=True)
+            t.write_text("".join(l for l in pot.read_text().splitlines(keepends=True)
+                                 if not l.startswith('"POT-Creation-Date:')))
     for lic in ["LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING", "README.md"]:
         if (game / lic).exists():
             shutil.copyfile(game / lic, gdir / lic)

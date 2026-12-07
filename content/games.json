@@ -1,5 +1,5 @@
 {
- "comment": "The games bundled with the app, pinned to upstream commits. build_game.py builds and packages them with the dependency versions of their lake-manifest.json. owner/repo is the upstream game (the save identity); a commit that is only on an upstream pull request is fetched by its \"ref\". \"patches\" are applied to the checkout in order (content/patches/REPO/). \"catalog\" is the app's list of games: its groups, easiest first, each with a heading in the app (client/tile-groups.patch), and the order of the games in them. It is kept apart from the order of \"games\", in which the games build, each after the one before, so that changing the list does not rebuild the games.",
+ "comment": "The games bundled with the app, pinned to upstream commits. build_game.py builds and packages them with the dependency versions of their lake-manifest.json. owner/repo is the upstream game (the save identity); a commit that is only on an upstream pull request is fetched by its \"ref\". \"patches\" are applied to the checkout in order (content/patches/REPO/). \"catalog\" is the app's list of games: its groups, easiest first, each with a heading in the app (client/tile-groups.patch), and the order of the games in them. It is kept apart from the order of \"games\", in which the games build, each after the one before, so that changing the list does not rebuild the games. \"credits\" names who made a game, as the game itself names them (its authors; the game engine's are credited with lean4game), its license and, by language, its translators, or \"app\" for a translation of this app's (content/i18n) with who reviewed it: the app shows them on the game's page, in its Game Info and on the About page.",
  "catalog": [
   {
    "group": "start",
@@ -33,7 +33,92 @@
    "owner": "leanprover-community",
    "repo": "NNG4",
    "url": "https://github.com/leanprover-community/NNG4",
-   "commit": "777d1c2b7a02f0ff769325c34647a8c09f76f10e"
+   "commit": "777d1c2b7a02f0ff769325c34647a8c09f76f10e",
+   "credits": {
+    "license": "Apache-2.0",
+    "authors": [
+     "Kevin Buzzard",
+     "Jon Eugster",
+     "Mohammad Pedramfar",
+     "Sian Carey",
+     "Ivan Farabella",
+     "Archie Browne"
+    ],
+    "translations": {
+     "de": {
+      "names": [
+       "Leonid Ryvkin",
+       "Marcus Zibrowius"
+      ],
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "es": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "fr": {
+      "names": [
+       "Arnaud Bodin"
+      ],
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "it": {
+      "names": [
+       "Federico Dal Pio Luogo"
+      ],
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "ko": {
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "pt-BR": {
+      "names": [
+       "Luís Felipe Marques"
+      ],
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "ru": {
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "uk": {
+      "names": [
+       "Andrii Kurdiumov"
+      ],
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "zh": {
+      "names": [
+       "JiechengZhao"
+      ],
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     }
+    }
+   }
   },
   {
    "owner": "hhu-adam",
@@ -43,14 +128,121 @@
    "note": "branch main-for-leangame3: the authors' port to Lean v4.36 and the lean4game v4.36 server (Cantor world gained a level)",
    "patches": [
     "tactic-priority.patch"
-   ]
+   ],
+   "credits": {
+    "license": "Apache-2.0",
+    "authors": [
+     "Marcus Zibrowius",
+     "Immi Halupczok",
+     "Jon Eugster",
+     "Sina Hazratpour",
+     "Dušan Pavlić (illustrations, CC BY 4.0)"
+    ],
+    "translations": {
+     "en": {
+      "names": [
+       "Marcus Zibrowius",
+       "DeepL"
+      ]
+     },
+     "es": {
+      "names": [
+       "Enrique Díaz",
+       "Pepa Montero",
+       "Claude"
+      ]
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "names": [
+       "Ruslan Shvedov"
+      ]
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "zh": {
+      "names": [
+       "Shuai Zhao",
+       "John Lu"
+      ]
+     }
+    }
+   }
   },
   {
    "owner": "djvelleman",
    "repo": "STG4",
    "url": "https://github.com/djvelleman/STG4",
    "commit": "a477a6323661622d9dafcd4408573d179c12691e",
-   "note": "main: ported to Lean v4.36 and the lean4game v4.36 server"
+   "note": "main: ported to Lean v4.36 and the lean4game v4.36 server",
+   "credits": {
+    "license": "GPL-3.0",
+    "authors": [
+     "Daniel J. Velleman"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "es": {
+      "names": [
+       "Miguel Marco"
+      ],
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "names": [
+       "Konstantin Belyanin"
+      ],
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     }
+    }
+   }
   },
   {
    "owner": "Trequetrum",
@@ -58,7 +250,50 @@
    "url": "https://github.com/Trequetrum/lean4game-logic",
    "commit": "16ab27010d9d9f79461ff95521ed1fb1bc36bbf3",
    "ref": "refs/pull/28/head",
-   "note": "open upstream pull request #28 by micuele (the port to Lean v4.36 and the lean4game v4.36 server)"
+   "note": "open upstream pull request #28 by micuele (the port to Lean v4.36 and the lean4game v4.36 server)",
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "Mark Fischer"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "es": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     }
+    }
+   }
   },
   {
    "owner": "emilyriehl",
@@ -68,7 +303,56 @@
    "note": "main: the lean4game maintainers' port to Lean v4.36 and the lean4game v4.36 server (pull request #51 by joneugster, merged), with the Russian translation",
    "patches": [
     "tactic-priority.patch"
-   ]
+   ],
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "Emily Riehl"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "es": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "names": [
+       "Ruslan Shvedov",
+       "Konstantin Belyanin",
+       "Gemini"
+      ],
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     }
+    }
+   }
   },
   {
    "owner": "JadAbouHawili",
@@ -76,7 +360,51 @@
    "url": "https://github.com/JadAbouHawili/KnightsAndKnaves-Lean4Game",
    "commit": "5a6dd29c71eade66256db010eedadc74d98c31bf",
    "ref": "refs/pull/16/head",
-   "note": "open upstream pull request #16 by micuele (the port to Lean v4.36 and the lean4game v4.36 server)"
+   "note": "open upstream pull request #16 by micuele (the port to Lean v4.36 and the lean4game v4.36 server)",
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "JadAbouHawili",
+     "limb0007"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "es": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     }
+    }
+   }
   },
   {
    "owner": "ZRTMRH",
@@ -84,14 +412,114 @@
    "url": "https://github.com/ZRTMRH/LinearAlgebraGame",
    "commit": "288bce87a2088c5b1920d835608813ce00a1d22e",
    "ref": "refs/pull/34/head",
-   "note": "open upstream pull request #34 by joneugster (the port to Lean v4.36 and the lean4game v4.36 server)"
+   "note": "open upstream pull request #34 by joneugster (the port to Lean v4.36 and the lean4game v4.36 server)",
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "Huiyu Chen",
+     "Adam Kern",
+     "Justin Morrill",
+     "Letian Yang",
+     "Daniel Zhou",
+     "Colleen Robles",
+     "Yannan Bai",
+     "Annapurna Bhattacharya",
+     "Chun-Hsien Hsu",
+     "Stavan Jain",
+     "Kurt Ma",
+     "Ricardo Prado Cunha",
+     "Anoushka Sinha",
+     "Nina Ma"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "es": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     }
+    }
+   }
   },
   {
    "owner": "k88-b",
    "repo": "NumberTheoryGame",
    "url": "https://github.com/k88-b/NumberTheoryGame",
    "commit": "700156b04177a82aead5b29d3e3c015b041c5a2f",
-   "note": "main: the lean4game maintainers' port to Lean v4.36 and the lean4game v4.36 server (pull request #10 by joneugster, merged), without the game's own `have` since db68e7d"
+   "note": "main: the lean4game maintainers' port to Lean v4.36 and the lean4game v4.36 server (pull request #10 by joneugster, merged), without the game's own `have` since db68e7d",
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "Konstantin Belyanin"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "es": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "app": {
+       "reviewer": "Boris Nagaev",
+       "gaps": true
+      }
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     }
+    }
+   }
   },
   {
    "owner": "GitHubAvailable",
@@ -99,7 +527,50 @@
    "url": "https://github.com/GitHubAvailable/ProgramVerificationGame",
    "commit": "868c3adb11459fa65c95bdf30ddc64651ecfea24",
    "ref": "refs/pull/1/head",
-   "note": "open upstream pull request #1 by micuele (the port to Lean v4.36 and the lean4game v4.36 server)"
+   "note": "open upstream pull request #1 by micuele (the port to Lean v4.36 and the lean4game v4.36 server)",
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "GitHubAvailable"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "es": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     }
+    }
+   }
   },
   {
    "owner": "mmasdeu",
@@ -107,14 +578,103 @@
    "url": "https://github.com/mmasdeu/geometry",
    "commit": "e746e899c8e685368e59156959c4f479a0f00ffa",
    "ref": "refs/pull/3/head",
-   "note": "open upstream pull request #3 by micuele (the port to Lean v4.36 and the lean4game v4.36 server)"
+   "note": "open upstream pull request #3 by micuele (the port to Lean v4.36 and the lean4game v4.36 server)",
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "Marc Masdeu",
+     "Carlos Caralps",
+     "Luis Castillo"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "es": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     }
+    }
+   }
   },
   {
    "owner": "andrewpringle",
    "repo": "LEAN-Server-Vector-Calculus-Game",
    "url": "https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game",
    "commit": "ada8bde213828d028f40e91c868642a04c02f03c",
-   "note": "main; a community game outside the lean4game catalog"
+   "note": "main; a community game outside the lean4game catalog. The app shows the cover's chart only (cover_crop): its left part repeats the game's title, shown above it",
+   "cover_crop": "297 2 196 196",
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "Andrew Pringle"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "es": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "fr": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "it": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "ru": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     },
+     "uk": {
+      "app": {
+       "reviewer": "Boris Nagaev"
+      }
+     }
+    }
+   }
   }
  ]
 }

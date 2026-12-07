@@ -7,8 +7,9 @@ OUT_DIR/closures/, written by pack_game.py): one bundle per (package, set of gam
 bundles of a package extract into the package's directory; the files of a module always
 share a bundle. Bundles needed by every game, and the games' data, are `eager` (installed on
 first launch); the others are installed when a game that needs them is first opened.
-index.json lists the games in the order of games.json's "catalog", each with its "group", and
-under "console" the Lean console's libraries (`leanPath` and the bundles of these packages).
+index.json lists the games in the order of games.json's "catalog", each with its "group" and
+"credits", and under "console" the Lean console's libraries (`leanPath` and the bundles of
+these packages).
 
   make_bundles.py --out OUT_DIR --assets ASSETS_CONTENT_DIR
 """
@@ -23,11 +24,32 @@ def game_id(g):
     return f"{g['owner']}/{g['repo']}".lower()
 
 
+def check_credits(g):
+    """games.json's "credits" of the game `g`: authors, license, translators by language"""
+    c = g.get("credits")
+    gid = f"{g['owner']}/{g['repo']}"
+    if not (isinstance(c, dict) and c.get("license") and c.get("authors")
+            and all(isinstance(a, str) and a for a in c["authors"])):
+        sys.exit(f"games.json: {gid}: credits need a license and authors")
+    if unknown := set(c) - {"license", "authors", "translations"}:
+        sys.exit(f"games.json: {gid}: unknown credits fields {sorted(unknown)}")
+    for lang, t in c.get("translations", {}).items():
+        # "app": the app's machine translation, who reviewed it, and whether it only fills the gaps
+        # of the game's own translation ("gaps": true)
+        app = t.get("app", {})
+        if (not (t.get("names") or app.get("reviewer")) or set(t) - {"names", "app"}
+                or set(app) - {"reviewer", "gaps"} or not isinstance(app.get("gaps", False), bool)):
+            sys.exit(f"games.json: {gid}: credits of the translation into {lang}: names or "
+                     "app.reviewer (and app.gaps)")
+    return c
+
+
 def in_catalog_order(games):
-    """The games in the order of games.json's "catalog", each with its "group". Every game of
-    games.json must be in exactly one group (the content may have fewer, see build_game.py
-    --game)."""
+    """The games in the order of games.json's "catalog", each with its "group" and "credits".
+    Every game of games.json must be in exactly one group (the content may have fewer, see
+    build_game.py --game)."""
     cfg = json.loads(GAMES_JSON.read_text())
+    credits = {game_id(g): dict(check_credits(g), url=g["url"]) for g in cfg["games"]}
     place = {}  # game id: (position, group)
     for grp in cfg["catalog"]:
         for gid in grp["games"]:
@@ -40,7 +62,8 @@ def in_catalog_order(games):
                  f"catalog entries that are not games {sorted(place.keys() - configured)}")
     if unknown := sorted({game_id(g) for g in games} - configured):
         sys.exit(f"games not in games.json: {unknown}")
-    return [dict(g, group=place[game_id(g)][1]) for g in sorted(games, key=lambda g: place[game_id(g)][0])]
+    return [dict(g, group=place[game_id(g)][1], credits=credits[game_id(g)])
+            for g in sorted(games, key=lambda g: place[game_id(g)][0])]
 
 
 def bundle(tree, assets, name, files, level, h):

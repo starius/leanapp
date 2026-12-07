@@ -1,0 +1,4813 @@
+msgid ""
+msgstr "Project-Id-Version: Game v4.36.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: it\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Basepath: ../..\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Game-Revision: a477a6323661622d9dafcd4408573d179c12691e"
+
+#. §0: `x`
+#. §1: `U`
+#. §2: `A`
+#. §3: `U`
+#. §4: `x ∈ A`
+#. §5: `x ∈ A`
+#. §6: `U : Type`
+#. §7: `x : U`
+#. §8: `A : Set U`
+#. §9: `h : x ∈ A`
+#. §10: `h`
+#. §11: `x ∈ A`
+#. §12: `exact`
+#. §13: `exact`
+#: Game/Levels/Subset/L01exact.lean:13
+msgid "# Read this first\n"
+"\n"
+"Each level in this game involves proving a mathematical statement (the \"Goal\").\n"
+"When you give a proof of this statement that\n"
+"is accepted by Lean, we say that you have *closed* the goal.\n"
+"\n"
+"In this first level you're going to prove that if §0 belongs to the universe §1,\n"
+"§2 is a set of objects from §3, and §4, then §5.  You should see\n"
+"§6, §7, and §8 under *Objects* in the pane to the right, and\n"
+"§9 under *Assumptions*.  The letter §10 here is called an *identifier*\n"
+"for the assumption §11.\n"
+"\n"
+"You will prove goals in Lean using *tactics*.  The first tactic you're\n"
+"going to learn is called §12, and it is used to close the goal.\n"
+"You can close the goal by typing §13 followed by a proof of the goal."
+msgstr "# Leggi prima questo\n"
+"\n"
+"Ogni livello di questo gioco consiste nel dimostrare un enunciato matematico (il \"Goal\").\n"
+"Quando fornisci una dimostrazione di questo enunciato che\n"
+"viene accettata da Lean, diciamo che hai *chiuso* il goal.\n"
+"\n"
+"In questo primo livello dimostrerai che se §0 appartiene all'universo §1,\n"
+"§2 è un insieme di oggetti di §3 e §4, allora §5. Dovresti vedere\n"
+"§6, §7 e §8 sotto *Oggetti* nel pannello a destra, e\n"
+"§9 sotto *Ipotesi*. La lettera §10 si chiama qui *identificatore*\n"
+"dell'ipotesi §11.\n"
+"\n"
+"In Lean dimostrerai i goal usando le *tattiche*. La prima tattica che\n"
+"imparerai si chiama §12, e serve a chiudere il goal.\n"
+"Puoi chiudere il goal digitando §13 seguito da una dimostrazione del goal."
+
+#: Game.lean:11
+msgid "# Welcome to the Set Theory Game\n"
+"#### An introduction to mathematical proof.\n"
+"\n"
+"In this game, you will solve a sequence of levels by proving theorems.  The game\n"
+"is based on an interactive theorem prover called *Lean*.\n"
+"\n"
+"The theorems in this game will be about sets.\n"
+"A *set* is a collection of objects; the objects in the collection are\n"
+"called *elements* of the set.  For example, the set of planets in our\n"
+"solar system has eight elements:\n"
+"Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.\n"
+"\n"
+"# Read this.\n"
+"\n"
+"Learning how to use an interactive theorem prover takes time.\n"
+"You will get the most out of this game if you\n"
+"read the help texts like this one.\n"
+"\n"
+"To start, click on \"Subset World\".\n"
+"\n"
+"## More\n"
+"\n"
+"Open \"Game Info\" in the \"≡\" menu on the top right for resources,\n"
+"links, and ways to interact with the Lean community."
+msgstr "# Ti diamo il benvenuto nel Gioco della Teoria degli Insiemi\n"
+"#### Un'introduzione alla dimostrazione matematica.\n"
+"\n"
+"In questo gioco risolverai una sequenza di livelli dimostrando teoremi. Il gioco\n"
+"si basa su un dimostratore interattivo di teoremi chiamato *Lean*.\n"
+"\n"
+"I teoremi di questo gioco riguarderanno gli insiemi.\n"
+"Un *insieme* è una collezione di oggetti; gli oggetti della collezione si\n"
+"chiamano *elementi* dell'insieme. Per esempio, l'insieme dei pianeti del nostro\n"
+"sistema solare ha otto elementi:\n"
+"Mercurio, Venere, Terra, Marte, Giove, Saturno, Urano e Nettuno.\n"
+"\n"
+"# Leggi questo.\n"
+"\n"
+"Imparare a usare un dimostratore interattivo di teoremi richiede tempo.\n"
+"Trarrai il massimo da questo gioco se\n"
+"leggerai i testi di aiuto come questo.\n"
+"\n"
+"Per cominciare, clicca su \"Mondo Sottoinsiemi\".\n"
+"\n"
+"## Altro\n"
+"\n"
+"Apri \"Info sul gioco\" nel menu \"≡\" in alto a destra per trovare risorse,\n"
+"link e modi per interagire con la comunità di Lean."
+
+#: Game.lean:39
+msgid "*Game version: 4.4*\n"
+"\n"
+"## Progress saving\n"
+"\n"
+"The game stores your progress in your local browser storage.\n"
+"If you delete it, your progress will be lost!\n"
+"\n"
+"Warning: In most browsers, deleting cookies will also clear the local storage\n"
+"(or \"local site data\"). Make sure to download your game progress first!\n"
+"\n"
+"## Credits\n"
+"\n"
+"* **Creator:** Daniel J. Velleman; based on the Natural Numbers Game, by Kevin Buzzard\n"
+"* **Game Engine:** Alexander Bentkamp, Jon Eugster, Patrick Massot\n"
+"* **Spanish Translation:** Miguel Marco\n"
+"* **Russian Translation:** Konstantin Belyanin\n"
+"\n"
+"## Resources\n"
+"\n"
+"* The [Lean Zulip chat](https://leanprover.zulipchat.com/) forum\n"
+"\n"
+"## Problems?\n"
+"\n"
+"Please ask any questions about this game in the\n"
+"[Lean Zulip chat](https://leanprover.zulipchat.com/) forum, for example in\n"
+"the stream \"New Members\". The community will happily help. Note that\n"
+"the Lean Zulip chat is a professional research forum.\n"
+"Please use your full real name there, stay on topic, and be nice. If you're\n"
+"looking for somewhere less formal (e.g. you want to post set theory\n"
+"game memes) then head on over to the [Lean Discord](https://discord.gg/WZ9bs9UCvx).\n"
+"\n"
+"Alternatively, if you experience issues / bugs you can also open github issues:\n"
+"* For issues with the game engine, please open an\n"
+"[issue at the lean4game repo](https://github.com/leanprover-community/lean4game/issues).\n"
+"* For issues about the game's content, please open an\n"
+"[issue at the STG repo](https://github.com/djvelleman/STG4/issues)."
+msgstr "*Versione del gioco: 4.4*\n"
+"\n"
+"## Salvataggio del progresso\n"
+"\n"
+"Il gioco salva il tuo progresso nella memoria locale del browser.\n"
+"Se la cancelli, perderai il tuo progresso!\n"
+"\n"
+"Attenzione: nella maggior parte dei browser, eliminando i cookie si elimina anche la memoria locale\n"
+"(o \"dati locali dei siti\"). Assicurati di scaricare prima il tuo progresso di gioco!\n"
+"\n"
+"## Riconoscimenti\n"
+"\n"
+"* **Autore:** Daniel J. Velleman; basato sul Gioco dei Numeri Naturali di Kevin Buzzard\n"
+"* **Motore di gioco:** Alexander Bentkamp, Jon Eugster, Patrick Massot\n"
+"* **Traduzione spagnola:** Miguel Marco\n"
+"* **Traduzione russa:** Konstantin Belyanin\n"
+"* **Traduzione italiana:** traduzione automatica di Claude e Codex, rivista da Boris Nagaev\n"
+"\n"
+"## Risorse\n"
+"\n"
+"* Il forum [Lean Zulip chat](https://leanprover.zulipchat.com/)\n"
+"\n"
+"## Problemi?\n"
+"\n"
+"Per qualsiasi domanda su questo gioco, scrivi nel forum\n"
+"[Lean Zulip chat](https://leanprover.zulipchat.com/), per esempio nello\n"
+"stream \"New Members\". La comunità ti aiuterà volentieri. Tieni presente che\n"
+"la chat di Lean su Zulip è un forum di ricerca professionale.\n"
+"Lì usa il tuo vero nome e cognome, resta in tema e sii cortese. Se\n"
+"cerchi un posto meno formale (per esempio vuoi pubblicare dei meme sul Gioco\n"
+"della Teoria degli Insiemi), fai un salto sul [Discord di Lean](https://discord.gg/WZ9bs9UCvx).\n"
+"\n"
+"In alternativa, se riscontri problemi o bug puoi anche aprire delle issue su GitHub:\n"
+"* Per problemi con il motore di gioco, apri una\n"
+"[issue nel repository di lean4game](https://github.com/leanprover-community/lean4game/issues).\n"
+"* Per problemi con i contenuti del gioco, apri una\n"
+"[issue nel repository di STG](https://github.com/djvelleman/STG4/issues)."
+
+#: Game.lean:85
+msgid "A game about set theory."
+msgstr "Un gioco sulla teoria degli insiemi."
+
+#: Game/Levels/FamCombo/L08singleton.lean:11
+msgid "A set that must be a singleton"
+msgstr "Un insieme che deve essere un singoletto"
+
+#: Game/Levels/Subset/L02subhyp.lean:11
+msgid "A subset hypothesis"
+msgstr "Un'ipotesi di inclusione"
+
+#: Game/Levels/FamCombo/L06unionintunion.lean:11
+msgid "A subset of a union intersected with the complement of another"
+msgstr "Un sottoinsieme di un'unione intersecata con il complemento di un'altra"
+
+#: Game/Levels/FamCombo/L04threefam.lean:11
+msgid "A theorem about three families"
+msgstr "Un teorema su tre famiglie"
+
+#: Game/Levels/Combo/L05union_sub_inter_sub.lean:11
+msgid "A tricky subset proof"
+msgstr "Una dimostrazione di inclusione insidiosa"
+
+#: Game/Levels/FamCombo/L07unionintcompint.lean:11
+msgid "A union intersected with the complement of an intersection"
+msgstr "Un'unione intersecata con il complemento di un'intersezione"
+
+#: Game/Levels/FamCombo/L05unionintcompunion.lean:11
+msgid "A union intersected with the complement of another is a subset"
+msgstr "Un'unione intersecata con il complemento di un'altra è un sottoinsieme"
+
+#. §0: `«{h1}»`
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:66
+msgid "Again, work out the consequences of §0 first."
+msgstr "Di nuovo, ricava prima le conseguenze di §0."
+
+#. §0: `push Not`
+#: Game/Levels/Combo/L01compunion.lean:38
+msgid "Although the goal is not a negative statement, it contains a negative statement that can\n"
+"be reexpressed as an equivalent positive statement.  The §0 tactic will find that\n"
+"statement and reexpress it."
+msgstr "Anche se il goal non è un enunciato negativo, contiene un enunciato negativo che si può\n"
+"riformulare come un enunciato equivalente senza negazione esterna. La tattica §0 troverà\n"
+"quell'enunciato e lo riformulerà."
+
+#. §0: `∅`
+#. §1: `A`
+#: Game/Levels/FamUnion/L01proveexists.lean:62
+msgid "Although §0 is a reasonable choice for a set that is a subset of §1, it is difficult\n"
+"to complete the proof with this choice using only methods developed so far in this game.\n"
+"Go back and try a different choice."
+msgstr "Anche se §0 è una scelta ragionevole per un insieme che sia un sottoinsieme di §1, con questa scelta è difficile\n"
+"completare la dimostrazione usando solo i metodi visti finora in questo gioco.\n"
+"Torna indietro e prova una scelta diversa."
+
+#: Game/Levels/Inter/L01and.lean:11
+msgid "And"
+msgstr "Il connettivo \"e\""
+
+#. §0: `h2 : x ∉ B`
+#. §1: `h2 : ¬x ∈ B`
+#. §2: `h2 : x ∈ B → False`
+#. §3: `«{h4}» : x ∈ B`
+#. §4: `exact h2 «{h4}»`
+#: Game/Levels/Comp/L01contra.lean:78
+msgid "As explained before, §0 means §1, which\n"
+"Lean interprets as §2.\n"
+"Applying this to your new assumption §3 will give the contradiction\n"
+"you need.  In other words, §4 will close the goal."
+msgstr "Come spiegato prima, §0 significa §1, che\n"
+"Lean interpreta come §2.\n"
+"Applicandola alla tua nuova ipotesi §3 otterrai la contraddizione\n"
+"che ti serve. In altre parole, §4 chiuderà il goal."
+
+#: Game/Levels/FamInter/L02intersubinter.lean:27
+msgid "As usual, if you're not sure how to proceed then writing\n"
+"out definitions can help."
+msgstr "Come al solito, se non sai bene come procedere, esplicitare\n"
+"le definizioni può aiutare."
+
+#. §0: `x`
+#. §1: `h2`
+#. §2: `intro x h2`
+#: Game/Levels/Comp/L03compsub.lean:46
+msgid "As usual, to prove a subset statement you need to introduce both a new object §0 and\n"
+"a new assumption §1.  You can do it in one step with §2."
+msgstr "Come al solito, per dimostrare un enunciato di inclusione devi introdurre sia un nuovo oggetto §0 sia\n"
+"una nuova ipotesi §1. Puoi farlo in un solo passo con §2."
+
+#. §0: `rewrite`
+#. §1: `«{x}» ∈ ⋂₀ F`
+#. §2: `mem_sInter`
+#: Game/Levels/FamInter/L01intersub.lean:67
+msgid "As usual, you may find it helpful to use the §0 tactic to write out the\n"
+"definition of §1, using the theorem §2."
+msgstr "Come al solito, potrebbe esserti utile usare la tattica §0 per esplicitare la\n"
+"definizione di §1, usando il teorema §2."
+
+#. §0: `apply Subset.antisymm`
+#. §1: `A ∩ B ⊆ B ∩ A`
+#. §2: `B ∩ A ⊆ A ∩ B`
+#. §3: `inter_subset_swap`
+#: Game/Levels/Inter/L07inter_comm.lean:13
+msgid "As we saw in Complement World, a good first step when your goal is an equation between\n"
+"sets is §0.  For the theorem in this level, that will leave you with\n"
+"two goals: §1 and §2.  Fortunately, you can prove *both* of these\n"
+"goals by using the theorem §3 from the last level."
+msgstr "Come abbiamo visto nel Mondo Complemento, quando il tuo goal è un'uguaglianza tra\n"
+"insiemi un buon primo passo è §0. Per il teorema di questo livello, ti restano così\n"
+"due goal: §1 e §2. Per fortuna, puoi dimostrare *entrambi* questi\n"
+"goal usando il teorema §3 del livello precedente."
+
+#. §0: `h2 «{h4}»`
+#. §1: `exact h2 «{h4}»`
+#: Game/Levels/Subset/L03have.lean:55
+msgid "As we saw in the last level, §0 is now\n"
+"a proof of the goal, so §1 will close the goal."
+msgstr "Come abbiamo visto nel livello precedente, ora §0 è\n"
+"una dimostrazione del goal, quindi §1 chiuderà il goal."
+
+#. §0: `x : U`
+#. §1: `A : Set U`
+#. §2: `B : Set U`
+#. §3: `mem_union x A B`
+#. §4: `x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B`
+#. §5: `rewrite [mem_union]`
+#. §6: `x ∈ A ∪ B`
+#. §7: `mem_inter_iff`
+#. §8: `mem_union_iff`
+#: Game/Levels/Union/L02subunion.lean:13
+msgid "As with complements and intersections, one of the key tools for proving theorems about unions\n"
+"is a theorem stating the definition.  If you have §0, §1, and §2,\n"
+"then §3 is a proof of the statement §4.\n"
+"That means you can use §5 to write out the definition of\n"
+"§6 if it appears in any assumption or the goal.  (The similar theorem about intersections\n"
+"was called §7.  Why isn't this one called §8?  I don't know.  The\n"
+"naming of theorems in Lean is systematic, but there are occasional surprises.)"
+msgstr "Come per i complementi e le intersezioni, uno degli strumenti chiave per dimostrare teoremi sulle unioni\n"
+"è un teorema che ne enuncia la definizione. Se hai §0, §1 e §2,\n"
+"allora §3 è una dimostrazione dell'enunciato §4.\n"
+"Ciò significa che puoi usare §5 per esplicitare la definizione di\n"
+"§6 se compare in un'ipotesi o nel goal. (Il teorema analogo sulle intersezioni\n"
+"si chiamava §7. Perché questo non si chiama §8? Non lo so. I\n"
+"nomi dei teoremi in Lean seguono un sistema, ma ogni tanto ci sono sorprese.)"
+
+#. §0: `h1`
+#. §1: `«{h3}»`
+#. §2: `x ∈ B`
+#. §3: `have`
+#: Game/Levels/Subset/L04imp.lean:65
+msgid "As you saw in the previous level, you can now apply §0 to §1\n"
+"to justify asserting §2, using the §3 tactic."
+msgstr "Come hai visto nel livello precedente, ora puoi applicare §0 a §1\n"
+"per giustificare l'affermazione §2, usando la tattica §3."
+
+#. §0: `∅`
+#. §1: `∅ ⊆ A`
+#. §2: `Subset.refl`
+#. §3: `A`
+#: Game/Levels/FamUnion/L01proveexists.lean:71
+msgid "By the way, another set that would have worked as a witness for the existential goal in this\n"
+"theorem is the empty set, denoted §0.  However, to justify the use of that witness you would\n"
+"have had to prove §1.  Since we already have the theorem §2, it was easier to use\n"
+"§3 as the witness.\n"
+"\n"
+"Now that you know how to prove existential statements, you're ready to start working with\n"
+"unions of families."
+msgstr "A proposito, un altro insieme che avrebbe funzionato come testimone per il goal esistenziale di questo\n"
+"teorema è l'insieme vuoto, indicato con §0. Tuttavia, per giustificare l'uso di quel testimone avresti\n"
+"dovuto dimostrare §1. Poiché abbiamo già il teorema §2, è stato più facile usare\n"
+"§3 come testimone.\n"
+"\n"
+"Ora che sai come dimostrare gli enunciati esistenziali, puoi cominciare a lavorare con\n"
+"le unioni di famiglie."
+
+#: Game/Levels/Combo.lean:12
+msgid "Combination World"
+msgstr "Mondo Combinazioni"
+
+#: Game/Levels/Comp.lean:13
+msgid "Complement World"
+msgstr "Mondo Complemento"
+
+#: Game/Levels/Comp/L04compcomp.lean:11
+msgid "Complement of a complement"
+msgstr "Complemento di un complemento"
+
+#: Game/Levels/FamCombo/L02compinter.lean:11
+msgid "Complement of a family intersection"
+msgstr "Complemento dell'intersezione di una famiglia"
+
+#: Game/Levels/FamCombo/L01compunion.lean:12
+msgid "Complement of a family union"
+msgstr "Complemento dell'unione di una famiglia"
+
+#: Game/Levels/Combo/L01compunion.lean:11
+msgid "Complement of a union"
+msgstr "Complemento di un'unione"
+
+#: Game/Levels/Combo/L02compint.lean:11
+msgid "Complement of an intersection"
+msgstr "Complemento di un'intersezione"
+
+#: Game/Levels/Comp/L05compsubiff.lean:11
+msgid "Complement subsets equivalence"
+msgstr "Equivalenza per l'inclusione dei complementi"
+
+#: Game/Levels/Comp/L03compsub.lean:11
+msgid "Complement subsets from subsets"
+msgstr "Inclusione dei complementi da un'inclusione"
+
+#: Game/Levels/FamCombo/L08singleton.lean:61
+msgid "Congratulations!  You have completed the Set Theory Game!\n"
+"\n"
+"If you want to learn more about Lean, check out the [Lean Community](https://leanprover-community.github.io)."
+msgstr "Congratulazioni! Hai completato il Gioco della Teoria degli Insiemi!\n"
+"\n"
+"Se vuoi saperne di più su Lean, dai un'occhiata alla [comunità di Lean](https://leanprover-community.github.io)."
+
+#. §0: `h`
+#. §1: `x ∈ A`
+#. §2: `x ∈ A`
+#. §3: `h : P`
+#. §4: `P`
+#. §5: `h`
+#. §6: `P`
+#. §7: `exact`
+#. §8: `exact`
+#. §9: `exact`
+#. §10: `h`
+#. §11: `x ∈ A`
+#. §12: `h`
+#. §13: `exact`
+#: Game/Levels/Subset/L01exact.lean:54
+msgid "Congratulations! You have completed your first verified proof!\n"
+"\n"
+"Although this theorem was trivial, it illustrates an important fact: although we\n"
+"called §0 an *identifier* for the assumption §1, it is also recognized by Lean\n"
+"as a *proof* of the statement §2.  Any time you see §3\n"
+"listed as an assumption, where §4 is some statement, that means that Lean will\n"
+"recognize §5 as a proof of the statement §6.\n"
+"\n"
+"Remember that §7 is a *tactic*. If you ever want information about the §8 tactic,\n"
+"you can click on §9 in the list of tactics on the right.\n"
+"\n"
+"Note that, although §10 was a proof of the goal §11, you could not have closed the goal by\n"
+"simply typing §12 in the text box.  Throughout this game, every move you make must invoke a tactic.\n"
+"\n"
+"Now click on \"Next\" to see a more interesting use of the §13 tactic."
+msgstr "Congratulazioni! Hai completato la tua prima dimostrazione verificata!\n"
+"\n"
+"Anche se questo teorema era banale, illustra un fatto importante: sebbene abbiamo\n"
+"chiamato §0 *identificatore* dell'ipotesi §1, Lean lo riconosce anche\n"
+"come *dimostrazione* dell'enunciato §2. Ogni volta che vedi §3\n"
+"tra le ipotesi, dove §4 è un enunciato, significa che Lean\n"
+"riconoscerà §5 come una dimostrazione dell'enunciato §6.\n"
+"\n"
+"Ricorda che §7 è una *tattica*. Se vuoi informazioni sulla tattica §8,\n"
+"puoi cliccare su §9 nell'elenco delle tattiche a destra.\n"
+"\n"
+"Nota che, sebbene §10 fosse una dimostrazione del goal §11, non avresti potuto chiudere il goal\n"
+"digitando semplicemente §12 nella casella di testo. In tutto il gioco, ogni tua mossa deve invocare una tattica.\n"
+"\n"
+"Ora clicca su \"Avanti\" per vedere un uso più interessante della tattica §13."
+
+#: Game/Levels/Comp/L02compdef.lean:11
+msgid "Definition of complement"
+msgstr "Definizione di complemento"
+
+#: Game/Levels/Union/L06union_assoc.lean:42
+msgid "Do you know which half of the goal you're going to prove now?"
+msgstr "Sai quale metà del goal dimostrerai adesso?"
+
+#. §0: `compl_union`
+#: Game/Levels/Combo/L02compint.lean:36
+msgid "Do you see how you can now use the theorem §0, which you proved\n"
+"in the previous level?"
+msgstr "Vedi come puoi usare ora il teorema §0, che hai dimostrato\n"
+"nel livello precedente?"
+
+#. §0: `«{s}»`
+#. §1: `t`
+#. §2: `apply Exists.intro «{s}»`
+#. §3: `use «{s}»`
+#: Game/Levels/FamUnion/L03unionsubunion.lean:46
+msgid "Do you see why §0 is the value to use as a witness for §1 in the goal?\n"
+"Your next step can be either §2 or §3."
+msgstr "Vedi perché §0 è il valore da usare come testimone per §1 nel goal?\n"
+"Il tuo prossimo passo può essere §2 oppure §3."
+
+#: Game/Levels/Subset/L06subtrans.lean:33
+msgid "Does your situation now remind you of a previous level?"
+msgstr "La situazione adesso ti ricorda un livello precedente?"
+
+#: Game/Levels/Inter/L02elt_inter_elt_right.lean:11
+msgid "Element of an intersection"
+msgstr "Elemento di un'intersezione"
+
+#: Game/Levels/FamCombo.lean:15
+msgid "Family Combination World"
+msgstr "Mondo Combinazioni di Famiglie"
+
+#: Game/Levels/FamInter.lean:13
+msgid "Family Intersection World"
+msgstr "Mondo Intersezione di Famiglie"
+
+#: Game/Levels/FamUnion.lean:15
+msgid "Family Union World"
+msgstr "Mondo Unione di Famiglie"
+
+#: Game/Levels/FamInter/L01intersub.lean:11
+msgid "Family intersection is subset"
+msgstr "L'intersezione di una famiglia è un sottoinsieme"
+
+#. §0: `have`
+#. §1: `«{x}» ∈ B`
+#. §2: `«{x}» ∈ C`
+#: Game/Levels/Subset/L06subtrans.lean:34
+msgid "First use §0 to assert that §1, and\n"
+"then prove §2."
+msgstr "Prima usa §0 per affermare che §1, e\n"
+"poi dimostra §2."
+
+#. §0: $F$
+#. §1: $(\\bigcup F)^c = \\bigcap \\{s \\mid s^c \\in F\\}$
+#: Game/Levels/FamCombo/L01compunion.lean:25
+#: Game/Levels/FamCombo/L02compinter.lean:19
+msgid "For any family of sets §0, §1."
+msgstr "Per ogni famiglia di insiemi §0, si ha che §1."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `inter_subset_swap A B`
+#. §3: `A ∩ B ⊆ B ∩ A`
+#: Game/Levels/Inter/L06inter_sub_swap.lean:21
+#: Game/Levels/Union/L04union_sub_swap.lean:22
+msgid "For any sets §0 and §1, §2 is a proof of\n"
+"§3."
+msgstr "Per tutti gli insiemi §0 e §1, §2 è una dimostrazione di\n"
+"§3."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `inter_comm A B`
+#. §3: `A ∩ B = B ∩ A`
+#. §4: `Set.inter_comm`
+#: Game/Levels/Inter/L07inter_comm.lean:23
+#: Game/Levels/Union/L05union_comm.lean:21
+#: Game/Levels/Combo/L01compunion.lean:27
+#: Game/Levels/Combo/L02compint.lean:29
+msgid "For any sets §0 and §1, §2 is a proof of the\n"
+"statement §3.  In Mathlib, the name of this theorem is §4."
+msgstr "Per tutti gli insiemi §0 e §1, §2 è una dimostrazione\n"
+"dell'enunciato §3. In Mathlib, il nome di questo teorema è §4."
+
+#. §0: $A$
+#. §1: $B$
+#. §2: $A \\cap B \\subseteq A$
+#: Game/Levels/Inter/L03inter_sub_left.lean:18
+#: Game/Levels/Inter/L06inter_sub_swap.lean:25
+#: Game/Levels/Inter/L07inter_comm.lean:27
+#: Game/Levels/Union/L04union_sub_swap.lean:26
+#: Game/Levels/Union/L05union_comm.lean:25
+#: Game/Levels/Combo/L01compunion.lean:31
+#: Game/Levels/Combo/L02compint.lean:33
+msgid "For any sets §0 and §1, §2."
+msgstr "Per tutti gli insiemi §0 e §1, si ha che §2."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `C`
+#. §3: `inter_assoc A B C`
+#. §4: `(A ∩ B) ∩ C = A ∩ (B ∩ C)`
+#. §5: `Set.inter_assoc`
+#: Game/Levels/Inter/L08inter_assoc.lean:24
+msgid "For any sets §0, §1, and §2, §3 is a proof of the\n"
+"statement §4.  Im Mathlib, the name of this theorem is §5."
+msgstr "Per tutti gli insiemi §0, §1 e §2, §3 è una dimostrazione\n"
+"dell'enunciato §4. In Mathlib, il nome di questo teorema è §5."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `C`
+#. §3: `inter_distrib_left A B C`
+#. §4: `A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)`
+#. §5: `Set.inter_distrib_left`
+#: Game/Levels/Combo/L03inter_distrib_union.lean:21
+#: Game/Levels/Combo/L04union_distrib_inter.lean:27
+msgid "For any sets §0, §1, and §2, §3 is a proof of the\n"
+"statement §4.  In Mathlib, the name of this theorem\n"
+"is §5."
+msgstr "Per tutti gli insiemi §0, §1 e §2, §3 è una dimostrazione\n"
+"dell'enunciato §4. In Mathlib, il nome di questo teorema\n"
+"è §5."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `C`
+#. §3: `union_assoc A B C`
+#. §4: `(A ∪ B) ∪ C = A ∪ (B ∪ C)`
+#. §5: `Set.union_assoc`
+#: Game/Levels/Union/L06union_assoc.lean:27
+msgid "For any sets §0, §1, and §2, §3 is a proof of the\n"
+"statement §4.  In Mathlib, the name of this theorem is §5."
+msgstr "Per tutti gli insiemi §0, §1 e §2, §3 è una dimostrazione\n"
+"dell'enunciato §4. In Mathlib, il nome di questo teorema è §5."
+
+#. §0: $A$
+#. §1: $B$
+#. §2: $C$
+#. §3: $(A \\cap B) \\cap C = A \\cap (B \\cap C)$
+#: Game/Levels/Inter/L08inter_assoc.lean:34
+#: Game/Levels/Union/L06union_assoc.lean:31
+#: Game/Levels/Combo/L03inter_distrib_union.lean:26
+#: Game/Levels/Combo/L04union_distrib_inter.lean:32
+msgid "For any sets §0, §1, and §2, §3."
+msgstr "Per tutti gli insiemi §0, §1 e §2, si ha che §3."
+
+#. §0: `t`
+#. §1: `A`
+#. §2: `B`
+#. §3: `mem_pair t A B`
+#. §4: `t ∈ {A, B} ↔ t = A ∨ t = B`
+#: Game/Levels/FamInter/L03interpair.lean:43
+msgid "For any §0, §1, and §2, §3 is a proof of the statement\n"
+"§4."
+msgstr "Qualunque siano §0, §1 e §2, §3 è una dimostrazione dell'enunciato\n"
+"§4."
+
+#. §0: `apply Iff.intro`
+#. §1: `A ⊆ B → Bᶜ ⊆ Aᶜ`
+#. §2: `Bᶜ ⊆ Aᶜ → A ⊆ B`
+#: Game/Levels/Comp/L05compsubiff.lean:31
+msgid "For the proof in this level, §0 will create the goals §1\n"
+"and §2."
+msgstr "Per la dimostrazione di questo livello, §0 creerà i goal §1\n"
+"e §2."
+
+#. §0: `apply Or.inl`
+#. §1: `apply Or.inr`
+#. §2: `left`
+#. §3: `right`
+#: Game/Levels/FamInter/L06eltwiseunion.lean:41
+msgid "For the second case, which half of the goal do you think you should try to prove?\n"
+"You can use §0 or §1 (or the equivalent tactics §2 or §3)\n"
+"to specify what goal you're going to prove."
+msgstr "Nel secondo caso, quale metà del goal pensi di dover cercare di dimostrare?\n"
+"Puoi usare §0 o §1 (o le tattiche equivalenti §2 o §3)\n"
+"per specificare quale goal dimostrerai."
+
+#. §0: `P`
+#. §1: `Q`
+#. §2: `P ∨ Q`
+#. §3: `P`
+#. §4: `Q`
+#. §5: `∨`
+#. §6: `\\or`
+#. §7: `P ∨ Q`
+#. §8: `P`
+#. §9: `Q`
+#. §10: `h : P`
+#. §11: `Or.inl h`
+#. §12: `P ∨ Q`
+#. §13: `h : Q`
+#. §14: `Or.inr h`
+#. §15: `P ∨ Q`
+#: Game/Levels/Union/L01or.lean:13
+msgid "For working with unions, the important logical word is \"or\".\n"
+"\n"
+"If §0 and §1 are statements, then §2 means \"§3 or §4 or both\".  To enter the\n"
+"symbol §5, type §6.  For the statement §7 to be true, either §8 or §9 must\n"
+"be true.  This gives us two ways to prove a statement of this form.  If you have\n"
+"§10, then §11 can be used to prove §12.  If you have §13, then\n"
+"§14 proves §15."
+msgstr "Per lavorare con le unioni, la parola logica importante è \"o\".\n"
+"\n"
+"Se §0 e §1 sono enunciati, allora §2 significa \"§3 o §4 o entrambi\". Per inserire il\n"
+"simbolo §5, digita §6. Perché l'enunciato §7 sia vero, deve essere vero §8 oppure\n"
+"§9. Questo ci dà due modi per dimostrare un enunciato di questa forma. Se hai\n"
+"§10, allora §11 si può usare per dimostrare §12. Se hai §13, allora\n"
+"§14 dimostra §15."
+
+#. §0: `compl_subset_compl_of_subset`
+#. §1: `compl_subset_compl_of_subset`
+#: Game/Levels/Comp/L05compsubiff.lean:37
+msgid "Fortunately, the theorem §0 can now be used to prove the goal.\n"
+"(Click on §1 in the list of theorems on the right if you don't\n"
+"remember what the theorem says.)"
+msgstr "Per fortuna, ora puoi usare il teorema §0 per dimostrare il goal.\n"
+"(Clicca su §1 nell'elenco dei teoremi a destra se non\n"
+"ricordi che cosa dice il teorema.)"
+
+#. §0: `compl_compl`
+#. §1: `Aᶜᶜ = A`
+#. §2: `Bᶜᶜ = B`
+#. §3: `«{h2}»`
+#. §4: `rewrite`
+#. §5: `P ↔ Q`
+#. §6: `P`
+#. §7: `Q`
+#. §8: `t`
+#. §9: `p = q`
+#. §10: `rewrite [t]`
+#. §11: `p`
+#. §12: `q`
+#: Game/Levels/Comp/L05compsubiff.lean:49
+msgid "Fortunately, we can use the theorem §0 to prove §1 and\n"
+"§2, and those statements should get us from §3 to the goal.\n"
+"We have seen in previous levels that the §4 tactic can be applied to a proof of a\n"
+"statement of the form §5 to replace §6 with §7.  The tactic can also be applied to\n"
+"equations: if §8 is a proof of an equation §9, then §10 will\n"
+"replace §11 with §12."
+msgstr "Per fortuna, possiamo usare il teorema §0 per dimostrare §1 e\n"
+"§2, e questi enunciati dovrebbero portarci da §3 al goal.\n"
+"Abbiamo visto nei livelli precedenti che la tattica §4 si può applicare a una dimostrazione di un\n"
+"enunciato della forma §5 per sostituire §6 con §7. La tattica si può applicare anche alle\n"
+"uguaglianze: se §8 è una dimostrazione di un'uguaglianza §9, allora §10\n"
+"sostituirà §11 con §12."
+
+#: Game/Levels/FamCombo/L04threefam.lean:13
+msgid "Here's a theorem about three related families of sets."
+msgstr "Ecco un teorema su tre famiglie di insiemi collegate tra loro."
+
+#. §0: `hFG : «{t}» ∈ F ∪ G`
+#. §1: `«{h1}» «{t}» hFG`
+#. §2: `apply «{h1}» «{t}»`
+#. §3: `«{h1}» «{t}»`
+#. §4: `«{t}» ∈ F ∪ G`
+#. §5: `«{t}» ∈ F ∪ G`
+#: Game/Levels/FamInter/L04interunion.lean:29
+msgid "Here's an approach you might try:  If only you had §0, then\n"
+"§1 would prove the goal.  So if you use the tactic §2, Lean\n"
+"will figure out that §3 could be applied to a proof of §4 to prove\n"
+"the goal, and it will therefore set §5 as your goal."
+msgstr "Ecco un approccio che potresti provare: se solo avessi §0, allora\n"
+"§1 dimostrerebbe il goal. Quindi, se usi la tattica §2, Lean\n"
+"capirà che §3 si potrebbe applicare a una dimostrazione di §4 per dimostrare\n"
+"il goal, e quindi imposterà §5 come tuo goal."
+
+#. §0: `apply Or.inl`
+#. §1: `apply Or.inr`
+#. §2: `left`
+#. §3: `apply Or.inl`
+#. §4: `right`
+#. §5: `apply Or.inr`
+#. §6: `ext x`
+#. §7: `apply Subset.antisymm`
+#: Game/Levels/Union/L06union_assoc.lean:13
+msgid "Here's an idea that you may find helpful for this proof:\n"
+"If you're proving an \"or\" statement and you think you'll be\n"
+"able to prove either the left or right side of the statement, then §0 or\n"
+"§1 will set the goal to be the left or right side.  Alternatively, the tactic\n"
+"§2 has the same effect as §3, and §4 has the same effect as\n"
+"§5.\n"
+"\n"
+"You can start this proof with either §6 or §7."
+msgstr "Ecco un'idea che potrebbe esserti utile per questa dimostrazione:\n"
+"se stai dimostrando un enunciato \"o\" e pensi di poter\n"
+"dimostrare il lato sinistro o il lato destro dell'enunciato, allora con §0 o\n"
+"§1 il goal diventerà il lato sinistro o quello destro. In alternativa, la tattica\n"
+"§2 ha lo stesso effetto di §3, e §4 ha lo stesso effetto di\n"
+"§5.\n"
+"\n"
+"Puoi cominciare questa dimostrazione con §6 oppure con §7."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `Subset.antisymm`
+#. §3: `h1 : A ⊆ B`
+#. §4: `h2 : B ⊆ A`
+#. §5: `Subset.antisymm h1 h2`
+#. §6: `A = B`
+#. §7: `Subset.antisymm`
+#. §8: `A ⊆ B`
+#. §9: `B ⊆ A`
+#. §10: `apply`
+#. §11: `A = B`
+#. §12: `apply Subset.antisymm`
+#. §13: `Subset.antisymm`
+#. §14: `A ⊆ B`
+#. §15: `B ⊆ A`
+#. §16: `apply Subset.antisymm`
+#. §17: `push Not`
+#: Game/Levels/Comp/L04compcomp.lean:13
+msgid "How do we prove that two sets §0 and §1 are equal?  One way to do it is to use the theorem\n"
+"§2.  This theorem is pre-defined in this game; you don't need to prove it.\n"
+"If you have §3 and §4, then\n"
+"§5 is a proof of §6.  The theorem §7 says that the\n"
+"subset relation has a property called *antisymmetry*.\n"
+"\n"
+"But what if you don't already know §8 and §9?  In that case, you can use a new\n"
+"tactic, §10.  If your goal is §11 and you write §12, then Lean will\n"
+"figure out that the theorem §13 could be applied to prove the goal, if only you had\n"
+"proofs of §14 and §15.  So it will set those *two* statements as goals.\n"
+"\n"
+"If your goal says that two sets are equal, a good way to begin is with\n"
+"§16.  (Later we'll see a second approach to proving sets are equal.)\n"
+"\n"
+"This level also introduces another new tactic, §17."
+msgstr "Come si dimostra che due insiemi §0 e §1 sono uguali? Un modo è usare il teorema\n"
+"§2. Questo teorema è già fornito dal gioco; non devi dimostrarlo.\n"
+"Se hai §3 e §4, allora\n"
+"§5 è una dimostrazione di §6. Il teorema §7 dice che la\n"
+"relazione di inclusione ha una proprietà chiamata *antisimmetria*.\n"
+"\n"
+"Ma che fare se non sai già che §8 e §9? In questo caso puoi usare una nuova\n"
+"tattica, §10. Se il tuo goal è §11 e scrivi §12, Lean\n"
+"capirà che il teorema §13 si potrebbe applicare per dimostrare il goal, se solo avessi\n"
+"le dimostrazioni di §14 e §15. Quindi imposterà come goal questi *due* enunciati.\n"
+"\n"
+"Se il tuo goal dice che due insiemi sono uguali, un buon modo per cominciare è\n"
+"§16. (Più avanti vedremo un secondo approccio per dimostrare che due insiemi sono uguali.)\n"
+"\n"
+"Questo livello introduce anche un'altra nuova tattica, §17."
+
+#. §0: `A ⊆ B`
+#. §1: `x`
+#. §2: `A`
+#. §3: `B`
+#. §4: `x`
+#. §5: `x`
+#. §6: `A`
+#. §7: `A ⊆ A`
+#: Game/Levels/Subset/L05subref.lean:13
+msgid "How do you prove that one set is a subset of another?  To prove that §0,\n"
+"you have to show that if some object §1 is an element of §2, then it is also\n"
+"an element of §3.  To do that, you'll have to introduce an object called §4 into\n"
+"the proof.  The object denoted by §5 could be anything, so we say that it\n"
+"is *arbitrary*.\n"
+"\n"
+"In this level, we start with a simple example of this kind of proof.  We're going\n"
+"to show that if §6 is a set, then §7."
+msgstr "Come si dimostra che un insieme è un sottoinsieme di un altro? Per dimostrare che §0,\n"
+"devi mostrare che se un oggetto §1 è un elemento di §2, allora è anche\n"
+"un elemento di §3. Per farlo, dovrai introdurre nella dimostrazione un oggetto chiamato §4.\n"
+"L'oggetto indicato da §5 potrebbe essere qualsiasi cosa, quindi diciamo che è\n"
+"*arbitrario*.\n"
+"\n"
+"In questo livello cominciamo con un semplice esempio di questo tipo di dimostrazione. Mostreremo\n"
+"che se §6 è un insieme, allora §7."
+
+#. §0: `t`
+#. §1: `P ↔ Q`
+#. §2: `rewrite [t]`
+#. §3: `P`
+#. §4: `Q`
+#. §5: `Q`
+#. §6: `P`
+#. §7: `rewrite [← t]`
+#. §8: `\\l`
+#. §9: `←`
+#. §10: `h`
+#. §11: `rewrite [t] at h`
+#. §12: `rewrite`
+#. §13: `t`
+#. §14: `p = q`
+#. §15: `rewrite [t]`
+#. §16: `p`
+#. §17: `q`
+#. §18: `rewrite [← t]`
+#. §19: `q`
+#. §20: `p`
+#. §21: `rewrite [t1, t2]`
+#: Game/Levels/Comp/L03compsub.lean:23
+msgid "If the expression §0 is a proof of a statement of the form §1, then the tactic\n"
+"§2 will replace §3 anywhere that it occurs in the goal with §4.  If you want to\n"
+"replace §5 with §6, use §7.  (Type §8 to enter the symbol §9.)  To do the\n"
+"replacement in an assumption §10, use §11.\n"
+"\n"
+"The §12 tactic can also be used with equations.  If §13 is a proof of an equation\n"
+"§14, then §15 will replace §16 with §17 wherever it appears, and §18\n"
+"will replace §19 with §20.\n"
+"\n"
+"To do multiple replacements, one after another, put a list of proofs inside the brackets, like\n"
+"this:  §21."
+msgstr "Se l'espressione §0 è una dimostrazione di un enunciato della forma §1, allora la tattica\n"
+"§2 sostituirà §3 con §4 ovunque compaia nel goal. Se vuoi\n"
+"sostituire §5 con §6, usa §7. (Digita §8 per inserire il simbolo §9.) Per fare la\n"
+"sostituzione in un'ipotesi §10, usa §11.\n"
+"\n"
+"La tattica §12 si può usare anche con le uguaglianze. Se §13 è una dimostrazione di un'uguaglianza\n"
+"§14, allora §15 sostituirà §16 con §17 ovunque compaia, e §18\n"
+"sostituirà §19 con §20.\n"
+"\n"
+"Per fare più sostituzioni, una dopo l'altra, metti un elenco di dimostrazioni tra le parentesi quadre, così: §21."
+
+#. §0: `hB : «{x}» ∈ B`
+#. §1: `hC : «{x}» ∈ C`
+#. §2: `And.intro hB hC`
+#. §3: `have`
+#. §4: `«{x}» ∈ B`
+#. §5: `«{x}» ∈ C`
+#. §6: `And.intro`
+#. §7: `apply`
+#. §8: `apply And.intro`
+#. §9: `And.intro`
+#. §10: `«{x}» ∈ B`
+#. §11: `«{x}» ∈ C`
+#: Game/Levels/Inter/L05subint.lean:23
+msgid "If you had §0 and §1, then §2\n"
+"would prove the goal.  So there are two ways to proceed.  One possibility is to use\n"
+"§3 to introduce the assumptions §4 and §5--that is, if you can see\n"
+"how to justify those statements!  Then you can use §6 to prove the goal.\n"
+"\n"
+"The second possibility is to use the §7 tactic.  Recall that if you write\n"
+"§8, then Lean will figure out that the\n"
+"theorem §9 could be applied to prove the goal, if only you had proofs of\n"
+"§10 and §11.  So it will set those two statements as goals, to be proven\n"
+"one after the other."
+msgstr "Se avessi §0 e §1, allora §2\n"
+"dimostrerebbe il goal. Quindi ci sono due modi per procedere. Una possibilità è usare\n"
+"§3 per introdurre le ipotesi §4 e §5 — sempre che tu veda\n"
+"come giustificare questi enunciati! Poi puoi usare §6 per dimostrare il goal.\n"
+"\n"
+"La seconda possibilità è usare la tattica §7. Ricorda che se scrivi\n"
+"§8, Lean capirà che il\n"
+"teorema §9 si potrebbe applicare per dimostrare il goal, se solo avessi le dimostrazioni di\n"
+"§10 e §11. Quindi imposterà come goal questi due enunciati, da dimostrare\n"
+"uno dopo l'altro."
+
+#. §0: `h : ∃ x, P x`
+#. §1: `obtain ⟨w, hw⟩ := h`
+#. §2: `w`
+#. §3: `hw : P w`
+#. §4: `⟨ ⟩`
+#. §5: `\\<`
+#. §6: `\\>`
+#. §7: `\\langle`
+#. §8: `\\rangle`
+#: Game/Levels/FamUnion/L03unionsubunion.lean:28
+msgid "If you have an assumption §0, then the tactic §1 will\n"
+"introduce a new object §2 and a new assumption §3 into the proof.  To enter the\n"
+"angle brackets §4, type either §5 and §6 or §7 and §8."
+msgstr "Se hai un'ipotesi §0, la tattica §1\n"
+"introdurrà nella dimostrazione un nuovo oggetto §2 e una nuova ipotesi §3. Per inserire le\n"
+"parentesi angolari §4, digita §5 e §6 oppure §7 e §8."
+
+#. §0: `A : Set U`
+#. §1: `x : U`
+#. §2: `mem_compl_iff A x`
+#. §3: `x ∈ Aᶜ ↔ x ∉ A`
+#. §4: `Set.mem_compl_iff`
+#: Game/Levels/Comp/L02compdef.lean:65
+msgid "If you have §0 and §1, then §2 is a proof of the statement\n"
+"§3.  In Mathlib, the name of this theorem is §4."
+msgstr "Se hai §0 e §1, allora §2 è una dimostrazione dell'enunciato\n"
+"§3. In Mathlib, il nome di questo teorema è §4."
+
+#. §0: `h1 : P → Q`
+#. §1: `h2 : Q → P`
+#. §2: `Iff.intro h1 h2`
+#. §3: `P ↔ Q`
+#: Game/Levels/Comp/L05compsubiff.lean:24
+#: Game/Levels/Inter/L04proveand.lean:22
+msgid "If you have §0 and §1, then §2 is a proof of §3."
+msgstr "Se hai §0 e §1, allora §2 è una dimostrazione di §3."
+
+#. §0: `h1 : A ⊆ B`
+#. §1: `h2 : B ⊆ C`
+#. §2: `Subset.trans h1 h2`
+#. §3: `A ⊆ C`
+#. §4: `Set.Subset.trans`
+#: Game/Levels/Subset/L06subtrans.lean:23
+#: Game/Levels/Comp/L04compcomp.lean:61
+msgid "If you have §0 and §1, then §2 is a proof of §3.\n"
+"In Mathlib, the name of this theorem is §4."
+msgstr "Se hai §0 e §1, allora §2 è una dimostrazione di §3.\n"
+"In Mathlib, il nome di questo teorema è §4."
+
+#. §0: `h : P`
+#. §1: `Or.inl h`
+#. §2: `P ∨ Q`
+#. §3: `Q`
+#: Game/Levels/Union/L01or.lean:49
+#: Game/Levels/Union/L01or.lean:53
+msgid "If you have §0, then §1 can be used as a proof of §2, for\n"
+"any statement §3."
+msgstr "Se hai §0, allora §1 si può usare come dimostrazione di §2, per\n"
+"qualsiasi enunciato §3."
+
+#. §0: `A : Set U`
+#. §1: `Subset.refl A`
+#. §2: `A ⊆ A`
+#. §3: `Set.Subset.refl`
+#: Game/Levels/Subset/L05subref.lean:27
+#: Game/Levels/Comp/L03compsub.lean:40
+msgid "If you have §0, then §1 is a proof of §2.\n"
+"In Mathlib, the name of this theorem is §3."
+msgstr "Se hai §0, allora §1 è una dimostrazione di §2.\n"
+"In Mathlib, il nome di questo teorema è §3."
+
+#. §0: `A : Set U`
+#. §1: `Aᶜ`
+#. §2: `U`
+#. §3: `A`
+#. §4: `x : U`
+#. §5: `x ∈ Aᶜ`
+#. §6: `x ∉ A`
+#. §7: `x ∈ Aᶜ ↔ x ∉ A`
+#. §8: `↔`
+#. §9: `\\iff`
+#. §10: `c`
+#. §11: `\\compl`
+#. §12: `\\^c`
+#. §13: `x ∈ Aᶜ ↔ x ∉ A`
+#. §14: `rfl`
+#. §15: `rfl`
+#. §16: `P ↔ Q`
+#. §17: `P`
+#. §18: `Q`
+#. §19: `P`
+#. §20: `Q`
+#. §21: `rfl`
+#. §22: `X = Y`
+#. §23: `X`
+#. §24: `Y`
+#: Game/Levels/Comp/L02compdef.lean:13
+msgid "If you have §0, then §1 is defined to be the set of all objects in the universe §2\n"
+"that are not elements of §3.  That means that if you also have §4, then the statements\n"
+"§5 and §6 are equivalent.  We express this by saying that the statement\n"
+"§7 is true.  (The symbol §8 means \"if and only if\", and you can enter it\n"
+"by typing §9.  You can enter the superscript §10 in the notation for the complement\n"
+"of a set by typing §11 or §12.)\n"
+"\n"
+"In this level, we're going to prove that the statement §13 is true, and to do\n"
+"it we'll use a new tactic: §14.  The §15 tactic can prove any statement of the form\n"
+"§16 if §17 and §18 are statements that are equivalent by virtue of the definitions of\n"
+"the symbols occurring in them.  (We say in this case that §19 and §20 are *definitionally\n"
+"equivalent*.)  The §21 tactic can also prove statements of the form §22, if §23 and\n"
+"§24 are definitionally equal--that is, equal by virtue of definitions."
+msgstr "Se hai §0, allora §1 è definito come l'insieme di tutti gli oggetti dell'universo §2\n"
+"che non sono elementi di §3. Ciò significa che, se hai anche §4, allora gli enunciati\n"
+"§5 e §6 sono equivalenti. Lo esprimiamo dicendo che l'enunciato\n"
+"§7 è vero. (Il simbolo §8 significa \"se e solo se\", e puoi inserirlo\n"
+"digitando §9. Puoi inserire l'apice §10 della notazione per il complemento\n"
+"di un insieme digitando §11 o §12.)\n"
+"\n"
+"In questo livello dimostreremo che l'enunciato §13 è vero, e per\n"
+"farlo useremo una nuova tattica: §14. La tattica §15 può dimostrare qualsiasi enunciato della forma\n"
+"§16 se §17 e §18 sono enunciati equivalenti in virtù delle definizioni dei\n"
+"simboli che vi compaiono. (In questo caso diciamo che §19 e §20 sono *equivalenti\n"
+"per definizione*.) La tattica §21 può dimostrare anche enunciati della forma §22, se §23 e\n"
+"§24 sono uguali per definizione — cioè uguali in virtù delle definizioni."
+
+#. §0: `x : U`
+#. §1: `A : Set U`
+#. §2: `B : Set U`
+#. §3: `mem_inter_iff x A B`
+#. §4: `x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B`
+#. §5: `Set.mem_inter_iff`
+#: Game/Levels/Inter/L02elt_inter_elt_right.lean:37
+msgid "If you have §0, §1, and §2, then §3 is a proof of the\n"
+"statement §4.\n"
+"In Mathlib, the name of this theorem is §5."
+msgstr "Se hai §0, §1 e §2, allora §3 è una dimostrazione\n"
+"dell'enunciato §4.\n"
+"In Mathlib, il nome di questo teorema è §5."
+
+#. §0: `x : U`
+#. §1: `A : Set U`
+#. §2: `B : Set U`
+#. §3: `mem_union x A B`
+#. §4: `x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B`
+#. §5: `Set.mem_union`
+#: Game/Levels/Union/L02subunion.lean:32
+msgid "If you have §0, §1, and §2, then §3 is a proof of the\n"
+"statement §4.  In Mathlib, the name of this theorem is §5."
+msgstr "Se hai §0, §1 e §2, allora §3 è una dimostrazione\n"
+"dell'enunciato §4. In Mathlib, il nome di questo teorema è §5."
+
+#. §0: `apply Subset.antisymm`
+#. §1: `union_subset_swap`
+#: Game/Levels/Union/L05union_comm.lean:13
+msgid "If you start your proof with §0, then you'll be able to use\n"
+"the theorem §1 that you proved in the last level."
+msgstr "Se cominci la dimostrazione con §0, potrai usare\n"
+"il teorema §1 che hai dimostrato nel livello precedente."
+
+#. §0: `«{h1}»`
+#. §1: `have hAB : «{x}» ∈ A ∩ B := «{h1}».left`
+#: Game/Levels/Inter/L08inter_assoc.lean:57
+msgid "If you're stuck at this point,\n"
+"it may help you see how to proceed if you separate\n"
+"out the first half of §0 as a separate assumption.\n"
+"You can do this with §1."
+msgstr "Se a questo punto sei in difficoltà,\n"
+"per capire come procedere può esserti utile separare\n"
+"la prima metà di §0 come ipotesi a sé.\n"
+"Puoi farlo con §1."
+
+#. §0: `P ↔ Q`
+#. §1: `constructor`
+#. §2: `P → Q`
+#. §3: `Q → P`
+#. §4: `P ∧ Q`
+#. §5: `constructor`
+#. §6: `P`
+#. §7: `Q`
+#. §8: `constructor`
+#: Game/Levels/Comp/L05compsubiff.lean:61
+msgid "If your goal has the form §0, then the tactic §1 will replace this\n"
+"goal with the two goals §2 and §3.  If your goal has the form §4, then\n"
+"§5 will replace this goal with the two goals §6 and §7.  There are other\n"
+"situations in which the §8 tactic can be used, but these two are the ones\n"
+"that are most relevant for the set theory game."
+msgstr "Se il tuo goal ha la forma §0, la tattica §1 sostituirà questo\n"
+"goal con i due goal §2 e §3. Se il tuo goal ha la forma §4,\n"
+"§5 sostituirà questo goal con i due goal §6 e §7. Ci sono altre\n"
+"situazioni in cui si può usare la tattica §8, ma queste due sono quelle\n"
+"più rilevanti per il Gioco della Teoria degli Insiemi."
+
+#. §0: `P ∨ Q`
+#. §1: `left`
+#. §2: `P`
+#. §3: `left`
+#: Game/Levels/Union/L06union_assoc.lean:56
+#: Game/Levels/Union/L06union_assoc.lean:61
+msgid "If your goal has the form §0, then the tactic §1 will set your goal to be §2.\n"
+"There are other situations in which the §3 tactic can be used, but this is the one\n"
+"that is most relevant for the set theory game."
+msgstr "Se il tuo goal ha la forma §0, la tattica §1 lo trasformerà in §2.\n"
+"Ci sono altre situazioni in cui si può usare la tattica §3, ma questa è quella\n"
+"più rilevante per il Gioco della Teoria degli Insiemi."
+
+#. §0: `push Not`
+#. §1: `h`
+#. §2: `push Not at h`
+#. §3: `h`
+#. §4: `push Not`
+#. §5: `¬¬P`
+#. §6: `P`
+#. §7: `¬(P ∨ Q)`
+#. §8: `¬P ∧ ¬Q`
+#. §9: `¬(P ∧ Q)`
+#. §10: `P → ¬Q`
+#. §11: `¬(P → Q)`
+#. §12: `P ∧ ¬Q`
+#. §13: `¬∀ x, P x`
+#. §14: `∃ x, ¬P x`
+#. §15: `¬∃ x, P x`
+#. §16: `∀ x, ¬P x`
+#. §17: `push`
+#. §18: `Not`
+#. §19: `Not`
+#: Game/Levels/Comp/L04compcomp.lean:40
+msgid "If your goal is a negative statement, then the tactic §0 will try to reexpress it as\n"
+"an equivalent positive statement.  Similarly, if an assumption §1 is a negative\n"
+"statement, then §2 will try to reexpress §3.  Here are some examples of\n"
+"reexpressions performed by the §4 tactic:\n"
+"\n"
+"* §5 is converted to §6.\n"
+"* §7 is converted to §8.\n"
+"* §9 is converted to §10.\n"
+"* §11 is converted to §12.\n"
+"* §13 is converted to §14.\n"
+"* §15 is converted to §16.\n"
+"\n"
+"(§17 can be used with some operators other than §18, but in this game\n"
+"we only use it with §19.)"
+msgstr "Se il tuo goal è un enunciato negativo, la tattica §0 cercherà di riformularlo come\n"
+"un enunciato equivalente senza negazione esterna. Allo stesso modo, se un'ipotesi §1 è un enunciato\n"
+"negativo, §2 cercherà di riformulare §3. Ecco alcuni esempi di\n"
+"riformulazioni eseguite dalla tattica §4:\n"
+"\n"
+"* §5 viene convertito in §6.\n"
+"* §7 viene convertito in §8.\n"
+"* §9 viene convertito in §10.\n"
+"* §11 viene convertito in §12.\n"
+"* §13 viene convertito in §14.\n"
+"* §15 viene convertito in §16.\n"
+"\n"
+"(§17 si può usare con alcuni operatori diversi da §18, ma in questo gioco\n"
+"lo useremo solo con §19.)"
+
+#. §0: `P ↔ Q`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `rfl`
+#. §4: `X = Y`
+#. §5: `X`
+#. §6: `Y`
+#: Game/Levels/Comp/L02compdef.lean:30
+msgid "If your goal is a statement of the form §0, and §1 and §2 are definitionally\n"
+"equivalent (that is, equivalent by virtue of the definitions of the symbols occurring in\n"
+"them), then the §3 tactic will close the goal.  It will also close a goal of the form\n"
+"§4, if §5 and §6 are definitionally equal (that is, equal by virtue of definitions)."
+msgstr "Se il tuo goal è un enunciato della forma §0, e §1 e §2 sono equivalenti per\n"
+"definizione (cioè equivalenti in virtù delle definizioni dei simboli che vi\n"
+"compaiono), allora la tattica §3 chiuderà il goal. Chiuderà anche un goal della forma\n"
+"§4, se §5 e §6 sono uguali per definizione (cioè uguali in virtù delle definizioni)."
+
+#. §0: `¬P`
+#. §1: `P`
+#. §2: `by_contra h`
+#. §3: `h : P`
+#. §4: `False`
+#. §5: `P`
+#. §6: `by_contra h`
+#. §7: `h : ¬P`
+#. §8: `h1 : Q`
+#. §9: `h2 : ¬Q`
+#. §10: `Q`
+#. §11: `h2 : ¬Q`
+#. §12: `h2 : Q → False`
+#. §13: `h2 h1`
+#. §14: `False`
+#. §15: `h1 h2`
+#. §16: `False`
+#: Game/Levels/Comp/L01contra.lean:31
+msgid "If your goal is §0, for some statement §1, then the tactic\n"
+"§2 will introduce the new assumption §3, and set the\n"
+"goal to be §4.  If your goal is a statement §5 that is not a negative\n"
+"statement, then §6 will introduce the new assumption\n"
+"§7.\n"
+"\n"
+"To achieve your new goal, you will need to establish\n"
+"§8 and §9, for some statement §10.  If you can do that,\n"
+"then, since §11 means §12, §13 will prove the goal\n"
+"§14.  Notice that §15 will not be\n"
+"recognized as a proof of §16; the negative statement must come first."
+msgstr "Se il tuo goal è §0, per un certo enunciato §1, allora la tattica\n"
+"§2 introdurrà la nuova ipotesi §3, e il\n"
+"goal diventerà §4. Se il tuo goal è un enunciato §5 che non è un enunciato\n"
+"negativo, allora §6 introdurrà la nuova ipotesi\n"
+"§7.\n"
+"\n"
+"Per raggiungere il nuovo goal, dovrai ottenere\n"
+"§8 e §9, per un certo enunciato §10. Se ci riesci,\n"
+"allora, poiché §11 significa §12, §13 dimostrerà il goal\n"
+"§14. Nota che §15 non sarà\n"
+"riconosciuto come una dimostrazione di §16: l'enunciato negativo deve venire per primo."
+
+#. §0: `A = B`
+#. §1: `A`
+#. §2: `B`
+#. §3: `ext x`
+#. §4: `x`
+#. §5: `x ∈ A ↔ x ∈ B`
+#: Game/Levels/Inter/L08inter_assoc.lean:28
+msgid "If your goal is §0, where §1 and §2 are sets, then the tactic §3 will introduce\n"
+"a new arbitrary object §4 into the proof and set the goal to be §5."
+msgstr "Se il tuo goal è §0, dove §1 e §2 sono insiemi, allora la tattica §3 introdurrà\n"
+"nella dimostrazione un nuovo oggetto arbitrario §4 e il goal diventerà §5."
+
+#. §0: `∃ x, P x`
+#. §1: `P x`
+#. §2: `x`
+#. §3: `a`
+#. §4: `x`
+#. §5: `use a`
+#. §6: `P a`
+#: Game/Levels/FamUnion/L02subunion.lean:42
+msgid "If your goal is §0, where §1 represents some statement about §2, and §3 is a\n"
+"value that could be assigned to §4, then the tactic §5 will\n"
+"set §6 to be the goal.  It will then see if this new goal follows easily from your\n"
+"assumptions, and if so it will close the goal."
+msgstr "Se il tuo goal è §0, dove §1 rappresenta un enunciato su §2, e §3 è un\n"
+"valore che si potrebbe assegnare a §4, allora con la tattica §5 il goal\n"
+"diventerà §6. La tattica verificherà poi se questo nuovo goal segue facilmente dalle tue\n"
+"ipotesi e, in tal caso, chiuderà il goal."
+
+#. §0: `F`
+#. §1: `G`
+#. §2: `⋂₀ (F ∪ G)`
+#: Game/Levels/FamInter/L04interunion.lean:13
+msgid "If §0 and §1 are families of sets, what is §2?  In this level, you'll find out!"
+msgstr "Se §0 e §1 sono famiglie di insiemi, che cos'è §2? In questo livello lo scoprirai!"
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A`
+#. §3: `B`
+#. §4: `A ∩ B`
+#. §5: `A ∩ B`
+#. §6: `A`
+#. §7: `B`
+#. §8: `A`
+#. §9: `B`
+#. §10: `A ∩ B`
+#: Game/Levels/Inter.lean:17
+msgid "If §0 and §1 are sets, then the *intersection* of §2 and §3, denoted\n"
+"§4, is the set of elements that the two sets have in common.  In other words,\n"
+"for an object to be an element of §5, it must be an element of both §6 and §7.\n"
+"\n"
+"For example, if §8 is the set of all round things, and §9 is the set of all red things,\n"
+"then §10 is the set of all round red things.\n"
+"\n"
+"In this world you'll prove some basic properties of intersections of sets."
+msgstr "Se §0 e §1 sono insiemi, allora l'*intersezione* di §2 e §3, indicata con\n"
+"§4, è l'insieme degli elementi che i due insiemi hanno in comune. In altre parole,\n"
+"perché un oggetto sia un elemento di §5, deve essere un elemento sia di §6 sia di §7.\n"
+"\n"
+"Per esempio, se §8 è l'insieme di tutte le cose rotonde e §9 è l'insieme di tutte le cose rosse,\n"
+"allora §10 è l'insieme di tutte le cose rotonde e rosse.\n"
+"\n"
+"In questo mondo dimostrerai alcune proprietà fondamentali dell'intersezione di insiemi."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A`
+#. §3: `B`
+#. §4: `A ∪ B`
+#. §5: `A`
+#. §6: `B`
+#. §7: `A ∪ B`
+#. §8: `A`
+#. §9: `B`
+#. §10: `A`
+#. §11: `B`
+#. §12: `A ∪ B`
+#: Game/Levels/Union.lean:16
+msgid "If §0 and §1 are sets, then the *union* of §2 and §3, denoted\n"
+"§4, is the set you get by throwing all the elements of §5 and §6\n"
+"together into one set.  In other words, for an object to be an element of\n"
+"§7, it must be an element of either §8 or §9, or both.\n"
+"\n"
+"For example, if §10 is the set of all people under 30, and §11 is the set of\n"
+"all people over 20, then §12 is the set of all people.\n"
+"\n"
+"In this world you'll prove some basic properties of unions of sets."
+msgstr "Se §0 e §1 sono insiemi, allora l'*unione* di §2 e §3, indicata con\n"
+"§4, è l'insieme che si ottiene riunendo tutti gli elementi di §5 e di §6\n"
+"in un unico insieme. In altre parole, perché un oggetto sia un elemento di\n"
+"§7, deve essere un elemento di §8 o di §9, o di entrambi.\n"
+"\n"
+"Per esempio, se §10 è l'insieme di tutte le persone con meno di 30 anni e §11 è l'insieme\n"
+"di tutte le persone con più di 20 anni, allora §12 è l'insieme di tutte le persone.\n"
+"\n"
+"In questo mondo dimostrerai alcune proprietà fondamentali dell'unione di insiemi."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A`
+#. §3: `B`
+#. §4: `A`
+#. §5: `B`
+#. §6: `A ⊆ B`
+#. §7: `A`
+#. §8: `B`
+#. §9: `⊆`
+#. §10: `\\sub`
+#. §11: `h1 : A ⊆ B`
+#. §12: `h1`
+#. §13: `A`
+#. §14: `B`
+#. §15: `h2 : x ∈ A`
+#. §16: `h1`
+#. §17: `h2`
+#. §18: `x ∈ B`
+#. §19: `h1`
+#. §20: `h2`
+#. §21: `h1`
+#. §22: `h2`
+#. §23: `h1 h2`
+#. §24: `x ∈ B`
+#: Game/Levels/Subset/L02subhyp.lean:13
+msgid "If §0 and §1 are sets, then we say that §2 is a *subset* of §3 if\n"
+"every element of §4 is also an element of §5.  The notation §6 means\n"
+"that §7 is a subset of §8.  (To enter the symbol §9, type §10,\n"
+"followed by a space.)\n"
+"\n"
+"If you have §11, then §12 is a proof that, if something is an element\n"
+"of §13, then it is also an element of §14.  Thus, if you also have §15,\n"
+"then you can apply §16 to §17 to conclude that §18.  To apply §19 to §20,\n"
+"you simply write §21 followed by §22, with a space between them.  Thus, in\n"
+"this situation, §23 is a proof of §24.\n"
+"\n"
+"See if you can use this to complete this level.  If you need a hint, click on\n"
+"\"Next hint\"."
+msgstr "Se §0 e §1 sono insiemi, diciamo che §2 è un *sottoinsieme* di §3 se\n"
+"ogni elemento di §4 è anche un elemento di §5. La notazione §6 significa\n"
+"che §7 è un sottoinsieme di §8. (Per inserire il simbolo §9, digita §10,\n"
+"seguito da uno spazio.)\n"
+"\n"
+"Se hai §11, allora §12 è una dimostrazione del fatto che, se qualcosa è un elemento\n"
+"di §13, allora è anche un elemento di §14. Quindi, se hai anche §15,\n"
+"puoi applicare §16 a §17 per concludere che §18. Per applicare §19 a §20,\n"
+"basta scrivere §21 seguito da §22, con uno spazio in mezzo. Quindi, in\n"
+"questa situazione, §23 è una dimostrazione di §24.\n"
+"\n"
+"Prova a usare questo fatto per completare il livello. Se ti serve un suggerimento, clicca su\n"
+"\"Suggerimento successivo\"."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A ∩ B`
+#. §3: `A`
+#. §4: `B`
+#. §5: `∩`
+#. §6: `\\inter`
+#. §7: `\\cap`
+#: Game/Levels/Inter/L02elt_inter_elt_right.lean:29
+msgid "If §0 and §1 are sets, then §2 is the intersection of §3 and §4.\n"
+"To enter the symbol §5, type §6 or §7."
+msgstr "Se §0 e §1 sono insiemi, allora §2 è l'intersezione di §3 e §4.\n"
+"Per inserire il simbolo §5, digita §6 o §7."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A ∪ B`
+#. §3: `A`
+#. §4: `B`
+#. §5: `∪`
+#. §6: `\\union`
+#: Game/Levels/Union/L02subunion.lean:24
+msgid "If §0 and §1 are sets, then §2 is the union of §3 and §4.\n"
+"To enter the symbol §5, type §6."
+msgstr "Se §0 e §1 sono insiemi, allora §2 è l'unione di §3 e §4.\n"
+"Per inserire il simbolo §5, digita §6."
+
+#. §0: `P`
+#. §1: `Q`
+#. §2: `P → Q`
+#. §3: `P`
+#. §4: `Q`
+#. §5: `→`
+#. §6: `\\imp`
+#. §7: `P → Q`
+#. §8: `P`
+#. §9: `Q`
+#. §10: `intro`
+#: Game/Levels/Subset/L04imp.lean:13
+msgid "If §0 and §1 are statements, then §2 means \"if §3 then §4\".\n"
+"To enter the symbol §5, type §6 (short for \"implies\").\n"
+"\n"
+"The most straightforward way to prove a statement of the form §7 is to assume that\n"
+"§8 is true and then prove §9.  To do that, we'll need a new tactic: §10."
+msgstr "Se §0 e §1 sono enunciati, allora §2 significa \"se §3 allora §4\".\n"
+"Per inserire il simbolo §5, digita §6 (abbreviazione di \"implies\", cioè \"implica\").\n"
+"\n"
+"Il modo più diretto per dimostrare un enunciato della forma §7 è supporre che\n"
+"§8 sia vero e poi dimostrare §9. Per farlo ci servirà una nuova tattica: §10."
+
+#. §0: `a`
+#. §1: `{a}`
+#. §2: `a`
+#. §3: `a`
+#. §4: `b`
+#. §5: `{a, b}`
+#. §6: `a`
+#. §7: `b`
+#. §8: `U`
+#. §9: `Set U`
+#. §10: `P x`
+#. §11: `x`
+#. §12: `{x | P x}`
+#. §13: `x`
+#. §14: `P x`
+#: Game/Levels/FamInter/L03interpair.lean:26
+msgid "If §0 denotes some object, then §1 denotes the set whose only element is §2; such a set\n"
+"is called a *singleton* set.  Similarly, if §3 and §4 denote objects, then §5 denotes\n"
+"the set whose elements are §6 and §7, and nothing else.  (Similar notation can be used to\n"
+"denote a set containing any finite list of objects.  All of the objects in the list must\n"
+"have the same type; if the objects have type §8, then the set has type §9.)\n"
+"\n"
+"There is another way to define sets.  If §10 is a statement about an\n"
+"unspecified object §11, then §12 denotes the set of all values of §13 that make §14\n"
+"come out true.  This is often called *set-builder notation*."
+msgstr "Se §0 indica un oggetto, allora §1 indica l'insieme il cui unico elemento è §2; un insieme di questo tipo\n"
+"si chiama *singoletto*. Allo stesso modo, se §3 e §4 indicano oggetti, allora §5 indica\n"
+"l'insieme i cui elementi sono §6 e §7, e nient'altro. (Una notazione simile si può usare per\n"
+"indicare un insieme che contiene qualsiasi lista finita di oggetti. Tutti gli oggetti della lista devono\n"
+"avere lo stesso tipo; se gli oggetti hanno tipo §8, allora l'insieme ha tipo §9.)\n"
+"\n"
+"C'è un altro modo per definire gli insiemi. Se §10 è un enunciato su un\n"
+"oggetto non specificato §11, allora §12 indica l'insieme di tutti i valori di §13 che rendono\n"
+"vero §14. Questa si chiama spesso *notazione per caratteristica*."
+
+#. §0: `F`
+#. §1: `U`
+#. §2: `F`
+#. §3: `U`
+#. §4: `F`
+#: Game/Levels/FamUnion.lean:17
+msgid "If §0 is a family of sets from §1, then the *union* of §2 is the set of all objects from\n"
+"§3 that belong to at least one element of §4.  We'll investigate unions of families in this\n"
+"world."
+msgstr "Se §0 è una famiglia di insiemi di §1, allora l'*unione* di §2 è l'insieme di tutti gli oggetti di\n"
+"§3 che appartengono ad almeno un elemento di §4. In questo\n"
+"mondo studieremo le unioni di famiglie."
+
+#. §0: `A`
+#. §1: `U`
+#. §2: `Aᶜ`
+#. §3: `A`
+#. §4: `Aᶜ`
+#. §5: `U`
+#. §6: `A`
+#. §7: `ᶜ`
+#. §8: `\\compl`
+#. §9: `\\^c`
+#: Game/Levels/Comp/L02compdef.lean:38
+msgid "If §0 is a of objects from the universe §1, then §2 is the complement of §3; that is,\n"
+"§4 is the set of objects from §5 that are not elements of §6.  You can enter the symbol §7\n"
+"by typing §8 or §9."
+msgstr "Se §0 è un insieme di oggetti dell'universo §1, allora §2 è il complemento di §3; cioè,\n"
+"§4 è l'insieme degli oggetti di §5 che non sono elementi di §6. Puoi inserire il simbolo §7\n"
+"digitando §8 o §9."
+
+#. §0: `h`
+#. §1: `P ∨ Q`
+#. §2: `rcases h with h1 | h2`
+#. §3: `h1 : P`
+#. §4: `h2 : Q`
+#. §5: `rcases`
+#. §6: `P ∨ Q`
+#. §7: `rcases`
+#: Game/Levels/Union/L03cases.lean:19
+msgid "If §0 is a proof of a statement of the form §1, then the tactic\n"
+"§2 will break your proof into cases.  In case 1, you'll have the new\n"
+"assumption §3, and in case 2 you'll have §4.  In both cases you have to prove\n"
+"the original goal.\n"
+"\n"
+"The §5 tactic has other uses.  In particular, it can be applied to proofs of statements\n"
+"that do not have the form §6.  However, we will not discuss these other uses of the\n"
+"§7 tactic in this game."
+msgstr "Se §0 è una dimostrazione di un enunciato della forma §1, allora la tattica\n"
+"§2 suddividerà la dimostrazione in casi. Nel caso 1 avrai la nuova\n"
+"ipotesi §3, e nel caso 2 avrai §4. In entrambi i casi devi dimostrare\n"
+"il goal originale.\n"
+"\n"
+"La tattica §5 ha anche altri usi. In particolare, si può applicare a dimostrazioni di enunciati\n"
+"che non hanno la forma §6. Tuttavia, in questo gioco non tratteremo questi altri usi della\n"
+"tattica §7."
+
+#. §0: `A`
+#. §1: `F`
+#. §2: `A ⊆ ⋂₀ F`
+#: Game/Levels/FamInter/L05subinter.lean:13
+msgid "If §0 is a set and §1 is a family of sets, under what circumstances is it the case\n"
+"that §2?  In this level you'll discover the answer to that question."
+msgstr "Se §0 è un insieme e §1 è una famiglia di insiemi, in quali circostanze si ha\n"
+"che §2? In questo livello scoprirai la risposta a questa domanda."
+
+#. §0: `A`
+#. §1: `U`
+#. §2: `A`
+#. §3: `Aᶜ`
+#. §4: `U`
+#. §5: `A`
+#. §6: `U`
+#. §7: `A`
+#. §8: `Aᶜ`
+#: Game/Levels/Comp.lean:15
+msgid "If §0 is a set of objects from the universe §1, then the *complement* of §2,\n"
+"denoted §3, is the set of all objects in the universe §4 that are *not*\n"
+"elements of §5.\n"
+"\n"
+"For example, if §6 consists of all people and §7 is the set of people who are more than\n"
+"6 feet tall, then §8 is the set of all people who are at most 6 feet tall.\n"
+"\n"
+"In this world, we'll see how to prove theorems about complements."
+msgstr "Se §0 è un insieme di oggetti dell'universo §1, allora il *complemento* di §2,\n"
+"indicato con §3, è l'insieme di tutti gli oggetti dell'universo §4 che *non* sono\n"
+"elementi di §5.\n"
+"\n"
+"Per esempio, se §6 è formato da tutte le persone e §7 è l'insieme delle persone alte più di\n"
+"6 piedi (circa 1,83 m), allora §8 è l'insieme di tutte le persone alte al massimo 6 piedi.\n"
+"\n"
+"In questo mondo vedremo come dimostrare teoremi sui complementi."
+
+#. §0: `A`
+#. §1: `compl_compl A`
+#. §2: `Aᶜᶜ = A`
+#: Game/Levels/Comp/L04compcomp.lean:67
+msgid "If §0 is a set, then §1 is a proof of §2."
+msgstr "Se §0 è un insieme, allora §1 è una dimostrazione di §2."
+
+#. §0: `P x`
+#. §1: `x`
+#. §2: `∀ x, P x`
+#. §3: `x`
+#. §4: `P x`
+#. §5: `∀`
+#. §6: `\\forall`
+#. §7: `∀ x, P x`
+#. §8: `intro t`
+#. §9: `t`
+#. §10: `P t`
+#. §11: `t`
+#. §12: `h : ∀ x, P x`
+#. §13: `a`
+#. §14: `h a`
+#. §15: `P a`
+#. §16: `a`
+#. §17: `x`
+#. §18: `U`
+#. §19: `a`
+#. §20: `U`
+#. §21: `x`
+#. §22: `U`
+#. §23: `a`
+#. §24: `Set U`
+#: Game/Levels/FamInter/L01intersub.lean:37
+msgid "If §0 represents a statement about an unspecified object §1, then §2 means\n"
+"\"for all §3, §4 is true\".  To enter the symbol §5, type §6.\n"
+"\n"
+"### If your goal is §7\n"
+"\n"
+"The tactic §8 will introduce a new object §9 into the proof, and set the goal to be §10.\n"
+"Be sure to use a variable §11 that is not already being used to stand for some object.\n"
+"\n"
+"### If you have an assumption §12\n"
+"\n"
+"If §13 stands for some object, then §14 is a proof of §15.  Note that §16 must be the\n"
+"right *type* of object.  For example, if §17 stands for an object in the universe §18, then\n"
+"§19 must have type §20; if §21 stands for a set of objects from the universe §22, then §23 must\n"
+"have type §24."
+msgstr "Se §0 rappresenta un enunciato su un oggetto non specificato §1, allora §2 significa\n"
+"\"per ogni §3, §4 è vero\". Per inserire il simbolo §5, digita §6.\n"
+"\n"
+"### Se il tuo goal è §7\n"
+"\n"
+"La tattica §8 introdurrà nella dimostrazione un nuovo oggetto §9, e il goal diventerà §10.\n"
+"Assicurati di usare una variabile §11 che non sia già usata per indicare un altro oggetto.\n"
+"\n"
+"### Se hai un'ipotesi §12\n"
+"\n"
+"Se §13 indica un oggetto, allora §14 è una dimostrazione di §15. Nota che §16 deve essere\n"
+"un oggetto del *tipo* giusto. Per esempio, se §17 indica un oggetto dell'universo §18, allora\n"
+"§19 deve avere tipo §20; se §21 indica un insieme di oggetti dell'universo §22, allora §23 deve\n"
+"avere tipo §24."
+
+#. §0: `P x`
+#. §1: `x`
+#. §2: `h : P a`
+#. §3: `a`
+#. §4: `Exists.intro a h`
+#. §5: `∃ x, P x`
+#: Game/Levels/FamUnion/L01proveexists.lean:48
+msgid "If §0 represents a statement about §1 and you have §2, for some object §3, then\n"
+"§4 is a proof of §5."
+msgstr "Se §0 rappresenta un enunciato su §1 e hai §2, per un certo oggetto §3, allora\n"
+"§4 è una dimostrazione di §5."
+
+#. §0: `P x`
+#. §1: `x`
+#. §2: `∃ x, P x`
+#. §3: `x`
+#. §4: `P x`
+#. §5: `∃`
+#. §6: `\\exists`
+#. §7: `∃ x, P x`
+#. §8: `h : P a`
+#. §9: `a`
+#. §10: `Exists.intro a h`
+#. §11: `∃ x, P x`
+#. §12: `exact Exists.intro a h`
+#. §13: `P a`
+#. §14: `apply Exists.intro a`
+#. §15: `P a`
+#. §16: `use a`
+#. §17: `P a`
+#. §18: `P a`
+#. §19: `h : ∃ x, P x`
+#. §20: `obtain ⟨w, hw⟩ := h`
+#. §21: `w`
+#. §22: `hw : P w`
+#. §23: `⟨ ⟩`
+#. §24: `\\<`
+#. §25: `\\>`
+#. §26: `\\langle`
+#. §27: `\\rangle`
+#: Game/Levels/FamUnion/L01proveexists.lean:27
+msgid "If §0 represents a statement about §1, then §2 means \"there is at least one\n"
+"§3 such that §4 is true\".  To enter the symbol §5, type §6.\n"
+"\n"
+"### If your goal is §7\n"
+"\n"
+"If you have §8, for some object §9, then §10 is a proof of §11,\n"
+"so §12 will close the goal.\n"
+"If you think §13 is true, but you don't yet have a proof of it, then §14\n"
+"will set §15 as your goal.  The tactic §16 does the same thing, but it also tries to\n"
+"prove §17; if it doesn't succeed, then it leaves §18 as a goal for you to prove.\n"
+"\n"
+"### If you have an assumption §19\n"
+"\n"
+"The tactic §20 will\n"
+"introduce a new object §21 and a new assumption §22 into the proof.  To enter the\n"
+"angle brackets §23, type either §24 and §25 or §26 and §27."
+msgstr "Se §0 rappresenta un enunciato su §1, allora §2 significa \"esiste almeno un\n"
+"§3 tale che §4 sia vero\". Per inserire il simbolo §5, digita §6.\n"
+"\n"
+"### Se il tuo goal è §7\n"
+"\n"
+"Se hai §8, per un certo oggetto §9, allora §10 è una dimostrazione di §11,\n"
+"quindi §12 chiuderà il goal.\n"
+"Se pensi che §13 sia vero, ma non ne hai ancora una dimostrazione, allora con §14\n"
+"il goal diventerà §15. La tattica §16 fa la stessa cosa, ma cerca anche di\n"
+"dimostrare §17; se non ci riesce, ti lascia §18 come goal da dimostrare.\n"
+"\n"
+"### Se hai un'ipotesi §19\n"
+"\n"
+"La tattica §20\n"
+"introdurrà nella dimostrazione un nuovo oggetto §21 e una nuova ipotesi §22. Per inserire le\n"
+"parentesi angolari §23, digita §24 e §25 oppure §26 e §27."
+
+#. §0: `«{x}» ∈ A`
+#. §1: `«{x}» ∈ A`
+#. §2: `by_cases hA : «{x}» ∈ A`
+#: Game/Levels/FamInter/L06eltwiseunion.lean:35
+msgid "If §0, then the goal is easy to prove.  This suggests breaking\n"
+"the proof into cases depending on whether or not §1.  You can do this with the tactic\n"
+"§2."
+msgstr "Se §0, allora il goal è facile da dimostrare. Questo suggerisce di suddividere\n"
+"la dimostrazione in casi a seconda che valga o no §1. Puoi farlo con la tattica\n"
+"§2."
+
+#: Game/Levels/Subset/L04imp.lean:11
+msgid "Implication"
+msgstr "Implicazione"
+
+#. §0: `t`
+#. §1: `apply t`
+#. §2: `t`
+#. §3: `P ∧ Q`
+#. §4: `constructor`
+#. §5: `apply And.intro`
+#. §6: `P`
+#. §7: `Q`
+#: Game/Levels/Inter/L05subint.lean:39
+msgid "In general, if you think that some theorem §0 could be used to prove the goal, the tactic\n"
+"§1 will work backwards from the goal, setting as new goals any hypotheses that are\n"
+"needed for the application of the theorem §2.\n"
+"\n"
+"If your goal has the form §3, then the §4 tactic will have the same\n"
+"effect as §5; that is, it will set §6 and §7 as goals to be proven."
+msgstr "In generale, se pensi che un teorema §0 si possa usare per dimostrare il goal, la tattica\n"
+"§1 ragionerà all'indietro a partire dal goal, impostando come nuovi goal le ipotesi\n"
+"necessarie per applicare il teorema §2.\n"
+"\n"
+"Se il tuo goal ha la forma §3, la tattica §4 avrà lo stesso\n"
+"effetto di §5; cioè imposterà come goal da dimostrare §6 e §7."
+
+#. §0: `P → Q`
+#. §1: `intro h`
+#. §2: `h : P`
+#. §3: `Q`
+#. §4: `h1 : P → Q`
+#. §5: `h2 : P`
+#. §6: `h1 h2`
+#. §7: `Q`
+#. §8: `P → Q`
+#. §9: `P`
+#. §10: `Q`
+#. §11: `intro`
+#. §12: `intro`
+#: Game/Levels/Subset/L04imp.lean:73
+msgid "In general, if your goal has the form §0, then the tactic §1 will add §2 to\n"
+"the list of assumptions and set §3 to be the goal.  If you have assumptions\n"
+"§4 and §5, then §6 is a proof of §7.  This is another example of a proof\n"
+"acting like a function: a proof of §8 can be thought of as a function which, when\n"
+"applied to a proof of §9, produces a proof of §10.\n"
+"\n"
+"As usual, for more information about the new tactic §11, you can click on §12\n"
+"in the list of tactics on the right."
+msgstr "In generale, se il tuo goal ha la forma §0, la tattica §1 aggiungerà §2\n"
+"all'elenco delle ipotesi e renderà §3 il goal. Se hai le ipotesi\n"
+"§4 e §5, allora §6 è una dimostrazione di §7. Questo è un altro esempio di dimostrazione\n"
+"che si comporta come una funzione: una dimostrazione di §8 può essere vista come una funzione che,\n"
+"applicata a una dimostrazione di §9, produce una dimostrazione di §10.\n"
+"\n"
+"Come al solito, per maggiori informazioni sulla nuova tattica §11, puoi cliccare su §12\n"
+"nell'elenco delle tattiche a destra."
+
+#. §0: $F$
+#. §1: $\\bigcap F$
+#. §2: `F`
+#. §3: `⋂₀ F`
+#. §4: `⋂₀`
+#. §5: `\\I0`
+#. §6: `F : Set (Set U)`
+#. §7: `x : U`
+#. §8: `x ∈ ⋂₀ F`
+#. §9: `t`
+#. §10: `t`
+#. §11: `F`
+#. §12: `x ∈ t`
+#. §13: `∀ t, t ∈ F → x ∈ t`
+#. §14: `∀ t ∈ F, x ∈ t`
+#. §15: `∀`
+#. §16: `\\forall`
+#. §17: `∀ t, t ∈ F → x ∈ t`
+#. §18: `∀ t, (t ∈ F → x ∈ t)`
+#. §19: `(∀ t, t ∈ F) → x ∈ t`
+#. §20: `mem_sInter`
+#. §21: `x ∈ ⋂₀ F ↔ ∀ t ∈ F, x ∈ t`
+#: Game/Levels/FamInter/L01intersub.lean:13
+msgid "In mathematical writing, the intersection of the family §0 is usually denoted §1.\n"
+"In Lean, the intersection of a family §2 is denoted §3.  (You can enter the symbol\n"
+"§4 by typing §5.)\n"
+"\n"
+"Suppose we have §6 and §7.  Then §8 means that for every set §9, if\n"
+"§10 is in §11, then §12.  To write this statement in Lean, we write §13.\n"
+"Lean abbreviates this statement as §14.\n"
+"The symbol §15 is called the *universal quantifier*, and you can enter it in Lean by typing\n"
+"§16.  Note that §17 means §18, not\n"
+"§19.  In other words, Lean interprets the universal quantifier as applying\n"
+"to the entire rest of the statement.  If you want it to apply to less, you have to\n"
+"use parentheses to indicate that.\n"
+"\n"
+"As with other set theory operations, we have a theorem that expresses this definition.  Lean will\n"
+"recognize §20 as a proof of any statement of the form §21.\n"
+"\n"
+"In this level, you'll try out these ideas."
+msgstr "Nella scrittura matematica, l'intersezione della famiglia §0 si indica di solito con §1.\n"
+"In Lean, l'intersezione di una famiglia §2 si indica con §3. (Puoi inserire il simbolo\n"
+"§4 digitando §5.)\n"
+"\n"
+"Supponiamo di avere §6 e §7. Allora §8 significa che per ogni insieme §9, se\n"
+"§10 appartiene a §11, allora §12. Per scrivere questo enunciato in Lean, scriviamo §13.\n"
+"Lean abbrevia questo enunciato in §14.\n"
+"Il simbolo §15 si chiama *quantificatore universale*, e in Lean puoi inserirlo digitando\n"
+"§16. Nota che §17 significa §18, non\n"
+"§19. In altre parole, Lean interpreta il quantificatore universale come applicato\n"
+"a tutto il resto dell'enunciato. Se vuoi che si applichi a una parte più piccola, devi\n"
+"usare le parentesi per indicarlo.\n"
+"\n"
+"Come per le altre operazioni insiemistiche, abbiamo un teorema che esprime questa definizione. Lean\n"
+"riconoscerà §20 come una dimostrazione di qualsiasi enunciato della forma §21.\n"
+"\n"
+"In questo livello metterai in pratica queste idee."
+
+#. §0: $F$
+#. §1: $\\bigcup F$
+#. §2: `F`
+#. §3: `⋃₀ F`
+#. §4: `⋃₀`
+#. §5: `\\U0`
+#. §6: `F : Set (Set U)`
+#. §7: `x : U`
+#. §8: `x ∈ ⋃₀ F`
+#. §9: `t`
+#. §10: `t ∈ F`
+#. §11: `x ∈ t`
+#. §12: `∃ t, t ∈ F ∧ x ∈ t`
+#. §13: `∃ t ∈ F, x ∈ t`
+#. §14: `mem_sUnion`
+#. §15: `x ∈ ⋃₀ F ↔ ∃ t ∈ F, x ∈ t`
+#: Game/Levels/FamUnion/L02subunion.lean:13
+msgid "In mathematical writing, the union of the family §0 is usually denoted §1.\n"
+"In Lean, the union of a family §2 is denoted §3.  (You can enter the symbol\n"
+"§4 by typing §5.)\n"
+"\n"
+"Suppose we have §6 and §7.  Then §8 means that there is at least\n"
+"one set §9 such that §10 and §11.  To write this statement in Lean, we write\n"
+"§12.  Lean abbreviates this statement as §13.\n"
+"\n"
+"As with other set theory operations, we have a theorem that expresses this definition.  Lean will\n"
+"recognize §14 as a proof of any statement of the form §15.\n"
+"\n"
+"In this level, you'll try out these ideas."
+msgstr "Nella scrittura matematica, l'unione della famiglia §0 si indica di solito con §1.\n"
+"In Lean, l'unione di una famiglia §2 si indica con §3. (Puoi inserire il simbolo\n"
+"§4 digitando §5.)\n"
+"\n"
+"Supponiamo di avere §6 e §7. Allora §8 significa che esiste almeno\n"
+"un insieme §9 tale che §10 e §11. Per scrivere questo enunciato in Lean, scriviamo\n"
+"§12. Lean abbrevia questo enunciato in §13.\n"
+"\n"
+"Come per le altre operazioni insiemistiche, abbiamo un teorema che esprime questa definizione. Lean\n"
+"riconoscerà §14 come una dimostrazione di qualsiasi enunciato della forma §15.\n"
+"\n"
+"In questo livello metterai in pratica queste idee."
+
+#. §0: `exact h`
+#: Game/Levels/Subset/L01exact.lean:50
+msgid "In order to complete this proof, type §0 in the text box\n"
+"under the goal and click on \"Execute\" or hit the \"Return\" or \"Enter\" key."
+msgstr "Per completare questa dimostrazione, digita §0 nella casella di testo\n"
+"sotto il goal e clicca su \"Esegui\" o premi il tasto \"Invio\"."
+
+#. §0: `mem_compl_iff`
+#. §1: `A : Set U`
+#. §2: `x : U`
+#. §3: `mem_compl_iff A x`
+#. §4: `x ∈ Aᶜ ↔ x ∉ A`
+#. §5: `x ∈ Aᶜ ↔ x ∉ A`
+#. §6: `x ∈ Aᶜ`
+#. §7: `x ∉ A`
+#. §8: `rewrite`
+#. §9: `rewrite`
+#: Game/Levels/Comp/L03compsub.lean:13
+msgid "In the last level, you proved the theorem §0.  If you have §1 and §2,\n"
+"then §3 is a proof of the statement §4.\n"
+"\n"
+"You could think of the statement §5 as saying that if §6 occurs anywhere\n"
+"in a proof, you can replace it with §7.  There is a tactic called §8 that can be\n"
+"used to perform such replacements.  You'll get to try out the §9 tactic in this level."
+msgstr "Nel livello precedente hai dimostrato il teorema §0. Se hai §1 e §2,\n"
+"allora §3 è una dimostrazione dell'enunciato §4.\n"
+"\n"
+"Puoi pensare che l'enunciato §5 dica che, se §6 compare da qualche parte\n"
+"in una dimostrazione, puoi sostituirlo con §7. C'è una tattica chiamata §8 che si può\n"
+"usare per fare queste sostituzioni. In questo livello potrai provare la tattica §9."
+
+#. §0: `A ∩ B = B ∩ A`
+#. §1: `A ∩ B ⊆ B ∩ A`
+#: Game/Levels/Inter/L06inter_sub_swap.lean:13
+msgid "In the next level we're going to prove that intersection is commutative; that is,\n"
+"§0.  As a warm-up, in this level we prove §1."
+msgstr "Nel prossimo livello dimostreremo che l'intersezione è commutativa, cioè che\n"
+"§0. Come riscaldamento, in questo livello dimostriamo §1."
+
+#. §0: `A ∪ B = B ∪ A`
+#. §1: `A ∪ B ⊆ B ∪ A`
+#: Game/Levels/Union/L04union_sub_swap.lean:13
+msgid "In the next level we're going to prove that union is commutative; that is,\n"
+"§0.  We're going to imitate the approach we used in Intersection World\n"
+"to prove that intersection is commutative.  We begin by proving §1."
+msgstr "Nel prossimo livello dimostreremo che l'unione è commutativa, cioè che\n"
+"§0. Imiteremo l'approccio che abbiamo usato nel Mondo Intersezione\n"
+"per dimostrare che l'intersezione è commutativa. Cominciamo dimostrando §1."
+
+#: Game.lean:86
+msgid "In this game you will learn the basics of theorem proving in Lean by proving\n"
+"theorems about unions, intersections, and complements of sets."
+msgstr "In questo gioco imparerai le basi della dimostrazione di teoremi in Lean dimostrando\n"
+"teoremi su unioni, intersezioni e complementi di insiemi."
+
+#. §0: `P ↔ Q`
+#. §1: `Iff.intro`
+#. §2: `h1 : P → Q`
+#. §3: `h2 : Q → P`
+#. §4: `Iff.intro h1 h2`
+#. §5: `P ↔ Q`
+#. §6: `apply Iff.intro`
+#. §7: `P → Q`
+#. §8: `Q → P`
+#: Game/Levels/Comp/L05compsubiff.lean:13
+msgid "In this last level of Complement World, you'll prove a statement of the form §0.  The most\n"
+"useful theorem for this purpose is §1.  If you have §2 and §3, then\n"
+"§4 is a proof of §5.  As we saw in the last level, that means you can start your\n"
+"proof with §6.  Lean will set §7 and §8 as the goals that are needed\n"
+"to complete the proof."
+msgstr "In quest'ultimo livello del Mondo Complemento, dimostrerai un enunciato della forma §0. Il teorema\n"
+"più utile a questo scopo è §1. Se hai §2 e §3, allora\n"
+"§4 è una dimostrazione di §5. Come abbiamo visto nel livello precedente, ciò significa che puoi cominciare la\n"
+"dimostrazione con §6. Lean imposterà come goal §7 e §8, che servono\n"
+"per completare la dimostrazione."
+
+#. §0: `F`
+#. §1: `G`
+#. §2: `F ⊆ G`
+#. §3: `⋂₀ G ⊆ ⋂₀ F`
+#. §4: `⋃₀ F ⊆ ⋃₀ G`
+#. §5: `h : ∃ x, P x`
+#. §6: `obtain`
+#. §7: `obtain ⟨w, hw⟩ := h`
+#. §8: `w`
+#. §9: `hw : P w`
+#. §10: `w`
+#. §11: `h`
+#. §12: `obtain`
+#. §13: `w`
+#. §14: `hw`
+#. §15: `⟨ ⟩`
+#. §16: `\\<`
+#. §17: `\\>`
+#. §18: `\\langle`
+#. §19: `\\rangle`
+#: Game/Levels/FamUnion/L03unionsubunion.lean:13
+msgid "In this level we have two families of sets, §0 and §1, with §2.  In Family Intersection\n"
+"World, you proved that in this situation, §3.  In this level, you'll prove that\n"
+"with family unions, it works the other way: §4.\n"
+"\n"
+"We'll need a new tactic for this proof.  An assumption of the form §5 tells you that\n"
+"an object with a certain property exists.  If you have such an assumption, then it is usually\n"
+"helpful to introduce a name for such an object.  You can do this with the §6 tactic.  If\n"
+"you write §7, then Lean will introduce a new object §8 and a new assumption\n"
+"§9.  Thus, the object §10 is a witness for the existential assumption §11.  Note that\n"
+"in the §12 tactic, §13 and §14 must be enclosed in angle brackets: §15.  You can\n"
+"enter these by typing either §16 and §17 or §18 and §19."
+msgstr "In questo livello abbiamo due famiglie di insiemi, §0 e §1, con §2. Nel Mondo Intersezione di Famiglie\n"
+"hai dimostrato che in questa situazione §3. In questo livello dimostrerai che\n"
+"con le unioni di famiglie succede il contrario: §4.\n"
+"\n"
+"Per questa dimostrazione ci servirà una nuova tattica. Un'ipotesi della forma §5 ti dice che\n"
+"esiste un oggetto con una certa proprietà. Se hai un'ipotesi del genere, di solito è\n"
+"utile dare un nome a tale oggetto. Puoi farlo con la tattica §6. Se\n"
+"scrivi §7, Lean introdurrà un nuovo oggetto §8 e una nuova ipotesi\n"
+"§9. Quindi l'oggetto §10 è un testimone dell'ipotesi esistenziale §11. Nota che\n"
+"nella tattica §12, §13 e §14 devono essere racchiusi tra parentesi angolari: §15. Puoi\n"
+"inserirle digitando §16 e §17 oppure §18 e §19."
+
+#. §0: `F`
+#. §1: `G`
+#. §2: `F ⊆ G`
+#. §3: `⋂₀ G`
+#. §4: `F`
+#. §5: `⋂₀ G ⊆ ⋂₀ F`
+#: Game/Levels/FamInter/L02intersubinter.lean:13
+msgid "In this level we have two families of sets, §0 and §1, with §2.  That means that\n"
+"§3 is the intersection of a family of sets that includes all the sets in §4, plus\n"
+"perhaps more sets.  You're going to prove that intersecting this larger collection of sets\n"
+"leads to a smaller result; more precisely, you're going to prove that §5.\n"
+"\n"
+"Of course, by now you know how to start a proof that one set is a subset of another."
+msgstr "In questo livello abbiamo due famiglie di insiemi, §0 e §1, con §2. Ciò significa che\n"
+"§3 è l'intersezione di una famiglia di insiemi che comprende tutti gli insiemi di §4, più\n"
+"eventualmente altri insiemi. Dimostrerai che intersecare questa collezione più grande di insiemi\n"
+"porta a un risultato più piccolo; più precisamente, dimostrerai che §5.\n"
+"\n"
+"Naturalmente, ormai sai come cominciare a dimostrare che un insieme è un sottoinsieme di un altro."
+
+#. §0: `P ∧ Q`
+#. §1: `And.intro`
+#. §2: `h1 : P`
+#. §3: `h2 : Q`
+#. §4: `And.intro h1 h2`
+#. §5: `P ∧ Q`
+#: Game/Levels/Inter/L04proveand.lean:13
+msgid "In this level we'll prove a statement of the form §0.  To do this, we'll need\n"
+"another theorem: §1.  If you have §2 and §3, then\n"
+"§4 is a proof of §5."
+msgstr "In questo livello dimostreremo un enunciato della forma §0. Per farlo ci servirà\n"
+"un altro teorema: §1. Se hai §2 e §3, allora\n"
+"§4 è una dimostrazione di §5."
+
+#. §0: `P`
+#. §1: `by_cases h : P`
+#. §2: `h : P`
+#. §3: `h : ¬P`
+#. §4: `P`
+#: Game/Levels/FamInter/L06eltwiseunion.lean:13
+msgid "In this level you'll need a new kind of proof by cases.  For any statement §0, the\n"
+"tactic §1 will break the proof into two cases.  In the first case, the new\n"
+"assumption §2 is added to the list of assumptions, and in second, the new\n"
+"assumption §3 is added.  Since §4 must be either true or false, these two cases cover\n"
+"all possibilities."
+msgstr "In questo livello ti servirà un nuovo tipo di dimostrazione per casi. Per qualsiasi enunciato §0, la\n"
+"tattica §1 suddividerà la dimostrazione in due casi. Nel primo caso, la nuova\n"
+"ipotesi §2 viene aggiunta all'elenco delle ipotesi, e nel secondo viene aggiunta la nuova\n"
+"ipotesi §3. Poiché §4 deve essere vero o falso, questi due casi coprono\n"
+"tutte le possibilità."
+
+#. §0: `compl_union`
+#. §1: `compl_union`
+#. §2: `push Not`
+#: Game/Levels/FamCombo/L01compunion.lean:14
+msgid "In this level you'll prove a generalization of the theorem §0 that you proved\n"
+"in Combination World.  That theorem was about the complement of a union of two sets; the\n"
+"theorem in this level is about the complement of a union of a family of sets.\n"
+"\n"
+"As in the case of §1, you have a choice about how to deal with the negations that\n"
+"arise when you write out the meaning of complement.  You can use the §2 tactic to\n"
+"reexpress negative statements, or you can use proof by contradiction."
+msgstr "In questo livello dimostrerai una generalizzazione del teorema §0 che hai dimostrato\n"
+"nel Mondo Combinazioni. Quel teorema riguardava il complemento dell'unione di due insiemi; il\n"
+"teorema di questo livello riguarda il complemento dell'unione di una famiglia di insiemi.\n"
+"\n"
+"Come nel caso di §1, puoi scegliere come trattare le negazioni che\n"
+"compaiono quando espliciti il significato di complemento. Puoi usare la tattica §2 per\n"
+"riformulare gli enunciati negativi, oppure puoi usare la dimostrazione per assurdo."
+
+#. §0: `h1 : A ⊆ B`
+#. §1: `h2 : B ⊆ C`
+#. §2: `h3 : x ∈ A`
+#. §3: `h1 h3`
+#. §4: `x ∈ B`
+#. §5: `exact h1 h3`
+#. §6: `h1 h3`
+#. §7: `h4 : x ∈ B`
+#. §8: `have`
+#: Game/Levels/Subset/L03have.lean:13
+msgid "In this level, we have assumptions §0, §1, and §2.\n"
+"As we saw in the last level, §3 is a proof that §4.  Unfortunately,\n"
+"that is not the goal, so we can't use §5 to close the goal.\n"
+"However, we can use the proof §6 to justify adding §7 to our\n"
+"list of assumptions.  To do that, we'll use a new tactic: §8."
+msgstr "In questo livello abbiamo le ipotesi §0, §1 e §2.\n"
+"Come abbiamo visto nel livello precedente, §3 è una dimostrazione di §4. Purtroppo\n"
+"non è questo il goal, quindi non possiamo usare §5 per chiudere il goal.\n"
+"Tuttavia, possiamo usare la dimostrazione §6 per giustificare l'aggiunta di §7 al nostro\n"
+"elenco di ipotesi. Per farlo useremo una nuova tattica: §8."
+
+#. §0: `P x`
+#. §1: `x`
+#. §2: `{x | P x}`
+#. §3: `x`
+#. §4: `P x`
+#. §5: `{x | x ∈ A ∧ x ∈ B}`
+#. §6: `A ∩ B`
+#. §7: `mem_setOf`
+#. §8: `a ∈ {x | P x} ↔ P a`
+#. §9: `rewrite [mem_setOf]`
+#. §10: `a ∈ {x | P x}`
+#. §11: `P a`
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:13
+msgid "In this level, we introduce another way to define sets.  If §0 is a statement about an\n"
+"unspecified object §1, then §2 denotes the set of all values of §3 that make §4\n"
+"come out true.  This is often called *set-builder notation*.  For example,\n"
+"§5 is another way to write §6.\n"
+"\n"
+"As usual, we have a theorem that states the meaning of set-builder notation.  Lean will\n"
+"recognize §7 as a proof of any statement of the form §8.\n"
+"And that means that §9 will rewrite §10 as §11."
+msgstr "In questo livello introduciamo un altro modo per definire gli insiemi. Se §0 è un enunciato su un\n"
+"oggetto non specificato §1, allora §2 indica l'insieme di tutti i valori di §3 che rendono\n"
+"vero §4. Questa si chiama spesso *notazione per caratteristica*. Per esempio,\n"
+"§5 è un altro modo di scrivere §6.\n"
+"\n"
+"Come al solito, abbiamo un teorema che enuncia il significato della notazione per caratteristica. Lean\n"
+"riconoscerà §7 come una dimostrazione di qualsiasi enunciato della forma §8.\n"
+"E ciò significa che §9 riscriverà §10 come §11."
+
+#. §0: `mem_inter_iff`
+#. §1: `x : U`
+#. §2: `A : Set U`
+#. §3: `B : Set U`
+#. §4: `mem_inter_iff x A B`
+#. §5: `x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B`
+#. §6: `rewrite [mem_inter_iff x A B]`
+#. §7: `x ∈ A ∩ B`
+#. §8: `x ∈ A ∧ x ∈ B`
+#. §9: `x`
+#. §10: `A`
+#. §11: `B`
+#. §12: `rewrite [mem_inter_iff]`
+#. §13: `rewrite [mem_inter_iff] at h`
+#. §14: `h`
+#. §15: `mem_compl_iff`
+#. §16: `mem_inter_iff`
+#. §17: `rfl`
+#. §18: `∩`
+#. §19: `\\inter`
+#. §20: `\\cap`
+#: Game/Levels/Inter/L02elt_inter_elt_right.lean:13
+msgid "In this level, we'll need to use the definition of \"intersection\".  The theorem that\n"
+"expresses that definition is called §0.  If you have §1, §2, and\n"
+"§3, then §4 is a proof of the statement §5.\n"
+"As we saw in Complement World, that means that the tactic §6 can be\n"
+"used to replace §7 in the goal with §8.  Usually Lean can figure out\n"
+"§9, §10, and §11 on its own, so you can just write §12, and you can\n"
+"use §13 to do the replacement in an assumption §14 rather than\n"
+"the goal.\n"
+"\n"
+"Like §15, §16 can be proven by using the §17 tactic.  But we\n"
+"won't ask you to prove it; it is pre-defined in this game.  To enter the symbol §18, you\n"
+"can type §19 or §20."
+msgstr "In questo livello dovremo usare la definizione di \"intersezione\". Il teorema che\n"
+"esprime questa definizione si chiama §0. Se hai §1, §2 e\n"
+"§3, allora §4 è una dimostrazione dell'enunciato §5.\n"
+"Come abbiamo visto nel Mondo Complemento, ciò significa che la tattica §6 si può\n"
+"usare per sostituire §7 con §8 nel goal. Di solito Lean riesce a capire\n"
+"§9, §10 e §11 da solo, quindi puoi scrivere semplicemente §12, e puoi\n"
+"usare §13 per fare la sostituzione in un'ipotesi §14 invece che\n"
+"nel goal.\n"
+"\n"
+"Come §15, anche §16 si può dimostrare con la tattica §17. Ma non\n"
+"ti chiederemo di dimostrarlo: è già fornito dal gioco. Per inserire il simbolo §18,\n"
+"puoi digitare §19 o §20."
+
+#: Game/Levels/FamUnion/L04unionpair.lean:13
+msgid "In this level, you'll show that, as with intersections, family unions generalize the\n"
+"unions we studied in Union World."
+msgstr "In questo livello mostrerai che, come per le intersezioni, le unioni di famiglie generalizzano le\n"
+"unioni che abbiamo studiato nel Mondo Unione."
+
+#. §0: `Aᶜᶜ = A`
+#. §1: `Aᶜ`
+#. §2: `A`
+#. §3: `apply Subset.antisymm`
+#: Game/Levels/Comp/L04compcomp.lean:72
+msgid "In this level, your goal is §0--that is, the complement of §1 is equal to §2.\n"
+"So §3 is a good way to start."
+msgstr "In questo livello il tuo goal è §0 — cioè il complemento di §1 è uguale a §2.\n"
+"Quindi §3 è un buon modo per cominciare."
+
+#. §0: `F`
+#. §1: `G`
+#. §2: `⋃₀ (F ∪ G)`
+#. §3: `⋃₀ F`
+#. §4: `⋃₀ G`
+#: Game/Levels/FamUnion/L05unionunion.lean:13
+msgid "In this level, §0 and §1 are families of sets, and you'll work out how §2 is related\n"
+"to §3 and §4."
+msgstr "In questo livello §0 e §1 sono famiglie di insiemi, e scoprirai in che relazione sta §2\n"
+"con §3 e §4."
+
+#. §0: `rcases`
+#: Game/Levels/Union/L03cases.lean:13
+msgid "In this proof, we'll need a new proof technique: proof by cases.  And we'll need a new\n"
+"tactic to implement that technique in Lean: §0."
+msgstr "In questa dimostrazione ci servirà una nuova tecnica dimostrativa: la dimostrazione per casi. E ci servirà una nuova\n"
+"tattica per applicare questa tecnica in Lean: §0."
+
+#. §0: `h2 : x ∉ B`
+#. §1: `h2 : ¬x ∈ B`
+#. §2: `¬A ⊆ B`
+#. §3: `h3 : A ⊆ B`
+#. §4: `by_contra h3`
+#: Game/Levels/Comp/L01contra.lean:68
+msgid "In this theorem, the hypothesis §0 is shorthand for §1,\n"
+"and your goal is §2.  To use proof by contradiction\n"
+"in this proof, you must begin by introducing the assumption §3.  To do that, type\n"
+"§4."
+msgstr "In questo teorema, l'ipotesi §0 è un'abbreviazione di §1,\n"
+"e il tuo goal è §2. Per usare la dimostrazione per assurdo\n"
+"in questa dimostrazione, devi cominciare introducendo l'ipotesi §3. Per farlo, digita\n"
+"§4."
+
+#: Game/Levels/FamCombo.lean:17
+msgid "In this world we combine family unions and intersections with each other, and with complements.\n"
+"This level contains some of the hardest proofs in the game, but you can solve them by applying\n"
+"what you've learned so far.  Good luck!"
+msgstr "In questo mondo combiniamo le unioni e le intersezioni di famiglie tra loro e con i complementi.\n"
+"Questo mondo contiene alcune delle dimostrazioni più difficili del gioco, ma puoi risolverle applicando\n"
+"ciò che hai imparato finora. Buona fortuna!"
+
+#: Game/Levels/Combo.lean:14
+msgid "In this world you'll prove theorems combining complements, intersections, and unions.  For\n"
+"the most part, we'll leave you on your own to figure out these proofs."
+msgstr "In questo mondo dimostrerai teoremi che combinano complementi, intersezioni e unioni. Per\n"
+"lo più, ti lasceremo trovare queste dimostrazioni in autonomia."
+
+#: Game/Levels/Inter.lean:15
+msgid "Intersection World"
+msgstr "Mondo Intersezione"
+
+#: Game/Levels/Combo/L03inter_distrib_union.lean:11
+msgid "Intersection distributes over union"
+msgstr "L'intersezione è distributiva rispetto all'unione"
+
+#: Game/Levels/Inter/L03inter_sub_left.lean:11
+msgid "Intersection is a subset"
+msgstr "L'intersezione è un sottoinsieme"
+
+#: Game/Levels/Inter/L08inter_assoc.lean:11
+msgid "Intersection is associative"
+msgstr "L'intersezione è associativa"
+
+#: Game/Levels/Inter/L07inter_comm.lean:11
+msgid "Intersection is commutative"
+msgstr "L'intersezione è commutativa"
+
+#: Game/Levels/FamInter/L06eltwiseunion.lean:11
+msgid "Intersection of a family of unions"
+msgstr "Intersezione di una famiglia di unioni"
+
+#: Game/Levels/FamInter/L03interpair.lean:11
+msgid "Intersection of a pair"
+msgstr "Intersezione di una coppia"
+
+#: Game/Levels/FamInter/L04interunion.lean:11
+msgid "Intersection of a union of families"
+msgstr "Intersezione di un'unione di famiglie"
+
+#: Game/Levels/FamInter/L02intersubinter.lean:11
+msgid "Intersection of larger family is smaller"
+msgstr "L'intersezione di una famiglia più grande è più piccola"
+
+#: Game/Levels/Inter/L06inter_sub_swap.lean:11
+msgid "Intersection subset of swap"
+msgstr "Scambiare l'ordine nell'intersezione: un'inclusione"
+
+#. §0: `«{h2}»`
+#. §1: `«{t}» ∈ G`
+#: Game/Levels/FamInter/L02intersubinter.lean:39
+msgid "It looks like §0 could get you to the goal, if only\n"
+"you knew that §1.  Can you prove that?"
+msgstr "Sembra che §0 possa portarti al goal, se solo\n"
+"sapessi che §1. Riesci a dimostrarlo?"
+
+#. §0: `«{h}»`
+#. §1: `have «{h}»BC : «{x}» ∈ B ∪ C := «{h}».right`
+#: Game/Levels/Combo/L03inter_distrib_union.lean:36
+msgid "It may help you see how to proceed if you separate\n"
+"out the second half of §0 as a separate assumption.\n"
+"You can do this with §1."
+msgstr "Per capire come procedere, può esserti utile separare\n"
+"la seconda metà di §0 come ipotesi a sé.\n"
+"Puoi farlo con §1."
+
+#. §0: `«{h1}»`
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:39
+msgid "It will help to get as much information as you can out of §0\n"
+"before addressing the goal."
+msgstr "Ti sarà utile ricavare da §0 quante più informazioni possibile\n"
+"prima di affrontare il goal."
+
+#. §0: `rewrite`
+#. §1: `rewrite`
+#: Game/Levels/Inter/L06inter_sub_swap.lean:28
+msgid "It will help you see how to proceed if you\n"
+"write out the definition of intersection in both the assumption «{h}» and the goal.\n"
+"Using the §0 tactic isn't necessary; you can just do the rewriting in\n"
+"your head rather than asking Lean to do it.  But if it helps you to figure out the\n"
+"proof, go ahead and use the §1 tactic."
+msgstr "Per capire come procedere, ti sarà utile\n"
+"esplicitare la definizione di intersezione sia nell'ipotesi «{h}» sia nel goal.\n"
+"Non è necessario usare la tattica §0: puoi fare la riscrittura\n"
+"a mente invece di chiedere a Lean di farla. Ma se ti aiuta a trovare la\n"
+"dimostrazione, usa pure la tattica §1."
+
+#. §0: `«{h}»`
+#: Game/Levels/Union/L04union_sub_swap.lean:29
+msgid "It will help you see how to proceed if you\n"
+"write out the definition of union in both the assumption §0 and the goal."
+msgstr "Per capire come procedere, ti sarà utile\n"
+"esplicitare la definizione di unione sia nell'ipotesi §0 sia nel goal."
+
+#. §0: `A ∈ {A, B}`
+#. §1: `have`
+#. §2: `have hAinAB : A ∈ {A, B}`
+#. §3: `A ∈ {A, B}`
+#. §4: `hAinAB : A ∈ {A, B}`
+#. §5: `have`
+#: Game/Levels/FamInter/L03interpair.lean:71
+msgid "It would be helpful if you knew that §0.\n"
+"You can use §1 to assert it.  If you don't see right\n"
+"away how to justify this assertion, you can just write §2 and Lean will\n"
+"set §3 as your immediate goal.  Once you achieve that goal, Lean will add\n"
+"§4 to your list of assumptions, and you can continue with\n"
+"the proof of your original goal.  For further details, click on §5 in the list of tactics\n"
+"on the right."
+msgstr "Ti sarebbe utile sapere che §0.\n"
+"Puoi usare §1 per affermarlo. Se non vedi subito\n"
+"come giustificare questa affermazione, puoi scrivere semplicemente §2 e Lean\n"
+"imposterà §3 come tuo goal immediato. Una volta raggiunto quel goal, Lean aggiungerà\n"
+"§4 al tuo elenco di ipotesi, e potrai continuare con\n"
+"la dimostrazione del tuo goal originale. Per ulteriori dettagli, clicca su §5 nell'elenco delle tattiche\n"
+"a destra."
+
+#. §0: `h1`
+#. §1: `«{h3}»`
+#. §2: `h2`
+#. §3: `«{h4}»`
+#. §4: `exact h2 «{h4}»`
+#: Game/Levels/Subset/L04imp.lean:68
+msgid "Just as you were able to apply §0 to §1 in the last step,\n"
+"you can now apply §2 to §3 to prove the goal.  In other words, §4\n"
+"will close the goal."
+msgstr "Proprio come nel passo precedente hai potuto applicare §0 a §1,\n"
+"ora puoi applicare §2 a §3 per dimostrare il goal. In altre parole, §4\n"
+"chiuderà il goal."
+
+#. §0: `mem_sInter`
+#. §1: `x ∈ ⋂₀ F ↔ ∀ t ∈ F, x ∈ t`
+#. §2: `Set.mem_sInter`
+#: Game/Levels/FamInter/L01intersub.lean:56
+#: Game/Levels/FamUnion/L02subunion.lean:34
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:25
+msgid "Lean will recognize §0 as a proof of any statement of the form\n"
+"§1.  In Mathlib, the name of this theorem is §2."
+msgstr "Lean riconoscerà §0 come una dimostrazione di qualsiasi enunciato della forma\n"
+"§1. In Mathlib, il nome di questo teorema è §2."
+
+#. §0: `mem_singleton_iff`
+#. §1: `x ∈ {a} ↔ x = a`
+#. §2: `Set.mem_singleton_iff`
+#: Game/Levels/FamCombo/L08singleton.lean:20
+msgid "Lean will recognize §0 is a proof of any statement of the form\n"
+"§1.  In Mathlib, the name of this theorem is §2."
+msgstr "Lean riconoscerà §0 come una dimostrazione di qualsiasi enunciato della forma\n"
+"§1. In Mathlib, il nome di questo teorema è §2."
+
+#. §0: $x$
+#. §1: $U$
+#. §2: $A$
+#. §3: $B$
+#. §4: $C$
+#. §5: $A \\subseteq B$
+#. §6: $x \\in B \\to x \\in C$
+#. §7: $x \\in A → x \\in C$
+#: Game/Levels/Subset/L04imp.lean:56
+msgid "Let §0 be an object from the universe §1, and let §2, §3, and §4 be sets\n"
+"such that §5 and §6.  Then §7."
+msgstr "Sia §0 un oggetto dell'universo §1 e siano §2, §3 e §4 insiemi\n"
+"tali che §5 e §6. Allora §7."
+
+#. §0: $x$
+#. §1: $U$
+#. §2: $A$
+#. §3: $U$
+#. §4: $x \\in A$
+#. §5: $x \\in A$
+#: Game/Levels/Subset/L01exact.lean:47
+msgid "Let §0 be an object in the universe §1, and let §2 be a set whose elements\n"
+"come from §3.  Suppose that §4.  Then §5."
+msgstr "Sia §0 un oggetto dell'universo §1 e sia §2 un insieme i cui elementi\n"
+"provengono da §3. Supponiamo che §4. Allora §5."
+
+#. §0: $x$
+#. §1: $U$
+#. §2: $A$
+#. §3: $U$
+#. §4: $x \\in A^c \\leftrightarrow x \\notin A$
+#: Game/Levels/Comp/L02compdef.lean:69
+msgid "Let §0 be an object in the universe §1, and let §2 be a set whose elements\n"
+"come from §3.  Then §4."
+msgstr "Sia §0 un oggetto dell'universo §1 e sia §2 un insieme i cui elementi\n"
+"provengono da §3. Allora §4."
+
+#. §0: $A$
+#. §1: $A \\subseteq A$
+#: Game/Levels/Subset/L05subref.lean:31
+msgid "Let §0 be any set.  Then §1."
+msgstr "Sia §0 un insieme qualsiasi. Allora §1."
+
+#. §0: `«{s}»`
+#. §1: `«{t}»`
+#: Game/Levels/FamCombo/L03commonelt.lean:28
+msgid "Look at what you know about §0 and §1."
+msgstr "Guarda che cosa sai di §0 e §1."
+
+#: Game/Levels/Union/L05union_comm.lean:31
+msgid "Next we'll prove the associative law for unions."
+msgstr "Ora dimostreremo la proprietà associativa dell'unione."
+
+#: Game/Levels/Union/L02subunion.lean:47
+msgid "Next, we'll see how to prove that a union is a subset of another set."
+msgstr "Ora vedremo come dimostrare che un'unione è un sottoinsieme di un altro insieme."
+
+#. §0: `cases`
+#. §1: `rcases`
+#. §2: `rcases`
+#: Game/Levels/Union/L03cases.lean:50
+msgid "Note that Lean also has a §0 tactic, but the syntax is a little more complicated.\n"
+"That's why we have chosen to use the §1 tactic.\n"
+"\n"
+"The §2 tactic has other uses.  However, in this game we will be using it only with\n"
+"assumptions that are \"or\" statements, to break the proof into cases."
+msgstr "Nota che Lean ha anche una tattica §0, ma la sua sintassi è un po' più complicata.\n"
+"Per questo abbiamo scelto di usare la tattica §1.\n"
+"\n"
+"La tattica §2 ha anche altri usi. Tuttavia, in questo gioco la useremo solo con\n"
+"ipotesi che sono enunciati \"o\", per suddividere la dimostrazione in casi."
+
+#. §0: `«{h2}»`
+#. §1: `(A ∪ «{t}»)`
+#. §2: `A ∪ «{t}»`
+#: Game/Levels/FamInter/L06eltwiseunion.lean:52
+msgid "Note that you can apply §0 to §1.\n"
+"You'll need to include the parentheses around §2 when you do that."
+msgstr "Nota che puoi applicare §0 a §1.\n"
+"Quando lo fai, devi includere le parentesi attorno a §2."
+
+#. §0: `«{x}» : U`
+#. §1: `«{x}» ∈ A ∩ B ∩ C ↔ «{x}» ∈ A ∩ (B ∩ C)`
+#. §2: `A ∩ B ∩ C`
+#. §3: `A ∩ (B ∩ C)`
+#: Game/Levels/Inter/L08inter_assoc.lean:45
+msgid "Notice that Lean has introduced the new object §0 into the proof, and\n"
+"your goal is now §1.  Proving this goal will show that\n"
+"§2 and §3 have exactly the same elements, and by the principle of\n"
+"extensionality, that will show that the sets are equal."
+msgstr "Nota che Lean ha introdotto nella dimostrazione il nuovo oggetto §0, e\n"
+"ora il tuo goal è §1. Dimostrare questo goal mostrerà che\n"
+"§2 e §3 hanno esattamente gli stessi elementi e, per il principio di\n"
+"estensionalità, questo mostrerà che i due insiemi sono uguali."
+
+#. §0: `A ∩ B ∩ C = A ∩ (B ∩ C)`
+#. §1: `(A ∩ B) ∩ C = A ∩ (B ∩ C)`
+#. §2: `∩`
+#. §3: `A ∩ B`
+#. §4: `ext x`
+#: Game/Levels/Inter/L08inter_assoc.lean:36
+msgid "Notice that Lean has written the goal as §0, with no\n"
+"parentheses on the left.  When an intersection of more than two sets is written\n"
+"without parentheses, Lean groups the intersections to the left, so this means\n"
+"§1.  You can confirm this by hovering your mouse over each §2\n"
+"on the left of the equal sign in the goal. The first highlights §3, and the second\n"
+"highlights the whole left-hand side.\n"
+"\n"
+"To start this proof, use the tactic §4."
+msgstr "Nota che Lean ha scritto il goal come §0, senza\n"
+"parentesi a sinistra. Quando un'intersezione di più di due insiemi è scritta\n"
+"senza parentesi, Lean raggruppa le intersezioni a sinistra, quindi questo significa\n"
+"§1. Puoi verificarlo passando il mouse su ciascun §2\n"
+"a sinistra del segno di uguale nel goal. Il primo evidenzia §3, e il secondo\n"
+"evidenzia l'intero membro sinistro.\n"
+"\n"
+"Per cominciare questa dimostrazione, usa la tattica §4."
+
+#. §0: `False`
+#. §1: `have`
+#. §2: `x ∈ B`
+#. §3: `h2 : x ∉ B`
+#: Game/Levels/Comp/L01contra.lean:73
+msgid "Notice that the goal is now §0.  To achieve that goal,\n"
+"you must prove contradictory statements.  You can do that by\n"
+"using §1 to assert §2, which will contradict §3."
+msgstr "Nota che ora il goal è §0. Per raggiungere questo goal,\n"
+"devi dimostrare degli enunciati contraddittori. Puoi farlo\n"
+"usando §1 per affermare §2, che contraddirà §3."
+
+#: Game/Levels/FamInter/L05subinter.lean:29
+msgid "Notice that the parentheses in the next goal are necessary, to indicate that the universal\n"
+"quantifier applies only to the subset statement.  Without the parentheses, Lean would interpret\n"
+"the universal quantifier as applying to the entire rest of the statement."
+msgstr "Nota che le parentesi nel prossimo goal sono necessarie per indicare che il quantificatore\n"
+"universale si applica solo all'enunciato di inclusione. Senza le parentesi, Lean interpreterebbe\n"
+"il quantificatore universale come applicato a tutto il resto dell'enunciato."
+
+#: Game/Levels/FamInter/L06eltwiseunion.lean:57
+msgid "Notice that you have contradictory assumptions.  You can prove anything\n"
+"from contradictory assumptions.  Do you see how?"
+msgstr "Nota che hai delle ipotesi contraddittorie. Da ipotesi contraddittorie si può dimostrare\n"
+"qualsiasi cosa. Vedi come?"
+
+#. §0: `h2`
+#: Game/Levels/Combo/L05union_sub_inter_sub.lean:37
+msgid "Notice that you haven't used §0 yet..."
+msgstr "Nota che non hai ancora usato §0..."
+
+#. §0: `«{h1}»`
+#. §1: `«{x}» ∈ ⋃₀ F`
+#. §2: `apply «{h1}»`
+#. §3: `«{x}» ∈ ⋃₀ F`
+#: Game/Levels/FamUnion/L06unionsub.lean:26
+msgid "Notice that §0 could be applied to a proof of §1 to\n"
+"prove the goal.  That means that §2 will set §3 as the goal."
+msgstr "Nota che §0 si potrebbe applicare a una dimostrazione di §1 per\n"
+"dimostrare il goal. Ciò significa che §2 imposterà §3 come goal."
+
+#. §0: `«{h4}» : x ∈ B`
+#: Game/Levels/Subset/L03have.lean:53
+msgid "Notice that §0 has been added to the list of assumptions.\n"
+"Can you complete the proof now?"
+msgstr "Nota che nell'elenco delle ipotesi è comparso §0.\n"
+"Riesci a completare la dimostrazione adesso?"
+
+#. §0: `«{x}» : U`
+#. §1: `«{x}» ∈ A → «{x}» ∈ A`
+#: Game/Levels/Subset/L05subref.lean:37
+msgid "Notice that §0 has been added to the list of objects, and\n"
+"the goal has changed to §1.  Fortunately, you already know how to prove\n"
+"a goal of this form."
+msgstr "Nota che §0 è stato aggiunto all'elenco degli oggetti, e\n"
+"il goal è diventato §1. Per fortuna, sai già come dimostrare\n"
+"un goal di questa forma."
+
+#. §0: `«{h3}» : x ∈ A`
+#. §1: `x ∈ C`
+#: Game/Levels/Subset/L04imp.lean:63
+msgid "Notice that §0 is now listed under *Assumptions*, and your new goal is\n"
+"§1."
+msgstr "Nota che §0 ora compare sotto *Ipotesi*, e il tuo nuovo goal è\n"
+"§1."
+
+#: Game/Levels/Subset/L05subref.lean:43
+msgid "Notice that «{h}» is now a proof of the goal."
+msgstr "Nota che ora «{h}» è una dimostrazione del goal."
+
+#. §0: `A ∪ B ∪ C`
+#. §1: `(A ∪ B) ∪ C`
+#: Game/Levels/Union/L06union_assoc.lean:33
+msgid "Notice that, as with intersections, Lean groups unions to the left, so\n"
+"§0 means §1."
+msgstr "Nota che, come per le intersezioni, Lean raggruppa le unioni a sinistra, quindi\n"
+"§0 significa §1."
+
+#. §0: `«{hA}» : «{t}» = A`
+#. §1: `rewrite [«{hA}»]`
+#. §2: `«{t}»`
+#. §3: `A`
+#: Game/Levels/FamInter/L03interpair.lean:61
+msgid "Now that you have §0, you can use §1 to replace §2 with\n"
+"§3 in the goal."
+msgstr "Ora che hai §0, puoi usare §1 per sostituire §2 con\n"
+"§3 nel goal."
+
+#. §0: `«{x}» ∈ B ∪ C`
+#: Game/Levels/Combo/L05union_sub_inter_sub.lean:32
+msgid "Now that you know §0, you can use that\n"
+"statement as the basis for breaking your proof into cases."
+msgstr "Ora che sai che §0, puoi usare questo\n"
+"enunciato come base per suddividere la dimostrazione in casi."
+
+#. §0: `«{h3}»`
+#. §1: `rcases «{h3}» with «{h3}»A | «{h3}»B`
+#: Game/Levels/Union/L03cases.lean:39
+msgid "Now the assumption §0 is an \"or\" statement.  The easiest way to use such an\n"
+"assumption is to break your proof into cases.  To do this in Lean, use the tactic\n"
+"§1."
+msgstr "Ora l'ipotesi §0 è un enunciato \"o\". Il modo più semplice per usare un'ipotesi\n"
+"di questo tipo è suddividere la dimostrazione in casi. Per farlo in Lean, usa la tattica\n"
+"§1."
+
+#. §0: `mem_compl_iff`
+#. §1: `«{h1}»`
+#: Game/Levels/Comp/L04compcomp.lean:78
+msgid "Now use the theorem §0 to write out the definition of complement in §1."
+msgstr "Ora usa il teorema §0 per esplicitare la definizione di complemento in §1."
+
+#. §0: `have`
+#. §1: `«{x}» ∈ A ∪ C`
+#. §2: `have hAC : «{x}» ∈ A ∪ C`
+#. §3: `«{x}» ∈ A ∪ C`
+#. §4: `hAC : «{x}» ∈ A ∪ C`
+#. §5: `have`
+#: Game/Levels/Combo/L05union_sub_inter_sub.lean:21
+msgid "Now use §0 to assert that §1.  If you don't see right\n"
+"away how to justify this assertion, you can just write §2 and Lean will\n"
+"set §3 as your immediate goal.  Once you achieve that goal, Lean will add\n"
+"§4 to your list of assumptions, and you can continue with\n"
+"the proof of your original goal.  For further details, click on §5 in the list of tactics\n"
+"on the right."
+msgstr "Ora usa §0 per affermare che §1. Se non vedi subito\n"
+"come giustificare questa affermazione, puoi scrivere semplicemente §2 e Lean\n"
+"imposterà §3 come tuo goal immediato. Una volta raggiunto quel goal, Lean aggiungerà\n"
+"§4 al tuo elenco di ipotesi, e potrai continuare con\n"
+"la dimostrazione del tuo goal originale. Per ulteriori dettagli, clicca su §5 nell'elenco delle tattiche\n"
+"a destra."
+
+#. §0: `h1`
+#: Game/Levels/FamInter/L06eltwiseunion.lean:47
+msgid "Now use §0."
+msgstr "Ora usa §0."
+
+#: Game/Levels/Inter/L01and.lean:46
+msgid "Now we're ready to start proving theorems about intersections."
+msgstr "Ora possiamo cominciare a dimostrare teoremi sulle intersezioni."
+
+#: Game/Levels/Union/L01or.lean:64
+msgid "Now we're ready to start proving theorems about unions."
+msgstr "Ora possiamo cominciare a dimostrare teoremi sulle unioni."
+
+#: Game/Levels/FamCombo/L02compinter.lean:33
+#: Game/Levels/FamCombo/L02compinter.lean:41
+msgid "Now what statement would you like to contradict to complete the proof?"
+msgstr "E ora quale enunciato vorresti contraddire per completare la dimostrazione?"
+
+#. §0: `Exists.intro`
+#: Game/Levels/FamUnion/L01proveexists.lean:66
+msgid "Now you can use §0 to complete the proof."
+msgstr "Ora puoi usare §0 per completare la dimostrazione."
+
+#. §0: `And.intro`
+#: Game/Levels/Inter/L04proveand.lean:32
+msgid "Now you can use §0 to prove the goal."
+msgstr "Ora puoi usare §0 per dimostrare il goal."
+
+#. §0: `«{x}» ∈ A ∨ «{x}» ∈ B`
+#. §1: `«{x}» ∈ A`
+#. §2: `«{x}» ∈ B`
+#. §3: `«{x}» ∈ C`
+#. §4: `with`
+#. §5: `rcases`
+#: Game/Levels/Union/L03cases.lean:43
+msgid "Now you have *two* goals.  For the first, the assumption §0 has been\n"
+"replaced with §1, and for the second it has been replaced with §2.  In both\n"
+"cases, you must prove §3.  The two identifiers after §4 in the §5 tactic\n"
+"are used as the identifiers of the new assumptions in the two cases."
+msgstr "Ora hai *due* goal. Nel primo, l'ipotesi §0 è stata\n"
+"sostituita da §1, e nel secondo da §2. In entrambi\n"
+"i casi devi dimostrare §3. I due identificatori dopo §4 nella tattica §5\n"
+"vengono usati come identificatori delle nuove ipotesi nei due casi."
+
+#: Game/Levels/Comp/L03compsub.lean:62
+msgid "Now your goal is a negative statement, so try proof by contradiction."
+msgstr "Ora il tuo goal è un enunciato negativo, quindi prova la dimostrazione per assurdo."
+
+#. §0: `intro`
+#. §1: `«{t}» ∈ F`
+#: Game/Levels/FamInter/L02intersubinter.lean:36
+msgid "Now your goal is an if-then statement; that means §0 is\n"
+"appropriate again, to introduce §1 as a new assumption."
+msgstr "Ora il tuo goal è un enunciato \"se… allora…\"; ciò significa che è di nuovo il caso di usare §0,\n"
+"per introdurre §1 come nuova ipotesi."
+
+#. §0: `∀ t`
+#. §1: `t`
+#. §2: `intro t`
+#. §3: `t`
+#. §4: `t`
+#. §5: `t`
+#. §6: `t`
+#: Game/Levels/FamInter/L02intersubinter.lean:31
+msgid "Now your goal starts with §0.  To prove it, you'll need to introduce\n"
+"a set §1 into the proof, using the tactic §2.  Recall that the set §3 is\n"
+"*arbitrary*--that is, §4 could stand for any set--so whatever we prove about §5 will\n"
+"be true for *all* sets §6."
+msgstr "Ora il tuo goal inizia con §0. Per dimostrarlo, dovrai introdurre\n"
+"nella dimostrazione un insieme §1, usando la tattica §2. Ricorda che l'insieme §3 è\n"
+"*arbitrario* — cioè §4 potrebbe indicare qualsiasi insieme — quindi qualunque cosa dimostriamo su §5 sarà\n"
+"vera per *tutti* gli insiemi §6."
+
+#: Game/Levels/Inter/L02elt_inter_elt_right.lean:48
+msgid "Now your situation is similar to the previous level."
+msgstr "Ora la tua situazione è simile a quella del livello precedente."
+
+#. §0: `mem_compl_iff A «{x}»`
+#. §1: `«{x}» ∈ Aᶜ ↔ «{x}» ∉ A`
+#. §2: `«{x}» ∈ Aᶜ`
+#. §3: `«{x}» ∉ A`
+#. §4: `rewrite [mem_compl_iff A «{x}»]`
+#: Game/Levels/Comp/L03compsub.lean:49
+msgid "Now §0 is a proof of the statement §1, which tells us\n"
+"that we can reexpress the goal §2 as §3.  To do this reexpression,\n"
+"use the tactic §4."
+msgstr "Ora §0 è una dimostrazione dell'enunciato §1, che ci dice\n"
+"che possiamo riformulare il goal §2 come §3. Per fare questa riformulazione,\n"
+"usa la tattica §4."
+
+#. §0: `And.intro «{h}».right «{h}».left`
+#: Game/Levels/Inter/L06inter_sub_swap.lean:35
+msgid "Now §0 proves the goal."
+msgstr "Ora §0 dimostra il goal."
+
+#. §0: `«{h1}»`
+#. §1: `¬«{x}» ∉ A`
+#. §2: `¬¬«{x}» ∈ A`
+#. §3: `«{x}» ∈ A`
+#. §4: `push Not`
+#. §5: `«{h1}»`
+#. §6: `push Not at «{h1}»`
+#: Game/Levels/Comp/L04compcomp.lean:84
+msgid "Now §0 says §1, which means §2.  Of course, this can be simplified to\n"
+"§3.  To perform this simplification, you'll need a new tactic, §4.  To simplify\n"
+"the assumption §5, write §6."
+msgstr "Ora §0 dice §1, che significa §2. Naturalmente questo si può semplificare in\n"
+"§3. Per fare questa semplificazione ti servirà una nuova tattica, §4. Per semplificare\n"
+"l'ipotesi §5, scrivi §6."
+
+#. §0: `x`
+#. §1: `h3`
+#: Game/Levels/Union/L03cases.lean:33
+msgid "Of course, to start a subset proof you need to introduce an object §0 and an\n"
+"assumption §1."
+msgstr "Naturalmente, per cominciare una dimostrazione di inclusione devi introdurre un oggetto §0 e\n"
+"un'ipotesi §1."
+
+#. §0: `ext x`
+#. §1: `apply Subset.antisymm`
+#. §2: `compl_union`
+#. §3: `Aᶜ ∪ Bᶜ`
+#. §4: `(Aᶜ ∪ Bᶜ)ᶜᶜ`
+#. §5: `compl_compl (Aᶜ ∪ Bᶜ)`
+#. §6: `(Aᶜ ∪ Bᶜ)ᶜᶜ = Aᶜ ∪ Bᶜ`
+#. §7: `rewrite [compl_compl (Aᶜ ∪ Bᶜ)]`
+#. §8: `(Aᶜ ∪ Bᶜ)ᶜᶜ`
+#. §9: `Aᶜ ∪ Bᶜ`
+#. §10: `Aᶜ ∪ Bᶜ`
+#. §11: `(Aᶜ ∪ Bᶜ)ᶜᶜ`
+#. §12: `rewrite [← compl_compl (Aᶜ ∪ Bᶜ)]`
+#. §13: `\\l`
+#: Game/Levels/Combo/L02compint.lean:13
+msgid "Of course, you could start the proof in this level with either §0 or §1.\n"
+"But there is a shorter solution: you can use\n"
+"the theorem from the previous level (§2) to prove the\n"
+"theorem in this level.\n"
+"\n"
+"The trick to get started on this proof is to rewrite §3 as §4.  As you\n"
+"know, §5 is a proof of the theorem §6, and therefore\n"
+"§7 could be used to rewrite §8 as §9; but we\n"
+"want to go in the opposite direction, rewriting §10 as §11. To do that, use\n"
+"§12. (To enter the left-pointing arrow, type §13.)"
+msgstr "Naturalmente potresti cominciare la dimostrazione di questo livello con §0 oppure con §1.\n"
+"Ma c'è una soluzione più breve: puoi usare\n"
+"il teorema del livello precedente (§2) per dimostrare il\n"
+"teorema di questo livello.\n"
+"\n"
+"Il trucco per cominciare questa dimostrazione è riscrivere §3 come §4. Come\n"
+"sai, §5 è una dimostrazione del teorema §6, e quindi\n"
+"§7 si potrebbe usare per riscrivere §8 come §9; ma noi\n"
+"vogliamo andare nella direzione opposta, riscrivendo §10 come §11. Per farlo, usa\n"
+"§12. (Per inserire la freccia verso sinistra, digita §13.)"
+
+#: Game/Levels/Inter/L05subint.lean:13
+msgid "Of course, you know by now how to start a proof that one set is a subset of another."
+msgstr "Naturalmente, ormai sai come cominciare a dimostrare che un insieme è un sottoinsieme di un altro."
+
+#. §0: `h1 : A ⊆ B`
+#: Game/Levels/Comp/L05compsubiff.lean:34
+msgid "Of course, you should begin by introducing the assumption\n"
+"§0."
+msgstr "Naturalmente, dovresti cominciare introducendo l'ipotesi\n"
+"§0."
+
+#. §0: `A ∩ B ∪ A ∩ C`
+#. §1: `(A ∩ B) ∪ (A ∩ C)`
+#: Game/Levels/Combo/L03inter_distrib_union.lean:28
+msgid "Once again, Lean has left out some parentheses that it regards as unnecessary.\n"
+"Lean gives intersection higher precedence than union, so it interprets\n"
+"§0 as §1."
+msgstr "Ancora una volta, Lean ha omesso alcune parentesi che considera superflue.\n"
+"Lean dà all'intersezione una precedenza più alta rispetto all'unione, quindi interpreta\n"
+"§0 come §1."
+
+#. §0: `rewrite`
+#. §1: `exact And.intro h1 h2`
+#: Game/Levels/Inter/L04proveand.lean:36
+msgid "Once again, the use of §0 was not really necessary.  You could prove this\n"
+"theorem with the single step §1."
+msgstr "Ancora una volta, l'uso di §0 non era davvero necessario. Potresti dimostrare questo\n"
+"teorema con un unico passo: §1."
+
+#: Game/Levels/Union/L01or.lean:11
+msgid "Or"
+msgstr "Il connettivo \"o\""
+
+#. §0: `x`
+#. §1: `intro x`
+#. §2: `intro`
+#. §3: `intro`
+#: Game/Levels/Subset/L05subref.lean:33
+msgid "Our first step is to introduce an object §0 into the proof.  To do this, type §1.\n"
+"We have already seen that the §2 tactic can be used to introduce a new *assumption* into a\n"
+"proof.  This step illustrates a second use of §3: introducing a new *object* into a proof."
+msgstr "Il nostro primo passo è introdurre nella dimostrazione un oggetto §0. Per farlo, digita §1.\n"
+"Abbiamo già visto che la tattica §2 può essere usata per introdurre una nuova *ipotesi* in una\n"
+"dimostrazione. Questo passo illustra un secondo uso di §3: introdurre un nuovo *oggetto* in una dimostrazione."
+
+#. §0: `apply Subset.antisymm`
+#. §1: `ext`
+#: Game/Levels/Inter/L08inter_assoc.lean:13
+msgid "Our goal in this level is again an equation between sets.  In previous proofs of this kind,\n"
+"we've started with the tactic §0, and that would work here as well.\n"
+"But we're going to try out an alternative: the tactic §1.  This tactic applies the principle\n"
+"of *extensionality* for sets, which says that if\n"
+"two sets have exactly the same elements, then they are equal."
+msgstr "Il goal di questo livello è di nuovo un'uguaglianza tra insiemi. Nelle dimostrazioni precedenti di questo tipo\n"
+"abbiamo cominciato con la tattica §0, e funzionerebbe anche qui.\n"
+"Ma proveremo un'alternativa: la tattica §1. Questa tattica applica il principio\n"
+"di *estensionalità* per gli insiemi, secondo cui se\n"
+"due insiemi hanno esattamente gli stessi elementi, allora sono uguali."
+
+#: Game/Levels/FamCombo/L02compinter.lean:13
+msgid "Perhaps you have already guessed that there is a theorem about the complement\n"
+"of an intersection of a family that is similar to the theorem in the last level."
+msgstr "Forse hai già indovinato che esiste un teorema sul complemento\n"
+"dell'intersezione di una famiglia simile al teorema del livello precedente."
+
+#: Game/Levels/Union/L03cases.lean:11
+msgid "Proof by cases"
+msgstr "Dimostrazione per casi"
+
+#: Game/Levels/Comp/L01contra.lean:11
+msgid "Proof by contradiction"
+msgstr "Dimostrazione per assurdo"
+
+#: Game/Levels/Inter/L04proveand.lean:11
+msgid "Proving a conjunction"
+msgstr "Dimostrare una congiunzione"
+
+#: Game/Levels/FamUnion/L01proveexists.lean:11
+msgid "Proving existential statements"
+msgstr "Dimostrare enunciati esistenziali"
+
+#. §0: `Subset.refl A`
+#. §1: `A ⊆ A`
+#. §2: `have h : A ⊆ A := Subset.refl A`
+#: Game/Levels/FamUnion/L01proveexists.lean:58
+msgid "Recall that §0 is a proof of §1.\n"
+"So start your proof with §2."
+msgstr "Ricorda che §0 è una dimostrazione di §1.\n"
+"Quindi comincia la dimostrazione con §2."
+
+#. §0: `«{h2}» : «{x}» ∉ B`
+#. §1: `«{h2}» : «{x}» ∈ B → False`
+#. §2: `«{h2}» «{h4}»`
+#. §3: `False`
+#: Game/Levels/Comp/L03compsub.lean:67
+msgid "Recall that §0 means §1, so\n"
+"§2 is a proof of §3."
+msgstr "Ricorda che §0 significa §1, quindi\n"
+"§2 è una dimostrazione di §3."
+
+#. §0: `∃ t ∈ F, «{x}» ∈ t`
+#. §1: `∃ t, t ∈ F ∧ «{x}» ∈ t`
+#. §2: `t`
+#. §3: `t ∈ F ∧ «{x}» ∈ t`
+#. §4: `h1`
+#. §5: `«{h2}»`
+#. §6: `t = A`
+#. §7: `Exists.intro A hA`
+#. §8: `hA`
+#. §9: `A ∈ F ∧ «{x}» ∈ A`
+#. §10: `Exists.intro A`
+#. §11: `A ∈ F ∧ «{x}» ∈ A`
+#. §12: `apply Exists.intro A`
+#. §13: `A ∈ F ∧ «{x}» ∈ A`
+#: Game/Levels/FamUnion/L02subunion.lean:56
+msgid "Remember that the goal §0 is an abbreviation for\n"
+"§1.  As we saw in the last level, we can prove this by coming up with\n"
+"a witness--that is, a value for §2 that will make the statement §3 come out\n"
+"true.  Looking at\n"
+"§4 and §5, it looks like §6 would work.  That suggests a way to proceed:\n"
+"§7 would prove the goal, if §8 were a proof of §9.  In\n"
+"other words, if §10 is applied to a proof of §11, then it will\n"
+"prove the goal.  So if you use the tactic §12, then Lean will\n"
+"set §13 as your new goal."
+msgstr "Ricorda che il goal §0 è un'abbreviazione di\n"
+"§1. Come abbiamo visto nel livello precedente, possiamo dimostrarlo trovando\n"
+"un testimone — cioè un valore di §2 che renda vero l'enunciato §3.\n"
+"Guardando\n"
+"§4 e §5, sembra che §6 possa funzionare. Questo suggerisce un modo per procedere:\n"
+"§7 dimostrerebbe il goal, se §8 fosse una dimostrazione di §9. In\n"
+"altre parole, se §10 viene applicato a una dimostrazione di §11, dimostrerà\n"
+"il goal. Quindi, se usi la tattica §12, Lean\n"
+"imposterà §13 come tuo nuovo goal."
+
+#. §0: `«{h2}» : ∀ t ∈ F, «{x}» ∈ t`
+#. §1: `«{h2}» : ∀ t, t ∈ F → «{x}» ∈ t`
+#. §2: `∀`
+#. §3: `«{h2}»`
+#. §4: `t`
+#. §5: `«{h2}»`
+#. §6: `A`
+#. §7: `A ∈ F → «{x}» ∈ A`
+#. §8: `«{h2}»`
+#. §9: `A`
+#. §10: `«{h2}»`
+#. §11: `A`
+#. §12: `have «{h2}»A : A ∈ F → «{x}» ∈ A := «{h2}» A`
+#. §13: `have «{h2}»A := «{h2}» A`
+#. §14: `«{h2}» A`
+#: Game/Levels/FamInter/L01intersub.lean:70
+msgid "Remember that §0 is an abbreviation for\n"
+"§1.  Since §2 means \"for all\", §3 can be applied to any\n"
+"set--that is, we can plug in any set for §4 in §5.\n"
+"In particular, applying it to the set §6, we can conclude that §7.\n"
+"To apply §8 to §9, we just write §10 followed by §11, with a space between them.\n"
+"Thus, your next step can be §12.  You can save yourself\n"
+"a little typing by writing §13; Lean will figure out what statement is\n"
+"proven by §14."
+msgstr "Ricorda che §0 è un'abbreviazione di\n"
+"§1. Poiché §2 significa \"per ogni\", §3 si può applicare a qualsiasi\n"
+"insieme — cioè possiamo sostituire §4 con qualsiasi insieme in §5.\n"
+"In particolare, applicandola all'insieme §6, possiamo concludere che §7.\n"
+"Per applicare §8 a §9, basta scrivere §10 seguito da §11, con uno spazio in mezzo.\n"
+"Quindi il tuo prossimo passo può essere §12. Puoi risparmiarti\n"
+"qualche carattere scrivendo §13; Lean capirà quale enunciato è\n"
+"dimostrato da §14."
+
+#. §0: `obtain`
+#. §1: `«{h1}»`
+#: Game/Levels/FamUnion/L04unionpair.lean:42
+msgid "Remember, you can use §0 to introduce a name for the set that is asserted to\n"
+"exist in §1."
+msgstr "Ricorda che puoi usare §0 per dare un nome all'insieme la cui esistenza\n"
+"è affermata in §1."
+
+#: Game.lean:10
+msgid "Set Theory Game"
+msgstr "Il Gioco della Teoria degli Insiemi"
+
+#. §0: `x ∈ A → x ∈ C`
+#. §1: `x ∈ A`
+#. §2: `h3`
+#. §3: `intro h3`
+#: Game/Levels/Subset/L04imp.lean:59
+msgid "Since our goal in this level is the statement §0, our first step for\n"
+"this proof is to assume §1.  To introduce that assumption,\n"
+"assigning it the identifier §2, type §3."
+msgstr "Poiché il goal di questo livello è l'enunciato §0, il primo passo di\n"
+"questa dimostrazione è supporre §1. Per introdurre questa ipotesi,\n"
+"assegnandole l'identificatore §2, digita §3."
+
+#. §0: `x`
+#. §1: `x ∈ A ∩ B`
+#: Game/Levels/Inter/L03inter_sub_left.lean:20
+msgid "Since the goal is a subset statement, you should start by\n"
+"introducing an object §0 and the assumption that §1."
+msgstr "Poiché il goal è un enunciato di inclusione, dovresti cominciare\n"
+"introducendo un oggetto §0 e l'ipotesi §1."
+
+#. §0: `h1 : A ∈ F`
+#. §1: `«{h2A}»`
+#. §2: `h1`
+#. §3: `«{x}» ∈ A`
+#. §4: `«{h2A}» h1`
+#: Game/Levels/FamInter/L01intersub.lean:79
+msgid "Since we also have §0, you can apply §1 to §2 to prove that §3.\n"
+"This means that §4 is a proof of the goal."
+msgstr "Poiché abbiamo anche §0, puoi applicare §1 a §2 per dimostrare che §3.\n"
+"Ciò significa che §4 è una dimostrazione del goal."
+
+#. §0: `apply Iff.intro`
+#: Game/Levels/Inter/L08inter_assoc.lean:49
+msgid "Since your goal is an \"if and only if\" statement, a good next step\n"
+"is §0."
+msgstr "Poiché il tuo goal è un enunciato \"se e solo se\", un buon passo successivo\n"
+"è §0."
+
+#. §0: `intro h1`
+#: Game/Levels/Inter/L08inter_assoc.lean:52
+msgid "Since your goal is an \"if-then\" statement, a good next step\n"
+"is §0."
+msgstr "Poiché il tuo goal è un enunciato \"se… allora…\", un buon passo successivo\n"
+"è §0."
+
+#. §0: `«{h1}»`
+#. §1: `«{h1}» _`
+#. §2: `False`
+#. §3: `«{x}» ∈ ⋃₀ F`
+#. §4: `apply «{h1}»`
+#. §5: `«{x}» ∈ ⋃₀ F`
+#: Game/Levels/FamCombo/L01compunion.lean:36
+msgid "Since §0 is a negative statement, a good way to reach a contradiction\n"
+"would be to contradict it.  In other words, §1 would prove the goal §2 if you can\n"
+"fill in the blank with a proof of §3.  That means the tactic §4 will\n"
+"set your goal to be §5."
+msgstr "Poiché §0 è un enunciato negativo, un buon modo per arrivare a una contraddizione\n"
+"sarebbe contraddirlo. In altre parole, §1 dimostrerebbe il goal §2 se riuscissi a\n"
+"riempire lo spazio vuoto con una dimostrazione di §3. Ciò significa che con la tattica §4\n"
+"il tuo goal diventerà §5."
+
+#. §0: `h1 h2`
+#. §1: `x ∈ B`
+#. §2: `exact h1 h2`
+#: Game/Levels/Subset/L02subhyp.lean:39
+msgid "Since §0 is a proof of §1, you can\n"
+"close the goal with §2."
+msgstr "Poiché §0 è una dimostrazione di §1, puoi\n"
+"chiudere il goal con §2."
+
+#. §0: `U`
+#. §1: `U`
+#. §2: `U`
+#. §3: `F`
+#. §4: `U`
+#. §5: `F : Set (Set U)`
+#. §6: `U`
+#. §7: `U`
+#. §8: `F G : Set (Set U)`
+#. §9: `S : Set U`
+#. §10: `mem_inter_iff S F G`
+#. §11: `S ∈ F ∩ G ↔ S ∈ F ∧ S ∈ G`
+#. §12: `mem_union S F G`
+#. §13: `S ∈ F ∪ G ↔ S ∈ F ∨ S ∈ G`
+#. §14: `mem_compl_iff F S`
+#. §15: `S ∈ Fᶜ ↔ S ∉ F`
+#. §16: `F`
+#. §17: `U`
+#. §18: `F`
+#. §19: `U`
+#. §20: `F`
+#: Game/Levels/FamInter.lean:15
+msgid "So far the elements of all of our sets have been objects in the universe §0.  But\n"
+"sets can contain other kinds of objects!  In the next two worlds, we will work with sets whose\n"
+"elements are *sets of objects from §1*.  We will call these *families of sets* from §2.  To\n"
+"indicate that §3 is a family of sets from §4, we write §5.\n"
+"\n"
+"For example, suppose §6 contains the people in a certain club, and we want to form a committee\n"
+"consisting of five members of the club.  The set of all possible committees is a family\n"
+"of sets from §7.  Each element of this family is a set containing five club members.\n"
+"\n"
+"Families of sets are sets, and everything you've learned about sets applies to families of sets.\n"
+"For example, if you have §8 and §9, then §10 is a proof\n"
+"of the statement §11.  Similarly, §12 is a proof of\n"
+"§13, and §14 is a proof of §15.\n"
+"\n"
+"In this world we extend the idea of intersections to families of sets.  If §16 is a family of\n"
+"sets from §17, then the *intersection* of the family §18 is the set of all objects from §19\n"
+"that belong to every element of §20."
+msgstr "Finora gli elementi di tutti i nostri insiemi sono stati oggetti dell'universo §0. Ma\n"
+"gli insiemi possono contenere altri tipi di oggetti! Nei prossimi due mondi lavoreremo con insiemi i cui\n"
+"elementi sono *insiemi di oggetti di §1*. Li chiameremo *famiglie di insiemi* di §2. Per\n"
+"indicare che §3 è una famiglia di insiemi di §4, scriviamo §5.\n"
+"\n"
+"Per esempio, supponiamo che §6 contenga le persone di un certo club, e che vogliamo formare un comitato\n"
+"di cinque membri del club. L'insieme di tutti i possibili comitati è una famiglia\n"
+"di insiemi di §7. Ogni elemento di questa famiglia è un insieme che contiene cinque membri del club.\n"
+"\n"
+"Le famiglie di insiemi sono insiemi, e tutto ciò che hai imparato sugli insiemi vale anche per le famiglie di insiemi.\n"
+"Per esempio, se hai §8 e §9, allora §10 è una dimostrazione\n"
+"dell'enunciato §11. Allo stesso modo, §12 è una dimostrazione di\n"
+"§13, e §14 è una dimostrazione di §15.\n"
+"\n"
+"In questo mondo estendiamo l'idea di intersezione alle famiglie di insiemi. Se §16 è una famiglia di\n"
+"insiemi di §17, allora l'*intersezione* della famiglia §18 è l'insieme di tutti gli oggetti di §19\n"
+"che appartengono a ogni elemento di §20."
+
+#. §0: `have h2 := h1 {s | ...}`
+#. §1: `...`
+#: Game/Levels/FamCombo/L08singleton.lean:31
+msgid "Start with §0.  The hard part is figuring out\n"
+"how to fill in the §1."
+msgstr "Comincia con §0. La parte difficile è capire\n"
+"con che cosa sostituire §1."
+
+#: Game/Levels/Subset.lean:18
+msgid "Subset World"
+msgstr "Mondo Sottoinsiemi"
+
+#: Game/Levels/Subset/L05subref.lean:11
+msgid "Subset is reflexive"
+msgstr "L'inclusione è riflessiva"
+
+#: Game/Levels/Subset/L06subtrans.lean:11
+msgid "Subset is transitive"
+msgstr "L'inclusione è transitiva"
+
+#: Game/Levels/Union/L02subunion.lean:11
+msgid "Subset of a union"
+msgstr "Sottoinsieme di un'unione"
+
+#: Game/Levels/Inter/L05subint.lean:11
+#: Game/Levels/FamInter/L05subinter.lean:11
+msgid "Subset of an intersection"
+msgstr "Sottoinsieme di un'intersezione"
+
+#: Game/Levels/FamUnion/L02subunion.lean:11
+msgid "Subset of family union"
+msgstr "Sottoinsieme dell'unione di una famiglia"
+
+#. §0: $s \\in F$
+#. §1: $u \\in G$
+#. §2: $s \\cap u \\in H$
+#. §3: $(\\bigcup F) \\cap (\\bigcap G) \\subseteq \\bigcup H$
+#: Game/Levels/FamCombo/L04threefam.lean:18
+msgid "Suppose that for every §0 there is some §1 such that §2.\n"
+"Then §3."
+msgstr "Supponiamo che per ogni §0 esista un §1 tale che §2.\n"
+"Allora §3."
+
+#. §0: $F$
+#. §1: $G$
+#. §2: $F \\subseteq G$
+#. §3: $\\bigcap G \\subseteq \\bigcap F$
+#: Game/Levels/FamInter/L02intersubinter.lean:23
+#: Game/Levels/FamUnion/L03unionsubunion.lean:35
+msgid "Suppose §0 and §1 are families of sets and §2.\n"
+"Then §3."
+msgstr "Supponiamo che §0 e §1 siano famiglie di insiemi e che §2.\n"
+"Allora §3."
+
+#. §0: $F$
+#. §1: $G$
+#. §2: $\\bigcup (F \\cap G^c) \\subseteq (\\bigcup F)
+#. \\cap (\\bigcup G)^c$
+#. §3: $(\\bigcup F) \\cap (\\bigcup G) \\subseteq \\bigcup (F \\cap G)$
+#: Game/Levels/FamCombo/L06unionintunion.lean:18
+msgid "Suppose §0 and §1 are families of sets and §2.  Then §3."
+msgstr "Supponiamo che §0 e §1 siano famiglie di insiemi e che §2. Allora §3."
+
+#. §0: $F$
+#. §1: $G$
+#. §2: $s \\in F$
+#. §3: $t \\in G$
+#. §4: $s \\subseteq t$
+#. §5: $s \\in F$
+#. §6: $t \\in G$
+#. §7: $t \\subseteq s$
+#. §8: $F$
+#. §9: $G$
+#: Game/Levels/FamCombo/L03commonelt.lean:19
+msgid "Suppose §0 and §1 are families of sets such that for every §2 there is some §3\n"
+"such that §4, and also there is some §5 such that for every §6,\n"
+"§7.  Then §8 and §9 have an element in common."
+msgstr "Supponiamo che §0 e §1 siano famiglie di insiemi tali che per ogni §2 esista un §3\n"
+"tale che §4, e che inoltre esista un §5 tale che per ogni §6,\n"
+"§7. Allora §8 e §9 hanno un elemento in comune."
+
+#. §0: $F$
+#. §1: $G$
+#. §2: $\\bigcap (F \\cup G) = (\\bigcap F) \\cap (\\bigcap G)$
+#: Game/Levels/FamInter/L04interunion.lean:18
+msgid "Suppose §0 and §1 are families of sets.  Then\n"
+"§2."
+msgstr "Siano §0 e §1 famiglie di insiemi. Allora\n"
+"§2."
+
+#. §0: $F$
+#. §1: $G$
+#. §2: $\\bigcup (F \\cup G) =
+#. (\\bigcup F) \\cup (\\bigcup G)$
+#: Game/Levels/FamUnion/L05unionunion.lean:19
+#: Game/Levels/FamCombo/L05unionintcompunion.lean:18
+#: Game/Levels/FamCombo/L07unionintcompint.lean:18
+msgid "Suppose §0 and §1 are families of sets.  Then §2."
+msgstr "Siano §0 e §1 famiglie di insiemi. Allora §2."
+
+#. §0: $A$
+#. §1: $B$
+#. §2: $A \\subseteq B$
+#. §3: $x \\in A$
+#. §4: $x \\in B$
+#: Game/Levels/Subset/L02subhyp.lean:36
+msgid "Suppose §0 and §1 are sets, §2, and §3.\n"
+"Then §4."
+msgstr "Supponiamo che §0 e §1 siano insiemi, che §2 e che §3.\n"
+"Allora §4."
+
+#. §0: $A$
+#. §1: $B$
+#. §2: $A \\subseteq B$
+#. §3: $B^c \\subseteq A^c$
+#: Game/Levels/Comp/L05compsubiff.lean:29
+msgid "Suppose §0 and §1 are sets.  Then §2 if and only if §3."
+msgstr "Siano §0 e §1 insiemi. Allora §2 se e solo se §3."
+
+#. §0: $A$
+#. §1: $B$
+#. §2: $B \\subseteq A \\cup B$
+#: Game/Levels/Union/L02subunion.lean:38
+#: Game/Levels/FamInter/L03interpair.lean:51
+#: Game/Levels/FamUnion/L04unionpair.lean:19
+msgid "Suppose §0 and §1 are sets.  Then §2."
+msgstr "Siano §0 e §1 insiemi. Allora §2."
+
+#. §0: $A \\subseteq B$
+#. §1: $B \\subseteq C$
+#. §2: $A \\subseteq C$
+#: Game/Levels/Subset/L06subtrans.lean:27
+#: Game/Levels/Comp/L01contra.lean:66
+#: Game/Levels/Inter/L01and.lean:42
+#: Game/Levels/Inter/L04proveand.lean:27
+#: Game/Levels/Inter/L05subint.lean:18
+#: Game/Levels/Union/L03cases.lean:31
+#: Game/Levels/Combo/L05union_sub_inter_sub.lean:18
+msgid "Suppose §0 and §1.  Then §2."
+msgstr "Supponiamo che §0 e §1. Allora §2."
+
+#. §0: $F$
+#. §1: $A \\in F$
+#. §2: $\\bigcap F \\subseteq A$
+#: Game/Levels/FamInter/L01intersub.lean:64
+#: Game/Levels/FamUnion/L02subunion.lean:52
+msgid "Suppose §0 is a family of sets and §1.  Then §2."
+msgstr "Supponiamo che §0 sia una famiglia di insiemi e che §1. Allora §2."
+
+#. §0: `A`
+#. §1: `F`
+#. §2: `⋃₀ F`
+#. §3: `A`
+#: Game/Levels/FamUnion/L06unionsub.lean:13
+msgid "Suppose §0 is a set and §1 is a family of sets.  In this level you'll determine the conditions\n"
+"under which §2 is a subset of §3."
+msgstr "Sia §0 un insieme e sia §1 una famiglia di insiemi. In questo livello determinerai le condizioni\n"
+"in cui §2 è un sottoinsieme di §3."
+
+#. §0: $A$
+#. §1: $F$
+#. §2: $\\bigcup F$
+#. §3: $A$
+#. §4: $F$
+#. §5: $A$
+#: Game/Levels/FamUnion/L06unionsub.lean:19
+msgid "Suppose §0 is a set and §1 is a family of sets.  Then §2 is a subset of §3\n"
+"if and only if every element of §4 is a subset of §5."
+msgstr "Sia §0 un insieme e sia §1 una famiglia di insiemi. Allora §2 è un sottoinsieme di §3\n"
+"se e solo se ogni elemento di §4 è un sottoinsieme di §5."
+
+#. §0: $A$
+#. §1: $F$
+#. §2: $A$
+#. §3: $\\bigcap F$
+#. §4: $A$
+#. §5: $F$
+#: Game/Levels/FamInter/L05subinter.lean:19
+msgid "Suppose §0 is a set and §1 is a family of sets.  Then §2 is a subset of §3 if\n"
+"and only if §4 is a subset of every element of §5."
+msgstr "Sia §0 un insieme e sia §1 una famiglia di insiemi. Allora §2 è un sottoinsieme di §3 se\n"
+"e solo se §4 è un sottoinsieme di ogni elemento di §5."
+
+#. §0: $A$
+#. §1: $F$
+#. §2: $A \\cap (\\bigcup F) =
+#. \\bigcup\\{s \\mid \\exists u \\in F, s = A \\cap u\\}$
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:33
+msgid "Suppose §0 is a set and §1 is a family of sets.  Then §2."
+msgstr "Sia §0 un insieme e sia §1 una famiglia di insiemi. Allora §2."
+
+#. §0: $A$
+#. §1: $F$
+#. §2: $\\bigcup F = A$
+#. §3: $A \\in F$
+#. §4: $A$
+#: Game/Levels/FamCombo/L08singleton.lean:28
+msgid "Suppose §0 is a set, and for every family of sets §1, if §2 then §3.\n"
+"Then §4 must be a singleton set."
+msgstr "Sia §0 un insieme e supponiamo che, per ogni famiglia di insiemi §1, se §2 allora §3.\n"
+"Allora §4 deve essere un singoletto."
+
+#. §0: $A$
+#. §1: $F$
+#. §2: $G$
+#. §3: $s$
+#. §4: $F$
+#. §5: $A \\cup s \\in G$
+#. §6: $\\bigcap G \\subseteq A \\cup (\\bigcap F)$
+#: Game/Levels/FamInter/L06eltwiseunion.lean:29
+msgid "Suppose §0 is a set, §1 and §2 are families of sets, and for every set §3 in §4,\n"
+"§5.  Then §6."
+msgstr "Supponiamo che §0 sia un insieme, che §1 e §2 siano famiglie di insiemi e che, per ogni insieme §3 di §4,\n"
+"§5. Allora §6."
+
+#. §0: $A$
+#. §1: $S$
+#. §2: $S \\subseteq A$
+#: Game/Levels/FamUnion/L01proveexists.lean:54
+msgid "Suppose §0 is a set.  Then there is some set §1 such that §2."
+msgstr "Sia §0 un insieme. Allora esiste un insieme §1 tale che §2."
+
+#. §0: $A$
+#. §1: $(A^c)^c = A$
+#: Game/Levels/Comp/L04compcomp.lean:70
+msgid "Suppose §0 is a set.  Then §1."
+msgstr "Sia §0 un insieme. Allora §1."
+
+#. §0: $x \\in A$
+#. §1: $B$
+#. §2: $x \\in A ∨ x ∈ B$
+#: Game/Levels/Union/L01or.lean:59
+msgid "Suppose §0, and §1 is any set.  Then §2."
+msgstr "Supponiamo che §0, e sia §1 un insieme qualsiasi. Allora §2."
+
+#. §0: $A \\subseteq B$
+#. §1: $B \\subseteq C$
+#. §2: $x \\in A$
+#. §3: $x \\in C$
+#: Game/Levels/Subset/L03have.lean:46
+msgid "Suppose §0, §1, and §2.  Then §3."
+msgstr "Supponiamo che §0, §1 e §2. Allora §3."
+
+#. §0: $A \\subseteq B$
+#. §1: $B^c \\subseteq A^c$
+#: Game/Levels/Comp/L03compsub.lean:44
+#: Game/Levels/Inter/L02elt_inter_elt_right.lean:44
+msgid "Suppose §0.  Then §1."
+msgstr "Supponiamo che §0. Allora §1."
+
+#. §0: `«{h2}»`
+#. §1: `obtain ⟨s, hs⟩ := «{h2}»`
+#. §2: `s`
+#. §3: `hs : s ∈ F ∧ «{x}» ∈ s`
+#. §4: `s`
+#. §5: `«{h2}»`
+#: Game/Levels/FamUnion/L03unionsubunion.lean:41
+msgid "The assumption §0 is now an existential statement.  Thus, §1\n"
+"will introduce a new object §2 and a new assumption §3 into the proof.\n"
+"Once the witness §4 has been introduced, the assumption §5 becomes redundant, so it is\n"
+"deleted."
+msgstr "Ora l'ipotesi §0 è un enunciato esistenziale. Quindi §1\n"
+"introdurrà nella dimostrazione un nuovo oggetto §2 e una nuova ipotesi §3.\n"
+"Una volta introdotto il testimone §4, l'ipotesi §5 diventa ridondante, quindi viene\n"
+"eliminata."
+
+#. §0: `«{h1}»`
+#. §1: `«{x}» ∉ Aᶜ`
+#. §2: `¬«{x}» ∈ Aᶜ`
+#. §3: `mem_compl_iff`
+#. §4: `«{x}» ∈ Aᶜ`
+#. §5: `«{h1}»`
+#: Game/Levels/Comp/L04compcomp.lean:80
+msgid "The assumption §0 now says §1.  Since this means §2, you can apply\n"
+"the theorem §3 again to write out the definition of the statement §4\n"
+"that appears inside §5."
+msgstr "L'ipotesi §0 ora dice §1. Poiché questo significa §2, puoi applicare\n"
+"di nuovo il teorema §3 per esplicitare la definizione dell'enunciato §4\n"
+"che compare dentro §5."
+
+#: Game/Levels/Subset/L01exact.lean:11
+msgid "The exact tactic"
+msgstr "La tattica exact"
+
+#: Game/Levels/FamInter/L06eltwiseunion.lean:39
+msgid "The first case is the easy one."
+msgstr "Il primo caso è quello facile."
+
+#. §0: `«{h}»`
+#: Game/Levels/Union/L04union_sub_swap.lean:33
+msgid "The form of the assumption §0 now suggests proof by cases."
+msgstr "Ora la forma dell'ipotesi §0 suggerisce una dimostrazione per casi."
+
+#: Game/Levels/Subset/L03have.lean:11
+msgid "The have tactic"
+msgstr "La tattica have"
+
+#. §0: `h1 : A ∈ F`
+#. §1: `h2 : ∀ t ∈ F, P t`
+#. §2: `P t`
+#. §3: `t`
+#. §4: `h2 A`
+#. §5: `A ∈ F → P A`
+#. §6: `h1`
+#. §7: `h2 A h1`
+#. §8: `P A`
+#. §9: `h1 : A ∈ F`
+#. §10: `h2 : ∀ t ∈ F, x ∈ t`
+#. §11: `h2 A h1`
+#. §12: `x ∈ A`
+#: Game/Levels/FamInter/L01intersub.lean:83
+msgid "The last two steps could have been combined into one step.  In general, if you have\n"
+"§0 and §1, where §2 is some statement about §3, then §4\n"
+"is a proof of §5, and\n"
+"applying that proof to §6 we conclude that §7 is a proof of §8.  For example,\n"
+"if you have §9 and §10, then §11 is a proof of §12."
+msgstr "Gli ultimi due passi si sarebbero potuti combinare in un solo passo. In generale, se hai\n"
+"§0 e §1, dove §2 è un enunciato su §3, allora §4\n"
+"è una dimostrazione di §5, e\n"
+"applicando questa dimostrazione a §6 concludiamo che §7 è una dimostrazione di §8. Per esempio,\n"
+"se hai §9 e §10, allora §11 è una dimostrazione di §12."
+
+#: Game/Levels/Combo/L01compunion.lean:34
+msgid "The most efficient way to do this proof is to write out the meanings of all set theory\n"
+"notation first."
+msgstr "Il modo più efficiente per fare questa dimostrazione è esplicitare prima il significato di tutte le notazioni\n"
+"insiemistiche."
+
+#. §0: `rfl`
+#. §1: `=`
+#. §2: `↔`
+#. §3: `mem_compl_iff`
+#: Game/Levels/Comp/L02compdef.lean:76
+msgid "The name of the tactic §0 is short for \"reflexivity\", which is the property of\n"
+"both §1 and §2 that is the basis for the tactic.\n"
+"\n"
+"We have given the theorem proven in this level the name §3.  In the next level,\n"
+"we will see how we can use it to prove theorems about complements."
+msgstr "Il nome della tattica §0 è l'abbreviazione di \"riflessività\", la proprietà\n"
+"sia di §1 sia di §2 su cui si basa la tattica.\n"
+"\n"
+"Abbiamo dato al teorema dimostrato in questo livello il nome §3. Nel prossimo livello\n"
+"vedremo come usarlo per dimostrare teoremi sui complementi."
+
+#. §0: `{a}`
+#. §1: `a`
+#. §2: `mem_singleton_iff`
+#. §3: `mem_singleton_iff`
+#. §4: `x ∈ {a} ↔ x = a`
+#: Game/Levels/FamCombo/L08singleton.lean:13
+msgid "The notation §0 denotes a set whose only element is §1; such a set is called a *singleton*\n"
+"set.  The theorem §2 expresses the definition of singleton sets: §3 is\n"
+"a proof of any statement of the form §4."
+msgstr "La notazione §0 indica un insieme il cui unico elemento è §1; un insieme di questo tipo si chiama\n"
+"*singoletto*. Il teorema §2 esprime la definizione di singoletto: §3 è\n"
+"una dimostrazione di qualsiasi enunciato della forma §4."
+
+#. §0: `P ↔ Q`
+#. §1: `constructor`
+#. §2: `apply Iff.intro`
+#. §3: `P → Q`
+#. §4: `Q → P`
+#: Game/Levels/Comp/L05compsubiff.lean:70
+msgid "The proof in this level illustrates how previously proven theorems can be used in proofs.\n"
+"\n"
+"There is another tactic you can use if your goal has the form §0.  In this situation,\n"
+"the tactic §1 will have the same effect as §2; that is, it will\n"
+"set §3 and §4 as goals to be proven."
+msgstr "La dimostrazione di questo livello mostra come usare nelle dimostrazioni i teoremi dimostrati in precedenza.\n"
+"\n"
+"C'è un'altra tattica che puoi usare se il tuo goal ha la forma §0. In questa situazione,\n"
+"la tattica §1 avrà lo stesso effetto di §2; cioè\n"
+"imposterà come goal da dimostrare §3 e §4."
+
+#: Game/Levels/Comp/L04compcomp.lean:89
+msgid "The proof of the second goal is similar."
+msgstr "La dimostrazione del secondo goal è simile."
+
+#. §0: `x ∈ Aᶜ`
+#. §1: `x ∉ A`
+#. §2: `rfl`
+#: Game/Levels/Comp/L02compdef.lean:72
+msgid "The proof of the theorem in this level is very easy.\n"
+"Since §0 and §1 are definitionally equivalent, §2 will close the goal."
+msgstr "La dimostrazione del teorema di questo livello è molto facile.\n"
+"Poiché §0 e §1 sono equivalenti per definizione, §2 chiuderà il goal."
+
+#: Game/Levels/Comp/L05compsubiff.lean:42
+msgid "The second goal is similar, but a little trickier."
+msgstr "Il secondo goal è simile, ma un po' più difficile."
+
+#: Game/Levels/Subset/L05subref.lean:42
+msgid "The situation now should remind you of your first proof, in level 1 of this world."
+msgstr "La situazione adesso dovrebbe ricordarti la tua prima dimostrazione, nel livello 1 di questo mondo."
+
+#. §0: `by_cases h : P`
+#. §1: `h : P`
+#. §2: `h : ¬P`
+#: Game/Levels/FamInter/L06eltwiseunion.lean:22
+msgid "The tactic §0 breaks the proof into two cases.  In the first case, the\n"
+"assumption §1 is added to the list of assumptions, and in the second case, the\n"
+"assumption §2 is added."
+msgstr "La tattica §0 suddivide la dimostrazione in due casi. Nel primo caso,\n"
+"l'ipotesi §1 viene aggiunta all'elenco delle ipotesi, e nel secondo caso viene aggiunta\n"
+"l'ipotesi §2."
+
+#. §0: `Subset.refl`
+#. §1: `Set.Subset.refl`
+#. §2: `Set.`
+#: Game/Levels/Subset/L05subref.lean:46
+msgid "The theorem you have proven in this level shows that the subset relation has\n"
+"a property called *reflexivity*.  We have given the theorem the name §0.  You\n"
+"will see it in the list of theorems on the right.  (This theorem is included in Lean's\n"
+"mathematical library, Mathlib.  In Mathlib, the name of the theorem is §1.\n"
+"Many other set-theoretic theorems in this game have §2 at the beginnings of their names\n"
+"in Mathlib.)"
+msgstr "Il teorema che hai dimostrato in questo livello mostra che la relazione di inclusione ha\n"
+"una proprietà chiamata *riflessività*. Abbiamo dato al teorema il nome §0. Lo\n"
+"vedrai nell'elenco dei teoremi a destra. (Questo teorema fa parte della libreria\n"
+"matematica di Lean, Mathlib. In Mathlib, il nome del teorema è §1.\n"
+"In Mathlib, i nomi di molti altri teoremi di teoria degli insiemi di questo gioco\n"
+"iniziano con §2.)"
+
+#. §0: `Subset.trans`
+#: Game/Levels/Subset/L06subtrans.lean:39
+msgid "The theorem you have proven in this level shows that the subset relation has\n"
+"a property called *transitivity*.  We have given the theorem the name §0.\n"
+"\n"
+"You’ve finished Subset World! Click \"Home\" to return to the world map, then\n"
+"click on \"Complement World\" to continue."
+msgstr "Il teorema che hai dimostrato in questo livello mostra che la relazione di inclusione ha\n"
+"una proprietà chiamata *transitività*. Abbiamo dato al teorema il nome §0.\n"
+"\n"
+"Hai finito il Mondo Sottoinsiemi! Clicca su \"Home\" per tornare alla mappa dei mondi, poi\n"
+"clicca su \"Mondo Complemento\" per continuare."
+
+#. §0: `compl_subset_compl_of_subset «{h1}»`
+#: Game/Levels/Comp/L05compsubiff.lean:44
+msgid "The theorem §0 doesn't prove the goal,\n"
+"but it comes close.  Do you see what assertion it will justify?"
+msgstr "Il teorema §0 non dimostra il goal,\n"
+"ma ci va vicino. Vedi quale affermazione permette di giustificare?"
+
+#. §0: `push Not`
+#. §1: `push Not`
+#. §2: `push Not at h`
+#. §3: `h`
+#. §4: `apply`
+#. §5: `push Not`
+#. §6: `apply`
+#. §7: `compl_compl`
+#: Game/Levels/Comp/L04compcomp.lean:101
+msgid "The §0 tactic can reexpress a number of different kinds of negative statements as\n"
+"equivalent positive statements; use\n"
+"§1 to reexpress a negative goal, and §2 to reexpress a negative assumption §3.\n"
+"We'll see many more uses of the §4 tactic in this game.\n"
+"For more details about the use of these tactics,\n"
+"click on §5 or §6 under the list of tactics on the right.\n"
+"\n"
+"We have given this theorem the name §7.  Both this theorem and the one in the previous\n"
+"level will be useful in the next level."
+msgstr "La tattica §0 può riformulare diversi tipi di enunciati negativi come\n"
+"enunciati equivalenti senza negazione esterna; usa\n"
+"§1 per riformulare un goal negativo, e §2 per riformulare un'ipotesi negativa §3.\n"
+"Vedremo molti altri usi della tattica §4 in questo gioco.\n"
+"Per maggiori dettagli sull'uso di queste tattiche,\n"
+"clicca su §5 o §6 nell'elenco delle tattiche a destra.\n"
+"\n"
+"Abbiamo dato a questo teorema il nome §7. Sia questo teorema sia quello del livello\n"
+"precedente saranno utili nel prossimo livello."
+
+#. §0: `rewrite`
+#. §1: `rewrite`
+#. §2: `rw`
+#. §3: `rewrite`
+#. §4: `rw`
+#. §5: `rewrite`
+#. §6: `compl_subset_compl_of_subset`
+#: Game/Levels/Comp/L03compsub.lean:73
+msgid "The §0 tactic is often useful for writing out definitions.  For more information about\n"
+"how it works, click on §1 in the list of tactics on the right.  You can also use §2\n"
+"instead of §3.  (There is actually a small difference between the tactics §4 and\n"
+"§5, but the difference won't concern us in this game.)\n"
+"\n"
+"You'll find the theorem you proved in this level listed as §6 in the list of\n"
+"theorems on the right.  This theorem will be useful in the last level of this world."
+msgstr "La tattica §0 è spesso utile per esplicitare le definizioni. Per maggiori informazioni su\n"
+"come funziona, clicca su §1 nell'elenco delle tattiche a destra. Puoi anche usare §2\n"
+"al posto di §3. (In realtà c'è una piccola differenza tra le tattiche §4 e\n"
+"§5, ma in questo gioco non ci riguarderà.)\n"
+"\n"
+"Troverai il teorema che hai dimostrato in questo livello con il nome §6 nell'elenco dei\n"
+"teoremi a destra. Questo teorema sarà utile nell'ultimo livello di questo mondo."
+
+#. §0: `rewrite`
+#. §1: `rewrite [mem_compl_iff]`
+#. §2: `mem_compl_iff`
+#. §3: `mem_compl_iff`
+#. §4: `A`
+#. §5: `«{x}»`
+#. §6: `rewrite [mem_compl_iff] at «{h2}»`
+#. §7: `«{h2}»`
+#. §8: `mem_compl_iff`
+#. §9: `B`
+#. §10: `«{x}»`
+#: Game/Levels/Comp/L03compsub.lean:53
+msgid "The §0 tactic is smart enough to figure out some things on its own.  If you\n"
+"had just written §1, then Lean would have figured out how to apply the\n"
+"theorem §2 to get an equivalence that could be used to make a replacement in the goal.\n"
+"In other words, it would have figured out that the theorem §3 had to be applied to\n"
+"§4 and §5.\n"
+"\n"
+"Similarly, you can write §6 to write out the meaning of §7.  Lean\n"
+"will figure out that in this case, §8 has to be applied to §9 and §10."
+msgstr "La tattica §0 è abbastanza intelligente da capire alcune cose da sola. Se\n"
+"avessi scritto semplicemente §1, Lean avrebbe capito come applicare il\n"
+"teorema §2 per ottenere un'equivalenza da usare per fare una sostituzione nel goal.\n"
+"In altre parole, avrebbe capito che il teorema §3 andava applicato a\n"
+"§4 e §5.\n"
+"\n"
+"Allo stesso modo, puoi scrivere §6 per esplicitare il significato di §7. Lean\n"
+"capirà che in questo caso §8 va applicato a §9 e §10."
+
+#. §0: `push Not`
+#: Game/Levels/Comp/L04compcomp.lean:92
+msgid "There are two ways to complete the proof now.  Since your goal is a negative statement,\n"
+"one natural strategy to use would be proof by contradiction.  A second possibility is to\n"
+"imitate the approach in the first half: write out the meaning of complement again in the goal,\n"
+"and then use the §0 tactic to simplify the resulting double-negative goal.  Either\n"
+"approach will work."
+msgstr "Ora ci sono due modi per completare la dimostrazione. Poiché il tuo goal è un enunciato negativo,\n"
+"una strategia naturale sarebbe la dimostrazione per assurdo. Una seconda possibilità è\n"
+"imitare l'approccio della prima metà: esplicitare di nuovo il significato di complemento nel goal,\n"
+"e poi usare la tattica §0 per semplificare il goal con la doppia negazione che ne risulta. Entrambi\n"
+"gli approcci funzionano."
+
+#. §0: `apply Exists.intro A`
+#. §1: `use A`
+#. §2: `use`
+#. §3: `A`
+#. §4: `t`
+#: Game/Levels/FamUnion/L02subunion.lean:68
+msgid "There is another tactic you could have used to complete this proof.  Instead of\n"
+"§0, you could write §1.  The §2 tactic is actually a powerful\n"
+"tactic.  Not only does it fill in §3 for §4 in the existential goal, it then tries to\n"
+"complete the proof on its own--and in this case, it would have succeeded!"
+msgstr "C'è un'altra tattica che avresti potuto usare per completare questa dimostrazione. Invece di\n"
+"§0, potresti scrivere §1. La tattica §2 è in realtà una tattica\n"
+"potente. Non solo inserisce §3 al posto di §4 nel goal esistenziale, ma poi cerca di\n"
+"completare la dimostrazione da sola — e in questo caso ci sarebbe riuscita!"
+
+#. §0: `push Not`
+#. §1: `x ∉ A ∪ B`
+#. §2: `¬x ∈ A ∪ B`
+#. §3: `mem_union`
+#. §4: `¬(x ∈ A ∨ x ∈ B)`
+#: Game/Levels/Combo/L01compunion.lean:13
+msgid "There is more than one way to do the proof in this level.  Since the proof involves complements of\n"
+"sets, negative statements will arise in the course of the proof.  This suggests two possible techniques.\n"
+"You may be able to use the §0 tactic to reexpress some negative statements as equivalent\n"
+"positive statements.  And you may find proof by contradiction useful.\n"
+"\n"
+"One more hint:  A statement of the form §1 may appear at some point in the proof.\n"
+"Remember that this means §2, so you can use the theorem §3 to rewrite it\n"
+"as §4."
+msgstr "C'è più di un modo per fare la dimostrazione di questo livello. Poiché la dimostrazione riguarda complementi di\n"
+"insiemi, nel corso della dimostrazione compariranno enunciati negativi. Questo suggerisce due possibili tecniche.\n"
+"Potresti riuscire a usare la tattica §0 per riformulare alcuni enunciati negativi come enunciati\n"
+"equivalenti senza negazione esterna. E potresti trovare utile la dimostrazione per assurdo.\n"
+"\n"
+"Un ultimo suggerimento: a un certo punto della dimostrazione potrebbe comparire un enunciato della forma §1.\n"
+"Ricorda che significa §2, quindi puoi usare il teorema §3 per riscriverlo\n"
+"come §4."
+
+#. §0: `exact`
+#. §1: `exact`
+#. §2: `h1`
+#. §3: `x ∈ A`
+#. §4: `x ∈ B`
+#: Game/Levels/Subset/L02subhyp.lean:43
+msgid "This example is a better illustration of how the §0 tactic is usually\n"
+"used.  Often §1 is followed by an expression that combines assumptions\n"
+"to prove the goal.  In later levels, we will see other ways in which\n"
+"assumptions can be combined to prove a goal.\n"
+"\n"
+"Note that in this proof, §2 could be thought of as a function that can be\n"
+"applied to a proof of any statement of the form §3 to produce a proof\n"
+"of §4.  Many proofs in Lean behave like functions."
+msgstr "Questo esempio illustra meglio il modo in cui di solito si usa la tattica\n"
+"§0. Spesso dopo §1 si scrive un'espressione che combina le ipotesi\n"
+"per dimostrare il goal. Nei livelli successivi vedremo altri modi in cui\n"
+"le ipotesi possono essere combinate per dimostrare un goal.\n"
+"\n"
+"Nota che in questa dimostrazione si può pensare a §2 come a una funzione che può essere\n"
+"applicata a una dimostrazione di qualsiasi enunciato della forma §3 per produrre una dimostrazione\n"
+"di §4. In Lean, molte dimostrazioni si comportano come funzioni."
+
+#: Game/Levels/Combo/L04union_distrib_inter.lean:13
+msgid "This is different from the previous theorem--the roles of union and intersection have\n"
+"been swapped.\n"
+"\n"
+"Once again, there is a tricky shortcut: there is a way to use the theorem from the\n"
+"previous level to prove this theorem.\n"
+"\n"
+"But if you don't see the shortcut, you can use a straightforward approach.\n"
+"If you made it through the last one, you can do this one too!"
+msgstr "Questo teorema è diverso dal precedente: i ruoli di unione e intersezione sono\n"
+"stati scambiati.\n"
+"\n"
+"Ancora una volta, c'è una scorciatoia ingegnosa: c'è un modo per usare il teorema del\n"
+"livello precedente per dimostrare questo teorema.\n"
+"\n"
+"Ma se non vedi la scorciatoia, puoi usare un approccio diretto.\n"
+"Se ce l'hai fatta con il precedente, ce la farai anche con questo!"
+
+#. §0: `∀`
+#. §1: `∃`
+#: Game/Levels/FamCombo/L03commonelt.lean:13
+msgid "This level is an exercise in handling sequences of quantifiers that alternate between\n"
+"§0 and §1.  A good way to start is to decide which assumption to use first."
+msgstr "Questo livello è un esercizio sulla gestione di sequenze di quantificatori che alternano\n"
+"§0 e §1. Un buon modo per cominciare è decidere quale ipotesi usare per prima."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A ∩ B`
+#. §3: `A`
+#. §4: `B`
+#. §5: `A`
+#. §6: `B`
+#. §7: `{A, B}`
+#. §8: `t`
+#. §9: `A`
+#. §10: `B`
+#. §11: `mem_pair t A B`
+#. §12: `t ∈ {A, B} ↔ t = A ∨ t = B`
+#: Game/Levels/FamInter/L03interpair.lean:13
+msgid "This level shows that family intersections are a generalization of the intersections\n"
+"we studied in Intersection World.  You'll prove that if §0 and §1 are sets, then\n"
+"§2 is equal to the intersection of the family of sets that contains just §3 and\n"
+"§4 and nothing else.\n"
+"\n"
+"We'll need notation for the family of sets consisting of just §5 and §6; we'll denote\n"
+"this family by §7.  And, as usual, we'll need a theorem stating the definition of\n"
+"this notation.  For any §8, §9, and §10, §11 is a proof of the\n"
+"statement §12."
+msgstr "Questo livello mostra che le intersezioni di famiglie sono una generalizzazione delle intersezioni\n"
+"che abbiamo studiato nel Mondo Intersezione. Dimostrerai che se §0 e §1 sono insiemi, allora\n"
+"§2 è uguale all'intersezione della famiglia di insiemi che contiene solo §3 e\n"
+"§4 e nient'altro.\n"
+"\n"
+"Ci servirà una notazione per la famiglia di insiemi formata soltanto da §5 e §6; indicheremo\n"
+"questa famiglia con §7. E, come al solito, ci servirà un teorema che enuncia la definizione di\n"
+"questa notazione. Qualunque siano §8, §9 e §10, §11 è una dimostrazione\n"
+"dell'enunciato §12."
+
+#: Game/Levels/Combo/L05union_sub_inter_sub.lean:13
+msgid "This proof is a bit tricky.  But you should know how to get started."
+msgstr "Questa dimostrazione è un po' insidiosa. Ma dovresti sapere come cominciare."
+
+#: Game/Levels/Combo/L03inter_distrib_union.lean:13
+msgid "This proof is longer than previous ones, but it doesn't require any new tactics or theorems.\n"
+"Just stick with it and keep applying the ideas from previous levels!"
+msgstr "Questa dimostrazione è più lunga delle precedenti, ma non richiede nuove tattiche né nuovi teoremi.\n"
+"Non mollare e continua ad applicare le idee dei livelli precedenti!"
+
+#. §0: `«{h2}» : «{x}» ∉ B`
+#: Game/Levels/Comp/L03compsub.lean:64
+msgid "This should remind you of the first level of this world.  To get a contradiction,\n"
+"try to contradict §0."
+msgstr "Questo dovrebbe ricordarti il primo livello di questo mondo. Per ottenere una contraddizione,\n"
+"prova a contraddire §0."
+
+#. §0: `(⋃₀ F)`
+#. §1: `(⋂₀ G)ᶜ`
+#: Game/Levels/FamCombo/L07unionintcompint.lean:13
+msgid "This time we'll study the intersection of §0 and §1."
+msgstr "Questa volta studieremo l'intersezione di §0 e §1."
+
+#: Game/Levels/Combo/L04union_distrib_inter.lean:51
+msgid "To finish off Combination World, we'll do one more tricky theorem."
+msgstr "Per concludere il Mondo Combinazioni, dimostreremo ancora un teorema insidioso."
+
+#. §0: `have h4 : x ∈ B := h1 h3`
+#. §1: `∈`
+#. §2: `\\mem`
+#. §3: `\\in`
+#: Game/Levels/Subset/L03have.lean:49
+msgid "To get started on this proof, type §0\n"
+"in the text box and click \"Execute\" or hit \"Return\" or \"Enter\".\n"
+"Recall that you can enter the symbol §1 by typing §2 or §3."
+msgstr "Per cominciare questa dimostrazione, digita §0\n"
+"nella casella di testo e clicca su \"Esegui\" o premi \"Invio\".\n"
+"Ricorda che puoi inserire il simbolo §1 digitando §2 o §3."
+
+#. §0: `x`
+#. §1: `x ∈ A`
+#: Game/Levels/Subset/L06subtrans.lean:30
+msgid "To get started, you'll need to introduce first\n"
+"an object §0 and then the assumption that §1."
+msgstr "Per cominciare, dovrai introdurre prima\n"
+"un oggetto §0 e poi l'ipotesi §1."
+
+#. §0: `«{h2}»`
+#. §1: `«{t}»ᶜ ∈ {s | sᶜ ∈ F}`
+#. §2: `have «{h2}»a : «{t}»ᶜ ∈ {s | sᶜ ∈ F}`
+#. §3: `«{t}»ᶜ ∈ {s | sᶜ ∈ F}`
+#. §4: `«{h2}»a : «{t}»ᶜ ∈ {s | sᶜ ∈ F}`
+#. §5: `have`
+#: Game/Levels/FamCombo/L01compunion.lean:55
+#: Game/Levels/FamCombo/L01compunion.lean:66
+msgid "To make use of §0, you'll need to assert §1.  If you don't see\n"
+"right away how to justify this assertion, you can just write §2\n"
+"and Lean will set §3 as your immediate goal.  Once you achieve that goal,\n"
+"Lean will add §4 to your list of assumptions, and you can continue\n"
+"with the proof of your original goal.  For further details, click on §5 in the list of tactics\n"
+"on the right."
+msgstr "Per sfruttare §0, dovrai affermare §1. Se non vedi\n"
+"subito come giustificare questa affermazione, puoi scrivere semplicemente §2\n"
+"e Lean imposterà §3 come tuo goal immediato. Una volta raggiunto quel goal,\n"
+"Lean aggiungerà §4 al tuo elenco di ipotesi, e potrai continuare\n"
+"con la dimostrazione del tuo goal originale. Per ulteriori dettagli, clicca su §5 nell'elenco delle tattiche\n"
+"a destra."
+
+#. §0: `A ⊆ C`
+#: Game/Levels/Subset/L06subtrans.lean:13
+msgid "To start a proof, you should look first at the goal.\n"
+"What needs to be done to prove the goal?\n"
+"In this level, the goal is §0.  What does that\n"
+"tell you about how to proceed?"
+msgstr "Per iniziare una dimostrazione, dovresti guardare prima di tutto il goal.\n"
+"Che cosa bisogna fare per dimostrare il goal?\n"
+"In questo livello il goal è §0. Che cosa\n"
+"ti dice questo su come procedere?"
+
+#. §0: `h`
+#: Game/Levels/Inter/L02elt_inter_elt_right.lean:46
+msgid "To start on this proof, try writing out the meaning of intersection in §0."
+msgstr "Per cominciare questa dimostrazione, prova a esplicitare il significato di intersezione in §0."
+
+#. §0: `«{h3}»`
+#: Game/Levels/Union/L03cases.lean:36
+msgid "To understand the logic of this proof, it will help to write out the definition\n"
+"of union in §0."
+msgstr "Per capire la logica di questa dimostrazione, ti sarà utile esplicitare la definizione\n"
+"di unione in §0."
+
+#. §0: `P`
+#. §1: `¬P`
+#. §2: `P`
+#. §3: `¬`
+#. §4: `\\not`
+#. §5: `¬P`
+#. §6: `P`
+#. §7: `¬P`
+#. §8: `P → False`
+#. §9: `False`
+#. §10: `¬P`
+#. §11: `P`
+#. §12: `by_contra`
+#: Game/Levels/Comp/L01contra.lean:13
+msgid "To work with complements, we'll need to understand negative statements--that is, statements\n"
+"that say that something is *not* the case.\n"
+"\n"
+"If §0 is a statement, then §1 means \"it is not the case that §2\".  To enter the symbol\n"
+"§3, type §4.\n"
+"\n"
+"Lean treats §5 as meaning \"if §6 were true, then that would lead to a contradiction\".\n"
+"More formally, Lean interprets §7 as meaning §8, where §9 represents a statement\n"
+"that is false.\n"
+"\n"
+"A common method of proving a negative statement is *proof by\n"
+"contradiction*: to prove a statement of the form §10, you can assume that §11 is true\n"
+"and then show that this assumption leads to a contradiction.  The tactic to use for this\n"
+"kind of proof is §12."
+msgstr "Per lavorare con i complementi, dovremo capire gli enunciati negativi — cioè gli enunciati\n"
+"che affermano che qualcosa *non* è vero.\n"
+"\n"
+"Se §0 è un enunciato, allora §1 significa \"non è vero che §2\". Per inserire il simbolo\n"
+"§3, digita §4.\n"
+"\n"
+"Lean intende §5 nel senso di \"se §6 fosse vero, si arriverebbe a una contraddizione\".\n"
+"Più formalmente, Lean interpreta §7 come §8, dove §9 rappresenta un enunciato\n"
+"falso.\n"
+"\n"
+"Un metodo comune per dimostrare un enunciato negativo è la *dimostrazione per\n"
+"assurdo*: per dimostrare un enunciato della forma §10, puoi supporre che §11 sia vero\n"
+"e poi mostrare che questa ipotesi porta a una contraddizione. La tattica da usare per questo\n"
+"tipo di dimostrazione è §12."
+
+#. §0: `P`
+#. §1: `Q`
+#. §2: `P ∧ Q`
+#. §3: `P`
+#. §4: `Q`
+#. §5: `∧`
+#. §6: `\\and`
+#. §7: `P ∧ Q`
+#. §8: `P`
+#. §9: `Q`
+#. §10: `h : P ∧ Q`
+#. §11: `h`
+#. §12: `P ∧ Q`
+#. §13: `h.left`
+#. §14: `P`
+#. §15: `h.right`
+#. §16: `Q`
+#: Game/Levels/Inter/L01and.lean:13
+msgid "To work with intersections, we'll need to understand the word \"and\".\n"
+"\n"
+"If §0 and §1 are statements, then §2 means \"§3 and §4\".  To enter the\n"
+"symbol §5, type §6.  For the statement §7 to be true, §8 and §9 must\n"
+"both be true.  If you have §10--that is, §11 is a proof of\n"
+"the statement §12--then in Lean, §13 is a proof of §14 and §15 is\n"
+"a proof of §16.  That should be all you need to know to solve this level."
+msgstr "Per lavorare con le intersezioni, dovremo capire la parola \"e\".\n"
+"\n"
+"Se §0 e §1 sono enunciati, allora §2 significa \"§3 e §4\". Per inserire il\n"
+"simbolo §5, digita §6. Perché l'enunciato §7 sia vero, §8 e §9 devono\n"
+"essere entrambi veri. Se hai §10 — cioè §11 è una dimostrazione\n"
+"dell'enunciato §12 — allora in Lean §13 è una dimostrazione di §14 e §15 è\n"
+"una dimostrazione di §16. Dovrebbe essere tutto ciò che ti serve sapere per risolvere questo livello."
+
+#. §0: `P x`
+#. §1: `x`
+#. §2: `∃ x, P x`
+#. §3: `x`
+#. §4: `P x`
+#. §5: `∃`
+#. §6: `\\exists`
+#. §7: `∃ x, P x`
+#. §8: `x`
+#. §9: `P x`
+#. §10: `x`
+#. §11: `Exists.intro`
+#. §12: `h : P a`
+#. §13: `a`
+#. §14: `Exists.intro a h`
+#. §15: `∃ x, P x`
+#. §16: `a`
+#: Game/Levels/FamUnion/L01proveexists.lean:13
+msgid "To work with unions of families, we'll need to know how to work with existential statements.\n"
+"If §0 is a statement about an unspecified object §1, then §2 means \"there is\n"
+"at least one §3 such that §4 is true\".  The symbol §5 is called the *existential\n"
+"quantifier*, and you can enter it in Lean by typing §6.\n"
+"\n"
+"The easiest way to prove the statement §7 is to specify a value of §8, and give a\n"
+"proof of §9 for that value of §10.  The theorem that allows you to do that is called\n"
+"§11.  If you have §12, for some object §13, then §14 is a\n"
+"proof of the statement §15.  (The object §16 is sometimes called a *witness* for\n"
+"the existential statement.)  In this level, you'll try out this theorem."
+msgstr "Per lavorare con le unioni di famiglie, dovremo sapere come lavorare con gli enunciati esistenziali.\n"
+"Se §0 è un enunciato su un oggetto non specificato §1, allora §2 significa \"esiste\n"
+"almeno un §3 tale che §4 sia vero\". Il simbolo §5 si chiama *quantificatore\n"
+"esistenziale*, e in Lean puoi inserirlo digitando §6.\n"
+"\n"
+"Il modo più semplice per dimostrare l'enunciato §7 è specificare un valore di §8 e dare una\n"
+"dimostrazione di §9 per quel valore di §10. Il teorema che ti permette di farlo si chiama\n"
+"§11. Se hai §12, per un certo oggetto §13, allora §14 è una\n"
+"dimostrazione dell'enunciato §15. (L'oggetto §16 viene talvolta chiamato *testimone* dell'enunciato\n"
+"esistenziale.) In questo livello proverai a usare questo teorema."
+
+#. §0: `apply Exists.intro (A ∩ «{t}»)`
+#. §1: `use A ∩ «{t}»`
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:52
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:55
+msgid "Try §0 or §1."
+msgstr "Prova §0 oppure §1."
+
+#: Game/Levels/FamCombo/L03commonelt.lean:11
+msgid "Two families with an element in common"
+msgstr "Due famiglie con un elemento in comune"
+
+#: Game/Levels/Union.lean:14
+msgid "Union World"
+msgstr "Mondo Unione"
+
+#: Game/Levels/Combo/L04union_distrib_inter.lean:11
+msgid "Union distributes over intersection"
+msgstr "L'unione è distributiva rispetto all'intersezione"
+
+#: Game/Levels/Union/L06union_assoc.lean:11
+msgid "Union is associative"
+msgstr "L'unione è associativa"
+
+#: Game/Levels/Union/L05union_comm.lean:11
+msgid "Union is commutative"
+msgstr "L'unione è commutativa"
+
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:11
+msgid "Union of a family of intersections"
+msgstr "Unione di una famiglia di intersezioni"
+
+#: Game/Levels/FamUnion/L04unionpair.lean:11
+msgid "Union of a pair"
+msgstr "Unione di una coppia"
+
+#: Game/Levels/FamUnion/L05unionunion.lean:11
+msgid "Union of a union"
+msgstr "Unione di un'unione"
+
+#: Game/Levels/FamUnion/L03unionsubunion.lean:11
+msgid "Union of larger family is larger"
+msgstr "L'unione di una famiglia più grande è più grande"
+
+#: Game/Levels/FamUnion/L06unionsub.lean:11
+msgid "Union subset of a set"
+msgstr "Unione contenuta in un insieme"
+
+#: Game/Levels/Union/L04union_sub_swap.lean:11
+msgid "Union subset of swap"
+msgstr "Scambiare l'ordine nell'unione: un'inclusione"
+
+#. §0: `intro`
+#. §1: `«{x}» ∈ A`
+#: Game/Levels/Subset/L05subref.lean:40
+msgid "Use §0 again to introduce the assumption §1."
+msgstr "Usa di nuovo §0 per introdurre l'ipotesi §1."
+
+#. §0: `have`
+#. §1: `t`
+#. §2: `P`
+#. §3: `h`
+#. §4: `have h : P := t`
+#. §5: `h : P`
+#. §6: `have`
+#. §7: `P`
+#. §8: `P`
+#. §9: `have h : P`
+#. §10: `P`
+#. §11: `P`
+#. §12: `P`
+#. §13: `h : P`
+#. §14: `have h := t`
+#. §15: `P`
+#. §16: `t`
+#: Game/Levels/Subset/L03have.lean:22
+msgid "Use §0 to assert a statement that you can prove from your current\n"
+"assumptions.  You must give the new assertion an identifier; be sure to\n"
+"use an identifier that is different from those already in use.\n"
+"\n"
+"If some expression §1 is a proof of a statement §2, and §3 is an\n"
+"identifier that is not in use, then §4 will add §5\n"
+"to the list of assumptions.\n"
+"\n"
+"There are two variations on the §6 tactic:\n"
+"\n"
+"* Sometimes you want to assert a statement §7, but the proof of §8 is too\n"
+"difficult to be given in one line.  In that situation, you can simply write\n"
+"§9.  Of course, you must still justify the assertion of §10, so\n"
+"the proof of §11 becomes your immediate goal.\n"
+"Once the goal of proving §12 has been closed, you will be able to return to\n"
+"your original goal, with §13 added to the assumption list.\n"
+"\n"
+"* If you write §14, then Lean will try to figure out what statement\n"
+"§15 is proven by the expression §16 and, if it can figure it out, it will fill\n"
+"it in for you."
+msgstr "Usa §0 per affermare un enunciato che puoi dimostrare a partire dalle tue ipotesi\n"
+"attuali. Devi dare un identificatore alla nuova affermazione; assicurati di\n"
+"usare un identificatore diverso da quelli già in uso.\n"
+"\n"
+"Se un'espressione §1 è una dimostrazione di un enunciato §2, e §3 è un\n"
+"identificatore non ancora in uso, allora §4 aggiungerà §5\n"
+"all'elenco delle ipotesi.\n"
+"\n"
+"Ci sono due varianti della tattica §6:\n"
+"\n"
+"* A volte vuoi affermare un enunciato §7, ma la dimostrazione di §8 è troppo\n"
+"difficile per essere scritta in una sola riga. In questa situazione, puoi semplicemente scrivere\n"
+"§9. Naturalmente devi comunque giustificare l'affermazione §10, quindi\n"
+"la dimostrazione di §11 diventa il tuo goal immediato.\n"
+"Una volta chiuso il goal di dimostrare §12, potrai tornare al\n"
+"tuo goal originale, con §13 aggiunto all'elenco delle ipotesi.\n"
+"\n"
+"* Se scrivi §14, Lean cercherà di capire quale enunciato\n"
+"§15 sia dimostrato dall'espressione §16 e, se ci riesce, lo\n"
+"inserirà al posto tuo."
+
+#. §0: `exact`
+#. §1: `t`
+#. §2: `exact t`
+#: Game/Levels/Subset/L01exact.lean:32
+msgid "Use §0 to close a goal.  If some expression §1 is a proof of\n"
+"the goal, then §2 will close the goal.\n"
+"\n"
+"Think of \"exact\" as meaning \"this is exactly what is needed to prove the goal.\""
+msgstr "Usa §0 per chiudere un goal. Se un'espressione §1 è una dimostrazione del\n"
+"goal, allora §2 chiuderà il goal.\n"
+"\n"
+"Pensa a \"exact\" nel senso di \"questo è esattamente ciò che serve per dimostrare il goal\"."
+
+#. §0: `intro`
+#. §1: `intro`
+#. §2: `P → Q`
+#. §3: `intro h`
+#. §4: `h : P`
+#. §5: `Q`
+#. §6: `∀ x, P x`
+#. §7: `P x`
+#. §8: `x`
+#. §9: `intro x`
+#. §10: `x`
+#. §11: `P x`
+#. §12: `intro x h`
+#. §13: `intro x`
+#. §14: `intro h`
+#: Game/Levels/Subset/L04imp.lean:38
+msgid "Use §0 to introduce either a new assumption or a new object into your proof.\n"
+"\n"
+"There are two situations in which you can use the §1 tactic:\n"
+"\n"
+"* If you are proving a statement of the form §2, then you can use\n"
+"the tactic §3 to introduce the assumption §4 and set §5 as the goal.  Be\n"
+"sure to use an identifier that is not already in use.\n"
+"\n"
+"* If you are proving a statement of the form §6, where §7 is some statement\n"
+"about §8, then you can use the tactic §9 to introduce a new object §10 into the proof.\n"
+"Be sure to use a variable name that is not already in use.  The goal will then be §11.\n"
+"\n"
+"You can do multiple introductions in one step: for example, §12 has the same\n"
+"effect as doing §13 followed by §14."
+msgstr "Usa §0 per introdurre nella dimostrazione una nuova ipotesi o un nuovo oggetto.\n"
+"\n"
+"Ci sono due situazioni in cui puoi usare la tattica §1:\n"
+"\n"
+"* Se stai dimostrando un enunciato della forma §2, puoi usare\n"
+"la tattica §3 per introdurre l'ipotesi §4 e rendere §5 il goal. Assicurati\n"
+"di usare un identificatore che non sia già in uso.\n"
+"\n"
+"* Se stai dimostrando un enunciato della forma §6, dove §7 è un enunciato\n"
+"su §8, puoi usare la tattica §9 per introdurre nella dimostrazione un nuovo oggetto §10.\n"
+"Assicurati di usare un nome di variabile che non sia già in uso. Il goal diventerà allora §11.\n"
+"\n"
+"Puoi fare più introduzioni in un solo passo: per esempio, §12 ha lo stesso\n"
+"effetto di §13 seguito da §14."
+
+#. §0: `h1`
+#: Game/Levels/Combo/L05union_sub_inter_sub.lean:30
+msgid "Use §0."
+msgstr "Usa §0."
+
+#. §0: `inter_subset_swap`
+#. §1: `A`
+#. §2: `B`
+#. §3: `inter_subset_swap A B`
+#. §4: `A ∩ B ⊆ B ∩ A`
+#: Game/Levels/Inter/L06inter_sub_swap.lean:38
+msgid "We have given this theorem the name §0.  Thus, from now on, for\n"
+"any sets §1 and §2, §3 is a proof of §4."
+msgstr "Abbiamo dato a questo teorema il nome §0. Quindi, d'ora in poi, per\n"
+"tutti gli insiemi §1 e §2, §3 è una dimostrazione di §4."
+
+#: Game/Levels/Inter/L07inter_comm.lean:33
+msgid "We'll prove one more property of intersections in the next level."
+msgstr "Nel prossimo livello dimostreremo un'altra proprietà delle intersezioni."
+
+#. §0: `U`
+#. §1: `x`
+#. §2: `U`
+#. §3: `x : U`
+#. §4: `A`
+#. §5: `U`
+#. §6: `A : Set U`
+#. §7: `x`
+#. §8: `U`
+#. §9: `A`
+#. §10: `Set U`
+#. §11: `x`
+#. §12: `A`
+#. §13: `x ∈ A`
+#. §14: `∈`
+#. §15: `\\mem`
+#. §16: `\\in`
+#: Game/Levels/Subset.lean:20
+msgid "Welcome to Subset World! In this world you will learn about sets and\n"
+"subsets, and you will also learn the basics of proving theorems in Lean.\n"
+"\n"
+"The elements of the sets in this world will come from a universe called §0.\n"
+"To specify that an\n"
+"object §1 belongs to the universe §2, we write §3.  To specify\n"
+"that §4 is a set of objects from §5, we write §6.  (The terminology used\n"
+"in Lean is that §7 has *type* §8 and §9 has *type* §10.)  To\n"
+"say that §11 is an element of §12, we write §13.  (You can enter\n"
+"the symbol §14 by typing §15 or §16, followed by a space.)\n"
+"\n"
+"You will prove theorems in this game by using tools called *tactics*.\n"
+"The aim is to prove the theorem by applying tactics\n"
+"in the right order.\n"
+"\n"
+"Let's learn some basic tactics. Click on \"Start\" below\n"
+"to get started."
+msgstr "Ti diamo il benvenuto nel Mondo Sottoinsiemi! In questo mondo conoscerai gli insiemi e\n"
+"i sottoinsiemi, e imparerai anche le basi della dimostrazione di teoremi in Lean.\n"
+"\n"
+"Gli elementi degli insiemi di questo mondo proverranno da un universo chiamato §0.\n"
+"Per specificare che un\n"
+"oggetto §1 appartiene all'universo §2, scriviamo §3. Per specificare\n"
+"che §4 è un insieme di oggetti di §5, scriviamo §6. (Nella terminologia\n"
+"di Lean, §7 ha *tipo* §8 e §9 ha *tipo* §10.) Per\n"
+"dire che §11 è un elemento di §12, scriviamo §13. (Puoi inserire\n"
+"il simbolo §14 digitando §15 o §16, seguito da uno spazio.)\n"
+"\n"
+"In questo gioco dimostrerai i teoremi usando degli strumenti chiamati *tattiche*.\n"
+"Lo scopo è dimostrare il teorema applicando le tattiche\n"
+"nell'ordine giusto.\n"
+"\n"
+"Impariamo qualche tattica di base. Clicca su \"Via\" qui sotto\n"
+"per cominciare."
+
+#: Game/Levels/Inter/L08inter_assoc.lean:71
+msgid "Well done!  You're ready to move on to Union World."
+msgstr "Ottimo lavoro! Ora puoi passare al Mondo Unione."
+
+#: Game/Levels/FamCombo/L06unionintunion.lean:13
+msgid "What happens if the subset statement in the last level is reversed?"
+msgstr "Che cosa succede se l'enunciato di inclusione del livello precedente viene invertito?"
+
+#. §0: `⋃₀ F`
+#. §1: `(⋃₀ G)ᶜ`
+#. §2: `F`
+#. §3: `G`
+#: Game/Levels/FamCombo/L05unionintcompunion.lean:13
+msgid "What happens if you intersect §0 with §1, for two families §2 and §3?"
+msgstr "Che cosa succede se intersechi §0 con §1, per due famiglie §2 e §3?"
+
+#. §0: `«{h1}»`
+#: Game/Levels/FamCombo/L01compunion.lean:53
+#: Game/Levels/FamCombo/L01compunion.lean:64
+msgid "What set can you apply §0 to?"
+msgstr "A quale insieme puoi applicare §0?"
+
+#: Game/Levels/FamCombo/L02compinter.lean:28
+#: Game/Levels/FamCombo/L02compinter.lean:36
+msgid "What statement would you like to contradict to complete the proof?"
+msgstr "Quale enunciato vorresti contraddire per completare la dimostrazione?"
+
+#: Game/Levels/Combo/L03inter_distrib_union.lean:61
+msgid "Whew!"
+msgstr "Uff, che fatica!"
+
+#: Game/Levels/Inter/L05subint.lean:21
+msgid "Writing out the definition of intersection in the goal will help."
+msgstr "Esplicitare la definizione di intersezione nel goal ti aiuterà."
+
+#: Game/Levels/Union/L02subunion.lean:43
+msgid "Writing out the definition of union in the goal should help you see how to proceed."
+msgstr "Esplicitare la definizione di unione nel goal dovrebbe aiutarti a capire come procedere."
+
+#: Game/Levels/Inter/L04proveand.lean:29
+msgid "Writing out the meaning of intersection in the goal will help you see what to do to\n"
+"complete this level."
+msgstr "Esplicitare il significato di intersezione nel goal ti aiuterà a capire che cosa fare per\n"
+"completare questo livello."
+
+#: Game/Levels/FamInter/L06eltwiseunion.lean:33
+msgid "Writing out the meaning of the goal will make the proof easier to understand."
+msgstr "Esplicitare il significato del goal renderà la dimostrazione più facile da capire."
+
+#. §0: `«{h2}»`
+#. §1: `«{h4}»`
+#: Game/Levels/FamInter/L02intersubinter.lean:42
+msgid "You can now combine §0 and §1 to reach the goal in one step."
+msgstr "Ora puoi combinare §0 e §1 per raggiungere il goal in un solo passo."
+
+#. §0: `«{ht}»`
+#. §1: `have «{ht}»l := «{ht}».left`
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:68
+msgid "You can separate out the first half of §0 with §1."
+msgstr "Puoi separare la prima metà di §0 con §1."
+
+#. §0: `by_contra`
+#. §1: `¬`
+#. §2: `by_contra`
+#. §3: `False`
+#. §4: `False`
+#. §5: `h1 : P`
+#. §6: `h2 : ¬P`
+#. §7: `P`
+#. §8: `h2 : ¬P`
+#. §9: `h2 : P → False`
+#. §10: `h2`
+#. §11: `h1`
+#. §12: `False`
+#. §13: `exact h2 h1`
+#. §14: `exact h1 h2`
+#: Game/Levels/Comp/L01contra.lean:84
+msgid "You can use the §0 tactic in any proof to assume the\n"
+"opposite of your goal.  But it is most useful when the goal\n"
+"starts with the symbol §1.  After using the §2 tactic,\n"
+"your goal will be §3.\n"
+"\n"
+"To complete a proof by contradiction, you must prove §4, which you can\n"
+"do by proving contradictory statements.  If you have assumptions §5 and\n"
+"§6, for some statement §7, then since §8 means §9,\n"
+"you can apply §10 to §11 to prove §12.  In other words,\n"
+"§13 will close the goal.  Note that §14 won't work; you must\n"
+"list the negative statement first to establish a contradiction."
+msgstr "Puoi usare la tattica §0 in qualsiasi dimostrazione per supporre il\n"
+"contrario del tuo goal. Ma è particolarmente utile quando il goal\n"
+"inizia con il simbolo §1. Dopo aver usato la tattica §2,\n"
+"il tuo goal sarà §3.\n"
+"\n"
+"Per completare una dimostrazione per assurdo, devi dimostrare §4, cosa che puoi\n"
+"fare dimostrando degli enunciati contraddittori. Se hai le ipotesi §5 e\n"
+"§6, per un certo enunciato §7, allora, poiché §8 significa §9,\n"
+"puoi applicare §10 a §11 per dimostrare §12. In altre parole,\n"
+"§13 chiuderà il goal. Nota che §14 non funziona: per ottenere una contraddizione\n"
+"devi scrivere per primo l'enunciato negativo."
+
+#. §0: `have`
+#. §1: `have`
+#: Game/Levels/Subset/L03have.lean:59
+msgid "You can use the §0 tactic to add a new statement to your list of\n"
+"assumptions, as long as you can justify it with a proof.  For further\n"
+"information, click on §1 in the list of tactics on the right."
+msgstr "Puoi usare la tattica §0 per aggiungere un nuovo enunciato al tuo elenco di\n"
+"ipotesi, purché tu possa giustificarlo con una dimostrazione. Per ulteriori\n"
+"informazioni, clicca su §1 nell'elenco delle tattiche a destra."
+
+#. §0: `apply`
+#. §1: `t`
+#. §2: `t ?`
+#. §3: `P`
+#. §4: `t`
+#. §5: `apply t`
+#. §6: `P`
+#. §7: `t`
+#. §8: `apply t`
+#: Game/Levels/Comp/L04compcomp.lean:32
+msgid "You can use the §0 tactic to work backwards from the goal.  Suppose you think that you\n"
+"will be able to use some theorem §1 to prove the goal.  In other words, you think there\n"
+"is a proof of the goal of the form §2, where the question mark needs to be replaced\n"
+"with a proof of some statement §3 to which the theorem §4 must be applied.  The tactic\n"
+"§5 will then set §6 as your goal.  If §7 must be applied to more than one proof to\n"
+"establish the goal, then §8 will set all of the needed proofs as goals."
+msgstr "Puoi usare la tattica §0 per ragionare all'indietro a partire dal goal. Supponi di pensare che\n"
+"potrai usare un teorema §1 per dimostrare il goal. In altre parole, pensi che ci sia\n"
+"una dimostrazione del goal della forma §2, dove il punto interrogativo va sostituito\n"
+"con una dimostrazione di un enunciato §3 a cui va applicato il teorema §4. La tattica\n"
+"§5 imposterà allora §6 come tuo goal. Se, per ottenere il goal, §7 va applicato a più di una dimostrazione,\n"
+"allora §8 imposterà come goal tutte le dimostrazioni necessarie."
+
+#. §0: `compl_subset_compl_of_subset «{h1}»`
+#. §1: `Aᶜᶜ ⊆ Bᶜᶜ`
+#: Game/Levels/Comp/L05compsubiff.lean:46
+msgid "You can use §0 to\n"
+"justify the assertion §1."
+msgstr "Puoi usare §0 per\n"
+"giustificare l'affermazione §1."
+
+#. §0: `rewrite [mem_setOf]`
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:58
+msgid "You can use §0 to write out the meaning of the goal."
+msgstr "Puoi usare §0 per esplicitare il significato del goal."
+
+#. §0: `«{h2}»`
+#: Game/Levels/FamInter/L06eltwiseunion.lean:49
+msgid "You haven't used §0 yet.  If you don't see how to use it,\n"
+"write out its definition."
+msgstr "Non hai ancora usato §0. Se non vedi come usarla,\n"
+"esplicitane la definizione."
+
+#. §0: `«{x}» ∈ «{t}»`
+#. §1: `«{t}» = A ∩ «{u}»`
+#. §2: `rewrite`
+#. §3: `«{x}» ∈ A ∩ «{u}»`
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:72
+msgid "You know §0 and §1.  So you can use §2\n"
+"to get §3."
+msgstr "Sai che §0 e che §1. Quindi puoi usare §2\n"
+"per ottenere §3."
+
+#. §0: `«{h1}»`
+#. §1: `have «{h1}»r := «{h1}».right`
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:43
+msgid "You may find it useful to separate out the right half of §0.\n"
+"You can do that with §1."
+msgstr "Potrebbe esserti utile separare la metà destra di §0.\n"
+"Puoi farlo con §1."
+
+#. §0: `rewrite [compl_inter]`
+#. §1: `rewrite [compl_inter]`
+#. §2: `compl_inter`
+#. §3: `compl_inter B C`
+#. §4: `(B ∩ C)ᶜ = Bᶜ ∪ Cᶜ`
+#. §5: `compl_inter Aᶜ (B ∩ C)ᶜ`
+#. §6: `(Aᶜ ∩ (B ∩ C)ᶜ)ᶜ = Aᶝᶜ ∪ (B ∩ C)ᶜᶜ`
+#. §7: `rewrite [compl_inter]`
+#. §8: `compl_inter`
+#: Game/Levels/Combo/L04union_distrib_inter.lean:36
+msgid "You might be tempted to use §0 as your next step.  But\n"
+"in this situation, §1 is ambiguous, because there are\n"
+"two ways that the theorem §2 could be applied to rewrite the goal: §3\n"
+"is a proof of §4 and §5 is a proof of\n"
+"§6, and either one of those equations could be used to\n"
+"rewrite the goal.  If you say §7, then Lean will pick one of those two\n"
+"rewriting steps, and it might not pick the one you wanted.  So you'd better say explicitly\n"
+"what you want Lean to apply the theorem §8 to."
+msgstr "Potrebbe venirti la tentazione di usare §0 come passo successivo. Ma\n"
+"in questa situazione §1 è ambiguo, perché ci sono\n"
+"due modi in cui il teorema §2 si potrebbe applicare per riscrivere il goal: §3\n"
+"è una dimostrazione di §4 e §5 è una dimostrazione di\n"
+"§6, e ciascuna di queste uguaglianze si potrebbe usare per\n"
+"riscrivere il goal. Se scrivi §7, Lean sceglierà uno di questi due\n"
+"passi di riscrittura, e potrebbe non scegliere quello che volevi. Quindi conviene dire esplicitamente\n"
+"a che cosa vuoi che Lean applichi il teorema §8."
+
+#. §0: `h1`
+#. §1: `A`
+#. §2: `A`
+#. §3: `A`
+#: Game/Levels/FamCombo/L08singleton.lean:33
+msgid "You need to apply §0 to a family of sets with two\n"
+"properties: the union of the family must be §1, and knowing that §2 belongs to the\n"
+"family must help you prove that §3 is a singleton."
+msgstr "Devi applicare §0 a una famiglia di insiemi con due\n"
+"proprietà: l'unione della famiglia deve essere §1, e sapere che §2 appartiene alla\n"
+"famiglia deve aiutarti a dimostrare che §3 è un singoletto."
+
+#. §0: `rewrite [mem_inter_iff] at h`
+#. §1: `h : x ∈ A ∩ B`
+#. §2: `h.left`
+#. §3: `x ∈ A`
+#: Game/Levels/Inter/L03inter_sub_left.lean:26
+msgid "You probably used a step like §0 in this proof.  That step is\n"
+"actually optional.  Writing out the definition of intersection probably helps *you*\n"
+"understand how to proceed with the proof, but *Lean* doesn't need to be told to\n"
+"write out the definition.  It will do that on its own.  In other words, if you\n"
+"have §1, Lean will accept §2 as a proof of §3."
+msgstr "Probabilmente in questa dimostrazione hai usato un passo come §0. In realtà quel passo\n"
+"è facoltativo. Esplicitare la definizione di intersezione probabilmente aiuta *te* a\n"
+"capire come proseguire con la dimostrazione, ma a *Lean* non serve che gli si dica di\n"
+"esplicitare la definizione: lo fa da solo. In altre parole, se\n"
+"hai §1, Lean accetterà §2 come dimostrazione di §3."
+
+#. §0: `intro`
+#. §1: `intro`
+#. §2: `intro`
+#: Game/Levels/FamInter/L02intersubinter.lean:46
+msgid "You probably used §0 several times in this proof.  Recall that two §1 steps in a row\n"
+"can be combined into one step.  Click on §2 in the list of tactics on the right for\n"
+"further details."
+msgstr "Probabilmente in questa dimostrazione hai usato §0 diverse volte. Ricorda che due passi §1 consecutivi\n"
+"si possono combinare in un solo passo. Clicca su §2 nell'elenco delle tattiche a destra per\n"
+"ulteriori dettagli."
+
+#: Game/Levels/Inter/L03inter_sub_left.lean:13
+msgid "You should be able to combine ideas from previous levels to solve this one."
+msgstr "Dovresti riuscire a combinare le idee dei livelli precedenti per risolvere questo livello."
+
+#. §0: `union_subset_swap`
+#: Game/Levels/Union/L04union_sub_swap.lean:38
+msgid "You'll be able to use the theorem §0 in the next level to prove\n"
+"that union is commutative."
+msgstr "Nel prossimo livello potrai usare il teorema §0 per dimostrare\n"
+"che l'unione è commutativa."
+
+#: Game/Levels/Combo/L05union_sub_inter_sub.lean:45
+msgid "You've finished Combination World!"
+msgstr "Hai finito il Mondo Combinazioni!"
+
+#: Game/Levels/FamInter/L06eltwiseunion.lean:63
+msgid "You've finished Family Intersection World!  As you might guess, you can also take the union of\n"
+"a family of sets.  Can you guess how to define it?  Continue on to Family Union World to see\n"
+"if your guess is right."
+msgstr "Hai finito il Mondo Intersezione di Famiglie! Come puoi immaginare, si può fare anche l'unione di\n"
+"una famiglia di insiemi. Riesci a indovinare come definirla? Prosegui nel Mondo Unione di Famiglie per vedere\n"
+"se hai indovinato."
+
+#: Game/Levels/Union/L06union_assoc.lean:68
+msgid "You've mastered reasoning about complements, intersections, and unions.  In the next world,\n"
+"we'll start mixing them up!"
+msgstr "Ormai padroneggi il ragionamento su complementi, intersezioni e unioni. Nel prossimo mondo\n"
+"cominceremo a mescolarli!"
+
+#: Game/Levels/Union/L02subunion.lean:40
+msgid "Your goal is a subset statement.\n"
+"That should tell you how to get started."
+msgstr "Il tuo goal è un enunciato di inclusione.\n"
+"Questo dovrebbe dirti come cominciare."
+
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:51
+#: Game/Levels/FamUnion/L07eltwiseinter.lean:54
+msgid "Your goal is an existential statement.  Do you see what value to use as a witness?"
+msgstr "Il tuo goal è un enunciato esistenziale. Vedi quale valore usare come testimone?"
+
+#. §0: `A`
+#. §1: `Subset.refl`
+#: Game/Levels/FamUnion/L01proveexists.lean:56
+msgid "Your goal says that there is a set that is a subset of §0.\n"
+"The theorem §1 suggests such a set."
+msgstr "Il tuo goal dice che esiste un insieme che è un sottoinsieme di §0.\n"
+"Il teorema §1 suggerisce un insieme di questo tipo."
+
+#. §0: `Aᶜᶜ ⊆ A`
+#. §1: `A ⊆ Aᶜᶜ`
+#: Game/Levels/Comp/L04compcomp.lean:75
+#: Game/Levels/Inter/L05subint.lean:34
+msgid "Your immediate goal now is to prove that §0.  Once you close that goal,\n"
+"you'll be asked to prove the second goal, §1."
+msgstr "Il tuo goal immediato ora è dimostrare che §0. Una volta chiuso questo goal,\n"
+"ti verrà chiesto di dimostrare il secondo goal, §1."
+
+#. §0: `Exists.intro A «{h}»`
+#. §1: `exact Exists.intro A «{h}»`
+#: Game/Levels/FamUnion/L01proveexists.lean:67
+msgid "§0 is a proof of the goal, so §1\n"
+"will close the goal."
+msgstr "§0 è una dimostrazione del goal, quindi §1\n"
+"chiuderà il goal."
+
+#. §0: `Or.inl h`
+#: Game/Levels/Union/L01or.lean:61
+msgid "§0 is a proof of the goal."
+msgstr "§0 è una dimostrazione del goal."
+
+#. §0: `«{h3}» h1`
+#. §1: `x ∈ B`
+#: Game/Levels/Comp/L01contra.lean:76
+msgid "§0 is a proof of §1."
+msgstr "§0 è una dimostrazione di §1."
+
+#. §0: `«{h2}» «{t}» «{h4}»`
+#: Game/Levels/FamInter/L02intersubinter.lean:43
+msgid "§0 is now a proof of the goal."
+msgstr "Ora §0 è una dimostrazione del goal."
+
+#. §0: `⋂₀ F`
+#. §1: `F`
+#. §2: `⋂₀`
+#. §3: `\\I0`
+#: Game/Levels/FamInter/L01intersub.lean:34
+msgid "§0 is the intersection of the family of sets §1.  To enter the symbol §2, type §3."
+msgstr "§0 è l'intersezione della famiglia di insiemi §1. Per inserire il simbolo §2, digita §3."
+
+#. §0: `⋃₀ F`
+#. §1: `F`
+#. §2: `⋃₀`
+#. §3: `\\U0`
+#: Game/Levels/FamUnion/L02subunion.lean:29
+msgid "§0 is the union of the family of sets §1.  To enter the symbol §2, type §3."
+msgstr "§0 è l'unione della famiglia di insiemi §1. Per inserire il simbolo §2, digita §3."
+
+#. §0: `P → Q`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `→`
+#. §4: `\\imp`
+#. §5: `P → Q`
+#. §6: `intro h`
+#. §7: `h : P`
+#. §8: `Q`
+#. §9: `h`
+#. §10: `h : P → Q`
+#. §11: `hP : P`
+#. §12: `h hP`
+#. §13: `Q`
+#: Game/Levels/Subset/L04imp.lean:22
+msgid "§0 means \"if §1 then §2\".  You can enter the symbol §3 by typing §4.\n"
+"\n"
+"### If your goal is §5\n"
+"\n"
+"The tactic §6 will introduce the new assumption §7 into the proof, and set the goal\n"
+"to be §8.  Be sure to use an identifier §9 that is not already being used to stand for\n"
+"some assumption.\n"
+"\n"
+"### If you have an assumption §10\n"
+"\n"
+"If you also have §11, then §12 is a proof of §13."
+msgstr "§0 significa \"se §1 allora §2\". Puoi inserire il simbolo §3 digitando §4.\n"
+"\n"
+"### Se il tuo goal è §5\n"
+"\n"
+"La tattica §6 introdurrà nella dimostrazione la nuova ipotesi §7, e il goal\n"
+"diventerà §8. Assicurati di usare un identificatore §9 che non sia già usato per indicare\n"
+"un'altra ipotesi.\n"
+"\n"
+"### Se hai un'ipotesi §10\n"
+"\n"
+"Se hai anche §11, allora §12 è una dimostrazione di §13."
+
+#. §0: `¬P`
+#. §1: `P`
+#. §2: `¬`
+#. §3: `\\not`
+#. §4: `¬P`
+#. §5: `push Not`
+#. §6: `by_contra h`
+#. §7: `h : P`
+#. §8: `False`
+#. §9: `h : ¬P`
+#. §10: `push Not at h`
+#. §11: `¬P`
+#. §12: `P → False`
+#. §13: `hP : P`
+#. §14: `h hP`
+#. §15: `False`
+#. §16: `False`
+#. §17: `exact h hP`
+#: Game/Levels/Comp/L01contra.lean:46
+msgid "§0 means \"it is not the case that §1\".  To enter the symbol §2,\n"
+"type §3.\n"
+"\n"
+"### If your goal is §4\n"
+"\n"
+"You may be able to use the §5 tactic to reexpress the goal as an equivalent\n"
+"positive statement.  If not, then a good strategy is to use proof by contradiction.  The\n"
+"tactic §6 will introduce the assumption §7, and set the goal to be §8.\n"
+"\n"
+"### If you have an assumption §9\n"
+"\n"
+"You may be able to use the tactic §10 to reexpress this assumption as an equivalent\n"
+"positive statement.  Lean treats §11 as meaning §12, so if you also have §13,\n"
+"then §14 will be a proof of §15.  That means that if you are doing a proof by\n"
+"contradiction, so your goal is §16, then §17 will close the goal."
+msgstr "§0 significa \"non è vero che §1\". Per inserire il simbolo §2,\n"
+"digita §3.\n"
+"\n"
+"### Se il tuo goal è §4\n"
+"\n"
+"Potresti riuscire a usare la tattica §5 per riformulare il goal come un enunciato\n"
+"equivalente senza negazione esterna. Altrimenti, una buona strategia è la dimostrazione per assurdo. La\n"
+"tattica §6 introdurrà l'ipotesi §7, e il goal diventerà §8.\n"
+"\n"
+"### Se hai un'ipotesi §9\n"
+"\n"
+"Potresti riuscire a usare la tattica §10 per riformulare questa ipotesi come un enunciato\n"
+"equivalente senza negazione esterna. Lean interpreta §11 come §12, quindi se hai anche §13,\n"
+"allora §14 sarà una dimostrazione di §15. Ciò significa che, se stai facendo una dimostrazione per\n"
+"assurdo e quindi il tuo goal è §16, allora §17 chiuderà il goal."
+
+#. §0: `P ∧ Q`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `∧`
+#. §4: `\\and`
+#. §5: `P ∧ Q`
+#. §6: `hP : P`
+#. §7: `hQ : Q`
+#. §8: `And.intro hP hQ`
+#. §9: `P ∧ Q`
+#. §10: `exact And.intro hP hQ`
+#. §11: `P`
+#. §12: `Q`
+#. §13: `apply And.intro`
+#. §14: `P`
+#. §15: `Q`
+#. §16: `constructor`
+#. §17: `apply And.intro`
+#. §18: `h : P ∧ Q`
+#. §19: `h.left`
+#. §20: `P`
+#. §21: `h.right`
+#. §22: `Q`
+#: Game/Levels/Inter/L01and.lean:24
+msgid "§0 means \"§1 and §2\".  To enter the symbol §3, type §4.\n"
+"\n"
+"### If your goal is §5\n"
+"\n"
+"If you have §6 and §7, then §8 is a proof of §9,\n"
+"so §10 will close the goal.\n"
+"If you don't yet have proofs of §11 and §12, then §13 will set §14 and §15\n"
+"as separate goals.  In this situation, the tactic §16 has the same effect as\n"
+"§17.\n"
+"\n"
+"### If you have an assumption §18\n"
+"\n"
+"Lean will recognize §19 as a proof of §20 and §21 as a proof of §22."
+msgstr "§0 significa \"§1 e §2\". Per inserire il simbolo §3, digita §4.\n"
+"\n"
+"### Se il tuo goal è §5\n"
+"\n"
+"Se hai §6 e §7, allora §8 è una dimostrazione di §9,\n"
+"quindi §10 chiuderà il goal.\n"
+"Se non hai ancora le dimostrazioni di §11 e §12, allora §13 imposterà §14 e §15\n"
+"come goal separati. In questa situazione, la tattica §16 ha lo stesso effetto di\n"
+"§17.\n"
+"\n"
+"### Se hai un'ipotesi §18\n"
+"\n"
+"Lean riconoscerà §19 come una dimostrazione di §20 e §21 come una dimostrazione di §22."
+
+#. §0: `P ↔ Q`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `↔`
+#. §4: `\\iff`
+#. §5: `P ↔ Q`
+#. §6: `P`
+#. §7: `Q`
+#. §8: `rfl`
+#. §9: `h1 : P → Q`
+#. §10: `h2 : Q → P`
+#. §11: `Iff.intro h1 h2`
+#. §12: `P ↔ Q`
+#. §13: `exact Iff.intro h1 h2`
+#. §14: `P → Q`
+#. §15: `Q → P`
+#. §16: `apply Iff.intro`
+#. §17: `P → Q`
+#. §18: `Q → P`
+#. §19: `constructor`
+#. §20: `apply Iff.intro`
+#. §21: `h : P ↔ Q`
+#. §22: `h.mp`
+#. §23: `P → Q`
+#. §24: `h.mpr`
+#. §25: `Q → P`
+#. §26: `h`
+#. §27: `rewrite`
+#: Game/Levels/Comp/L02compdef.lean:43
+msgid "§0 means \"§1 if and only if §2\".  You can enter the symbol §3 by typing §4.\n"
+"\n"
+"### If your goal is §5\n"
+"\n"
+"If §6 and §7 are definitionally equivalent, then §8 will close the goal.\n"
+"If you have §9 and §10, then §11 is a proof of §12,\n"
+"so §13 will close the goal.\n"
+"If you don't yet have proofs of §14 and §15, then §16 will set §17\n"
+"and §18 as your goals.  In this situation, the tactic §19 has the same effect as\n"
+"§20.\n"
+"\n"
+"### If you have an assumption §21\n"
+"\n"
+"Lean will recognize §22 as a proof of §23 and §24 as a proof of §25.  You may\n"
+"also find it helpful to use §26 in the §27 tactic."
+msgstr "§0 significa \"§1 se e solo se §2\". Puoi inserire il simbolo §3 digitando §4.\n"
+"\n"
+"### Se il tuo goal è §5\n"
+"\n"
+"Se §6 e §7 sono equivalenti per definizione, allora §8 chiuderà il goal.\n"
+"Se hai §9 e §10, allora §11 è una dimostrazione di §12,\n"
+"quindi §13 chiuderà il goal.\n"
+"Se non hai ancora le dimostrazioni di §14 e §15, allora §16 imposterà come goal §17\n"
+"e §18. In questa situazione, la tattica §19 ha lo stesso effetto di\n"
+"§20.\n"
+"\n"
+"### Se hai un'ipotesi §21\n"
+"\n"
+"Lean riconoscerà §22 come una dimostrazione di §23 e §24 come una dimostrazione di §25. Potrebbe\n"
+"esserti utile anche usare §26 nella tattica §27."
+
+#. §0: `P ∨ Q`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `∨`
+#. §4: `\\or`
+#. §5: `P ∨ Q`
+#. §6: `hP : P`
+#. §7: `Or.inl hP`
+#. §8: `P ∨ Q`
+#. §9: `exact Or.inl hP`
+#. §10: `hQ : Q`
+#. §11: `Or.inr hQ`
+#. §12: `P ∨ Q`
+#. §13: `P`
+#. §14: `Q`
+#. §15: `apply Or.inl`
+#. §16: `P`
+#. §17: `apply Or.inr`
+#. §18: `Q`
+#. §19: `left`
+#. §20: `apply Or.inl`
+#. §21: `right`
+#. §22: `apply Or.inr`
+#. §23: `h : P ∨ Q`
+#. §24: `rcases h with hP | hQ`
+#. §25: `h`
+#. §26: `hP : P `
+#. §27: `hQ : Q`
+#: Game/Levels/Union/L01or.lean:24
+msgid "§0 means \"§1 or §2 or both\".  To enter the symbol §3, type §4.\n"
+"\n"
+"### If your goal is §5\n"
+"\n"
+"If you have §6, then §7 is a proof of §8, so §9\n"
+"will close the goal.  Similarly, if you have §10, then §11 is a proof\n"
+"of §12.  If you don't have a proof of either §13 or §14, but you think you know\n"
+"which one is true, then you can use §15 to set the goal to be §16, or\n"
+"§17 to set the goal to be §18.  Alternatively, the tactic §19 will have\n"
+"the same effect as §20, and §21 will have the same effect as\n"
+"§22.\n"
+"\n"
+"### If you have an assumption §23\n"
+"\n"
+"A good strategy would be to use proof by cases.  The tactic §24\n"
+"will break the proof into two cases.  In case 1, the assumption §25 is replaced by\n"
+"§26, and in case 2 it is replaced by §27.  In both cases, you must prove\n"
+"the goal."
+msgstr "§0 significa \"§1 o §2 o entrambi\". Per inserire il simbolo §3, digita §4.\n"
+"\n"
+"### Se il tuo goal è §5\n"
+"\n"
+"Se hai §6, allora §7 è una dimostrazione di §8, quindi §9\n"
+"chiuderà il goal. Allo stesso modo, se hai §10, allora §11 è una dimostrazione\n"
+"di §12. Se non hai una dimostrazione né di §13 né di §14, ma pensi di sapere\n"
+"quale dei due è vero, puoi usare §15 perché il goal diventi §16, oppure\n"
+"§17 perché il goal diventi §18. In alternativa, la tattica §19 avrà\n"
+"lo stesso effetto di §20, e §21 avrà lo stesso effetto di\n"
+"§22.\n"
+"\n"
+"### Se hai un'ipotesi §23\n"
+"\n"
+"Una buona strategia è la dimostrazione per casi. La tattica §24\n"
+"suddividerà la dimostrazione in due casi. Nel caso 1, l'ipotesi §25 viene sostituita da\n"
+"§26, e nel caso 2 viene sostituita da §27. In entrambi i casi devi dimostrare\n"
+"il goal."
+
+#. §0: `A ⊆ B`
+#. §1: `A`
+#. §2: `B`
+#. §3: `⊆`
+#. §4: `\\sub`
+#: Game/Levels/Subset/L02subhyp.lean:30
+msgid "§0 means that §1 is a subset of §2.  To enter the symbol §3,\n"
+"type §4."
+msgstr "§0 significa che §1 è un sottoinsieme di §2. Per inserire il simbolo §3,\n"
+"digita §4."
+
+#. §0: `x ∈ A`
+#. §1: `x`
+#. §2: `A`
+#. §3: `∈`
+#. §4: `\\mem`
+#. §5: `\\in`
+#. §6: `x ∉ A`
+#. §7: `x`
+#. §8: `A`
+#. §9: `∉`
+#. §10: `\\notin`
+#. §11: `\\inn`
+#: Game/Levels/Subset/L01exact.lean:40
+msgid "§0 means that §1 is an element of §2.  To enter the symbol §3, type\n"
+"§4 or §5.  §6 means that §7 is not an element of §8.  To enter the\n"
+"symbol §9, type §10 or §11."
+msgstr "§0 significa che §1 è un elemento di §2. Per inserire il simbolo §3, digita\n"
+"§4 o §5. §6 significa che §7 non è un elemento di §8. Per inserire il\n"
+"simbolo §9, digita §10 o §11."
+
+#. §0: `rewrite [compl_compl A] at «{h2}»`
+#. §1: `Aᶜᶜ`
+#. §2: `A`
+#. §3: `rewrite [compl_compl B] at «{h2}»`
+#. §4: `Bᶜᶜ`
+#. §5: `B`
+#. §6: `rewrite [compl_compl A, compl_compl B] at «{h2}»`
+#: Game/Levels/Comp/L05compsubiff.lean:55
+msgid "§0 will change §1 to\n"
+"§2, and §3 will change §4 to §5.  In fact, you can do both\n"
+"rewrites in one step:  §6."
+msgstr "§0 cambierà §1 in\n"
+"§2, e §3 cambierà §4 in §5. In realtà puoi fare entrambe\n"
+"le riscritture in un solo passo: §6."
+
+#. §0: `exact And.intro h1 h2`
+#: Game/Levels/Inter/L04proveand.lean:33
+msgid "§0 will close the goal."
+msgstr "§0 chiuderà il goal."
+
+#. §0: `compl_subset_compl_of_subset «{h1}»`
+#: Game/Levels/Comp/L05compsubiff.lean:40
+msgid "§0 will prove the goal."
+msgstr "§0 dimostrerà il goal."

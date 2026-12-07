@@ -1,0 +1,357 @@
+{
+ "comment": "The parts of the APK for its About page (credits/make_credits.py): each with a link, its license and its authors as the project names them. Versions of Lake packages, the engine's sources, lean4game, doc-gen4 and MathJax come from nix/sources.json and the content; those of the Android libraries are the ones android/app/build.gradle.kts resolves. \"lake\", \"npm\" and \"font\" tie an entry to a Lake package of the content, an npm package of the client and a font license of lean4game's client. The games are credited in content/games.json, the client's npm packages from their package.json. \"buildOnly\": Lake packages that build the content or the documentation but are not in the APK (their license texts are in the notices, as their sources are in the source archive).",
+ "groups": [
+  "app",
+  "games",
+  "lean",
+  "gameEngine",
+  "docs",
+  "console",
+  "fonts",
+  "engine",
+  "android",
+  "npm"
+ ],
+ "buildOnly": [
+  "Cli",
+  "checkdecls",
+  "leansqlite",
+  "UnicodeBasic",
+  "BibtexQuery",
+  "MD4Lean"
+ ],
+ "components": [
+  {
+   "id": "app",
+   "group": "app",
+   "name": "Lean Offline",
+   "url": "https://github.com/starius/leanapp",
+   "license": "MIT",
+   "authors": "Boris Nagaev"
+  },
+  {
+   "id": "lean",
+   "group": "lean",
+   "name": "Lean 4",
+   "url": "https://github.com/leanprover/lean4",
+   "license": "Apache-2.0",
+   "authors": "Microsoft Corporation, Lean FRO and the Lean contributors"
+  },
+  {
+   "id": "mathlib",
+   "group": "lean",
+   "name": "Mathlib",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "license": "Apache-2.0",
+   "authors": "the Mathlib community",
+   "lake": "mathlib"
+  },
+  {
+   "id": "batteries",
+   "group": "lean",
+   "name": "Batteries",
+   "url": "https://github.com/leanprover-community/batteries",
+   "license": "Apache-2.0",
+   "authors": "the Batteries contributors",
+   "lake": "batteries"
+  },
+  {
+   "id": "aesop",
+   "group": "lean",
+   "name": "Aesop",
+   "url": "https://github.com/leanprover-community/aesop",
+   "license": "Apache-2.0",
+   "authors": "Jannis Limperg and the Aesop contributors",
+   "lake": "aesop"
+  },
+  {
+   "id": "qq",
+   "group": "lean",
+   "name": "Qq",
+   "url": "https://github.com/leanprover-community/quote4",
+   "license": "Apache-2.0",
+   "authors": "Gabriel Ebner and the quote4 contributors",
+   "lake": "Qq"
+  },
+  {
+   "id": "proofwidgets",
+   "group": "lean",
+   "name": "ProofWidgets",
+   "url": "https://github.com/leanprover-community/ProofWidgets4",
+   "license": "Apache-2.0",
+   "authors": "Wojciech Nawrocki, E.W. Ayers and Tomáš Skřivan",
+   "lake": "proofwidgets"
+  },
+  {
+   "id": "plausible",
+   "group": "lean",
+   "name": "Plausible",
+   "url": "https://github.com/leanprover-community/plausible",
+   "license": "Apache-2.0",
+   "authors": "Henrik Böving, Simon Hudon and the Plausible contributors",
+   "lake": "plausible"
+  },
+  {
+   "id": "leansearchclient",
+   "group": "lean",
+   "name": "LeanSearchClient",
+   "url": "https://github.com/leanprover-community/LeanSearchClient",
+   "license": "Apache-2.0",
+   "authors": "Siddhartha Gadgil",
+   "lake": "LeanSearchClient"
+  },
+  {
+   "id": "importgraph",
+   "group": "lean",
+   "name": "import-graph",
+   "url": "https://github.com/leanprover-community/import-graph",
+   "license": "Apache-2.0",
+   "authors": "Kim Morrison, Eric Wieser, Jon Eugster and the Mathlib contributors",
+   "lake": "importGraph"
+  },
+  {
+   "id": "i18n",
+   "group": "lean",
+   "name": "lean-i18n",
+   "url": "https://github.com/hhu-adam/lean-i18n",
+   "license": "Apache-2.0",
+   "authors": "Jon Eugster",
+   "lake": "i18n"
+  },
+  {
+   "id": "cslib",
+   "group": "lean",
+   "name": "CSLib",
+   "url": "https://github.com/leanprover/cslib",
+   "license": "Apache-2.0",
+   "authors": "the CSLib contributors",
+   "lake": "cslib"
+  },
+  {
+   "id": "lean4game",
+   "group": "gameEngine",
+   "name": "lean4game (the web client)",
+   "url": "https://github.com/leanprover-community/lean4game",
+   "license": "GPL-3.0",
+   "authors": "Alexander Bentkamp, Jon Eugster, Marcus Zibrowius; ADAM, Heinrich Heine University Düsseldorf"
+  },
+  {
+   "id": "gameserver",
+   "group": "gameEngine",
+   "name": "GameServer (lean4game's Lean package)",
+   "url": "https://github.com/leanprover-community/lean4game",
+   "license": "GPL-3.0",
+   "authors": "Alexander Bentkamp, Jon Eugster, Marcus Zibrowius",
+   "lake": "GameServer"
+  },
+  {
+   "id": "robo-images",
+   "group": "gameEngine",
+   "name": "Robo's illustrations (in the web client)",
+   "url": "https://github.com/hhu-adam/Robo-Images",
+   "license": "CC-BY-4.0",
+   "authors": "Dušan Pavlić (artist); Marcus Zibrowius, HHU Düsseldorf",
+   "noText": "CC BY 4.0 asks for attribution and a link to the license (https://creativecommons.org/licenses/by/4.0/), not its text"
+  },
+  {
+   "id": "doc-gen4",
+   "group": "docs",
+   "name": "doc-gen4",
+   "url": "https://github.com/leanprover/doc-gen4",
+   "license": "Apache-2.0",
+   "authors": "Henrik Böving and the doc-gen4 contributors"
+  },
+  {
+   "id": "mathjax",
+   "group": "docs",
+   "name": "MathJax",
+   "url": "https://www.mathjax.org",
+   "license": "Apache-2.0",
+   "authors": "the MathJax Consortium"
+  },
+  {
+   "id": "unicode-input",
+   "group": "console",
+   "name": "@leanprover/unicode-input (from vscode-lean4)",
+   "url": "https://github.com/leanprover/vscode-lean4",
+   "license": "Apache-2.0",
+   "authors": "the vscode-lean4 contributors",
+   "npm": "@leanprover/unicode-input"
+  },
+  {
+   "id": "juliamono",
+   "group": "fonts",
+   "name": "JuliaMono",
+   "url": "https://github.com/cormullion/juliamono",
+   "license": "OFL-1.1",
+   "authors": "cormullion",
+   "font": "JuliaMono"
+  },
+  {
+   "id": "noto-emoji",
+   "group": "fonts",
+   "name": "Noto Color Emoji (a subset)",
+   "url": "https://github.com/googlefonts/noto-emoji",
+   "license": "OFL-1.1",
+   "authors": "Google Inc.",
+   "font": "NotoColorEmoji"
+  },
+  {
+   "id": "roboto-slab",
+   "group": "fonts",
+   "name": "Roboto Slab",
+   "url": "https://github.com/googlefonts/robotoslab",
+   "license": "Apache-2.0",
+   "authors": "Christian Robertson; Google Inc.",
+   "font": "RobotoSlab"
+  },
+  {
+   "id": "libuv",
+   "group": "engine",
+   "name": "libuv",
+   "url": "https://github.com/libuv/libuv",
+   "license": "MIT",
+   "authors": "the libuv contributors; Joyent, Inc. and other Node contributors"
+  },
+  {
+   "id": "openssl",
+   "group": "engine",
+   "name": "OpenSSL",
+   "url": "https://www.openssl.org",
+   "license": "Apache-2.0",
+   "authors": "The OpenSSL Project Authors"
+  },
+  {
+   "id": "cadical",
+   "group": "engine",
+   "name": "CaDiCaL",
+   "url": "https://github.com/arminbiere/cadical",
+   "license": "MIT",
+   "authors": "Armin Biere, Mathias Fleury, Nils Froleyks, Katalin Fazekas, Florian Pollitt, Tobias Faller"
+  },
+  {
+   "id": "mimalloc",
+   "group": "engine",
+   "name": "mimalloc",
+   "url": "https://github.com/microsoft/mimalloc",
+   "license": "MIT",
+   "authors": "Microsoft Corporation, Daan Leijen"
+  },
+  {
+   "id": "gmp",
+   "group": "engine",
+   "name": "GMP",
+   "url": "https://gmplib.org",
+   "license": "LGPL-3.0-or-later",
+   "authors": "Torbjörn Granlund and the GMP authors; Free Software Foundation, Inc."
+  },
+  {
+   "id": "libcxx",
+   "group": "engine",
+   "name": "LLVM libc++ (from the Android NDK)",
+   "url": "https://libcxx.llvm.org",
+   "license": "Apache-2.0 WITH LLVM-exception",
+   "authors": "the LLVM Project contributors",
+   "version": "NDK r29"
+  },
+  {
+   "id": "zstd-jni",
+   "group": "android",
+   "name": "zstd-jni",
+   "url": "https://github.com/luben/zstd-jni",
+   "license": "BSD-2-Clause",
+   "authors": "Luben Karavelov",
+   "version": "1.5.7-6"
+  },
+  {
+   "id": "zstd",
+   "group": "android",
+   "name": "Zstandard (in zstd-jni)",
+   "url": "https://github.com/facebook/zstd",
+   "license": "BSD-3-Clause",
+   "authors": "Meta Platforms, Inc. and affiliates",
+   "version": "1.5.7"
+  },
+  {
+   "id": "androidx-webkit",
+   "group": "android",
+   "name": "AndroidX WebKit",
+   "url": "https://developer.android.com/jetpack/androidx/releases/webkit",
+   "license": "Apache-2.0",
+   "authors": "The Android Open Source Project",
+   "version": "1.14.0"
+  },
+  {
+   "id": "androidx-core",
+   "group": "android",
+   "name": "AndroidX Core",
+   "url": "https://developer.android.com/jetpack/androidx/releases/core",
+   "license": "Apache-2.0",
+   "authors": "The Android Open Source Project",
+   "version": "1.1.0"
+  },
+  {
+   "id": "androidx-annotation",
+   "group": "android",
+   "name": "AndroidX Annotation",
+   "url": "https://developer.android.com/jetpack/androidx/releases/annotation",
+   "license": "Apache-2.0",
+   "authors": "The Android Open Source Project",
+   "version": "1.8.1, annotation-experimental 1.4.1"
+  },
+  {
+   "id": "androidx-lifecycle",
+   "group": "android",
+   "name": "AndroidX Lifecycle",
+   "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle",
+   "license": "Apache-2.0",
+   "authors": "The Android Open Source Project",
+   "version": "2.0.0"
+  },
+  {
+   "id": "androidx-versionedparcelable",
+   "group": "android",
+   "name": "AndroidX VersionedParcelable",
+   "url": "https://developer.android.com/jetpack/androidx/releases/versionedparcelable",
+   "license": "Apache-2.0",
+   "authors": "The Android Open Source Project",
+   "version": "1.1.0"
+  },
+  {
+   "id": "androidx-collection",
+   "group": "android",
+   "name": "AndroidX Collection",
+   "url": "https://developer.android.com/jetpack/androidx/releases/collection",
+   "license": "Apache-2.0",
+   "authors": "The Android Open Source Project",
+   "version": "1.0.0"
+  },
+  {
+   "id": "androidx-arch-core",
+   "group": "android",
+   "name": "AndroidX Arch Core",
+   "url": "https://developer.android.com/jetpack/androidx/releases/arch-core",
+   "license": "Apache-2.0",
+   "authors": "The Android Open Source Project",
+   "version": "2.0.0"
+  },
+  {
+   "id": "kotlin-stdlib",
+   "group": "android",
+   "name": "Kotlin standard library",
+   "url": "https://kotlinlang.org",
+   "license": "Apache-2.0",
+   "authors": "JetBrains s.r.o. and the Kotlin contributors",
+   "version": "2.2.21"
+  },
+  {
+   "id": "jetbrains-annotations",
+   "group": "android",
+   "name": "JetBrains Java Annotations",
+   "url": "https://github.com/JetBrains/java-annotations",
+   "license": "Apache-2.0",
+   "authors": "JetBrains",
+   "version": "13.0"
+  }
+ ]
+}

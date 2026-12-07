@@ -33,6 +33,8 @@ data class GameEntry(
     val bundles: List<String>,
     /** its group in the list of games (content/games.json's catalog), if any */
     val group: String? = null,
+    /** who made it, its license and translators (content/games.json's credits), if known */
+    val credits: JSONObject? = null,
 )
 
 class NotEnoughStorage(val needed: Long, val available: Long) :
@@ -98,6 +100,7 @@ class ContentStore private constructor(private val context: Context) {
                 options = g.optJSONObject("options") ?: JSONObject(),
                 bundles = strings(g.getJSONArray("bundles")),
                 group = g.optString("group").ifEmpty { null },
+                credits = g.optJSONObject("credits"),
             )
         }
     }

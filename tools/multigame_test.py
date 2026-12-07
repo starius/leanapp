@@ -28,9 +28,11 @@
                                  page renders in every language; files match records
   multigame_test.py world-map    clear data; every installed game's world map: worlds, paths,
                                  top-down layout, spacing; level 1 opened by clicking the map
-  multigame_test.py catalog [GAMES_JSON]  clear data; the list of games: a heading before each
-                                 group's first game (English, German), the games in the order of
-                                 GAMES_JSON's catalog (content/games.json) if given
+  multigame_test.py catalog [GAMES_JSON]  clear data; the list of games: each group a panel of
+                                 its own colour with its games, under its numbered title, which
+                                 stays at the top while they scroll by (English, German); the
+                                 games in the order of GAMES_JSON's catalog (content/games.json)
+                                 if given
   multigame_test.py goal-tabs    clear data; Robo Babylon 5 with several goals: the input is
                                  disabled while another goal than the first is shown (older
                                  steps, insertion, Raw mask, other level); NNG: the message
@@ -585,15 +587,25 @@ def t_all_games():
 
 
 CATALOG = r"""(() => {
-  const first = document.querySelector('[data-group]') || document.querySelector('article')
-  if (!first) return null
-  const grid = first.parentElement
-  const box = e => { const r = e.getBoundingClientRect(); return {left: r.left, top: r.top, width: r.width, bottom: r.bottom} }
-  const cs = getComputedStyle(grid)
-  return {width: grid.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), items: [...grid.children].map(e => e.dataset.group !== undefined
-    ? {group: e.dataset.group, title: e.querySelector('h2')?.textContent.trim(), text: e.querySelector('p')?.textContent.trim(), box: box(e)}
-    : {game: (e.querySelector('a[href*="g/"]')?.getAttribute('href') || '').replace(/^.*g\//, '').toLowerCase(), box: box(e)})}
+  const gameOf = e => (e.querySelector('a[href*="g/"]')?.getAttribute('href') || '').replace(/^.*g\//, '').toLowerCase()
+  if (!document.querySelector('article')) return null
+  return {
+    games: [...document.querySelectorAll('article')].map(gameOf),
+    groups: [...document.querySelectorAll('[data-group]')].map(g => {
+      const title = g.querySelector('h2'), bar = title?.parentElement
+      return {group: g.dataset.group, title: title?.textContent.trim(), number: bar?.querySelector('span')?.textContent.trim(),
+              text: g.querySelector(':scope > p')?.textContent.trim(), games: [...g.querySelectorAll('article')].map(gameOf),
+              background: getComputedStyle(g).backgroundColor, barBackground: bar && getComputedStyle(bar).backgroundColor,
+              position: bar && getComputedStyle(bar).position}
+    })}
 })()"""
+# scrolls the list so that the middle of a group is at its top; where its title then is
+MIDDLE = r"""(group => {
+  const g = document.querySelector(`[data-group="${group}"]`), main = document.querySelector('main')
+  const bar = g.querySelector('h2').parentElement
+  main.scrollTop += g.getBoundingClientRect().top - main.getBoundingClientRect().top + g.offsetHeight / 2
+  return new Promise(r => setTimeout(() => r({title: bar.getBoundingClientRect().top, top: main.getBoundingClientRect().top}), 700))
+})"""
 GROUP_TITLES = {"en": {"start": "Start here", "foundations": "Proofs and foundations of mathematics",
                        "university": "University courses"},
                 "de": {"start": "Hier anfangen", "foundations": "Beweise und Grundlagen der Mathematik",
@@ -612,27 +624,29 @@ def t_catalog(games_json=None):
     starts = [i for i, (_, grp) in enumerate(listed) if i == 0 or grp != listed[i - 1][1]]
     groups = [listed[i][1] for i in starts]
     expect(None not in groups and len(groups) == len(set(groups)), f"every game in a group, a group's games together: {groups}")
-    want_dom = [x for i, (gid, grp) in enumerate(listed) for x in ([("group", grp)] if i in starts else []) + [("game", gid)]]
+    want_groups = [(grp, [gid for gid, g in listed if g == grp]) for grp in groups]
     for lang in ["en", "de"]:
         dt.eval(f"localStorage.setItem('i18nextLng','{lang}'); location.href='/'; true")
         time.sleep(7)
         dt = api(DevTools(S))
-        page = dt.eval(CATALOG) or {"width": None, "items": []}
-        items = page["items"]
-        got = [("group", e["group"]) if "group" in e else ("game", e["game"]) for e in items]
-        expect(got == want_dom, f"[{lang}] a heading before each group's first game, then the games in order: {got}")
-        for i, e in enumerate(items):
-            if "group" not in e:
-                continue
-            print(f"[{lang}] {e['group']}: {e['title']!r} / {e['text']!r}")
-            expect(e["title"] == GROUP_TITLES[lang].get(e["group"]) and bool(e["text"]),
-                   f"[{lang}] the heading of {e['group']}: its title and description")
-            nxt = items[i + 1]["box"] if i + 1 < len(items) else None
-            expect(abs(e["box"]["width"] - page["width"]) < 1 and nxt is not None
-                   and nxt["top"] >= e["box"]["bottom"], f"[{lang}] the heading of {e['group']}: a row of its own")
+        page = dt.eval(CATALOG) or {"games": [], "groups": []}
+        got = [(g["group"], g["games"]) for g in page["groups"]]
+        expect(got == want_groups and page["games"] == [gid for gid, _ in listed],
+               f"[{lang}] the groups in order, each with its games in order, every game in its group: {got}")
+        for i, e in enumerate(page["groups"]):
+            print(f"[{lang}] {e['group']}: {e['number']} {e['title']!r} / {e['text']!r} {e['background']}")
+            expect(e["title"] == GROUP_TITLES[lang].get(e["group"]) and bool(e["text"]) and e["number"] == str(i + 1),
+                   f"[{lang}] the heading of {e['group']}: its number, title and description")
+            expect(e["background"] not in ("", "transparent", "rgba(0, 0, 0, 0)") and e["barBackground"] == e["background"]
+                   and (i == 0 or e["background"] != page["groups"][i - 1]["background"]),
+                   f"[{lang}] {e['group']}: a panel of its own colour, its title on it")
             dt.eval(f"document.querySelector('[data-group=\"{e['group']}\"]').scrollIntoView(); true")
             time.sleep(1)
             shot(f"40-catalog-{lang}-{e['group']}")
+            pos = dt.eval(f"({MIDDLE})({json.dumps(e['group'])})")
+            expect(e["position"] == "sticky" and abs(pos["title"] - pos["top"]) < 2,
+                   f"[{lang}] {e['group']}: its title stays at the top while its games scroll by: {pos}")
+            shot(f"41-catalog-{lang}-{e['group']}-middle")
     dt.eval("localStorage.setItem('i18nextLng','en'); true")
 
 

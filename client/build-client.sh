@@ -28,8 +28,17 @@
 # there (tools/fence_scan.mjs lists the texts this changes).
 # prepare-levels.patch: the app's server is asked to load a world's first level while its
 # introduction is read, and the next level once a level's result is there.
-# tile-groups.patch: the landing page shows a heading before the first game of each group of the
-# app's catalog (`group` in /api/games), so that players see roughly what a game expects.
+# tile-groups.patch: the landing page shows each group of the app's catalog (`group` in
+# /api/games) as a panel of its own colour under its numbered title, which stays at the top while
+# the group's games scroll by, so that players see roughly what a game expects.
+# zz-app-texts.patch: the texts about the website (its server, capacity, hosting, contact)
+# become texts about the app; an About page lists every part of the app with its authors, link
+# and license (/api/credits), and each game's page and Game Info say who made the game, link the
+# original and name its translators. Named to apply after the feature patches, as it edits
+# the translations.
+# zz-mobile-only.patch: no settings page; the mobile layout in the light theme, the locked
+# inventory items shown, languages by their codes (no flags, whose images were loaded from the
+# web); a game's cover whole, in its own proportions, and its short description whole.
 # The patches apply in the order of their names.
 set -euo pipefail
 

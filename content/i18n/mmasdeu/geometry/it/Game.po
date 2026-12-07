@@ -1,0 +1,3715 @@
+msgid ""
+msgstr "Project-Id-Version: Game v4.36.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: it\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Basepath: ../..\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Game-Revision: e746e899c8e685368e59156959c4f479a0f00ffa"
+
+#. §0: `rcases`
+#. §1: `rcases`
+#. §2: `r`
+#. §3: `P`
+#. §4: `Q`
+#. §5: `h : P ∧ Q`
+#. §6: `rcases h with ⟨h1, h2⟩`
+#. §7: `h`
+#. §8: `h1 : P`
+#. §9: `h2 : Q`
+#. §10: `⟨ ⟩`
+#. §11: `\\<`
+#. §12: `\\>`
+#. §13: `h.1`
+#. §14: `h.2`
+#. §15: `P`
+#. §16: `Q`
+#: Game/Levels/TutorialWorld/L10rcases1and.lean:14
+msgid "# Advanced Tutorial World\n"
+"\n"
+"## The §0 tactic\n"
+"\n"
+"Next tactic: §1 (the §2 stands for *recursive*: it can take apart\n"
+"nested hypotheses in one go). It does many things, so we'll spend a couple of levels on it.\n"
+"It always works on hypotheses and transforms them in different ways. The first\n"
+"case is when you have a hypothesis saying that both §3\n"
+"and §4 hold, that is, §5. Then §6\n"
+"replaces §7 with two new hypotheses, §8 and §9. The angle brackets §10\n"
+"(typed §11 and §12) just list the names you want to give to the pieces.\n"
+"\n"
+"You usually do this for tidiness, since §13 and §14 are also proofs of §15 and §16.\n"
+"\n"
+"I'm sure you can finish this level on your own. It's only two lines!"
+msgstr "# Mondo Tutorial Avanzato\n"
+"\n"
+"## La tattica §0\n"
+"\n"
+"Prossima tattica: §1 (la §2 sta per *recursive*, cioè ricorsivo: può smontare\n"
+"ipotesi annidate in un colpo solo). Fa molte cose, quindi le dedicheremo un paio di livelli.\n"
+"Lavora sempre sulle ipotesi e le trasforma in vari modi. Il primo\n"
+"caso è quando hai un'ipotesi che dice che valgono sia §3\n"
+"sia §4, cioè §5. Allora §6\n"
+"sostituisce §7 con due nuove ipotesi, §8 e §9. Le parentesi angolari §10\n"
+"(che si digitano §11 e §12) elencano semplicemente i nomi che vuoi dare ai pezzi.\n"
+"\n"
+"Di solito lo si fa per ordine, dato che anche §13 e §14 sono dimostrazioni di §15 e §16.\n"
+"\n"
+"Di sicuro puoi finire questo livello in autonomia. Sono solo due righe!"
+
+#. §0: `rcases`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `h : P ∨ Q`
+#. §4: `rcases h`
+#. §5: `h`
+#. §6: `h : P`
+#. §7: `h : Q`
+#. §8: `use`
+#. §9: `⊢ ∃ (R : Ω), R ∈ ℓ`
+#. §10: `use X`
+#. §11: `X`
+#. §12: `⊢ X ∈ ℓ`
+#. §13: `·`
+#. §14: `\\.`
+#. §15: `· use P`
+#. §16: `· use Q`
+#: Game/Levels/TutorialWorld/L11rcases2or.lean:13
+msgid "# Advanced Tutorial World\n"
+"\n"
+"## The §0 tactic (II)\n"
+"\n"
+"Now suppose your hypothesis says that §1 or §2 holds, that is, §3. Then §4 (same tactic as before, now applied to an *or* instead of an *and*) creates\n"
+"two goals. In the first, §5 is replaced with §6, and in the second with §7.\n"
+"\n"
+"You may need to remember how §8 works. If the goal is\n"
+"§9, then §10 (where §11 is some point that you know lies on ℓ) turns\n"
+"the goal into §12. The point you need is either in the *Theorems* section or among the hypotheses\n"
+"above the goal.\n"
+"[**Reminder:** when the goal splits in two, handle each one on its own line starting with §13\n"
+"(typed §14), like §15 and then §16.]"
+msgstr "# Mondo Tutorial Avanzato\n"
+"\n"
+"## La tattica §0 (II)\n"
+"\n"
+"Ora supponi che la tua ipotesi dica che vale §1 oppure §2, cioè §3. Allora §4 (la stessa tattica di prima, ora applicata a un *o* invece che a un *e*) crea\n"
+"due goal. Nel primo, §5 viene sostituita da §6, e nel secondo da §7.\n"
+"\n"
+"Potresti dover ricordare come funziona §8. Se il goal è\n"
+"§9, allora §10 (dove §11 è un punto che sai giacere su ℓ) trasforma\n"
+"il goal in §12. Il punto che ti serve si trova nella sezione *Teoremi* oppure tra le ipotesi\n"
+"sopra il goal.\n"
+"[**Promemoria:** quando il goal si divide in due, tratta ciascuno su una riga a sé che inizia con §13\n"
+"(che si digita §14), come §15 e poi §16.]"
+
+#. §0: `rw [h1]`
+#: Game/Levels/TutorialWorld/L01rw.lean:35
+msgid "# Exploring your proof\n"
+"\n"
+"If you're in 'Editor mode', click on the line §0 and move your cursor around with the arrow keys.\n"
+"Go up and down and watch the goal change. You can inspect Lean's state at every line of the proof\n"
+"(hypotheses and goal). Can you spot exactly where the goal changes?"
+msgstr "# Esplora la tua dimostrazione\n"
+"\n"
+"Se sei in modalità \"Codice sorgente\", clicca sulla riga §0 e sposta il cursore con i tasti freccia.\n"
+"Vai su e giù e osserva come cambia il goal. Puoi esaminare lo stato di Lean a ogni riga della dimostrazione\n"
+"(ipotesi e goal). Riesci a individuare esattamente dove cambia il goal?"
+
+#. §0: `Betweenness`
+#. §1: `lemma pasch {A B C D : Ω} {ℓ : Line Ω} (hnc: C ∉ line_through A B)
+#. (hnAl: A ∉ ℓ) (hnBl: B ∉ ℓ) (hnCl: C ∉ ℓ) (hDl: D ∈ ℓ) (hADB: A * D * B) :
+#. (∃ E ,  E ∈ ℓ ∧ (A * E * C)) xor (∃ E, E ∈ ℓ ∧ (B * E * C))`
+#: Game/Levels/PlaneSeparationWorld.lean:14
+msgid "# Plane Separation World\n"
+"\n"
+"## A new world of possibilities...\n"
+"\n"
+"Ever noticed that a line cuts a sheet of paper into two halves? That's **plane separation**, and it\n"
+"comes from the fourth axiom of order: Pasch's Axiom.\n"
+"\n"
+"**B.4) Pasch's Axiom:** Let A, B, C be three non-collinear points and let ℓ be a line lying in the plane ABC\n"
+"and not passing through any of the points A, B, C. Then, if the line ℓ passes through a point of the segment A·B,\n"
+"it will also pass through either a point of the segment B·C or a point of the segment A·C (but not both).\n"
+"\n"
+"In plain words: if a line walks into a triangle through one side, it has to walk out through another one.\n"
+"\n"
+"In Lean, Pasch's Axiom looks like this. You'll find it in the §0 tab.\n"
+"\n"
+"§1"
+msgstr "# Mondo Separazione del Piano\n"
+"\n"
+"## Un nuovo mondo di possibilità...\n"
+"\n"
+"Hai mai notato che una retta taglia un foglio di carta in due metà? È la **separazione del piano**, e\n"
+"deriva dal quarto assioma d'ordine: l'assioma di Pasch.\n"
+"\n"
+"**B.4) Assioma di Pasch:** siano A, B, C tre punti non allineati e sia ℓ una retta che giace nel piano ABC\n"
+"e non passa per nessuno dei punti A, B, C. Allora, se la retta ℓ passa per un punto del segmento A·B,\n"
+"passerà anche per un punto del segmento B·C oppure per un punto del segmento A·C (ma non per entrambi).\n"
+"\n"
+"In parole povere: se una retta entra in un triangolo attraverso un lato, deve uscirne attraverso un altro.\n"
+"\n"
+"In Lean, l'assioma di Pasch si presenta così. Lo trovi nel tab §0.\n"
+"\n"
+"§1"
+
+#. §0: `x : T`
+#. §1: $x$
+#. §2: $T$
+#. §3: `Type`
+#. §4: `Type 1`
+#. §5: $P$
+#. §6: $\\Omega$
+#. §7: `P : Ω`
+#. §8: $\\Omega$
+#. §9: `Type`
+#. §10: `Prop`
+#. §11: `Prop`
+#. §12: `2 + 2 = 4`
+#. §13: `h : 2 + 2 = 4`
+#. §14: `h`
+#. §15: `2 + 2 = 4`
+#. §16: `h' : 2 + 3 = 7`
+#. §17: `5 = 7`
+#. §18: `0 = 1`
+#: Game/Levels/TutorialWorld.lean:17
+msgid "# Tutorial World\n"
+"\n"
+"## The setup\n"
+"\n"
+"Welcome! Here you'll prove some geometric statements and pick up your first Lean tricks.\n"
+"Your *goal* (what you're trying to prove) shows up after the ⊢ symbol in the top right box.\n"
+"How do you get there? With *tactics*. A tactic is just an instruction you give **Lean** to make progress\n"
+"on the proof. Sometimes a tactic splits your goal into smaller partial goals. Once you close all of them,\n"
+"you'll see 'Level Completed! 🎉' and you can move on.\n"
+"\n"
+"**Read this:** read the help texts as you go. You'll learn a lot more that way!\n"
+"\n"
+"\n"
+"## The language\n"
+"\n"
+"In **Lean**, everything (points, lines, sets of points, theorems, proofs) is a *term*, and each term has a *type*,\n"
+"exactly one. We write §0 to say that the term §1 has type §2 (read the ':' as 'is an element of'). And since\n"
+"everything is a term, *types* are terms too (of type §3, which is a term of type §4, and so on).\n"
+"For example, a point §5 is a term of type §6 (our name for the plane). We write §7.\n"
+"The plane §8 itself has type §9 (a special type whose terms are things like the plane, or the real numbers).\n"
+"\n"
+"There's another special type called §10. A term of type §11 is a true-or-false statement, like 'it rains', '2 + 2 = 4'\n"
+"or '2 + 3 = 7' (yes, false statements count too). Each statement is itself a type, and its terms\n"
+"are *proofs* of it. So a term of type §12 is a proof that 2 + 2 = 4.\n"
+"We write §13 to say: §14 is a proof of §15, and we can use it in our proof.\n"
+"If we ever got our hands on §16, we could prove anything, like §17 or §18. Fair enough:\n"
+"it's like saying 'Give me a lever and a place to stand, and I shall move the world', but in **Lean**."
+msgstr "# Mondo Tutorial\n"
+"\n"
+"## Come funziona\n"
+"\n"
+"Ti diamo il benvenuto! Qui dimostrerai alcuni enunciati geometrici e imparerai i tuoi primi trucchi di Lean.\n"
+"Il tuo *goal* (ciò che stai cercando di dimostrare) compare dopo il simbolo ⊢ nel riquadro in alto a destra.\n"
+"Come ci arrivi? Con le *tattiche*. Una tattica è semplicemente un'istruzione che dai a **Lean** per fare progressi\n"
+"nella dimostrazione. A volte una tattica divide il goal in goal parziali più piccoli. Una volta chiusi tutti,\n"
+"vedrai \"Livello completato! 🎉\" e potrai andare avanti.\n"
+"\n"
+"**Importante:** leggi i testi di aiuto man mano che procedi. Imparerai molto di più!\n"
+"\n"
+"\n"
+"## Il linguaggio\n"
+"\n"
+"In **Lean** tutto (punti, rette, insiemi di punti, teoremi, dimostrazioni) è un *termine*, e ogni termine ha un *tipo*,\n"
+"esattamente uno. Scriviamo §0 per dire che il termine §1 ha tipo §2 (leggi \":\" come \"è un elemento di\"). E dato che\n"
+"tutto è un termine, anche i *tipi* sono termini (di tipo §3, che è un termine di tipo §4, e così via).\n"
+"Per esempio, un punto §5 è un termine di tipo §6 (il nome che diamo al piano). Scriviamo §7.\n"
+"Il piano §8 stesso ha tipo §9 (un tipo speciale i cui termini sono cose come il piano, o i numeri reali).\n"
+"\n"
+"C'è un altro tipo speciale chiamato §10. Un termine di tipo §11 è un enunciato vero o falso, come \"piove\", \"2 + 2 = 4\"\n"
+"o \"2 + 3 = 7\" (sì, valgono anche gli enunciati falsi). Ogni enunciato è a sua volta un tipo, e i suoi termini\n"
+"sono le sue *dimostrazioni*. Quindi un termine di tipo §12 è una dimostrazione che 2 + 2 = 4.\n"
+"Scriviamo §13 per dire: §14 è una dimostrazione di §15, e possiamo usarla nella nostra dimostrazione.\n"
+"Se mai mettessimo le mani su §16, potremmo dimostrare qualsiasi cosa, come §17 o §18. Ed è giusto così:\n"
+"è come dire \"Datemi una leva e un punto d'appoggio e solleverò il mondo\", ma in **Lean**."
+
+#: Game.lean:8
+msgid "# Welcome to the Hilbert Geometry game\n"
+"#### Learning axiomatic geometry through Lean.\n"
+"\n"
+"In this game, we'll visit some of the axioms Hilbert proposed to describe\n"
+"the plane. By the end, you'll have proved the *Plane Separation Theorem*. Yes, really!\n"
+"\n"
+"You'll do it by solving little puzzles in a proof assistant called Lean.\n"
+"No Lean experience needed. We'll start from zero.\n"
+"\n"
+"# Read this.\n"
+"\n"
+"Learning an interactive theorem prover takes a bit of time, so don't rush.\n"
+"To get the most out of the game, read the help texts like this one. They're there for you.\n"
+"\n"
+"Ready? Click on \"Tutorial World\" to start.\n"
+"\n"
+"## More\n"
+"\n"
+"Click on the three lines in the top right and select \"Game Info\" for resources,\n"
+"links, and ways to chat with the Lean community."
+msgstr "# Ti diamo il benvenuto nel Gioco della Geometria di Hilbert\n"
+"#### Imparare la geometria assiomatica con Lean.\n"
+"\n"
+"In questo gioco esploreremo alcuni degli assiomi che Hilbert propose per descrivere\n"
+"il piano. Alla fine avrai dimostrato il *teorema di separazione del piano*. Sì, davvero!\n"
+"\n"
+"Ci arriverai risolvendo piccoli rompicapi in un assistente alla dimostrazione chiamato Lean.\n"
+"Non serve alcuna esperienza con Lean: partiremo da zero.\n"
+"\n"
+"# Leggi con attenzione.\n"
+"\n"
+"Imparare a usare un assistente interattivo alla dimostrazione richiede un po' di tempo, quindi non avere fretta.\n"
+"Per trarre il massimo dal gioco, leggi i testi di aiuto come questo. Sono lì per te.\n"
+"\n"
+"Tutto pronto? Clicca su \"Mondo Tutorial\" per iniziare.\n"
+"\n"
+"## Altro\n"
+"\n"
+"Clicca sulle tre lineette in alto a destra e seleziona \"Info sul gioco\" per trovare risorse,\n"
+"link e modi per parlare con la comunità di Lean."
+
+#. §0: `r ≠ s`
+#. §1: `intro H`
+#. §2: `H : r = s`
+#. §3: `P`
+#. §4: ```
+#.   r ────●P────────
+#.   s ─────────────      P is on r but not on s
+#. ```
+#: Game/Levels/IncidenceWorld/level05.lean:13
+msgid "## A useful lemma\n"
+"\n"
+"A single point can tell us that two lines are different. Neat, right?\n"
+"\n"
+"You only need three lines of code here, so try to finish it on your own!\n"
+"\n"
+"Hint on the strategy: to prove §0, assume the opposite (§1, with §2) and\n"
+"ask yourself what happens to the point §3.\n"
+"\n"
+"§4"
+msgstr "## Un lemma utile\n"
+"\n"
+"Basta un solo punto per dirci che due rette sono diverse. Carino, vero?\n"
+"\n"
+"Qui bastano tre righe di codice, quindi prova a finirlo in autonomia!\n"
+"\n"
+"Suggerimento sulla strategia: per dimostrare §0, supponi il contrario (§1, con §2) e\n"
+"chiediti che cosa succede al punto §3.\n"
+"\n"
+"§4"
+
+#. §0: `line_contains_two_points`
+#: Game/Levels/IncidenceWorld/level04.lean:13
+msgid "## Proving useful lemmas (I)\n"
+"\n"
+"For this one you'll need the second axiom of incidence, §0 (see the *Theorems* tab).\n"
+"It says that every line is the line through two distinct points."
+msgstr "## Dimostriamo lemmi utili (I)\n"
+"\n"
+"Qui ti servirà il secondo assioma di incidenza, §0 (vedi il tab *Teoremi*).\n"
+"Dice che ogni retta è la retta passante per due punti distinti."
+
+#. §0: `⊢ False`
+#. §1: `h : ¬ P`
+#. §2: `exfalso`
+#. §3: `apply h`
+#. §4: `⊢ P`
+#: Game/TacticDoc.lean:438
+msgid "## Summary\n"
+"\n"
+"Changes the goal to §0.\n"
+"\n"
+"## Details\n"
+"\n"
+"That sounds scary, but it's what you want when your hypotheses\n"
+"contradict each other: from a contradiction, anything follows.\n"
+"\n"
+"For example, if you have §1, then after §2 you can\n"
+"§3 to turn the goal into §4."
+msgstr "## Riepilogo\n"
+"\n"
+"Cambia il goal in §0.\n"
+"\n"
+"## Dettagli\n"
+"\n"
+"Sembra spaventoso, ma è proprio ciò che vuoi quando le tue ipotesi\n"
+"si contraddicono a vicenda: da una contraddizione segue qualsiasi cosa.\n"
+"\n"
+"Per esempio, se hai §1, dopo §2 puoi\n"
+"eseguire §3 per trasformare il goal in §4."
+
+#. §0: `P ∧ Q`
+#. §1: `P ↔ Q`
+#. §2: `constructor`
+#. §3: `P Q : Prop`
+#. §4: `⊢ P ∧ Q`
+#. §5: `constructor`
+#. §6: `⊢ P`
+#. §7: `⊢ Q`
+#. §8: `⊢ P ↔ Q`
+#. §9: `⊢ P → Q`
+#. §10: `⊢ Q → P`
+#. §11: ```
+#. X : Type
+#. A B : set X
+#. x : X
+#. ⊢ x ∈ A ↔ x ∈ B
+#. ```
+#. §12: `constructor`
+#. §13: ```
+#. 2 goals
+#. X : Type
+#. A B : set X
+#. x : X
+#. ⊢ x ∈ A → x ∈ B
+#. 
+#. 
+#. X : Type
+#. A B : set X
+#. x : X
+#. ⊢ x ∈ B → x ∈ A
+#. ```
+#. §14: `·`
+#. §15: `\\.`
+#. §16: ```
+#. constructor
+#. · tac1
+#.   tac1'
+#. · tac2
+#.   tac2'
+#. ```
+#. §17: `tac1`
+#. §18: `tac1'`
+#. §19: `tac2`
+#. §20: `tac2'`
+#. §21: `constructor`
+#. §22: `rcases`
+#. §23: `∨`
+#. §24: `by_cases`
+#: Game/TacticDoc.lean:160
+msgid "## Summary\n"
+"\n"
+"If the goal is §0 or §1, §2 breaks it into two goals.\n"
+"\n"
+"## Details\n"
+"\n"
+"If §3 and the goal is §4, then §5 gives you\n"
+"two goals: §6 and §7.\n"
+"\n"
+"If the goal is §8, you get §9 and §10.\n"
+"\n"
+"## Example\n"
+"\n"
+"If your local context (the top right box) looks like this\n"
+"§11\n"
+"\n"
+"then after §12 it will look like this:\n"
+"\n"
+"§13\n"
+"\n"
+"### Working on one goal at a time\n"
+"When you have several goals, it keeps things tidy to focus on one at a time\n"
+"with a bullet §14 (type it with §15). Like so:\n"
+"§16\n"
+"Here §17 and §18 work on the first goal, and §19 and §20 on the second.\n"
+"Each bullet has to finish its goal completely. Line up the tactics under the first one\n"
+"after the bullet. Bullets work after any tactic that creates several goals\n"
+"(like §21, §22 on an §23, or §24)."
+msgstr "## Riepilogo\n"
+"\n"
+"Se il goal è §0 o §1, §2 lo divide in due goal.\n"
+"\n"
+"## Dettagli\n"
+"\n"
+"Se §3 e il goal è §4, allora §5 ti dà\n"
+"due goal: §6 e §7.\n"
+"\n"
+"Se il goal è §8, ottieni §9 e §10.\n"
+"\n"
+"## Esempio\n"
+"\n"
+"Se il tuo contesto locale (il riquadro in alto a destra) è questo\n"
+"§11\n"
+"\n"
+"allora dopo §12 sarà così:\n"
+"\n"
+"§13\n"
+"\n"
+"### Lavorare su un goal alla volta\n"
+"Quando hai più goal, per mantenere l'ordine conviene concentrarsi su uno alla volta\n"
+"con un punto elenco §14 (si digita con §15). Così:\n"
+"§16\n"
+"Qui §17 e §18 lavorano sul primo goal, e §19 e §20 sul secondo.\n"
+"Ogni punto elenco deve chiudere completamente il suo goal. Allinea le tattiche sotto la prima\n"
+"che segue il punto elenco. I punti elenco funzionano dopo qualsiasi tattica che crea più goal\n"
+"(come §21, §22 su un §23, o §24)."
+
+#. §0: `⊢ X`
+#. §1: `exact x`
+#. §2: `x`
+#. §3: `X`
+#. §4: `X`
+#. §5: `P`
+#. §6: `Q`
+#. §7: `R`
+#. §8: ```
+#. p : P,
+#. h : P → Q,
+#. j : Q → R
+#. ⊢ R
+#. ```
+#. §9: `R`
+#. §10: `exact`
+#. §11: `exact j(h p)`
+#. §12: `h p`
+#. §13: `Q`
+#. §14: `j (h p)`
+#. §15: `R`
+#. §16: `R`
+#. §17: `R`
+#: Game/TacticDoc.lean:91
+msgid "## Summary\n"
+"\n"
+"If the goal is §0, then §1 closes it exactly when\n"
+"§2 is a term of type §3 (a proof of §4).\n"
+"\n"
+"## Details\n"
+"\n"
+"Say §5, §6 and §7 are types (think of them as sets or as\n"
+"propositions), and your local context looks like this:\n"
+"\n"
+"§8\n"
+"\n"
+"If you can spot how to build a term of type §9, just\n"
+"write it down after §10 and you're done. For example, the\n"
+"goal above can be solved with\n"
+"\n"
+"§11\n"
+"\n"
+"because §12 has type §13, and then §14 has type §15.\n"
+"(That's an element of the set §16, or a proof of the proposition §17.)"
+msgstr "## Riepilogo\n"
+"\n"
+"Se il goal è §0, allora §1 lo chiude esattamente quando\n"
+"§2 è un termine di tipo §3 (una dimostrazione di §4).\n"
+"\n"
+"## Dettagli\n"
+"\n"
+"Supponiamo che §5, §6 e §7 siano tipi (pensali come insiemi o come\n"
+"proposizioni) e che il tuo contesto locale sia questo:\n"
+"\n"
+"§8\n"
+"\n"
+"Se vedi come costruire un termine di tipo §9, basta\n"
+"scriverlo dopo §10 e hai finito. Per esempio, il\n"
+"goal qui sopra si risolve con\n"
+"\n"
+"§11\n"
+"\n"
+"perché §12 ha tipo §13, e quindi §14 ha tipo §15.\n"
+"(Cioè un elemento dell'insieme §16, o una dimostrazione della proposizione §17.)"
+
+#. §0: `assumption`
+#. §1: ```
+#. A B C : Ω
+#. h1 : A = B
+#. h2 : B = C
+#. ⊢ A = B
+#. ```
+#. §2: `assumption`
+#. §3: `h1`
+#: Game/TacticDoc.lean:3
+msgid "## Summary\n"
+"\n"
+"If your goal is exactly one of your hypotheses, §0 spots it\n"
+"and closes the goal for you. No typing the name needed!\n"
+"\n"
+"### Example\n"
+"If it looks like this in the top right hand box:\n"
+"§1\n"
+"\n"
+"then §2 will close the goal, because §3 is exactly what we want."
+msgstr "## Riepilogo\n"
+"\n"
+"Se il goal è esattamente una delle tue ipotesi, §0 la individua\n"
+"e chiude il goal al posto tuo. Non serve nemmeno scriverne il nome!\n"
+"\n"
+"### Esempio\n"
+"Se nel riquadro in alto a destra vedi questo:\n"
+"§1\n"
+"\n"
+"allora §2 chiuderà il goal, perché §3 è esattamente ciò che vogliamo."
+
+#. §0: `h : P → Q`
+#. §1: `⊢ Q`
+#. §2: `apply h`
+#. §3: `⊢ P`
+#. §4: `h : P → Q`
+#. §5: `⊢ Q`
+#. §6: `apply h`
+#. §7: `⊢ P`
+#. §8: `Q`
+#. §9: `h`
+#. §10: `P`
+#. §11: `Q`
+#. §12: `P`
+#. §13: $Q$
+#. §14: $P\\implies Q$
+#. §15: $P$
+#: Game/TacticDoc.lean:405
+msgid "## Summary\n"
+"\n"
+"If §0 is a hypothesis, and the goal is §1 then\n"
+"§2 changes the goal to §3.\n"
+"\n"
+"## Details\n"
+"\n"
+"If you have §4 and your goal is §5,\n"
+"then §6 changes the goal to §7. The idea is\n"
+"simple: you want a term of type §8, and §9 turns terms of\n"
+"type §10 into terms of type §11, so it's enough to build a term of type §12.\n"
+"In words: \"we need to prove §13, but we know §14,\n"
+"so it's enough to prove §15\"."
+msgstr "## Riepilogo\n"
+"\n"
+"Se §0 è un'ipotesi e il goal è §1, allora\n"
+"§2 cambia il goal in §3.\n"
+"\n"
+"## Dettagli\n"
+"\n"
+"Se hai §4 e il goal è §5,\n"
+"allora §6 cambia il goal in §7. L'idea è\n"
+"semplice: vuoi un termine di tipo §8, e §9 trasforma termini\n"
+"di tipo §10 in termini di tipo §11, quindi basta costruire un termine di tipo §12.\n"
+"A parole: \"dobbiamo dimostrare §13, ma sappiamo che §14,\n"
+"quindi basta dimostrare §15\"."
+
+#. §0: `h`
+#. §1: `X = Y`
+#. §2: `rw [h]`
+#. §3: `X`
+#. §4: `Y`
+#. §5: `rw [← h]`
+#. §6: `Y`
+#. §7: `X`
+#. §8: `rw [h] at h2`
+#. §9: `h2`
+#. §10: `rw`
+#. §11: `h : A = B`
+#. §12: `A = B`
+#. §13: `A`
+#. §14: `rw [h]`
+#. §15: `B`
+#. §16: `rw`
+#. §17: `incidence`
+#. §18: `rw [incidence h1 h2 h4]`
+#. §19: `rw`
+#. §20: `h`
+#. §21: `A = B`
+#. §22: `A ↔ B`
+#. §23: `h`
+#. §24: `rw`
+#. §25: `rw (P = Q)`
+#. §26: `P = Q`
+#. §27: `h : P = Q`
+#. §28: `rw [h]`
+#. §29: `h : A = B`
+#. §30: `B`
+#. §31: `A`
+#. §32: `rw [←h]`
+#. §33: `\\l`
+#. §34: ```
+#. A B C : Point
+#. h1 : A = B
+#. h2 : B = C
+#. ⊢ A = C
+#. ```
+#. §35: `rw [h1]`
+#. §36: `⊢ B = C`
+#. §37: `rw`
+#. §38: ```
+#. A B C : Point
+#. h1 : A = C
+#. h2 : A = B
+#. ⊢ B = C
+#. ```
+#. §39: `rw [h1] at h2`
+#. §40: `h2`
+#. §41: `h2 : C = B`
+#: Game/TacticDoc.lean:23
+msgid "## Summary\n"
+"\n"
+"If §0 is a proof of §1, then §2 swaps\n"
+"every §3 in the goal for a §4.\n"
+"\n"
+"**Variants:** §5 swaps §6 for §7, and\n"
+"§8 does the swap in the hypothesis §9 instead\n"
+"of in the goal.\n"
+"\n"
+"## Details\n"
+"\n"
+"§10 is the 'substitute in' tactic. You can use it in two ways.\n"
+"\n"
+"1) If §11 is a hypothesis (that is, a proof of §12)\n"
+"in your local context (the box in the top right)\n"
+"and your goal contains some §13s, then §14\n"
+"turns them all into §15s.\n"
+"\n"
+"2) It also works with theorems that are equalities\n"
+"(find them in the menu on the left, under Theorem Statements).\n"
+"Many of these theorems need some inputs, and you can\n"
+"hand them to §16 right away, just like arguments of a function.\n"
+"For example, if §17 needs two points and a proof that\n"
+"they're on a line, you can write §18.\n"
+"If you leave the arguments out, Lean tries to figure them out\n"
+"by itself, which works fine most of the time.\n"
+"\n"
+"**Heads up:** §19 only works when §20 is a proof of something like §21\n"
+"or §22. If §23 is a function or an implication, or if it's the\n"
+"statement itself rather than its proof, §24 isn't the tool you want.\n"
+"For example, §25 is never correct: §26 is the statement,\n"
+"not a proof of it. If §27 is the proof, then §28 works.\n"
+"\n"
+"**Pro tip:** If §29 and you'd rather turn\n"
+"§30s into §31s, use §32 (type the arrow with §33,\n"
+"that's a small letter L, not the number 1).\n"
+"\n"
+"### Example\n"
+"If it looks like this in the top right hand box:\n"
+"§34\n"
+"\n"
+"then\n"
+"\n"
+"§35\n"
+"\n"
+"will change the goal into §36.\n"
+"\n"
+"### Example\n"
+"You can use §37 to change a hypothesis as well.\n"
+"For example, if your local context looks like this:\n"
+"§38\n"
+"then §39 will turn §40 into §41."
+msgstr "## Riepilogo\n"
+"\n"
+"Se §0 è una dimostrazione di §1, allora §2 sostituisce\n"
+"ogni occorrenza di §3 nel goal con §4.\n"
+"\n"
+"**Varianti:** §5 sostituisce §6 con §7, e\n"
+"§8 fa la sostituzione nell'ipotesi §9 invece\n"
+"che nel goal.\n"
+"\n"
+"## Dettagli\n"
+"\n"
+"§10 è la tattica di \"sostituzione\". Puoi usarla in due modi.\n"
+"\n"
+"1) Se §11 è un'ipotesi (cioè una dimostrazione di §12)\n"
+"nel tuo contesto locale (il riquadro in alto a destra)\n"
+"e il goal contiene delle occorrenze di §13, allora §14\n"
+"le trasforma tutte in §15.\n"
+"\n"
+"2) Funziona anche con i teoremi che sono uguaglianze\n"
+"(li trovi nel menu a sinistra, sotto \"Teoremi\").\n"
+"Molti di questi teoremi richiedono degli input, e puoi\n"
+"passarli subito a §16, proprio come gli argomenti di una funzione.\n"
+"Per esempio, se §17 richiede due punti e una dimostrazione che\n"
+"stanno su una retta, puoi scrivere §18.\n"
+"Se ometti gli argomenti, Lean cerca di ricavarli\n"
+"da solo, e nella maggior parte dei casi ci riesce benissimo.\n"
+"\n"
+"**Attenzione:** §19 funziona solo quando §20 è una dimostrazione di qualcosa come §21\n"
+"o §22. Se §23 è una funzione o un'implicazione, o se è\n"
+"l'enunciato stesso invece della sua dimostrazione, §24 non è lo strumento giusto.\n"
+"Per esempio, §25 non è mai corretto: §26 è l'enunciato,\n"
+"non una sua dimostrazione. Se §27 è la dimostrazione, allora §28 funziona.\n"
+"\n"
+"**Consiglio da esperti:** se §29 e preferisci trasformare\n"
+"ogni §30 in §31, usa §32 (la freccia si digita con §33:\n"
+"è una l minuscola, non il numero 1).\n"
+"\n"
+"### Esempio\n"
+"Se nel riquadro in alto a destra vedi questo:\n"
+"§34\n"
+"\n"
+"allora\n"
+"\n"
+"§35\n"
+"\n"
+"trasformerà il goal in §36.\n"
+"\n"
+"### Esempio\n"
+"Puoi usare §37 anche per modificare un'ipotesi.\n"
+"Per esempio, se il tuo contesto locale è questo:\n"
+"§38\n"
+"allora §39 trasformerà §40 in §41."
+
+#. §0: `⊢ P`
+#. §1: `⊢ False`
+#. §2: `h : ¬ P`
+#. §3: `⊢ SKY_ALWAYS_BLUE`
+#. §4: `h : SKY_GREY_WHEN_RAINS`
+#. §5: `by_contra z`
+#. §6: `z : ¬ SKY_ALWAYS_BLUE`
+#. §7: `⊢ False`
+#. §8: `h`
+#. §9: `z`
+#: Game/TacticDoc.lean:453
+msgid "## Summary\n"
+"\n"
+"Proof by contradiction. It changes the goal from §0 to §1 and adds\n"
+"a new hypothesis §2 to your local context.\n"
+"\n"
+"## Real Life Example\n"
+"\n"
+"Say you want to prove §3, and you know §4.\n"
+"Type §5 to add §6 to your context and change the\n"
+"goal into §7. Then use §8 and §9 to find the contradiction."
+msgstr "## Riepilogo\n"
+"\n"
+"Dimostrazione per assurdo. Cambia il goal da §0 a §1 e aggiunge\n"
+"una nuova ipotesi §2 al tuo contesto locale.\n"
+"\n"
+"## Un esempio dalla vita reale\n"
+"\n"
+"Supponi di voler dimostrare §3 e di sapere §4.\n"
+"Scrivi §5 per aggiungere §6 al contesto e cambiare il\n"
+"goal in §7. Poi usa §8 e §9 per trovare la contraddizione."
+
+#. §0: `P x`
+#. §1: `x`
+#. §2: `x ≤ 5`
+#. §3: `x > 5`
+#. §4: `by_cases h : x ≤ 5`
+#. §5: `h : x ≤ 5`
+#. §6: `h : ¬ x ≤ 5`
+#: Game/TacticDoc.lean:389
+msgid "## Summary\n"
+"\n"
+"Splits your proof into two cases: a statement is true, or it's false.\n"
+"\n"
+"## Details\n"
+"\n"
+"Suppose you want to prove a statement §0, where §1\n"
+"is a number. Maybe you know how to do it when §2,\n"
+"and a different way when §3.\n"
+"Then §4 gives you\n"
+"two goals: the first has §5 in the context\n"
+"and the second has §6."
+msgstr "## Riepilogo\n"
+"\n"
+"Divide la dimostrazione in due casi: un enunciato è vero, oppure è falso.\n"
+"\n"
+"## Dettagli\n"
+"\n"
+"Supponi di voler dimostrare un enunciato §0, dove §1\n"
+"è un numero. Magari sai come farlo quando §2,\n"
+"e in un altro modo quando §3.\n"
+"Allora §4 ti dà\n"
+"due goal: il primo ha §5 nel contesto\n"
+"e il secondo ha §6."
+
+#. §0: `intro p`
+#. §1: `⊢ P → Q`
+#. §2: `p : P`
+#. §3: `⊢ Q`
+#. §4: `P`
+#. §5: `Q`
+#. §6: `intro p`
+#. §7: $p$
+#. §8: $P$
+#. §9: $P$
+#. §10: `⊢ P → Q`
+#. §11: `intro`
+#. §12: `intro p`
+#. §13: `⊢ P → Q`
+#. §14: ```
+#. p : P
+#. ⊢ Q
+#. ```
+#. §15: `intro`
+#. §16: `revert`
+#. §17: `revert p`
+#. §18: `⊢ P → Q`
+#. §19: `intro`
+#. §20: `intro h₁ h₂`
+#. §21: `intro h₁; intro h₂`
+#. §22: $P\\implies Q$
+#. §23: `⊢ P → Q`
+#. §24: `intro p`
+#. §25: $p$
+#. §26: $P$
+#. §27: $P$
+#. §28: `⊢ Q`
+#. §29: `p : P`
+#: Game/TacticDoc.lean:122
+msgid "## Summary\n"
+"\n"
+"§0 turns a goal §1 into a hypothesis §2\n"
+"and a new goal §3. If §4 and §5 are sets, §6 means \"let §7 be any element of §8\".\n"
+"If they're propositions, it means \"assume §9 is true\".\n"
+"\n"
+"## Details\n"
+"\n"
+"If your goal is a function or an implication §10, then §11\n"
+"will always make progress. §12 turns\n"
+"\n"
+"§13\n"
+"\n"
+"into\n"
+"\n"
+"§14\n"
+"\n"
+"The opposite of §15 is §16: in the situation\n"
+"above, §17 turns the goal back into §18.\n"
+"\n"
+"**Variant:** You can put several names after §19 instead of calling it many times.\n"
+"So §20 does the same as §21.\n"
+"\n"
+"## Example\n"
+"\n"
+"If your goal is an implication §22, Lean writes\n"
+"it as §23. Then §24 reads as\n"
+"\"let §25 be a proof of §26\", or, more casually, \"let's assume\n"
+"§27 is true\". The goal becomes §28 and §29\n"
+"shows up in your local context."
+msgstr "## Riepilogo\n"
+"\n"
+"§0 trasforma un goal §1 in un'ipotesi §2\n"
+"e un nuovo goal §3. Se §4 e §5 sono insiemi, §6 significa \"sia §7 un elemento qualsiasi di §8\".\n"
+"Se sono proposizioni, significa \"supponiamo che §9 sia vera\".\n"
+"\n"
+"## Dettagli\n"
+"\n"
+"Se il goal è una funzione o un'implicazione §10, allora §11\n"
+"ti farà sempre avanzare. §12 trasforma\n"
+"\n"
+"§13\n"
+"\n"
+"in\n"
+"\n"
+"§14\n"
+"\n"
+"L'opposto di §15 è §16: nella situazione\n"
+"qui sopra, §17 riporta il goal a §18.\n"
+"\n"
+"**Variante:** puoi mettere più nomi dopo §19 invece di invocarla più volte.\n"
+"Quindi §20 fa lo stesso di §21.\n"
+"\n"
+"## Esempio\n"
+"\n"
+"Se il goal è un'implicazione §22, Lean la scrive\n"
+"come §23. Allora §24 si legge\n"
+"\"sia §25 una dimostrazione di §26\" o, in modo più informale, \"supponiamo\n"
+"che §27 sia vera\". Il goal diventa §28 e §29\n"
+"compare nel tuo contesto locale."
+
+#. §0: `rcases`
+#. §1: `h : P ∧ Q`
+#. §2: `h : P ↔ Q`
+#. §3: `rcases h`
+#. §4: `h`
+#. §5: `left : P`
+#. §6: `right : Q`
+#. §7: `mp : P → Q`
+#. §8: `mpr : Q → P`
+#. §9: `h : P ∨ Q`
+#. §10: `h : ∃ x, P x`
+#. §11: `rcases h with ⟨h1, h2⟩`
+#. §12: `h1`
+#. §13: `h2`
+#. §14: `⟨`
+#. §15: `⟩`
+#. §16: `\\<`
+#. §17: `\\>`
+#. §18: `P ∧ Q`
+#. §19: `P`
+#. §20: `Q`
+#. §21: `P ∧ Q`
+#. §22: `rcases`
+#. §23: ```
+#. h : P ∧ Q
+#. ```
+#. §24: `rcases h with ⟨p, q⟩`
+#. §25: ```
+#. p : P
+#. q : Q
+#. ```
+#. §26: `h`
+#. §27: `h : P ↔ Q`
+#. §28: `P → Q`
+#. §29: `Q → P`
+#. §30: `rcases h with ⟨hpq, hqp⟩`
+#. §31: `h`
+#. §32: ```
+#. hpq : P → Q
+#. hqp : Q → P
+#. ```
+#. §33: `h.1`
+#. §34: `h.2`
+#. §35: `h : P ∧ Q`
+#. §36: `h.1 : P`
+#. §37: `h.2 : Q`
+#. §38: `exact h.2`
+#. §39: `P ↔ Q`
+#. §40: `h.1 : P → Q`
+#. §41: `h.2 : Q → P`
+#. §42: `rw [h]`
+#. §43: `h : P ↔ Q`
+#. §44: `rw`
+#. §45: `=`
+#. §46: `↔`
+#. §47: `rcases`
+#. §48: `P ∨ Q`
+#. §49: `P ∨ Q`
+#. §50: `P`
+#. §51: `Q`
+#. §52: `h : P ∨ Q`
+#. §53: `rcases h with p | q`
+#. §54: `p : P`
+#. §55: `q : Q`
+#: Game/TacticDoc.lean:316
+msgid "## Summary\n"
+"\n"
+"§0 works on hypotheses. If §1 or §2, then §3\n"
+"removes §4 and replaces it with its *ingredients*:\n"
+"§5 and §6, or §7 and §8. It also\n"
+"works with §9 and with §10.\n"
+"Write §11 to pick your own names §12 and §13\n"
+"(type §14 and §15 with §16 and §17).\n"
+"\n"
+"## Details\n"
+"\n"
+"How do you prove §18? You prove §19 and you prove §20. So a proof of\n"
+"§21 has two ingredients, and §22 pulls them out for you.\n"
+"\n"
+"For example, if your local context contains\n"
+"§23\n"
+"\n"
+"then after §24 it becomes\n"
+"§25\n"
+"and §26 is gone.\n"
+"\n"
+"Likewise, §27 is proved by proving §28 and §29,\n"
+"and §30 replaces §31 with\n"
+"§32\n"
+"\n"
+"**A shortcut:** if you don't need to rename anything, you can grab the\n"
+"ingredients directly: §33 is the first one and §34 the second.\n"
+"So with §35, §36 and §37, and you can use them\n"
+"right away, e.g. §38. The same works for §39\n"
+"(§40 and §41).\n"
+"\n"
+"Also note that §42 works with §43 (§44 understands\n"
+"§45 and §46), but you can't rewrite with an implication.\n"
+"\n"
+"§47 works with §48 too, but it's a bit different.\n"
+"To prove §49 you give a proof of §50 *or* a proof of §51.\n"
+"So if §52, then §53 splits your goal in\n"
+"two: one with §54 and the other with §55."
+msgstr "## Riepilogo\n"
+"\n"
+"§0 lavora sulle ipotesi. Se §1 o §2, allora §3\n"
+"elimina §4 e la sostituisce con i suoi *ingredienti*:\n"
+"§5 e §6, oppure §7 e §8. Funziona\n"
+"anche con §9 e con §10.\n"
+"Scrivi §11 per scegliere tu i nomi §12 e §13\n"
+"(digita §14 e §15 con §16 e §17).\n"
+"\n"
+"## Dettagli\n"
+"\n"
+"Come si dimostra §18? Dimostri §19 e dimostri §20. Quindi una dimostrazione di\n"
+"§21 ha due ingredienti, e §22 li estrae per te.\n"
+"\n"
+"Per esempio, se il tuo contesto locale contiene\n"
+"§23\n"
+"\n"
+"allora dopo §24 diventa\n"
+"§25\n"
+"e §26 sparisce.\n"
+"\n"
+"Allo stesso modo, §27 si dimostra dimostrando §28 e §29,\n"
+"e §30 sostituisce §31 con\n"
+"§32\n"
+"\n"
+"**Una scorciatoia:** se non hai bisogno di rinominare nulla, puoi prendere\n"
+"direttamente gli ingredienti: §33 è il primo e §34 il secondo.\n"
+"Quindi con §35 hai §36 e §37, e puoi usarli\n"
+"subito, per esempio §38. Lo stesso vale per §39\n"
+"(§40 e §41).\n"
+"\n"
+"Nota anche che §42 funziona con §43 (§44 capisce\n"
+"sia §45 sia §46), ma non puoi riscrivere con un'implicazione.\n"
+"\n"
+"§47 funziona anche con §48, ma in modo un po' diverso.\n"
+"Per dimostrare §49 fornisci una dimostrazione di §50 *oppure* una dimostrazione di §51.\n"
+"Quindi se §52, allora §53 divide il goal\n"
+"in due: uno con §54 e l'altro con §55."
+
+#. §0: `left`
+#. §1: `right`
+#. §2: `⊢ P ∨ Q`
+#. §3: `⊢ P`
+#. §4: `⊢ Q`
+#. §5: `P ∨ Q`
+#. §6: `P`
+#. §7: `Q`
+#. §8: `left`
+#. §9: `right`
+#: Game/TacticDoc.lean:367
+#: Game/TacticDoc.lean:378
+msgid "## Summary\n"
+"§0 and §1 work on the goal: they turn\n"
+"§2 into §3 and §4 respectively.\n"
+"## Details\n"
+"To prove §5 it's enough to prove §6 or to prove §7.\n"
+"Once you've decided which one you're going for, use §8 or §9\n"
+"to switch the goal to that choice."
+msgstr "## Riepilogo\n"
+"§0 e §1 lavorano sul goal: trasformano\n"
+"§2 rispettivamente in §3 e in §4.\n"
+"## Dettagli\n"
+"Per dimostrare §5 basta dimostrare §6 oppure dimostrare §7.\n"
+"Una volta deciso quale dei due vuoi dimostrare, usa §8 o §9\n"
+"per cambiare il goal di conseguenza."
+
+#. §0: `have h : P`
+#. §1: `P`
+#. §2: `h : P`
+#. §3: `have`
+#. §4: ```
+#. f : P → Q
+#. p : P
+#. ```
+#. §5: `have q := f p`
+#. §6: `q`
+#. §7: ```
+#. f : P → Q
+#. p : P
+#. q : Q
+#. ```
+#. §8: `q`
+#. §9: `f p`
+#. §10: `:=`
+#. §11: ```
+#. P Q R : Prop/Type
+#. f : P → Q
+#. g : Q → R
+#. p : P
+#. ⊢ R
+#. ```
+#. §12: `have q : Q`
+#. §13: ```
+#. f : P → Q
+#. g : Q → R
+#. p : P
+#. ⊢ Q
+#. ```
+#. §14: `q : Q`
+#: Game/TacticDoc.lean:231
+msgid "## Summary\n"
+"§0 creates a new goal of proving §1, and adds §2 to the hypotheses of the goal you were working on.\n"
+"\n"
+"## Details\n"
+"Use §3 when you want a fact (or any term) in your local context under a name, so you can use it later.\n"
+"\n"
+"## Example (have q := ... or have q : Q := ...)\n"
+"If the local context contains\n"
+"\n"
+"§4\n"
+"then §5 adds §6 to your local context, leaving it like this:\n"
+"\n"
+"§7\n"
+"\n"
+"Strictly speaking you never need §8, since you could always write §9 instead. But a short name makes life easier.\n"
+"\n"
+"## Example (have q : Q)\n"
+"You can also just say what you want to have, without giving a proof, by leaving out the §10. Then Lean adds it as a new goal, so you'll have one more goal than before.\n"
+"\n"
+"For example if the local context is\n"
+"\n"
+"§11\n"
+"then after §12 you get a new goal\n"
+"\n"
+"§13\n"
+"and your original goal gets §14 added to its hypotheses."
+msgstr "## Riepilogo\n"
+"§0 crea un nuovo goal in cui devi dimostrare §1 e aggiunge §2 alle ipotesi del goal su cui stavi lavorando.\n"
+"\n"
+"## Dettagli\n"
+"Usa §3 quando vuoi avere nel contesto locale un fatto (o un termine qualsiasi) con un nome, così da poterlo usare in seguito.\n"
+"\n"
+"## Esempio (have q := ... oppure have q : Q := ...)\n"
+"Se il contesto locale contiene\n"
+"\n"
+"§4\n"
+"allora §5 aggiunge §6 al tuo contesto locale, che diventa così:\n"
+"\n"
+"§7\n"
+"\n"
+"A rigore §8 non serve mai, dato che potresti sempre scrivere §9 al suo posto. Ma un nome breve semplifica la vita.\n"
+"\n"
+"## Esempio (have q : Q)\n"
+"Puoi anche limitarti a dire che cosa vuoi avere, senza darne una dimostrazione, omettendo §10. Allora Lean lo aggiunge come nuovo goal, quindi avrai un goal in più di prima.\n"
+"\n"
+"Per esempio, se il contesto locale è\n"
+"\n"
+"§11\n"
+"allora dopo §12 ottieni un nuovo goal\n"
+"\n"
+"§13\n"
+"e al tuo goal originale si aggiunge l'ipotesi §14."
+
+#. §0: `set a := some_complicated_expression`
+#. §1: `a`
+#. §2: `a`
+#. §3: ```
+#. a : ℕ
+#. b : ℕ
+#. 
+#. ⊢ a * b + 3 > 5
+#. ```
+#. §4: `set c := a * b + 3`
+#. §5: ```
+#. a : ℕ
+#. b : ℕ
+#. c := a * b + 3 : ℕ
+#. 
+#. ⊢ c > 5
+#. ```
+#. §6: `set c:= a * b + 3 with hc`
+#. §7: `hc`
+#. §8: ```
+#. a : ℕ
+#. b : ℕ
+#. c := a * b + 3 : ℕ
+#. hc : c = a * b + 3
+#. ⊢ c > 5
+#. ```
+#: Game/TacticDoc.lean:280
+msgid "## Summary\n"
+"§0 creates a new variable §1 that stands for\n"
+"whatever expression you like, and replaces the expression by §2 everywhere.\n"
+"\n"
+"## Details\n"
+"Handy when an expression is long and you'd like a short name for it.\n"
+"\n"
+"## Example (set q := ... or set q : Q := ...)\n"
+"If your local context contains\n"
+"§3\n"
+"then using §4 will give you\n"
+"§5\n"
+"which looks simpler. If instead you used §6, then you get an extra\n"
+"hypothesis §7 that you can use for rewriting:\n"
+"§8"
+msgstr "## Riepilogo\n"
+"§0 crea una nuova variabile §1 che sta per\n"
+"un'espressione a tua scelta, e sostituisce ovunque l'espressione con §2.\n"
+"\n"
+"## Dettagli\n"
+"Utile quando un'espressione è lunga e vorresti darle un nome breve.\n"
+"\n"
+"## Esempio (set q := ... oppure set q : Q := ...)\n"
+"Se il tuo contesto locale contiene\n"
+"§3\n"
+"allora usando §4 otterrai\n"
+"§5\n"
+"che ha un aspetto più semplice. Se invece usi §6, ottieni un'ipotesi\n"
+"in più, §7, che puoi usare per riscrivere:\n"
+"§8"
+
+#. §0: `tauto`
+#. §1: `tauto`
+#. §2: `_ ∧ _`
+#. §3: `_ ∨ _`
+#. §4: `_ ↔ _`
+#. §5: `∃ _, _`
+#. §6: `_ ∧ _`
+#. §7: `_ ↔ _`
+#. §8: `∃ _, _`
+#. §9: ``example (p q r : Prop) : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (r ∨ p ∨ r) := by tauto``
+#: Game/TacticDoc.lean:424
+msgid "## Summary\n"
+"§0 is a powerful tactic that proves statements which follow from your hypotheses by pure logic.\n"
+"\n"
+"## Details\n"
+"§1 does the boring logic for you. It breaks down hypotheses of the form §2, §3, §4 and §5,\n"
+"and splits goals of the form §6, §7 or §8, until everything is easy.\n"
+"It doesn't know any geometry, though, so it can't use the axioms by itself.\n"
+"\n"
+"## Example\n"
+"§9"
+msgstr "## Riepilogo\n"
+"§0 è una tattica potente che dimostra gli enunciati che seguono dalle tue ipotesi per pura logica.\n"
+"\n"
+"## Dettagli\n"
+"§1 si occupa al posto tuo della noiosa parte logica. Scompone le ipotesi della forma §2, §3, §4 e §5,\n"
+"e divide i goal della forma §6, §7 o §8, finché tutto diventa facile.\n"
+"Però non conosce la geometria, quindi non può usare gli assiomi da sola.\n"
+"\n"
+"## Esempio\n"
+"§9"
+
+#. §0: `simp`
+#. §1: `simp`
+#. §2: `simp at h`
+#. §3: `h`
+#: Game/TacticDoc.lean:467
+msgid "## Summary\n"
+"§0 tries to simplify the goal (or close it) using a big database of known facts.\n"
+"\n"
+"## Details\n"
+"§1 uses lemmas that have been tagged with a special label to\n"
+"simplify a goal or a hypothesis. Use §2 to simplify the hypothesis §3."
+msgstr "## Riepilogo\n"
+"§0 cerca di semplificare il goal (o di chiuderlo) usando un grande database di fatti noti.\n"
+"\n"
+"## Dettagli\n"
+"§1 usa i lemmi contrassegnati da un'etichetta speciale per\n"
+"semplificare un goal o un'ipotesi. Usa §2 per semplificare l'ipotesi §3."
+
+#. §0: `use`
+#. §1: `⊢ ∃ x, P x`
+#. §2: `∃`
+#. §3: `P x`
+#. §4: `x`
+#. §5: `x`
+#. §6: `P`
+#. §7: `a`
+#. §8: `use a`
+#. §9: `⊢ P a`
+#. §10: `⊢ ∃ n : natural_numbers, 1 + x = x + n`
+#. §11: `use 1`
+#. §12: `⊢ 1 + x = x + 1`
+#. §13: `use 0`
+#. §14: `⊢ 1 + x = x + 0`
+#: Game/TacticDoc.lean:216
+msgid "## Summary\n"
+"§0 works on goals that look like §1. The symbol **§2** reads\n"
+"**\"there exists\"**, and §3 is some property of §4. So the goal says\n"
+"**\"there is an §5 with property §6\"**.\n"
+"To prove it, you just need to offer an example: if you know that §7 has the property,\n"
+"then §8 changes the goal into §9.\n"
+"\n"
+"## Example\n"
+"If your goal is §10 then §11 will\n"
+"turn the goal into §12, and the rather unwise §13 will\n"
+"turn it into the impossible-to-prove §14."
+msgstr "## Riepilogo\n"
+"§0 funziona sui goal della forma §1. Il simbolo **§2** si legge\n"
+"**\"esiste\"**, e §3 è una proprietà di §4. Quindi il goal dice\n"
+"**\"esiste un §5 con la proprietà §6\"**.\n"
+"Per dimostrarlo, basta fornire un esempio: se sai che §7 ha la proprietà,\n"
+"allora §8 trasforma il goal in §9.\n"
+"\n"
+"## Esempio\n"
+"Se il goal è §10, allora §11\n"
+"lo trasformerà in §12, mentre il poco saggio §13\n"
+"lo trasformerà nell'indimostrabile §14."
+
+#. §0: `Elements`
+#. §1: `*`
+#. §2: `A * B * C`
+#. §3: ```
+#. A ------ B ------ C
+#. ```
+#. §4: $A ∗ B ∗ C$
+#. §5: $A$
+#. §6: $B$
+#. §7: $C$
+#. §8: $C ∗ B ∗ A$
+#. §9: $A$
+#. §10: $B$
+#. §11: $C$
+#. §12: $A * B * C$
+#. §13: $A$
+#. §14: $B$
+#. §15: $C$
+#. §16: `between_symmetric {A B C : Ω} : (A * B * C) ↔ (C * B * A)`
+#. §17: `different_of_between {A B C : Ω} : (A * B * C) → (A ≠ B ∧ A ≠ C ∧ B ≠ C)`
+#. §18: `collinear_of_between {A B C : Ω} : (A * B * C) → ∃ ℓ : Line Ω, A ∈ ℓ ∧ B ∈ ℓ ∧ C ∈ ℓ`
+#. §19: `point_on_ray (A B : Ω) : Ω`
+#. §20: `point_on_ray_prop {A B : Ω} (h: A ≠ B) : A * B * (point_on_ray A B)`
+#. §21: `between_of_collinear {A B C : Ω} (h: ∃(ℓ : Line Ω), A ∈ ℓ ∧ B ∈ ℓ ∧ C ∈ ℓ) :
+#. 	  ((A * B * C) ∧ ¬ ( B * A * C ) ∧ ¬ (A * C * B)) ∨
+#. 	  (¬ (A * B * C) ∧ ( B * A * C ) ∧ ¬ (A * C * B)) ∨
+#. 	  (¬ (A * B * C) ∧ ¬ ( B * A * C ) ∧ (A * C * B))`
+#: Game/Levels/BetweennessWorld.lean:12
+msgid "## The axioms of order\n"
+"\n"
+"These are the axioms of order (or betweenness). Hilbert (1862-1943) wrote them down while untangling Euclid's §0,\n"
+"where Euclid used ideas like \"between\" without ever saying what they mean.\n"
+"There are four of them, and along the way we'll meet **segments**, **betweenness**, **line separation** and\n"
+"**plane separation**. The star symbol **§1** means betweenness: §2 reads \"B is between A and C\", like this:\n"
+"\n"
+"§3\n"
+"\n"
+"Let's look at the axioms.\n"
+"\n"
+"**B.1)** If §4, then §5, §6, §7 are three distinct points all lying on the same line, and §8.\n"
+"\n"
+"**B.2)** Given two distinct collinear points §9 and §10, there is a third point §11 such that §12.\n"
+"\n"
+"**B.3)** Given 3 distinct collinear points §13, §14 and §15, exactly one of them is between the other two.\n"
+"\n"
+"**B.4)** [This axiom will be learned in the following world.]\n"
+"\n"
+"Later we will define **segments**, which come out of the first three axioms.\n"
+"\n"
+"## The axioms of order in Lean\n"
+"\n"
+"You'll need the first three axioms to solve the levels here, so here they are in Lean.\n"
+"\n"
+"The first axiom of order is divided into three statements:\n"
+"\n"
+"* §16\n"
+"\n"
+"* §17\n"
+"\n"
+"* §18\n"
+"\n"
+"The second axiom of order is represented as follows:\n"
+"\n"
+"* §19\n"
+"* §20\n"
+"\n"
+"The third axiom is a bit of a mouthful in Lean:\n"
+"\n"
+"* §21"
+msgstr "## Gli assiomi d'ordine\n"
+"\n"
+"Questi sono gli assiomi d'ordine (o della relazione \"stare tra\"). Hilbert (1862–1943) li formulò mentre districava gli *Elementi* di Euclide (§0),\n"
+"dove Euclide usava idee come \"tra\" senza mai dire che cosa significassero.\n"
+"Sono quattro, e strada facendo incontreremo i **segmenti**, la relazione **\"stare tra\"**, la **separazione della retta** e\n"
+"la **separazione del piano**. L'asterisco **§1** indica la relazione \"stare tra\": §2 si legge \"B sta tra A e C\", così:\n"
+"\n"
+"§3\n"
+"\n"
+"Vediamo gli assiomi.\n"
+"\n"
+"**B.1)** Se §4, allora §5, §6, §7 sono tre punti distinti che giacciono tutti su una stessa retta, e §8.\n"
+"\n"
+"**B.2)** Dati due punti distinti allineati §9 e §10, esiste un terzo punto §11 tale che §12.\n"
+"\n"
+"**B.3)** Dati 3 punti distinti allineati §13, §14 e §15, esattamente uno di essi sta tra gli altri due.\n"
+"\n"
+"**B.4)** [Questo assioma lo vedremo nel prossimo mondo.]\n"
+"\n"
+"Più avanti definiremo i **segmenti**, che nascono dai primi tre assiomi.\n"
+"\n"
+"## Gli assiomi d'ordine in Lean\n"
+"\n"
+"Per risolvere i livelli di questo mondo ti serviranno i primi tre assiomi, quindi eccoli in Lean.\n"
+"\n"
+"Il primo assioma d'ordine è suddiviso in tre enunciati:\n"
+"\n"
+"* §16\n"
+"\n"
+"* §17\n"
+"\n"
+"* §18\n"
+"\n"
+"Il secondo assioma d'ordine si rappresenta così:\n"
+"\n"
+"* §19\n"
+"* §20\n"
+"\n"
+"In Lean il terzo assioma è un po' lungo da digerire:\n"
+"\n"
+"* §21"
+
+#. §0: `rw`
+#. §1: `rw [h]`
+#. §2: `h : A = B`
+#. §3: `h : A = B`
+#. §4: `rw [←h]`
+#: Game/Levels/TutorialWorld/L02rwbis.lean:9
+msgid "## The rewrite (§0) tactic (II)\n"
+"\n"
+"Last time we saw that §1 changes A's into B's when §2. You may be wondering\n"
+"about the opposite: can we change B's into A's using the same §3?\n"
+"\n"
+"Yes! Here the hypotheses are set up a bit differently, so you'll want §4.\n"
+"To type the little arrow, write **\\\\l** followed by a space and the system will convert it for you."
+msgstr "## La tattica di riscrittura (§0) (II)\n"
+"\n"
+"L'ultima volta abbiamo visto che §1 trasforma le A in B quando §2. Forse ti starai chiedendo\n"
+"se si può fare il contrario: possiamo trasformare le B in A usando lo stesso §3?\n"
+"\n"
+"Sì! Qui le ipotesi sono impostate in modo un po' diverso, quindi ti servirà §4.\n"
+"Per digitare la freccetta, scrivi **\\l** seguito da uno spazio e il sistema la convertirà per te."
+
+#. §0: `apply`
+#. §1: `apply`
+#. §2: `⊢ A = B`
+#. §3: `h : ℓ = r → A = B`
+#. §4: `apply h`
+#. §5: `⊢ ℓ = r`
+#: Game/Levels/TutorialWorld/L03apply.lean:8
+msgid "## The §0 tactic\n"
+"\n"
+"Now for §1. It works when your goal matches the conclusion of a hypothesis\n"
+"or of a known theorem.\n"
+"For example, if your goal is §2 and you have §3, then §4\n"
+"leaves you with the goal §5. If nothing is left to prove, the level is solved."
+msgstr "## La tattica §0\n"
+"\n"
+"Ora tocca a §1. Funziona quando il goal coincide con la conclusione di un'ipotesi\n"
+"o di un teorema noto.\n"
+"Per esempio, se il goal è §2 e hai §3, allora §4\n"
+"ti lascia il goal §5. Se non resta più nulla da dimostrare, il livello è risolto."
+
+#. §0: `True`
+#. §1: `False`
+#. §2: `Not`
+#. §3: `\\n`
+#. §4: `\\not`
+#. §5: `\\neg`
+#. §6: `\\lnot`
+#. §7: `/` | ∧ | `
+#. §8: ` `
+#. §9: ` `
+#. §10: ` |
+#. | Or | `
+#. §11: ` | ∨ | `
+#. §12: ` `
+#. §13: ` `
+#. §14: ` |
+#. | Implies | `
+#. §15: ` | → | `
+#. §16: ` `
+#. §17: ` `
+#. §18: ` `
+#. §19: ` `
+#. §20: ` `
+#. §21: ` |
+#. | Iff | `
+#. §22: ` | ↔ | `
+#. §23: ` `
+#. §24: ` `
+#. §25: ` `
+#. §26: ` `
+#. §27: ` |
+#. | For All | `
+#. §28: ` | ∀ | `
+#. §29: ` `
+#. §30: ` |
+#. | Exists | `
+#. §31: ` | ∃ | `
+#. §32: ` `
+#. §33: ` |
+#. 
+#. 
+#. ### **Other Unicode**
+#. | **Name** | **Unicode** | **Unicode Cmd** |
+#. | --- | :---: | --- |
+#. | Membership | ∈ ∉  | `
+#. §34: ` `
+#. §35: ` |
+#. | Angle brackets | ⟨ ⟩ | `
+#. §36: ` `
+#. §37: ` `
+#. §38: ` `
+#. §39: ` |
+#. | Subscript Numbers | ₁ ₂ ₃ ... | `
+#. §40: ` `
+#. §41: ` `
+#. §42: ` ... |
+#. | Left Arrow | ← | `
+#. §43: ` `
+#. §44: ` `
+#. §45: ` `
+#. §46: ` |
+#. | Turnstyle | ⊢ | `
+#. §47: ` `
+#. §48: ` `
+#. §49: ` `
+#: Game/TheoremDoc.lean:4
+msgid "### **Logic Constants & Operators**\n"
+"| **Name** | **ASCII**| **Unicode** | **Unicode Cmd**|\n"
+"| --- | :---: | :---: | --- |\n"
+"| True | §0 |  |  |\n"
+"| False | §1 |  |  |\n"
+"| Not | §2 | ¬ | §3 §4 §5 §6 |\n"
+"| And | §7\\\\and§8\\\\an§9\\\\wedge§10\\\\/§11\\\\v§12\\\\or§13\\\\vee§14->§15\\\\r§16\\\\imp§17\\\\->§18\\\\to§19\\\\r-§20\\\\rightarrow§21<->§22\\\\iff§23\\\\lr-§24\\\\lr§25\\\\<->§26\\\\leftrightarrow§27forall§28\\\\all§29\\\\forall§30exists§31\\\\ex§32\\\\exists§33\\\\in§34\\\\notin§35\\\\<§36\\\\>§37\\\\langle§38\\\\rangle§39\\\\1§40\\\\2§41\\\\3§42\\\\l§43\\\\leftarrow§44\\\\gets§45\\\\<-§46\\\\│-§47\\\\entails§48\\\\vdash§49\\\\goal` |"
+msgstr "### **Costanti e operatori logici**\n"
+"| **Nome** | **ASCII**| **Unicode** | **Comando Unicode**|\n"
+"| --- | :---: | :---: | --- |\n"
+"| Vero | §0 |  |  |\n"
+"| Falso | §1 |  |  |\n"
+"| Negazione | §2 | ¬ | §3 §4 §5 §6 |\n"
+"| Congiunzione | §7\\and§8\\an§9\\wedge§10\\/§11\\v§12\\or§13\\vee§14->§15\\r§16\\imp§17\\->§18\\to§19\\r-§20\\rightarrow§21<->§22\\iff§23\\lr-§24\\lr§25\\<->§26\\leftrightarrow§27forall§28\\all§29\\forall§30exists§31\\ex§32\\exists§33\\in§34\\notin§35\\<§36\\>§37\\langle§38\\rangle§39\\1§40\\2§41\\3§42\\l§43\\leftarrow§44\\gets§45\\<-§46\\│-§47\\entails§48\\vdash§49\\goal` |"
+
+#: Game/Levels/PlaneSeparationWorld/level02.lean:22
+msgid "A is at the same side as A of ℓ."
+msgstr "A sta dalla stessa parte di A rispetto a ℓ."
+
+#: Game/Levels/PlaneSeparationWorld/level03.lean:26
+msgid "A is on the same side of ℓ as B if and only if B is on the same side of ℓ as A."
+msgstr "A sta dalla stessa parte di B rispetto a ℓ se e solo se B sta dalla stessa parte di A rispetto a ℓ."
+
+#: Game/Levels/TutorialWorld/L03apply.lean:22
+msgid "A lemma involving lines and points."
+msgstr "Un lemma su rette e punti."
+
+#: Game/Levels/IncidenceWorld/level06.lean:11
+msgid "A line-avoiding point"
+msgstr "Un punto fuori dalla retta"
+
+#: Game/Levels/TutorialWorld/L04usage.lean:35
+msgid "A point lies in the line that passes through it."
+msgstr "Un punto giace sulla retta che passa per esso."
+
+#: Game/Levels/IncidenceWorld/level05.lean:11
+msgid "A point to show that two lines are different"
+msgstr "Un punto per mostrare che due rette sono diverse"
+
+#: Game/Levels/IncidenceWorld/level07.lean:14
+msgid "A useful rewrite"
+msgstr "Una riscrittura utile"
+
+#. §0: `auxiliary_point`
+#. §1: `E`
+#. §2: `m`
+#. §3: $A = B$
+#. §4: $A = C$
+#. §5: $B = C$
+#. §6: $A \\neq B$
+#. §7: $A \\neq C$
+#. §8: $B \\neq C$
+#. §9: $m$
+#. §10: $A$
+#. §11: $B$
+#. §12: $C$
+#. §13: $E$
+#. §14: $m$
+#. §15: $\\ell$
+#. §16: $A$
+#. §17: $\\{A, B, E\\}$
+#. §18: $\\{A, C, E\\}$
+#. §19: $\\{B, C, E\\}$
+#. §20: $B$
+#. §21: $E$
+#. §22: $E$
+#. §23: $C$
+#: Game/Levels/PlaneSeparationWorld/level08.lean:18
+msgid "After all that hard work, it's time to put the pieces together and prove transitivity\n"
+"in the collinear case. We'll use the non-collinear case up to three times.\n"
+"The key tool is §0 from the previous level, which gives us a point §1 off the line §2. Here's the plan.\n"
+"\n"
+"1. First, the cases §3, §4 and §5 are easy, so deal with them separately. So we may\n"
+"  assume for the rest of the proof that §6, §7 and §8.\n"
+"1. Let §9 be the line through §10, §11, §12.\n"
+"1. Consider the point §13 obtained from the previous level, which is not in §14 and is on the same side of §15 as §16.\n"
+"1. Show that the sets §17, §18 and §19 are all non-collinear (they are all done similarly).\n"
+"1. Using symmetry and transitivity for non-collinear points, show that §20 is on the same side as §21.\n"
+"1. Show, with the previous step and a similar argument, that §22 is on the same side as §23.\n"
+"1. Finally, use transitivity for non-collinear points a third time to finish.\n"
+"\n"
+"Last level. You've got this!"
+msgstr "Dopo tutto questo duro lavoro, è ora di mettere insieme i pezzi e dimostrare la transitività\n"
+"nel caso di punti allineati. Useremo fino a tre volte il caso dei punti non allineati.\n"
+"Lo strumento chiave è §0 del livello precedente, che ci dà un punto §1 fuori dalla retta §2. Ecco il piano.\n"
+"\n"
+"1. Per prima cosa, i casi §3, §4 e §5 sono facili, quindi trattali a parte. Così possiamo\n"
+"  supporre per il resto della dimostrazione che §6, §7 e §8.\n"
+"1. Sia §9 la retta passante per §10, §11, §12.\n"
+"1. Considera il punto §13 ottenuto dal livello precedente, che non sta su §14 e sta dalla stessa parte di §16 rispetto a §15.\n"
+"1. Mostra che i punti di ciascuno degli insiemi §17, §18 e §19 non sono allineati (i tre casi si trattano in modo simile).\n"
+"1. Usando simmetria e transitività per punti non allineati, mostra che §20 sta dalla stessa parte di §21.\n"
+"1. Mostra, con il passo precedente e un ragionamento simile, che §22 sta dalla stessa parte di §23.\n"
+"1. Infine, usa una terza volta la transitività per punti non allineati per concludere.\n"
+"\n"
+"Ultimo livello. Ce la puoi fare!"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:86
+msgid "Almost there. One line to go!"
+msgstr "Ci siamo quasi. Manca una riga sola!"
+
+#. §0: ```
+#.  A ─ B ─ C    or    B ─ A ─ C    or    A ─ C ─ B
+#. ```
+#: Game/TheoremDoc.lean:159
+msgid "Among three collinear points, exactly one of them lies between the other two:\n"
+"§0\n"
+"Formally:\n"
+"\n"
+"((A * B * C) ∧ ¬ ( B * A * C ) ∧ ¬ (A * C * B)) ∨\n"
+"(¬ (A * B * C) ∧ ( B * A * C ) ∧ ¬ (A * C * B)) ∨\n"
+"(¬ (A * B * C) ∧ ¬ ( B * A * C ) ∧ (A * C * B))"
+msgstr "Tra tre punti allineati, esattamente uno sta tra gli altri due:\n"
+"§0\n"
+"Formalmente:\n"
+"\n"
+"((A * B * C) ∧ ¬ ( B * A * C ) ∧ ¬ (A * C * B)) ∨\n"
+"(¬ (A * B * C) ∧ ( B * A * C ) ∧ ¬ (A * C * B)) ∨\n"
+"(¬ (A * B * C) ∧ ¬ ( B * A * C ) ∧ (A * C * B))"
+
+#: Game/Levels/PlaneSeparationWorld/level02.lean:16
+msgid "An easy one! We show that a point outside a line is on the same side as itself.\n"
+"Sounds silly, but Lean wants it proven anyway."
+msgstr "Questo è facile! Mostriamo che un punto fuori da una retta sta dalla stessa parte di sé stesso.\n"
+"Sembra sciocco, ma Lean vuole comunque una dimostrazione."
+
+#. §0: `B`
+#: Game/TheoremDoc.lean:57
+msgid "And it always contains §0 too."
+msgstr "E contiene sempre anche §0."
+
+#: Game/Levels/BetweennessWorld/level04.lean:11
+#: Game/Levels/BetweennessWorld/level05.lean:11
+msgid "Another version of the previous level"
+msgstr "Un'altra versione del livello precedente"
+
+#. §0: `incidence`
+#. §1: `different_of_between_..`
+#. §2: `A`
+#. §3: `B`
+#. §4: ```
+#. A ---- B ---- C
+#. =====line_through A B=====>
+#. ```
+#: Game/Levels/BetweennessWorld/level05.lean:13
+msgid "Another version that will come in handy later. Like before, you'll need §0 plus one of the\n"
+"§1 theorems to show that §2 and §3 are different.\n"
+"\n"
+"§4"
+msgstr "Un'altra versione che tornerà utile più avanti. Come prima, ti serviranno §0 e uno dei\n"
+"teoremi §1 per mostrare che §2 e §3 sono diversi.\n"
+"\n"
+"§4"
+
+#: Game/Levels/BetweennessWorld.lean:10
+msgid "Betweenness World"
+msgstr "Mondo Ordine"
+
+#: Game/Levels/BetweennessWorld/level06.lean:11
+msgid "Betweenness has no favourite side"
+msgstr "La relazione \"stare tra\" non ha un lato preferito"
+
+#. §0: `A * B * C ↔ C * B * A`
+#: Game/TheoremDoc.lean:197
+msgid "Betweenness is symmetric: §0."
+msgstr "La relazione \"stare tra\" è simmetrica: §0."
+
+#: Game/Levels/TutorialWorld/L07constructor.lean:36
+msgid "Both P and Q belong to the line through P and Q (!!)"
+msgstr "Sia P sia Q appartengono alla retta passante per P e Q (!!)"
+
+#. §0: `by_contra`
+#. §1: `⊢ P`
+#. §2: `⊢ false`
+#. §3: `h : ¬ P`
+#. §4: `sorry`
+#. §5: `⊢ A = B`
+#. §6: `A`
+#. §7: `B`
+#. §8: `r`
+#. §9: `s`
+#. §10: `hrs: r ≠ s`
+#. §11: `equal_lines_of_contain_two_points`
+#. §12: `A ≠ B`
+#. §13: `r = s`
+#. §14: `A = B`
+#. §15: `r ≠ s`
+#. §16: `by_contra`
+#. §17: ```
+#.    r     s
+#.     \\   /
+#.       X       two lines meet in at most one point
+#.     /   \\%
+#. ```
+#: Game/Levels/IncidenceWorld/level02.lean:13
+msgid "Congratulations, you're about to finish the second world of The Euclid Game!\n"
+"Here comes the §0 tactic, the Lean way of doing a **proof by contradiction**. It changes the goal from\n"
+"§1 to §2 and adds a new hypothesis §3 to the local context.\n"
+"\n"
+"Let's prove that two distinct lines have **at most** one point in common. Delete the §4 to see the\n"
+"goal §5. Now look at the hypotheses in your context and try to sketch the situation on paper using all of them.\n"
+"Once you have it, notice that §6 and §7 must be equal, otherwise the lines §8 and §9 would be forced to be the\n"
+"same, against §10. Which theorem could help? Spot on: §11.\n"
+"But careful, it talks about §12 and concludes §13, while here we have §14 as goal and §15 as hypothesis.\n"
+"That's exactly why §16 has to join the party.\n"
+"\n"
+"§17"
+msgstr "Complimenti, stai per finire il secondo mondo del Gioco di Euclide!\n"
+"Ecco la tattica §0, il modo di Lean per fare una **dimostrazione per assurdo**. Cambia il goal da\n"
+"§1 a §2 e aggiunge una nuova ipotesi §3 al contesto locale.\n"
+"\n"
+"Dimostriamo che due rette distinte hanno **al più** un punto in comune. Cancella §4 per vedere il\n"
+"goal §5. Ora guarda le ipotesi nel contesto e prova a disegnare la situazione su carta usandole tutte.\n"
+"Fatto questo, nota che §6 e §7 devono essere uguali, altrimenti le rette §8 e §9 sarebbero costrette a\n"
+"coincidere, contro §10. Quale teorema può aiutarti? Esatto: §11.\n"
+"Ma attenzione: parla di §12 e conclude §13, mentre qui abbiamo §14 come goal e §15 come ipotesi.\n"
+"Ed è proprio per questo che deve entrare in gioco §16.\n"
+"\n"
+"§17"
+
+#: Game.lean:58
+msgid "Discover Lean through Hilbert's Geometry"
+msgstr "Scopri Lean attraverso la geometria di Hilbert"
+
+#: Game/Levels/BetweennessWorld/level02.lean:11
+msgid "Don't try to break a point into two..."
+msgstr "Non cercare di spezzare un punto in due..."
+
+#: Game/Levels/IncidenceWorld/level04.lean:25
+msgid "Every line contains a point."
+msgstr "Ogni retta contiene un punto."
+
+#: Game/TheoremDoc.lean:107
+msgid "Every line has at least two points on it."
+msgstr "Ogni retta contiene almeno due punti."
+
+#: Game/Levels/IncidenceWorld/level03.lean:36
+msgid "Every line misses at least one point."
+msgstr "Ogni retta lascia fuori almeno un punto."
+
+#. §0: $P$
+#: Game/Levels/TutorialWorld/L09use.lean:28
+msgid "Find a line that contains the point §0."
+msgstr "Trova una retta che contenga il punto §0."
+
+#. §0: `existence`
+#. §1: `existence Ω : ∃ A B C : Ω, A ≠ B ∧ A ≠ C ∧ B ≠ C ∧ ...`
+#. §2: `rcases`
+#. §3: `rcases existence Ω`
+#. §4: `rcases existence Ω with ⟨A, B, C, ⟨hAB, hAC, hBC, h⟩⟩`
+#. §5: `h`
+#. §6: `∃ x y, P x y ∧ Q x y`
+#. §7: `rcases h with ⟨x, y, ⟨hP, hQ⟩⟩`
+#. §8: ```
+#.   A       B       C       three points, not all on one line:
+#.   o-------o       o       at least one of them is off any given line
+#. ```
+#: Game/Levels/IncidenceWorld/level03.lean:13
+msgid "First, let's show that every line misses at least one point. It sounds obvious, but it isn't one of our axioms,\n"
+"so we have to prove it from them!\n"
+"\n"
+"The key is that we have three distinct non-collinear points. Remember, the axiom giving them is called §0:\n"
+"§1\n"
+"\n"
+"To use it, our versatile friend §2 comes to the rescue again. If you type §3,\n"
+"all the new variables (A, B, C, ...) show up in your context. You can name them with\n"
+"§4.\n"
+"\n"
+"In general, if you have a theorem §5 saying §6, you extract its pieces with\n"
+"§7.\n"
+"\n"
+"§8"
+msgstr "Per prima cosa, mostriamo che ogni retta lascia fuori almeno un punto. Sembra ovvio, ma non è uno dei nostri assiomi,\n"
+"quindi dobbiamo dimostrarlo a partire da essi!\n"
+"\n"
+"La chiave è che abbiamo tre punti distinti non allineati. Ricorda, l'assioma che ce li dà si chiama §0:\n"
+"§1\n"
+"\n"
+"Per usarlo, ci viene di nuovo in soccorso il nostro versatile amico §2. Se scrivi §3,\n"
+"tutte le nuove variabili (A, B, C, ...) compaiono nel contesto. Puoi dar loro un nome con\n"
+"§4.\n"
+"\n"
+"In generale, se hai un teorema §5 che dice §6, ne estrai i pezzi con\n"
+"§7.\n"
+"\n"
+"§8"
+
+#: Game/TheoremDoc.lean:242
+msgid "For three distinct points, being collinear is the same as lying on the line through two of them."
+msgstr "Per tre punti distinti, essere allineati equivale a stare sulla retta passante per due di essi."
+
+#: Game.lean:32
+msgid "Geometry Game. Based on the Hilbert Game, and made for Argo Summer school (Univ. Autònoma de Barcelona) 2024.\n"
+"\n"
+"## Progress saving\n"
+"\n"
+"The game stores your progress in your local browser storage.\n"
+"If you delete it, your progress will be lost!\n"
+"\n"
+"Heads up: In most browsers, deleting cookies will also clear the local storage\n"
+"(or \"local site data\"). Make sure to download your game progress first!\n"
+"\n"
+"## Credits\n"
+"\n"
+"* **Game Author:** Marc Masdeu\n"
+"* **Past Contributors:** Carlos Caralps, Luis Castillo\n"
+"* **Game Engine:** Alexander Bentkamp, Jon Eugster, Patrick Massot\n"
+"\n"
+"## Resources\n"
+"\n"
+"* The [Lean Zulip chat](https://leanprover.zulipchat.com/) forum\n"
+"* Github: [A Lean Intro to Logic](https://github.com/mmasdeu/geometry)"
+msgstr "Gioco di geometria. Basato sul gioco Hilbert Game e realizzato per la scuola estiva Argo 2024 (Univ. Autònoma de Barcelona).\n"
+"\n"
+"## Salvataggio del progresso\n"
+"\n"
+"Il gioco salva il tuo progresso nella memoria locale del browser.\n"
+"Se la cancelli, perderai il tuo progresso!\n"
+"\n"
+"Attenzione: nella maggior parte dei browser, cancellare i cookie svuota anche la memoria locale\n"
+"(o \"dati locali dei siti\"). Assicurati di scaricare prima il tuo progresso di gioco!\n"
+"\n"
+"## Riconoscimenti\n"
+"\n"
+"* **Autore del gioco:** Marc Masdeu\n"
+"* **Collaboratori precedenti:** Carlos Caralps, Luis Castillo\n"
+"* **Motore di gioco:** Alexander Bentkamp, Jon Eugster, Patrick Massot\n"
+"* **Traduzione italiana:** traduzione automatica di Claude e Codex, rivista da Boris Nagaev\n"
+"\n"
+"## Risorse\n"
+"\n"
+"* Il forum della [chat di Lean su Zulip](https://leanprover.zulipchat.com/)\n"
+"* GitHub: [Un'introduzione alla logica con Lean](https://github.com/mmasdeu/geometry)"
+
+#: Game/Levels/PlaneSeparationWorld/level07.lean:14
+msgid "Getting ready for the final level!"
+msgstr "Prepariamoci per il livello finale!"
+
+#. §0: $m$
+#. §1: $\\ell$
+#. §2: $A$
+#. §3: $m$
+#. §4: $\\ell$
+#. §5: $E$
+#. §6: $m$
+#. §7: $\\ell$
+#. §8: $A$
+#: Game/Levels/PlaneSeparationWorld/level07.lean:59
+msgid "Given lines §0 and §1 and a point §2 in §3 and not in §4, there\n"
+"exists a point §5 not in §6 on the same side of §7 as §8."
+msgstr "Date le rette §0 e §1 e un punto §2 che sta su §3 e non su §4,\n"
+"esiste un punto §5 che non sta su §6 e sta dalla stessa parte di §8 rispetto a §7."
+
+#. §0: $m$
+#. §1: $\\ell$
+#. §2: $A$
+#. §3: $m$
+#. §4: $\\ell$
+#. §5: $E$
+#. §6: $m$
+#. §7: $\\ell$
+#. §8: $A$
+#: Game/TheoremDoc.lean:267
+msgid "Given lines §0 and §1 and a point §2 on §3 but not on §4, there is\n"
+"a point §5, not on §6, on the same side of §7 as §8."
+msgstr "Date le rette §0 e §1 e un punto §2 su §3 ma non su §4, esiste\n"
+"un punto §5, non su §6, dalla stessa parte di §8 rispetto a §7."
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:37
+msgid "Given three collinear points A, B, C and a line ℓ, if A and B are on the same side of\n"
+"ℓ and B and C are on the same side of ℓ, then A and C are on the same side of ℓ."
+msgstr "Dati tre punti allineati A, B, C e una retta ℓ, se A e B stanno dalla stessa parte di\n"
+"ℓ e B e C stanno dalla stessa parte di ℓ, allora A e C stanno dalla stessa parte di ℓ."
+
+#: Game/Levels/BetweennessWorld/level01.lean:23
+msgid "Given three distinct collinear points A, B and C, if B lies between A and C, then A does not lie between B and C."
+msgstr "Dati tre punti distinti allineati A, B e C, se B sta tra A e C, allora A non sta tra B e C."
+
+#: Game/Levels/IncidenceWorld/level07.lean:32
+msgid "Given three distinct points, they are collinear if and only if the last one is in the line through the first two."
+msgstr "Dati tre punti distinti, sono allineati se e solo se l'ultimo giace sulla retta passante per i primi due."
+
+#: Game/Levels/PlaneSeparationWorld/level06.lean:53
+msgid "Given three non-collinear points A, B, C and a line ℓ, if A and B are on the same side of\n"
+"ℓ and B and C are on the same side of ℓ, then A and C are on the same side of ℓ."
+msgstr "Dati tre punti non allineati A, B, C e una retta ℓ, se A e B stanno dalla stessa parte di\n"
+"ℓ e B e C stanno dalla stessa parte di ℓ, allora A e C stanno dalla stessa parte di ℓ."
+
+#: Game/Levels/BetweennessWorld/level05.lean:28
+msgid "Given three points A B C such that A * B * C, the third one is in the line through the others."
+msgstr "Dati tre punti A, B, C tali che A * B * C, il terzo giace sulla retta passante per gli altri due."
+
+#: Game/Levels/BetweennessWorld/level04.lean:23
+msgid "Given two different collinear points A and B, there is a third C that shares the same line with them and satisfies A * B * C."
+msgstr "Dati due punti diversi allineati A e B, esiste un terzo punto C che sta sulla loro stessa retta e soddisfa A * B * C."
+
+#: Game/Levels/BetweennessWorld/level07.lean:29
+msgid "Given two distinct points A, B, there exist points C, D such that A * B * C and B * C * D."
+msgstr "Dati due punti distinti A, B, esistono punti C, D tali che A * B * C e B * C * D."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `C`
+#. §3: `A`
+#. §4: `B`
+#: Game/TheoremDoc.lean:154
+msgid "Given §0 and §1, it gives you a point §2 further along the ray from §3 through §4."
+msgstr "Dati §0 e §1, ti dà un punto §2 più avanti lungo la semiretta che parte da §3 e passa per §4."
+
+#. §0: `A * B * C`
+#. §1: `B`
+#. §2: `C`
+#. §3: `r`
+#. §4: `A`
+#. §5: `r`
+#: Game/TheoremDoc.lean:201
+#: Game/TheoremDoc.lean:206
+#: Game/TheoremDoc.lean:211
+msgid "Given §0, if §1 and §2 are on a line §3, then §4 is on §5 too."
+msgstr "Dato §0, se §1 e §2 stanno su una retta §3, allora anche §4 sta su §5."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A`
+#: Game/TheoremDoc.lean:52
+msgid "Good news: the line through §0 and §1 always contains §2."
+msgstr "Buone notizie: la retta passante per §0 e §1 contiene sempre §2."
+
+#: Game/Levels/IncidenceWorld/level08.lean:67
+msgid "Great job! You're now ready to study a new set of axioms!"
+msgstr "Ottimo lavoro! Ora puoi passare a un nuovo gruppo di assiomi!"
+
+#: Game/Levels/TutorialWorld/L03apply.lean:30
+#: Game/Levels/TutorialWorld.lean:47
+msgid "Great!"
+msgstr "Ottimo!"
+
+#: Game/Levels/TutorialWorld/L00assumption.lean:34
+msgid "Great! Now let's move on to the next level..."
+msgstr "Ottimo! Ora passiamo al livello successivo..."
+
+#: Game/Levels/TutorialWorld/L08have.lean:56
+msgid "Great! On to more tactics..."
+msgstr "Ottimo! Avanti con altre tattiche..."
+
+#. §0: $A$
+#. §1: $B$
+#. §2: $r$
+#. §3: $A \\notin s$
+#. §4: $A$
+#. §5: $A \\in s$
+#. §6: $B \\notin s$
+#. §7: $B$
+#. §8: $A$
+#. §9: $B$
+#. §10: $s$
+#. §11: $s$
+#. §12: $A$
+#. §13: $B$
+#. §14: $r$
+#. §15: $r \\neq s$
+#. §16: `hABr : r = line_through A B`
+#. §17: `rw [hABr] at h ⊢`
+#. §18: `r`
+#. §19: `A`
+#. §20: `B`
+#. §21: `incidence`
+#: Game/Levels/IncidenceWorld/level06.lean:13
+msgid "Here we prove that, given two different lines, some point of the first one is not on the second.\n"
+"\n"
+"Here's a possible plan to get you started. Write all the details on paper before you start typing!\n"
+"\n"
+"*Proof sketch:*\n"
+"\n"
+"1. Take two points §0 and §1 on the line §2.\n"
+"2. Split into cases:\n"
+"  - If §3, there's nothing to do: §4 is the point we're after.\n"
+"  - If §5, show that §6, so §7 is the point we want. (Indeed, if both §8 and §9 were in §10, then\n"
+"    §11 would be the line through §12 and §13, which is §14, contradicting §15.)\n"
+"\n"
+"In Lean, the first step gives you §16. Rewrite with it (§17) so that §18 is\n"
+"expressed through §19 and §20, which is what §21 needs."
+msgstr "Qui dimostriamo che, date due rette diverse, qualche punto della prima non sta sulla seconda.\n"
+"\n"
+"Ecco un possibile piano per cominciare. Scrivi tutti i dettagli su carta prima di metterti a digitare!\n"
+"\n"
+"*Schema della dimostrazione:*\n"
+"\n"
+"1. Prendi due punti §0 e §1 sulla retta §2.\n"
+"2. Distingui i casi:\n"
+"  - Se §3, non c'è nulla da fare: §4 è il punto che cerchiamo.\n"
+"  - Se §5, mostra che §6, quindi §7 è il punto che vogliamo. (Infatti, se sia §8 sia §9 stessero su §10, allora\n"
+"    §11 sarebbe la retta passante per §12 e §13, cioè §14, in contraddizione con §15.)\n"
+"\n"
+"In Lean, il primo passo ti dà §16. Riscrivi con questa ipotesi (§17) in modo che §18 risulti\n"
+"espressa tramite §19 e §20, ed è proprio ciò che serve a §21."
+
+#. §0: `↔`
+#. §1: `between_symmetric`
+#. §2: `A * B * C`
+#. §3: `C * B * A`
+#. §4: `rw`
+#: Game/Levels/PlaneSeparationWorld/level03.lean:16
+msgid "Here we show that being on the same side is symmetric: if A is on the same side as B, then B is on the same side as A.\n"
+"You only need to prove one implication. The other one works the same way, so we'll hand you the full\n"
+"§0 for free in the Theorem list.\n"
+"\n"
+"Tip: §1 (from the previous world) turns §2 into §3 with §4."
+msgstr "Qui mostriamo che stare dalla stessa parte è una relazione simmetrica: se A sta dalla stessa parte di B, allora B sta dalla stessa parte di A.\n"
+"Ti basta dimostrare un'implicazione. L'altra funziona allo stesso modo, quindi l'intera\n"
+"equivalenza §0 te la regaliamo nell'elenco dei teoremi.\n"
+"\n"
+"Consiglio: §1 (dal mondo precedente) trasforma §2 in §3 con §4."
+
+#. §0: `different_of_between_??`
+#. §1: `different_of_between_13`
+#. §2: `A * B * C`
+#: Game/Levels/BetweennessWorld/level02.lean:13
+msgid "Here we show that you can't squeeze a point between itself and itself. (Sorry, no point-splitting!)\n"
+"The first axiom of order will help: §0.\n"
+"There are three variations in the *Theorems* list, and the numbers tell you which two of the three\n"
+"points are different: §1 says that the first and third points of §2 are different."
+msgstr "Qui mostriamo che non si può infilare nessun punto tra un punto e sé stesso. (Spiacenti, vietato spezzare i punti!)\n"
+"Ti aiuterà il primo assioma d'ordine: §0.\n"
+"Nell'elenco *Teoremi* ce ne sono tre varianti, e i numeri indicano quali due dei tre\n"
+"punti sono diversi: §1 dice che il primo e il terzo punto di §2 sono diversi."
+
+#. §0: `have`
+#. §1: `r = line_through A B`
+#. §2: `s = line_through A B`
+#. §3: `have h : P = Q`
+#. §4: `h : P = Q`
+#. §5: `⊢ P = Q`
+#. §6: `h`
+#. §7: `h : P = Q`
+#. §8: `\\·`
+#. §9: `Shift+3`
+#. §10: `have hr : r = line_through B C`
+#. §11: `hr`
+#. §12: ```
+#. have hr : r = line_through B C
+#. · sorry
+#. · sorry
+#. ```
+#. §13: `sorry`
+#: Game/Levels/TutorialWorld/L08have.lean:10
+msgid "Here's a new tactic: §0. It adds a new hypothesis to your context (which, of course, you have to prove!).\n"
+"It's great for structuring proofs. In this level, it's handy to first prove §1, then\n"
+"§2, and after that the rest follows easily.\n"
+"\n"
+"The syntax is §3. It adds the hypothesis §4 to the local\n"
+"context and splits the proof into two goals. First, Lean asks you to prove §5 (without having §6).\n"
+"Then it asks you to prove the goal you had before, this time with the help of §7.\n"
+"\n"
+"**Pro tip:** proofs are getting longer now. Whenever you have two or more goals at once, use *bullet points*\n"
+"to keep them apart. Type them with §8, or, if you have a Catalan keyboard, directly\n"
+"(middle dot, §9). Inside each bullet block you'll only see one goal.\n"
+"\n"
+"For example, you could start with §10 (call §11 whatever you like).\n"
+"Since two goals appear, you can write:\n"
+"\n"
+"§12\n"
+"\n"
+"Replace each §13 with a proof of the corresponding goal.\n"
+"\n"
+"Let's go!"
+msgstr "Ecco una nuova tattica: §0. Aggiunge una nuova ipotesi al contesto (che, naturalmente, devi dimostrare!).\n"
+"È ottima per strutturare le dimostrazioni. In questo livello conviene dimostrare prima §1, poi\n"
+"§2, e dopo il resto segue facilmente.\n"
+"\n"
+"La sintassi è §3. Il comando aggiunge l'ipotesi §4 al contesto\n"
+"locale e divide la dimostrazione in due goal. Prima Lean ti chiede di dimostrare §5 (senza avere §6).\n"
+"Poi ti chiede di dimostrare il goal che avevi prima, stavolta con l'aiuto di §7.\n"
+"\n"
+"**Consiglio da esperti:** ora le dimostrazioni si allungano. Quando hai due o più goal contemporaneamente, usa i *punti elenco*\n"
+"per tenerli separati. Si digitano con §8 oppure, se hai una tastiera catalana, direttamente\n"
+"(punto mediano, §9). All'interno di ciascun blocco vedrai un solo goal.\n"
+"\n"
+"Per esempio, potresti iniziare con §10 (chiama §11 come preferisci).\n"
+"Dato che compaiono due goal, puoi scrivere:\n"
+"\n"
+"§12\n"
+"\n"
+"Sostituisci ogni §13 con una dimostrazione del goal corrispondente.\n"
+"\n"
+"Andiamo!"
+
+#: Game/Levels/BetweennessWorld/level04.lean:13
+msgid "Here's a variation of the previous lemma. Try it on your own!\n"
+"Paper proof first, Lean second."
+msgstr "Ecco una variante del lemma precedente. Prova a dimostrarla in autonomia!\n"
+"Prima la dimostrazione su carta, poi Lean."
+
+#: Game.lean:57
+msgid "Hilbert Geometry"
+msgstr "Geometria di Hilbert"
+
+#: Game.lean:7
+msgid "Hilbert Geometry Game"
+msgstr "Il Gioco della Geometria di Hilbert"
+
+#: Game/Levels/PlaneSeparationWorld/level05.lean:31
+msgid "If A and C are not on the same side of the line ℓ, then there is a point P on ℓ which is either A, or C, or lies strictly between them."
+msgstr "Se A e C non stanno dalla stessa parte della retta ℓ, allora esiste un punto P su ℓ che è A, oppure C, oppure sta strettamente tra di essi."
+
+#: Game/Levels/TutorialWorld/L01rw.lean:27
+msgid "If A, B and C are points with A = B and B = C, then A = C."
+msgstr "Se A, B e C sono punti con A = B e B = C, allora A = C."
+
+#: Game/Levels/TutorialWorld/L02rwbis.lean:21
+msgid "If A, B and C are points with B = A and B = C, then A = C."
+msgstr "Se A, B e C sono punti con B = A e B = C, allora A = C."
+
+#: Game/Levels/PlaneSeparationWorld/level04.lean:37
+msgid "If A, B and C are three non-collinear points, then A ≠ C."
+msgstr "Se A, B e C sono tre punti non allineati, allora A ≠ C."
+
+#: Game/Levels/IncidenceWorld/level02.lean:39
+msgid "If points A and B are both in distinct lines r and s, then A = B."
+msgstr "Se i punti A e B stanno entrambi sulle rette distinte r e s, allora A = B."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A = B`
+#: Game/TheoremDoc.lean:82
+msgid "If two different lines both contain two points §0 and §1, then §2. (Two lines can't share two different points.)"
+msgstr "Se due rette diverse contengono entrambe due punti §0 e §1, allora §2. (Due rette non possono avere in comune due punti diversi.)"
+
+#. §0: `P`
+#. §1: `Q`
+#. §2: `ℓ`
+#. §3: `ℓ`
+#. §4: `P`
+#. §5: `Q`
+#. §6: `ℓ = line_through P Q`
+#. §7: ```
+#.  ──P────Q──── ℓ
+#. ```
+#. §8: `rw`
+#. §9: `rw [incidence h1 h2 h3]`
+#. §10: `h1 : P ∈ ℓ`
+#. §11: `h2 : Q ∈ ℓ`
+#. §12: `h3 : P ≠ Q`
+#: Game/TheoremDoc.lean:62
+msgid "If two different points §0 and §1 are on a line §2, then §3 is *the* line through §4 and §5:\n"
+"§6. In other words, two points pin down a line.\n"
+"§7\n"
+"Handy with §8: §9, where §10, §11 and §12."
+msgstr "Se due punti diversi §0 e §1 stanno su una retta §2, allora §3 è *la* retta passante per §4 e §5:\n"
+"§6. In altre parole, due punti determinano una retta.\n"
+"§7\n"
+"Comodo con §8: §9, dove §10, §11 e §12."
+
+#: Game/Levels/IncidenceWorld/level06.lean:35
+msgid "If two lines are different, there is a point in one that is not in the other"
+msgstr "Se due rette sono diverse, c'è un punto dell'una che non sta sull'altra"
+
+#: Game/TheoremDoc.lean:97
+msgid "If two lines are different, there's a point on the first that isn't on the second."
+msgstr "Se due rette sono diverse, c'è un punto della prima che non sta sulla seconda."
+
+#: Game/Levels/TutorialWorld/L06intro.lean:32
+msgid "If two lines contain two distinct points, then they are the same line."
+msgstr "Se due rette contengono gli stessi due punti distinti, allora sono la stessa retta."
+
+#: Game/TheoremDoc.lean:72
+msgid "If two lines share two different points, they're really the same line."
+msgstr "Se due rette hanno in comune due punti diversi, sono in realtà la stessa retta."
+
+#: Game/Levels/TutorialWorld/L08have.lean:40
+msgid "If two lines share two distinct points, then they are the same line."
+msgstr "Se due rette hanno in comune due punti distinti, allora sono la stessa retta."
+
+#. §0: `r`
+#. §1: `s`
+#: Game/Levels/IncidenceWorld/level05.lean:33
+msgid "If two lines §0 and §1 do not share a point, then they are not equal."
+msgstr "Se un punto giace su una delle rette §0 e §1 ma non sull'altra, allora le due rette non sono uguali."
+
+#. §0: `A * B * C`
+#. §1: `B`
+#. §2: `A`
+#. §3: `C`
+#. §4: `A ≠ B`
+#: Game/TheoremDoc.lean:122
+msgid "If §0 (§1 is between §2 and §3), then §4."
+msgstr "Se §0 (§1 sta tra §2 e §3), allora §4."
+
+#. §0: `A`
+#. §1: `C`
+#. §2: `ℓ`
+#. §3: `ℓ`
+#. §4: `A`
+#. §5: `C`
+#. §6: ```
+#.  A •
+#.  ───X─── ℓ
+#.      • C
+#. ```
+#: Game/TheoremDoc.lean:257
+msgid "If §0 and §1 are not on the same side of §2, then some point of §3 lies between §4 and §5.\n"
+"§6"
+msgstr "Se §0 e §1 non stanno dalla stessa parte di §2, allora qualche punto di §3 sta tra §4 e §5.\n"
+"§6"
+
+#. §0: `P`
+#. §1: `Q`
+#. §2: $\\ell$
+#. §3: $P \\notin \\ell$
+#: Game/TheoremDoc.lean:232
+#: Game/TheoremDoc.lean:237
+#: Game/Levels/PlaneSeparationWorld/level01.lean:45
+msgid "If §0 and §1 are on the same side of a line §2, then §3."
+msgstr "Se §0 e §1 stanno dalla stessa parte di una retta §2, allora §3."
+
+#. §0: `A, B, C`
+#. §1: `A ≠ C`
+#: Game/TheoremDoc.lean:273
+msgid "If §0 are not collinear, then §1."
+msgstr "Se §0 non sono allineati, allora §1."
+
+#. §0: `A B C D E F`
+#. §1: `{A, B, C}`
+#. §2: `{D, E, F}`
+#. §3: `A, B, C`
+#. §4: `D, E, F`
+#: Game/TheoremDoc.lean:142
+msgid "If §0 are six points and the set §1 equals the set §2\n"
+"(same points, maybe in a different order or repeated), then §3 are collinear\n"
+"if and only if §4 are."
+msgstr "Se §0 sono sei punti e l'insieme §1 è uguale all'insieme §2\n"
+"(stessi punti, magari in un altro ordine o ripetuti), allora §3 sono allineati\n"
+"se e solo se lo sono §4."
+
+#. §0: `A * B * C`
+#. §1: `∃ ℓ, A ∈ ℓ ∧ B ∈ ℓ ∧ C ∈ ℓ`
+#: Game/TheoremDoc.lean:137
+msgid "If §0, then the three points lie on a common line: §1."
+msgstr "Se §0, allora i tre punti stanno su una stessa retta: §1."
+
+#. §0: `A * B * C`
+#. §1: `A`
+#. §2: `B`
+#. §3: `C`
+#: Game/TheoremDoc.lean:216
+#: Game/TheoremDoc.lean:221
+#: Game/TheoremDoc.lean:226
+msgid "If §0, then §1 is on the line through §2 and §3."
+msgstr "Se §0, allora §1 sta sulla retta passante per §2 e §3."
+
+#. §0: `A * B * C`
+#. §1: `A ≠ C`
+#: Game/TheoremDoc.lean:127
+#: Game/TheoremDoc.lean:132
+msgid "If §0, then §1."
+msgstr "Se §0, allora §1."
+
+#. §0: `A ≠ B`
+#. §1: `A * B * (point_on_ray A B)`
+#. §2: `A`
+#. §3: `B`
+#: Game/TheoremDoc.lean:149
+msgid "If §0, then §1: going from §2 through §3, you can always go a bit further."
+msgstr "Se §0, allora §1: andando da §2 attraverso §3, puoi sempre spingerti un po' più in là."
+
+#. §0: $p$
+#. §1: $q$
+#. §2: $r$
+#. §3: $p \\lor q$
+#. §4: $r \\lor p \\lor r$
+#. §5: $p \\lor (q \\land r)$
+#: Game/Levels/TutorialWorld/L12tauto.lean:29
+msgid "If §0, §1 and §2 are three true-false statements, and we know §3 and §4, then\n"
+"we have §5."
+msgstr "Se §0, §1 e §2 sono tre enunciati, ciascuno vero o falso, e sappiamo §3 e §4, allora\n"
+"vale §5."
+
+#. §0: $A = B$
+#. §1: $C = D$
+#. §2: $B = C$
+#. §3: $B = C$
+#: Game/Levels/TutorialWorld/L00assumption.lean:29
+msgid "If §0, §1 and §2, then §3."
+msgstr "Se §0, §1 e §2, allora §3."
+
+#: Game/Levels/TutorialWorld/L11rcases2or.lean:30
+msgid "If ℓ is any line in the plane Ω and either the point P or the point Q is in ℓ, then ℓ is not an empty line."
+msgstr "Se ℓ è una retta qualsiasi del piano Ω e il punto P oppure il punto Q sta su ℓ, allora ℓ non è una retta vuota."
+
+#. §0: `collinear`
+#. §1: `rw`
+#. §2: `∀ {X : Ω}, X ∈ {A, B, C} → X ∈ r`
+#. §3: `simp`
+#. §4: `h : P ∧ Q ∧ R`
+#. §5: `h.1 : P`
+#. §6: `h.2.1 : Q`
+#. §7: `h.2.2 : R`
+#. §8: `rcases h1 with ⟨ℓ, hℓ⟩`
+#. §9: `hℓ`
+#. §10: `incidence`
+#. §11: `rw`
+#. §12: `rw [← incidence ...]`
+#. §13: `←`
+#. §14: `\\l`
+#. §15: `line_through A B`
+#. §16: `ℓ`
+#: Game/Levels/IncidenceWorld/level07.lean:16
+msgid "In the worlds to come we'll often need this criterion for collinearity. Here are some hints to help you through it!\n"
+"\n"
+"**Hint 1:** Whenever you see the word §0, the §1 tactic will make progress.\n"
+"\n"
+"**Hint 2:** Whenever you find a goal or hypothesis of the form §2, the §3 tactic will make progress.\n"
+"\n"
+"**Hint 2.5:** If §4, then §5, §6 and §7. After §8 the hypothesis §9\n"
+"has exactly this form.\n"
+"\n"
+"**Hint 3:** For the first goal, try the theorem §10 with the §11 tactic. Writing §12 (with the\n"
+"arrow §13, typed §14) replaces §15 by §16 instead of the other way round."
+msgstr "Nei prossimi mondi ci servirà spesso questo criterio di allineamento. Ecco qualche suggerimento per aiutarti!\n"
+"\n"
+"**Suggerimento 1:** ogni volta che vedi la parola §0, la tattica §1 ti farà avanzare.\n"
+"\n"
+"**Suggerimento 2:** ogni volta che trovi un goal o un'ipotesi della forma §2, la tattica §3 ti farà avanzare.\n"
+"\n"
+"**Suggerimento 2.5:** se §4, allora §5, §6 e §7. Dopo §8 l'ipotesi §9\n"
+"ha esattamente questa forma.\n"
+"\n"
+"**Suggerimento 3:** per il primo goal, prova il teorema §10 con la tattica §11. Scrivere §12 (con la\n"
+"freccia §13, che si digita §14) sostituisce §15 con §16 invece del contrario."
+
+#: Game/Levels/IncidenceWorld.lean:13
+msgid "Incidence World"
+msgstr "Mondo Incidenza"
+
+#: Game/Levels/TutorialWorld/L06intro.lean:7
+msgid "Intro(ducing) hypotheses"
+msgstr "Intro(durre) ipotesi"
+
+#. §0: `r = line_through A B`
+#. §1: `have`
+#: Game/Levels/TutorialWorld/L08have.lean:45
+msgid "Introduce the hypothesis §0 using the tactic §1."
+msgstr "Introduci l'ipotesi §0 usando la tattica §1."
+
+#. §0: $P$
+#. §1: $P$
+#. §2: $Q$
+#: Game/Levels/IncidenceWorld/level00.lean:30
+msgid "It is not true that a point §0 misses the line through §1 and §2."
+msgstr "Non è vero che un punto §0 stia fuori dalla retta passante per §1 e §2."
+
+#. §0: `⊢ ∃ x, P x`
+#. §1: `∃`
+#. §2: `P x`
+#. §3: `use`
+#. §4: `a`
+#. §5: `P`
+#. §6: `use a`
+#. §7: `⊢ P a`
+#. §8: $P$
+#. §9: `line_through P P`
+#. §10: `use line_through P P`
+#: Game/Levels/TutorialWorld/L09use.lean:12
+msgid "Later on we'll need to prove that something *exists*.\n"
+"The goal will look like §0, where §1 reads *there exists* and\n"
+"§2 means *x satisfies property P*. So the goal says 'there is an x with property P'.\n"
+"That's where §3 comes in. If you know that an object §4 satisfies §5, then §6\n"
+"turns the goal into §7.\n"
+"\n"
+"In the example below, we need a line containing a given point §8. Any line will do, for instance\n"
+"the one given by the axiom §9. It looks a bit odd, but the axiom always\n"
+"gives us a line through the two given points, even if they're the same one. That's fine for us.\n"
+"Type §10 and then finish with tactics you already know."
+msgstr "Più avanti dovremo dimostrare che qualcosa *esiste*.\n"
+"Il goal avrà la forma §0, dove §1 si legge *esiste* e\n"
+"§2 significa *x soddisfa la proprietà P*. Quindi il goal dice \"esiste un x con la proprietà P\".\n"
+"È qui che entra in gioco §3. Se sai che un oggetto §4 soddisfa §5, allora §6\n"
+"trasforma il goal in §7.\n"
+"\n"
+"Nell'esempio qui sotto ci serve una retta che contenga un punto dato §8. Va bene qualsiasi retta, per esempio\n"
+"quella data dall'assioma §9. Sembra un po' strano, ma l'assioma ci dà sempre\n"
+"una retta passante per i due punti dati, anche se coincidono. A noi va benissimo così.\n"
+"Scrivi §10 e poi concludi con tattiche che già conosci."
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:45
+msgid "Let's deal with the boring cases first: A = B, A = C, B = C"
+msgstr "Prima occupiamoci dei casi noiosi: A = B, A = C, B = C"
+
+#. §0: `point_on_ray A B`
+#. §1: `C`
+#. §2: `A * B * C`
+#. §3: `point_on_ray_prop h`
+#. §4: `h`
+#. §5: `A ≠ B`
+#. §6: `A ≠ B`
+#. §7: `C`
+#. §8: `B ≠ C`
+#. §9: `A * B * C`
+#. §10: `different_of_between_..`
+#. §11: `D`
+#. §12: ```
+#. A ---- B ---- C ---- D
+#. ```
+#: Game/Levels/BetweennessWorld/level07.lean:13
+msgid "Let's practice with one more axiom: §0 is a point §1 with §2.\n"
+"The fact that it really works is called §3, where §4 is a proof that §5.\n"
+"\n"
+"You'll use it twice: first with §6 to get §7, then with §8\n"
+"(which follows from §9 via one of the §10 theorems) to get §11.\n"
+"\n"
+"§12"
+msgstr "Facciamo pratica con un altro assioma: §0 è un punto §1 con §2.\n"
+"Che funzioni davvero lo garantisce §3, dove §4 è una dimostrazione di §5.\n"
+"\n"
+"Lo userai due volte: prima con §6 per ottenere §7, poi con §8\n"
+"(che segue da §9 tramite uno dei teoremi §10) per ottenere §11.\n"
+"\n"
+"§12"
+
+#: Game/Levels/IncidenceWorld/level03.lean:9
+#: Game/Levels/IncidenceWorld/level04.lean:11
+msgid "Lines are thin"
+msgstr "Le rette sono sottili"
+
+#. §0: `intro`
+#. §1: `→`
+#. §2: `intro`
+#. §3: `⊢`
+#. §4: `→`
+#. §5: `P → Q`
+#. §6: `⊢ IT RAINS → I GET WET`
+#. §7: `intro h`
+#. §8: `h : IT RAINS`
+#. §9: `⊢ I GET WET`
+#. §10: `incidence`
+#. §11: `intro`
+#. §12: `intro h1 h2 h3 h4`
+#. §13: `incidence`
+#. §14: `rewrite`
+#. §15: `r`
+#. §16: `line_through A B`
+#. §17: `rw [incidence h1 h2 h4]`
+#. §18: `incidence`
+#. §19: `h1 h2 h4`
+#. §20: `r = line_through A B`
+#. §21: `rw`
+#. §22: `s`
+#: Game/Levels/TutorialWorld/L06intro.lean:10
+msgid "Meet the §0 tactic. Whenever the goal has a §1, §2 moves the left side into your\n"
+"local context as a new hypothesis, just above the §3. [**Remember:** §4 means\n"
+"**implication**. §5 reads 'P implies Q', i.e. 'if P happens, then Q happens'.]\n"
+"For example, with the goal §6, typing §7 gives you a new hypothesis\n"
+"§8 and the goal becomes §9.\n"
+"\n"
+"To solve this level you'll need a theorem that was just added to the *Theorems* list.\n"
+"It's called §10. Click on it in the *Theorems* panel to see what it says.\n"
+"\n"
+"**Pro tip:** you don't need one §11 per line. Put them together: §12 adds four\n"
+"new hypotheses at once. Once you've introduced them all, compare\n"
+"your goal with §13. Notice that we can §14 with it! Given the first\n"
+"three hypotheses it asks for, we can turn the line §15 into §16. Type §17 and\n"
+"see how the goal changes. (Here §18 is applied to the hypotheses §19: we hand it the proofs it asks for,\n"
+"and in return it gives us an equation §20 that §21 can use.) To finish, do the same for the line §22."
+msgstr "Ti presento la tattica §0. Ogni volta che nel goal compare §1, §2 sposta il lato sinistro nel tuo\n"
+"contesto locale come nuova ipotesi, subito sopra il simbolo §3. [**Ricorda:** §4 indica\n"
+"l'**implicazione**. §5 si legge \"P implica Q\", cioè \"se succede P, allora succede Q\".]\n"
+"Per esempio, con il goal §6, scrivendo §7 ottieni una nuova ipotesi\n"
+"§8 e il goal diventa §9.\n"
+"\n"
+"Per risolvere questo livello ti servirà un teorema appena aggiunto all'elenco *Teoremi*.\n"
+"Si chiama §10. Cliccaci sopra nel pannello *Teoremi* per vedere che cosa dice.\n"
+"\n"
+"**Consiglio da esperti:** non serve un §11 per riga. Mettili insieme: §12 aggiunge quattro\n"
+"nuove ipotesi in un colpo solo. Una volta introdotte tutte, confronta\n"
+"il goal con §13. Nota che possiamo usarlo con §14! Fornendogli le prime\n"
+"tre ipotesi che richiede, possiamo trasformare la retta §15 in §16. Scrivi §17 e\n"
+"guarda come cambia il goal. (Qui §18 viene applicato alle ipotesi §19: gli forniamo le dimostrazioni che chiede,\n"
+"e in cambio ci dà un'uguaglianza §20 che §21 può usare.) Per finire, fai lo stesso per la retta §22."
+
+#. §0: `simp`
+#. §1: `h`
+#. §2: `simp at h`
+#. §3: `simp`
+#. §4: `not_not`
+#. §5: `@[simp] lemma not_not (p : Prop) : ¬¬ p ↔ p`
+#. §6: `@[simp]`
+#. §7: `simp`
+#. §8: `¬¬ p`
+#. §9: `p`
+#. §10: `line_through_left`
+#. §11: `line_through_right`
+#. §12: `@[simp]`
+#. §13: `simp`
+#: Game/Levels/IncidenceWorld/level00.lean:13
+msgid "Meet §0, a powerful tactic that can crush goals which would be really tedious to do by hand. It uses lemmas\n"
+"already in our database to make the goal simpler. You can also simplify a hypothesis §1 by writing §2.\n"
+"As the game goes on, §3 will get better and better, because we tag more lemmas as *simp lemmas* along the way.\n"
+"\n"
+"For example, **Lean** has a lemma called §4 saying that a double negation is the same as the plain statement:\n"
+"\n"
+"§5\n"
+"\n"
+"The §6 in front tells the §7 tactic to replace every §8 with §9. There are lots of lemmas like this\n"
+"in **Lean**, which is what makes the tactic so strong. We've also tagged §10 and §11\n"
+"with §12. Since §13 keeps going until it can't simplify any further, you can solve this level in one go."
+msgstr "Ecco §0, una tattica potente capace di demolire goal che a mano sarebbero davvero noiosi da dimostrare. Usa i lemmi\n"
+"già presenti nel nostro database per semplificare il goal. Puoi anche semplificare un'ipotesi §1 scrivendo §2.\n"
+"Man mano che il gioco va avanti, §3 diventerà sempre più efficace, perché strada facendo etichettiamo sempre più lemmi come *lemmi simp*.\n"
+"\n"
+"Per esempio, **Lean** ha un lemma chiamato §4 secondo cui una doppia negazione equivale all'enunciato di partenza:\n"
+"\n"
+"§5\n"
+"\n"
+"L'etichetta §6 davanti dice alla tattica §7 di sostituire ogni §8 con §9. In **Lean** ci sono moltissimi lemmi come questo,\n"
+"ed è ciò che rende la tattica così forte. Abbiamo anche etichettato §10 e §11\n"
+"con §12. Dato che §13 va avanti finché non può semplificare oltre, puoi risolvere questo livello in un colpo solo."
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:56
+msgid "Name the line through A, C, B"
+msgstr "Dai un nome alla retta passante per A, C, B"
+
+#. §0: `rw`
+#. §1: `h : A = B`
+#. §2: `A = B`
+#. §3: `A`
+#. §4: `rw [h]`
+#. §5: `B`
+#. §6: `A`
+#. §7: `B`
+#. §8: `C`
+#. §9: `Ω`
+#. §10: $A = B$
+#. §11: $B = C$
+#. §12: $A = C$
+#: Game/Levels/TutorialWorld/L01rw.lean:10
+msgid "Next up is §0 (short for rewrite). Rewriting is one of the most basic proof methods:\n"
+"if two things are equal, you can swap one for the other.\n"
+"\n"
+"For example, if §1 is in your local context (that is, a proof of §2)\n"
+"and your goal contains some §3s, then §4 turns them all into §5s.\n"
+"\n"
+"Look at the local context: §6, §7 and §8 are points of the plane §9. We want to prove that if §10\n"
+"and §11, then §12.\n"
+"\n"
+"Try a sequence of rewrite steps by typing them in the box below."
+msgstr "Ora tocca a §0 (abbreviazione di \"rewrite\", riscrivere). La riscrittura è uno dei metodi di dimostrazione più elementari:\n"
+"se due cose sono uguali, puoi sostituire l'una con l'altra.\n"
+"\n"
+"Per esempio, se nel contesto locale hai §1 (cioè una dimostrazione di §2)\n"
+"e il goal contiene delle occorrenze di §3, allora §4 le trasforma tutte in §5.\n"
+"\n"
+"Guarda il contesto locale: §6, §7 e §8 sono punti del piano §9. Vogliamo dimostrare che se §10\n"
+"e §11, allora §12.\n"
+"\n"
+"Prova una sequenza di passi di riscrittura scrivendoli nel riquadro qui sotto."
+
+#: Game/Levels/TutorialWorld/L02rwbis.lean:28
+msgid "Nice one!"
+msgstr "Bel colpo!"
+
+#. §0: $m$
+#. §1: $\\ell$
+#. §2: $A$
+#. §3: $m$
+#. §4: $\\ell$
+#. §5: $E$
+#. §6: $m$
+#. §7: $\\ell$
+#. §8: $A$
+#. §9: ```
+#.       D •         (D on ℓ, not on m)
+#.          \\%
+#.   ────────A────── m
+#.            \\%
+#.             • E   (D * A * E)
+#. ```
+#. §10: `mem_line_through_of_between_1`
+#. §11: `_2`
+#. §12: `_3`
+#. §13: `A * B * C`
+#. §14: `A`
+#. §15: `B`
+#. §16: `C`
+#. §17: `same_side ℓ A E`
+#. §18: `A ∉ ℓ`
+#. §19: `E ∉ ℓ`
+#. §20: `∀ x ∈ ℓ, ¬ (A * x * E)`
+#. §21: `AE`
+#. §22: `ℓ`
+#. §23: `equal_lines_of_contain_two_points`
+#. §24: `A ≠ B`
+#. §25: `<;> simp [*]`
+#. §26: $\\ell$
+#. §27: $m$
+#. §28: $D$
+#. §29: $\\ell$
+#. §30: $m$
+#. §31: $D \\neq A$
+#. §32: $E$
+#. §33: $D * A * E$
+#. §34: $s$
+#. §35: $E \\notin \\ell$
+#. §36: $A \\notin \\ell$
+#. §37: $s$
+#. §38: $\\ell$
+#. §39: $D$
+#. §40: $\\ell ≠ s$
+#. §41: $E \\notin m$
+#. §42: $D \\in s$
+#. §43: $D \\notin m$
+#. §44: $A$
+#. §45: $E$
+#. §46: $AE$
+#. §47: $\\ell$
+#. §48: $D$
+#. §49: $A * D * E$
+#. §50: $D * A * E$
+#: Game/Levels/PlaneSeparationWorld/level07.lean:18
+msgid "Now for transitivity with collinear points. The trick is a slick reduction to the case we already know.\n"
+"The key step is the lemma below: given two lines §0 and §1, and a point\n"
+"§2 on §3 but not on §4, find a new point §5 that is not on §6 and is on the same side of §7\n"
+"as §8.\n"
+"\n"
+"§9\n"
+"\n"
+"Three things worth knowing before you start:\n"
+"\n"
+"* The lemmas §10, §11 and §12 say that, if §13, then respectively the first (§14), the second (§15)\n"
+"  or the third (§16) point lies on the line through the other two. Pick the number that matches the point you need.\n"
+"* §17 unfolds to three facts: §18, §19, and §20 (the segment §21 does not meet §22).\n"
+"* To use §23, give it §24 and then close the four membership goals with §25.\n"
+"\n"
+"Here's a sketch of the proof. Most of it is already written for you in **Lean**.\n"
+"\n"
+"1. Prove first that §26 and §27 are distinct.\n"
+"1. Let §28 be a point on §29 not lying on §30 (in particular, §31).\n"
+"1. Using axiom (B2), find a point §32 such that §33. Let §34 be the line through these points.\n"
+"1. Prove that §35 (because §36 and the intersection of §37 and §38 already contains §39). Note that this implies,\n"
+"  in particular, that §40.\n"
+"1. Prove that §41:\n"
+"    - Suppose it were, and show in that case that m = s.\n"
+"    - Since §42 but §43 we get a contradiction.\n"
+"1. Show that §44 is on the same side as §45:\n"
+"    - If the segment §46 did meet §47, the intersection point would be §48.\n"
+"    - This would mean that §49.\n"
+"    - Since we also have §50, we would get a contradiction."
+msgstr "Passiamo ora alla transitività per punti allineati. Il trucco è un'elegante riduzione al caso che conosciamo già.\n"
+"Il passo chiave è il lemma qui sotto: date due rette §0 e §1, e un punto\n"
+"§2 su §3 ma non su §4, trova un nuovo punto §5 che non sta su §6 e sta dalla stessa parte di §8\n"
+"rispetto a §7.\n"
+"\n"
+"§9\n"
+"\n"
+"Tre cose utili da sapere prima di iniziare:\n"
+"\n"
+"* I lemmi §10, §11 e §12 dicono che, se §13, allora rispettivamente il primo (§14), il secondo (§15)\n"
+"  o il terzo (§16) punto giace sulla retta passante per gli altri due. Scegli il numero corrispondente al punto che ti serve.\n"
+"* §17 si espande in tre fatti: §18, §19 e §20 (il segmento §21 non interseca §22).\n"
+"* Per usare §23, passagli §24 e poi chiudi i quattro goal di appartenenza con §25.\n"
+"\n"
+"Ecco uno schema della dimostrazione. Gran parte è già scritta per te in **Lean**.\n"
+"\n"
+"1. Dimostra prima che §26 e §27 sono distinte.\n"
+"1. Sia §28 un punto su §29 che non giace su §30 (in particolare, §31).\n"
+"1. Usando l'assioma (B2), trova un punto §32 tale che §33. Sia §34 la retta passante per questi punti.\n"
+"1. Dimostra che §35 (perché §36 e l'intersezione di §37 e §38 contiene già §39). Nota che questo implica,\n"
+"  in particolare, che §40.\n"
+"1. Dimostra che §41:\n"
+"    - Supponi il contrario e mostra che in tal caso m = s.\n"
+"    - Poiché §42 ma §43, otteniamo una contraddizione.\n"
+"1. Mostra che §44 sta dalla stessa parte di §45:\n"
+"    - Se il segmento §46 intersecasse §47, il punto di intersezione sarebbe §48.\n"
+"    - Questo significherebbe che §49.\n"
+"    - Poiché abbiamo anche §50, otterremmo una contraddizione."
+
+#. §0: `s = line_through A B`
+#: Game/Levels/TutorialWorld/L08have.lean:48
+msgid "Now introduce a new hypothesis §0."
+msgstr "Ora introduci una nuova ipotesi §0."
+
+#. §0: `auxiliary_point`
+#. §1: `E`
+#: Game/Levels/PlaneSeparationWorld/level08.lean:58
+msgid "Now invoke §0 to find a point §1 not in «{m}» and on the same side of ℓ as «{A}»"
+msgstr "Ora invoca §0 per trovare un punto §1 che non sta su «{m}» e sta dalla stessa parte di «{A}» rispetto a ℓ"
+
+#: Game/Levels/PlaneSeparationWorld/level04.lean:14
+msgid "On the way to the final level (I)"
+msgstr "Verso il livello finale (I)"
+
+#: Game/Levels/PlaneSeparationWorld/level05.lean:14
+msgid "On the way to the final level (IV)"
+msgstr "Verso il livello finale (IV)"
+
+#: Game/Levels/BetweennessWorld/level05.lean:38
+#: Game/Levels/BetweennessWorld/level06.lean:43
+msgid "On to the next level! We'll hand you the variations of this one for free,\n"
+"since they're proved in a very similar way."
+msgstr "Avanti con il prossimo livello! Le varianti di questo te le regaliamo,\n"
+"dato che si dimostrano in modo molto simile."
+
+#: Game/Levels/BetweennessWorld/level01.lean:10
+msgid "Ordering matters"
+msgstr "L'ordine conta"
+
+#. §0: `A B C`
+#. §1: `ℓ`
+#. §2: `A`
+#. §3: `B`
+#. §4: `ℓ`
+#. §5: `A`
+#. §6: `C`
+#. §7: `ℓ`
+#. §8: `B`
+#. §9: `C`
+#. §10: `ℓ`
+#. §11: ```
+#.      C
+#.     / \\%
+#.  ──/───\\── ℓ     (ℓ cuts the triangle ABC
+#.   A     B         through exactly two sides)
+#. ```
+#: Game/TheoremDoc.lean:172
+msgid "Pasch's axiom. Take three points §0 that aren't collinear, and a line §1 that\n"
+"contains none of them. If §2 and §3 are on opposite sides of §4, then exactly one\n"
+"of these happens:\n"
+"· §5 and §6 are on opposite sides of §7, or\n"
+"· §8 and §9 are on opposite sides of §10.\n"
+"§11"
+msgstr "Assioma di Pasch. Prendi tre punti §0 non allineati e una retta §1 che\n"
+"non ne contiene nessuno. Se §2 e §3 stanno da parti opposte rispetto a §4, allora si verifica esattamente uno\n"
+"di questi casi:\n"
+"· §5 e §6 stanno da parti opposte rispetto a §7, oppure\n"
+"· §8 e §9 stanno da parti opposte rispetto a §10.\n"
+"§11"
+
+#: Game/Levels/PlaneSeparationWorld.lean:12
+msgid "Plane Separation World"
+msgstr "Mondo Separazione del Piano"
+
+#: Game/Levels/BetweennessWorld/level03.lean:11
+msgid "Points that are in between of each other share a line"
+msgstr "Un punto tra altri due sta sulla loro stessa retta"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:61
+msgid "Prove that A, B, «{E}» are not collinear"
+msgstr "Dimostra che A, B, «{E}» non sono allineati"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:66
+msgid "Prove that A, C, «{E}» are not collinear"
+msgstr "Dimostra che A, C, «{E}» non sono allineati"
+
+#. §0: `collinear_of_equal`
+#. §1: `rw [collinear_of_equal A B E B E A] at hABE`
+#: Game/Levels/PlaneSeparationWorld/level08.lean:76
+msgid "Prove that B and «{E}» are on the same side of ℓ. To apply transitivity with the points in the right order, you may need §0 to reorder the points of a non-collinearity statement, e.g. §1; Lean fills in the proof that the two sets are equal."
+msgstr "Dimostra che B e «{E}» stanno dalla stessa parte di ℓ. Per applicare la transitività con i punti nell'ordine giusto, potrebbe servirti §0 per riordinare i punti di un enunciato di non allineamento, ad esempio §1; Lean completa da solo la dimostrazione che i due insiemi sono uguali."
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:71
+msgid "Prove that B, C, «{E}» are not collinear"
+msgstr "Dimostra che B, C, «{E}» non sono allineati"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:81
+msgid "Prove that «{E}» and C are on the same side of ℓ"
+msgstr "Dimostra che «{E}» e C stanno dalla stessa parte di ℓ"
+
+#: Game/Levels/PlaneSeparationWorld/level02.lean:14
+msgid "Reflexivity"
+msgstr "Riflessività"
+
+#. §0: `A, B, C`
+#. §1: `A`
+#. §2: `B`
+#. §3: `ℓ`
+#. §4: `B`
+#. §5: `C`
+#. §6: `ℓ`
+#. §7: `A`
+#. §8: `C`
+#. §9: `ℓ`
+#: Game/TheoremDoc.lean:284
+msgid "Same as before, but for three collinear points §0: if §1 and §2 are on the same side of\n"
+"§3, and §4 and §5 are on the same side of §6, then §7 and §8 are on the same side of §9."
+msgstr "Come prima, ma per tre punti allineati §0: se §1 e §2 stanno dalla stessa parte di\n"
+"§3, e §4 e §5 stanno dalla stessa parte di §6, allora §7 e §8 stanno dalla stessa parte di §9."
+
+#: Game/Levels/PlaneSeparationWorld/level01.lean:10
+msgid "Same side"
+msgstr "Dalla stessa parte"
+
+#. §0: `simp`
+#: Game/Levels/IncidenceWorld/level00.lean:34
+msgid "Simply call §0!"
+msgstr "Basta invocare §0!"
+
+#. §0: `p`
+#. §1: `q`
+#. §2: `r`
+#. §3: `tauto`
+#: Game/Levels/TutorialWorld/L12tauto.lean:16
+msgid "Sometimes the goal follows from the hypotheses by pure logic. That's called a tautology,\n"
+"and there's a tactic that handles it for you. For example, this is a tautology (for any\n"
+"statements p, q and r):\n"
+"\n"
+"p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (r ∨ p ∨ r)\n"
+"\n"
+"It's true whether each of §0, §1 and §2 is true or false.\n"
+"\n"
+"In the level below, the goal follows from the hypotheses by logic alone, so just try §3."
+msgstr "A volte il goal segue dalle ipotesi per pura logica. Si parla allora di tautologia,\n"
+"e c'è una tattica che se ne occupa al posto tuo. Per esempio, questa è una tautologia (quali che siano gli\n"
+"enunciati p, q e r):\n"
+"\n"
+"p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (r ∨ p ∨ r)\n"
+"\n"
+"È vera indipendentemente dal fatto che ciascuno tra §0, §1 e §2 sia vero o falso.\n"
+"\n"
+"Nel livello qui sotto il goal segue dalle ipotesi con la sola logica, quindi prova semplicemente §3."
+
+#. §0: `by_contra`
+#: Game/Levels/IncidenceWorld/level02.lean:44
+msgid "Start a proof by contradiction here, using the §0 tactic."
+msgstr "Inizia qui una dimostrazione per assurdo, usando la tattica §0."
+
+#. §0: `A, B, C`
+#. §1: `B`
+#. §2: `A`
+#. §3: `C`
+#. §4: `A`
+#. §5: `B`
+#. §6: `C`
+#: Game/TheoremDoc.lean:187
+msgid "Take three distinct collinear points §0. If §1 is between §2 and §3, then §4 is *not* between §5 and §6."
+msgstr "Prendi tre punti distinti allineati §0. Se §1 sta tra §2 e §3, allora §4 *non* sta tra §5 e §6."
+
+#. §0: `A, B, C`
+#. §1: `ℓ`
+#. §2: `A`
+#. §3: `B`
+#. §4: `ℓ`
+#. §5: `B`
+#. §6: `C`
+#. §7: `ℓ`
+#. §8: `A`
+#. §9: `C`
+#. §10: `ℓ`
+#: Game/TheoremDoc.lean:278
+msgid "Take three non-collinear points §0 and a line §1. If §2 and §3 are on the same side of\n"
+"§4, and §5 and §6 are on the same side of §7, then §8 and §9 are on the same side of §10."
+msgstr "Prendi tre punti non allineati §0 e una retta §1. Se §2 e §3 stanno dalla stessa parte di\n"
+"§4, e §5 e §6 stanno dalla stessa parte di §7, allora §8 e §9 stanno dalla stessa parte di §10."
+
+#. §0: ```
+#.   A •        • B        <- same side: segment AB never touches ℓ
+#.  ─────────────────── ℓ
+#. ```
+#. §1: `same_side`
+#. §2: `def same_side (ℓ : Line Ω) (P Q : Ω) :=  P ∉ ℓ ∧ Q ∉ ℓ ∧ (∀ x, (P * x * Q) → x ∉ ℓ)`
+#. §3: `same_side`
+#. §4: `rw`
+#. §5: `h2`
+#. §6: `rw [same_side] at h2`
+#. §7: `rw [same_side]`
+#. §8: `lemma collinear_of_equal (A B C D E F)
+#.   ({A, B, C} = {D, E, F}) → collinear A B C ↔ collinear D E F`
+#: Game/Levels/PlaneSeparationWorld/level01.lean:12
+msgid "Thanks to Pasch's axiom we can say what *being on the same side* means. Let's do it!\n"
+"\n"
+"**Definition:** Given a line ℓ and points A and B, both not on ℓ, we say that A and B are on the same side if\n"
+"the segment A·B does not meet ℓ (or if A = B).\n"
+"\n"
+"§0\n"
+"\n"
+"In Lean, §1 is defined like this:\n"
+"\n"
+"* §2\n"
+"\n"
+"\n"
+"**Rule of thumb:** whenever you see §3 in Lean, you can use §4 to unfold it. That usually makes it much easier to see what's going on.\n"
+"If it's in a hypothesis §5, write §6. If it's in the goal, §7 is enough.\n"
+"\n"
+"As a bonus, we're giving you a handy lemma for free (you could prove it easily by now, we're just saving you time). It lets you\n"
+"shuffle the order of the points in a collinearity statement:\n"
+"\n"
+"* §8\n"
+"\n"
+"Lean will even fill in the proof that the two sets are equal, whenever that's obvious."
+msgstr "Grazie all'assioma di Pasch possiamo dire che cosa significa *stare dalla stessa parte*. Facciamolo!\n"
+"\n"
+"**Definizione:** data una retta ℓ e dati due punti A e B, nessuno dei quali sta su ℓ, diciamo che A e B stanno dalla stessa parte se\n"
+"il segmento A·B non interseca ℓ (oppure se A = B).\n"
+"\n"
+"§0\n"
+"\n"
+"In Lean, §1 è definito così:\n"
+"\n"
+"* §2\n"
+"\n"
+"\n"
+"**Regola pratica:** ogni volta che in Lean vedi §3, puoi usare §4 per espanderlo. Di solito così è molto più facile capire che cosa sta succedendo.\n"
+"Se si trova in un'ipotesi §5, scrivi §6. Se è nel goal, basta §7.\n"
+"\n"
+"Come bonus, ti regaliamo un lemma comodo (a questo punto lo dimostreresti facilmente, ti facciamo solo risparmiare tempo). Ti permette\n"
+"di rimescolare l'ordine dei punti in un enunciato di allineamento:\n"
+"\n"
+"* §8\n"
+"\n"
+"Lean completerà persino da solo la dimostrazione che i due insiemi sono uguali, quando è ovvio."
+
+#. §0: `tauto`
+#: Game/Levels/IncidenceWorld/level02.lean:48
+msgid "That's a contradiction! The §0 tactic should finish it."
+msgstr "È una contraddizione! La tattica §0 dovrebbe bastare per concludere."
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:14
+msgid "The Final Level!"
+msgstr "Il livello finale!"
+
+#: Game/Levels/PlaneSeparationWorld/level06.lean:15
+msgid "The Pasch Axiom in action!"
+msgstr "L'assioma di Pasch in azione!"
+
+#: Game/Levels/TutorialWorld/L00assumption.lean:10
+msgid "The assumption tactic"
+msgstr "La tattica assumption"
+
+#: Game/Levels/TutorialWorld/L07constructor.lean:9
+msgid "The constructor tactic"
+msgstr "La tattica constructor"
+
+#. §0: `assumption`
+#. §1: $A=B$
+#. §2: $C=D$
+#. §3: $B=C$
+#. §4: $B=C$
+#. §5: `B = C`
+#. §6: `assumption`
+#. §7: `h₃`
+#. §8: $B = C$
+#. §9: `assumption`
+#. §10: `</>`
+#: Game/Levels/TutorialWorld/L00assumption.lean:12
+msgid "The first tactic you'll learn is §0.\n"
+"\n"
+"Here we assume that §1, that §2 and that §3, and we want to prove that\n"
+"§4. Of course it's true: we're assuming it!\n"
+"\n"
+"Look at the panel on the right. You'll see a list of *Objects* (A, B, C, D are points, so they live in\n"
+"our plane Ω) and a list of *Assumptions* (here called h₁, h₂, h₃). Together they form the 'Local context'.\n"
+"Below them is the *Goal*, which here is §5.\n"
+"\n"
+"§6 works when your goal is exactly one of your hypotheses. Here §7 says §8,\n"
+"which is precisely what we want, so you win by typing §9.\n"
+"\n"
+"**Note:** it's best to switch to *Editor mode* instead of the default *Typewriter mode*.\n"
+"Click the top-right button with the §10 symbol."
+msgstr "La prima tattica che imparerai è §0.\n"
+"\n"
+"Qui supponiamo che §1, che §2 e che §3, e vogliamo dimostrare che\n"
+"§4. Ovviamente è vero: lo stiamo supponendo!\n"
+"\n"
+"Guarda il pannello a destra. Vedrai un elenco di *Oggetti* (A, B, C, D sono punti, quindi vivono nel\n"
+"nostro piano Ω) e un elenco di *Ipotesi* (qui chiamate h₁, h₂, h₃). Insieme formano il \"contesto locale\".\n"
+"Sotto di essi c'è il *Goal*, che qui è §5.\n"
+"\n"
+"§6 funziona quando il goal è esattamente una delle tue ipotesi. Qui §7 dice §8,\n"
+"che è proprio ciò che vogliamo, quindi vinci scrivendo §9.\n"
+"\n"
+"**Nota:** conviene passare alla modalità \"Codice sorgente\" invece della modalità predefinita \"Macchina da scrivere\".\n"
+"Clicca sul pulsante in alto a destra con il simbolo §10."
+
+#: Game/Levels/TutorialWorld/L08have.lean:8
+msgid "The have tactic"
+msgstr "La tattica have"
+
+#: Game/Levels/IncidenceWorld/level01.lean:28
+msgid "The line through two points is a symmetric concept."
+msgstr "La retta passante per due punti è un concetto simmetrico."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `B`
+#. §3: `A`
+#: Game/TheoremDoc.lean:77
+msgid "The line through §0 and §1 is the same as the line through §2 and §3. Order doesn't matter."
+msgstr "La retta passante per §0 e §1 coincide con la retta passante per §2 e §3. L'ordine non conta."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A ≠ B`
+#: Game/TheoremDoc.lean:31
+msgid "The line through §0 and §1. (It's only meant to be the right line when §2.)"
+msgstr "La retta passante per §0 e §1. (È davvero la retta giusta solo quando §2.)"
+
+#: Game/Levels/TutorialWorld/L10rcases1and.lean:34
+msgid "The line ℓ is the line through P and Q as long as P ≠ Q and both P and Q are in ℓ."
+msgstr "La retta ℓ è la retta passante per P e Q, purché P ≠ Q e sia P sia Q stiano su ℓ."
+
+#: Game/Levels/IncidenceWorld/level01.lean:8
+msgid "The symmetry of the line through two points"
+msgstr "La simmetria della retta passante per due punti"
+
+#: Game/Levels/TutorialWorld/L09use.lean:9
+msgid "The use tactic"
+msgstr "La tattica use"
+
+#. §0: `rw`
+#: Game/Levels/TutorialWorld/L01rw.lean:8
+msgid "The §0 (rewrite) tactic"
+msgstr "La tattica §0 (riscrittura)"
+
+#. §0: `rw`
+#: Game/Levels/TutorialWorld/L02rwbis.lean:7
+msgid "The §0 (rewrite) tactic (II)"
+msgstr "La tattica §0 (riscrittura) (II)"
+
+#. §0: `point_on_ray`
+#: Game/Levels/BetweennessWorld/level07.lean:11
+msgid "The §0 axiom"
+msgstr "L'assioma §0"
+
+#. §0: `apply`
+#: Game/Levels/TutorialWorld/L03apply.lean:6
+#: Game/Levels/TutorialWorld/L10rcases1and.lean:9
+#: Game/Levels/TutorialWorld/L12tauto.lean:8
+#: Game/Levels/IncidenceWorld/level00.lean:8
+#: Game/Levels/IncidenceWorld/level02.lean:8
+msgid "The §0 tactic"
+msgstr "La tattica §0"
+
+#. §0: `rcases`
+#: Game/Levels/TutorialWorld/L11rcases2or.lean:8
+msgid "The §0 tactic (II)"
+msgstr "La tattica §0 (II)"
+
+#: Game/Levels/BetweennessWorld/level02.lean:24
+msgid "There are no points between a point and itself."
+msgstr "Non ci sono punti tra un punto e sé stesso."
+
+#: Game/TheoremDoc.lean:87
+msgid "There are three distinct points that are not on a common line. (So the plane isn't just a line!)"
+msgstr "Esistono tre punti distinti che non stanno su una stessa retta. (Quindi il piano non è solo una retta!)"
+
+#: Game/TheoremDoc.lean:102
+msgid "There are three lines that are pairwise different."
+msgstr "Esistono tre rette a due a due distinte."
+
+#: Game/Levels/IncidenceWorld/level08.lean:40
+msgid "There exist three lines that do not have a point in common."
+msgstr "Esistono tre rette che non hanno un punto in comune."
+
+#. §0: `A * B * A`
+#: Game/TheoremDoc.lean:192
+msgid "There's no point between a point and itself: §0 is never true."
+msgstr "Non c'è nessun punto tra un punto e sé stesso: §0 non è mai vero."
+
+#: Game/Levels/PlaneSeparationWorld/level05.lean:19
+msgid "This is the last small lemma before the big ones. If two points are *not* on the same side of ℓ, then ℓ must touch the segment between them\n"
+"(or pass through one of the points themselves)."
+msgstr "Questo è l'ultimo piccolo lemma prima di quelli grandi. Se due punti *non* stanno dalla stessa parte di ℓ, allora ℓ deve toccare il segmento tra di essi\n"
+"(o passare per uno dei due punti stessi)."
+
+#. §0: `collinear_of_between`
+#. §1: `A * B * C`
+#. §2: `between_of_collinear`
+#: Game/Levels/BetweennessWorld/level01.lean:12
+msgid "This level needs two axioms of order: §0 (if §1 then the three points lie on a common line)\n"
+"and §2 (see the *Theorems* tab for the exact statements).\n"
+"The theorem list just grew, so have a peek at the new entries.\n"
+"And as always, try to sketch the proof on paper before typing it in Lean!"
+msgstr "Questo livello richiede due assiomi d'ordine: §0 (se §1, allora i tre punti giacciono su una stessa retta)\n"
+"e §2 (gli enunciati esatti sono nel tab *Teoremi*).\n"
+"L'elenco dei teoremi si è appena allungato, quindi dai un'occhiata alle nuove voci.\n"
+"E come sempre, prova ad abbozzare la dimostrazione su carta prima di scriverla in Lean!"
+
+#. §0: $B$
+#. §1: $A$
+#. §2: $C$
+#. §3: `r`
+#. §4: $s$
+#. §5: $A$
+#. §6: $B$
+#. §7: $C$
+#. §8: `collinear_of_between`
+#. §9: $A * B * C$
+#. §10: $A\\neq C$
+#. §11: $A = C$
+#. §12: $A * B * C$
+#. §13: $C * B * C$
+#. §14: `no_point_between_a_point`
+#. §15: $A \\neq C$
+#. §16: $r = s$
+#. §17: `equal_lines_of_contain_two_points`
+#. §18: $B \\in s$
+#. §19: $B \\in r$
+#. §20: $B$
+#. §21: $r$
+#. §22: $A$
+#. §23: $C$
+#: Game/Levels/BetweennessWorld/level03.lean:13
+msgid "This time we hand you the paper proof. Remember you can use theorems from previous worlds too.\n"
+"\n"
+"**Claim:** A point that lies between two different points lies on the same line as them.\n"
+"\n"
+"**Proof:** Let §0 be the point that lies between §1 and §2, where these two are different points that lie on the line §3.\n"
+"\n"
+"**(i)** First, there is a line, say §4, containing §5, §6, and §7: by the first axiom of order\n"
+"§8, since §9, that gives it to us.\n"
+"\n"
+"**(ii)** Next, §10. Why? If we had §11, then §12 would be equal to §13. By the lemma §14, that's\n"
+"impossible, so §15.\n"
+"\n"
+"**(iii)** Finally, §16, by using the lemma §17.\n"
+"So §18 (from **(i)**) means §19, and we are done: §20 is on the same line §21 as §22 and §23."
+msgstr "Questa volta ti diamo noi la dimostrazione su carta. Ricorda che puoi usare anche i teoremi dei mondi precedenti.\n"
+"\n"
+"**Affermazione:** un punto che sta tra due punti diversi giace sulla loro stessa retta.\n"
+"\n"
+"**Dimostrazione:** sia §0 il punto che sta tra §1 e §2, dove questi ultimi sono due punti diversi che giacciono sulla retta §3.\n"
+"\n"
+"**(i)** Innanzitutto esiste una retta, diciamo §4, che contiene §5, §6 e §7: ce la fornisce il primo assioma d'ordine\n"
+"§8, poiché §9.\n"
+"\n"
+"**(ii)** Poi, §10. Perché? Se avessimo §11, allora §12 sarebbe proprio §13. Per il lemma §14 ciò è\n"
+"impossibile, quindi §15.\n"
+"\n"
+"**(iii)** Infine, §16, usando il lemma §17.\n"
+"Quindi §18 (da **(i)**) significa §19, e abbiamo finito: §20 sta sulla stessa retta §21 di §22 e §23."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `C`
+#. §3: `collinear`
+#. §4: `collinear A B C ↔ ∃ ℓ, A ∈ ℓ ∧ B ∈ ℓ ∧ C ∈ ℓ`
+#: Game/TheoremDoc.lean:46
+msgid "Three points §0, §1, §2 are §3 if one single line contains all of them:\n"
+"§4."
+msgstr "Tre punti §0, §1, §2 sono allineati (§3) se esiste una retta che li contiene tutti:\n"
+"§4."
+
+#. §0: `by_cases`
+#. §1: `degenerate`
+#. §2: `P = Q`
+#. §3: `by_cases h : P = Q`
+#. §4: `h : P = Q`
+#. §5: `h : P ≠ Q`
+#. §6: `incidence`
+#. §7: `P`
+#. §8: `Q`
+#. §9: `ℓ`
+#. §10: `ℓ = line_through P Q`
+#. §11: `rw`
+#: Game/Levels/IncidenceWorld/level01.lean:13
+msgid "Time for the §0 tactic, which is how you do a *proof by cases* in Lean. It's handy whenever\n"
+"a proof splits naturally into different cases.\n"
+"\n"
+"Here there's a §1 case to worry about: what if §2? If you type §3, the goal splits\n"
+"in two branches. The first one has §4 in the context, and the second one has §5.\n"
+"\n"
+"In the second case you'll need the theorem §6 (see the *Theorems* tab): it says that if two distinct\n"
+"points §7, §8 lie on a line §9, then §10. Use it with §11."
+msgstr "È il momento della tattica §0, il modo in cui in Lean si fa una *dimostrazione per casi*. È utile ogni volta che\n"
+"una dimostrazione si divide naturalmente in casi diversi.\n"
+"\n"
+"Qui bisogna tener conto di un caso degenere (§1): e se §2? Se scrivi §3, il goal si divide\n"
+"in due rami. Nel primo il contesto contiene §4, nel secondo §5.\n"
+"\n"
+"Nel secondo caso ti servirà il teorema §6 (vedi il tab *Teoremi*): dice che se due punti distinti\n"
+"§7, §8 giacciono su una retta §9, allora §10. Usalo con §11."
+
+#. §0: `constructor`
+#. §1: `P ∧ Q`
+#. §2: `P`
+#. §3: `Q`
+#. §4: `P ↔ Q`
+#. §5: `P → Q`
+#. §6: `Q → P`
+#. §7: `IT RAINS ∧ I AM IN THE STREET → I OPEN THE UMBRELLA`
+#. §8: `↔`
+#. §9: `constructor`
+#. §10: `·`
+#. §11: `\\.`
+#. §12: `· apply ...`
+#. §13: `line_through_left`
+#. §14: `line_through_right`
+#. §15: `equal_lines_of_contain_two_points`
+#: Game/Levels/TutorialWorld/L07constructor.lean:11
+msgid "Time for the §0 tactic. It splits a goal §1 into two goals (first prove §2, then prove §3).\n"
+"It also splits a goal §4 into the two implications: first §5, then §6.\n"
+"The symbol **∧** reads as **and**. For example, §7.\n"
+"The symbol **§8** is a **double implication**, an **if and only if** statement. On paper you'll often\n"
+"see it written **iff**.\n"
+"\n"
+"After §9 you'll have two goals. Tackle them one at a time, starting each with the bullet §10\n"
+"(typed §11), as in §12. Remember §13 and §14 from before.\n"
+"\n"
+"You can do this one on your own. Three lines of code are enough.\n"
+"\n"
+"As a bonus, this level also adds the theorem §15 to your list. It'll come in handy later."
+msgstr "È il momento della tattica §0. Divide un goal §1 in due goal (prima dimostri §2, poi dimostri §3).\n"
+"Divide anche un goal §4 nelle due implicazioni: prima §5, poi §6.\n"
+"Il simbolo **∧** si legge **e**. Per esempio, §7.\n"
+"Il simbolo **§8** è una **doppia implicazione**, un enunciato del tipo **se e solo se**. Su carta lo vedrai spesso\n"
+"abbreviato in **sse** (in inglese, **iff**).\n"
+"\n"
+"Dopo §9 avrai due goal. Affrontali uno alla volta, cominciando ciascuno con il punto elenco §10\n"
+"(che si digita §11), come in §12. Ricorda §13 e §14 di prima.\n"
+"\n"
+"Questo livello puoi risolverlo in autonomia. Bastano tre righe di codice.\n"
+"\n"
+"Come bonus, questo livello aggiunge anche il teorema §15 al tuo elenco. Tornerà utile più avanti."
+
+#. §0: `A * B * C ↔ C * B * A`
+#. §1: `between_symmetric`
+#. §2: `rw`
+#. §3: `mem_line_through_of_between_3`
+#: Game/Levels/BetweennessWorld/level06.lean:13
+msgid "Time to meet another axiom: §0, known as §1.\n"
+"If you §2 with it at the start of the proof, you can reduce to the previous lemma, §3."
+msgstr "È ora di conoscere un altro assioma: §0, noto come §1.\n"
+"Se all'inizio della dimostrazione lo usi con §2, puoi ricondurti al lemma precedente, §3."
+
+#. §0: $\\ell$
+#. §1: $A$
+#. §2: $B$
+#. §3: $C$
+#. §4: $A$
+#. §5: $\\ell$
+#. §6: $B$
+#. §7: $B$
+#. §8: $C$
+#. §9: $A$
+#. §10: $C$
+#. §11: $AC$
+#. §12: $\\ell$
+#. §13: $D \\in \\ell$
+#. §14: $A * D * C$
+#. §15: $\\ell$
+#. §16: $AB$
+#. §17: $BC$
+#. §18: ```
+#.       B
+#.      / \\%
+#.     /   \\      ℓ goes through D
+#.    A--D--C     (and must exit via AB or BC)
+#. ```
+#. §19: `
+#. pasch {A B C : Ω} {ℓ : Line Ω} (hnc : C ∉ line_through A B)
+#. (hnAl : A ∉ ℓ) (hnBl : B ∉ ℓ) (hnCl : C ∉ ℓ) (hAB : ¬ same_side ℓ A B) :
+#.   (same_side ℓ A C ∧ ¬same_side ℓ C B) ∨ (¬same_side ℓ A C ∧ same_side ℓ C B)
+#. `
+#. §20: `pasch`
+#. §21: `tauto`
+#: Game/Levels/PlaneSeparationWorld/level06.lean:19
+msgid "Time to use Pasch for real! We'll prove that *being on the same side of §0* is transitive, as long as the three\n"
+"points are non-collinear. So take non-collinear points §1, §2, §3, with §4 on the same side of §5 as §6, and\n"
+"§7 on the same side as §8. We want §9 on the same side as §10. Here's the plan.\n"
+"\n"
+"1. Argue by contradiction: assume the segment §11 does meet §12.\n"
+"2. Let §13 be the meeting point, so §14.\n"
+"3. Use Pasch to show that §15 meets the segment §16 or §17. That contradicts our hypotheses.\n"
+"\n"
+"§18\n"
+"\n"
+"This is the first time we use Pasch's axiom. Here's what it says:\n"
+"\n"
+"§19\n"
+"\n"
+"Note that §20 takes its three points as implicit arguments: Lean figures them out from the hypotheses you give it, so\n"
+"the order of the hypotheses matters. Also, once you've reached a contradiction in a branch, §21 can\n"
+"finish the job: it hunts for a contradiction among your hypotheses.\n"
+"\n"
+"Try to write the skeleton of this proof in Lean, then fill in the sorries."
+msgstr "È ora di usare Pasch sul serio! Dimostreremo che *stare dalla stessa parte di §0* è una relazione transitiva, purché i tre\n"
+"punti non siano allineati. Prendiamo quindi i punti non allineati §1, §2, §3, con §4 dalla stessa parte di §6 rispetto a §5, e\n"
+"§7 dalla stessa parte di §8. Vogliamo §9 dalla stessa parte di §10. Ecco il piano.\n"
+"\n"
+"1. Ragiona per assurdo: supponi che il segmento §11 intersechi §12.\n"
+"2. Sia §13 il punto di intersezione, così che §14.\n"
+"3. Usa Pasch per mostrare che §15 interseca il segmento §16 oppure §17. Questo contraddice le nostre ipotesi.\n"
+"\n"
+"§18\n"
+"\n"
+"È la prima volta che usiamo l'assioma di Pasch. Ecco che cosa dice:\n"
+"\n"
+"§19\n"
+"\n"
+"Nota che §20 prende i suoi tre punti come argomenti impliciti: Lean li ricava dalle ipotesi che gli passi, quindi\n"
+"l'ordine delle ipotesi conta. Inoltre, una volta raggiunta una contraddizione in un ramo, §21 può\n"
+"chiudere la partita: va a caccia di una contraddizione tra le tue ipotesi.\n"
+"\n"
+"Prova a scrivere lo scheletro di questa dimostrazione in Lean, poi riempi i buchi lasciati dai sorry."
+
+#. §0: $P$
+#. §1: $Q$
+#. §2: $P$
+#. §3: $\\ell$
+#. §4: $P$
+#. §5: $Q$
+#. §6: $\\ell$
+#. §7: `line_through (P Q : Ω) : Line Ω`
+#. §8: $P$
+#. §9: $Q$
+#. §10: $\\ell$
+#. §11: `line_through P Q`
+#. §12: `line_through_left (P Q : Ω) : P ∈ (line_through P Q)`
+#. §13: `line_through_right (P Q : Ω) : Q ∈ (line_through P Q)`
+#. §14: `line_through P Q`
+#. §15: $P$
+#. §16: $Q$
+#. §17: $P \\neq Q$
+#. §18: $P$
+#. §19: $Q$
+#. §20: `line_through P Q`
+#. §21: `incidence`
+#. §22: $\\ell$
+#. §23: $P$
+#. §24: $Q$
+#. §25: $\\ell$
+#. §26: `line_through P Q`
+#. §27: `incidence {P Q : Ω} {ℓ : Line Ω} : P ≠ Q → P ∈ ℓ → Q ∈ ℓ → ℓ = line_through P Q`
+#. §28: `line_contains_two_points (ℓ : Line Ω) : ∃ P Q : Ω, P ≠ Q ∧ ℓ = line_through P Q`
+#. §29: $R$
+#. §30: $P$
+#. §31: $Q$
+#. §32: `existence (Ω : Type) : ∃ P Q R : Ω, P ≠ Q ∧ P ≠ R ∧ Q ≠ R ∧ R ∉ (line_through P Q)`
+#: Game/Levels/IncidenceWorld.lean:15
+msgid "To build any theory, you need some starting points, and that's where axioms join the party.\n"
+"Axioms are statements we don't prove: we simply agree to accept them as true *because they're self-evident*.\n"
+"They're the raw material for all further reasoning, so we can reach new conclusions from them.\n"
+"\n"
+"Let's hop in a time machine to 300 B.C. and meet Euclid, who wrote down the very first postulates of geometry\n"
+"in his famous book **Elements**. Much later, David Hilbert (1862-1943 AD) gave geometry a much sturdier foundation.\n"
+"Euclidean geometry can be built from three blocks of axioms, each adding new independent notions that we need to\n"
+"define the plane: **incidence**, **order** and **congruence**. (We'll also want the **parallel axiom**, but that comes later.)\n"
+"\n"
+"In this world we focus on the first block, the axioms of **incidence**. There are three of them, and they\n"
+"describe how the primitive notions of **point** and **line** relate to each other. Here's the twist: *point* and *line*\n"
+"are not defined anywhere! They can be whatever objects you like, as long as they satisfy the axioms. Before the\n"
+"axioms, these notions are **undefined**.\n"
+"\n"
+"So here are the axioms of incidence:\n"
+"\n"
+"A.1. For every point §0 and for every point §1 not equal to §2, there exists a unique line §3\n"
+"*passing through* (= incident with) §4 and §5.\n"
+"\n"
+"A.2. For every line §6, there exist two distinct points that belong to it.\n"
+"\n"
+"\n"
+"A.3. There exist three distinct points with the property that no line *passes through* (= is incident with) all three of them.\n"
+"\n"
+"\n"
+"The picture of the axioms (in the middle panel of the world page) may help you understand (or remember) each axiom, but they\n"
+"have no meaning in mathematics. We can't use them in our proofs!\n"
+"\n"
+"## The axioms of incidence in Lean.\n"
+"\n"
+"How do we make the computer understand these statements? With **Lean**, of course! It's easier if we split\n"
+"some of them into several pieces, so in Lean we get the following axioms:\n"
+"\n"
+"* §7\n"
+"\n"
+"Given two points, this produces a line through them. Think of it as a function that eats\n"
+"two points §8 and §9 and spits out a line §10 called §11.\n"
+"\n"
+"* §12\n"
+"\n"
+"* §13\n"
+"\n"
+"These two guarantee that §14 really contains both §15 and §16.\n"
+"The next one is about uniqueness, so we need §17 here. We already know one line through §18 and §19,\n"
+"namely §20. The §21 statement says that if some\n"
+"line §22 contains both §23 and §24, then §25 has to be §26.\n"
+"\n"
+"* §27\n"
+"\n"
+"The second axiom is quite direct in **Lean**:\n"
+"\n"
+"* §28\n"
+"\n"
+"The third axiom translates easily too. To say that three points are\n"
+"non-collinear, we say that the third point §29 does not lie on the (unique) line through §30 and §31.\n"
+"\n"
+"* §32\n"
+"\n"
+"Let's get started!"
+msgstr "Per costruire una qualsiasi teoria servono dei punti di partenza, ed è qui che entrano in gioco gli assiomi.\n"
+"Gli assiomi sono enunciati che non dimostriamo: ci limitiamo a concordare di accettarli come veri *perché sono evidenti di per sé*.\n"
+"Sono la materia prima di ogni ragionamento successivo: da essi possiamo ricavare nuove conclusioni.\n"
+"\n"
+"Saliamo su una macchina del tempo fino al 300 a.C. per conoscere Euclide, che scrisse i primissimi postulati della geometria\n"
+"nel suo celebre libro **Elementi**. Molto più tardi, David Hilbert (1862–1943 d.C.) diede alla geometria fondamenta molto più solide.\n"
+"La geometria euclidea si può costruire a partire da tre blocchi di assiomi, ciascuno dei quali aggiunge nuove nozioni indipendenti che ci servono per\n"
+"definire il piano: **incidenza**, **ordine** e **congruenza**. (Ci servirà anche l'**assioma delle parallele**, ma quello verrà dopo.)\n"
+"\n"
+"In questo mondo ci concentriamo sul primo blocco, gli assiomi di **incidenza**. Sono tre e\n"
+"descrivono come si relazionano tra loro i concetti primitivi di **punto** e **retta**. Ed ecco il colpo di scena: *punto* e *retta*\n"
+"non sono definiti da nessuna parte! Possono essere oggetti qualsiasi, purché soddisfino gli assiomi. Prima degli\n"
+"assiomi, questi concetti sono **non definiti**.\n"
+"\n"
+"Ecco dunque gli assiomi di incidenza:\n"
+"\n"
+"A.1. Per ogni punto §0 e per ogni punto §1 diverso da §2, esiste un'unica retta §3\n"
+"*passante per* (= incidente con) §4 e §5.\n"
+"\n"
+"A.2. Per ogni retta §6 esistono due punti distinti che le appartengono.\n"
+"\n"
+"\n"
+"A.3. Esistono tre punti distinti tali che nessuna retta *passa per* (= è incidente con) tutti e tre.\n"
+"\n"
+"\n"
+"Le figure degli assiomi (nel pannello centrale della pagina del mondo) possono aiutarti a capire (o a ricordare) ciascun assioma, ma\n"
+"in matematica non hanno alcun valore. Non possiamo usarle nelle nostre dimostrazioni!\n"
+"\n"
+"## Gli assiomi di incidenza in Lean.\n"
+"\n"
+"Come facciamo a far capire questi enunciati al computer? Con **Lean**, naturalmente! È più semplice se spezziamo\n"
+"alcuni di essi in più parti, così in Lean otteniamo i seguenti assiomi:\n"
+"\n"
+"* §7\n"
+"\n"
+"Dati due punti, produce una retta che passa per entrambi. Pensalo come una funzione che mangia\n"
+"due punti §8 e §9 e sputa fuori una retta §10 chiamata §11.\n"
+"\n"
+"* §12\n"
+"\n"
+"* §13\n"
+"\n"
+"Questi due garantiscono che §14 contenga davvero sia §15 sia §16.\n"
+"Il prossimo riguarda l'unicità, quindi qui ci serve §17. Conosciamo già una retta passante per §18 e §19,\n"
+"cioè §20. L'enunciato §21 dice che se una\n"
+"retta §22 contiene sia §23 sia §24, allora §25 deve essere §26.\n"
+"\n"
+"* §27\n"
+"\n"
+"Il secondo assioma in **Lean** è piuttosto diretto:\n"
+"\n"
+"* §28\n"
+"\n"
+"Anche il terzo assioma si traduce facilmente. Per dire che tre punti\n"
+"non sono allineati, diciamo che il terzo punto §29 non giace sulla (unica) retta passante per §30 e §31.\n"
+"\n"
+"* §32\n"
+"\n"
+"Cominciamo!"
+
+#: Game/TheoremDoc.lean:92
+msgid "To show two lines are different, find a point that's on one but not on the other."
+msgstr "Per mostrare che due rette sono diverse, trova un punto che sta sull'una ma non sull'altra."
+
+#: Game/Levels/IncidenceWorld/level08.lean:11
+msgid "Triangles"
+msgstr "Triangoli"
+
+#: Game/Levels/TutorialWorld.lean:15
+msgid "Tutorial World"
+msgstr "Mondo Tutorial"
+
+#. §0: `line_through P Q`
+#. §1: `line_through_left P Q`
+#. §2: `line_through P Q`
+#. §3: `line_through_right P Q`
+#. §4: `line_through_right (P Q : Point) : Q ∈ (line_through P Q)`
+#. §5: `apply`
+#. §6: `apply line_through_right A B`
+#: Game/Levels/TutorialWorld/L04usage.lean:9
+msgid "Two new axioms just appeared in the *Axioms* tab of the *Theorems* list:\n"
+"\n"
+"* line_through_left (P Q : Ω) : P ∈ (line_through P Q)\n"
+"\n"
+"* line_through_right (P Q : Ω) : Q ∈ (line_through P Q)\n"
+"\n"
+"Given two points P and Q, there's a line passing through them (that's one of the axioms).\n"
+"We call it §0. To record that it really passes through both points, we have\n"
+"the two axioms above. Notice the parentheses after each name: those are the inputs it takes.\n"
+"For any two points, §1 says the first one lies on §2,\n"
+"and §3 says the second one does too.\n"
+"\n"
+"From now on, every statement in that list is remembered by the computer. They're either\n"
+"axioms (in the *Axioms* tab) or theorems you've already proved in earlier levels (they unlock as you go).\n"
+"\n"
+"Back to this level: look at the goal. It has the same shape as\n"
+"§4.\n"
+"Remember how §5 closes a goal that matches a hypothesis? It works for known theorems too!\n"
+"So type §6 and watch it finish the proof."
+msgstr "Nel tab *Axioms* (assiomi) dell'elenco *Teoremi* sono appena comparsi due nuovi assiomi:\n"
+"\n"
+"* line_through_left (P Q : Ω) : P ∈ (line_through P Q)\n"
+"\n"
+"* line_through_right (P Q : Ω) : Q ∈ (line_through P Q)\n"
+"\n"
+"Dati due punti P e Q, c'è una retta che passa per entrambi (è uno degli assiomi).\n"
+"La chiamiamo §0. Per registrare che passa davvero per entrambi i punti, abbiamo\n"
+"i due assiomi qui sopra. Nota le parentesi dopo ogni nome: indicano gli input che l'assioma richiede.\n"
+"Per due punti qualsiasi, §1 dice che il primo giace su §2,\n"
+"e §3 dice che ci giace anche il secondo.\n"
+"\n"
+"D'ora in poi, ogni enunciato di quell'elenco è memorizzato dal computer. Si tratta di\n"
+"assiomi (nel tab *Axioms*) oppure di teoremi che hai già dimostrato nei livelli precedenti (si sbloccano man mano che avanzi).\n"
+"\n"
+"Torniamo a questo livello: guarda il goal. Ha la stessa forma di\n"
+"§4.\n"
+"Ricordi come §5 chiude un goal che coincide con un'ipotesi? Funziona anche con i teoremi noti!\n"
+"Quindi scrivi §6 e guarda come chiude la dimostrazione."
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `same_side`
+#. §3: `ℓ`
+#. §4: `ℓ`
+#. §5: `ℓ`
+#. §6: `A`
+#. §7: `B`
+#. §8: ```
+#.  A •        • B      same side of ℓ
+#.  ────────────────  ℓ
+#. ```
+#: Game/TheoremDoc.lean:36
+msgid "Two points §0 and §1 are on the §2 of §3 if neither of them is on\n"
+"§4, and no point of §5 lies between §6 and §7.\n"
+"§8"
+msgstr "Due punti §0 e §1 stanno dalla stessa parte (§2) di §3 se nessuno dei due sta su\n"
+"§4 e nessun punto di §5 sta tra §6 e §7.\n"
+"§8"
+
+#. §0: `assumption`
+#: Game/Levels/TutorialWorld/L00assumption.lean:31
+msgid "Type §0 and you're done with this level!"
+msgstr "Scrivi §0 e hai finito questo livello!"
+
+#. §0: `«{hc}»`
+#. §1: `r = s`
+#: Game/Levels/IncidenceWorld/level02.lean:46
+msgid "Use the new assumption §0 to prove that §1."
+msgstr "Usa la nuova ipotesi §0 per dimostrare che §1."
+
+#: Game/Levels/TutorialWorld/L04usage.lean:7
+msgid "Using theorems / axioms"
+msgstr "Usare teoremi e assiomi"
+
+#. §0: `h : P ∧ Q`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `h.1`
+#. §4: `h.2`
+#. §5: `⊢ ∀ (P : Ω), ...`
+#. §6: `intro`
+#. §7: `A, B, C`
+#. §8: `AC`
+#. §9: `BC`
+#. §10: `AB`
+#. §11: `P`
+#. §12: `C`
+#. §13: `AC`
+#. §14: `BC`
+#. §15: `C`
+#. §16: `AB`
+#. §17: `line_through A C ≠ line_through B C`
+#. §18: `ne_line_of_not_share_point`
+#. §19: `equal_points_of_in_two_lines`
+#. §20: ```
+#.       C
+#.      / \\%
+#.     /   \\       the three lines AC, BC, AB
+#.    A-----B      have no common point
+#. ```
+#: Game/Levels/IncidenceWorld/level08.lean:13
+msgid "We finish this world by proving that triangles exist. Almost there!\n"
+"\n"
+"Some Lean tips to help you along:\n"
+"\n"
+"**Tip 1:** Whenever a hypothesis looks like §0, you can refer to §1 and §2 as §3 and §4, respectively.\n"
+"\n"
+"**Tip 2:** Whenever your goal looks like §5, the §6 tactic will make progress.\n"
+"\n"
+"**Strategy:** Take non-collinear points §7 and the three lines §8, §9, §10. A point §11 on all three would have to be §12\n"
+"(the only common point of §13 and §14), but §15 is not on §16. For this you first need §17;\n"
+"the theorem §18 helps to prove that, and §19 (see the *Theorems* tab)\n"
+"says two different lines share at most one point.\n"
+"\n"
+"§20\n"
+"\n"
+"If you get stuck, go back to the previous levels to remember how the tactics work. Good luck, let's do this!"
+msgstr "Concludiamo questo mondo dimostrando che i triangoli esistono. Ci siamo quasi!\n"
+"\n"
+"Ecco qualche consiglio su Lean per aiutarti:\n"
+"\n"
+"**Consiglio 1:** quando un'ipotesi ha la forma §0, puoi riferirti a §1 e §2 come §3 e §4, rispettivamente.\n"
+"\n"
+"**Consiglio 2:** quando il goal ha la forma §5, la tattica §6 ti farà avanzare.\n"
+"\n"
+"**Strategia:** prendi i punti non allineati §7 e le tre rette §8, §9, §10. Un punto §11 su tutte e tre dovrebbe essere §12\n"
+"(l'unico punto comune a §13 e §14), ma §15 non sta su §16. Per questo ti serve prima §17;\n"
+"a dimostrarlo aiuta il teorema §18, e §19 (vedi il tab *Teoremi*)\n"
+"dice che due rette diverse hanno al più un punto in comune.\n"
+"\n"
+"§20\n"
+"\n"
+"Se ti blocchi, torna ai livelli precedenti per ripassare come funzionano le tattiche. Buona fortuna, diamoci dentro!"
+
+#. §0: `A ≠ C`
+#. §1: `(A = C) → false`
+#. §2: `A = C`
+#. §3: `collinear {A, C, B} → false`
+#. §4: `A = C`
+#. §5: `collinear {A, C, B} = collinear {C, C, B}`
+#. §6: `{C, C, B}`
+#. §7: `C ∈ line_through B C`
+#. §8: `line_through_right`
+#. §9: `B ∈ line_through B C`
+#. §10: `line_through_left`
+#: Game/Levels/PlaneSeparationWorld/level04.lean:16
+msgid "Welcome to the last trip of The Euclid Game! This is the first of a few small lemmas we need before the final level.\n"
+"We'll give you the paper proof each time, so you can follow along. Read the lemma, sketch the situation on paper, and off we go!\n"
+"\n"
+"## Mathematical proof in paper...\n"
+"\n"
+"**Claim:** Given three non-collinear points A, B and C, then A ≠ C.\n"
+"\n"
+"**Proof:**\n"
+"\n"
+"We want to show §0, which means §1. So let's assume §2 and look for a contradiction.\n"
+"We know A, B, C are non-collinear, that is, §3. So it's enough to prove that A, B, C *are* collinear.\n"
+"Since §4, we have §5. So we need a line ℓ such that every point P of §6 lies on ℓ.\n"
+"Let's take ℓ to be the line through B and C. Now P is either C or B.\n"
+"If P = C, we need §7. That's the first axiom of incidence (§8).\n"
+"If P = B, we need §9. That's the first axiom of incidence again (§10)."
+msgstr "Ti diamo il benvenuto all'ultima tappa del Gioco di Euclide! Questo è il primo di alcuni piccoli lemmi che ci servono prima del livello finale.\n"
+"Ogni volta ti daremo la dimostrazione su carta, così potrai seguire il ragionamento. Leggi il lemma, abbozza la situazione su carta, e si parte!\n"
+"\n"
+"## Dimostrazione matematica su carta...\n"
+"\n"
+"**Affermazione:** dati tre punti non allineati A, B e C, si ha A ≠ C.\n"
+"\n"
+"**Dimostrazione:**\n"
+"\n"
+"Vogliamo mostrare §0, cioè §1. Supponiamo quindi §2 e cerchiamo una contraddizione.\n"
+"Sappiamo che A, B, C non sono allineati, cioè §3. Basta quindi dimostrare che A, B, C *sono* allineati.\n"
+"Poiché §4, abbiamo §5. Ci serve quindi una retta ℓ tale che ogni punto P di §6 giaccia su ℓ.\n"
+"Prendiamo come ℓ la retta passante per B e C. Ora P è C oppure B.\n"
+"Se P = C, ci serve §7. È il primo assioma di incidenza (§8).\n"
+"Se P = B, ci serve §9. È di nuovo il primo assioma di incidenza (§10)."
+
+#: Game/Levels/TutorialWorld/L04usage.lean:41
+msgid "Well done!"
+msgstr "Ben fatto!"
+
+#: Game/Levels/PlaneSeparationWorld/level03.lean:14
+msgid "Who is on the same side?"
+msgstr "Chi sta dalla stessa parte?"
+
+#. §0: `rw`
+#: Game/Levels/TutorialWorld/L08have.lean:51
+msgid "You can finish with two §0s (you can even do it in one line)."
+msgstr "Puoi finire con due §0 (puoi farlo anche in una riga sola)."
+
+#. §0: `A`
+#. §1: `ℓ`
+#. §2: `A ∉ ℓ`
+#: Game/TheoremDoc.lean:247
+msgid "§0 is on the same side of §1 as itself (as long as §2)."
+msgstr "§0 sta dalla stessa parte di sé stesso rispetto a §1 (purché §2)."
+
+#. §0: `A`
+#. §1: `ℓ`
+#. §2: `B`
+#. §3: `B`
+#. §4: `A`
+#: Game/TheoremDoc.lean:252
+msgid "§0 is on the same side of §1 as §2 if and only if §3 is on the same side as §4."
+msgstr "§0 sta dalla stessa parte di §2 rispetto a §1 se e solo se §3 sta dalla stessa parte di §4."
+
+#. §0: `(A * B * C) ↔ (C * B * A)`
+#. §1: `B`
+#. §2: `A`
+#. §3: `C`
+#. §4: `C`
+#. §5: `A`
+#. §6: ```
+#.  A ─── B ─── C
+#. ```
+#: Game/TheoremDoc.lean:113
+msgid "§0: §1 is between §2 and §3 exactly when it's between §4 and §5.\n"
+"§6"
+msgstr "§0: §1 sta tra §2 e §3 esattamente quando sta tra §4 e §5.\n"
+"§6"

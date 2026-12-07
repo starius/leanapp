@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Assemble the APK from the built engine, web client, console page, documentation and content
+# Assemble the APK from the built engine, web client, console page, documentation, content and
+# credits
 # (without Nix; the flake does the same with scripts/apk-inputs.sh and scripts/check-apk.sh, see
 # BUILDING.md).
 #
@@ -12,6 +13,7 @@
 #   CONSOLE_DIST the Lean console's page (console/build-console.sh output)  (required)
 #   CONTENT_OUT  content/pack_game.py output                 (build/content)
 #   DOCS_OUT     docgen/build_docs.py output                 (build/docs)
+#   CREDITS_OUT  credits/make_credits.py output              (build/credits)
 #   GEN_DIR      generated APK inputs                        (build/gen)
 #   SIGNING      signing properties file                     (signing.properties; without it the
 #                APK is unsigned)

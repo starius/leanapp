@@ -2,7 +2,8 @@
 #
 # Put the APK's generated inputs into GEN_DIR (android/app/build.gradle.kts reads them from
 # LEANAPP_GEN_DIR): the engine as native libraries, the web client, the Lean console's page, the
-# offline Mathlib documentation and the content bundles.
+# offline Mathlib documentation, the content bundles, and the About page's credits with the license
+# notices.
 #
 #   scripts/apk-inputs.sh
 #
@@ -12,6 +13,7 @@
 #   CONSOLE_DIST the Lean console's page (console/build-console.sh output)  (required)
 #   CONTENT_OUT  content/pack_game.py output                 (build/content)
 #   DOCS_OUT     docgen/build_docs.py output                 (build/docs)
+#   CREDITS_OUT  credits/make_credits.py output: credits.json, notices.txt  (build/credits)
 #   GEN_DIR      where to put them                           (build/gen)
 #   ANDROID_NDK_HOME (its llvm-readelf checks the libraries)
 set -euo pipefail
@@ -21,6 +23,7 @@ CLIENT_DIST="${CLIENT_DIST:?set CLIENT_DIST}"
 CONSOLE_DIST="${CONSOLE_DIST:?set CONSOLE_DIST}"
 CONTENT_OUT="${CONTENT_OUT:-$HERE/build/content}"
 DOCS_OUT="${DOCS_OUT:-$HERE/build/docs}"
+CREDITS_OUT="${CREDITS_OUT:-$HERE/build/credits}"
 GEN_DIR="${GEN_DIR:-$HERE/build/gen}"
 READELF="$(ls "${ANDROID_NDK_HOME:?set ANDROID_NDK_HOME}"/toolchains/llvm/prebuilt/*/bin/llvm-readelf | head -1)"
 
@@ -60,6 +63,13 @@ say "Offline Mathlib documentation"
 rm -rf "$GEN_DIR/assets/docs"
 cp -r "$DOCS_OUT" "$GEN_DIR/assets/docs"
 chmod -R u+w "$GEN_DIR/assets/docs"
+
+say "Credits and license notices"
+for f in credits.json notices.txt; do
+  [ -f "$CREDITS_OUT/$f" ] || { echo "error: no $f in $CREDITS_OUT (credits/make_credits.py)"; exit 1; }
+  cp "$CREDITS_OUT/$f" "$GEN_DIR/assets/$f"
+  chmod u+w "$GEN_DIR/assets/$f"
+done
 
 say "Content bundles"
 python3 "$HERE/content/make_bundles.py" --out "$CONTENT_OUT" --assets "$GEN_DIR/assets/content"
