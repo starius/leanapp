@@ -1619,9 +1619,13 @@ the app.
   them. New where the game had none (Robo and the Set Theory Game have their own Spanish,
   Robo and NNG4 their own German); the Natural Number Game's gaps filled: fr 67, it 66, uk 67,
   de 14, pt-BR 11 entries.
-- Chinese and Korean: only the games' own (NNG4, Robo and the Program Verification Game have
-  Chinese; NNG4 Korean); NNG4's gaps filled (zh 68, ko 57 entries). Ours for the other games
-  are not done yet.
+- Chinese: the games' own for NNG4 (its gaps filled, 68 entries), Robo and the Program
+  Verification Game; ours for the other eight, in progress: Reintroduction to Proofs has 891
+  of its 925 texts, and Codex has reviewed five of the eight (Logic, Knights and Knaves,
+  Number Theory, Hilbert Geometry, Set Theory), not yet Linear Algebra, Vector Calculus and
+  Reintroduction to Proofs.
+- Korean: only NNG4's own, its gaps filled (57 entries); ours for the other games not done
+  yet.
 - Robo's original is German: its template's texts are rough English or keys, so ours are
   translated from the German, checked against its English.
 

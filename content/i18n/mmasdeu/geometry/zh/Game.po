@@ -1,0 +1,3694 @@
+msgid ""
+msgstr "Project-Id-Version: Game v4.36.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Basepath: ../..\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Game-Revision: e746e899c8e685368e59156959c4f479a0f00ffa"
+
+#. §0: `rcases`
+#. §1: `rcases`
+#. §2: `r`
+#. §3: `P`
+#. §4: `Q`
+#. §5: `h : P ∧ Q`
+#. §6: `rcases h with ⟨h1, h2⟩`
+#. §7: `h`
+#. §8: `h1 : P`
+#. §9: `h2 : Q`
+#. §10: `⟨ ⟩`
+#. §11: `\\<`
+#. §12: `\\>`
+#. §13: `h.1`
+#. §14: `h.2`
+#. §15: `P`
+#. §16: `Q`
+#: Game/Levels/TutorialWorld/L10rcases1and.lean:14
+msgid "# Advanced Tutorial World\n"
+"\n"
+"## The §0 tactic\n"
+"\n"
+"Next tactic: §1 (the §2 stands for *recursive*: it can take apart\n"
+"nested hypotheses in one go). It does many things, so we'll spend a couple of levels on it.\n"
+"It always works on hypotheses and transforms them in different ways. The first\n"
+"case is when you have a hypothesis saying that both §3\n"
+"and §4 hold, that is, §5. Then §6\n"
+"replaces §7 with two new hypotheses, §8 and §9. The angle brackets §10\n"
+"(typed §11 and §12) just list the names you want to give to the pieces.\n"
+"\n"
+"You usually do this for tidiness, since §13 and §14 are also proofs of §15 and §16.\n"
+"\n"
+"I'm sure you can finish this level on your own. It's only two lines!"
+msgstr "# 高级教程世界\n"
+"\n"
+"## §0 策略\n"
+"\n"
+"下一个策略：§1（其中的 §2 代表 *recursive*，即“递归”：\n"
+"它可以一次性拆开嵌套的假设）。它能做很多事，所以我们会花几关来学习它。\n"
+"它总是作用于假设，并以不同的方式变换它们。\n"
+"第一种情况是：你有一个假设，说 §3 和 §4 都成立，即 §5。这时 §6\n"
+"会把 §7 替换为两个新假设 §8 和 §9。尖括号 §10\n"
+"（用 §11 和 §12 输入）只是列出你想给各个部分起的名字。\n"
+"\n"
+"这样做通常是为了整洁，因为 §13 和 §14 本来也分别是 §15 和 §16 的证明。\n"
+"\n"
+"相信你能独立完成这一关。只需要两行！"
+
+#. §0: `rcases`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `h : P ∨ Q`
+#. §4: `rcases h`
+#. §5: `h`
+#. §6: `h : P`
+#. §7: `h : Q`
+#. §8: `use`
+#. §9: `⊢ ∃ (R : Ω), R ∈ ℓ`
+#. §10: `use X`
+#. §11: `X`
+#. §12: `⊢ X ∈ ℓ`
+#. §13: `·`
+#. §14: `\\.`
+#. §15: `· use P`
+#. §16: `· use Q`
+#: Game/Levels/TutorialWorld/L11rcases2or.lean:13
+msgid "# Advanced Tutorial World\n"
+"\n"
+"## The §0 tactic (II)\n"
+"\n"
+"Now suppose your hypothesis says that §1 or §2 holds, that is, §3. Then §4 (same tactic as before, now applied to an *or* instead of an *and*) creates\n"
+"two goals. In the first, §5 is replaced with §6, and in the second with §7.\n"
+"\n"
+"You may need to remember how §8 works. If the goal is\n"
+"§9, then §10 (where §11 is some point that you know lies on ℓ) turns\n"
+"the goal into §12. The point you need is either in the *Theorems* section or among the hypotheses\n"
+"above the goal.\n"
+"[**Reminder:** when the goal splits in two, handle each one on its own line starting with §13\n"
+"(typed §14), like §15 and then §16.]"
+msgstr "# 高级教程世界\n"
+"\n"
+"## §0 策略（II）\n"
+"\n"
+"现在设你有一个假设，说 §1 或 §2 成立，即 §3。这时 §4（和之前是同一个策略，只是现在作用于“或”而不是“且”）会产生两个目标。\n"
+"在第一个目标中，§5 被替换为 §6；在第二个目标中，它被替换为 §7。\n"
+"\n"
+"你可能需要回想一下 §8 的用法。如果目标是\n"
+"§9，那么 §10（其中 §11 是某个你知道在 ℓ 上的点）会把目标变成 §12。\n"
+"你需要的点要么在“定理”部分中，要么在目标上方的假设中。\n"
+"[**提醒：** 当目标一分为二时，每个目标都在单独的一行中处理，行首写 §13\n"
+"（用 §14 输入），比如先写 §15，再写 §16。]"
+
+#. §0: `rw [h1]`
+#: Game/Levels/TutorialWorld/L01rw.lean:35
+msgid "# Exploring your proof\n"
+"\n"
+"If you're in 'Editor mode', click on the line §0 and move your cursor around with the arrow keys.\n"
+"Go up and down and watch the goal change. You can inspect Lean's state at every line of the proof\n"
+"(hypotheses and goal). Can you spot exactly where the goal changes?"
+msgstr "# 探索你的证明\n"
+"\n"
+"如果你处于“源代码”模式，点击 §0 这一行，然后用方向键移动光标。\n"
+"上下移动，观察目标的变化。你可以查看证明每一行处 Lean 的状态（假设和目标）。\n"
+"你能准确找出目标在哪里发生了变化吗？"
+
+#. §0: `Betweenness`
+#. §1: `lemma pasch {A B C D : Ω} {ℓ : Line Ω} (hnc: C ∉ line_through A B)
+#. (hnAl: A ∉ ℓ) (hnBl: B ∉ ℓ) (hnCl: C ∉ ℓ) (hDl: D ∈ ℓ) (hADB: A * D * B) :
+#. (∃ E ,  E ∈ ℓ ∧ (A * E * C)) xor (∃ E, E ∈ ℓ ∧ (B * E * C))`
+#: Game/Levels/PlaneSeparationWorld.lean:14
+msgid "# Plane Separation World\n"
+"\n"
+"## A new world of possibilities...\n"
+"\n"
+"Ever noticed that a line cuts a sheet of paper into two halves? That's **plane separation**, and it\n"
+"comes from the fourth axiom of order: Pasch's Axiom.\n"
+"\n"
+"**B.4) Pasch's Axiom:** Let A, B, C be three non-collinear points and let ℓ be a line lying in the plane ABC\n"
+"and not passing through any of the points A, B, C. Then, if the line ℓ passes through a point of the segment A·B,\n"
+"it will also pass through either a point of the segment B·C or a point of the segment A·C (but not both).\n"
+"\n"
+"In plain words: if a line walks into a triangle through one side, it has to walk out through another one.\n"
+"\n"
+"In Lean, Pasch's Axiom looks like this. You'll find it in the §0 tab.\n"
+"\n"
+"§1"
+msgstr "# 平面分离世界\n"
+"\n"
+"## 一个充满可能性的新世界……\n"
+"\n"
+"你有没有注意到，一条直线会把一张纸分成两半？这就是**平面分离**，\n"
+"它来自第四条顺序公理：帕施公理。\n"
+"\n"
+"**B.4) 帕施公理：** 设 A、B、C 是三个不共线的点，ℓ 是平面 ABC 内的一条直线，\n"
+"且不经过点 A、B、C 中的任何一个。那么，如果直线 ℓ 经过线段 A·B 上的一点，\n"
+"它也会经过线段 B·C 上的一点或线段 A·C 上的一点（但二者不会同时成立）。\n"
+"\n"
+"通俗地说：如果一条直线从三角形的一条边走进三角形，它就必须从另一条边走出来。\n"
+"\n"
+"在 Lean 中，帕施公理是这样的。你可以在 §0 标签页中找到它。\n"
+"\n"
+"§1"
+
+#. §0: `x : T`
+#. §1: $x$
+#. §2: $T$
+#. §3: `Type`
+#. §4: `Type 1`
+#. §5: $P$
+#. §6: $\\Omega$
+#. §7: `P : Ω`
+#. §8: $\\Omega$
+#. §9: `Type`
+#. §10: `Prop`
+#. §11: `Prop`
+#. §12: `2 + 2 = 4`
+#. §13: `h : 2 + 2 = 4`
+#. §14: `h`
+#. §15: `2 + 2 = 4`
+#. §16: `h' : 2 + 3 = 7`
+#. §17: `5 = 7`
+#. §18: `0 = 1`
+#: Game/Levels/TutorialWorld.lean:17
+msgid "# Tutorial World\n"
+"\n"
+"## The setup\n"
+"\n"
+"Welcome! Here you'll prove some geometric statements and pick up your first Lean tricks.\n"
+"Your *goal* (what you're trying to prove) shows up after the ⊢ symbol in the top right box.\n"
+"How do you get there? With *tactics*. A tactic is just an instruction you give **Lean** to make progress\n"
+"on the proof. Sometimes a tactic splits your goal into smaller partial goals. Once you close all of them,\n"
+"you'll see 'Level Completed! 🎉' and you can move on.\n"
+"\n"
+"**Read this:** read the help texts as you go. You'll learn a lot more that way!\n"
+"\n"
+"\n"
+"## The language\n"
+"\n"
+"In **Lean**, everything (points, lines, sets of points, theorems, proofs) is a *term*, and each term has a *type*,\n"
+"exactly one. We write §0 to say that the term §1 has type §2 (read the ':' as 'is an element of'). And since\n"
+"everything is a term, *types* are terms too (of type §3, which is a term of type §4, and so on).\n"
+"For example, a point §5 is a term of type §6 (our name for the plane). We write §7.\n"
+"The plane §8 itself has type §9 (a special type whose terms are things like the plane, or the real numbers).\n"
+"\n"
+"There's another special type called §10. A term of type §11 is a true-or-false statement, like 'it rains', '2 + 2 = 4'\n"
+"or '2 + 3 = 7' (yes, false statements count too). Each statement is itself a type, and its terms\n"
+"are *proofs* of it. So a term of type §12 is a proof that 2 + 2 = 4.\n"
+"We write §13 to say: §14 is a proof of §15, and we can use it in our proof.\n"
+"If we ever got our hands on §16, we could prove anything, like §17 or §18. Fair enough:\n"
+"it's like saying 'Give me a lever and a place to stand, and I shall move the world', but in **Lean**."
+msgstr "# 教程世界\n"
+"\n"
+"## 基本玩法\n"
+"\n"
+"欢迎！在这里你将证明一些几何命题，并学会你的第一批 Lean 技巧。\n"
+"你的*目标*（你要证明的东西）显示在右上方框中的 ⊢ 符号之后。\n"
+"怎样达成目标呢？靠*策略*。策略就是你给 **Lean** 的一条指令，用来推进证明。\n"
+"有时一个策略会把目标拆分成几个更小的部分目标。等你把它们全部完成，\n"
+"就会看到“关卡完成！🎉”，然后就可以继续前进了。\n"
+"\n"
+"**请读这里：** 边玩边阅读帮助文本。这样你会学到多得多的东西！\n"
+"\n"
+"\n"
+"## 语言\n"
+"\n"
+"在 **Lean** 中，一切（点、直线、点集、定理、证明）都是*项*，每个项都有一个*类型*，\n"
+"而且恰好只有一个。我们写 §0 来表示项 §1 的类型是 §2（把“:”读作“是……的元素”）。\n"
+"既然一切都是项，那么*类型*也是项（类型为 §3，而它又是类型为 §4 的项，依此类推）。\n"
+"例如，点 §5 是类型为 §6（我们给平面起的名字）的项。我们写作 §7。\n"
+"平面 §8 本身的类型是 §9（一种特殊的类型，它的项是平面、实数之类的东西）。\n"
+"\n"
+"还有一种特殊的类型叫作 §10。类型为 §11 的项是一个或真或假的命题，比如“下雨了”、“2 + 2 = 4”或“2 + 3 = 7”（没错，假命题也算）。\n"
+"每个命题本身也是一个类型，它的项就是它的*证明*。所以类型为 §12 的项就是 2 + 2 = 4 的一个证明。\n"
+"我们写 §13 来表示：§14 是 §15 的一个证明，我们可以在自己的证明中使用它。\n"
+"要是我们真能拿到 §16，就可以证明任何东西，比如 §17 或 §18。这很合理：\n"
+"这就好比说“给我一根杠杆和一个支点，我就能撬动整个地球”，只不过是在 **Lean** 中。"
+
+#: Game.lean:8
+msgid "# Welcome to the Hilbert Geometry game\n"
+"#### Learning axiomatic geometry through Lean.\n"
+"\n"
+"In this game, we'll visit some of the axioms Hilbert proposed to describe\n"
+"the plane. By the end, you'll have proved the *Plane Separation Theorem*. Yes, really!\n"
+"\n"
+"You'll do it by solving little puzzles in a proof assistant called Lean.\n"
+"No Lean experience needed. We'll start from zero.\n"
+"\n"
+"# Read this.\n"
+"\n"
+"Learning an interactive theorem prover takes a bit of time, so don't rush.\n"
+"To get the most out of the game, read the help texts like this one. They're there for you.\n"
+"\n"
+"Ready? Click on \"Tutorial World\" to start.\n"
+"\n"
+"## More\n"
+"\n"
+"Click on the three lines in the top right and select \"Game Info\" for resources,\n"
+"links, and ways to chat with the Lean community."
+msgstr "# 欢迎来到希尔伯特几何游戏\n"
+"#### 借助 Lean 学习公理化几何。\n"
+"\n"
+"在这个游戏中，我们将认识希尔伯特为描述平面而提出的一些公理。\n"
+"到最后，你将证明*平面分离定理*。没错，真的！\n"
+"\n"
+"你将在一个名为 Lean 的证明助手中解决一个个小谜题，以此完成这一切。\n"
+"不需要任何 Lean 经验，我们从零开始。\n"
+"\n"
+"# 请读一读这段\n"
+"\n"
+"学习使用交互式定理证明器需要一些时间，所以别着急。\n"
+"要想从游戏中获得最大收获，请阅读像这样的帮助文本。它们就是为你准备的。\n"
+"\n"
+"准备好了吗？点击“教程世界”开始吧。\n"
+"\n"
+"## 更多\n"
+"\n"
+"点击右上角的三条横线，选择“游戏信息”，即可找到资源、链接以及与 Lean 社区交流的途径。"
+
+#. §0: `r ≠ s`
+#. §1: `intro H`
+#. §2: `H : r = s`
+#. §3: `P`
+#. §4: ```
+#.   r ────●P────────
+#.   s ─────────────      P is on r but not on s
+#. ```
+#: Game/Levels/IncidenceWorld/level05.lean:13
+msgid "## A useful lemma\n"
+"\n"
+"A single point can tell us that two lines are different. Neat, right?\n"
+"\n"
+"You only need three lines of code here, so try to finish it on your own!\n"
+"\n"
+"Hint on the strategy: to prove §0, assume the opposite (§1, with §2) and\n"
+"ask yourself what happens to the point §3.\n"
+"\n"
+"§4"
+msgstr "## 一个有用的引理\n"
+"\n"
+"仅凭一个点就能说明两条直线不同。很巧妙，对吧？\n"
+"\n"
+"这里只需要三行代码，所以试着自己完成吧！\n"
+"\n"
+"思路提示：要证明 §0，先假设反面（§1，得到 §2），\n"
+"然后想一想点 §3 会怎样。\n"
+"\n"
+"§4"
+
+#. §0: `line_contains_two_points`
+#: Game/Levels/IncidenceWorld/level04.lean:13
+msgid "## Proving useful lemmas (I)\n"
+"\n"
+"For this one you'll need the second axiom of incidence, §0 (see the *Theorems* tab).\n"
+"It says that every line is the line through two distinct points."
+msgstr "## 证明一些有用的引理（I）\n"
+"\n"
+"这一关你需要第二条关联公理 §0（见“定理”标签页）。\n"
+"它说每条直线都是过两个不同点的直线。"
+
+#. §0: `⊢ False`
+#. §1: `h : ¬ P`
+#. §2: `exfalso`
+#. §3: `apply h`
+#. §4: `⊢ P`
+#: Game/TacticDoc.lean:438
+msgid "## Summary\n"
+"\n"
+"Changes the goal to §0.\n"
+"\n"
+"## Details\n"
+"\n"
+"That sounds scary, but it's what you want when your hypotheses\n"
+"contradict each other: from a contradiction, anything follows.\n"
+"\n"
+"For example, if you have §1, then after §2 you can\n"
+"§3 to turn the goal into §4."
+msgstr "## 概述\n"
+"\n"
+"把目标变为 §0。\n"
+"\n"
+"## 详情\n"
+"\n"
+"这听起来很吓人，但当你的假设相互矛盾时，这正是你想要的：\n"
+"从矛盾可以推出任何东西。\n"
+"\n"
+"例如，如果你有 §1，那么在执行 §2 之后，\n"
+"你可以用 §3 把目标变成 §4。"
+
+#. §0: `P ∧ Q`
+#. §1: `P ↔ Q`
+#. §2: `constructor`
+#. §3: `P Q : Prop`
+#. §4: `⊢ P ∧ Q`
+#. §5: `constructor`
+#. §6: `⊢ P`
+#. §7: `⊢ Q`
+#. §8: `⊢ P ↔ Q`
+#. §9: `⊢ P → Q`
+#. §10: `⊢ Q → P`
+#. §11: ```
+#. X : Type
+#. A B : set X
+#. x : X
+#. ⊢ x ∈ A ↔ x ∈ B
+#. ```
+#. §12: `constructor`
+#. §13: ```
+#. 2 goals
+#. X : Type
+#. A B : set X
+#. x : X
+#. ⊢ x ∈ A → x ∈ B
+#. 
+#. 
+#. X : Type
+#. A B : set X
+#. x : X
+#. ⊢ x ∈ B → x ∈ A
+#. ```
+#. §14: `·`
+#. §15: `\\.`
+#. §16: ```
+#. constructor
+#. · tac1
+#.   tac1'
+#. · tac2
+#.   tac2'
+#. ```
+#. §17: `tac1`
+#. §18: `tac1'`
+#. §19: `tac2`
+#. §20: `tac2'`
+#. §21: `constructor`
+#. §22: `rcases`
+#. §23: `∨`
+#. §24: `by_cases`
+#: Game/TacticDoc.lean:160
+msgid "## Summary\n"
+"\n"
+"If the goal is §0 or §1, §2 breaks it into two goals.\n"
+"\n"
+"## Details\n"
+"\n"
+"If §3 and the goal is §4, then §5 gives you\n"
+"two goals: §6 and §7.\n"
+"\n"
+"If the goal is §8, you get §9 and §10.\n"
+"\n"
+"## Example\n"
+"\n"
+"If your local context (the top right box) looks like this\n"
+"§11\n"
+"\n"
+"then after §12 it will look like this:\n"
+"\n"
+"§13\n"
+"\n"
+"### Working on one goal at a time\n"
+"When you have several goals, it keeps things tidy to focus on one at a time\n"
+"with a bullet §14 (type it with §15). Like so:\n"
+"§16\n"
+"Here §17 and §18 work on the first goal, and §19 and §20 on the second.\n"
+"Each bullet has to finish its goal completely. Line up the tactics under the first one\n"
+"after the bullet. Bullets work after any tactic that creates several goals\n"
+"(like §21, §22 on an §23, or §24)."
+msgstr "## 概述\n"
+"\n"
+"如果目标是 §0 或 §1，§2 会把它拆分成两个目标。\n"
+"\n"
+"## 详情\n"
+"\n"
+"如果有 §3，并且目标是 §4，那么 §5 会给你两个目标：\n"
+"§6 和 §7。\n"
+"\n"
+"如果目标是 §8，你会得到 §9 和 §10。\n"
+"\n"
+"## 示例\n"
+"\n"
+"如果你的局部上下文（右上方的框）是这样的：\n"
+"§11\n"
+"\n"
+"那么执行 §12 之后，它会变成这样：\n"
+"\n"
+"§13\n"
+"\n"
+"### 一次处理一个目标\n"
+"当你有多个目标时，用圆点 §14（用 §15 输入）一次专注于一个目标，\n"
+"可以让证明保持整洁。像这样：\n"
+"§16\n"
+"这里 §17 和 §18 处理第一个目标，§19 和 §20 处理第二个目标。\n"
+"每个圆点都必须彻底完成它的目标。把后续策略与圆点后的第一个策略对齐。\n"
+"任何会产生多个目标的策略之后都可以使用圆点（例如 §21、作用于 §23 的 §22，或 §24）。"
+
+#. §0: `⊢ X`
+#. §1: `exact x`
+#. §2: `x`
+#. §3: `X`
+#. §4: `X`
+#. §5: `P`
+#. §6: `Q`
+#. §7: `R`
+#. §8: ```
+#. p : P,
+#. h : P → Q,
+#. j : Q → R
+#. ⊢ R
+#. ```
+#. §9: `R`
+#. §10: `exact`
+#. §11: `exact j(h p)`
+#. §12: `h p`
+#. §13: `Q`
+#. §14: `j (h p)`
+#. §15: `R`
+#. §16: `R`
+#. §17: `R`
+#: Game/TacticDoc.lean:91
+msgid "## Summary\n"
+"\n"
+"If the goal is §0, then §1 closes it exactly when\n"
+"§2 is a term of type §3 (a proof of §4).\n"
+"\n"
+"## Details\n"
+"\n"
+"Say §5, §6 and §7 are types (think of them as sets or as\n"
+"propositions), and your local context looks like this:\n"
+"\n"
+"§8\n"
+"\n"
+"If you can spot how to build a term of type §9, just\n"
+"write it down after §10 and you're done. For example, the\n"
+"goal above can be solved with\n"
+"\n"
+"§11\n"
+"\n"
+"because §12 has type §13, and then §14 has type §15.\n"
+"(That's an element of the set §16, or a proof of the proposition §17.)"
+msgstr "## 概述\n"
+"\n"
+"如果目标是 §0，那么 §1 能完成它，当且仅当\n"
+"§2 是类型为 §3 的项（即 §4 的一个证明）。\n"
+"\n"
+"## 详情\n"
+"\n"
+"设 §5、§6 和 §7 是类型（可以把它们看作集合或命题），\n"
+"并且你的局部上下文是这样的：\n"
+"\n"
+"§8\n"
+"\n"
+"如果你能看出如何构造一个类型为 §9 的项，\n"
+"只需把它写在 §10 后面就完成了。例如，\n"
+"上面的目标可以这样解决：\n"
+"\n"
+"§11\n"
+"\n"
+"因为 §12 的类型是 §13，于是 §14 的类型是 §15。\n"
+"（也就是集合 §16 的一个元素，或者命题 §17 的一个证明。）"
+
+#. §0: `assumption`
+#. §1: ```
+#. A B C : Ω
+#. h1 : A = B
+#. h2 : B = C
+#. ⊢ A = B
+#. ```
+#. §2: `assumption`
+#. §3: `h1`
+#: Game/TacticDoc.lean:3
+msgid "## Summary\n"
+"\n"
+"If your goal is exactly one of your hypotheses, §0 spots it\n"
+"and closes the goal for you. No typing the name needed!\n"
+"\n"
+"### Example\n"
+"If it looks like this in the top right hand box:\n"
+"§1\n"
+"\n"
+"then §2 will close the goal, because §3 is exactly what we want."
+msgstr "## 概述\n"
+"\n"
+"如果目标恰好是某个假设，§0 会找到它，\n"
+"并替你完成目标。不需要输入假设的名字！\n"
+"\n"
+"### 示例\n"
+"如果右上方的框中是这样的：\n"
+"§1\n"
+"\n"
+"那么 §2 会完成目标，因为 §3 正是我们想要的。"
+
+#. §0: `h : P → Q`
+#. §1: `⊢ Q`
+#. §2: `apply h`
+#. §3: `⊢ P`
+#. §4: `h : P → Q`
+#. §5: `⊢ Q`
+#. §6: `apply h`
+#. §7: `⊢ P`
+#. §8: `Q`
+#. §9: `h`
+#. §10: `P`
+#. §11: `Q`
+#. §12: `P`
+#. §13: $Q$
+#. §14: $P\\implies Q$
+#. §15: $P$
+#: Game/TacticDoc.lean:405
+msgid "## Summary\n"
+"\n"
+"If §0 is a hypothesis, and the goal is §1 then\n"
+"§2 changes the goal to §3.\n"
+"\n"
+"## Details\n"
+"\n"
+"If you have §4 and your goal is §5,\n"
+"then §6 changes the goal to §7. The idea is\n"
+"simple: you want a term of type §8, and §9 turns terms of\n"
+"type §10 into terms of type §11, so it's enough to build a term of type §12.\n"
+"In words: \"we need to prove §13, but we know §14,\n"
+"so it's enough to prove §15\"."
+msgstr "## 概述\n"
+"\n"
+"如果 §0 是一个假设，并且目标是 §1，那么\n"
+"§2 会把目标变为 §3。\n"
+"\n"
+"## 详情\n"
+"\n"
+"如果你有 §4，并且目标是 §5，\n"
+"那么 §6 会把目标变为 §7。思路很简单：\n"
+"你想要一个类型为 §8 的项，而 §9 能把类型为 §10 的项变成类型为 §11 的项，所以只需构造一个类型为 §12 的项。\n"
+"用文字来说就是：“我们需要证明 §13，但我们知道 §14，\n"
+"所以只需证明 §15”。"
+
+#. §0: `h`
+#. §1: `X = Y`
+#. §2: `rw [h]`
+#. §3: `X`
+#. §4: `Y`
+#. §5: `rw [← h]`
+#. §6: `Y`
+#. §7: `X`
+#. §8: `rw [h] at h2`
+#. §9: `h2`
+#. §10: `rw`
+#. §11: `h : A = B`
+#. §12: `A = B`
+#. §13: `A`
+#. §14: `rw [h]`
+#. §15: `B`
+#. §16: `rw`
+#. §17: `incidence`
+#. §18: `rw [incidence h1 h2 h4]`
+#. §19: `rw`
+#. §20: `h`
+#. §21: `A = B`
+#. §22: `A ↔ B`
+#. §23: `h`
+#. §24: `rw`
+#. §25: `rw (P = Q)`
+#. §26: `P = Q`
+#. §27: `h : P = Q`
+#. §28: `rw [h]`
+#. §29: `h : A = B`
+#. §30: `B`
+#. §31: `A`
+#. §32: `rw [←h]`
+#. §33: `\\l`
+#. §34: ```
+#. A B C : Point
+#. h1 : A = B
+#. h2 : B = C
+#. ⊢ A = C
+#. ```
+#. §35: `rw [h1]`
+#. §36: `⊢ B = C`
+#. §37: `rw`
+#. §38: ```
+#. A B C : Point
+#. h1 : A = C
+#. h2 : A = B
+#. ⊢ B = C
+#. ```
+#. §39: `rw [h1] at h2`
+#. §40: `h2`
+#. §41: `h2 : C = B`
+#: Game/TacticDoc.lean:23
+msgid "## Summary\n"
+"\n"
+"If §0 is a proof of §1, then §2 swaps\n"
+"every §3 in the goal for a §4.\n"
+"\n"
+"**Variants:** §5 swaps §6 for §7, and\n"
+"§8 does the swap in the hypothesis §9 instead\n"
+"of in the goal.\n"
+"\n"
+"## Details\n"
+"\n"
+"§10 is the 'substitute in' tactic. You can use it in two ways.\n"
+"\n"
+"1) If §11 is a hypothesis (that is, a proof of §12)\n"
+"in your local context (the box in the top right)\n"
+"and your goal contains some §13s, then §14\n"
+"turns them all into §15s.\n"
+"\n"
+"2) It also works with theorems that are equalities\n"
+"(find them in the menu on the left, under Theorem Statements).\n"
+"Many of these theorems need some inputs, and you can\n"
+"hand them to §16 right away, just like arguments of a function.\n"
+"For example, if §17 needs two points and a proof that\n"
+"they're on a line, you can write §18.\n"
+"If you leave the arguments out, Lean tries to figure them out\n"
+"by itself, which works fine most of the time.\n"
+"\n"
+"**Heads up:** §19 only works when §20 is a proof of something like §21\n"
+"or §22. If §23 is a function or an implication, or if it's the\n"
+"statement itself rather than its proof, §24 isn't the tool you want.\n"
+"For example, §25 is never correct: §26 is the statement,\n"
+"not a proof of it. If §27 is the proof, then §28 works.\n"
+"\n"
+"**Pro tip:** If §29 and you'd rather turn\n"
+"§30s into §31s, use §32 (type the arrow with §33,\n"
+"that's a small letter L, not the number 1).\n"
+"\n"
+"### Example\n"
+"If it looks like this in the top right hand box:\n"
+"§34\n"
+"\n"
+"then\n"
+"\n"
+"§35\n"
+"\n"
+"will change the goal into §36.\n"
+"\n"
+"### Example\n"
+"You can use §37 to change a hypothesis as well.\n"
+"For example, if your local context looks like this:\n"
+"§38\n"
+"then §39 will turn §40 into §41."
+msgstr "## 概述\n"
+"\n"
+"如果 §0 是 §1 的一个证明，\n"
+"那么 §2 会把目标中的每个 §3 都换成 §4。\n"
+"\n"
+"**变体：** §5 会把 §6 换成 §7；\n"
+"§8 则在假设 §9 中而不是在目标中进行替换。\n"
+"\n"
+"## 详情\n"
+"\n"
+"§10 是“代入”策略。它有两种用法。\n"
+"\n"
+"1) 如果 §11 是一个假设（即 §12 的一个证明），\n"
+"位于你的局部上下文（右上方的框）中，\n"
+"并且目标中含有一些 §13，那么 §14\n"
+"会把它们全部变成 §15。\n"
+"\n"
+"2) 它也适用于等式形式的定理（可以在左侧菜单的“定理”下找到它们）。\n"
+"其中许多定理需要一些输入，\n"
+"你可以直接把这些输入交给 §16，就像给函数传参数一样。\n"
+"例如，如果 §17 需要两个点以及它们在某条直线上的证明，\n"
+"就可以写 §18。\n"
+"如果省略参数，Lean 会尝试自己推断出来，\n"
+"大多数时候都没问题。\n"
+"\n"
+"**注意：** 只有当 §20 是形如 §21\n"
+"或 §22 的命题的证明时，§19 才能起作用。如果 §23 是一个函数或一个蕴含，\n"
+"或者它是命题本身而不是命题的证明，那么 §24 就不是你要的工具。\n"
+"例如，§25 永远是错的：§26 是命题本身，\n"
+"而不是它的证明。如果 §27 是证明，那么 §28 就可以。\n"
+"\n"
+"**高手提示：** 如果有 §29，而你想把\n"
+"§30 变成 §31，就用 §32（箭头用 §33 输入，\n"
+"那是小写字母 L，不是数字 1）。\n"
+"\n"
+"### 示例\n"
+"如果右上方的框中是这样的：\n"
+"§34\n"
+"\n"
+"那么\n"
+"\n"
+"§35\n"
+"\n"
+"会把目标变成 §36。\n"
+"\n"
+"### 示例\n"
+"你也可以用 §37 来改变假设。\n"
+"例如，如果你的局部上下文是这样的：\n"
+"§38\n"
+"那么 §39 会把 §40 变成 §41。"
+
+#. §0: `⊢ P`
+#. §1: `⊢ False`
+#. §2: `h : ¬ P`
+#. §3: `⊢ SKY_ALWAYS_BLUE`
+#. §4: `h : SKY_GREY_WHEN_RAINS`
+#. §5: `by_contra z`
+#. §6: `z : ¬ SKY_ALWAYS_BLUE`
+#. §7: `⊢ False`
+#. §8: `h`
+#. §9: `z`
+#: Game/TacticDoc.lean:453
+msgid "## Summary\n"
+"\n"
+"Proof by contradiction. It changes the goal from §0 to §1 and adds\n"
+"a new hypothesis §2 to your local context.\n"
+"\n"
+"## Real Life Example\n"
+"\n"
+"Say you want to prove §3, and you know §4.\n"
+"Type §5 to add §6 to your context and change the\n"
+"goal into §7. Then use §8 and §9 to find the contradiction."
+msgstr "## 概述\n"
+"\n"
+"反证法。它把目标从 §0 变为 §1，\n"
+"并在你的局部上下文中添加一个新的假设 §2。\n"
+"\n"
+"## 现实生活中的例子\n"
+"\n"
+"假设你想证明 §3，并且你知道 §4。\n"
+"输入 §5，就会把 §6 添加到上下文中，\n"
+"并把目标变为 §7。然后用 §8 和 §9 找出矛盾。"
+
+#. §0: `P x`
+#. §1: `x`
+#. §2: `x ≤ 5`
+#. §3: `x > 5`
+#. §4: `by_cases h : x ≤ 5`
+#. §5: `h : x ≤ 5`
+#. §6: `h : ¬ x ≤ 5`
+#: Game/TacticDoc.lean:389
+msgid "## Summary\n"
+"\n"
+"Splits your proof into two cases: a statement is true, or it's false.\n"
+"\n"
+"## Details\n"
+"\n"
+"Suppose you want to prove a statement §0, where §1\n"
+"is a number. Maybe you know how to do it when §2,\n"
+"and a different way when §3.\n"
+"Then §4 gives you\n"
+"two goals: the first has §5 in the context\n"
+"and the second has §6."
+msgstr "## 概述\n"
+"\n"
+"把证明分成两种情况：某个命题为真，或者为假。\n"
+"\n"
+"## 详情\n"
+"\n"
+"假设你想证明一个命题 §0，其中 §1\n"
+"是一个数。也许你知道在 §2 时怎么证明，\n"
+"而在 §3 时要换一种方法。\n"
+"那么 §4 会给你两个目标：\n"
+"第一个目标的上下文中有 §5，\n"
+"第二个目标的上下文中有 §6。"
+
+#. §0: `intro p`
+#. §1: `⊢ P → Q`
+#. §2: `p : P`
+#. §3: `⊢ Q`
+#. §4: `P`
+#. §5: `Q`
+#. §6: `intro p`
+#. §7: $p$
+#. §8: $P$
+#. §9: $P$
+#. §10: `⊢ P → Q`
+#. §11: `intro`
+#. §12: `intro p`
+#. §13: `⊢ P → Q`
+#. §14: ```
+#. p : P
+#. ⊢ Q
+#. ```
+#. §15: `intro`
+#. §16: `revert`
+#. §17: `revert p`
+#. §18: `⊢ P → Q`
+#. §19: `intro`
+#. §20: `intro h₁ h₂`
+#. §21: `intro h₁; intro h₂`
+#. §22: $P\\implies Q$
+#. §23: `⊢ P → Q`
+#. §24: `intro p`
+#. §25: $p$
+#. §26: $P$
+#. §27: $P$
+#. §28: `⊢ Q`
+#. §29: `p : P`
+#: Game/TacticDoc.lean:122
+msgid "## Summary\n"
+"\n"
+"§0 turns a goal §1 into a hypothesis §2\n"
+"and a new goal §3. If §4 and §5 are sets, §6 means \"let §7 be any element of §8\".\n"
+"If they're propositions, it means \"assume §9 is true\".\n"
+"\n"
+"## Details\n"
+"\n"
+"If your goal is a function or an implication §10, then §11\n"
+"will always make progress. §12 turns\n"
+"\n"
+"§13\n"
+"\n"
+"into\n"
+"\n"
+"§14\n"
+"\n"
+"The opposite of §15 is §16: in the situation\n"
+"above, §17 turns the goal back into §18.\n"
+"\n"
+"**Variant:** You can put several names after §19 instead of calling it many times.\n"
+"So §20 does the same as §21.\n"
+"\n"
+"## Example\n"
+"\n"
+"If your goal is an implication §22, Lean writes\n"
+"it as §23. Then §24 reads as\n"
+"\"let §25 be a proof of §26\", or, more casually, \"let's assume\n"
+"§27 is true\". The goal becomes §28 and §29\n"
+"shows up in your local context."
+msgstr "## 概述\n"
+"\n"
+"§0 会把目标 §1 变成一个假设 §2\n"
+"和一个新目标 §3。如果 §4 和 §5 是集合，§6 的意思是“设 §7 是 §8 的任意一个元素”。\n"
+"如果它们是命题，它的意思是“假设 §9 为真”。\n"
+"\n"
+"## 详情\n"
+"\n"
+"如果目标是一个函数或一个蕴含 §10，那么 §11\n"
+"总能让证明取得进展。§12 会把\n"
+"\n"
+"§13\n"
+"\n"
+"变成\n"
+"\n"
+"§14\n"
+"\n"
+"§15 的反操作是 §16：在上面的情形中，\n"
+"§17 会把目标变回 §18。\n"
+"\n"
+"**变体：** 你可以在 §19 后面写多个名字，而不必多次调用它。\n"
+"所以 §20 与 §21 的效果相同。\n"
+"\n"
+"## 示例\n"
+"\n"
+"如果目标是一个蕴含 §22，Lean 会把它写成 §23。\n"
+"这时 §24 读作“设 §25 是 §26 的一个证明”，或者更通俗地说，“我们假设\n"
+"§27 为真”。目标变为 §28，而 §29\n"
+"出现在你的局部上下文中。"
+
+#. §0: `rcases`
+#. §1: `h : P ∧ Q`
+#. §2: `h : P ↔ Q`
+#. §3: `rcases h`
+#. §4: `h`
+#. §5: `left : P`
+#. §6: `right : Q`
+#. §7: `mp : P → Q`
+#. §8: `mpr : Q → P`
+#. §9: `h : P ∨ Q`
+#. §10: `h : ∃ x, P x`
+#. §11: `rcases h with ⟨h1, h2⟩`
+#. §12: `h1`
+#. §13: `h2`
+#. §14: `⟨`
+#. §15: `⟩`
+#. §16: `\\<`
+#. §17: `\\>`
+#. §18: `P ∧ Q`
+#. §19: `P`
+#. §20: `Q`
+#. §21: `P ∧ Q`
+#. §22: `rcases`
+#. §23: ```
+#. h : P ∧ Q
+#. ```
+#. §24: `rcases h with ⟨p, q⟩`
+#. §25: ```
+#. p : P
+#. q : Q
+#. ```
+#. §26: `h`
+#. §27: `h : P ↔ Q`
+#. §28: `P → Q`
+#. §29: `Q → P`
+#. §30: `rcases h with ⟨hpq, hqp⟩`
+#. §31: `h`
+#. §32: ```
+#. hpq : P → Q
+#. hqp : Q → P
+#. ```
+#. §33: `h.1`
+#. §34: `h.2`
+#. §35: `h : P ∧ Q`
+#. §36: `h.1 : P`
+#. §37: `h.2 : Q`
+#. §38: `exact h.2`
+#. §39: `P ↔ Q`
+#. §40: `h.1 : P → Q`
+#. §41: `h.2 : Q → P`
+#. §42: `rw [h]`
+#. §43: `h : P ↔ Q`
+#. §44: `rw`
+#. §45: `=`
+#. §46: `↔`
+#. §47: `rcases`
+#. §48: `P ∨ Q`
+#. §49: `P ∨ Q`
+#. §50: `P`
+#. §51: `Q`
+#. §52: `h : P ∨ Q`
+#. §53: `rcases h with p | q`
+#. §54: `p : P`
+#. §55: `q : Q`
+#: Game/TacticDoc.lean:316
+msgid "## Summary\n"
+"\n"
+"§0 works on hypotheses. If §1 or §2, then §3\n"
+"removes §4 and replaces it with its *ingredients*:\n"
+"§5 and §6, or §7 and §8. It also\n"
+"works with §9 and with §10.\n"
+"Write §11 to pick your own names §12 and §13\n"
+"(type §14 and §15 with §16 and §17).\n"
+"\n"
+"## Details\n"
+"\n"
+"How do you prove §18? You prove §19 and you prove §20. So a proof of\n"
+"§21 has two ingredients, and §22 pulls them out for you.\n"
+"\n"
+"For example, if your local context contains\n"
+"§23\n"
+"\n"
+"then after §24 it becomes\n"
+"§25\n"
+"and §26 is gone.\n"
+"\n"
+"Likewise, §27 is proved by proving §28 and §29,\n"
+"and §30 replaces §31 with\n"
+"§32\n"
+"\n"
+"**A shortcut:** if you don't need to rename anything, you can grab the\n"
+"ingredients directly: §33 is the first one and §34 the second.\n"
+"So with §35, §36 and §37, and you can use them\n"
+"right away, e.g. §38. The same works for §39\n"
+"(§40 and §41).\n"
+"\n"
+"Also note that §42 works with §43 (§44 understands\n"
+"§45 and §46), but you can't rewrite with an implication.\n"
+"\n"
+"§47 works with §48 too, but it's a bit different.\n"
+"To prove §49 you give a proof of §50 *or* a proof of §51.\n"
+"So if §52, then §53 splits your goal in\n"
+"two: one with §54 and the other with §55."
+msgstr "## 概述\n"
+"\n"
+"§0 作用于假设。如果有 §1 或 §2，那么 §3\n"
+"会移除 §4，并用它的*组成部分*来代替：\n"
+"§5 和 §6，或者 §7 和 §8。\n"
+"它也适用于 §9 和 §10。\n"
+"写 §11 可以自己取名为 §12 和 §13\n"
+"（§14 和 §15 分别用 §16 和 §17 输入）。\n"
+"\n"
+"## 详情\n"
+"\n"
+"怎样证明 §18？证明 §19，再证明 §20。所以\n"
+"§21 的证明有两个组成部分，而 §22 会帮你把它们取出来。\n"
+"\n"
+"例如，如果你的局部上下文中有\n"
+"§23\n"
+"\n"
+"那么执行 §24 之后，它会变成\n"
+"§25\n"
+"而 §26 消失了。\n"
+"\n"
+"同样，要证明 §27，就要证明 §28 和 §29，\n"
+"而 §30 会把 §31 替换为\n"
+"§32\n"
+"\n"
+"**捷径：** 如果你不需要重新命名，就可以直接取出各个组成部分：\n"
+"§33 是第一个，§34 是第二个。所以有了 §35，就有 §36 和 §37，\n"
+"你可以立即使用它们，例如 §38。对 §39 也同样适用（§40 和 §41）。\n"
+"\n"
+"另外请注意，§42 适用于 §43（§44 既能理解\n"
+"§45，也能理解 §46），但不能用蕴含来重写。\n"
+"\n"
+"§47 也适用于 §48，但情况有点不同。\n"
+"要证明 §49，你需要给出 §50 的证明*或者* §51 的证明。\n"
+"所以如果有 §52，那么 §53\n"
+"会把你的目标一分为二：一个带有 §54，另一个带有 §55。"
+
+#. §0: `left`
+#. §1: `right`
+#. §2: `⊢ P ∨ Q`
+#. §3: `⊢ P`
+#. §4: `⊢ Q`
+#. §5: `P ∨ Q`
+#. §6: `P`
+#. §7: `Q`
+#. §8: `left`
+#. §9: `right`
+#: Game/TacticDoc.lean:367
+#: Game/TacticDoc.lean:378
+msgid "## Summary\n"
+"§0 and §1 work on the goal: they turn\n"
+"§2 into §3 and §4 respectively.\n"
+"## Details\n"
+"To prove §5 it's enough to prove §6 or to prove §7.\n"
+"Once you've decided which one you're going for, use §8 or §9\n"
+"to switch the goal to that choice."
+msgstr "## 概述\n"
+"§0 和 §1 作用于目标：它们分别把\n"
+"§2 变成 §3 和 §4。\n"
+"## 详情\n"
+"要证明 §5，只需证明 §6 或者证明 §7。\n"
+"一旦你决定了要证明哪一个，就用 §8 或 §9\n"
+"把目标切换到这个选择上。"
+
+#. §0: `have h : P`
+#. §1: `P`
+#. §2: `h : P`
+#. §3: `have`
+#. §4: ```
+#. f : P → Q
+#. p : P
+#. ```
+#. §5: `have q := f p`
+#. §6: `q`
+#. §7: ```
+#. f : P → Q
+#. p : P
+#. q : Q
+#. ```
+#. §8: `q`
+#. §9: `f p`
+#. §10: `:=`
+#. §11: ```
+#. P Q R : Prop/Type
+#. f : P → Q
+#. g : Q → R
+#. p : P
+#. ⊢ R
+#. ```
+#. §12: `have q : Q`
+#. §13: ```
+#. f : P → Q
+#. g : Q → R
+#. p : P
+#. ⊢ Q
+#. ```
+#. §14: `q : Q`
+#: Game/TacticDoc.lean:231
+msgid "## Summary\n"
+"§0 creates a new goal of proving §1, and adds §2 to the hypotheses of the goal you were working on.\n"
+"\n"
+"## Details\n"
+"Use §3 when you want a fact (or any term) in your local context under a name, so you can use it later.\n"
+"\n"
+"## Example (have q := ... or have q : Q := ...)\n"
+"If the local context contains\n"
+"\n"
+"§4\n"
+"then §5 adds §6 to your local context, leaving it like this:\n"
+"\n"
+"§7\n"
+"\n"
+"Strictly speaking you never need §8, since you could always write §9 instead. But a short name makes life easier.\n"
+"\n"
+"## Example (have q : Q)\n"
+"You can also just say what you want to have, without giving a proof, by leaving out the §10. Then Lean adds it as a new goal, so you'll have one more goal than before.\n"
+"\n"
+"For example if the local context is\n"
+"\n"
+"§11\n"
+"then after §12 you get a new goal\n"
+"\n"
+"§13\n"
+"and your original goal gets §14 added to its hypotheses."
+msgstr "## 概述\n"
+"§0 会创建一个新目标（证明 §1），并把 §2 添加到你原先正在处理的那个目标的假设中。\n"
+"\n"
+"## 详情\n"
+"当你想把某个事实（或任意项）以一个名字放进局部上下文，以便之后使用时，就用 §3。\n"
+"\n"
+"## 示例（have q := ... 或 have q : Q := ...）\n"
+"如果局部上下文中有\n"
+"\n"
+"§4\n"
+"那么 §5 会把 §6 添加到你的局部上下文中，使它变成这样：\n"
+"\n"
+"§7\n"
+"\n"
+"严格来说，你永远不需要 §8，因为总可以直接写 §9 来代替它。但有个简短的名字会让事情轻松许多。\n"
+"\n"
+"## 示例（have q : Q）\n"
+"你也可以省略 §10，只说明你想要得到什么，而不给出证明。这时 Lean 会把它作为一个新目标加进来，所以你会比之前多一个目标。\n"
+"\n"
+"例如，如果局部上下文是\n"
+"\n"
+"§11\n"
+"那么执行 §12 之后，你会得到一个新目标\n"
+"\n"
+"§13\n"
+"而你原来的目标的假设中会添加 §14。"
+
+#. §0: `set a := some_complicated_expression`
+#. §1: `a`
+#. §2: `a`
+#. §3: ```
+#. a : ℕ
+#. b : ℕ
+#. 
+#. ⊢ a * b + 3 > 5
+#. ```
+#. §4: `set c := a * b + 3`
+#. §5: ```
+#. a : ℕ
+#. b : ℕ
+#. c := a * b + 3 : ℕ
+#. 
+#. ⊢ c > 5
+#. ```
+#. §6: `set c:= a * b + 3 with hc`
+#. §7: `hc`
+#. §8: ```
+#. a : ℕ
+#. b : ℕ
+#. c := a * b + 3 : ℕ
+#. hc : c = a * b + 3
+#. ⊢ c > 5
+#. ```
+#: Game/TacticDoc.lean:280
+msgid "## Summary\n"
+"§0 creates a new variable §1 that stands for\n"
+"whatever expression you like, and replaces the expression by §2 everywhere.\n"
+"\n"
+"## Details\n"
+"Handy when an expression is long and you'd like a short name for it.\n"
+"\n"
+"## Example (set q := ... or set q : Q := ...)\n"
+"If your local context contains\n"
+"§3\n"
+"then using §4 will give you\n"
+"§5\n"
+"which looks simpler. If instead you used §6, then you get an extra\n"
+"hypothesis §7 that you can use for rewriting:\n"
+"§8"
+msgstr "## 概述\n"
+"§0 会创建一个新变量 §1，\n"
+"让它代表你想要的任意表达式，并在各处把该表达式替换为 §2。\n"
+"\n"
+"## 详情\n"
+"当表达式很长、你想给它起个简短的名字时，这个策略很方便。\n"
+"\n"
+"## 示例（set q := ... 或 set q : Q := ...）\n"
+"如果你的局部上下文中有\n"
+"§3\n"
+"那么使用 §4 会得到\n"
+"§5\n"
+"看起来更简单了。如果改用 §6，\n"
+"你还会多得到一个假设 §7，可以用它来重写：\n"
+"§8"
+
+#. §0: `tauto`
+#. §1: `tauto`
+#. §2: `_ ∧ _`
+#. §3: `_ ∨ _`
+#. §4: `_ ↔ _`
+#. §5: `∃ _, _`
+#. §6: `_ ∧ _`
+#. §7: `_ ↔ _`
+#. §8: `∃ _, _`
+#. §9: ``example (p q r : Prop) : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (r ∨ p ∨ r) := by tauto``
+#: Game/TacticDoc.lean:424
+msgid "## Summary\n"
+"§0 is a powerful tactic that proves statements which follow from your hypotheses by pure logic.\n"
+"\n"
+"## Details\n"
+"§1 does the boring logic for you. It breaks down hypotheses of the form §2, §3, §4 and §5,\n"
+"and splits goals of the form §6, §7 or §8, until everything is easy.\n"
+"It doesn't know any geometry, though, so it can't use the axioms by itself.\n"
+"\n"
+"## Example\n"
+"§9"
+msgstr "## 概述\n"
+"§0 是一个强大的策略，能够证明那些纯粹通过逻辑就能从假设推出的命题。\n"
+"\n"
+"## 详情\n"
+"§1 会替你完成枯燥的逻辑推理。它会分解形如 §2、§3、§4 和 §5 的假设，\n"
+"并拆分形如 §6、§7 或 §8 的目标，直到一切都变得简单。\n"
+"不过它不懂任何几何，所以无法自行使用公理。\n"
+"\n"
+"## 示例\n"
+"§9"
+
+#. §0: `simp`
+#. §1: `simp`
+#. §2: `simp at h`
+#. §3: `h`
+#: Game/TacticDoc.lean:467
+msgid "## Summary\n"
+"§0 tries to simplify the goal (or close it) using a big database of known facts.\n"
+"\n"
+"## Details\n"
+"§1 uses lemmas that have been tagged with a special label to\n"
+"simplify a goal or a hypothesis. Use §2 to simplify the hypothesis §3."
+msgstr "## 概述\n"
+"§0 会利用一个包含大量已知事实的数据库，尝试化简目标（或直接完成它）。\n"
+"\n"
+"## 详情\n"
+"§1 会使用带有特殊标记的引理来化简目标或假设。\n"
+"用 §2 来化简假设 §3。"
+
+#. §0: `use`
+#. §1: `⊢ ∃ x, P x`
+#. §2: `∃`
+#. §3: `P x`
+#. §4: `x`
+#. §5: `x`
+#. §6: `P`
+#. §7: `a`
+#. §8: `use a`
+#. §9: `⊢ P a`
+#. §10: `⊢ ∃ n : natural_numbers, 1 + x = x + n`
+#. §11: `use 1`
+#. §12: `⊢ 1 + x = x + 1`
+#. §13: `use 0`
+#. §14: `⊢ 1 + x = x + 0`
+#: Game/TacticDoc.lean:216
+msgid "## Summary\n"
+"§0 works on goals that look like §1. The symbol **§2** reads\n"
+"**\"there exists\"**, and §3 is some property of §4. So the goal says\n"
+"**\"there is an §5 with property §6\"**.\n"
+"To prove it, you just need to offer an example: if you know that §7 has the property,\n"
+"then §8 changes the goal into §9.\n"
+"\n"
+"## Example\n"
+"If your goal is §10 then §11 will\n"
+"turn the goal into §12, and the rather unwise §13 will\n"
+"turn it into the impossible-to-prove §14."
+msgstr "## 概述\n"
+"§0 适用于形如 §1 的目标。符号 **§2** 读作“**存在**”，\n"
+"而 §3 是 §4 的某个性质。所以目标是说“**存在一个具有性质 §6 的 §5**”。\n"
+"要证明它，你只需给出一个例子：如果你知道 §7 具有这个性质，\n"
+"那么 §8 会把目标变成 §9。\n"
+"\n"
+"## 示例\n"
+"如果目标是 §10，那么 §11\n"
+"会把目标变成 §12；而相当不明智的 §13\n"
+"则会把它变成无法证明的 §14。"
+
+#. §0: `Elements`
+#. §1: `*`
+#. §2: `A * B * C`
+#. §3: ```
+#. A ------ B ------ C
+#. ```
+#. §4: $A ∗ B ∗ C$
+#. §5: $A$
+#. §6: $B$
+#. §7: $C$
+#. §8: $C ∗ B ∗ A$
+#. §9: $A$
+#. §10: $B$
+#. §11: $C$
+#. §12: $A * B * C$
+#. §13: $A$
+#. §14: $B$
+#. §15: $C$
+#. §16: `between_symmetric {A B C : Ω} : (A * B * C) ↔ (C * B * A)`
+#. §17: `different_of_between {A B C : Ω} : (A * B * C) → (A ≠ B ∧ A ≠ C ∧ B ≠ C)`
+#. §18: `collinear_of_between {A B C : Ω} : (A * B * C) → ∃ ℓ : Line Ω, A ∈ ℓ ∧ B ∈ ℓ ∧ C ∈ ℓ`
+#. §19: `point_on_ray (A B : Ω) : Ω`
+#. §20: `point_on_ray_prop {A B : Ω} (h: A ≠ B) : A * B * (point_on_ray A B)`
+#. §21: `between_of_collinear {A B C : Ω} (h: ∃(ℓ : Line Ω), A ∈ ℓ ∧ B ∈ ℓ ∧ C ∈ ℓ) :
+#. 	  ((A * B * C) ∧ ¬ ( B * A * C ) ∧ ¬ (A * C * B)) ∨
+#. 	  (¬ (A * B * C) ∧ ( B * A * C ) ∧ ¬ (A * C * B)) ∨
+#. 	  (¬ (A * B * C) ∧ ¬ ( B * A * C ) ∧ (A * C * B))`
+#: Game/Levels/BetweennessWorld.lean:12
+msgid "## The axioms of order\n"
+"\n"
+"These are the axioms of order (or betweenness). Hilbert (1862-1943) wrote them down while untangling Euclid's §0,\n"
+"where Euclid used ideas like \"between\" without ever saying what they mean.\n"
+"There are four of them, and along the way we'll meet **segments**, **betweenness**, **line separation** and\n"
+"**plane separation**. The star symbol **§1** means betweenness: §2 reads \"B is between A and C\", like this:\n"
+"\n"
+"§3\n"
+"\n"
+"Let's look at the axioms.\n"
+"\n"
+"**B.1)** If §4, then §5, §6, §7 are three distinct points all lying on the same line, and §8.\n"
+"\n"
+"**B.2)** Given two distinct collinear points §9 and §10, there is a third point §11 such that §12.\n"
+"\n"
+"**B.3)** Given 3 distinct collinear points §13, §14 and §15, exactly one of them is between the other two.\n"
+"\n"
+"**B.4)** [This axiom will be learned in the following world.]\n"
+"\n"
+"Later we will define **segments**, which come out of the first three axioms.\n"
+"\n"
+"## The axioms of order in Lean\n"
+"\n"
+"You'll need the first three axioms to solve the levels here, so here they are in Lean.\n"
+"\n"
+"The first axiom of order is divided into three statements:\n"
+"\n"
+"* §16\n"
+"\n"
+"* §17\n"
+"\n"
+"* §18\n"
+"\n"
+"The second axiom of order is represented as follows:\n"
+"\n"
+"* §19\n"
+"* §20\n"
+"\n"
+"The third axiom is a bit of a mouthful in Lean:\n"
+"\n"
+"* §21"
+msgstr "## 顺序公理\n"
+"\n"
+"这些是顺序公理（又称介于公理）。希尔伯特（1862-1943）在梳理欧几里得的《几何原本》（§0）时写下了它们：\n"
+"欧几里得在书中用到了“之间”这类概念，却从未说明它们是什么意思。\n"
+"顺序公理共有四条，一路上我们会认识**线段**、**介于关系**、**直线分离**和**平面分离**。\n"
+"星号 **§1** 表示介于关系：§2 读作“B 在 A 和 C 之间”，就像这样：\n"
+"\n"
+"§3\n"
+"\n"
+"我们来看看这些公理。\n"
+"\n"
+"**B.1)** 若 §4，则 §5、§6、§7 是位于同一条直线上的三个不同的点，并且 §8。\n"
+"\n"
+"**B.2)** 给定共线的两个不同点 §9 和 §10，存在第三个点 §11，使得 §12。\n"
+"\n"
+"**B.3)** 给定共线的 3 个不同点 §13、§14 和 §15，其中恰有一个点在另外两个点之间。\n"
+"\n"
+"**B.4)** [我们将在下一个世界中学习这条公理。]\n"
+"\n"
+"之后我们会定义**线段**，它源自前三条公理。\n"
+"\n"
+"## Lean 中的顺序公理\n"
+"\n"
+"解决这里的关卡需要用到前三条公理，下面给出它们在 Lean 中的形式。\n"
+"\n"
+"第一条顺序公理分为三个命题：\n"
+"\n"
+"* §16\n"
+"\n"
+"* §17\n"
+"\n"
+"* §18\n"
+"\n"
+"第二条顺序公理表示如下：\n"
+"\n"
+"* §19\n"
+"* §20\n"
+"\n"
+"第三条公理在 Lean 中写出来有点冗长：\n"
+"\n"
+"* §21"
+
+#. §0: `rw`
+#. §1: `rw [h]`
+#. §2: `h : A = B`
+#. §3: `h : A = B`
+#. §4: `rw [←h]`
+#: Game/Levels/TutorialWorld/L02rwbis.lean:9
+msgid "## The rewrite (§0) tactic (II)\n"
+"\n"
+"Last time we saw that §1 changes A's into B's when §2. You may be wondering\n"
+"about the opposite: can we change B's into A's using the same §3?\n"
+"\n"
+"Yes! Here the hypotheses are set up a bit differently, so you'll want §4.\n"
+"To type the little arrow, write **\\\\l** followed by a space and the system will convert it for you."
+msgstr "## 重写（§0）策略（II）\n"
+"\n"
+"上次我们看到，有 §2 时，§1 会把各个 A 变成 B。\n"
+"你也许想知道反过来行不行：能否用同一个 §3 把 B 变成 A？\n"
+"\n"
+"可以！这里的假设设置得稍有不同，所以你需要 §4。\n"
+"要输入这个小箭头，先写 **\\l** 再加一个空格，系统就会帮你转换。"
+
+#. §0: `apply`
+#. §1: `apply`
+#. §2: `⊢ A = B`
+#. §3: `h : ℓ = r → A = B`
+#. §4: `apply h`
+#. §5: `⊢ ℓ = r`
+#: Game/Levels/TutorialWorld/L03apply.lean:8
+msgid "## The §0 tactic\n"
+"\n"
+"Now for §1. It works when your goal matches the conclusion of a hypothesis\n"
+"or of a known theorem.\n"
+"For example, if your goal is §2 and you have §3, then §4\n"
+"leaves you with the goal §5. If nothing is left to prove, the level is solved."
+msgstr "## §0 策略\n"
+"\n"
+"接下来是 §1。\n"
+"当目标与某个假设或某个已知定理的结论相吻合时，它就能派上用场。\n"
+"例如，如果目标是 §2，而你有 §3，那么 §4\n"
+"会让你剩下目标 §5。如果没有剩下要证明的东西，这一关就解决了。"
+
+#. §0: `True`
+#. §1: `False`
+#. §2: `Not`
+#. §3: `\\n`
+#. §4: `\\not`
+#. §5: `\\neg`
+#. §6: `\\lnot`
+#. §7: `/` | ∧ | `
+#. §8: ` `
+#. §9: ` `
+#. §10: ` |
+#. | Or | `
+#. §11: ` | ∨ | `
+#. §12: ` `
+#. §13: ` `
+#. §14: ` |
+#. | Implies | `
+#. §15: ` | → | `
+#. §16: ` `
+#. §17: ` `
+#. §18: ` `
+#. §19: ` `
+#. §20: ` `
+#. §21: ` |
+#. | Iff | `
+#. §22: ` | ↔ | `
+#. §23: ` `
+#. §24: ` `
+#. §25: ` `
+#. §26: ` `
+#. §27: ` |
+#. | For All | `
+#. §28: ` | ∀ | `
+#. §29: ` `
+#. §30: ` |
+#. | Exists | `
+#. §31: ` | ∃ | `
+#. §32: ` `
+#. §33: ` |
+#. 
+#. 
+#. ### **Other Unicode**
+#. | **Name** | **Unicode** | **Unicode Cmd** |
+#. | --- | :---: | --- |
+#. | Membership | ∈ ∉  | `
+#. §34: ` `
+#. §35: ` |
+#. | Angle brackets | ⟨ ⟩ | `
+#. §36: ` `
+#. §37: ` `
+#. §38: ` `
+#. §39: ` |
+#. | Subscript Numbers | ₁ ₂ ₃ ... | `
+#. §40: ` `
+#. §41: ` `
+#. §42: ` ... |
+#. | Left Arrow | ← | `
+#. §43: ` `
+#. §44: ` `
+#. §45: ` `
+#. §46: ` |
+#. | Turnstyle | ⊢ | `
+#. §47: ` `
+#. §48: ` `
+#. §49: ` `
+#: Game/TheoremDoc.lean:4
+msgid "### **Logic Constants & Operators**\n"
+"| **Name** | **ASCII**| **Unicode** | **Unicode Cmd**|\n"
+"| --- | :---: | :---: | --- |\n"
+"| True | §0 |  |  |\n"
+"| False | §1 |  |  |\n"
+"| Not | §2 | ¬ | §3 §4 §5 §6 |\n"
+"| And | §7\\\\and§8\\\\an§9\\\\wedge§10\\\\/§11\\\\v§12\\\\or§13\\\\vee§14->§15\\\\r§16\\\\imp§17\\\\->§18\\\\to§19\\\\r-§20\\\\rightarrow§21<->§22\\\\iff§23\\\\lr-§24\\\\lr§25\\\\<->§26\\\\leftrightarrow§27forall§28\\\\all§29\\\\forall§30exists§31\\\\ex§32\\\\exists§33\\\\in§34\\\\notin§35\\\\<§36\\\\>§37\\\\langle§38\\\\rangle§39\\\\1§40\\\\2§41\\\\3§42\\\\l§43\\\\leftarrow§44\\\\gets§45\\\\<-§46\\\\│-§47\\\\entails§48\\\\vdash§49\\\\goal` |"
+msgstr "### **逻辑常量与运算符**\n"
+"| **名称** | **ASCII**| **Unicode** | **Unicode 命令**|\n"
+"| --- | :---: | :---: | --- |\n"
+"| 真 | §0 |  |  |\n"
+"| 假 | §1 |  |  |\n"
+"| 否定 | §2 | ¬ | §3 §4 §5 §6 |\n"
+"| 合取 | §7\\and§8\\an§9\\wedge§10\\/§11\\v§12\\or§13\\vee§14->§15\\r§16\\imp§17\\->§18\\to§19\\r-§20\\rightarrow§21<->§22\\iff§23\\lr-§24\\lr§25\\<->§26\\leftrightarrow§27forall§28\\all§29\\forall§30exists§31\\ex§32\\exists§33\\in§34\\notin§35\\<§36\\>§37\\langle§38\\rangle§39\\1§40\\2§41\\3§42\\l§43\\leftarrow§44\\gets§45\\<-§46\\│-§47\\entails§48\\vdash§49\\goal` |"
+
+#: Game/Levels/PlaneSeparationWorld/level02.lean:22
+msgid "A is at the same side as A of ℓ."
+msgstr "A 与 A 在 ℓ 的同侧。"
+
+#: Game/Levels/PlaneSeparationWorld/level03.lean:26
+msgid "A is on the same side of ℓ as B if and only if B is on the same side of ℓ as A."
+msgstr "A 与 B 在 ℓ 的同侧，当且仅当 B 与 A 在 ℓ 的同侧。"
+
+#: Game/Levels/TutorialWorld/L03apply.lean:22
+msgid "A lemma involving lines and points."
+msgstr "一个关于直线和点的引理。"
+
+#: Game/Levels/IncidenceWorld/level06.lean:11
+msgid "A line-avoiding point"
+msgstr "一个避开直线的点"
+
+#: Game/Levels/TutorialWorld/L04usage.lean:35
+msgid "A point lies in the line that passes through it."
+msgstr "一个点在经过它的直线上。"
+
+#: Game/Levels/IncidenceWorld/level05.lean:11
+msgid "A point to show that two lines are different"
+msgstr "用一个点证明两条直线不同"
+
+#: Game/Levels/IncidenceWorld/level07.lean:14
+msgid "A useful rewrite"
+msgstr "一次有用的重写"
+
+#. §0: `auxiliary_point`
+#. §1: `E`
+#. §2: `m`
+#. §3: $A = B$
+#. §4: $A = C$
+#. §5: $B = C$
+#. §6: $A \\neq B$
+#. §7: $A \\neq C$
+#. §8: $B \\neq C$
+#. §9: $m$
+#. §10: $A$
+#. §11: $B$
+#. §12: $C$
+#. §13: $E$
+#. §14: $m$
+#. §15: $\\ell$
+#. §16: $A$
+#. §17: $\\{A, B, E\\}$
+#. §18: $\\{A, C, E\\}$
+#. §19: $\\{B, C, E\\}$
+#. §20: $B$
+#. §21: $E$
+#. §22: $E$
+#. §23: $C$
+#: Game/Levels/PlaneSeparationWorld/level08.lean:18
+msgid "After all that hard work, it's time to put the pieces together and prove transitivity\n"
+"in the collinear case. We'll use the non-collinear case up to three times.\n"
+"The key tool is §0 from the previous level, which gives us a point §1 off the line §2. Here's the plan.\n"
+"\n"
+"1. First, the cases §3, §4 and §5 are easy, so deal with them separately. So we may\n"
+"  assume for the rest of the proof that §6, §7 and §8.\n"
+"1. Let §9 be the line through §10, §11, §12.\n"
+"1. Consider the point §13 obtained from the previous level, which is not in §14 and is on the same side of §15 as §16.\n"
+"1. Show that the sets §17, §18 and §19 are all non-collinear (they are all done similarly).\n"
+"1. Using symmetry and transitivity for non-collinear points, show that §20 is on the same side as §21.\n"
+"1. Show, with the previous step and a similar argument, that §22 is on the same side as §23.\n"
+"1. Finally, use transitivity for non-collinear points a third time to finish.\n"
+"\n"
+"Last level. You've got this!"
+msgstr "经过这么多努力，现在是时候把各部分拼起来，证明共线情形下的传递性了。\n"
+"不共线的情形我们最多要用三次。\n"
+"关键工具是上一关的 §0，它给出一个不在直线 §2 上的点 §1。计划如下。\n"
+"\n"
+"1. 首先，§3、§4 和 §5 这几种情形很简单，所以单独处理它们。\n"
+"  这样，在证明的其余部分我们就可以假设 §6、§7 且 §8。\n"
+"1. 设 §9 是过 §10、§11、§12 的直线。\n"
+"1. 考虑由上一关得到的点 §13，它不在 §14 上，并且与 §16 在 §15 的同侧。\n"
+"1. 证明集合 §17、§18 和 §19 都不共线（它们的证明方法都类似）。\n"
+"1. 利用不共线点的对称性和传递性，证明 §20 与 §21 在同侧。\n"
+"1. 利用上一步和类似的论证，证明 §22 与 §23 在同侧。\n"
+"1. 最后，第三次使用不共线点的传递性，完成证明。\n"
+"\n"
+"最后一关了。你一定能行！"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:86
+msgid "Almost there. One line to go!"
+msgstr "快完成了。只剩一行了！"
+
+#. §0: ```
+#.  A ─ B ─ C    or    B ─ A ─ C    or    A ─ C ─ B
+#. ```
+#: Game/TheoremDoc.lean:159
+msgid "Among three collinear points, exactly one of them lies between the other two:\n"
+"§0\n"
+"Formally:\n"
+"\n"
+"((A * B * C) ∧ ¬ ( B * A * C ) ∧ ¬ (A * C * B)) ∨\n"
+"(¬ (A * B * C) ∧ ( B * A * C ) ∧ ¬ (A * C * B)) ∨\n"
+"(¬ (A * B * C) ∧ ¬ ( B * A * C ) ∧ (A * C * B))"
+msgstr "在三个共线的点中，恰有一个点位于另外两个点之间：\n"
+"§0\n"
+"形式化地写出来就是：\n"
+"\n"
+"((A * B * C) ∧ ¬ ( B * A * C ) ∧ ¬ (A * C * B)) ∨\n"
+"(¬ (A * B * C) ∧ ( B * A * C ) ∧ ¬ (A * C * B)) ∨\n"
+"(¬ (A * B * C) ∧ ¬ ( B * A * C ) ∧ (A * C * B))"
+
+#: Game/Levels/PlaneSeparationWorld/level02.lean:16
+msgid "An easy one! We show that a point outside a line is on the same side as itself.\n"
+"Sounds silly, but Lean wants it proven anyway."
+msgstr "简单的一关！我们来证明直线外的一个点与它自身在同侧。\n"
+"听起来有点傻，但 Lean 还是要你证明它。"
+
+#. §0: `B`
+#: Game/TheoremDoc.lean:57
+msgid "And it always contains §0 too."
+msgstr "它也总是包含 §0。"
+
+#: Game/Levels/BetweennessWorld/level04.lean:11
+#: Game/Levels/BetweennessWorld/level05.lean:11
+msgid "Another version of the previous level"
+msgstr "上一关的另一个版本"
+
+#. §0: `incidence`
+#. §1: `different_of_between_..`
+#. §2: `A`
+#. §3: `B`
+#. §4: ```
+#. A ---- B ---- C
+#. =====line_through A B=====>
+#. ```
+#: Game/Levels/BetweennessWorld/level05.lean:13
+msgid "Another version that will come in handy later. Like before, you'll need §0 plus one of the\n"
+"§1 theorems to show that §2 and §3 are different.\n"
+"\n"
+"§4"
+msgstr "又一个以后会派上用场的版本。和之前一样，你需要 §0，\n"
+"再加上某个 §1 定理，来证明 §2 和 §3 不同。\n"
+"\n"
+"§4"
+
+#: Game/Levels/BetweennessWorld.lean:10
+msgid "Betweenness World"
+msgstr "顺序世界"
+
+#: Game/Levels/BetweennessWorld/level06.lean:11
+msgid "Betweenness has no favourite side"
+msgstr "介于关系不偏袒任何一侧"
+
+#. §0: `A * B * C ↔ C * B * A`
+#: Game/TheoremDoc.lean:197
+msgid "Betweenness is symmetric: §0."
+msgstr "介于关系是对称的：§0。"
+
+#: Game/Levels/TutorialWorld/L07constructor.lean:36
+msgid "Both P and Q belong to the line through P and Q (!!)"
+msgstr "P 和 Q 都属于过 P 和 Q 的直线（！！）"
+
+#. §0: `by_contra`
+#. §1: `⊢ P`
+#. §2: `⊢ false`
+#. §3: `h : ¬ P`
+#. §4: `sorry`
+#. §5: `⊢ A = B`
+#. §6: `A`
+#. §7: `B`
+#. §8: `r`
+#. §9: `s`
+#. §10: `hrs: r ≠ s`
+#. §11: `equal_lines_of_contain_two_points`
+#. §12: `A ≠ B`
+#. §13: `r = s`
+#. §14: `A = B`
+#. §15: `r ≠ s`
+#. §16: `by_contra`
+#. §17: ```
+#.    r     s
+#.     \\   /
+#.       X       two lines meet in at most one point
+#.     /   \\%
+#. ```
+#: Game/Levels/IncidenceWorld/level02.lean:13
+msgid "Congratulations, you're about to finish the second world of The Euclid Game!\n"
+"Here comes the §0 tactic, the Lean way of doing a **proof by contradiction**. It changes the goal from\n"
+"§1 to §2 and adds a new hypothesis §3 to the local context.\n"
+"\n"
+"Let's prove that two distinct lines have **at most** one point in common. Delete the §4 to see the\n"
+"goal §5. Now look at the hypotheses in your context and try to sketch the situation on paper using all of them.\n"
+"Once you have it, notice that §6 and §7 must be equal, otherwise the lines §8 and §9 would be forced to be the\n"
+"same, against §10. Which theorem could help? Spot on: §11.\n"
+"But careful, it talks about §12 and concludes §13, while here we have §14 as goal and §15 as hypothesis.\n"
+"That's exactly why §16 has to join the party.\n"
+"\n"
+"§17"
+msgstr "恭喜，你即将完成欧几里得游戏的第二个世界！\n"
+"现在登场的是 §0 策略，这是 Lean 中进行**反证法**证明的方式。\n"
+"它把目标从 §1 变为 §2，并在局部上下文中添加一个新的假设 §3。\n"
+"\n"
+"我们来证明两条不同的直线**至多**有一个公共点。删掉 §4，就能看到目标 §5。\n"
+"现在看看上下文中的假设，试着利用所有这些假设，在纸上把情形画出来。\n"
+"画好之后，你会注意到 §6 和 §7 必须相等，否则直线 §8 和 §9 就只能是同一条直线，这与 §10 矛盾。\n"
+"哪个定理能帮上忙？没错：§11。\n"
+"不过要小心，它讨论的是 §12，结论是 §13；而这里 §14 是目标，§15 是假设。\n"
+"这正是 §16 必须登场的原因。\n"
+"\n"
+"§17"
+
+#: Game.lean:58
+msgid "Discover Lean through Hilbert's Geometry"
+msgstr "通过希尔伯特几何探索 Lean"
+
+#: Game/Levels/BetweennessWorld/level02.lean:11
+msgid "Don't try to break a point into two..."
+msgstr "别想把一个点一分为二……"
+
+#: Game/Levels/IncidenceWorld/level04.lean:25
+msgid "Every line contains a point."
+msgstr "每条直线都包含一个点。"
+
+#: Game/TheoremDoc.lean:107
+msgid "Every line has at least two points on it."
+msgstr "每条直线上至少有两个点。"
+
+#: Game/Levels/IncidenceWorld/level03.lean:36
+msgid "Every line misses at least one point."
+msgstr "每条直线外至少有一个点。"
+
+#. §0: $P$
+#: Game/Levels/TutorialWorld/L09use.lean:28
+msgid "Find a line that contains the point §0."
+msgstr "找一条包含点 §0 的直线。"
+
+#. §0: `existence`
+#. §1: `existence Ω : ∃ A B C : Ω, A ≠ B ∧ A ≠ C ∧ B ≠ C ∧ ...`
+#. §2: `rcases`
+#. §3: `rcases existence Ω`
+#. §4: `rcases existence Ω with ⟨A, B, C, ⟨hAB, hAC, hBC, h⟩⟩`
+#. §5: `h`
+#. §6: `∃ x y, P x y ∧ Q x y`
+#. §7: `rcases h with ⟨x, y, ⟨hP, hQ⟩⟩`
+#. §8: ```
+#.   A       B       C       three points, not all on one line:
+#.   o-------o       o       at least one of them is off any given line
+#. ```
+#: Game/Levels/IncidenceWorld/level03.lean:13
+msgid "First, let's show that every line misses at least one point. It sounds obvious, but it isn't one of our axioms,\n"
+"so we have to prove it from them!\n"
+"\n"
+"The key is that we have three distinct non-collinear points. Remember, the axiom giving them is called §0:\n"
+"§1\n"
+"\n"
+"To use it, our versatile friend §2 comes to the rescue again. If you type §3,\n"
+"all the new variables (A, B, C, ...) show up in your context. You can name them with\n"
+"§4.\n"
+"\n"
+"In general, if you have a theorem §5 saying §6, you extract its pieces with\n"
+"§7.\n"
+"\n"
+"§8"
+msgstr "首先，我们来证明每条直线外至少有一个点。这听起来显而易见，但它并不是我们的公理之一，\n"
+"所以我们必须从公理出发证明它！\n"
+"\n"
+"关键在于我们有三个不同且不共线的点。记住，给出它们的公理叫作 §0：\n"
+"§1\n"
+"\n"
+"要使用它，我们多才多艺的朋友 §2 又来救场了。如果输入 §3，\n"
+"所有新变量（A、B、C……）都会出现在上下文中。你可以这样给它们命名：\n"
+"§4。\n"
+"\n"
+"一般来说，如果有一个定理 §5 表明 §6，就可以这样提取它的各个部分：\n"
+"§7。\n"
+"\n"
+"§8"
+
+#: Game/TheoremDoc.lean:242
+msgid "For three distinct points, being collinear is the same as lying on the line through two of them."
+msgstr "对于三个不同的点，共线就等同于它们都在过其中两个点的直线上。"
+
+#: Game.lean:32
+msgid "Geometry Game. Based on the Hilbert Game, and made for Argo Summer school (Univ. Autònoma de Barcelona) 2024.\n"
+"\n"
+"## Progress saving\n"
+"\n"
+"The game stores your progress in your local browser storage.\n"
+"If you delete it, your progress will be lost!\n"
+"\n"
+"Heads up: In most browsers, deleting cookies will also clear the local storage\n"
+"(or \"local site data\"). Make sure to download your game progress first!\n"
+"\n"
+"## Credits\n"
+"\n"
+"* **Game Author:** Marc Masdeu\n"
+"* **Past Contributors:** Carlos Caralps, Luis Castillo\n"
+"* **Game Engine:** Alexander Bentkamp, Jon Eugster, Patrick Massot\n"
+"\n"
+"## Resources\n"
+"\n"
+"* The [Lean Zulip chat](https://leanprover.zulipchat.com/) forum\n"
+"* Github: [A Lean Intro to Logic](https://github.com/mmasdeu/geometry)"
+msgstr "几何游戏。基于 Hilbert Game（希尔伯特游戏），为 2024 年 Argo 暑期学校（巴塞罗那自治大学）而制作。\n"
+"\n"
+"## 进度保存\n"
+"\n"
+"游戏会将你的进度存储在浏览器的本地存储中。\n"
+"如果你删除它，你的进度将会丢失！\n"
+"\n"
+"注意：在大多数浏览器中，删除 cookie 也会清除本地存储（或“本地网站数据”）。\n"
+"请务必先下载你的游戏进度！\n"
+"\n"
+"## 致谢\n"
+"\n"
+"* **游戏作者：** Marc Masdeu\n"
+"* **过往贡献者：** Carlos Caralps, Luis Castillo\n"
+"* **游戏引擎：** Alexander Bentkamp, Jon Eugster, Patrick Massot\n"
+"* **简体中文翻译：** Claude 和 Codex 机器翻译，Boris Nagaev 审校\n"
+"\n"
+"## 资源\n"
+"\n"
+"* [Lean Zulip 聊天](https://leanprover.zulipchat.com/) 论坛\n"
+"* GitHub：[Lean 逻辑入门](https://github.com/mmasdeu/geometry)"
+
+#: Game/Levels/PlaneSeparationWorld/level07.lean:14
+msgid "Getting ready for the final level!"
+msgstr "为最终关卡做准备！"
+
+#. §0: $m$
+#. §1: $\\ell$
+#. §2: $A$
+#. §3: $m$
+#. §4: $\\ell$
+#. §5: $E$
+#. §6: $m$
+#. §7: $\\ell$
+#. §8: $A$
+#: Game/Levels/PlaneSeparationWorld/level07.lean:59
+msgid "Given lines §0 and §1 and a point §2 in §3 and not in §4, there\n"
+"exists a point §5 not in §6 on the same side of §7 as §8."
+msgstr "给定直线 §0 和 §1 以及一个在 §3 上而不在 §4 上的点 §2，\n"
+"存在一个不在 §6 上、且与 §8 在 §7 同侧的点 §5。"
+
+#. §0: $m$
+#. §1: $\\ell$
+#. §2: $A$
+#. §3: $m$
+#. §4: $\\ell$
+#. §5: $E$
+#. §6: $m$
+#. §7: $\\ell$
+#. §8: $A$
+#: Game/TheoremDoc.lean:267
+msgid "Given lines §0 and §1 and a point §2 on §3 but not on §4, there is\n"
+"a point §5, not on §6, on the same side of §7 as §8."
+msgstr "给定直线 §0 和 §1 以及一个在 §3 上但不在 §4 上的点 §2，\n"
+"存在一个点 §5，它不在 §6 上，并且与 §8 在 §7 的同侧。"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:37
+msgid "Given three collinear points A, B, C and a line ℓ, if A and B are on the same side of\n"
+"ℓ and B and C are on the same side of ℓ, then A and C are on the same side of ℓ."
+msgstr "给定三个共线的点 A、B、C 和一条直线 ℓ，如果 A 与 B 在 ℓ 的同侧，\n"
+"且 B 与 C 在 ℓ 的同侧，那么 A 与 C 在 ℓ 的同侧。"
+
+#: Game/Levels/BetweennessWorld/level01.lean:23
+msgid "Given three distinct collinear points A, B and C, if B lies between A and C, then A does not lie between B and C."
+msgstr "给定共线的三个不同点 A、B 和 C，若 B 在 A 和 C 之间，则 A 不在 B 和 C 之间。"
+
+#: Game/Levels/IncidenceWorld/level07.lean:32
+msgid "Given three distinct points, they are collinear if and only if the last one is in the line through the first two."
+msgstr "三个不同的点共线，当且仅当最后一个点在过前两个点的直线上。"
+
+#: Game/Levels/PlaneSeparationWorld/level06.lean:53
+msgid "Given three non-collinear points A, B, C and a line ℓ, if A and B are on the same side of\n"
+"ℓ and B and C are on the same side of ℓ, then A and C are on the same side of ℓ."
+msgstr "给定三个不共线的点 A、B、C 和一条直线 ℓ，如果 A 与 B 在 ℓ 的同侧，\n"
+"且 B 与 C 在 ℓ 的同侧，那么 A 与 C 在 ℓ 的同侧。"
+
+#: Game/Levels/BetweennessWorld/level05.lean:28
+msgid "Given three points A B C such that A * B * C, the third one is in the line through the others."
+msgstr "给定三个点 A、B、C，满足 A * B * C，则第三个点在过另外两个点的直线上。"
+
+#: Game/Levels/BetweennessWorld/level04.lean:23
+msgid "Given two different collinear points A and B, there is a third C that shares the same line with them and satisfies A * B * C."
+msgstr "给定共线的两个不同点 A 和 B，存在第三个点 C，它与 A、B 在同一条直线上，并且满足 A * B * C。"
+
+#: Game/Levels/BetweennessWorld/level07.lean:29
+msgid "Given two distinct points A, B, there exist points C, D such that A * B * C and B * C * D."
+msgstr "给定两个不同的点 A、B，存在点 C、D，使得 A * B * C 且 B * C * D。"
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `C`
+#. §3: `A`
+#. §4: `B`
+#: Game/TheoremDoc.lean:154
+msgid "Given §0 and §1, it gives you a point §2 further along the ray from §3 through §4."
+msgstr "给定 §0 和 §1，它会给出一个点 §2，位于从 §3 出发、经过 §4 的射线上更远的地方。"
+
+#. §0: `A * B * C`
+#. §1: `B`
+#. §2: `C`
+#. §3: `r`
+#. §4: `A`
+#. §5: `r`
+#: Game/TheoremDoc.lean:201
+#: Game/TheoremDoc.lean:206
+#: Game/TheoremDoc.lean:211
+msgid "Given §0, if §1 and §2 are on a line §3, then §4 is on §5 too."
+msgstr "已知 §0，如果 §1 和 §2 在直线 §3 上，那么 §4 也在 §5 上。"
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A`
+#: Game/TheoremDoc.lean:52
+msgid "Good news: the line through §0 and §1 always contains §2."
+msgstr "好消息：过 §0 和 §1 的直线总是包含 §2。"
+
+#: Game/Levels/IncidenceWorld/level08.lean:67
+msgid "Great job! You're now ready to study a new set of axioms!"
+msgstr "干得好！现在你已经准备好学习一组新的公理了！"
+
+#: Game/Levels/TutorialWorld/L03apply.lean:30
+#: Game/Levels/TutorialWorld.lean:47
+msgid "Great!"
+msgstr "太棒了！"
+
+#: Game/Levels/TutorialWorld/L00assumption.lean:34
+msgid "Great! Now let's move on to the next level..."
+msgstr "太棒了！现在我们进入下一关……"
+
+#: Game/Levels/TutorialWorld/L08have.lean:56
+msgid "Great! On to more tactics..."
+msgstr "太棒了！继续学习更多策略……"
+
+#. §0: $A$
+#. §1: $B$
+#. §2: $r$
+#. §3: $A \\notin s$
+#. §4: $A$
+#. §5: $A \\in s$
+#. §6: $B \\notin s$
+#. §7: $B$
+#. §8: $A$
+#. §9: $B$
+#. §10: $s$
+#. §11: $s$
+#. §12: $A$
+#. §13: $B$
+#. §14: $r$
+#. §15: $r \\neq s$
+#. §16: `hABr : r = line_through A B`
+#. §17: `rw [hABr] at h ⊢`
+#. §18: `r`
+#. §19: `A`
+#. §20: `B`
+#. §21: `incidence`
+#: Game/Levels/IncidenceWorld/level06.lean:13
+msgid "Here we prove that, given two different lines, some point of the first one is not on the second.\n"
+"\n"
+"Here's a possible plan to get you started. Write all the details on paper before you start typing!\n"
+"\n"
+"*Proof sketch:*\n"
+"\n"
+"1. Take two points §0 and §1 on the line §2.\n"
+"2. Split into cases:\n"
+"  - If §3, there's nothing to do: §4 is the point we're after.\n"
+"  - If §5, show that §6, so §7 is the point we want. (Indeed, if both §8 and §9 were in §10, then\n"
+"    §11 would be the line through §12 and §13, which is §14, contradicting §15.)\n"
+"\n"
+"In Lean, the first step gives you §16. Rewrite with it (§17) so that §18 is\n"
+"expressed through §19 and §20, which is what §21 needs."
+msgstr "这里我们要证明：给定两条不同的直线，第一条直线上有某个点不在第二条直线上。\n"
+"\n"
+"下面是一个可行的思路，帮你起步。动手输入之前，先在纸上写出所有细节！\n"
+"\n"
+"*证明概要：*\n"
+"\n"
+"1. 在直线 §2 上取两个点 §0 和 §1。\n"
+"2. 分情况讨论：\n"
+"  - 若 §3，那就无事可做了：§4 就是我们要找的点。\n"
+"  - 若 §5，则证明 §6，于是 §7 就是我们想要的点。\n"
+"    （事实上，如果 §8 和 §9 都在 §10 上，那么 §11 就是过 §12 和 §13 的直线，也就是 §14，这与 §15 矛盾。）\n"
+"\n"
+"在 Lean 中，第一步会给出 §16。用它进行重写（§17），使 §18 用 §19 和 §20 来表示，\n"
+"这正是 §21 所需要的。"
+
+#. §0: `↔`
+#. §1: `between_symmetric`
+#. §2: `A * B * C`
+#. §3: `C * B * A`
+#. §4: `rw`
+#: Game/Levels/PlaneSeparationWorld/level03.lean:16
+msgid "Here we show that being on the same side is symmetric: if A is on the same side as B, then B is on the same side as A.\n"
+"You only need to prove one implication. The other one works the same way, so we'll hand you the full\n"
+"§0 for free in the Theorem list.\n"
+"\n"
+"Tip: §1 (from the previous world) turns §2 into §3 with §4."
+msgstr "这里我们证明“在同侧”是对称的：如果 A 与 B 在同侧，那么 B 与 A 在同侧。\n"
+"你只需要证明一个方向的蕴含。另一个方向的证明方法相同，\n"
+"所以我们会把完整的等价命题（§0）免费放进定理列表。\n"
+"\n"
+"小贴士：配合 §4 使用 §1（来自上一个世界），可以把 §2 变成 §3。"
+
+#. §0: `different_of_between_??`
+#. §1: `different_of_between_13`
+#. §2: `A * B * C`
+#: Game/Levels/BetweennessWorld/level02.lean:13
+msgid "Here we show that you can't squeeze a point between itself and itself. (Sorry, no point-splitting!)\n"
+"The first axiom of order will help: §0.\n"
+"There are three variations in the *Theorems* list, and the numbers tell you which two of the three\n"
+"points are different: §1 says that the first and third points of §2 are different."
+msgstr "这里我们要证明：你没法把一个点塞进它自己和它自己之间。（抱歉，这里不许拆点！）\n"
+"第一条顺序公理会帮上忙：§0。\n"
+"“定理”列表中有它的三个变体，名字中的数字告诉你三个点中哪两个是不同的：\n"
+"§1 表示 §2 中的第一个点和第三个点不同。"
+
+#. §0: `have`
+#. §1: `r = line_through A B`
+#. §2: `s = line_through A B`
+#. §3: `have h : P = Q`
+#. §4: `h : P = Q`
+#. §5: `⊢ P = Q`
+#. §6: `h`
+#. §7: `h : P = Q`
+#. §8: `\\·`
+#. §9: `Shift+3`
+#. §10: `have hr : r = line_through B C`
+#. §11: `hr`
+#. §12: ```
+#. have hr : r = line_through B C
+#. · sorry
+#. · sorry
+#. ```
+#. §13: `sorry`
+#: Game/Levels/TutorialWorld/L08have.lean:10
+msgid "Here's a new tactic: §0. It adds a new hypothesis to your context (which, of course, you have to prove!).\n"
+"It's great for structuring proofs. In this level, it's handy to first prove §1, then\n"
+"§2, and after that the rest follows easily.\n"
+"\n"
+"The syntax is §3. It adds the hypothesis §4 to the local\n"
+"context and splits the proof into two goals. First, Lean asks you to prove §5 (without having §6).\n"
+"Then it asks you to prove the goal you had before, this time with the help of §7.\n"
+"\n"
+"**Pro tip:** proofs are getting longer now. Whenever you have two or more goals at once, use *bullet points*\n"
+"to keep them apart. Type them with §8, or, if you have a Catalan keyboard, directly\n"
+"(middle dot, §9). Inside each bullet block you'll only see one goal.\n"
+"\n"
+"For example, you could start with §10 (call §11 whatever you like).\n"
+"Since two goals appear, you can write:\n"
+"\n"
+"§12\n"
+"\n"
+"Replace each §13 with a proof of the corresponding goal.\n"
+"\n"
+"Let's go!"
+msgstr "这是一个新策略：§0。它会往上下文中添加一个新的假设（当然，你得先证明它！）。\n"
+"它非常适合用来组织证明的结构。在这一关中，先证明 §1，再证明\n"
+"§2，之后剩下的部分就水到渠成了。\n"
+"\n"
+"语法是 §3。它把假设 §4 添加到局部上下文中，\n"
+"并把证明拆分成两个目标。首先，Lean 要求你证明 §5（此时还没有 §6）。\n"
+"然后，它要求你证明原来的目标，这一次可以借助 §7。\n"
+"\n"
+"**高手提示：** 现在证明越来越长了。每当你同时有两个或更多目标时，就用*圆点*把它们分开。\n"
+"可以用 §8 输入圆点；如果你用的是加泰罗尼亚语键盘，\n"
+"也可以直接输入（中间点，§9）。在每个圆点块中，你只会看到一个目标。\n"
+"\n"
+"例如，你可以从 §10 开始（§11 可以随便取名）。\n"
+"由于会出现两个目标，你可以这样写：\n"
+"\n"
+"§12\n"
+"\n"
+"把每个 §13 替换为相应目标的证明。\n"
+"\n"
+"开始吧！"
+
+#: Game/Levels/BetweennessWorld/level04.lean:13
+msgid "Here's a variation of the previous lemma. Try it on your own!\n"
+"Paper proof first, Lean second."
+msgstr "这是上一个引理的一个变体。自己试试吧！\n"
+"先在纸上证明，再用 Lean 证明。"
+
+#: Game.lean:57
+msgid "Hilbert Geometry"
+msgstr "希尔伯特几何"
+
+#: Game.lean:7
+msgid "Hilbert Geometry Game"
+msgstr "希尔伯特几何游戏"
+
+#: Game/Levels/PlaneSeparationWorld/level05.lean:31
+msgid "If A and C are not on the same side of the line ℓ, then there is a point P on ℓ which is either A, or C, or lies strictly between them."
+msgstr "如果 A 和 C 不在直线 ℓ 的同侧，那么 ℓ 上存在一点 P，它或者是 A，或者是 C，或者严格位于它们之间。"
+
+#: Game/Levels/TutorialWorld/L01rw.lean:27
+msgid "If A, B and C are points with A = B and B = C, then A = C."
+msgstr "如果 A、B 和 C 是点，并且 A = B、B = C，那么 A = C。"
+
+#: Game/Levels/TutorialWorld/L02rwbis.lean:21
+msgid "If A, B and C are points with B = A and B = C, then A = C."
+msgstr "如果 A、B 和 C 是点，并且 B = A、B = C，那么 A = C。"
+
+#: Game/Levels/PlaneSeparationWorld/level04.lean:37
+msgid "If A, B and C are three non-collinear points, then A ≠ C."
+msgstr "如果 A、B 和 C 是三个不共线的点，那么 A ≠ C。"
+
+#: Game/Levels/IncidenceWorld/level02.lean:39
+msgid "If points A and B are both in distinct lines r and s, then A = B."
+msgstr "如果点 A 和 B 都在两条不同的直线 r 和 s 上，那么 A = B。"
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A = B`
+#: Game/TheoremDoc.lean:82
+msgid "If two different lines both contain two points §0 and §1, then §2. (Two lines can't share two different points.)"
+msgstr "如果两条不同的直线都包含两个点 §0 和 §1，那么 §2。（两条直线不可能有两个不同的公共点。）"
+
+#. §0: `P`
+#. §1: `Q`
+#. §2: `ℓ`
+#. §3: `ℓ`
+#. §4: `P`
+#. §5: `Q`
+#. §6: `ℓ = line_through P Q`
+#. §7: ```
+#.  ──P────Q──── ℓ
+#. ```
+#. §8: `rw`
+#. §9: `rw [incidence h1 h2 h3]`
+#. §10: `h1 : P ∈ ℓ`
+#. §11: `h2 : Q ∈ ℓ`
+#. §12: `h3 : P ≠ Q`
+#: Game/TheoremDoc.lean:62
+msgid "If two different points §0 and §1 are on a line §2, then §3 is *the* line through §4 and §5:\n"
+"§6. In other words, two points pin down a line.\n"
+"§7\n"
+"Handy with §8: §9, where §10, §11 and §12."
+msgstr "如果两个不同的点 §0 和 §1 在直线 §2 上，那么 §3 *就是*过 §4 和 §5 的那条直线：\n"
+"§6。换句话说，两点确定一条直线。\n"
+"§7\n"
+"配合 §8 使用很方便：§9，其中 §10、§11 和 §12。"
+
+#: Game/Levels/IncidenceWorld/level06.lean:35
+msgid "If two lines are different, there is a point in one that is not in the other"
+msgstr "如果两条直线不同，那么其中一条上有一个点不在另一条上"
+
+#: Game/TheoremDoc.lean:97
+msgid "If two lines are different, there's a point on the first that isn't on the second."
+msgstr "如果两条直线不同，那么第一条直线上有一个点不在第二条直线上。"
+
+#: Game/Levels/TutorialWorld/L06intro.lean:32
+msgid "If two lines contain two distinct points, then they are the same line."
+msgstr "如果两条直线都包含同样的两个不同的点，那么它们是同一条直线。"
+
+#: Game/TheoremDoc.lean:72
+msgid "If two lines share two different points, they're really the same line."
+msgstr "如果两条直线有两个不同的公共点，那么它们其实是同一条直线。"
+
+#: Game/Levels/TutorialWorld/L08have.lean:40
+msgid "If two lines share two distinct points, then they are the same line."
+msgstr "如果两条直线有两个不同的公共点，那么它们是同一条直线。"
+
+#. §0: `r`
+#. §1: `s`
+#: Game/Levels/IncidenceWorld/level05.lean:33
+msgid "If two lines §0 and §1 do not share a point, then they are not equal."
+msgstr "如果某个点在直线 §0 和 §1 中的一条上、却不在另一条上，那么这两条直线不相等。"
+
+#. §0: `A * B * C`
+#. §1: `B`
+#. §2: `A`
+#. §3: `C`
+#. §4: `A ≠ B`
+#: Game/TheoremDoc.lean:122
+msgid "If §0 (§1 is between §2 and §3), then §4."
+msgstr "如果 §0（§1 在 §2 和 §3 之间），那么 §4。"
+
+#. §0: `A`
+#. §1: `C`
+#. §2: `ℓ`
+#. §3: `ℓ`
+#. §4: `A`
+#. §5: `C`
+#. §6: ```
+#.  A •
+#.  ───X─── ℓ
+#.      • C
+#. ```
+#: Game/TheoremDoc.lean:257
+msgid "If §0 and §1 are not on the same side of §2, then some point of §3 lies between §4 and §5.\n"
+"§6"
+msgstr "如果 §0 和 §1 不在 §2 的同侧，那么 §3 上有某个点位于 §4 和 §5 之间。\n"
+"§6"
+
+#. §0: `P`
+#. §1: `Q`
+#. §2: $\\ell$
+#. §3: $P \\notin \\ell$
+#: Game/TheoremDoc.lean:232
+#: Game/TheoremDoc.lean:237
+#: Game/Levels/PlaneSeparationWorld/level01.lean:45
+msgid "If §0 and §1 are on the same side of a line §2, then §3."
+msgstr "如果 §0 和 §1 在直线 §2 的同侧，那么 §3。"
+
+#. §0: `A, B, C`
+#. §1: `A ≠ C`
+#: Game/TheoremDoc.lean:273
+msgid "If §0 are not collinear, then §1."
+msgstr "如果 §0 不共线，那么 §1。"
+
+#. §0: `A B C D E F`
+#. §1: `{A, B, C}`
+#. §2: `{D, E, F}`
+#. §3: `A, B, C`
+#. §4: `D, E, F`
+#: Game/TheoremDoc.lean:142
+msgid "If §0 are six points and the set §1 equals the set §2\n"
+"(same points, maybe in a different order or repeated), then §3 are collinear\n"
+"if and only if §4 are."
+msgstr "如果 §0 是六个点，并且集合 §1 等于集合 §2\n"
+"（点相同，只是顺序可能不同或有重复），那么 §3 共线，当且仅当 §4 共线。"
+
+#. §0: `A * B * C`
+#. §1: `∃ ℓ, A ∈ ℓ ∧ B ∈ ℓ ∧ C ∈ ℓ`
+#: Game/TheoremDoc.lean:137
+msgid "If §0, then the three points lie on a common line: §1."
+msgstr "如果 §0，那么这三个点在同一条直线上：§1。"
+
+#. §0: `A * B * C`
+#. §1: `A`
+#. §2: `B`
+#. §3: `C`
+#: Game/TheoremDoc.lean:216
+#: Game/TheoremDoc.lean:221
+#: Game/TheoremDoc.lean:226
+msgid "If §0, then §1 is on the line through §2 and §3."
+msgstr "如果 §0，那么 §1 在过 §2 和 §3 的直线上。"
+
+#. §0: `A * B * C`
+#. §1: `A ≠ C`
+#: Game/TheoremDoc.lean:127
+#: Game/TheoremDoc.lean:132
+msgid "If §0, then §1."
+msgstr "如果 §0，那么 §1。"
+
+#. §0: `A ≠ B`
+#. §1: `A * B * (point_on_ray A B)`
+#. §2: `A`
+#. §3: `B`
+#: Game/TheoremDoc.lean:149
+msgid "If §0, then §1: going from §2 through §3, you can always go a bit further."
+msgstr "如果 §0，那么 §1：从 §2 出发经过 §3，总能再往前走一点。"
+
+#. §0: $p$
+#. §1: $q$
+#. §2: $r$
+#. §3: $p \\lor q$
+#. §4: $r \\lor p \\lor r$
+#. §5: $p \\lor (q \\land r)$
+#: Game/Levels/TutorialWorld/L12tauto.lean:29
+msgid "If §0, §1 and §2 are three true-false statements, and we know §3 and §4, then\n"
+"we have §5."
+msgstr "如果 §0、§1 和 §2 是三个或真或假的命题，并且已知 §3 和 §4，\n"
+"那么 §5 成立。"
+
+#. §0: $A = B$
+#. §1: $C = D$
+#. §2: $B = C$
+#. §3: $B = C$
+#: Game/Levels/TutorialWorld/L00assumption.lean:29
+msgid "If §0, §1 and §2, then §3."
+msgstr "如果 §0、§1 并且 §2，那么 §3。"
+
+#: Game/Levels/TutorialWorld/L11rcases2or.lean:30
+msgid "If ℓ is any line in the plane Ω and either the point P or the point Q is in ℓ, then ℓ is not an empty line."
+msgstr "如果 ℓ 是平面 Ω 上的任意一条直线，并且点 P 或点 Q 在 ℓ 上，那么 ℓ 不是一条空的直线。"
+
+#. §0: `collinear`
+#. §1: `rw`
+#. §2: `∀ {X : Ω}, X ∈ {A, B, C} → X ∈ r`
+#. §3: `simp`
+#. §4: `h : P ∧ Q ∧ R`
+#. §5: `h.1 : P`
+#. §6: `h.2.1 : Q`
+#. §7: `h.2.2 : R`
+#. §8: `rcases h1 with ⟨ℓ, hℓ⟩`
+#. §9: `hℓ`
+#. §10: `incidence`
+#. §11: `rw`
+#. §12: `rw [← incidence ...]`
+#. §13: `←`
+#. §14: `\\l`
+#. §15: `line_through A B`
+#. §16: `ℓ`
+#: Game/Levels/IncidenceWorld/level07.lean:16
+msgid "In the worlds to come we'll often need this criterion for collinearity. Here are some hints to help you through it!\n"
+"\n"
+"**Hint 1:** Whenever you see the word §0, the §1 tactic will make progress.\n"
+"\n"
+"**Hint 2:** Whenever you find a goal or hypothesis of the form §2, the §3 tactic will make progress.\n"
+"\n"
+"**Hint 2.5:** If §4, then §5, §6 and §7. After §8 the hypothesis §9\n"
+"has exactly this form.\n"
+"\n"
+"**Hint 3:** For the first goal, try the theorem §10 with the §11 tactic. Writing §12 (with the\n"
+"arrow §13, typed §14) replaces §15 by §16 instead of the other way round."
+msgstr "在接下来的世界中，我们会经常用到这个共线判定准则。下面是一些提示，帮你完成这一关！\n"
+"\n"
+"**提示 1：** 只要看到 §0 这个词，§1 策略就能让证明取得进展。\n"
+"\n"
+"**提示 2：** 只要遇到形如 §2 的目标或假设，§3 策略就能让证明取得进展。\n"
+"\n"
+"**提示 2.5：** 若 §4，则 §5、§6 和 §7。执行 §8 之后，假设 §9 恰好就是这种形式。\n"
+"\n"
+"**提示 3：** 对于第一个目标，试试将定理 §10 与 §11 策略配合使用。\n"
+"写成 §12（带有箭头 §13，用 §14 输入）会把 §15 替换为 §16，而不是反过来。"
+
+#: Game/Levels/IncidenceWorld.lean:13
+msgid "Incidence World"
+msgstr "关联世界"
+
+#: Game/Levels/TutorialWorld/L06intro.lean:7
+msgid "Intro(ducing) hypotheses"
+msgstr "引入（intro）假设"
+
+#. §0: `r = line_through A B`
+#. §1: `have`
+#: Game/Levels/TutorialWorld/L08have.lean:45
+msgid "Introduce the hypothesis §0 using the tactic §1."
+msgstr "用 §1 策略引入假设 §0。"
+
+#. §0: $P$
+#. §1: $P$
+#. §2: $Q$
+#: Game/Levels/IncidenceWorld/level00.lean:30
+msgid "It is not true that a point §0 misses the line through §1 and §2."
+msgstr "并非点 §0 不在过 §1 和 §2 的直线上。"
+
+#. §0: `⊢ ∃ x, P x`
+#. §1: `∃`
+#. §2: `P x`
+#. §3: `use`
+#. §4: `a`
+#. §5: `P`
+#. §6: `use a`
+#. §7: `⊢ P a`
+#. §8: $P$
+#. §9: `line_through P P`
+#. §10: `use line_through P P`
+#: Game/Levels/TutorialWorld/L09use.lean:12
+msgid "Later on we'll need to prove that something *exists*.\n"
+"The goal will look like §0, where §1 reads *there exists* and\n"
+"§2 means *x satisfies property P*. So the goal says 'there is an x with property P'.\n"
+"That's where §3 comes in. If you know that an object §4 satisfies §5, then §6\n"
+"turns the goal into §7.\n"
+"\n"
+"In the example below, we need a line containing a given point §8. Any line will do, for instance\n"
+"the one given by the axiom §9. It looks a bit odd, but the axiom always\n"
+"gives us a line through the two given points, even if they're the same one. That's fine for us.\n"
+"Type §10 and then finish with tactics you already know."
+msgstr "以后我们会需要证明某个东西*存在*。\n"
+"目标看起来会像 §0，其中 §1 读作*存在*，\n"
+"而 §2 表示 *x 满足性质 P*。所以这个目标是说“存在一个具有性质 P 的 x”。\n"
+"这时就轮到 §3 登场了。如果你知道某个对象 §4 满足 §5，那么 §6\n"
+"会把目标变成 §7。\n"
+"\n"
+"在下面的例子中，我们需要一条包含给定点 §8 的直线。任何一条都行，\n"
+"比如由公理 §9 给出的那条。这看起来有点奇怪，\n"
+"但这条公理总会给出一条经过两个给定点的直线，即使它们是同一个点。这对我们来说没问题。\n"
+"输入 §10，然后用你已经掌握的策略完成证明。"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:45
+msgid "Let's deal with the boring cases first: A = B, A = C, B = C"
+msgstr "先来处理那些无聊的情形：A = B、A = C、B = C"
+
+#. §0: `point_on_ray A B`
+#. §1: `C`
+#. §2: `A * B * C`
+#. §3: `point_on_ray_prop h`
+#. §4: `h`
+#. §5: `A ≠ B`
+#. §6: `A ≠ B`
+#. §7: `C`
+#. §8: `B ≠ C`
+#. §9: `A * B * C`
+#. §10: `different_of_between_..`
+#. §11: `D`
+#. §12: ```
+#. A ---- B ---- C ---- D
+#. ```
+#: Game/Levels/BetweennessWorld/level07.lean:13
+msgid "Let's practice with one more axiom: §0 is a point §1 with §2.\n"
+"The fact that it really works is called §3, where §4 is a proof that §5.\n"
+"\n"
+"You'll use it twice: first with §6 to get §7, then with §8\n"
+"(which follows from §9 via one of the §10 theorems) to get §11.\n"
+"\n"
+"§12"
+msgstr "我们再用一条公理来练习：§0 是一个满足 §2 的点 §1。\n"
+"它确实满足这一点，这个事实名为 §3，其中 §4 是 §5 的证明。\n"
+"\n"
+"你要用它两次：先用 §6 得到 §7，\n"
+"再用 §8（它可由 §9 通过某个 §10 定理得出）得到 §11。\n"
+"\n"
+"§12"
+
+#: Game/Levels/IncidenceWorld/level03.lean:9
+#: Game/Levels/IncidenceWorld/level04.lean:11
+msgid "Lines are thin"
+msgstr "直线很细"
+
+#. §0: `intro`
+#. §1: `→`
+#. §2: `intro`
+#. §3: `⊢`
+#. §4: `→`
+#. §5: `P → Q`
+#. §6: `⊢ IT RAINS → I GET WET`
+#. §7: `intro h`
+#. §8: `h : IT RAINS`
+#. §9: `⊢ I GET WET`
+#. §10: `incidence`
+#. §11: `intro`
+#. §12: `intro h1 h2 h3 h4`
+#. §13: `incidence`
+#. §14: `rewrite`
+#. §15: `r`
+#. §16: `line_through A B`
+#. §17: `rw [incidence h1 h2 h4]`
+#. §18: `incidence`
+#. §19: `h1 h2 h4`
+#. §20: `r = line_through A B`
+#. §21: `rw`
+#. §22: `s`
+#: Game/Levels/TutorialWorld/L06intro.lean:10
+msgid "Meet the §0 tactic. Whenever the goal has a §1, §2 moves the left side into your\n"
+"local context as a new hypothesis, just above the §3. [**Remember:** §4 means\n"
+"**implication**. §5 reads 'P implies Q', i.e. 'if P happens, then Q happens'.]\n"
+"For example, with the goal §6, typing §7 gives you a new hypothesis\n"
+"§8 and the goal becomes §9.\n"
+"\n"
+"To solve this level you'll need a theorem that was just added to the *Theorems* list.\n"
+"It's called §10. Click on it in the *Theorems* panel to see what it says.\n"
+"\n"
+"**Pro tip:** you don't need one §11 per line. Put them together: §12 adds four\n"
+"new hypotheses at once. Once you've introduced them all, compare\n"
+"your goal with §13. Notice that we can §14 with it! Given the first\n"
+"three hypotheses it asks for, we can turn the line §15 into §16. Type §17 and\n"
+"see how the goal changes. (Here §18 is applied to the hypotheses §19: we hand it the proofs it asks for,\n"
+"and in return it gives us an equation §20 that §21 can use.) To finish, do the same for the line §22."
+msgstr "来认识一下 §0 策略。每当目标中有 §1 时，\n"
+"§2 就会把左边的部分作为一个新的假设移入局部上下文，就放在 §3 的正上方。\n"
+"[**记住：** §4 表示**蕴含**。§5 读作“P 蕴含 Q”，即“如果 P 发生，那么 Q 发生”。]\n"
+"例如，目标为 §6 时，输入 §7 就会得到一个新假设\n"
+"§8，而目标变为 §9。\n"
+"\n"
+"要解决这一关，你需要一个刚刚加入“定理”列表的定理。\n"
+"它叫 §10。在“定理”面板中点击它，看看它说了什么。\n"
+"\n"
+"**高手提示：** 不必每行写一个 §11。把它们合在一起：§12 一次就能添加四个新假设。\n"
+"把它们全部引入之后，将目标与 §13 比较一下。注意，我们可以用它来进行 §14！\n"
+"只要给它提供所要求的前三个假设，我们就能把直线 §15 变成 §16。输入 §17，\n"
+"看看目标如何变化。（这里 §18 被应用于假设 §19：我们把它要求的证明交给它，\n"
+"作为回报，它给出一个 §21 可以使用的等式 §20。）最后，对直线 §22 做同样的事。"
+
+#. §0: `simp`
+#. §1: `h`
+#. §2: `simp at h`
+#. §3: `simp`
+#. §4: `not_not`
+#. §5: `@[simp] lemma not_not (p : Prop) : ¬¬ p ↔ p`
+#. §6: `@[simp]`
+#. §7: `simp`
+#. §8: `¬¬ p`
+#. §9: `p`
+#. §10: `line_through_left`
+#. §11: `line_through_right`
+#. §12: `@[simp]`
+#. §13: `simp`
+#: Game/Levels/IncidenceWorld/level00.lean:13
+msgid "Meet §0, a powerful tactic that can crush goals which would be really tedious to do by hand. It uses lemmas\n"
+"already in our database to make the goal simpler. You can also simplify a hypothesis §1 by writing §2.\n"
+"As the game goes on, §3 will get better and better, because we tag more lemmas as *simp lemmas* along the way.\n"
+"\n"
+"For example, **Lean** has a lemma called §4 saying that a double negation is the same as the plain statement:\n"
+"\n"
+"§5\n"
+"\n"
+"The §6 in front tells the §7 tactic to replace every §8 with §9. There are lots of lemmas like this\n"
+"in **Lean**, which is what makes the tactic so strong. We've also tagged §10 and §11\n"
+"with §12. Since §13 keeps going until it can't simplify any further, you can solve this level in one go."
+msgstr "来认识一下 §0：这个强大的策略能够轻松拿下那些手工处理会非常繁琐的目标。\n"
+"它利用我们数据库中已有的引理来化简目标。你也可以写 §2 来化简假设 §1。\n"
+"随着游戏的推进，§3 会变得越来越强，因为我们一路上会把更多引理标记为 *simp 引理*。\n"
+"\n"
+"例如，**Lean** 中有一个名为 §4 的引理，它说双重否定等价于原命题本身：\n"
+"\n"
+"§5\n"
+"\n"
+"前面的 §6 告诉 §7 策略把每个 §8 替换为 §9。**Lean** 中有大量这样的引理，\n"
+"正是它们让这个策略如此强大。我们还给 §10 和 §11 加上了 §12 标记。\n"
+"由于 §13 会一直化简下去，直到无法再化简为止，所以这一关你可以一步解决。"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:56
+msgid "Name the line through A, C, B"
+msgstr "给过 A、C、B 的直线起个名字"
+
+#. §0: `rw`
+#. §1: `h : A = B`
+#. §2: `A = B`
+#. §3: `A`
+#. §4: `rw [h]`
+#. §5: `B`
+#. §6: `A`
+#. §7: `B`
+#. §8: `C`
+#. §9: `Ω`
+#. §10: $A = B$
+#. §11: $B = C$
+#. §12: $A = C$
+#: Game/Levels/TutorialWorld/L01rw.lean:10
+msgid "Next up is §0 (short for rewrite). Rewriting is one of the most basic proof methods:\n"
+"if two things are equal, you can swap one for the other.\n"
+"\n"
+"For example, if §1 is in your local context (that is, a proof of §2)\n"
+"and your goal contains some §3s, then §4 turns them all into §5s.\n"
+"\n"
+"Look at the local context: §6, §7 and §8 are points of the plane §9. We want to prove that if §10\n"
+"and §11, then §12.\n"
+"\n"
+"Try a sequence of rewrite steps by typing them in the box below."
+msgstr "接下来是 §0（rewrite，即“重写”的缩写）。重写是最基本的证明方法之一：\n"
+"如果两样东西相等，就可以用其中一个替换另一个。\n"
+"\n"
+"例如，如果局部上下文中有 §1（即 §2 的一个证明），\n"
+"而目标中含有一些 §3，那么 §4 会把它们全部变成 §5。\n"
+"\n"
+"看看局部上下文：§6、§7 和 §8 是平面 §9 上的点。我们要证明：如果 §10 且 §11，那么 §12。\n"
+"\n"
+"试着在下面的输入框中输入一系列重写步骤。"
+
+#: Game/Levels/TutorialWorld/L02rwbis.lean:28
+msgid "Nice one!"
+msgstr "漂亮！"
+
+#. §0: $m$
+#. §1: $\\ell$
+#. §2: $A$
+#. §3: $m$
+#. §4: $\\ell$
+#. §5: $E$
+#. §6: $m$
+#. §7: $\\ell$
+#. §8: $A$
+#. §9: ```
+#.       D •         (D on ℓ, not on m)
+#.          \\%
+#.   ────────A────── m
+#.            \\%
+#.             • E   (D * A * E)
+#. ```
+#. §10: `mem_line_through_of_between_1`
+#. §11: `_2`
+#. §12: `_3`
+#. §13: `A * B * C`
+#. §14: `A`
+#. §15: `B`
+#. §16: `C`
+#. §17: `same_side ℓ A E`
+#. §18: `A ∉ ℓ`
+#. §19: `E ∉ ℓ`
+#. §20: `∀ x ∈ ℓ, ¬ (A * x * E)`
+#. §21: `AE`
+#. §22: `ℓ`
+#. §23: `equal_lines_of_contain_two_points`
+#. §24: `A ≠ B`
+#. §25: `<;> simp [*]`
+#. §26: $\\ell$
+#. §27: $m$
+#. §28: $D$
+#. §29: $\\ell$
+#. §30: $m$
+#. §31: $D \\neq A$
+#. §32: $E$
+#. §33: $D * A * E$
+#. §34: $s$
+#. §35: $E \\notin \\ell$
+#. §36: $A \\notin \\ell$
+#. §37: $s$
+#. §38: $\\ell$
+#. §39: $D$
+#. §40: $\\ell ≠ s$
+#. §41: $E \\notin m$
+#. §42: $D \\in s$
+#. §43: $D \\notin m$
+#. §44: $A$
+#. §45: $E$
+#. §46: $AE$
+#. §47: $\\ell$
+#. §48: $D$
+#. §49: $A * D * E$
+#. §50: $D * A * E$
+#: Game/Levels/PlaneSeparationWorld/level07.lean:18
+msgid "Now for transitivity with collinear points. The trick is a slick reduction to the case we already know.\n"
+"The key step is the lemma below: given two lines §0 and §1, and a point\n"
+"§2 on §3 but not on §4, find a new point §5 that is not on §6 and is on the same side of §7\n"
+"as §8.\n"
+"\n"
+"§9\n"
+"\n"
+"Three things worth knowing before you start:\n"
+"\n"
+"* The lemmas §10, §11 and §12 say that, if §13, then respectively the first (§14), the second (§15)\n"
+"  or the third (§16) point lies on the line through the other two. Pick the number that matches the point you need.\n"
+"* §17 unfolds to three facts: §18, §19, and §20 (the segment §21 does not meet §22).\n"
+"* To use §23, give it §24 and then close the four membership goals with §25.\n"
+"\n"
+"Here's a sketch of the proof. Most of it is already written for you in **Lean**.\n"
+"\n"
+"1. Prove first that §26 and §27 are distinct.\n"
+"1. Let §28 be a point on §29 not lying on §30 (in particular, §31).\n"
+"1. Using axiom (B2), find a point §32 such that §33. Let §34 be the line through these points.\n"
+"1. Prove that §35 (because §36 and the intersection of §37 and §38 already contains §39). Note that this implies,\n"
+"  in particular, that §40.\n"
+"1. Prove that §41:\n"
+"    - Suppose it were, and show in that case that m = s.\n"
+"    - Since §42 but §43 we get a contradiction.\n"
+"1. Show that §44 is on the same side as §45:\n"
+"    - If the segment §46 did meet §47, the intersection point would be §48.\n"
+"    - This would mean that §49.\n"
+"    - Since we also have §50, we would get a contradiction."
+msgstr "接下来是共线点的传递性。诀窍是巧妙地把它归结为我们已经知道的情形。\n"
+"关键的一步是下面这个引理：给定两条直线 §0 和 §1，以及一个在 §3 上但不在 §4 上的点 §2，\n"
+"找到一个新的点 §5，它不在 §6 上，并且与 §8 在 §7 的同侧。\n"
+"\n"
+"§9\n"
+"\n"
+"开始之前，有三件事值得了解：\n"
+"\n"
+"* 引理 §10、§11 和 §12 是说：若 §13，则分别是第一个点（§14）、第二个点（§15）\n"
+"  或第三个点（§16）在过另外两个点的直线上。根据你需要的点选择对应的编号。\n"
+"* §17 展开后是三个事实：§18、§19 和 §20（线段 §21 与 §22 不相交）。\n"
+"* 使用 §23 时，先给它 §24，再用 §25 完成四个关于点属于直线的目标。\n"
+"\n"
+"下面是证明的概要。其中大部分已经在 **Lean** 中为你写好了。\n"
+"\n"
+"1. 首先证明 §26 和 §27 是不同的直线。\n"
+"1. 设 §28 是 §29 上一个不在 §30 上的点（特别地，§31）。\n"
+"1. 利用公理（B2），找到一个点 §32，使得 §33。设 §34 是过这些点的直线。\n"
+"1. 证明 §35（因为 §36，并且 §37 与 §38 的交集中已经有 §39）。\n"
+"  注意，这尤其意味着 §40。\n"
+"1. 证明 §41：\n"
+"    - 假设它在 m 上，证明此时 m = s。\n"
+"    - 由于 §42 而 §43，我们得到矛盾。\n"
+"1. 证明 §44 与 §45 在同侧：\n"
+"    - 如果线段 §46 与 §47 相交，交点就会是 §48。\n"
+"    - 这意味着 §49。\n"
+"    - 由于我们还有 §50，这就产生了矛盾。"
+
+#. §0: `s = line_through A B`
+#: Game/Levels/TutorialWorld/L08have.lean:48
+msgid "Now introduce a new hypothesis §0."
+msgstr "现在引入一个新的假设 §0。"
+
+#. §0: `auxiliary_point`
+#. §1: `E`
+#: Game/Levels/PlaneSeparationWorld/level08.lean:58
+msgid "Now invoke §0 to find a point §1 not in «{m}» and on the same side of ℓ as «{A}»"
+msgstr "现在调用 §0，找到一个不在 «{m}» 上、并且与 «{A}» 在 ℓ 同侧的点 §1"
+
+#: Game/Levels/PlaneSeparationWorld/level04.lean:14
+msgid "On the way to the final level (I)"
+msgstr "迈向最终关卡（I）"
+
+#: Game/Levels/PlaneSeparationWorld/level05.lean:14
+msgid "On the way to the final level (IV)"
+msgstr "迈向最终关卡（IV）"
+
+#: Game/Levels/BetweennessWorld/level05.lean:38
+#: Game/Levels/BetweennessWorld/level06.lean:43
+msgid "On to the next level! We'll hand you the variations of this one for free,\n"
+"since they're proved in a very similar way."
+msgstr "前往下一关！这一关的几个变体我们就免费送给你了，\n"
+"因为它们的证明方法非常相似。"
+
+#: Game/Levels/BetweennessWorld/level01.lean:10
+msgid "Ordering matters"
+msgstr "顺序很重要"
+
+#. §0: `A B C`
+#. §1: `ℓ`
+#. §2: `A`
+#. §3: `B`
+#. §4: `ℓ`
+#. §5: `A`
+#. §6: `C`
+#. §7: `ℓ`
+#. §8: `B`
+#. §9: `C`
+#. §10: `ℓ`
+#. §11: ```
+#.      C
+#.     / \\%
+#.  ──/───\\── ℓ     (ℓ cuts the triangle ABC
+#.   A     B         through exactly two sides)
+#. ```
+#: Game/TheoremDoc.lean:172
+msgid "Pasch's axiom. Take three points §0 that aren't collinear, and a line §1 that\n"
+"contains none of them. If §2 and §3 are on opposite sides of §4, then exactly one\n"
+"of these happens:\n"
+"· §5 and §6 are on opposite sides of §7, or\n"
+"· §8 and §9 are on opposite sides of §10.\n"
+"§11"
+msgstr "帕施公理。取三个不共线的点 §0，以及一条直线 §1，\n"
+"它不包含其中任何一点。如果 §2 和 §3 在 §4 的两侧，\n"
+"那么下列情况中恰有一种发生：\n"
+"· §5 和 §6 在 §7 的两侧，或者\n"
+"· §8 和 §9 在 §10 的两侧。\n"
+"§11"
+
+#: Game/Levels/PlaneSeparationWorld.lean:12
+msgid "Plane Separation World"
+msgstr "平面分离世界"
+
+#: Game/Levels/BetweennessWorld/level03.lean:11
+msgid "Points that are in between of each other share a line"
+msgstr "介于两点之间的点与它们共线"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:61
+msgid "Prove that A, B, «{E}» are not collinear"
+msgstr "证明 A、B、«{E}» 不共线"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:66
+msgid "Prove that A, C, «{E}» are not collinear"
+msgstr "证明 A、C、«{E}» 不共线"
+
+#. §0: `collinear_of_equal`
+#. §1: `rw [collinear_of_equal A B E B E A] at hABE`
+#: Game/Levels/PlaneSeparationWorld/level08.lean:76
+msgid "Prove that B and «{E}» are on the same side of ℓ. To apply transitivity with the points in the right order, you may need §0 to reorder the points of a non-collinearity statement, e.g. §1; Lean fills in the proof that the two sets are equal."
+msgstr "证明 B 与 «{E}» 在 ℓ 的同侧。为了按正确的顺序对这些点应用传递性，你可能需要用 §0 调整不共线命题中点的顺序，例如 §1；Lean 会自动补上两个集合相等的证明。"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:71
+msgid "Prove that B, C, «{E}» are not collinear"
+msgstr "证明 B、C、«{E}» 不共线"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:81
+msgid "Prove that «{E}» and C are on the same side of ℓ"
+msgstr "证明 «{E}» 与 C 在 ℓ 的同侧"
+
+#: Game/Levels/PlaneSeparationWorld/level02.lean:14
+msgid "Reflexivity"
+msgstr "自反性"
+
+#. §0: `A, B, C`
+#. §1: `A`
+#. §2: `B`
+#. §3: `ℓ`
+#. §4: `B`
+#. §5: `C`
+#. §6: `ℓ`
+#. §7: `A`
+#. §8: `C`
+#. §9: `ℓ`
+#: Game/TheoremDoc.lean:284
+msgid "Same as before, but for three collinear points §0: if §1 and §2 are on the same side of\n"
+"§3, and §4 and §5 are on the same side of §6, then §7 and §8 are on the same side of §9."
+msgstr "与上一条相同，但针对三个共线的点 §0：如果 §1 和 §2 在\n"
+"§3 的同侧，且 §4 和 §5 在 §6 的同侧，那么 §7 和 §8 在 §9 的同侧。"
+
+#: Game/Levels/PlaneSeparationWorld/level01.lean:10
+msgid "Same side"
+msgstr "同侧"
+
+#. §0: `simp`
+#: Game/Levels/IncidenceWorld/level00.lean:34
+msgid "Simply call §0!"
+msgstr "直接调用 §0 就行！"
+
+#. §0: `p`
+#. §1: `q`
+#. §2: `r`
+#. §3: `tauto`
+#: Game/Levels/TutorialWorld/L12tauto.lean:16
+msgid "Sometimes the goal follows from the hypotheses by pure logic. That's called a tautology,\n"
+"and there's a tactic that handles it for you. For example, this is a tautology (for any\n"
+"statements p, q and r):\n"
+"\n"
+"p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (r ∨ p ∨ r)\n"
+"\n"
+"It's true whether each of §0, §1 and §2 is true or false.\n"
+"\n"
+"In the level below, the goal follows from the hypotheses by logic alone, so just try §3."
+msgstr "有时目标可以纯粹通过逻辑从假设中推出。这叫作重言式，\n"
+"有一个策略可以帮你处理这种情况。\n"
+"例如，下面就是一个重言式（对任意命题 p、q 和 r）：\n"
+"\n"
+"p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (r ∨ p ∨ r)\n"
+"\n"
+"无论 §0、§1 和 §2 各自为真还是为假，它都成立。\n"
+"\n"
+"在下面这一关中，目标仅凭逻辑就能从假设中推出，所以直接试试 §3 吧。"
+
+#. §0: `by_contra`
+#: Game/Levels/IncidenceWorld/level02.lean:44
+msgid "Start a proof by contradiction here, using the §0 tactic."
+msgstr "在这里用 §0 策略开始反证法证明。"
+
+#. §0: `A, B, C`
+#. §1: `B`
+#. §2: `A`
+#. §3: `C`
+#. §4: `A`
+#. §5: `B`
+#. §6: `C`
+#: Game/TheoremDoc.lean:187
+msgid "Take three distinct collinear points §0. If §1 is between §2 and §3, then §4 is *not* between §5 and §6."
+msgstr "取三个共线的不同点 §0。如果 §1 在 §2 和 §3 之间，那么 §4 *不*在 §5 和 §6 之间。"
+
+#. §0: `A, B, C`
+#. §1: `ℓ`
+#. §2: `A`
+#. §3: `B`
+#. §4: `ℓ`
+#. §5: `B`
+#. §6: `C`
+#. §7: `ℓ`
+#. §8: `A`
+#. §9: `C`
+#. §10: `ℓ`
+#: Game/TheoremDoc.lean:278
+msgid "Take three non-collinear points §0 and a line §1. If §2 and §3 are on the same side of\n"
+"§4, and §5 and §6 are on the same side of §7, then §8 and §9 are on the same side of §10."
+msgstr "取三个不共线的点 §0 和一条直线 §1。如果 §2 和 §3 在\n"
+"§4 的同侧，且 §5 和 §6 在 §7 的同侧，那么 §8 和 §9 在 §10 的同侧。"
+
+#. §0: ```
+#.   A •        • B        <- same side: segment AB never touches ℓ
+#.  ─────────────────── ℓ
+#. ```
+#. §1: `same_side`
+#. §2: `def same_side (ℓ : Line Ω) (P Q : Ω) :=  P ∉ ℓ ∧ Q ∉ ℓ ∧ (∀ x, (P * x * Q) → x ∉ ℓ)`
+#. §3: `same_side`
+#. §4: `rw`
+#. §5: `h2`
+#. §6: `rw [same_side] at h2`
+#. §7: `rw [same_side]`
+#. §8: `lemma collinear_of_equal (A B C D E F)
+#.   ({A, B, C} = {D, E, F}) → collinear A B C ↔ collinear D E F`
+#: Game/Levels/PlaneSeparationWorld/level01.lean:12
+msgid "Thanks to Pasch's axiom we can say what *being on the same side* means. Let's do it!\n"
+"\n"
+"**Definition:** Given a line ℓ and points A and B, both not on ℓ, we say that A and B are on the same side if\n"
+"the segment A·B does not meet ℓ (or if A = B).\n"
+"\n"
+"§0\n"
+"\n"
+"In Lean, §1 is defined like this:\n"
+"\n"
+"* §2\n"
+"\n"
+"\n"
+"**Rule of thumb:** whenever you see §3 in Lean, you can use §4 to unfold it. That usually makes it much easier to see what's going on.\n"
+"If it's in a hypothesis §5, write §6. If it's in the goal, §7 is enough.\n"
+"\n"
+"As a bonus, we're giving you a handy lemma for free (you could prove it easily by now, we're just saving you time). It lets you\n"
+"shuffle the order of the points in a collinearity statement:\n"
+"\n"
+"* §8\n"
+"\n"
+"Lean will even fill in the proof that the two sets are equal, whenever that's obvious."
+msgstr "借助帕施公理，我们可以说明*位于同侧*的含义了。开始吧！\n"
+"\n"
+"**定义：** 给定直线 ℓ 以及都不在 ℓ 上的点 A 和 B，\n"
+"如果线段 A·B 与 ℓ 不相交（或者 A = B），就说 A 和 B 在 ℓ 的同侧。\n"
+"\n"
+"§0\n"
+"\n"
+"在 Lean 中，§1 是这样定义的：\n"
+"\n"
+"* §2\n"
+"\n"
+"\n"
+"**经验法则：** 每当你在 Lean 中看到 §3，都可以用 §4 把它展开。这样通常更容易看清是怎么回事。\n"
+"如果它出现在假设 §5 中，就写 §6。如果它在目标中，用 §7 就够了。\n"
+"\n"
+"作为额外奖励，我们免费送你一个好用的引理（现在你已经能轻松证明它了，我们只是帮你省点时间）。\n"
+"它可以让你调换共线命题中各点的顺序：\n"
+"\n"
+"* §8\n"
+"\n"
+"只要两个集合相等是显而易见的，Lean 甚至会自动补上这一证明。"
+
+#. §0: `tauto`
+#: Game/Levels/IncidenceWorld/level02.lean:48
+msgid "That's a contradiction! The §0 tactic should finish it."
+msgstr "这就矛盾了！§0 策略应该能收尾。"
+
+#: Game/Levels/PlaneSeparationWorld/level08.lean:14
+msgid "The Final Level!"
+msgstr "最终关卡！"
+
+#: Game/Levels/PlaneSeparationWorld/level06.lean:15
+msgid "The Pasch Axiom in action!"
+msgstr "帕施公理大显身手！"
+
+#: Game/Levels/TutorialWorld/L00assumption.lean:10
+msgid "The assumption tactic"
+msgstr "assumption 策略"
+
+#: Game/Levels/TutorialWorld/L07constructor.lean:9
+msgid "The constructor tactic"
+msgstr "constructor 策略"
+
+#. §0: `assumption`
+#. §1: $A=B$
+#. §2: $C=D$
+#. §3: $B=C$
+#. §4: $B=C$
+#. §5: `B = C`
+#. §6: `assumption`
+#. §7: `h₃`
+#. §8: $B = C$
+#. §9: `assumption`
+#. §10: `</>`
+#: Game/Levels/TutorialWorld/L00assumption.lean:12
+msgid "The first tactic you'll learn is §0.\n"
+"\n"
+"Here we assume that §1, that §2 and that §3, and we want to prove that\n"
+"§4. Of course it's true: we're assuming it!\n"
+"\n"
+"Look at the panel on the right. You'll see a list of *Objects* (A, B, C, D are points, so they live in\n"
+"our plane Ω) and a list of *Assumptions* (here called h₁, h₂, h₃). Together they form the 'Local context'.\n"
+"Below them is the *Goal*, which here is §5.\n"
+"\n"
+"§6 works when your goal is exactly one of your hypotheses. Here §7 says §8,\n"
+"which is precisely what we want, so you win by typing §9.\n"
+"\n"
+"**Note:** it's best to switch to *Editor mode* instead of the default *Typewriter mode*.\n"
+"Click the top-right button with the §10 symbol."
+msgstr "你将学习的第一个策略是 §0。\n"
+"\n"
+"这里我们假设 §1、§2 以及 §3，并且想要证明 §4。\n"
+"这当然成立：我们本来就假设了它！\n"
+"\n"
+"看看右侧的面板。你会看到一个“对象”列表（A、B、C、D 是点，所以它们生活在我们的平面 Ω 中），\n"
+"以及一个“假设”列表（这里叫作 h₁、h₂、h₃）。它们合在一起构成“局部上下文”。\n"
+"它们下面是“目标”，这里是 §5。\n"
+"\n"
+"当目标恰好是某个假设时，§6 就能奏效。这里 §7 说的是 §8，\n"
+"正是我们想要的，所以输入 §9 就赢了。\n"
+"\n"
+"**注：** 最好从默认的“打字机”模式切换到“源代码”模式。\n"
+"点击右上角带有 §10 符号的按钮。"
+
+#: Game/Levels/TutorialWorld/L08have.lean:8
+msgid "The have tactic"
+msgstr "have 策略"
+
+#: Game/Levels/IncidenceWorld/level01.lean:28
+msgid "The line through two points is a symmetric concept."
+msgstr "过两点的直线是一个对称的概念。"
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `B`
+#. §3: `A`
+#: Game/TheoremDoc.lean:77
+msgid "The line through §0 and §1 is the same as the line through §2 and §3. Order doesn't matter."
+msgstr "过 §0 和 §1 的直线与过 §2 和 §3 的直线相同。顺序无关紧要。"
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `A ≠ B`
+#: Game/TheoremDoc.lean:31
+msgid "The line through §0 and §1. (It's only meant to be the right line when §2.)"
+msgstr "过 §0 和 §1 的直线。（只有在 §2 时，它才保证是正确的那条直线。）"
+
+#: Game/Levels/TutorialWorld/L10rcases1and.lean:34
+msgid "The line ℓ is the line through P and Q as long as P ≠ Q and both P and Q are in ℓ."
+msgstr "只要 P ≠ Q 并且 P 和 Q 都在 ℓ 上，直线 ℓ 就是过 P 和 Q 的直线。"
+
+#: Game/Levels/IncidenceWorld/level01.lean:8
+msgid "The symmetry of the line through two points"
+msgstr "过两点的直线的对称性"
+
+#: Game/Levels/TutorialWorld/L09use.lean:9
+msgid "The use tactic"
+msgstr "use 策略"
+
+#. §0: `rw`
+#: Game/Levels/TutorialWorld/L01rw.lean:8
+msgid "The §0 (rewrite) tactic"
+msgstr "§0（重写）策略"
+
+#. §0: `rw`
+#: Game/Levels/TutorialWorld/L02rwbis.lean:7
+msgid "The §0 (rewrite) tactic (II)"
+msgstr "§0（重写）策略（II）"
+
+#. §0: `point_on_ray`
+#: Game/Levels/BetweennessWorld/level07.lean:11
+msgid "The §0 axiom"
+msgstr "§0 公理"
+
+#. §0: `apply`
+#: Game/Levels/TutorialWorld/L03apply.lean:6
+#: Game/Levels/TutorialWorld/L10rcases1and.lean:9
+#: Game/Levels/TutorialWorld/L12tauto.lean:8
+#: Game/Levels/IncidenceWorld/level00.lean:8
+#: Game/Levels/IncidenceWorld/level02.lean:8
+msgid "The §0 tactic"
+msgstr "§0 策略"
+
+#. §0: `rcases`
+#: Game/Levels/TutorialWorld/L11rcases2or.lean:8
+msgid "The §0 tactic (II)"
+msgstr "§0 策略（II）"
+
+#: Game/Levels/BetweennessWorld/level02.lean:24
+msgid "There are no points between a point and itself."
+msgstr "一个点和它自身之间没有任何点。"
+
+#: Game/TheoremDoc.lean:87
+msgid "There are three distinct points that are not on a common line. (So the plane isn't just a line!)"
+msgstr "存在三个不同的点，它们不在同一条直线上。（所以平面不只是一条直线！）"
+
+#: Game/TheoremDoc.lean:102
+msgid "There are three lines that are pairwise different."
+msgstr "存在三条两两不同的直线。"
+
+#: Game/Levels/IncidenceWorld/level08.lean:40
+msgid "There exist three lines that do not have a point in common."
+msgstr "存在三条没有公共点的直线。"
+
+#. §0: `A * B * A`
+#: Game/TheoremDoc.lean:192
+msgid "There's no point between a point and itself: §0 is never true."
+msgstr "一个点和它自身之间没有任何点：§0 永远不成立。"
+
+#: Game/Levels/PlaneSeparationWorld/level05.lean:19
+msgid "This is the last small lemma before the big ones. If two points are *not* on the same side of ℓ, then ℓ must touch the segment between them\n"
+"(or pass through one of the points themselves)."
+msgstr "这是大引理之前的最后一个小引理。如果两个点*不*在 ℓ 的同侧，那么 ℓ 必定会碰到它们之间的线段（或者经过这两个点中的某一个）。"
+
+#. §0: `collinear_of_between`
+#. §1: `A * B * C`
+#. §2: `between_of_collinear`
+#: Game/Levels/BetweennessWorld/level01.lean:12
+msgid "This level needs two axioms of order: §0 (if §1 then the three points lie on a common line)\n"
+"and §2 (see the *Theorems* tab for the exact statements).\n"
+"The theorem list just grew, so have a peek at the new entries.\n"
+"And as always, try to sketch the proof on paper before typing it in Lean!"
+msgstr "这一关需要两条顺序公理：§0（若 §1，则这三个点在同一条直线上）和 §2（确切的陈述请见“定理”标签页）。\n"
+"定理列表刚刚扩充了，去看看新增的条目吧。\n"
+"和往常一样，先试着在纸上勾勒出证明，再在 Lean 中写出来！"
+
+#. §0: $B$
+#. §1: $A$
+#. §2: $C$
+#. §3: `r`
+#. §4: $s$
+#. §5: $A$
+#. §6: $B$
+#. §7: $C$
+#. §8: `collinear_of_between`
+#. §9: $A * B * C$
+#. §10: $A\\neq C$
+#. §11: $A = C$
+#. §12: $A * B * C$
+#. §13: $C * B * C$
+#. §14: `no_point_between_a_point`
+#. §15: $A \\neq C$
+#. §16: $r = s$
+#. §17: `equal_lines_of_contain_two_points`
+#. §18: $B \\in s$
+#. §19: $B \\in r$
+#. §20: $B$
+#. §21: $r$
+#. §22: $A$
+#. §23: $C$
+#: Game/Levels/BetweennessWorld/level03.lean:13
+msgid "This time we hand you the paper proof. Remember you can use theorems from previous worlds too.\n"
+"\n"
+"**Claim:** A point that lies between two different points lies on the same line as them.\n"
+"\n"
+"**Proof:** Let §0 be the point that lies between §1 and §2, where these two are different points that lie on the line §3.\n"
+"\n"
+"**(i)** First, there is a line, say §4, containing §5, §6, and §7: by the first axiom of order\n"
+"§8, since §9, that gives it to us.\n"
+"\n"
+"**(ii)** Next, §10. Why? If we had §11, then §12 would be equal to §13. By the lemma §14, that's\n"
+"impossible, so §15.\n"
+"\n"
+"**(iii)** Finally, §16, by using the lemma §17.\n"
+"So §18 (from **(i)**) means §19, and we are done: §20 is on the same line §21 as §22 and §23."
+msgstr "这一次我们直接给出纸面证明。记住，你也可以使用之前世界中的定理。\n"
+"\n"
+"**断言：** 位于两个不同点之间的点与这两个点在同一条直线上。\n"
+"\n"
+"**证明：** 设 §0 是位于 §1 和 §2 之间的点，这两个点是直线 §3 上的不同点。\n"
+"\n"
+"**(i)** 首先，存在一条直线（记为 §4）包含 §5、§6 和 §7：\n"
+"由于 §9，第一条顺序公理 §8 给出了这条直线。\n"
+"\n"
+"**(ii)** 其次，§10。为什么？如果 §11，那么 §12 就成了 §13。\n"
+"由引理 §14，这是不可能的，所以 §15。\n"
+"\n"
+"**(iii)** 最后，利用引理 §17 可得 §16。\n"
+"于是 §18（来自 **(i)**）就意味着 §19，证明完毕：§20 与 §22 和 §23 在同一条直线 §21 上。"
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `C`
+#. §3: `collinear`
+#. §4: `collinear A B C ↔ ∃ ℓ, A ∈ ℓ ∧ B ∈ ℓ ∧ C ∈ ℓ`
+#: Game/TheoremDoc.lean:46
+msgid "Three points §0, §1, §2 are §3 if one single line contains all of them:\n"
+"§4."
+msgstr "三个点 §0、§1、§2 共线（§3），是指有某一条直线同时包含它们：\n"
+"§4。"
+
+#. §0: `by_cases`
+#. §1: `degenerate`
+#. §2: `P = Q`
+#. §3: `by_cases h : P = Q`
+#. §4: `h : P = Q`
+#. §5: `h : P ≠ Q`
+#. §6: `incidence`
+#. §7: `P`
+#. §8: `Q`
+#. §9: `ℓ`
+#. §10: `ℓ = line_through P Q`
+#. §11: `rw`
+#: Game/Levels/IncidenceWorld/level01.lean:13
+msgid "Time for the §0 tactic, which is how you do a *proof by cases* in Lean. It's handy whenever\n"
+"a proof splits naturally into different cases.\n"
+"\n"
+"Here there's a §1 case to worry about: what if §2? If you type §3, the goal splits\n"
+"in two branches. The first one has §4 in the context, and the second one has §5.\n"
+"\n"
+"In the second case you'll need the theorem §6 (see the *Theorems* tab): it says that if two distinct\n"
+"points §7, §8 lie on a line §9, then §10. Use it with §11."
+msgstr "现在轮到 §0 策略了，在 Lean 中就是用它来做*分类讨论*。\n"
+"每当一个证明能自然地分成几种不同情况时，它都很好用。\n"
+"\n"
+"这里需要担心一种退化（§1）情形：万一 §2 呢？如果输入 §3，\n"
+"目标就会分成两个分支。第一个分支的上下文中有 §4，第二个分支中有 §5。\n"
+"\n"
+"在第二种情况下，你需要定理 §6（见“定理”标签页）：\n"
+"它说如果两个不同的点 §7、§8 在直线 §9 上，那么 §10。配合 §11 使用它。"
+
+#. §0: `constructor`
+#. §1: `P ∧ Q`
+#. §2: `P`
+#. §3: `Q`
+#. §4: `P ↔ Q`
+#. §5: `P → Q`
+#. §6: `Q → P`
+#. §7: `IT RAINS ∧ I AM IN THE STREET → I OPEN THE UMBRELLA`
+#. §8: `↔`
+#. §9: `constructor`
+#. §10: `·`
+#. §11: `\\.`
+#. §12: `· apply ...`
+#. §13: `line_through_left`
+#. §14: `line_through_right`
+#. §15: `equal_lines_of_contain_two_points`
+#: Game/Levels/TutorialWorld/L07constructor.lean:11
+msgid "Time for the §0 tactic. It splits a goal §1 into two goals (first prove §2, then prove §3).\n"
+"It also splits a goal §4 into the two implications: first §5, then §6.\n"
+"The symbol **∧** reads as **and**. For example, §7.\n"
+"The symbol **§8** is a **double implication**, an **if and only if** statement. On paper you'll often\n"
+"see it written **iff**.\n"
+"\n"
+"After §9 you'll have two goals. Tackle them one at a time, starting each with the bullet §10\n"
+"(typed §11), as in §12. Remember §13 and §14 from before.\n"
+"\n"
+"You can do this one on your own. Three lines of code are enough.\n"
+"\n"
+"As a bonus, this level also adds the theorem §15 to your list. It'll come in handy later."
+msgstr "现在轮到 §0 策略了。它把目标 §1 拆分成两个目标（先证明 §2，再证明 §3）。\n"
+"它也会把目标 §4 拆分成两个蕴含：先是 §5，然后是 §6。\n"
+"符号 **∧** 读作**且**。例如 §7。\n"
+"符号 **§8** 表示**双向蕴含**，是一个**当且仅当**命题。在纸上（英文文献中），\n"
+"你常会看到它被简写为 **iff**。\n"
+"\n"
+"执行 §9 之后你会有两个目标。逐个处理它们，每个目标都以圆点 §10（用 §11 输入）开头，\n"
+"就像 §12 这样。别忘了之前的 §13 和 §14。\n"
+"\n"
+"这一关你可以独立完成。三行代码就够了。\n"
+"\n"
+"作为额外奖励，这一关还会把定理 §15 加入你的列表。它以后会派上用场。"
+
+#. §0: `A * B * C ↔ C * B * A`
+#. §1: `between_symmetric`
+#. §2: `rw`
+#. §3: `mem_line_through_of_between_3`
+#: Game/Levels/BetweennessWorld/level06.lean:13
+msgid "Time to meet another axiom: §0, known as §1.\n"
+"If you §2 with it at the start of the proof, you can reduce to the previous lemma, §3."
+msgstr "是时候认识另一条公理了：§0，名为 §1。\n"
+"如果在证明开头用它进行 §2，就能把问题归结为上一个引理 §3。"
+
+#. §0: $\\ell$
+#. §1: $A$
+#. §2: $B$
+#. §3: $C$
+#. §4: $A$
+#. §5: $\\ell$
+#. §6: $B$
+#. §7: $B$
+#. §8: $C$
+#. §9: $A$
+#. §10: $C$
+#. §11: $AC$
+#. §12: $\\ell$
+#. §13: $D \\in \\ell$
+#. §14: $A * D * C$
+#. §15: $\\ell$
+#. §16: $AB$
+#. §17: $BC$
+#. §18: ```
+#.       B
+#.      / \\%
+#.     /   \\      ℓ goes through D
+#.    A--D--C     (and must exit via AB or BC)
+#. ```
+#. §19: `
+#. pasch {A B C : Ω} {ℓ : Line Ω} (hnc : C ∉ line_through A B)
+#. (hnAl : A ∉ ℓ) (hnBl : B ∉ ℓ) (hnCl : C ∉ ℓ) (hAB : ¬ same_side ℓ A B) :
+#.   (same_side ℓ A C ∧ ¬same_side ℓ C B) ∨ (¬same_side ℓ A C ∧ same_side ℓ C B)
+#. `
+#. §20: `pasch`
+#. §21: `tauto`
+#: Game/Levels/PlaneSeparationWorld/level06.lean:19
+msgid "Time to use Pasch for real! We'll prove that *being on the same side of §0* is transitive, as long as the three\n"
+"points are non-collinear. So take non-collinear points §1, §2, §3, with §4 on the same side of §5 as §6, and\n"
+"§7 on the same side as §8. We want §9 on the same side as §10. Here's the plan.\n"
+"\n"
+"1. Argue by contradiction: assume the segment §11 does meet §12.\n"
+"2. Let §13 be the meeting point, so §14.\n"
+"3. Use Pasch to show that §15 meets the segment §16 or §17. That contradicts our hypotheses.\n"
+"\n"
+"§18\n"
+"\n"
+"This is the first time we use Pasch's axiom. Here's what it says:\n"
+"\n"
+"§19\n"
+"\n"
+"Note that §20 takes its three points as implicit arguments: Lean figures them out from the hypotheses you give it, so\n"
+"the order of the hypotheses matters. Also, once you've reached a contradiction in a branch, §21 can\n"
+"finish the job: it hunts for a contradiction among your hypotheses.\n"
+"\n"
+"Try to write the skeleton of this proof in Lean, then fill in the sorries."
+msgstr "是时候真正用上帕施公理了！我们要证明：只要三个点不共线，\n"
+"*在 §0 的同侧*这一关系就是传递的。于是取不共线的点 §1、§2、§3，其中 §4 与 §6 在 §5 的同侧，\n"
+"§7 与 §8 也在同侧。我们希望 §9 与 §10 在同侧。计划如下。\n"
+"\n"
+"1. 用反证法：假设线段 §11 确实与 §12 相交。\n"
+"2. 设 §13 是交点，于是 §14。\n"
+"3. 利用帕施公理证明 §15 与线段 §16 或 §17 相交。这与我们的假设矛盾。\n"
+"\n"
+"§18\n"
+"\n"
+"这是我们第一次使用帕施公理。它的内容如下：\n"
+"\n"
+"§19\n"
+"\n"
+"注意，§20 把它的三个点作为隐式参数：Lean 会根据你提供的假设推断出它们，\n"
+"所以假设的顺序很重要。另外，一旦你在某个分支中得出了矛盾，\n"
+"§21 就能收尾：它会在你的假设中搜寻矛盾。\n"
+"\n"
+"试着先在 Lean 中写出这个证明的框架，再把各个 sorry 填上。"
+
+#. §0: $P$
+#. §1: $Q$
+#. §2: $P$
+#. §3: $\\ell$
+#. §4: $P$
+#. §5: $Q$
+#. §6: $\\ell$
+#. §7: `line_through (P Q : Ω) : Line Ω`
+#. §8: $P$
+#. §9: $Q$
+#. §10: $\\ell$
+#. §11: `line_through P Q`
+#. §12: `line_through_left (P Q : Ω) : P ∈ (line_through P Q)`
+#. §13: `line_through_right (P Q : Ω) : Q ∈ (line_through P Q)`
+#. §14: `line_through P Q`
+#. §15: $P$
+#. §16: $Q$
+#. §17: $P \\neq Q$
+#. §18: $P$
+#. §19: $Q$
+#. §20: `line_through P Q`
+#. §21: `incidence`
+#. §22: $\\ell$
+#. §23: $P$
+#. §24: $Q$
+#. §25: $\\ell$
+#. §26: `line_through P Q`
+#. §27: `incidence {P Q : Ω} {ℓ : Line Ω} : P ≠ Q → P ∈ ℓ → Q ∈ ℓ → ℓ = line_through P Q`
+#. §28: `line_contains_two_points (ℓ : Line Ω) : ∃ P Q : Ω, P ≠ Q ∧ ℓ = line_through P Q`
+#. §29: $R$
+#. §30: $P$
+#. §31: $Q$
+#. §32: `existence (Ω : Type) : ∃ P Q R : Ω, P ≠ Q ∧ P ≠ R ∧ Q ≠ R ∧ R ∉ (line_through P Q)`
+#: Game/Levels/IncidenceWorld.lean:15
+msgid "To build any theory, you need some starting points, and that's where axioms join the party.\n"
+"Axioms are statements we don't prove: we simply agree to accept them as true *because they're self-evident*.\n"
+"They're the raw material for all further reasoning, so we can reach new conclusions from them.\n"
+"\n"
+"Let's hop in a time machine to 300 B.C. and meet Euclid, who wrote down the very first postulates of geometry\n"
+"in his famous book **Elements**. Much later, David Hilbert (1862-1943 AD) gave geometry a much sturdier foundation.\n"
+"Euclidean geometry can be built from three blocks of axioms, each adding new independent notions that we need to\n"
+"define the plane: **incidence**, **order** and **congruence**. (We'll also want the **parallel axiom**, but that comes later.)\n"
+"\n"
+"In this world we focus on the first block, the axioms of **incidence**. There are three of them, and they\n"
+"describe how the primitive notions of **point** and **line** relate to each other. Here's the twist: *point* and *line*\n"
+"are not defined anywhere! They can be whatever objects you like, as long as they satisfy the axioms. Before the\n"
+"axioms, these notions are **undefined**.\n"
+"\n"
+"So here are the axioms of incidence:\n"
+"\n"
+"A.1. For every point §0 and for every point §1 not equal to §2, there exists a unique line §3\n"
+"*passing through* (= incident with) §4 and §5.\n"
+"\n"
+"A.2. For every line §6, there exist two distinct points that belong to it.\n"
+"\n"
+"\n"
+"A.3. There exist three distinct points with the property that no line *passes through* (= is incident with) all three of them.\n"
+"\n"
+"\n"
+"The picture of the axioms (in the middle panel of the world page) may help you understand (or remember) each axiom, but they\n"
+"have no meaning in mathematics. We can't use them in our proofs!\n"
+"\n"
+"## The axioms of incidence in Lean.\n"
+"\n"
+"How do we make the computer understand these statements? With **Lean**, of course! It's easier if we split\n"
+"some of them into several pieces, so in Lean we get the following axioms:\n"
+"\n"
+"* §7\n"
+"\n"
+"Given two points, this produces a line through them. Think of it as a function that eats\n"
+"two points §8 and §9 and spits out a line §10 called §11.\n"
+"\n"
+"* §12\n"
+"\n"
+"* §13\n"
+"\n"
+"These two guarantee that §14 really contains both §15 and §16.\n"
+"The next one is about uniqueness, so we need §17 here. We already know one line through §18 and §19,\n"
+"namely §20. The §21 statement says that if some\n"
+"line §22 contains both §23 and §24, then §25 has to be §26.\n"
+"\n"
+"* §27\n"
+"\n"
+"The second axiom is quite direct in **Lean**:\n"
+"\n"
+"* §28\n"
+"\n"
+"The third axiom translates easily too. To say that three points are\n"
+"non-collinear, we say that the third point §29 does not lie on the (unique) line through §30 and §31.\n"
+"\n"
+"* §32\n"
+"\n"
+"Let's get started!"
+msgstr "要建立任何理论，都需要一些出发点，这正是公理登场的地方。\n"
+"公理是我们不加证明的命题：我们只是约定把它们当作真命题来接受，*因为它们是不言自明的*。\n"
+"它们是此后一切推理的原材料，我们可以从它们出发得出新的结论。\n"
+"\n"
+"让我们坐上时光机，回到公元前 300 年，去见见欧几里得。\n"
+"他在名著《**几何原本**》中写下了最早的几何公设。很久以后，大卫·希尔伯特（公元 1862-1943）为几何学奠定了坚实得多的基础。\n"
+"欧几里得几何可以由三组公理建立起来，每一组都引入一些新的、相互独立的概念，\n"
+"它们是定义平面所必需的：**关联**、**顺序**和**合同**。（我们还会需要**平行公理**，不过那是后话了。）\n"
+"\n"
+"在这个世界里，我们专注于第一组公理，即**关联**公理。它们共有三条，\n"
+"描述了**点**和**直线**这两个原始概念之间的关系。有趣的是：\n"
+"“点”和“直线”在任何地方都没有定义！它们可以是你喜欢的任何对象，只要满足公理即可。\n"
+"在公理给出之前，这些概念是**未定义的**。\n"
+"\n"
+"下面就是关联公理：\n"
+"\n"
+"A.1. 对任意点 §0 以及任意不等于 §2 的点 §1，存在唯一的直线 §3 *经过*（= 关联于）§4 和 §5。\n"
+"\n"
+"A.2. 对任意直线 §6，存在属于它的两个不同的点。\n"
+"\n"
+"\n"
+"A.3. 存在三个不同的点，使得没有任何直线同时*经过*（= 关联于）这三个点。\n"
+"\n"
+"\n"
+"公理的示意图（在世界页面的中间面板中）可以帮助你理解（或记住）每条公理，\n"
+"但它们在数学上没有意义。我们不能在证明中使用它们！\n"
+"\n"
+"## Lean 中的关联公理\n"
+"\n"
+"怎样让计算机理解这些命题呢？当然是用 **Lean**！把其中一些拆成几个部分会更方便，\n"
+"因此在 Lean 中我们有下面这些公理：\n"
+"\n"
+"* §7\n"
+"\n"
+"给定两个点，它给出一条经过这两个点的直线。可以把它想象成一个函数，\n"
+"吃进两个点 §8 和 §9，吐出一条名为 §11 的直线 §10。\n"
+"\n"
+"* §12\n"
+"\n"
+"* §13\n"
+"\n"
+"这两条保证了 §14 确实同时包含 §15 和 §16。\n"
+"下一条关于唯一性，所以这里需要 §17。我们已经知道一条过 §18 和 §19 的直线，\n"
+"即 §20。命题 §21 是说：\n"
+"如果某条直线 §22 同时包含 §23 和 §24，那么 §25 一定就是 §26。\n"
+"\n"
+"* §27\n"
+"\n"
+"第二条公理在 **Lean** 中的表述相当直接：\n"
+"\n"
+"* §28\n"
+"\n"
+"第三条公理也很容易翻译。要表达三个点不共线，\n"
+"我们就说第三个点 §29 不在过 §30 和 §31 的（唯一）直线上。\n"
+"\n"
+"* §32\n"
+"\n"
+"我们开始吧！"
+
+#: Game/TheoremDoc.lean:92
+msgid "To show two lines are different, find a point that's on one but not on the other."
+msgstr "要证明两条直线不同，就找一个在其中一条上、但不在另一条上的点。"
+
+#: Game/Levels/IncidenceWorld/level08.lean:11
+msgid "Triangles"
+msgstr "三角形"
+
+#: Game/Levels/TutorialWorld.lean:15
+msgid "Tutorial World"
+msgstr "教程世界"
+
+#. §0: `line_through P Q`
+#. §1: `line_through_left P Q`
+#. §2: `line_through P Q`
+#. §3: `line_through_right P Q`
+#. §4: `line_through_right (P Q : Point) : Q ∈ (line_through P Q)`
+#. §5: `apply`
+#. §6: `apply line_through_right A B`
+#: Game/Levels/TutorialWorld/L04usage.lean:9
+msgid "Two new axioms just appeared in the *Axioms* tab of the *Theorems* list:\n"
+"\n"
+"* line_through_left (P Q : Ω) : P ∈ (line_through P Q)\n"
+"\n"
+"* line_through_right (P Q : Ω) : Q ∈ (line_through P Q)\n"
+"\n"
+"Given two points P and Q, there's a line passing through them (that's one of the axioms).\n"
+"We call it §0. To record that it really passes through both points, we have\n"
+"the two axioms above. Notice the parentheses after each name: those are the inputs it takes.\n"
+"For any two points, §1 says the first one lies on §2,\n"
+"and §3 says the second one does too.\n"
+"\n"
+"From now on, every statement in that list is remembered by the computer. They're either\n"
+"axioms (in the *Axioms* tab) or theorems you've already proved in earlier levels (they unlock as you go).\n"
+"\n"
+"Back to this level: look at the goal. It has the same shape as\n"
+"§4.\n"
+"Remember how §5 closes a goal that matches a hypothesis? It works for known theorems too!\n"
+"So type §6 and watch it finish the proof."
+msgstr "“定理”列表的 *Axioms*（公理）标签页中刚刚出现了两条新公理：\n"
+"\n"
+"* line_through_left (P Q : Ω) : P ∈ (line_through P Q)\n"
+"\n"
+"* line_through_right (P Q : Ω) : Q ∈ (line_through P Q)\n"
+"\n"
+"给定两个点 P 和 Q，存在一条经过它们的直线（这是公理之一）。\n"
+"我们把它记作 §0。为了说明它确实经过这两个点，\n"
+"我们有上面这两条公理。注意每个名字后面的括号：那是它所接受的输入。\n"
+"对任意两个点，§1 说第一个点在 §2 上，\n"
+"而 §3 说第二个点也在上面。\n"
+"\n"
+"从现在起，计算机会记住这个列表中的每一个命题。\n"
+"它们要么是公理（在 *Axioms* 标签页中），要么是你在前面关卡中已经证明过的定理（随着游戏推进逐步解锁）。\n"
+"\n"
+"回到这一关：看看目标。它的形式与\n"
+"§4 相同。\n"
+"还记得 §5 可以完成与某个假设相吻合的目标吗？它对已知定理同样适用！\n"
+"所以输入 §6，看着它完成证明吧。"
+
+#. §0: `A`
+#. §1: `B`
+#. §2: `same_side`
+#. §3: `ℓ`
+#. §4: `ℓ`
+#. §5: `ℓ`
+#. §6: `A`
+#. §7: `B`
+#. §8: ```
+#.  A •        • B      same side of ℓ
+#.  ────────────────  ℓ
+#. ```
+#: Game/TheoremDoc.lean:36
+msgid "Two points §0 and §1 are on the §2 of §3 if neither of them is on\n"
+"§4, and no point of §5 lies between §6 and §7.\n"
+"§8"
+msgstr "两个点 §0 和 §1 在 §3 的同侧（§2），是指它们都不在\n"
+"§4 上，并且 §5 上没有任何点位于 §6 和 §7 之间。\n"
+"§8"
+
+#. §0: `assumption`
+#: Game/Levels/TutorialWorld/L00assumption.lean:31
+msgid "Type §0 and you're done with this level!"
+msgstr "输入 §0，这一关就完成了！"
+
+#. §0: `«{hc}»`
+#. §1: `r = s`
+#: Game/Levels/IncidenceWorld/level02.lean:46
+msgid "Use the new assumption §0 to prove that §1."
+msgstr "利用新的假设 §0 来证明 §1。"
+
+#: Game/Levels/TutorialWorld/L04usage.lean:7
+msgid "Using theorems / axioms"
+msgstr "使用定理 / 公理"
+
+#. §0: `h : P ∧ Q`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `h.1`
+#. §4: `h.2`
+#. §5: `⊢ ∀ (P : Ω), ...`
+#. §6: `intro`
+#. §7: `A, B, C`
+#. §8: `AC`
+#. §9: `BC`
+#. §10: `AB`
+#. §11: `P`
+#. §12: `C`
+#. §13: `AC`
+#. §14: `BC`
+#. §15: `C`
+#. §16: `AB`
+#. §17: `line_through A C ≠ line_through B C`
+#. §18: `ne_line_of_not_share_point`
+#. §19: `equal_points_of_in_two_lines`
+#. §20: ```
+#.       C
+#.      / \\%
+#.     /   \\       the three lines AC, BC, AB
+#.    A-----B      have no common point
+#. ```
+#: Game/Levels/IncidenceWorld/level08.lean:13
+msgid "We finish this world by proving that triangles exist. Almost there!\n"
+"\n"
+"Some Lean tips to help you along:\n"
+"\n"
+"**Tip 1:** Whenever a hypothesis looks like §0, you can refer to §1 and §2 as §3 and §4, respectively.\n"
+"\n"
+"**Tip 2:** Whenever your goal looks like §5, the §6 tactic will make progress.\n"
+"\n"
+"**Strategy:** Take non-collinear points §7 and the three lines §8, §9, §10. A point §11 on all three would have to be §12\n"
+"(the only common point of §13 and §14), but §15 is not on §16. For this you first need §17;\n"
+"the theorem §18 helps to prove that, and §19 (see the *Theorems* tab)\n"
+"says two different lines share at most one point.\n"
+"\n"
+"§20\n"
+"\n"
+"If you get stuck, go back to the previous levels to remember how the tactics work. Good luck, let's do this!"
+msgstr "我们以证明三角形的存在来结束这个世界。就快到了！\n"
+"\n"
+"下面是一些 Lean 小贴士，助你一路前行：\n"
+"\n"
+"**小贴士 1：** 只要某个假设形如 §0，你就可以分别用 §3 和 §4 来指代 §1 和 §2。\n"
+"\n"
+"**小贴士 2：** 只要目标形如 §5，§6 策略就能让证明取得进展。\n"
+"\n"
+"**思路：** 取不共线的点 §7 以及三条直线 §8、§9、§10。同时在这三条直线上的点 §11 必须是 §12\n"
+"（§13 和 §14 唯一的公共点），但 §15 不在 §16 上。为此你首先需要 §17；\n"
+"定理 §18 有助于证明这一点，而 §19（见“定理”标签页）说的是两条不同的直线至多有一个公共点。\n"
+"\n"
+"§20\n"
+"\n"
+"如果卡住了，就回到前面的关卡，回顾一下这些策略的用法。祝你好运，动手吧！"
+
+#. §0: `A ≠ C`
+#. §1: `(A = C) → false`
+#. §2: `A = C`
+#. §3: `collinear {A, C, B} → false`
+#. §4: `A = C`
+#. §5: `collinear {A, C, B} = collinear {C, C, B}`
+#. §6: `{C, C, B}`
+#. §7: `C ∈ line_through B C`
+#. §8: `line_through_right`
+#. §9: `B ∈ line_through B C`
+#. §10: `line_through_left`
+#: Game/Levels/PlaneSeparationWorld/level04.lean:16
+msgid "Welcome to the last trip of The Euclid Game! This is the first of a few small lemmas we need before the final level.\n"
+"We'll give you the paper proof each time, so you can follow along. Read the lemma, sketch the situation on paper, and off we go!\n"
+"\n"
+"## Mathematical proof in paper...\n"
+"\n"
+"**Claim:** Given three non-collinear points A, B and C, then A ≠ C.\n"
+"\n"
+"**Proof:**\n"
+"\n"
+"We want to show §0, which means §1. So let's assume §2 and look for a contradiction.\n"
+"We know A, B, C are non-collinear, that is, §3. So it's enough to prove that A, B, C *are* collinear.\n"
+"Since §4, we have §5. So we need a line ℓ such that every point P of §6 lies on ℓ.\n"
+"Let's take ℓ to be the line through B and C. Now P is either C or B.\n"
+"If P = C, we need §7. That's the first axiom of incidence (§8).\n"
+"If P = B, we need §9. That's the first axiom of incidence again (§10)."
+msgstr "欢迎踏上欧几里得游戏的最后一段旅程！这是在最终关卡之前我们需要的几个小引理中的第一个。\n"
+"每次我们都会给出纸面证明，方便你跟上。读一读引理，在纸上画出情形，然后出发吧！\n"
+"\n"
+"## 纸面上的数学证明……\n"
+"\n"
+"**断言：** 给定三个不共线的点 A、B 和 C，则 A ≠ C。\n"
+"\n"
+"**证明：**\n"
+"\n"
+"我们要证明 §0，也就是 §1。所以我们假设 §2，然后寻找矛盾。\n"
+"我们知道 A、B、C 不共线，即 §3。所以只需证明 A、B、C *是*共线的。\n"
+"由于 §4，我们有 §5。所以我们需要一条直线 ℓ，使得 §6 中的每个点 P 都在 ℓ 上。\n"
+"取 ℓ 为过 B 和 C 的直线。此时 P 要么是 C，要么是 B。\n"
+"如果 P = C，我们需要 §7。这就是第一条关联公理（§8）。\n"
+"如果 P = B，我们需要 §9。这又是第一条关联公理（§10）。"
+
+#: Game/Levels/TutorialWorld/L04usage.lean:41
+msgid "Well done!"
+msgstr "做得好！"
+
+#: Game/Levels/PlaneSeparationWorld/level03.lean:14
+msgid "Who is on the same side?"
+msgstr "谁在同侧？"
+
+#. §0: `rw`
+#: Game/Levels/TutorialWorld/L08have.lean:51
+msgid "You can finish with two §0s (you can even do it in one line)."
+msgstr "你可以用两次 §0 来完成（甚至可以写在一行里）。"
+
+#. §0: `A`
+#. §1: `ℓ`
+#. §2: `A ∉ ℓ`
+#: Game/TheoremDoc.lean:247
+msgid "§0 is on the same side of §1 as itself (as long as §2)."
+msgstr "§0 与它自身在 §1 的同侧（只要 §2）。"
+
+#. §0: `A`
+#. §1: `ℓ`
+#. §2: `B`
+#. §3: `B`
+#. §4: `A`
+#: Game/TheoremDoc.lean:252
+msgid "§0 is on the same side of §1 as §2 if and only if §3 is on the same side as §4."
+msgstr "§0 与 §2 在 §1 的同侧，当且仅当 §3 与 §4 在同侧。"
+
+#. §0: `(A * B * C) ↔ (C * B * A)`
+#. §1: `B`
+#. §2: `A`
+#. §3: `C`
+#. §4: `C`
+#. §5: `A`
+#. §6: ```
+#.  A ─── B ─── C
+#. ```
+#: Game/TheoremDoc.lean:113
+msgid "§0: §1 is between §2 and §3 exactly when it's between §4 and §5.\n"
+"§6"
+msgstr "§0：§1 在 §2 和 §3 之间，当且仅当它在 §4 和 §5 之间。\n"
+"§6"
