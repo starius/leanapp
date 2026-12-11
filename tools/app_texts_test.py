@@ -6,7 +6,7 @@ the app is installed (see device_test.py), with screenshots in shots/texts-*.png
     game's short text whole, above its cover), no settings page (no menu entry; /preferences opens the games), the About
     page (the app itself first, the parts of the app, the games by their titles as the tiles show
     them, a game's languages of the app's translation in one line, the license texts it opens;
-    the old /impressum opens it), the privacy page, the
+    the old /impressum opens it; JuliaMono from the documentation's copy), the privacy page, the
     Natural Number Game's page and Game Info (who made the game; no browser storage);
   * the Natural Number Game in Spanish (the app's translation): its page with the credits of the
     translation, a world's and a level's introduction, a hint that names the player's own
@@ -238,6 +238,10 @@ else:
           and "GNU LESSER GENERAL PUBLIC LICENSE" in notices[1] and len(notices[1]) > 300_000,
           f"{notices[0]} {len(notices[1])}")
     check("about: a link to the license texts", js("!!document.querySelector('a[href=\"/api/notices\"]')"))
+    # the client's JuliaMono is the documentation's copy, at /__app/ (scripts/apk-inputs.sh)
+    font = js("fetch('/__app/JuliaMono-Regular.ttf').then(async r => [r.status, (await r.arrayBuffer()).byteLength])")
+    check("JuliaMono: served from the documentation's copy", font[0] == 200 and font[1] > 1_000_000, str(font))
+    check("JuliaMono: the client's stylesheet loads it", js("document.fonts.load('16px JuliaMono').then(f => f.length)") >= 1)
     first = js("(() => { const h = document.querySelector('h3'); "
                "return [h?.innerText, h?.nextElementSibling?.innerText] })()")
     check("about: the app itself first, with its author and license", first[0] == "This app"

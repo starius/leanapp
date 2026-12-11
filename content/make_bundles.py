@@ -9,15 +9,21 @@ share a bundle. Bundles needed by every game, and the games' data, are `eager` (
 first launch); the others are installed when a game that needs them is first opened.
 index.json lists the games in the order of games.json's "catalog", each with its "group" and
 "credits", and under "console" the Lean console's libraries (`leanPath` and the bundles of
-these packages).
+these packages). Lean's .olean files are filtered before compression (olean_filter.py); each
+bundle's "filter" says so.
 
   make_bundles.py --out OUT_DIR --assets ASSETS_CONTENT_DIR
 """
-import argparse, hashlib, json, subprocess, sys, tarfile
+import argparse, hashlib, io, json, subprocess, sys, tarfile
 from pathlib import Path
+
+import olean_filter
 
 
 GAMES_JSON = Path(__file__).resolve().parent / "games.json"
+# every .olean part in a bundle is filtered (olean_filter.py), so that it compresses smaller;
+# the index names the filter, and the app undoes it when it installs the bundle
+FILTER = "olean-ptr"
 
 
 def game_id(g):
@@ -69,8 +75,8 @@ def in_catalog_order(games):
 def bundle(tree, assets, name, files, level, h):
     """Writes ASSETS/name (unless unchanged) and returns its index entry."""
     stamp = assets / (name + ".src")
-    src_digest = hashlib.sha256("\n".join(
-        f"{f.relative_to(tree)} {f.stat().st_size} {f.stat().st_mtime_ns}" for f in files).encode()).hexdigest()
+    src_digest = hashlib.sha256((FILTER + "\n" + "\n".join(
+        f"{f.relative_to(tree)} {f.stat().st_size} {f.stat().st_mtime_ns}" for f in files)).encode()).hexdigest()
     unpacked = sum(f.stat().st_size for f in files)
     if not ((assets / name).exists() and stamp.exists() and stamp.read_text() == src_digest):
         tar_path = assets / name[:-4]
@@ -81,8 +87,10 @@ def bundle(tree, assets, name, files, level, h):
                 info.uname = info.gname = ""
                 info.mtime = 0
                 info.mode = 0o644  # the app ignores modes; this keeps the build's out of the bundle
-                with open(f, "rb") as fh:
-                    t.addfile(info, fh)
+                data = f.read_bytes()
+                if olean_filter.is_olean(f.name):
+                    data = olean_filter.apply(data)
+                t.addfile(info, io.BytesIO(data))
         subprocess.run(["zstd", "-q", "-f", "--rm", f"-{level}", "-T0", "--long=27", str(tar_path),
                         "-o", str(assets / name)], check=True)
         stamp.write_text(src_digest)
@@ -92,7 +100,7 @@ def bundle(tree, assets, name, files, level, h):
     digest = hashlib.sha256((assets / name).read_bytes()).hexdigest()
     h.update(digest.encode())
     return {"file": name, "size": (assets / name).stat().st_size, "unpacked": unpacked,
-            "files": len(files), "sha256": digest}
+            "files": len(files), "sha256": digest, "filter": FILTER}
 
 
 def console_libraries(tree, bundles):

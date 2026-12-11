@@ -17,9 +17,11 @@ installed and prepared (launched once).
                                   runs nothing before Continue (a command writing a marker file);
                                   Lean killed: nothing runs again either; a command handed back by
                                   Stop stays in the input after a kill
-  console_test.py imports [STOCK] clear data; `import Mathlib`: the libraries installed with
+  console_test.py imports [STOCK] clear data; `import Mathlib.Tactic` (the dialog says that not
+                                  all of Mathlib is there): the libraries installed with
                                   progress, console_probe.py's `mathlib` commands (compared with
-                                  STOCK); an import that does not exist; Mathlib.Tactic
+                                  STOCK, run with the same header); `import Mathlib`, which the
+                                  app does not have, gets Lean's error; Mathlib.Tactic
   console_test.py export          the session saved through the document picker
   console_test.py both            a level and the console at the same time, each with its own Lean
   console_test.py looks           screenshots: languages, the imports dialog, dark mode
@@ -590,11 +592,14 @@ def t_imports(stock_json=None):
     time.sleep(0.5)
     shot("console-imports")
     note = c.eval("document.querySelector('#imports .install-note').innerText")
-    c.eval("document.querySelector('#imports input[value=mathlib]').click(); true")
+    c.eval("document.querySelector('#imports input[value=tactic]').click(); true")
     time.sleep(0.3)
     note = c.eval("document.querySelector('#imports .install-note').innerText")
     print("install note:", note)
     expect("GB" in note, "the dialog says how much is unpacked")
+    partial = c.eval("(() => { const p = document.querySelector('#imports .partial-note'); "
+                     "return p && !p.hidden ? p.innerText : '' })()")
+    expect("not all of Mathlib" in partial, f"the dialog says that not all of Mathlib is there ({partial!r})")
     shot("console-imports-mathlib")
     c.eval("document.querySelector('#imports button.primary').click(); true")
     t0 = time.time()
@@ -603,7 +608,7 @@ def t_imports(stock_json=None):
     shot("console-installing")
     s = c.wait(lambda s: s["phase"] == "ready" and not s["busy"], "Mathlib loaded", 1800)
     print(f"installed and loaded in {time.time() - t0:.0f} s")
-    expect(s["header"] == "import Mathlib", f"header {s['header']!r}")
+    expect(s["header"] == "import Mathlib.Tactic", f"header {s['header']!r}")
     expect(s["waiting"] and len(s["commands"]) == 1, "the command waits for Continue")
     c.click("continue")
     c.wait(lambda s: not s["busy"] and not s["waiting"], "Continue", 120)
@@ -617,11 +622,11 @@ def t_imports(stock_json=None):
             break
     shot("console-mathlib")
     compare("mathlib", cells, stock)
-    # an import that does not exist
+    # an import that does not exist: all of Mathlib, which the app does not have
     c.click("header-chip")
     time.sleep(0.5)
     c.eval("document.querySelector('#imports input[value=other]').click(); true")
-    c.eval("""(() => { const t = document.querySelector('#imports textarea'); t.value = 'import Mathlib.NoSuchModule'
+    c.eval("""(() => { const t = document.querySelector('#imports textarea'); t.value = 'import Mathlib'
       t.dispatchEvent(new Event('input', {bubbles: true})); document.querySelector('#imports button.primary').click(); return true })()""")
     s = c.wait(lambda s: s["phase"] == "stopped" and s["error"], "an import error", 120)
     expect(s["error"]["kind"] == "header", f"error {s['error']}")
@@ -748,7 +753,7 @@ def t_looks():
         c.click("menu-button")
         c.click("header-chip")
         time.sleep(0.5)
-        c.eval("document.querySelector('#imports input[value=mathlib]').click(); true")
+        c.eval("document.querySelector('#imports input[value=tactic]').click(); true")
         time.sleep(0.3)
         shot(f"console-{lang}-imports")
         c.eval("document.getElementById('imports').close(); true")

@@ -42,8 +42,8 @@ const en = {
   importsTitle: 'Imports',
   choiceLean: "Lean only: Lean's core library, no imports",
   choiceTactic: "Mathlib's tactics: import Mathlib.Tactic",
-  choiceMathlib: 'All of Mathlib: import Mathlib',
-  mathlibNote: 'Searching all of Mathlib, as exact? does, can need several GB of memory.',
+  partialNote:
+    'The app has the parts of Mathlib that its games use, including all of Mathlib.Tactic, but not all of Mathlib: import Mathlib does not work here.',
   choiceOther: 'Other imports:',
   installNote: "Mathlib's files are installed first: {unpacked} of storage.",
   keepsCommands: 'The commands stay; Continue checks them with the new imports.',
@@ -102,9 +102,8 @@ const de = {
   importsTitle: 'Importe',
   choiceLean: 'Nur Lean: Leans Kernbibliothek, keine Importe',
   choiceTactic: 'Die Taktiken von Mathlib: import Mathlib.Tactic',
-  choiceMathlib: 'Ganz Mathlib: import Mathlib',
-  mathlibNote:
-    'Eine Suche in ganz Mathlib, wie exact? sie macht, kann mehrere GB Arbeitsspeicher brauchen.',
+  partialNote:
+    'Die App hat die Teile von Mathlib, die ihre Spiele brauchen, darunter ganz Mathlib.Tactic, aber nicht ganz Mathlib: import Mathlib geht hier nicht.',
   choiceOther: 'Andere Importe:',
   installNote: 'Zuerst werden die Dateien von Mathlib installiert: {unpacked} Speicherplatz.',
   keepsCommands: 'Die Befehle bleiben; „Fortsetzen“ prüft sie mit den neuen Importen.',
@@ -163,8 +162,8 @@ const es = {
   importsTitle: 'Importaciones',
   choiceLean: 'Solo Lean: la biblioteca básica de Lean, sin importaciones',
   choiceTactic: 'Las tácticas de Mathlib: import Mathlib.Tactic',
-  choiceMathlib: 'Todo Mathlib: import Mathlib',
-  mathlibNote: 'Buscar en todo Mathlib, como hace exact?, puede necesitar varios GB de memoria.',
+  partialNote:
+    'La app tiene las partes de Mathlib que usan sus juegos, entre ellas todo Mathlib.Tactic, pero no todo Mathlib: import Mathlib no funciona aquí.',
   choiceOther: 'Otras importaciones:',
   installNote: 'Primero se instalan los archivos de Mathlib: {unpacked} de almacenamiento.',
   keepsCommands: 'Los comandos se mantienen; «Continuar» los comprueba con las nuevas importaciones.',
@@ -223,9 +222,8 @@ const fr = {
   importsTitle: 'Importations',
   choiceLean: 'Lean seul : la bibliothèque de base de Lean, sans importations',
   choiceTactic: 'Les tactiques de Mathlib : import Mathlib.Tactic',
-  choiceMathlib: 'Tout Mathlib : import Mathlib',
-  mathlibNote:
-    'Chercher dans tout Mathlib, comme le fait exact?, peut demander plusieurs Go de mémoire.',
+  partialNote:
+    'L’application contient les parties de Mathlib qu’utilisent ses jeux, dont tout Mathlib.Tactic, mais pas tout Mathlib : import Mathlib ne fonctionne pas ici.',
   choiceOther: 'Autres importations :',
   installNote: 'Les fichiers de Mathlib sont d’abord installés : {unpacked} d’espace de stockage.',
   keepsCommands:
@@ -287,8 +285,8 @@ const it = {
   importsTitle: 'Importazioni',
   choiceLean: 'Solo Lean: la libreria di base di Lean, nessuna importazione',
   choiceTactic: 'Le tattiche di Mathlib: import Mathlib.Tactic',
-  choiceMathlib: 'Tutta Mathlib: import Mathlib',
-  mathlibNote: 'Cercare in tutta Mathlib, come fa exact?, può richiedere diversi GB di memoria.',
+  partialNote:
+    'L’app contiene le parti di Mathlib usate dai suoi giochi, tra cui tutta Mathlib.Tactic, ma non tutta Mathlib: import Mathlib qui non funziona.',
   choiceOther: 'Altre importazioni:',
   installNote: 'Prima vengono installati i file di Mathlib: {unpacked} di spazio.',
   keepsCommands: 'I comandi restano; «Continua» li controlla con le nuove importazioni.',
@@ -347,8 +345,8 @@ const ko = {
   importsTitle: '임포트',
   choiceLean: 'Lean만: Lean의 핵심 라이브러리, 임포트 없음',
   choiceTactic: 'Mathlib의 전략: import Mathlib.Tactic',
-  choiceMathlib: 'Mathlib 전체: import Mathlib',
-  mathlibNote: 'exact?처럼 Mathlib 전체를 검색하면 메모리가 수 GB 필요할 수 있습니다.',
+  partialNote:
+    '이 앱에는 게임에서 쓰는 Mathlib 부분만 있습니다(Mathlib.Tactic 전체 포함). Mathlib 전체는 없으므로 import Mathlib은 쓸 수 없습니다.',
   choiceOther: '다른 임포트:',
   installNote: '먼저 Mathlib 파일을 설치합니다: 저장 공간 {unpacked}.',
   keepsCommands: "명령은 그대로 남고, '계속'을 누르면 새 임포트로 다시 검사합니다.",
@@ -407,8 +405,8 @@ const ptBR = {
   importsTitle: 'Importações',
   choiceLean: 'Só Lean: a biblioteca básica do Lean, sem importações',
   choiceTactic: 'As táticas do Mathlib: import Mathlib.Tactic',
-  choiceMathlib: 'Todo o Mathlib: import Mathlib',
-  mathlibNote: 'Buscar em todo o Mathlib, como faz exact?, pode exigir vários GB de memória.',
+  partialNote:
+    'O app tem as partes do Mathlib que seus jogos usam, incluindo todo o Mathlib.Tactic, mas não todo o Mathlib: import Mathlib não funciona aqui.',
   choiceOther: 'Outras importações:',
   installNote: 'Primeiro os arquivos do Mathlib são instalados: {unpacked} de armazenamento.',
   keepsCommands: 'Os comandos ficam; "Continuar" os verifica com as novas importações.',
@@ -467,8 +465,8 @@ const ru = {
   importsTitle: 'Импорты',
   choiceLean: 'Только Lean: базовая библиотека Lean, без импортов',
   choiceTactic: 'Тактики Mathlib: import Mathlib.Tactic',
-  choiceMathlib: 'Весь Mathlib: import Mathlib',
-  mathlibNote: 'Поиск по всему Mathlib, как у exact?, может потребовать несколько ГБ памяти.',
+  partialNote:
+    'В приложении есть те части Mathlib, которые нужны его играм, в том числе весь Mathlib.Tactic, но не весь Mathlib: import Mathlib здесь не работает.',
   choiceOther: 'Другие импорты:',
   installNote: 'Сначала будут установлены файлы Mathlib: {unpacked} на устройстве.',
   keepsCommands: 'Команды сохранятся; «Продолжить» проверит их с новыми импортами.',
@@ -527,8 +525,8 @@ const uk = {
   importsTitle: 'Імпорти',
   choiceLean: 'Лише Lean: базова бібліотека Lean, без імпортів',
   choiceTactic: 'Тактики Mathlib: import Mathlib.Tactic',
-  choiceMathlib: 'Увесь Mathlib: import Mathlib',
-  mathlibNote: 'Пошук по всьому Mathlib, як у exact?, може потребувати кількох ГБ пам’яті.',
+  partialNote:
+    'У застосунку є ті частини Mathlib, які потрібні його іграм, зокрема весь Mathlib.Tactic, але не весь Mathlib: import Mathlib тут не працює.',
   choiceOther: 'Інші імпорти:',
   installNote: 'Спершу буде встановлено файли Mathlib: {unpacked} на пристрої.',
   keepsCommands: 'Команди залишаться; «Продовжити» перевірить їх з новими імпортами.',
@@ -586,8 +584,8 @@ const zh = {
   importsTitle: '导入',
   choiceLean: '仅 Lean：Lean 的核心库，无导入',
   choiceTactic: 'Mathlib 的策略：import Mathlib.Tactic',
-  choiceMathlib: '整个 Mathlib：import Mathlib',
-  mathlibNote: '像 exact? 那样在整个 Mathlib 中搜索，可能需要数 GB 内存。',
+  partialNote:
+    '本应用只包含其游戏用到的 Mathlib 部分（其中有完整的 Mathlib.Tactic），并非整个 Mathlib：此处无法使用 import Mathlib。',
   choiceOther: '其他导入：',
   installNote: '将先安装 Mathlib 的文件：占用存储空间 {unpacked}。',
   keepsCommands: '命令会保留；“继续”会用新的导入检查它们。',

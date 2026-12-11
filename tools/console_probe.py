@@ -14,7 +14,7 @@ Lake (`lake env`), for comparison.
     console_probe.py [--serial 127.0.0.1:5555 | --stock GAME_DIR] [--json OUT.json] [SCENARIO ...]
 
 Scenarios: core (the acceptance sequence of PLAN.md §8 and more, no imports), mathlib
-(`import Mathlib`), headers (the first answer for each kind of header), cancel (a command
+(`import Mathlib.Tactic`; the app has not all of Mathlib), headers (the first answer for each kind of header), cancel (a command
 that does not end), restart.
 """
 
@@ -410,7 +410,7 @@ def scenario_core(dev, native, lp, out):
     s.kill()
 
 
-def scenario_mathlib(dev, native, lp, out, header="import Mathlib"):
+def scenario_mathlib(dev, native, lp, out, header="import Mathlib.Tactic"):
     s = start(dev, native, lp)
     c = Console(s, header)
     t0 = c.sync()
@@ -490,7 +490,7 @@ def scenario_cancel(dev, native, lp, out):
     out["cancel"] = res
 
 
-def scenario_restart(dev, native, lp, out, header="import Mathlib"):
+def scenario_restart(dev, native, lp, out, header="import Mathlib.Tactic"):
     """end the server, start a new one and open the saved source again"""
     s = start(dev, native, lp)
     c = Console(s, header)

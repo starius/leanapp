@@ -95,7 +95,7 @@ release's source archive, `lean-offline-VERSION-source.tar.xz`, contains:
 Below, `$A` is the unpacked archive.
 
 Requirements:
-- Linux x86_64 with git, curl, python3, zstd, cmake, ninja, make, m4 and perl;
+- Linux x86_64 with git, curl, python3 with NumPy, zstd, cmake, ninja, make, m4 and perl;
 - Android SDK with platform 36 and build-tools 35.0.0, and NDK r29 (29.0.14206865);
 - JDK 17, and Gradle 8.14.3 (only to create the Gradle wrapper);
 - elan with the Lean toolchain v4.36.0;

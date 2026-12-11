@@ -66,6 +66,8 @@ class ContentStore private constructor(private val context: Context) {
     class Bundle(
         val file: String, val sha256: String, val size: Long, val unpacked: Long, val files: Int,
         val eager: Boolean,
+        /** how its .olean files were filtered ([OleanFilter.NAME]), or null */
+        val filter: String?,
     )
 
     private val index: JSONObject by lazy {
@@ -78,7 +80,7 @@ class ContentStore private constructor(private val context: Context) {
             val b = arr.getJSONObject(i)
             b.getString("file") to Bundle(
                 b.getString("file"), b.getString("sha256"), b.getLong("size"), b.getLong("unpacked"),
-                b.getInt("files"), b.getBoolean("eager"),
+                b.getInt("files"), b.getBoolean("eager"), if (b.has("filter")) b.getString("filter") else null,
             )
         }
     }
@@ -238,6 +240,7 @@ class ContentStore private constructor(private val context: Context) {
     @Synchronized
     private fun install(b: Bundle, progress: (Long) -> Unit) {
         if (isInstalled(b)) return
+        if (b.filter != null && b.filter != OleanFilter.NAME) throw IOException("bundle ${b.file}: unknown filter ${b.filter}")
         val stage = File(staging, b.file)
         stage.deleteRecursively()
         stage.mkdirs()
@@ -247,7 +250,7 @@ class ContentStore private constructor(private val context: Context) {
             val counting = CountingInputStream(DigestInputStream(raw, digest), progress)
             val z = ZstdInputStream(BufferedInputStream(counting, 1 shl 20))
             try {
-                untar(BufferedInputStream(z, 1 shl 20), stage) { files += it }
+                untar(BufferedInputStream(z, 1 shl 20), stage, unfilterOleans = b.filter == OleanFilter.NAME) { files += it }
                 // read the rest of the asset (after the end of the archive) so that the
                 // digest covers all of it; bytes buffered above already went through it
                 val buf = ByteArray(1 shl 16)
@@ -372,9 +375,10 @@ class ContentStore private constructor(private val context: Context) {
 
         /**
          * Minimal tar reader: regular files and directories, ustar/PAX/GNU long names.
-         * [onFile] receives the path of every regular file, relative to [dest].
+         * [onFile] receives the path of every regular file, relative to [dest]. With
+         * [unfilterOleans], .olean files are unfiltered ([OleanFilter]) as they are written.
          */
-        fun untar(input: InputStream, dest: File, onFile: (String) -> Unit = {}) {
+        fun untar(input: InputStream, dest: File, unfilterOleans: Boolean = false, onFile: (String) -> Unit = {}) {
             val header = ByteArray(512)
             val buf = ByteArray(1 shl 20)
             val destPath = dest.canonicalPath + File.separator
@@ -406,7 +410,13 @@ class ContentStore private constructor(private val context: Context) {
                 val out = File(dest, name)
                 if (!out.canonicalPath.startsWith(destPath)) throw IOException("bad tar entry $name")
                 when (type) {
-                    '0', '\u0000', '7' -> {
+                    '0', '\u0000', '7' -> if (unfilterOleans && OleanFilter.isOlean(name)) {
+                        val data = readData(input, size)
+                        OleanFilter.apply(data)
+                        out.parentFile?.mkdirs()
+                        FileOutputStream(out).use { it.write(data) }
+                        onFile(name)
+                    } else {
                         out.parentFile?.mkdirs()
                         FileOutputStream(out).use { fos ->
                             var left = size

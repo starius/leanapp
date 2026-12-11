@@ -279,6 +279,8 @@ class MainActivity : Activity() {
             return response(r.status, r.contentType, r.body ?: ByteArray(0))
         }
         if (path == "/__app/bridge.js") return asset("web/bridge.js", "text/javascript")
+        // the client's JuliaMono is the documentation's copy (scripts/apk-inputs.sh)
+        if (path == "/__app/JuliaMono-Regular.ttf") return asset("docs/fonts/JuliaMono-Regular.ttf", "font/ttf")
         return staticFile(Uri.decode(path))
     }
 

@@ -977,6 +977,12 @@ The result has 237 files, 48 MB (5 MB compressed): the 121 module pages, 8 MB of
 `nix/sources.json`, built offline; Mathlib's prebuilt files), without Nix
 `docgen/build-docs.sh`. Both give the same files.
 
+The client has the same JuliaMono under a hashed name. `scripts/apk-inputs.sh` keeps one
+copy, the documentation's: it checks that the two files are the same and that only the
+client's stylesheet names the client's copy, points that stylesheet at
+`/__app/JuliaMono-Regular.ttf` and drops the copy. `MainActivity` serves that path from
+`docs/fonts/`, as `ConsoleActivity` does for the console.
+
 The app (`DocsActivity`): a link into the online documentation opens a screen of its own, at
 the same path under `https://appassets.androidplatform.net/mathlib4_docs/`, served from the
 assets `docs/`. The level stays as it is behind it, with its Lean, and back returns to it. The
@@ -1151,7 +1157,8 @@ and the saved session brings it back.
 **Header.** Lean only (no imports; always installed; 0.45 s), or Mathlib, with
 `import Mathlib.Tactic` by default (3.2 s, 2 GB), or any import lines. `import Mathlib` is
 allowed, with a note that `exact?` and similar searches over all of Mathlib can need several
-GB of memory (2.1 GB not file-backed on the device, with mimalloc).
+GB of memory (2.1 GB not file-backed on the device, with mimalloc). (Since v0.6.0 the app does
+not have all of Mathlib, and the dialog no longer offers it: see "APK size".)
 
 **Phone UI.** A new page of the app, not part of the lean4game client:
 - the commands and their answers as a list, newest at the bottom, monospaced, tap to copy
@@ -1644,6 +1651,97 @@ What we found on the way:
   client's words.
 - Errors in the games' English, our deliberate differences from it, and typos are listed per
   game for the pull requests upstream.
+
+## APK size (v0.6.0)
+
+The user asked what takes the APK's space and how to cut it, and decided that a large saving
+matters more than the console's being able to import all of Mathlib. test10 was 951 MB:
+Mathlib 572 MB (310 MB of it used by Linear Algebra alone), Lean's core 187 MB, the games'
+own bundles 84 MB, `libleanshared.so` 52 MB, the rest 56 MB. Of the 3.75 GB of unpacked
+libraries, Mathlib's public `.olean` parts are 1.83 GB (about 420 MB in the APK).
+
+### Linear Algebra imports what it uses
+
+Its `Game/Data.lean` imported all of Mathlib (`import Mathlib -- TODO: minimise import`), and
+every level from Vector Space World on imports it. `content/patches/LinearAlgebraGame/
+narrow-imports.patch` replaces that line with `import Mathlib.Tactic` (the tactics, as
+before) and the 116 Mathlib modules that define a constant the game uses: one in the type or
+value of a declaration of the game's own modules, or named in its sources (inventory and
+documentation entries). The list comes from loading the built game and collecting these
+constants' modules (`lake shake` works only for `module` files, and Mathlib's `#min_imports`
+suggests imports only where every module needed is one; the game's are not).
+Linear Algebra's Mathlib goes from 8,713 modules to 3,336, so the bundles that only it used
+shrink from 1,335 MB unpacked (310 MB in the APK) to about 15 MB.
+
+`tools/diff_check.py` compared the Lake build of the game before and after the patch: all 43
+levels, 1,098 checks (reference solutions, with hovers, halves, wrong proofs, `simp`,
+`decide`, `omega`, `rfl`, `trivial`, the inventory probes) give the same results, also as the
+app checks (shared documents). A player's proof that uses a Mathlib theorem the game does not
+use, through `simp`, `exact?` or by name, may now fail where it worked before; the levels'
+inventories name only theorems the game uses.
+
+### The console without all of Mathlib
+
+The console's libraries were all of Mathlib only because Linear Algebra needed it. Now they
+are the parts of Mathlib that the games use: all of `Mathlib.Tactic` and what the games
+import besides. The imports dialog no longer offers "All of Mathlib: import Mathlib" and
+says so under the `Mathlib.Tactic` choice; `import Mathlib` typed as other imports gets
+Lean's error ("object file … does not exist") below the import lines, like any module that
+is not there.
+
+### Filtered `.olean` files
+
+An `.olean` part is a compacted region mapped at the base address in its header; objects
+refer to each other by absolute address, mostly to objects written shortly before.
+`content/olean_filter.py` replaces each 8-byte-aligned word that is an address inside the
+file by its distance back from the word's own offset (a map of the file's address range onto
+itself that is its own inverse, so no flags are needed). zstd then compresses the `.olean`
+parts about 9% smaller (Mathlib's `Order`, `Algebra/Group` and `CategoryTheory/Limits`:
+−9.5%, −9.1%, −9.4%). `make_bundles.py` filters every `.olean`, `.olean.server` and
+`.olean.private` file and marks each bundle `"filter": "olean-ptr"`; `ContentStore` undoes
+it as it extracts (`OleanFilter`, with a test against the Python filter's output), and so
+does `tools/install_emulate.py`. A bundle with a filter the app does not know is not
+installed.
+
+### Smaller things
+
+- JuliaMono was in the APK twice (see "Offline Mathlib documentation"): 1.4 MB.
+
+### Not done
+
+- The four games that import `Mathlib.Tactic` whole (Logic, Number Theory, Geometry, Program
+  Verification), with Linear Algebra: Mathlib that only they use is at most 68 MB of the
+  APK. Narrowing them means choosing the tactics each keeps, and the console would lose
+  `import Mathlib.Tactic`.
+- Stripping the IR bodies of core functions that have native code (at most about 50 MB; the
+  interpreter reads an IR declaration before it looks for native code, and the compiler
+  inlines from IR).
+- Building `libleanshared` for size (`-Os`, LTO, identical code folding; 52 MB now).
+- xz instead of zstd (see the results below).
+
+### Results
+
+- APK: 950.6 → 613.8 MB (−336.8 MB, −35%; the JuliaMono change alone: 949.1 MB). Bundles
+  886 → 551 MB: Mathlib 572 → 254 MB, core 187 → 179 MB, the games' own 84 → 76 MB, the other
+  packages 42 → 41 MB.
+- Unpacked libraries with every game opened: 4.2 → 2.9 GB. What opening Linear Algebra first
+  installs: 593 MB → 2664 MB before, 270 MB → 1325 MB now. The console's libraries beyond the
+  first launch: 2.7 → 1.3 GB.
+- First launch on the test device (16 bundles, 1.48 GB unpacked, from cleared data): 8 s
+  before, 9 s now (twice); peak Java heap 28–32 MB. The largest `.olean` part is 3.7 MB
+  (`Mathlib/Tactic/Widget/StringDiagram.olean`). The first version of `OleanFilter`, with a
+  `ByteBuffer` call and a `floorMod` per word, took 13–14 s; it now reads the words into a
+  `LongArray`, and since `pos - o` lies in (−size, size) a conditional add replaces the
+  division.
+- Every file installed from the bundles is the file of the content tree, byte for byte: all
+  36,264 (19,976 `.olean` parts) with `install_emulate.py`, and the same SHA-256s on the
+  device after `multigame_test.py all-games` installed every bundle.
+- Compression of real bundles, for comparison (tar of the bundle; decoding single-threaded on
+  the build machine): the Mathlib bundle of 7 games, zstd -19 84.6 MB (1.6 s), with the
+  filter 80.6 MB, zstd -22 with the filter 79.8 MB, xz -9e 72.6 MB (5.6 s), xz -9e with the
+  filter 71.1 MB; core 188.5 MB (1.9 s), with the filter 179.8 MB, xz -9e 160.1 MB (12.4 s),
+  xz -9e with the filter 155.9 MB. xz would save about 60 MB more, unpacking 3.5 to 6.5 times
+  slower and with a decoder of its own in the app.
 
 ## Milestones
 

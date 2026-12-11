@@ -5,11 +5,17 @@ that tests (diff_check.py) run against the installed layout rather than the buil
   install_emulate.py --assets ASSETS_CONTENT_DIR --dest DIR [--game owner/repo ...]
 
 Installs the eager bundles and those of the given games (all games without --game): each
-bundle is extracted to a staging directory, its SHA-256 and file count are verified, and its
-files are moved into DEST. Prints one line per game: `owner/repo LEAN_PATH GAME_DIR`.
+bundle is extracted to a staging directory, its SHA-256 and file count are verified, its .olean
+files are unfiltered (content/olean_filter.py; the bundle's "filter"), and its files are moved
+into DEST. Prints one line per game: `owner/repo LEAN_PATH GAME_DIR`.
 """
 import argparse, hashlib, json, shutil, subprocess, sys, tarfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "content"))
+import olean_filter  # noqa: E402
+
+FILTERS = {None, "olean-ptr"}
 
 
 def main():
@@ -30,11 +36,17 @@ def main():
     done = dest / ".bundles"
     done.mkdir(exist_ok=True)
     for b in todo:
-        if (done / b["file"]).exists():
-            continue
+        record = done / b["file"]
+        if record.exists():
+            if record.read_text() == b["sha256"]:
+                continue
+            # another APK's bundle of the same name: its files may differ (use a new DEST)
+            sys.exit(f"{b['file']}: {dest} has another version of it installed")
         data = (assets / b["file"]).read_bytes()
         if hashlib.sha256(data).hexdigest() != b["sha256"]:
             sys.exit(f"{b['file']}: SHA-256 mismatch")
+        if b.get("filter") not in FILTERS:
+            sys.exit(f"{b['file']}: unknown filter {b.get('filter')}")
         stage = dest / ".staging" / b["file"]
         shutil.rmtree(stage, ignore_errors=True)
         stage.mkdir(parents=True)
@@ -47,6 +59,11 @@ def main():
         tar_path.unlink()
         if len(members) != b["files"]:
             sys.exit(f"{b['file']}: {len(members)} files, expected {b['files']}")
+        if b.get("filter") == "olean-ptr":
+            for m in members:
+                if olean_filter.is_olean(m.name):
+                    f = stage / m.name
+                    f.write_bytes(olean_filter.apply(f.read_bytes()))
         for m in members:
             target = dest / m.name
             target.parent.mkdir(parents=True, exist_ok=True)

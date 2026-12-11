@@ -41,9 +41,10 @@ for five, the port was still an open pull request to the game when it was pinned
 defines, the next can use, and each gets Lean's answer: the output of `#eval`, `#check` and
 `#print`, warnings, errors with their goals.
 
-- Imports: Lean alone, Mathlib's tactics (`import Mathlib.Tactic`), all of Mathlib, or other
-  modules of the games' libraries. The first import unpacks the libraries no game opened so
-  far has (up to 2.7 GB). With all of Mathlib, Lean can need several GB of memory.
+- Imports: Lean alone, Mathlib's tactics (`import Mathlib.Tactic`), or other modules of the
+  games' libraries. The app has the parts of Mathlib that its games use, not all of Mathlib, so
+  `import Mathlib` does not work. The first import unpacks the libraries no game opened so far
+  has (up to 1.3 GB).
 - Undo (the last command), Reset (all of them), Stop (a command that takes too long; it goes
   back into the input), history, Lean's Unicode abbreviations (`\to` becomes `→`), and export
   as a `.lean` file. Tap a command or an answer to copy it.

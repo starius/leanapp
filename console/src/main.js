@@ -488,7 +488,6 @@ $('log').addEventListener('click', event => {
 const CHOICES = [
   ['lean', '', 'choiceLean'],
   ['tactic', 'import Mathlib.Tactic', 'choiceTactic'],
-  ['mathlib', 'import Mathlib', 'choiceMathlib'],
   ['other', null, 'choiceOther'],
 ]
 
@@ -502,14 +501,15 @@ function openImports(proposed, applied) {
   const header = proposed ?? state.header
   const current = header.trim()
   let chosen = CHOICES.find(c => c[1] !== null && c[1] === current)
-  if (!chosen) chosen = CHOICES[3]
+  if (!chosen) chosen = CHOICES.find(c => c[0] === 'other')
   const other = el('textarea', 'other')
   other.rows = 3
   other.spellcheck = false
   other.setAttribute('autocapitalize', 'off')
   other.value = chosen[0] === 'other' ? header : 'import Mathlib.Tactic\n'
   const installNote = el('p', 'install-note')
-  const memoryNote = el('p', 'memory-note', t('mathlibNote'))
+  // the app has the parts of Mathlib its games use, not all of it
+  const partialNote = el('p', 'partial-note', t('partialNote'))
   const error = el('p', 'error')
   const value = () => {
     const c = form.querySelector('input[name=imports]:checked').value
@@ -519,7 +519,6 @@ function openImports(proposed, applied) {
     const v = value()
     const imports = /^\s*import\b/m.test(v)
     installNote.textContent = imports && state.missing.size > 0 ? t('installNote', { unpacked: size(state.missing.unpacked) }) : ''
-    memoryNote.hidden = !/^\s*import\s+Mathlib\s*$/m.test(v)
     other.disabled = form.querySelector('input[name=imports]:checked').value !== 'other'
   }
   for (const [key, , label] of CHOICES) {
@@ -532,7 +531,7 @@ function openImports(proposed, applied) {
     r.addEventListener('change', refresh)
     l.append(r, el('span', null, t(label)))
     form.append(l)
-    if (key === 'mathlib') form.append(memoryNote)
+    if (key === 'tactic') form.append(partialNote)
   }
   other.addEventListener('input', refresh)
   form.append(other, installNote)

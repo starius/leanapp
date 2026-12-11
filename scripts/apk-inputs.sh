@@ -64,6 +64,23 @@ rm -rf "$GEN_DIR/assets/docs"
 cp -r "$DOCS_OUT" "$GEN_DIR/assets/docs"
 chmod -R u+w "$GEN_DIR/assets/docs"
 
+say "JuliaMono: one copy, the documentation's"
+# the client's copy is the same file under a hashed name; its stylesheet is the only file that
+# names it, and now loads it from /__app/JuliaMono-Regular.ttf (MainActivity serves the docs' copy)
+DOCS_FONT="$GEN_DIR/assets/docs/fonts/JuliaMono-Regular.ttf"
+mapfile -t fonts < <(find "$GEN_DIR/assets/client" -name 'JuliaMono-Regular*.ttf')
+[ "${#fonts[@]}" -eq 1 ] || { echo "error: ${#fonts[@]} JuliaMono files in the client"; exit 1; }
+cmp -s "${fonts[0]}" "$DOCS_FONT" || { echo "error: the client's JuliaMono differs from $DOCS_FONT"; exit 1; }
+font="$(basename "${fonts[0]}")"
+mapfile -t users < <(grep -rlF "$font" "$GEN_DIR/assets/client")
+[ "${#users[@]}" -eq 1 ] && [[ "${users[0]}" == *.css ]] \
+  || { echo "error: $font is named by ${users[*]:-nothing}, not by one stylesheet"; exit 1; }
+[ "$(grep -oF "url(/assets/$font)" "${users[0]}" | wc -l)" -ge 1 ] \
+  && [ "$(grep -oF "$font" "${users[0]}" | wc -l)" -eq "$(grep -oF "url(/assets/$font)" "${users[0]}" | wc -l)" ] \
+  || { echo "error: ${users[0]} names $font other than as url(/assets/$font)"; exit 1; }
+sed -i "s|url(/assets/$font)|url(/__app/JuliaMono-Regular.ttf)|g" "${users[0]}"
+rm "${fonts[0]}"
+
 say "Credits and license notices"
 for f in credits.json notices.txt; do
   [ -f "$CREDITS_OUT/$f" ] || { echo "error: no $f in $CREDITS_OUT (credits/make_credits.py)"; exit 1; }

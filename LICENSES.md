@@ -23,7 +23,7 @@ Each release is published with two companion files:
 | The Lean console's page | `assets/console` | MIT |
 | @leanprover/unicode-input (vscode-lean4's Unicode abbreviations and their table), bundled into the console's page | `assets/console/console.js` | Apache-2.0 (`assets/console/LICENSE-unicode-input.txt`) |
 | Robo's illustrations by Dušan Pavlić ([hhu-adam/Robo-Images](https://github.com/hhu-adam/Robo-Images)), in the lean4game client and in Robo | `assets/client` (`RoboSurprised.png`, `logo192.png`, `logo512.png`), Robo's game bundle | CC BY 4.0 |
-| Fonts of the lean4game client: JuliaMono, Noto Color Emoji (subset) | `assets/client`; JuliaMono also `assets/docs/fonts` | SIL Open Font License 1.1 |
+| Fonts of the lean4game client: JuliaMono, Noto Color Emoji (subset) | `assets/client`; JuliaMono in `assets/docs/fonts` (the client loads that copy) | SIL Open Font License 1.1 |
 | Font of the lean4game client: Roboto Slab | `assets/client` | Apache-2.0 |
 | Offline Mathlib documentation: doc-gen4's scripts and styles, and the pages it generated from the declarations and docstrings of Lean, Mathlib, Batteries and their dependencies | `assets/docs` | Apache-2.0 |
 | MathJax | `assets/docs/mathjax` | Apache-2.0 |

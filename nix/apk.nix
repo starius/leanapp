@@ -18,7 +18,8 @@ let
     version = lib.removePrefix "versionName=" (lib.head (lib.filter (lib.hasPrefix "versionName=")
       (lib.splitString "\n" (builtins.readFile "${appSrc}/android/version.properties"))));
     src = appSrc;
-    nativeBuildInputs = [ gradle jdk17 python3 zstd unzip ];
+    # numpy: content/olean_filter.py (make_bundles.py, from scripts/apk-inputs.sh)
+    nativeBuildInputs = [ gradle jdk17 (python3.withPackages (ps: [ ps.numpy ])) zstd unzip ];
     mitmCache = gradle.fetchDeps {
       pkg = if inputs == null then finalAttrs.finalPackage else self.passthru.withoutContent;
       data = ./gradle-deps.json;
