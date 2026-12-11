@@ -1620,12 +1620,10 @@ the app.
   Robo and NNG4 their own German); the Natural Number Game's gaps filled: fr 67, it 66, uk 67,
   de 14, pt-BR 11 entries.
 - Chinese: the games' own for NNG4 (its gaps filled, 68 entries), Robo and the Program
-  Verification Game; ours for the other eight, in progress: Reintroduction to Proofs has 891
-  of its 925 texts, and Codex has reviewed five of the eight (Logic, Knights and Knaves,
-  Number Theory, Hilbert Geometry, Set Theory), not yet Linear Algebra, Vector Calculus and
-  Reintroduction to Proofs.
-- Korean: only NNG4's own, its gaps filled (57 entries); ours for the other games not done
-  yet.
+  Verification Game; ours for the other eight. So every game now offers it.
+- Korean: NNG4's own, its gaps filled (57 entries); ours for the other ten, Robo's from the
+  German. Every game now offers it. Our Korean uses the client's names for levels, worlds and
+  tactics (단계, 세계, 전략), where NNG4's own says 레벨, 월드 and 택틱.
 - Robo's original is German: its template's texts are rough English or keys, so ours are
   translated from the German, checked against its English.
 

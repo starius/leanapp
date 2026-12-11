@@ -29,12 +29,14 @@ the app is installed (see device_test.py), with screenshots in shots/texts-*.png
   * the app's French translations: every game offers French; Logic and the Program
     Verification Game as above.
   * Robo's introduction without its section on the browser's site data, in English, German,
-    French, Ukrainian, Italian and Brazilian Portuguese;
+    French, Ukrainian, Italian, Brazilian Portuguese, Chinese and Korean;
   * the app's Italian translations: every game offers Italian; Logic and the Program
     Verification Game as above.
   * the app's Brazilian Portuguese translations: every game offers pt-BR; Logic and the Program
     Verification Game as above.
   * the app's German translations: every game offers German; Logic and the Program
+    Verification Game as above.
+  * the app's Chinese and Korean translations: every game offers them; Logic and the Program
     Verification Game as above.
 
   app_texts_test.py [--before] [SERIAL]
@@ -471,7 +473,9 @@ if not BEFORE:
                                 ("fr", "Règles du jeu", ["navigateur", "données de site"]),
                                 ("uk", "Правила гри", ["браузер"]),
                                 ("it", "Regole del gioco", ["browser"]),
-                                ("pt-BR", "Regras do jogo", ["navegador", "dados de sites"])]:
+                                ("pt-BR", "Regras do jogo", ["navegador", "dados de sites"]),
+                                ("zh", "游戏规则", ["浏览器"]),
+                                ("ko", "게임 규칙", ["브라우저", "사이트 데이터"])]:
         t = goto("/g/hhu-adam/robo", lang, needle)
         check(f"{lang}: Robo's introduction without the browser storage",
               needle in t and not any(w in t for w in words), t[:800])
@@ -531,6 +535,28 @@ if not BEFORE:
     shot("43-de-pvg-info")
     check("de: PVG's Game Info without the settings page", "CSlib" in info and "Einstellungen" not in info,
           info[:600])
+
+    # --- the app's Chinese and Korean translations: every game
+    for lng, ours, logic, credit, browser, pvg, prefs, menu, info_title, n in [
+            ("zh", "Claude 和 Codex 机器翻译，Boris Nagaev 审校", "Lean 逻辑入门", "简体中文翻译", "浏览器",
+             "程序验证入门", "偏好设置", "打开菜单", "游戏信息和致谢", 44),
+            ("ko", "Claude와 Codex의 기계 번역, Boris Nagaev 검토", "Lean으로 배우는 논리 입문", "한국어 번역", "브라우저",
+             "프로그램 검증 입문", "기본 설정", "메뉴 열기", "게임 정보 및 제작자 명단", 46)]:
+        check(f"every game: {lng} among its languages",
+              all(lng in langs for langs in games.values()),
+              str({repo: langs for repo, langs in games.items() if lng not in langs}))
+        t = goto("/g/trequetrum/lean4game-logic", lng, logic)
+        scroll_chat_down()
+        shot(f"{n}-{lng}-logic-page")
+        check(f"{lng}: Logic in its language, credited as ours", ours in t, t[-800:])
+        info = game_info(menu, info_title, credit)
+        check(f"{lng}: Logic's Game Info without the browser storage",
+              credit in info and browser not in info, info[:800])
+        goto("/g/githubavailable/programverificationgame", lng, pvg)
+        info = game_info(menu, info_title, "CSlib")
+        shot(f"{n + 1}-{lng}-pvg-info")
+        check(f"{lng}: PVG's Game Info without the settings page", "CSlib" in info and prefs not in info,
+              info[:600])
 
 js("localStorage.setItem('i18nextLng', 'en'); true")
 print(f"{len(failures)} failed: {failures}" if failures else "all ok")
