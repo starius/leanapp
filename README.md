@@ -64,8 +64,8 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
   at the revisions built. The notices file has the license texts of every part, including
   the prebuilt Android libraries and the NDK's C++ runtime, whose source is not in the
   archive.
-- Progress is kept on the phone. From a game's menu you can download it as a file and
-  upload it again, in the website's format. Where a game's levels differ between the
+- Progress is kept on the phone. From a game's menu you can export it to a file and import
+  it again (Export progress, Import progress), in the website's format. Where a game's levels differ between the
   website and the version in the app, progress may not line up.
 - The app opens where you were: the level, world or game you last had open.
 - The inventory's links to the Mathlib documentation open in the app: it has doc-gen4's pages

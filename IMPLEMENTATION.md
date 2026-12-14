@@ -1847,8 +1847,11 @@ each worker holds a part and an encoder of about 0.4 GB).
 
 ## Progress files when Android ends the app (v0.6.0)
 
-The menu's Download saves a game's progress with Android's save dialog (`ACTION_CREATE_DOCUMENT`),
-and Upload reads one with its open dialog (`ACTION_OPEN_DOCUMENT`, the WebView's file chooser).
+The menu's Export progress saves a game's progress with Android's save dialog
+(`ACTION_CREATE_DOCUMENT`), and Import progress reads one with its open dialog
+(`ACTION_OPEN_DOCUMENT`, the WebView's file chooser). (The website's client calls them Download
+and Upload; `client/zz-progress-export-import.patch` renames them in every language, as nothing
+leaves the phone.)
 While such a dialog is shown, the app is in the background, and a phone that needs the memory
 ends it (Lean's processes are large). Android then starts the app again and hands the dialog's
 result to the new activity. The import was lost: the WebView's file-chooser callback belonged to

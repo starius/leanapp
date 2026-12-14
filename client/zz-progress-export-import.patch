@@ -1,0 +1,490 @@
+diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
+index 8fef143..20b598f 100644
+--- a/client/src/translations/de.ts
++++ b/client/src/translations/de.ts
+@@ -49,10 +49,10 @@ export const de: DeepPartialTranslation<typeof en> = {
+     nextLevel: 'Nächstes Level',
+     gameInfo: 'Spielinfo',
+     gameInfoTitle: 'Spielinfo & Credits',
+-    download: 'Herunterladen',
+-    downloadTitle: 'Spielstand herunterladen',
+-    upload: 'Laden',
+-    uploadTitle: 'Spielstand aus JSON laden',
++    download: 'Spielstand exportieren',
++    downloadTitle: 'Spielstand in eine Datei exportieren',
++    upload: 'Spielstand importieren',
++    uploadTitle: 'Spielstand aus einer Datei importieren',
+     erase: 'Löschen',
+     eraseTitle: 'Spielstand löschen',
+     impressum: 'Impressum',
+@@ -191,7 +191,7 @@ export const de: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Spielstandspeicherung',
+       description:
+-        'Die App speichert deinen Spielstand auf diesem Gerät. Wenn du die App deinstallierst oder ihre Daten löschst, ist er weg: Speichere ihn vorher mit <i>Herunterladen</i> im Menü in einer Datei und lade ihn danach mit <i>Laden</i> wieder.',
++        'Die App speichert deinen Spielstand auf diesem Gerät. Wenn du die App deinstallierst oder ihre Daten löschst, ist er weg: Exportiere ihn vorher mit <i>Spielstand exportieren</i> im Menü in eine Datei und importiere ihn danach mit <i>Spielstand importieren</i> wieder.',
+     },
+     accessibility: {
+       title: 'Barrierefreiheit',
+@@ -216,15 +216,15 @@ export const de: DeepPartialTranslation<typeof en> = {
+     deleteWorld: 'Diese Welt löschen',
+     deleteAll: 'Alles löschen',
+     deleteAllWarning:
+-      '<p>Alles zu löschen löscht sämtliche Beweise und das gesammelte Inventar! Es wird empfohlen, den Spielstand zuerst herunterzuladen.</p><p>(Spielstände anderer Spiele werden nicht gelöscht.)</p>',
+-    downloadAndDeleteAll: 'Herunterladen & alles löschen',
++      '<p>Alles zu löschen löscht sämtliche Beweise und das gesammelte Inventar! Es wird empfohlen, den Spielstand zuerst zu exportieren.</p><p>(Spielstände anderer Spiele werden nicht gelöscht.)</p>',
++    downloadAndDeleteAll: 'Exportieren & alles löschen',
+     cancel: 'Abbrechen',
+-    uploadTitle: 'Spielstand hochladen',
++    uploadTitle: 'Spielstand importieren',
+     uploadDescription:
+-      '<p>Wähle eine JSON-Datei mit einem Spielstand, um diesen zu laden.</p><p><strong>Achtung:</strong> Der aktuelle Spielstand wird dabei überschrieben! Wenn du noch einmal zum aktuellen Spielstand zurückkehren möchtest, solltest du zunächst den <downloadLink>aktuellen Spielstand herunterladen</downloadLink>!</p>',
++      '<p>Wähle eine JSON-Datei mit einem exportierten Spielstand, um diesen zu importieren.</p><p><strong>Achtung:</strong> Der aktuelle Spielstand wird dabei überschrieben! Wenn du noch einmal zum aktuellen Spielstand zurückkehren möchtest, solltest du zunächst den <downloadLink>aktuellen Spielstand exportieren</downloadLink>!</p>',
+     selectFile: 'Spielstand-Datei',
+     invalidFile: 'Dies ist keine gültige Spielstand-Datei: {{error}}',
+-    load: 'Ausgewählte Datei hochladen',
++    load: 'Ausgewählte Datei importieren',
+   },
+   rules: {
+     gameRules: 'Spielregeln',
+diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
+index 7409244..22fe07e 100644
+--- a/client/src/translations/en.ts
++++ b/client/src/translations/en.ts
+@@ -46,10 +46,10 @@ export const en = {
+     nextLevel: 'Next level',
+     gameInfo: 'Game Info',
+     gameInfoTitle: 'Game Info & Credits',
+-    download: 'Download',
+-    downloadTitle: 'Download progress',
+-    upload: 'Upload',
+-    uploadTitle: 'Load progress from JSON',
++    download: 'Export progress',
++    downloadTitle: 'Export progress to a file',
++    upload: 'Import progress',
++    uploadTitle: 'Import progress from a file',
+     erase: 'Erase',
+     eraseTitle: 'Clear progress',
+     impressum: 'Impressum',
+@@ -187,7 +187,7 @@ export const en = {
+     progressSaving: {
+       title: 'Progress saving',
+       description:
+-        'The app keeps your progress on this device. Uninstalling the app or clearing its data deletes it: first save it to a file with <i>Download</i> in the menu, and load it again with <i>Upload</i>.',
++        'The app keeps your progress on this device. Uninstalling the app or clearing its data deletes it: first export it to a file with <i>Export progress</i> in the menu, and import it again with <i>Import progress</i>.',
+     },
+     accessibility: {
+       title: 'Accessibility',
+@@ -212,15 +212,15 @@ export const en = {
+     deleteWorld: 'Delete this World',
+     deleteAll: 'Delete Everything',
+     deleteAllWarning:
+-      "<p>Deleting everything will delete all your proofs and your collected inventory! It's recommended to download your progress first.</p><p>(Saves from other games are not deleted.)</p>",
+-    downloadAndDeleteAll: 'Download & Delete everything',
++      "<p>Deleting everything will delete all your proofs and your collected inventory! It's recommended to export your progress first.</p><p>(Saves from other games are not deleted.)</p>",
++    downloadAndDeleteAll: 'Export & Delete everything',
+     cancel: 'Cancel',
+-    uploadTitle: 'Upload Saved Progress',
++    uploadTitle: 'Import progress',
+     uploadDescription:
+-      '<p>Select a JSON file with the saved game progress to load your progress.</p><p><strong>Warning:</strong> This will delete your current game progress! Consider <downloadLink>downloading your current progress</downloadLink> first!</p>',
++      '<p>Select a JSON file with exported game progress to import it.</p><p><strong>Warning:</strong> This will delete your current game progress! Consider <downloadLink>exporting your current progress</downloadLink> first!</p>',
+     selectFile: 'Progress file',
+     invalidFile: 'This is not a valid progress file: {{error}}',
+-    load: 'Load selected file',
++    load: 'Import selected file',
+   },
+   rules: {
+     gameRules: 'Game Rules',
+diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
+index 7c55f37..aeb0c39 100644
+--- a/client/src/translations/es.ts
++++ b/client/src/translations/es.ts
+@@ -49,10 +49,10 @@ export const es: DeepPartialTranslation<typeof en> = {
+     nextLevel: 'Siguiente nivel',
+     gameInfo: 'Información del juego',
+     gameInfoTitle: 'Información del juego y créditos',
+-    download: 'Descargar',
+-    downloadTitle: 'Descargar progreso',
+-    upload: 'Subir',
+-    uploadTitle: 'Cargar progreso desde JSON',
++    download: 'Exportar progreso',
++    downloadTitle: 'Exportar el progreso a un archivo',
++    upload: 'Importar progreso',
++    uploadTitle: 'Importar el progreso desde un archivo',
+     erase: 'Borrar',
+     eraseTitle: 'Borrar el progreso',
+     impressum: 'Impressum',
+@@ -177,7 +177,7 @@ export const es: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Guardado del progreso',
+       description:
+-        'La aplicación guarda tu progreso en este dispositivo. Si desinstalas la aplicación o borras sus datos, se pierde: guárdalo antes en un archivo con <i>Descargar</i> en el menú y vuelve a cargarlo con <i>Subir</i>.',
++        'La aplicación guarda tu progreso en este dispositivo. Si desinstalas la aplicación o borras sus datos, se pierde: expórtalo antes a un archivo con <i>Exportar progreso</i> en el menú y vuelve a importarlo con <i>Importar progreso</i>.',
+     },
+     accessibility: {
+       title: 'Accesibilidad',
+@@ -202,15 +202,15 @@ export const es: DeepPartialTranslation<typeof en> = {
+     deleteWorld: 'Borrar este mundo',
+     deleteAll: 'Borrar todo',
+     deleteAllWarning:
+-      '<p>¡Borrar todo eliminará todas tus pruebas y tu inventario recopilado! Se recomienda descargar antes tu progreso.</p><p>(El progreso de otros juegos no se eliminará.)</p>',
+-    downloadAndDeleteAll: 'Descargar y borrar todo',
++      '<p>¡Borrar todo eliminará todas tus pruebas y tu inventario recopilado! Se recomienda exportar antes tu progreso.</p><p>(El progreso de otros juegos no se eliminará.)</p>',
++    downloadAndDeleteAll: 'Exportar y borrar todo',
+     cancel: 'Cancelar',
+-    uploadTitle: 'Subir progreso guardado',
++    uploadTitle: 'Importar progreso',
+     uploadDescription:
+-      '<p>Selecciona un archivo JSON con el progreso del juego para cargarlo.</p><p><strong>Advertencia:</strong> Esto borrará tu progreso actual en el juego. ¡Considera antes <downloadLink>descargar tu progreso actual</downloadLink>!</p>',
++      '<p>Selecciona un archivo JSON con el progreso exportado del juego para importarlo.</p><p><strong>Advertencia:</strong> Esto borrará tu progreso actual en el juego. ¡Considera antes <downloadLink>exportar tu progreso actual</downloadLink>!</p>',
+     selectFile: 'Archivo de progreso',
+     invalidFile: 'Este no es un archivo de progreso válido: {{error}}',
+-    load: 'Cargar archivo seleccionado',
++    load: 'Importar archivo seleccionado',
+   },
+   rules: {
+     gameRules: 'Reglas del juego',
+diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
+index 7f49b40..1faf58a 100644
+--- a/client/src/translations/fr.ts
++++ b/client/src/translations/fr.ts
+@@ -49,10 +49,10 @@ export const fr: DeepPartialTranslation<typeof en> = {
+     nextLevel: 'Niveau suivant',
+     gameInfo: 'Infos du jeu',
+     gameInfoTitle: 'Infos du jeu et crédits',
+-    download: 'Télécharger',
+-    downloadTitle: 'Télécharger la progression',
+-    upload: 'Téléverser',
+-    uploadTitle: 'Charger la progression depuis JSON',
++    download: 'Exporter la progression',
++    downloadTitle: 'Exporter la progression dans un fichier',
++    upload: 'Importer la progression',
++    uploadTitle: 'Importer la progression depuis un fichier',
+     erase: 'Effacer',
+     eraseTitle: 'Effacer la progression',
+     impressum: 'Mentions légales',
+@@ -177,7 +177,7 @@ export const fr: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Sauvegarde de la progression',
+       description:
+-        "L'application conserve votre progression sur cet appareil. Désinstaller l'application ou effacer ses données la supprime : enregistrez-la d'abord dans un fichier avec <i>Télécharger</i> dans le menu, puis rechargez-la avec <i>Téléverser</i>.",
++        "L'application conserve votre progression sur cet appareil. Désinstaller l'application ou effacer ses données la supprime : exportez-la d'abord dans un fichier avec <i>Exporter la progression</i> dans le menu, puis importez-la de nouveau avec <i>Importer la progression</i>.",
+     },
+     accessibility: {
+       title: 'Accessibilité',
+@@ -203,15 +203,15 @@ export const fr: DeepPartialTranslation<typeof en> = {
+     deleteWorld: 'Supprimer ce monde',
+     deleteAll: 'Tout supprimer',
+     deleteAllWarning:
+-      "<p>Tout supprimer effacera toutes vos preuves et votre inventaire collecté ! Il est recommandé de télécharger d'abord votre progression.</p><p>(Les sauvegardes d'autres jeux ne sont pas supprimées.)</p>",
+-    downloadAndDeleteAll: 'Télécharger et tout supprimer',
++      "<p>Tout supprimer effacera toutes vos preuves et votre inventaire collecté ! Il est recommandé d'exporter d'abord votre progression.</p><p>(Les sauvegardes d'autres jeux ne sont pas supprimées.)</p>",
++    downloadAndDeleteAll: 'Exporter et tout supprimer',
+     cancel: 'Annuler',
+-    uploadTitle: 'Téléverser la progression sauvegardée',
++    uploadTitle: 'Importer la progression',
+     uploadDescription:
+-      "<p>Sélectionnez un fichier JSON avec la progression du jeu sauvegardée pour charger votre progression.</p><p><strong>Attention :</strong> Cela va supprimer votre progression actuelle du jeu ! Pensez à <downloadLink>télécharger votre progression actuelle</downloadLink> d'abord !</p>",
++      "<p>Sélectionnez un fichier JSON avec la progression du jeu exportée pour l'importer.</p><p><strong>Attention :</strong> Cela va supprimer votre progression actuelle du jeu ! Pensez à <downloadLink>exporter votre progression actuelle</downloadLink> d'abord !</p>",
+     selectFile: 'Fichier de progression',
+     invalidFile: "Ce fichier de progression n'est pas valide : {{error}}",
+-    load: 'Charger le fichier sélectionné',
++    load: 'Importer le fichier sélectionné',
+   },
+   rules: {
+     gameRules: 'Règles du jeu',
+diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
+index a42d43f..5247f36 100644
+--- a/client/src/translations/it.ts
++++ b/client/src/translations/it.ts
+@@ -48,10 +48,10 @@ export const it: DeepPartialTranslation<typeof en> = {
+     nextLevel: 'Livello successivo',
+     gameInfo: 'Info sul gioco',
+     gameInfoTitle: 'Info sul gioco & Riconoscimenti',
+-    download: 'Scarica',
+-    downloadTitle: 'Scarica progresso',
+-    upload: 'Importa',
+-    uploadTitle: 'Importa progresso da file JSON',
++    download: 'Esporta progresso',
++    downloadTitle: 'Esporta il progresso in un file',
++    upload: 'Importa progresso',
++    uploadTitle: 'Importa il progresso da un file',
+     erase: 'Elimina',
+     eraseTitle: 'Elimina progresso',
+     impressum: 'Impressum',
+@@ -176,7 +176,7 @@ export const it: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Salvataggio del progresso',
+       description:
+-        "L'app conserva i tuoi progressi su questo dispositivo. Se disinstalli l'app o ne cancelli i dati, vanno persi: salvali prima in un file con <i>Scarica</i> nel menu e ricaricali con <i>Importa</i>.",
++        "L'app conserva i tuoi progressi su questo dispositivo. Se disinstalli l'app o ne cancelli i dati, vanno persi: esportali prima in un file con <i>Esporta progresso</i> nel menu e importali di nuovo con <i>Importa progresso</i>.",
+     },
+     accessibility: {
+       title: 'Accessibilità',
+@@ -201,15 +201,15 @@ export const it: DeepPartialTranslation<typeof en> = {
+     deleteWorld: 'Elimina questo mondo',
+     deleteAll: 'Elimina tutto',
+     deleteAllWarning:
+-      '<p>Eliminando tutto perderai tutte le tue dimostrazioni e il tuo inventario! Ti consigliamo di scaricare prima il tuo progresso.</p><p>(I dati di salvataggio di altri giochi non verranno eliminati.)</p>',
+-    downloadAndDeleteAll: 'Scarica & Elimina tutto',
++      '<p>Eliminando tutto perderai tutte le tue dimostrazioni e il tuo inventario! Ti consigliamo di esportare prima il tuo progresso.</p><p>(I dati di salvataggio di altri giochi non verranno eliminati.)</p>',
++    downloadAndDeleteAll: 'Esporta & Elimina tutto',
+     cancel: 'Annulla',
+-    uploadTitle: 'Importa progresso salvato',
++    uploadTitle: 'Importa progresso',
+     uploadDescription:
+-      '<p>Seleziona il file JSON con i dati di salvataggio da caricare.</p><p><strong>Attenzione:</strong> Questa operazione eliminerà il tuo progresso corrente! Considera di <downloadLink>scaricare il tuo progresso</downloadLink> prima!</p>',
++      '<p>Seleziona il file JSON con il progresso esportato da importare.</p><p><strong>Attenzione:</strong> Questa operazione eliminerà il tuo progresso corrente! Considera di <downloadLink>esportare il tuo progresso</downloadLink> prima!</p>',
+     selectFile: 'File di progresso',
+     invalidFile: 'Questo non è un file di progresso valido: {{error}}',
+-    load: 'Carica file selezionato',
++    load: 'Importa file selezionato',
+   },
+   rules: {
+     gameRules: 'Regole del gioco',
+diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
+index d3e0d19..d2c3f12 100644
+--- a/client/src/translations/ko.ts
++++ b/client/src/translations/ko.ts
+@@ -46,10 +46,10 @@ export const ko: DeepPartialTranslation<typeof en> = {
+     nextLevel: '다음 단계',
+     gameInfo: '게임 정보',
+     gameInfoTitle: '게임 정보 및 제작자 명단',
+-    download: '내려받기',
+-    downloadTitle: '진도 내려받기',
+-    upload: '업로드',
+-    uploadTitle: 'JSON에서 진도 불러오기',
++    download: '진도 내보내기',
++    downloadTitle: '진도를 파일로 내보내기',
++    upload: '진도 가져오기',
++    uploadTitle: '파일에서 진도 가져오기',
+     erase: '지우기',
+     eraseTitle: '진도 없애기',
+     impressum: '관리자 정보',
+@@ -174,7 +174,7 @@ export const ko: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: '진도 저장',
+       description:
+-        '앱은 진도를 이 기기에 저장합니다. 앱을 삭제하거나 앱 데이터를 지우면 진도가 사라집니다. 먼저 메뉴의 <i>내려받기</i>로 파일에 저장해 두고, <i>업로드</i>로 다시 불러오세요.',
++        '앱은 진도를 이 기기에 저장합니다. 앱을 삭제하거나 앱 데이터를 지우면 진도가 사라집니다. 먼저 메뉴의 <i>진도 내보내기</i>로 파일에 저장해 두고, <i>진도 가져오기</i>로 다시 불러오세요.',
+     },
+     accessibility: {
+       title: '접근성',
+@@ -199,15 +199,15 @@ export const ko: DeepPartialTranslation<typeof en> = {
+     deleteWorld: '이 세계 삭제하기',
+     deleteAll: '모두 삭제하기',
+     deleteAllWarning:
+-      '<p>모두 삭제하면 모든 증명과 인벤토리 안의 수집 항목들이 삭제됩니다! 먼저 진도를 내려받기를 권장합니다.</p><p>(다른 게임에 저장된 정보는 삭제되지 않습니다.)</p>',
+-    downloadAndDeleteAll: '내려받고 모두 삭제하기',
++      '<p>모두 삭제하면 모든 증명과 인벤토리 안의 수집 항목들이 삭제됩니다! 먼저 진도를 내보내 두기를 권장합니다.</p><p>(다른 게임에 저장된 정보는 삭제되지 않습니다.)</p>',
++    downloadAndDeleteAll: '내보내고 모두 삭제하기',
+     cancel: '취소하기',
+-    uploadTitle: '저장된 진도 업로드',
++    uploadTitle: '진도 가져오기',
+     uploadDescription:
+-      '<p>저장된 게임 진도가 있는 JSON 파일을 선택해 진도를 불러오십시오.</p><p><strong>경고:</strong> 이를 실행하면 현재의 게임 진도가 삭제됩니다! <downloadLink>현재의 게임 진도</downloadLink>를 먼저 내려받을지 판단하십시오!</p>',
++      '<p>내보낸 게임 진도가 있는 JSON 파일을 선택해 진도를 가져오십시오.</p><p><strong>경고:</strong> 이를 실행하면 현재의 게임 진도가 삭제됩니다! <downloadLink>현재의 게임 진도</downloadLink>를 먼저 내보낼지 판단하십시오!</p>',
+     selectFile: '진도 파일',
+     invalidFile: '올바른 진도 파일이 아닙니다: {{error}}',
+-    load: '선택한 파일 열기',
++    load: '선택한 파일 가져오기',
+   },
+   rules: {
+     gameRules: '게임 규칙',
+diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
+index 4476a1a..c66e170 100644
+--- a/client/src/translations/pt-BR.ts
++++ b/client/src/translations/pt-BR.ts
+@@ -49,10 +49,10 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+     nextLevel: 'Próximo nível',
+     gameInfo: 'Informações do jogo',
+     gameInfoTitle: 'Informações do jogo e créditos',
+-    download: 'Baixar',
+-    downloadTitle: 'Baixar progresso',
+-    upload: 'Enviar',
+-    uploadTitle: 'Carregar progresso de JSON',
++    download: 'Exportar progresso',
++    downloadTitle: 'Exportar o progresso para um arquivo',
++    upload: 'Importar progresso',
++    uploadTitle: 'Importar o progresso de um arquivo',
+     erase: 'Apagar',
+     eraseTitle: 'Limpar progresso',
+     impressum: 'Impressum',
+@@ -177,7 +177,7 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Salvamento do progresso',
+       description:
+-        'O aplicativo guarda seu progresso neste dispositivo. Desinstalar o aplicativo ou apagar os dados dele apaga o progresso: salve-o antes em um arquivo com <i>Baixar</i> no menu e carregue-o de novo com <i>Enviar</i>.',
++        'O aplicativo guarda seu progresso neste dispositivo. Desinstalar o aplicativo ou apagar os dados dele apaga o progresso: exporte-o antes para um arquivo com <i>Exportar progresso</i> no menu e importe-o de novo com <i>Importar progresso</i>.',
+     },
+     accessibility: {
+       title: 'Acessibilidade',
+@@ -203,15 +203,15 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+     deleteWorld: 'Excluir este mundo',
+     deleteAll: 'Excluir tudo',
+     deleteAllWarning:
+-      '<p>Excluir tudo vai apagar todas as suas provas e seu inventário coletado! Recomendamos baixar seu progresso antes.</p><p>(Os salvamentos de outros jogos não são excluídos.)</p>',
+-    downloadAndDeleteAll: 'Baixar e excluir tudo',
++      '<p>Excluir tudo vai apagar todas as suas provas e seu inventário coletado! Recomendamos exportar seu progresso antes.</p><p>(Os salvamentos de outros jogos não são excluídos.)</p>',
++    downloadAndDeleteAll: 'Exportar e excluir tudo',
+     cancel: 'Cancelar',
+-    uploadTitle: 'Enviar progresso salvo',
++    uploadTitle: 'Importar progresso',
+     uploadDescription:
+-      '<p>Selecione um arquivo JSON com o progresso salvo para carregar seu progresso.</p><p><strong>Atenção:</strong> Isso vai excluir seu progresso atual no jogo! Considere <downloadLink>baixar seu progresso atual</downloadLink> antes!</p>',
++      '<p>Selecione um arquivo JSON com o progresso exportado para importar seu progresso.</p><p><strong>Atenção:</strong> Isso vai excluir seu progresso atual no jogo! Considere <downloadLink>exportar seu progresso atual</downloadLink> antes!</p>',
+     selectFile: 'Arquivo de progresso',
+     invalidFile: 'Este não é um arquivo de progresso válido: {{error}}',
+-    load: 'Carregar arquivo selecionado',
++    load: 'Importar arquivo selecionado',
+   },
+   rules: {
+     gameRules: 'Regras do jogo',
+diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
+index 8d316e0..2f4a06d 100644
+--- a/client/src/translations/ru.ts
++++ b/client/src/translations/ru.ts
+@@ -49,10 +49,10 @@ export const ru: DeepPartialTranslation<typeof en> = {
+     nextLevel: 'Следующий уровень',
+     gameInfo: 'Информация об игре',
+     gameInfoTitle: 'Информация об игре и авторах',
+-    download: 'Скачать',
+-    downloadTitle: 'Скачать прогресс',
+-    upload: 'Загрузить',
+-    uploadTitle: 'Загрузить прогресс из JSON',
++    download: 'Экспорт прогресса',
++    downloadTitle: 'Экспортировать прогресс в файл',
++    upload: 'Импорт прогресса',
++    uploadTitle: 'Импортировать прогресс из файла',
+     erase: 'Стереть',
+     eraseTitle: 'Очистить прогресс',
+     impressum: 'Юридическая информация',
+@@ -177,7 +177,7 @@ export const ru: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Сохранение прогресса',
+       description:
+-        'Приложение хранит ваш прогресс на этом устройстве. Если удалить приложение или очистить его данные, прогресс пропадёт: сначала сохраните его в файл через пункт меню <i>Скачать</i>, а потом загрузите обратно через <i>Загрузить</i>.',
++        'Приложение хранит ваш прогресс на этом устройстве. Если удалить приложение или очистить его данные, прогресс пропадёт: сначала экспортируйте его в файл через пункт меню <i>Экспорт прогресса</i>, а потом импортируйте обратно через <i>Импорт прогресса</i>.',
+     },
+     accessibility: {
+       title: 'Доступность',
+@@ -203,15 +203,15 @@ export const ru: DeepPartialTranslation<typeof en> = {
+     deleteWorld: 'Удалить этот мир',
+     deleteAll: 'Удалить всё',
+     deleteAllWarning:
+-      '<p>Полное удаление сотрёт все ваши доказательства и собранный инвентарь! Рекомендуем сначала скачать файл с вашим прогрессом.</p><p>(Сохранения в других играх затронуты не будут.)</p>',
+-    downloadAndDeleteAll: 'Скачать и удалить всё',
++      '<p>Полное удаление сотрёт все ваши доказательства и собранный инвентарь! Рекомендуем сначала экспортировать ваш прогресс в файл.</p><p>(Сохранения в других играх затронуты не будут.)</p>',
++    downloadAndDeleteAll: 'Экспортировать и удалить всё',
+     cancel: 'Отмена',
+-    uploadTitle: 'Загрузить сохранённый прогресс',
++    uploadTitle: 'Импорт прогресса',
+     uploadDescription:
+-      '<p>Выберите файл JSON с сохранённым игровым прогрессом для его загрузки.</p><p><strong>Внимание:</strong> ваш текущий игровой прогресс будет удалён! Рекомендуем сначала <downloadLink>скачать файл с текущим прогрессом</downloadLink>!</p>',
++      '<p>Выберите файл JSON с экспортированным игровым прогрессом, чтобы импортировать его.</p><p><strong>Внимание:</strong> ваш текущий игровой прогресс будет удалён! Рекомендуем сначала <downloadLink>экспортировать текущий прогресс в файл</downloadLink>!</p>',
+     selectFile: 'Файл прогресса',
+     invalidFile: 'Это недопустимый файл прогресса: {{error}}',
+-    load: 'Загрузить выбранный файл',
++    load: 'Импортировать выбранный файл',
+   },
+   rules: {
+     gameRules: 'Правила игры',
+diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
+index 760b01b..e8bb066 100644
+--- a/client/src/translations/uk.ts
++++ b/client/src/translations/uk.ts
+@@ -49,10 +49,10 @@ export const uk: DeepPartialTranslation<typeof en> = {
+     nextLevel: 'Наступний рівень',
+     gameInfo: 'Інформація про гру',
+     gameInfoTitle: 'Інформація про гру та авторів',
+-    download: 'Скачати',
+-    downloadTitle: 'Скачати прогрес',
+-    upload: 'Завантажити',
+-    uploadTitle: 'Завантажити прогрес із JSON',
++    download: 'Експорт прогресу',
++    downloadTitle: 'Експортувати прогрес у файл',
++    upload: 'Імпорт прогресу',
++    uploadTitle: 'Імпортувати прогрес із файлу',
+     erase: 'Стерти',
+     eraseTitle: 'Очистити прогрес',
+     impressum: 'Імпресум',
+@@ -177,7 +177,7 @@ export const uk: DeepPartialTranslation<typeof en> = {
+     progressSaving: {
+       title: 'Збереження прогресу',
+       description:
+-        'Застосунок зберігає ваш прогрес на цьому пристрої. Якщо видалити застосунок або очистити його дані, прогрес зникне: спершу збережіть його у файл через пункт меню <i>Скачати</i>, а потім завантажте назад через <i>Завантажити</i>.',
++        'Застосунок зберігає ваш прогрес на цьому пристрої. Якщо видалити застосунок або очистити його дані, прогрес зникне: спершу експортуйте його у файл через пункт меню <i>Експорт прогресу</i>, а потім імпортуйте назад через <i>Імпорт прогресу</i>.',
+     },
+     accessibility: {
+       title: 'Доступність',
+@@ -202,15 +202,15 @@ export const uk: DeepPartialTranslation<typeof en> = {
+     deleteWorld: 'Видалити цей світ',
+     deleteAll: 'Видалити все',
+     deleteAllWarning:
+-      '<p>Видалення всього видалить усі ваші докази та зібраний інвентар! Рекомендується спочатку скачати прогрес.</p><p>(Збереження з інших ігор не видаляються.)</p>',
+-    downloadAndDeleteAll: 'Скачати та видалити все',
++      '<p>Видалення всього видалить усі ваші докази та зібраний інвентар! Рекомендується спочатку експортувати прогрес.</p><p>(Збереження з інших ігор не видаляються.)</p>',
++    downloadAndDeleteAll: 'Експортувати та видалити все',
+     cancel: 'Скасувати',
+-    uploadTitle: 'Завантажити збережений прогрес',
++    uploadTitle: 'Імпорт прогресу',
+     uploadDescription:
+-      '<p>Виберіть файл JSON із збереженим прогресом гри, щоб завантажити ваш прогрес.</p><p><strong>Увага:</strong> Це видалить ваш поточний прогрес у грі! Спершу <downloadLink>скачайте свій поточний прогрес</downloadLink>!</p>',
++      '<p>Виберіть файл JSON з експортованим прогресом гри, щоб імпортувати ваш прогрес.</p><p><strong>Увага:</strong> Це видалить ваш поточний прогрес у грі! Спершу <downloadLink>експортуйте свій поточний прогрес</downloadLink>!</p>',
+     selectFile: 'Файл прогресу',
+     invalidFile: 'Це недійсний файл прогресу: {{error}}',
+-    load: 'Завантажити вибраний файл',
++    load: 'Імпортувати вибраний файл',
+   },
+   rules: {
+     gameRules: 'Правила гри',
+diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
+index 0084c06..e89537c 100644
+--- a/client/src/translations/zh.ts
++++ b/client/src/translations/zh.ts
+@@ -46,10 +46,10 @@ export const zh: DeepPartialTranslation<typeof en> = {
+     nextLevel: '下一关',
+     gameInfo: '游戏信息',
+     gameInfoTitle: '游戏信息和致谢',
+-    download: '下载',
+-    downloadTitle: '下载进度',
+-    upload: '上传',
+-    uploadTitle: '从 JSON 加载进度',
++    download: '导出进度',
++    downloadTitle: '将进度导出到文件',
++    upload: '导入进度',
++    uploadTitle: '从文件导入进度',
+     erase: '删除',
+     eraseTitle: '清除进度',
+     impressum: '版权声明',
+@@ -173,7 +173,7 @@ export const zh: DeepPartialTranslation<typeof en> = {
+   gameInfo: {
+     progressSaving: {
+       title: '进度保存',
+-      description: '应用将你的进度保存在本设备上。卸载应用或清除其数据会删除进度：请先通过菜单中的<i>下载</i>将进度保存为文件，之后可通过<i>上传</i>重新载入。',
++      description: '应用将你的进度保存在本设备上。卸载应用或清除其数据会删除进度：请先通过菜单中的<i>导出进度</i>将进度导出为文件，之后可通过<i>导入进度</i>重新导入。',
+     },
+     accessibility: {
+       title: '无障碍',
+@@ -197,15 +197,15 @@ export const zh: DeepPartialTranslation<typeof en> = {
+     deleteWorld: '删除此世界',
+     deleteAll: '全部删除',
+     deleteAllWarning:
+-      '<p>全部删除将删除您的所有证明和收集的定理与策略！建议先下载您的进度。</p><p>（不会影响其他游戏的保存数据。）</p>',
+-    downloadAndDeleteAll: '下载并全部删除',
++      '<p>全部删除将删除您的所有证明和收集的定理与策略！建议先导出您的进度。</p><p>（不会影响其他游戏的保存数据。）</p>',
++    downloadAndDeleteAll: '导出并全部删除',
+     cancel: '取消',
+-    uploadTitle: '上传保存的进度',
++    uploadTitle: '导入进度',
+     uploadDescription:
+-      '<p>选择一个包含已保存游戏进度的 JSON 文件来加载您的进度。</p><p><strong>警告：</strong>这将删除您当前的游戏进度！请考虑先<downloadLink>下载您当前的进度</downloadLink>！</p>',
++      '<p>选择一个包含已导出游戏进度的 JSON 文件来导入您的进度。</p><p><strong>警告：</strong>这将删除您当前的游戏进度！请考虑先<downloadLink>导出您当前的进度</downloadLink>！</p>',
+     selectFile: '进度文件',
+     invalidFile: '这不是有效的进度文件：{{error}}',
+-    load: '加载所选文件',
++    load: '导入所选文件',
+   },
+   rules: {
+     gameRules: '游戏规则',

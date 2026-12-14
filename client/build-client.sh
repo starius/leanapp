@@ -41,6 +41,9 @@
 # web); a game's cover whole, in its own proportions, and its short description whole.
 # import-after-restart.patch: when Android ended the app while its file picker was shown, the
 # restarted app hands the picked file to the game's import popup (MainActivity.offerPickedFile).
+# zz-progress-export-import.patch: the menu's Download and Upload are "Export progress" and
+# "Import progress" (and so in every text that names them, in all languages): nothing leaves
+# the phone or comes from the web.
 # The patches apply in the order of their names.
 set -euo pipefail
 

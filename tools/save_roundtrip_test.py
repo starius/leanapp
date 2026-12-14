@@ -3,9 +3,9 @@
 
 Expects the app installed with progress in the game (e.g. after ui_test.py completed NNG
 level 1).   save_roundtrip_test.py [OWNER/REPO] [kill]   (default leanprover-community/nng4)
-  1. menu "Download" -> system save dialog -> Save (file lands in the picker's folder)
+  1. menu "Export progress" -> system save dialog -> Save (file lands in the picker's folder)
   2. the game's progress is wiped in localStorage (other games' progress stays)
-  3. menu "Upload" -> file input -> system open dialog -> pick the file -> "Load selected file"
+  3. menu "Import progress" -> file input -> system open dialog -> pick the file -> "Import selected file"
   4. the progress of all games must equal the one before the export
 With `kill`, the app is ended (`am kill`, as Android's low-memory killer does) while each
 dialog is shown: the export must still be saved, and the restarted app's import popup opens
@@ -94,7 +94,7 @@ assert before and GAME.split("/")[1] in before.lower(), "no progress in the game
 def export_dialog(dt):
     print("menu:", dt.eval("(() => { const b = document.querySelector('[title=\"Open menu\"]'); b && b.click(); return !!b })()"))
     time.sleep(1)
-    print("download:", dt.eval(CLICK + "('Download')"))
+    print("export:", dt.eval(CLICK + "('Export progress')"))
     time.sleep(3)
 
 
@@ -127,7 +127,7 @@ if SLOW:
 # 1. export
 print("menu:", dt.eval("(() => { const b = document.querySelector('[title=\"Open menu\"]'); b && b.click(); return !!b })()"))
 time.sleep(1)
-print("download:", dt.eval(CLICK + "('Download')"))
+print("download:", dt.eval(CLICK + "('Export progress')"))
 time.sleep(3)
 shot("10-save-dialog")
 if KILL:
@@ -148,7 +148,7 @@ print("progress after wipe:", dt.eval("localStorage.getItem('game_progress')"))
 # 3. import
 dt.eval("(() => { const b = document.querySelector('[title=\"Open menu\"]'); b && b.click(); return !!b })()")
 time.sleep(1)
-print("upload:", dt.eval(CLICK + "('Upload')"))
+print("upload:", dt.eval(CLICK + "('Import progress')"))
 time.sleep(2)
 print("file input:", dt.eval("(() => { const i = document.querySelector('input[type=file]'); if (!i) return 'none'; i.click(); return 'clicked' })()"))
 time.sleep(3)
@@ -162,12 +162,12 @@ dt = DevTools(S)
 if KILL:
     shot("11b-popup-after-restart")
     state = dt.eval("""(() => { const i = document.querySelector('input[type=file]');
-      const b = [...document.querySelectorAll('button')].find(e => e.innerText.trim() === 'Load selected file');
+      const b = [...document.querySelectorAll('button')].find(e => e.innerText.trim() === 'Import selected file');
       return {files: i ? [...i.files].map(f => f.name) : null, load: b ? !b.disabled : null} })()""")
     print("restarted app's import popup:", state)
     if not (state["files"] == [picked.get("text")] and state["load"]):
         sys.exit("the restarted app did not offer the picked file")
-print("load:", dt.eval(CLICK + "('Load selected file')"))
+print("load:", dt.eval(CLICK + "('Import selected file')"))
 time.sleep(2)
 shot("12-after-import")
 after = dt.eval("localStorage.getItem('game_progress')")
