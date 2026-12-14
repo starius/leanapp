@@ -8,7 +8,7 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.5.0. The app has the games and a Lean console. Offline books and importing Lean
+Version 0.6.0. The app has the games and a Lean console. Offline books and importing Lean
 projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
@@ -16,7 +16,7 @@ projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 Eleven games, 879 levels. The app lists them in three groups, easiest first
 ([why](IMPLEMENTATION.md#the-order-of-the-games-v044)):
 
-| Group | Game | Levels | Languages |
+| Group | Game | Levels | Translated by the game |
 |---|---|---|---|
 | Start here | [Natural Number Game](https://github.com/leanprover-community/NNG4) | 79 | de, en, fr, it, ko, pt-BR, ru, uk, zh |
 |  | [A Lean Intro to Logic](https://github.com/Trequetrum/lean4game-logic) | 88 | en |
@@ -29,6 +29,11 @@ Eleven games, 879 levels. The app lists them in three groups, easiest first
 |  | [Linear Algebra Game](https://github.com/ZRTMRH/LinearAlgebraGame) | 43 | en |
 |  | [Introduction to Program Verification](https://github.com/GitHubAvailable/ProgramVerificationGame) | 48 | en, zh |
 |  | [Vector Calculus in Lean](https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game) | 96 | en |
+
+Every game is in ten languages: de, en, es, fr, it, ko, pt-BR, ru, uk and zh. Where a game
+had no translation into a language, or only part of one, the app adds its own: machine
+translation by Claude and Codex, reviewed by Boris Nagaev. A game's Info page names the
+translators of each of its languages. The app's own texts are in the same ten languages.
 
 These are all the lean4game games we found that run on Lean v4.36 and whose levels can all
 be completed. For seven of them the app has the lean4game maintainers' ports to Lean v4.36;
@@ -64,10 +69,10 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
   at the revisions built. The notices file has the license texts of every part, including
   the prebuilt Android libraries and the NDK's C++ runtime, whose source is not in the
   archive.
-- Progress is kept on the phone. From the menu you can export the progress of the games you choose
-  to one file and import it again (Export progress, Import progress), here or on another phone;
-  each game's progress is in the website's format, and a game's file from the website can be
-  imported too. Where a game's levels differ between the website and the version in the app,
+- Progress is kept on the phone. From the menu you can export the progress of the games you
+  choose to one file and import it again (Export progress, Import progress), here or on
+  another phone; each game's progress is in the website's format, and a game's file from the
+  website can be imported too. Where a game's levels differ between the website and the version in the app,
   progress may not line up.
 - The app opens where you were: the level, world or game you last had open.
 - The inventory's links to the Mathlib documentation open in the app: it has doc-gen4's pages
