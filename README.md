@@ -41,10 +41,10 @@ for five, the port was still an open pull request to the game when it was pinned
 defines, the next can use, and each gets Lean's answer: the output of `#eval`, `#check` and
 `#print`, warnings, errors with their goals.
 
-- Imports: Lean alone, Mathlib's tactics (`import Mathlib.Tactic`), or other modules of the
-  games' libraries. The app has the parts of Mathlib that its games use, not all of Mathlib, so
-  `import Mathlib` does not work. The first import unpacks the libraries no game opened so far
-  has (up to 1.3 GB).
+- Imports: Lean alone, common parts of Mathlib (its main tactics, the real numbers, finite
+  sums), or other modules of the games' libraries. The app has the parts of Mathlib that its
+  games use, not all of Mathlib, so neither `import Mathlib` nor `import Mathlib.Tactic` works.
+  The first import unpacks the libraries no game opened so far has (up to 1.3 GB).
 - Undo (the last command), Reset (all of them), Stop (a command that takes too long; it goes
   back into the input), history, Lean's Unicode abbreviations (`\to` becomes `→`), and export
   as a `.lean` file. Tap a command or an answer to copy it.
@@ -54,10 +54,10 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
 ## Using the app
 
 - Requires Android 10 or newer on a 64-bit ARM device (arm64-v8a).
-- Storage: the APK is about 950 MB. The first launch unpacks Lean, the libraries every game
-  uses and each game's own levels and modules (about 1.5 GB). The first time you open a
-  game, the other libraries it needs are unpacked. With every game opened, the app takes
-  about 5.2 GB.
+- Storage: the APK is about 490 MB. The first launch unpacks Lean, the libraries every game
+  uses and each game's own levels and modules (about 1.5 GB, in 10 to 20 seconds). The first
+  time you open a game, the other libraries it needs are unpacked. With every game opened,
+  the app takes about 3 GB.
 - Each release has three files: the APK, `lean-offline-VERSION-source.tar.xz` and
   `lean-offline-VERSION-notices.txt`. The source archive has the app, Lean and the libraries
   linked into it, the client with its npm packages, and every game with its Lake packages,

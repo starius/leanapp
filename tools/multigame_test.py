@@ -17,7 +17,11 @@
                                  that bundle back: the next start finishes recovery
   multigame_test.py recreate     the activity is destroyed and recreated (process alive) during
                                  the first-launch install and during Robo's install
-  (these three need a test build: pauses come from files/test-hooks.json)
+  multigame_test.py fail-retry APK  clear data; the first-launch install fails in the first
+                                 eager bundle of APK (the installed one) while others are
+                                 extracted: nothing staged or half-promoted is left; Retry, in the
+                                 same process, installs everything
+  (these four need a test build: pauses and failures come from files/test-hooks.json)
   multigame_test.py upgrade-interrupted OLD.apk NEW.apk
                                  fresh OLD, killed while Robo's files are moved into place, then
                                  upgraded to NEW whose bundles differ: recovery, every record a
@@ -495,6 +499,51 @@ def t_rollback_kill():
     r = dt.eval(f"__t.check('{iid}', '{ROBO}', 'Logo', 1, {json.dumps(robo_reference(*ROBO_L1))})")
     expect(r["completed"], "Robo works")
     consistent("after Robo")
+
+
+def t_fail_retry(apk):
+    with zipfile.ZipFile(apk) as z:
+        index = json.loads(z.read("assets/content/index.json"))
+    eager = [b["file"] for b in index["bundles"] if b["eager"]]
+    adb(S, "shell", "am", "force-stop", PKG)
+    adb(S, "shell", "pm", "clear", PKG)
+    set_hooks({"failExtract": eager[0]})
+    start_activity()
+    t0 = time.time()
+    while "preparing the content failed" not in (log := adb(S, "logcat", "-d", "-s", "LeanContent:*")):
+        time.sleep(0.5)
+        if time.time() - t0 > 300:
+            sys.exit("the install did not fail")
+    pid = adb(S, "shell", "pidof", PKG).strip()
+    staged = re.search(r"install failed; recovering \(staged: (\d+)\)", log)
+    print("failed in", eager[0], "; staged when it failed:", staged and staged.group(1))
+    expect(staged is not None and int(staged.group(1)) > 0, "other bundles were staged when the install failed")
+    names = sh(f"ls {LIB}/.bundles 2>/dev/null").split()
+    expect(not sh(f"ls -A {LIB}/.staging 2>/dev/null").strip(), "nothing left in the staging directory")
+    expect(not any(n.endswith((".journal", ".tmp")) for n in names), "no journal left")
+    consistent("after the failed install")
+    set_hooks(None)
+    adb(S, "logcat", "-c")
+    for _ in range(30):
+        b = [n for n in ui_nodes() if n.get("text", "").upper() == "RETRY"]
+        if b:
+            x1, y1, x2, y2 = map(int, re.findall(r"\d+", b[0].get("bounds")))
+            adb(S, "shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+            print("tapped Retry")
+            break
+        time.sleep(1)
+    else:
+        expect(False, "Retry shown")
+    dt = wait_up()
+    expect(adb(S, "shell", "pidof", PKG).strip() == pid, "the retry ran in the same process")
+    names = set(sh(f"ls {LIB}/.bundles").split())
+    expect(all(f + ".json" in names for f in eager), f"every eager bundle installed ({len(eager)})")
+    expect(sum("test hook: failExtract" in l for l in adb(S, "logcat", "-d", "-s", "LeanContent:*").splitlines()) == 0,
+           "the hook failed only the first attempt")
+    consistent("after Retry")
+    st, iid = start(dt, NNG)
+    r = dt.eval(f"__t.check('{iid}', '{NNG}', 'Tutorial', 1, ['rfl'])")
+    expect(r["completed"], "NNG works")
 
 
 def recreate():
@@ -1112,6 +1161,17 @@ def t_storage():
             adb(S, "shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
             print("tapped Retry")
             break
+        time.sleep(1)
+    # until Robo's install has finished and the page has started its game (xz: several seconds)
+    t0 = time.time()
+    while True:
+        log = adb(S, "logcat", "-d", "-s", "LeanContent:*")
+        last = log.rsplit(f"bundles for {ROBO}", 1)
+        n = re.findall(r"installing (\d+) $", last[0])
+        if len(last) == 2 and n and last[1].count(" installed ") >= int(n[-1]):
+            break
+        if time.time() - t0 > 300:
+            sys.exit("Robo's install did not finish")
         time.sleep(1)
     time.sleep(5)
     dt = api(DevTools(S))
@@ -1797,7 +1857,7 @@ def t_resume():
 if __name__ == "__main__":
     {"fresh": t_fresh, "robo": t_robo, "switch": t_switch, "concurrent": t_concurrent,
      "interrupt": t_interrupt, "storage": t_storage, "record-kill": t_record_kill,
-     "rollback-kill": t_rollback_kill, "recreate": t_recreate,
+     "rollback-kill": t_rollback_kill, "recreate": t_recreate, "fail-retry": t_fail_retry,
      "upgrade-interrupted": t_upgrade_interrupted, "all-games": t_all_games,
      "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map, "catalog": t_catalog,
      "goal-tabs": t_goal_tabs, "errors": t_errors, "lost-retry": t_lost_retry,

@@ -485,9 +485,16 @@ $('log').addEventListener('click', event => {
 
 // ---- imports ----
 
+// The app has no Mathlib.Tactic (its games import what they use): common parts of Mathlib instead
+const MATHLIB = [
+  'Mathlib.Tactic.Common', 'Mathlib.Tactic.Linarith', 'Mathlib.Tactic.NormNum', 'Mathlib.Tactic.Positivity',
+  'Mathlib.Tactic.Ring', 'Mathlib.Tactic.FieldSimp', 'Mathlib.Tactic.IntervalCases', 'Mathlib.Tactic.GCongr',
+  'Mathlib.Data.Real.Basic', 'Mathlib.Data.Nat.Factorial.Basic', 'Mathlib.Algebra.BigOperators.Group.Finset.Basic',
+].map(m => `import ${m}`).join('\n')
+
 const CHOICES = [
   ['lean', '', 'choiceLean'],
-  ['tactic', 'import Mathlib.Tactic', 'choiceTactic'],
+  ['tactic', MATHLIB, 'choiceTactic'],
   ['other', null, 'choiceOther'],
 ]
 
@@ -506,7 +513,7 @@ function openImports(proposed, applied) {
   other.rows = 3
   other.spellcheck = false
   other.setAttribute('autocapitalize', 'off')
-  other.value = chosen[0] === 'other' ? header : 'import Mathlib.Tactic\n'
+  other.value = chosen[0] === 'other' ? header : MATHLIB + '\n'
   const installNote = el('p', 'install-note')
   // the app has the parts of Mathlib its games use, not all of it
   const partialNote = el('p', 'partial-note', t('partialNote'))

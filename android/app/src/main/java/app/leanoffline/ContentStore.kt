@@ -3,7 +3,6 @@ package app.leanoffline
 import android.content.Context
 import android.os.StatFs
 import android.util.Log
-import com.github.luben.zstd.ZstdInputStream
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedInputStream
@@ -11,10 +10,18 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
+import java.io.InterruptedIOException
 import java.security.DigestInputStream
 import java.security.MessageDigest
+import java.util.concurrent.Callable
 import java.util.concurrent.CompletableFuture
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import org.tukaani.xz.BasicArrayCache
+import org.tukaani.xz.XZInputStream
 
 /** A game bundled with the app, from `assets/content/index.json`. */
 data class GameEntry(
@@ -41,7 +48,7 @@ class NotEnoughStorage(val needed: Long, val available: Long) :
     IOException("Not enough storage: ${needed / 1_000_000} MB needed, ${available / 1_000_000} MB free")
 
 /**
- * The Lean libraries and games ship as zstd-compressed tar bundles in the APK assets. Lean
+ * The Lean libraries and games ship as xz-compressed tar bundles in the APK assets. Lean
  * memory-maps its `.olean` files, so they are extracted into app-private storage, under
  * `files/lib/` with the layout of the build tree: one directory per package revision
  * (`lean/<version>/<pkg@rev>/`) and per game (`games/<owner>/<repo>/`).
@@ -55,8 +62,11 @@ class NotEnoughStorage(val needed: Long, val available: Long) :
  * Installing a bundle: extract into `.staging/<bundle>/`, verify the asset's SHA-256 and the
  * file count, write the journal `.bundles/<bundle>.journal` (the destination paths), move
  * every file into place, write the record `.bundles/<bundle>.json`, delete the journal.
- * [recover] runs before anything else uses the files: it removes the files of interrupted
- * installs (journals) and of bundles that are no longer in the index or changed.
+ * Several bundles are extracted at a time ([extractors]); the steps from the journal on run
+ * for one bundle at a time, in the order of the list.
+ * [recover] runs before anything else uses the files, and again after a failed install: it
+ * removes the staged files, the files of interrupted installs (journals) and of bundles that
+ * are no longer in the index or changed.
  */
 class ContentStore private constructor(private val context: Context) {
     val root = File(context.filesDir, "lib")
@@ -68,6 +78,8 @@ class ContentStore private constructor(private val context: Context) {
         val eager: Boolean,
         /** how its .olean files were filtered ([OleanFilter.NAME]), or null */
         val filter: String?,
+        /** its compression: [XZ] */
+        val compression: String,
     )
 
     private val index: JSONObject by lazy {
@@ -81,6 +93,7 @@ class ContentStore private constructor(private val context: Context) {
             b.getString("file") to Bundle(
                 b.getString("file"), b.getString("sha256"), b.getLong("size"), b.getLong("unpacked"),
                 b.getInt("files"), b.getBoolean("eager"), if (b.has("filter")) b.getString("filter") else null,
+                b.optString("compression"),
             )
         }
     }
@@ -123,6 +136,8 @@ class ContentStore private constructor(private val context: Context) {
     private val installs = HashMap<String, CompletableFuture<Unit>>()
     private var prepared: CompletableFuture<Unit>? = null
     private var recovered = false
+    /** test builds: the `failExtract` hook fails its bundle's first extraction in a process */
+    private val failedExtract = AtomicBoolean(false)
     /** receives (done, total) compressed bytes of the first-launch install; set by the activity */
     @Volatile var progressListener: ((Long, Long) -> Unit)? = null
 
@@ -220,27 +235,68 @@ class ContentStore private constructor(private val context: Context) {
         return empty
     }
 
-    /** Installs [list]. [progress] receives (done, total) in compressed bytes. */
+    /**
+     * Installs [list]. [progress] receives (done, total) in compressed bytes. The bundles are
+     * extracted by [extractors] threads and promoted in the order of [list] as they are ready.
+     */
     private fun installAll(list: List<Bundle>, progress: (Long, Long) -> Unit) {
-        if (list.isEmpty()) return
+        val todo = list.filter { !isInstalled(it) }
+        if (todo.isEmpty()) return
         root.mkdirs()
-        val needed = list.sumOf { it.unpacked }
+        val needed = todo.sumOf { it.unpacked }
         val available = StatFs(root.path).availableBytes
         if (available < needed + MARGIN) throw NotEnoughStorage(needed + MARGIN, available)
-        val total = list.sumOf { it.size }
+        for (b in todo) {
+            if (b.filter != null && b.filter != OleanFilter.NAME) throw IOException("bundle ${b.file}: unknown filter ${b.filter}")
+            if (b.compression != XZ) throw IOException("bundle ${b.file}: unknown compression ${b.compression}")
+        }
+        val total = todo.sumOf { it.size }
+        // the extractions report from their threads; one at a time, so that done only grows
         var done = 0L
-        for (b in list) {
-            val start = done
-            install(b) { n -> progress(start + n, total) }
-            done += b.size
-            progress(done, total)
+        val add = { n: Long -> synchronized(todo) { done += n; progress(done, total) } }
+        val threads = extractors(todo.size)
+        Log.i(TAG, "installing ${todo.size} bundles, $threads at a time")
+        val pool = Executors.newFixedThreadPool(threads) { Thread(it, "content-extract") }
+        try {
+            val extracted = todo.map { b ->
+                pool.submit(Callable {
+                    var last = 0L
+                    extract(b) { n -> add(n - last); last = n }.also { add(b.size - last) }
+                })
+            }
+            for (f in extracted) {
+                val x = try { f.get() } catch (e: ExecutionException) { throw e.cause ?: e }
+                promote(x)
+            }
+        } catch (e: Throwable) {
+            // the other bundles may be staged, whole or in part, and a promotion may be half
+            // done: once the extractions have stopped, recover as a new process would, so that
+            // a retry in this process finds the space and starts clean
+            stop(pool)
+            Log.w(TAG, "install failed; recovering (staged: ${staging.list()?.size ?: 0})")
+            try {
+                recovered = false
+                recover()
+            } catch (r: Throwable) {
+                e.addSuppressed(r)
+            }
+            throw e
+        } finally {
+            // no extraction may still write into the staging directory when this returns: the
+            // next install of the same bundle starts by deleting it
+            stop(pool)
         }
     }
 
-    @Synchronized
-    private fun install(b: Bundle, progress: (Long) -> Unit) {
-        if (isInstalled(b)) return
-        if (b.filter != null && b.filter != OleanFilter.NAME) throw IOException("bundle ${b.file}: unknown filter ${b.filter}")
+    private fun stop(pool: ExecutorService) {
+        pool.shutdownNow()
+        while (!pool.awaitTermination(1, TimeUnit.MINUTES)) Log.w(TAG, "waiting for the extractions to stop")
+    }
+
+    private class Extracted(val b: Bundle, val stage: File, val files: List<String>)
+
+    /** Extracts [b] into its staging directory and checks it; [progress] gets compressed bytes read. */
+    private fun extract(b: Bundle, progress: (Long) -> Unit): Extracted {
         val stage = File(staging, b.file)
         stage.deleteRecursively()
         stage.mkdirs()
@@ -248,34 +304,53 @@ class ContentStore private constructor(private val context: Context) {
         val files = mutableListOf<String>()
         context.assets.open("content/${b.file}").use { raw ->
             val counting = CountingInputStream(DigestInputStream(raw, digest), progress)
-            val z = ZstdInputStream(BufferedInputStream(counting, 1 shl 20))
+            val z = XZInputStream(BufferedInputStream(counting, 1 shl 20), XZ_MEMORY_KIB, BasicArrayCache.getInstance())
             try {
                 untar(BufferedInputStream(z, 1 shl 20), stage, unfilterOleans = b.filter == OleanFilter.NAME) { files += it }
-                // read the rest of the asset (after the end of the archive) so that the
-                // digest covers all of it; bytes buffered above already went through it
+                // decode the rest (the archive's padding), so that xz checks the stream's
+                // integrity, and read the rest of the asset, so that the digest covers all of it
                 val buf = ByteArray(1 shl 16)
+                while (z.read(buf) >= 0) {}
                 while (counting.read(buf) >= 0) {}
             } finally {
                 z.close()
             }
         }
+        if (testHook("failExtract") == b.file && failedExtract.compareAndSet(false, true))
+            throw IOException("test hook: failExtract ${b.file}")
         val sha = digest.digest().joinToString("") { "%02x".format(it) }
         if (sha != b.sha256) throw IOException("bundle ${b.file} is corrupt (SHA-256 mismatch)")
         if (files.size != b.files) throw IOException("bundle ${b.file}: ${files.size} files, expected ${b.files}")
+        return Extracted(b, stage, files)
+    }
 
-        val list = JSONObject().put("sha256", b.sha256).put("files", JSONArray(files))
+    /** Moves an extracted bundle into place: journal, files, record (see the class comment). */
+    @Synchronized
+    private fun promote(x: Extracted) {
+        val b = x.b
+        val list = JSONObject().put("sha256", b.sha256).put("files", JSONArray(x.files))
         writeAtomically(journalFile(b.file), list.toString())
         pause("beforePromote")
-        for (path in files) {
+        for (path in x.files) {
             val dest = LeanServer.safeChild(root, path) ?: throw IOException("bad path $path")
             dest.parentFile?.mkdirs()
-            if (!File(stage, path).renameTo(dest)) throw IOException("could not move $path into place")
+            if (!File(x.stage, path).renameTo(dest)) throw IOException("could not move $path into place")
         }
         writeAtomically(recordFile(b.file), list.toString())
         pause("afterRecord")
         journalFile(b.file).delete()
-        stage.deleteRecursively()
-        Log.i(TAG, "installed ${b.file} (${files.size} files)")
+        x.stage.deleteRecursively()
+        Log.i(TAG, "installed ${b.file} (${x.files.size} files)")
+    }
+
+    /**
+     * How many bundles to extract at a time: one per processor, as far as half the heap allows
+     * (each extraction holds an xz dictionary of at most 32 MiB and an .olean file of a few MB).
+     */
+    private fun extractors(bundles: Int): Int {
+        val rt = Runtime.getRuntime()
+        val byMemory = (rt.maxMemory() / 2 / PER_EXTRACTION).toInt()
+        return minOf(bundles, rt.availableProcessors(), byMemory).coerceAtLeast(1)
     }
 
     private fun writeAtomically(f: File, text: String) {
@@ -370,6 +445,15 @@ class ContentStore private constructor(private val context: Context) {
             instance ?: ContentStore(context.applicationContext).also { instance = it }
         }
         private const val MARGIN = 64L * 1024 * 1024
+        /** the bundles' compression (make_bundles.py) */
+        const val XZ = "xz"
+        /** the most memory an xz decoder may use: make_bundles.py's dictionaries are at most 32 MiB */
+        private const val XZ_MEMORY_KIB = 40 * 1024
+        /**
+         * the heap an extraction may use: the decoder, two 1 MiB buffers, an .olean in memory, and
+         * garbage (five at a time peaked at about 300 MB of heap on the test device)
+         */
+        private const val PER_EXTRACTION = 64L shl 20
 
         private fun strings(a: JSONArray) = (0 until a.length()).map { a.getString(it) }
 
@@ -384,6 +468,7 @@ class ContentStore private constructor(private val context: Context) {
             val destPath = dest.canonicalPath + File.separator
             var longName: String? = null
             while (true) {
+                if (Thread.interrupted()) throw InterruptedIOException("extraction interrupted")
                 if (!readFully(input, header)) break
                 if (header.all { it == 0.toByte() }) break
                 val type = header[156].toInt().toChar()

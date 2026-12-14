@@ -14,7 +14,8 @@ Lake (`lake env`), for comparison.
     console_probe.py [--serial 127.0.0.1:5555 | --stock GAME_DIR] [--json OUT.json] [SCENARIO ...]
 
 Scenarios: core (the acceptance sequence of PLAN.md §8 and more, no imports), mathlib
-(`import Mathlib.Tactic`; the app has not all of Mathlib), headers (the first answer for each kind of header), cancel (a command
+(MATHLIB_HEADER, the console's common parts of Mathlib; the app has neither all of Mathlib nor
+Mathlib.Tactic), headers (the first answer for each kind of header), cancel (a command
 that does not end), restart.
 """
 
@@ -372,6 +373,12 @@ CORE = [
     "#eval (List.range 15).map fib",
 ]
 
+# the console's "common parts of Mathlib" (console/src/main.js)
+MATHLIB_HEADER = "\n".join("import " + m for m in [
+    "Mathlib.Tactic.Common", "Mathlib.Tactic.Linarith", "Mathlib.Tactic.NormNum", "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring", "Mathlib.Tactic.FieldSimp", "Mathlib.Tactic.IntervalCases", "Mathlib.Tactic.GCongr",
+    "Mathlib.Data.Real.Basic", "Mathlib.Data.Nat.Factorial.Basic", "Mathlib.Algebra.BigOperators.Group.Finset.Basic"])
+
 MATHLIB = [
     "#eval Nat.factorial 10",
     "example : Nat.factorial 4 = 24 := by decide",
@@ -410,7 +417,7 @@ def scenario_core(dev, native, lp, out):
     s.kill()
 
 
-def scenario_mathlib(dev, native, lp, out, header="import Mathlib.Tactic"):
+def scenario_mathlib(dev, native, lp, out, header=MATHLIB_HEADER):
     s = start(dev, native, lp)
     c = Console(s, header)
     t0 = c.sync()
@@ -430,8 +437,8 @@ def scenario_mathlib(dev, native, lp, out, header="import Mathlib.Tactic"):
 def scenario_headers(dev, native, lp, out):
     """time to the first answer for each kind of header, each with a new server"""
     res = []
-    for header in ["", "import Mathlib.Order.Basic", "import Mathlib.Data.Real.Basic", "import Mathlib.Tactic",
-                   "import Mathlib", "import Mathlib.NoSuchModule"]:
+    for header in ["", "import Mathlib.Order.Basic", "import Mathlib.Data.Real.Basic", MATHLIB_HEADER,
+                   "import Mathlib.Tactic", "import Mathlib", "import Mathlib.NoSuchModule"]:
         s = start(dev, native, lp)
         c = Console(s, header)
         t = c.sync()
@@ -490,7 +497,7 @@ def scenario_cancel(dev, native, lp, out):
     out["cancel"] = res
 
 
-def scenario_restart(dev, native, lp, out, header="import Mathlib.Tactic"):
+def scenario_restart(dev, native, lp, out, header=MATHLIB_HEADER):
     """end the server, start a new one and open the saved source again"""
     s = start(dev, native, lp)
     c = Console(s, header)

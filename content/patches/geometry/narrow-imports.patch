@@ -1,0 +1,43 @@
+diff --git a/Game/Levels/PlaneSeparationWorld/level06.lean b/Game/Levels/PlaneSeparationWorld/level06.lean
+index 03a46bc..18188bd 100644
+--- a/Game/Levels/PlaneSeparationWorld/level06.lean
++++ b/Game/Levels/PlaneSeparationWorld/level06.lean
+@@ -1,6 +1,6 @@
+ import Game.Metadata
+ import Game.Levels.PlaneSeparationWorld.level05
+-import Mathlib.Tactic
++import Game.MathlibImports
+ 
+ open IncidencePlane --hide
+ 
+diff --git a/Game/MathlibImports.lean b/Game/MathlibImports.lean
+new file mode 100644
+index 0000000..16cb7be
+--- /dev/null
++++ b/Game/MathlibImports.lean
+@@ -0,0 +1,25 @@
++-- The Lean Offline app: the modules that define what the game uses and its tactics,
++-- instead of all of Mathlib.Tactic (content/patches/geometry/narrow-imports.patch).
++import Batteries.Tactic.Init
++import Lean.Elab.Tactic.BuiltinTactic
++import Lean.Elab.Tactic.ElabTerm
++import Lean.Elab.Tactic.RCases
++import Lean.Elab.Tactic.Simp
++import Lean.Parser.Tactic
++import Mathlib.Algebra.Order.Round
++import Mathlib.Analysis.Convex.Segment
++import Mathlib.Basic.Logic.Basic
++import Mathlib.Basic.Real.Basic
++import Mathlib.Control.Traversable.Basic
++import Mathlib.Data.Set.Defs
++import Mathlib.Data.Set.Insert
++import Mathlib.Tactic.ApplyAt
++import Mathlib.Tactic.ApplyWith
++import Mathlib.Tactic.Assume
++import Mathlib.Tactic.Have
++import Mathlib.Tactic.Lemma
++import Mathlib.Tactic.Push
++import Mathlib.Tactic.Set
++import Mathlib.Tactic.Tauto
++import Mathlib.Tactic.Use
++import Mathlib.Util.VersoRoles

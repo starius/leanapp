@@ -192,8 +192,7 @@ def main():
 
     # the Android libraries and the NDK's C++ runtime (not in the source archive)
     lic = app / "credits" / "licenses"
-    part("zstd-jni", (lic / "zstd-jni-LICENSE").read_text(), "zstd-jni")
-    part("Zstandard", (lic / "zstd-LICENSE").read_text(), "zstd")
+    part("XZ for Java", (lic / "xz-java-COPYING").read_text(), "xz-java")
     part("LLVM libc++ (Android NDK)", Path(a.ndk_notice).read_text(errors="replace"), "libcxx")
     apache = (eng / "lean4" / "LICENSE").read_text()  # the Apache License 2.0
     if "Apache License" not in apache or "Version 2.0" not in apache:

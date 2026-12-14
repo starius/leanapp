@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn OUT_DIR/tree into zstd-compressed tar bundles + index.json for the APK.
+"""Turn OUT_DIR/tree into xz-compressed tar bundles + index.json for the APK.
 
 Every game's data (games/<owner>/<repo>) is one bundle. A Lean package directory
 (lean/<version>/<pkg@rev>) is split by the set of games that use each file (from
@@ -12,9 +12,14 @@ index.json lists the games in the order of games.json's "catalog", each with its
 these packages). Lean's .olean files are filtered before compression (olean_filter.py); each
 bundle's "filter" says so.
 
-  make_bundles.py --out OUT_DIR --assets ASSETS_CONTENT_DIR
+A bundle of more than PART bytes is split into parts (at module boundaries), each a bundle of
+its own (NAME.pN.tar.xz), so that the app can extract them at the same time. The compression:
+xz (LZMA2, preset 9e) with lc=0, lp=3, pb=3, as Lean's files are mostly 8-byte words, and a
+dictionary of at most 32 MiB, which bounds the app's memory per extraction (ContentStore.kt).
+
+  make_bundles.py --out OUT_DIR --assets ASSETS_CONTENT_DIR [--jobs N]
 """
-import argparse, hashlib, io, json, subprocess, sys, tarfile
+import argparse, concurrent.futures, hashlib, io, json, lzma, os, sys, tarfile
 from pathlib import Path
 
 import olean_filter
@@ -24,6 +29,26 @@ GAMES_JSON = Path(__file__).resolve().parent / "games.json"
 # every .olean part in a bundle is filtered (olean_filter.py), so that it compresses smaller;
 # the index names the filter, and the app undoes it when it installs the bundle
 FILTER = "olean-ptr"
+COMPRESSION = "xz"
+PART = 128 << 20
+MAX_DICT = 32 << 20
+
+
+def xz_filters(unpacked):
+    """LZMA2 settings; the dictionary need not be larger than the data"""
+    d = 1 << 20
+    while d < min(unpacked, MAX_DICT):
+        d <<= 1
+    return [{"id": lzma.FILTER_LZMA2, "preset": 9 | lzma.PRESET_EXTREME, "dict_size": d,
+             "lc": 0, "lp": 3, "pb": 3}]
+
+
+def compress(tar_path, out_path, unpacked):
+    """xz-compresses TAR_PATH into OUT_PATH and deletes TAR_PATH (in a worker process)"""
+    data = Path(tar_path).read_bytes()
+    Path(out_path).write_bytes(lzma.compress(data, format=lzma.FORMAT_XZ, check=lzma.CHECK_CRC32,
+                                             filters=xz_filters(unpacked)))
+    Path(tar_path).unlink()
 
 
 def game_id(g):
@@ -72,14 +97,60 @@ def in_catalog_order(games):
             for g in sorted(games, key=lambda g: place[game_id(g)][0])]
 
 
-def bundle(tree, assets, name, files, level, h):
-    """Writes ASSETS/name (unless unchanged) and returns its index entry."""
-    stamp = assets / (name + ".src")
-    src_digest = hashlib.sha256((FILTER + "\n" + "\n".join(
-        f"{f.relative_to(tree)} {f.stat().st_size} {f.stat().st_mtime_ns}" for f in files)).encode()).hexdigest()
-    unpacked = sum(f.stat().st_size for f in files)
-    if not ((assets / name).exists() and stamp.exists() and stamp.read_text() == src_digest):
-        tar_path = assets / name[:-4]
+def module_key(f):
+    """the files of one module (.olean, .olean.server, .olean.private, .ir, .ir.sig) share a key"""
+    n = str(f)
+    for e in (".olean.server", ".olean.private", ".olean", ".ir.sig", ".ir"):
+        if n.endswith(e):
+            return n[: -len(e)]
+    return n
+
+
+def parts(name, files):
+    """[(name, files)]: FILES (sorted) in parts of at most about PART bytes, a module's files in
+    one part; one part keeps NAME"""
+    out, cur, size, key = [], [], 0, None
+    for f in files:
+        k = module_key(f)
+        if cur and size >= PART and k != key:
+            out.append(cur)
+            cur, size = [], 0
+        cur.append(f)
+        size += f.stat().st_size
+        key = k
+    if cur:
+        out.append(cur)
+    if len(out) == 1:
+        return [(name, out[0])]
+    base = name.removesuffix(".tar.xz")
+    return [(f"{base}.p{i + 1}.tar.xz", p) for i, p in enumerate(out)]
+
+
+class Bundler:
+    """Writes the bundles' tar files, then compresses the changed ones in parallel."""
+
+    def __init__(self, tree, assets, jobs):
+        self.tree, self.assets, self.jobs = tree, assets, jobs
+        self.pending = []  # (name, tar path, unpacked, stamp, digest)
+        self.entries = []  # (name, entry without the asset's size and digest)
+
+    def add(self, name, files):
+        """Adds the bundle NAME of FILES (split into parts); returns the parts' index entries."""
+        return [self.add_part(pname, pfiles) for pname, pfiles in parts(name, files)]
+
+    def add_part(self, name, files):
+        tree, assets = self.tree, self.assets
+        stamp = assets / (name + ".src")
+        src_digest = hashlib.sha256((FILTER + " " + COMPRESSION + " " + repr(xz_filters(PART)) + "\n" + "\n".join(
+            f"{f.relative_to(tree)} {f.stat().st_size} {f.stat().st_mtime_ns}" for f in files)).encode()).hexdigest()
+        unpacked = sum(f.stat().st_size for f in files)
+        entry = {"file": name, "unpacked": unpacked, "files": len(files), "filter": FILTER,
+                 "compression": COMPRESSION}
+        self.entries.append(entry)
+        if (assets / name).exists() and stamp.exists() and stamp.read_text() == src_digest:
+            print(f"{name}: unchanged")
+            return entry
+        tar_path = assets / (name.removesuffix(".xz"))
         with tarfile.open(tar_path, "w", format=tarfile.PAX_FORMAT) as t:
             for f in files:
                 info = t.gettarinfo(str(f), arcname=str(f.relative_to(tree)))
@@ -91,16 +162,25 @@ def bundle(tree, assets, name, files, level, h):
                 if olean_filter.is_olean(f.name):
                     data = olean_filter.apply(data)
                 t.addfile(info, io.BytesIO(data))
-        subprocess.run(["zstd", "-q", "-f", "--rm", f"-{level}", "-T0", "--long=27", str(tar_path),
-                        "-o", str(assets / name)], check=True)
-        stamp.write_text(src_digest)
-        print(f"{name}: {unpacked/1e6:.1f} MB -> {(assets / name).stat().st_size/1e6:.1f} MB")
-    else:
-        print(f"{name}: unchanged")
-    digest = hashlib.sha256((assets / name).read_bytes()).hexdigest()
-    h.update(digest.encode())
-    return {"file": name, "size": (assets / name).stat().st_size, "unpacked": unpacked,
-            "files": len(files), "sha256": digest, "filter": FILTER}
+        self.pending.append((name, tar_path, unpacked, stamp, src_digest))
+        return entry
+
+    def finish(self, h):
+        """Compresses the pending tar files; completes the entries (size, sha256) in order."""
+        # the largest first, so that the last to finish are small
+        todo = sorted(self.pending, key=lambda p: -p[2])
+        with concurrent.futures.ProcessPoolExecutor(self.jobs) as ex:
+            futs = {name: ex.submit(compress, str(tar), str(self.assets / name), unpacked)
+                    for name, tar, unpacked, _, _ in todo}
+            for name, _, unpacked, stamp, src_digest in todo:
+                futs[name].result()
+                stamp.write_text(src_digest)
+                print(f"{name}: {unpacked/1e6:.1f} MB -> {(self.assets / name).stat().st_size/1e6:.1f} MB")
+        for e in self.entries:
+            data = (self.assets / e["file"]).read_bytes()
+            e["size"] = len(data)
+            e["sha256"] = hashlib.sha256(data).hexdigest()
+            h.update(e["sha256"].encode())
 
 
 def console_libraries(tree, bundles):
@@ -125,7 +205,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--assets", required=True)
-    ap.add_argument("--level", default="19")
+    # each worker holds a part and an xz encoder of about 0.4 GB
+    ap.add_argument("--jobs", type=int, default=min(os.cpu_count() or 1, 16))
     a = ap.parse_args()
     out = Path(a.out).resolve()
     tree = out / "tree"
@@ -145,6 +226,7 @@ def main():
 
     bundles, keep = [], set()
     h = hashlib.sha256()
+    bundler = Bundler(tree, assets, a.jobs)
     game_bundles = {gid: [] for gid in all_ids}
     for u in sorted(p for p in (tree / "lean").glob("*/*") if p.is_dir()):
         unit = str(u.relative_to(tree))
@@ -162,23 +244,24 @@ def main():
             tag = "all" if ids == all_ids else "+".join(sorted(i.replace("/", "_") for i in ids))
             if len(tag) > 80:  # file names are limited to 255 bytes
                 tag = f"{len(ids)}games-" + hashlib.sha256(" ".join(sorted(ids)).encode()).hexdigest()[:12]
-            name = unit.replace("/", "__").replace("@", "_") + f"__{tag}.tar.zst"
-            entry = bundle(tree, assets, name, files, a.level, h)
-            entry.update({"unit": unit, "games": sorted(ids), "eager": ids == all_ids})
-            bundles.append(entry)
-            keep.add(name)
-            for gid in ids:
-                game_bundles[gid].append(name)
+            name = unit.replace("/", "__").replace("@", "_") + f"__{tag}.tar.xz"
+            for entry in bundler.add(name, files):
+                entry.update({"unit": unit, "games": sorted(ids), "eager": ids == all_ids})
+                bundles.append(entry)
+                keep.add(entry["file"])
+                for gid in ids:
+                    game_bundles[gid].append(entry["file"])
     for g in games:
         unit = g["dir"]
         files = sorted(f for f in (tree / unit).rglob("*") if f.is_file())
-        name = unit.replace("/", "__") + ".tar.zst"
-        entry = bundle(tree, assets, name, files, a.level, h)
-        entry.update({"unit": unit, "games": [game_id(g)], "eager": True})
-        bundles.append(entry)
-        keep.add(name)
-        game_bundles[game_id(g)].append(name)
-    for old in assets.glob("*.tar.zst*"):
+        name = unit.replace("/", "__") + ".tar.xz"
+        for entry in bundler.add(name, files):
+            entry.update({"unit": unit, "games": [game_id(g)], "eager": True})
+            bundles.append(entry)
+            keep.add(entry["file"])
+            game_bundles[game_id(g)].append(entry["file"])
+    bundler.finish(h)
+    for old in [*assets.glob("*.tar.zst*"), *assets.glob("*.tar.xz*"), *assets.glob("*.tar")]:
         if old.name.removesuffix(".src") not in keep:
             old.unlink()
     index_games = [dict(g, bundles=game_bundles[game_id(g)]) for g in listed]

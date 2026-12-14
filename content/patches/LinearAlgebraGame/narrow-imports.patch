@@ -1,12 +1,35 @@
 diff --git a/Game/Data.lean b/Game/Data.lean
-index 9096123..36fd2cb 100644
+index 9096123..77e9a85 100644
 --- a/Game/Data.lean
 +++ b/Game/Data.lean
-@@ -1,4 +1,122 @@
+@@ -1,4 +1,4 @@
 -import Mathlib -- TODO: minimise import
-+-- The Lean Offline app: the Mathlib modules that define what the game uses (with its tactics),
-+-- instead of all of Mathlib (content/patches/LinearAlgebraGame/narrow-imports.patch).
-+import Mathlib.Tactic
++import Game.MathlibImports
+ 
+ -- /-import Mathlib.Data.Analysis.Filter
+ -- import Mathlib.Data.Analysis.Topology
+diff --git a/Game/MathlibImports.lean b/Game/MathlibImports.lean
+new file mode 100644
+index 0000000..f6a2e12
+--- /dev/null
++++ b/Game/MathlibImports.lean
+@@ -0,0 +1,146 @@
++-- The Lean Offline app: the modules that define what the game uses and its tactics,
++-- instead of all of Mathlib.Tactic (content/patches/LinearAlgebraGame/narrow-imports.patch).
++import Batteries.Logic
++import Batteries.Tactic.Case
++import Batteries.Tactic.Init
++import Lean.Elab.Tactic.BuiltinTactic
++import Lean.Elab.Tactic.ElabTerm
++import Lean.Elab.Tactic.Ext
++import Lean.Elab.Tactic.Induction
++import Lean.Elab.Tactic.RCases
++import Lean.Elab.Tactic.Repeat
++import Lean.Elab.Tactic.Show
++import Lean.Elab.Tactic.Simp
++import Lean.Elab.Tactic.Symm
++import Lean.Elab.Tactic.Unfold
++import Lean.Parser.Tactic
 +import Mathlib.Algebra.Algebra.Defs
 +import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 +import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -60,9 +83,9 @@ index 9096123..36fd2cb 100644
 +import Mathlib.Algebra.Ring.IsFormallyReal
 +import Mathlib.Algebra.Ring.Nat
 +import Mathlib.Algebra.Star.Basic
++import Mathlib.Analysis.CStarAlgebra.Classes
 +import Mathlib.Analysis.Complex.Basic
 +import Mathlib.Analysis.Complex.Norm
-+import Mathlib.Analysis.CStarAlgebra.Classes
 +import Mathlib.Analysis.InnerProductSpace.Basic
 +import Mathlib.Analysis.InnerProductSpace.Defs
 +import Mathlib.Analysis.Normed.Field.Basic
@@ -105,24 +128,43 @@ index 9096123..36fd2cb 100644
 +import Mathlib.Order.Lattice
 +import Mathlib.Order.RelClasses
 +import Mathlib.SetTheory.Lists
++import Mathlib.Tactic.ApplyAt
++import Mathlib.Tactic.ApplyFun
++import Mathlib.Tactic.ApplyWith
 +import Mathlib.Tactic.Assume
++import Mathlib.Tactic.Cases
++import Mathlib.Tactic.FieldSimp
 +import Mathlib.Tactic.FieldSimp.Lemmas
++import Mathlib.Tactic.Have
 +import Mathlib.Tactic.Lemma
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Linarith.Frontend
 +import Mathlib.Tactic.Linarith.Lemmas
++import Mathlib.Tactic.Linter
++import Mathlib.Tactic.Linter.Style
 +import Mathlib.Tactic.NormNum.Basic
 +import Mathlib.Tactic.NormNum.Core
 +import Mathlib.Tactic.NormNum.Ineq
 +import Mathlib.Tactic.NormNum.Inv
 +import Mathlib.Tactic.NormNum.Result
++import Mathlib.Tactic.NthRewrite
 +import Mathlib.Tactic.Positivity.Core
++import Mathlib.Tactic.Ring
 +import Mathlib.Tactic.Ring.Basic
 +import Mathlib.Tactic.Ring.Common
 +import Mathlib.Tactic.Ring.RingNF
++import Mathlib.Tactic.Tauto
++import Mathlib.Tactic.Use
 +import Mathlib.Tactic.Zify
 +import Mathlib.Topology.Defs.Basic
 +import Mathlib.Topology.MetricSpace.Similarity
 +import Mathlib.Topology.UniformSpace.Cauchy
 +import Mathlib.Util.VersoRoles
- 
- -- /-import Mathlib.Data.Analysis.Filter
- -- import Mathlib.Data.Analysis.Topology
+diff --git a/Game/Metadata.lean b/Game/Metadata.lean
+index 7d26ff8..057ae77 100644
+--- a/Game/Metadata.lean
++++ b/Game/Metadata.lean
+@@ -1,2 +1,2 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports

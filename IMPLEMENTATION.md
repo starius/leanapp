@@ -1712,12 +1712,12 @@ installed.
 - The four games that import `Mathlib.Tactic` whole (Logic, Number Theory, Geometry, Program
   Verification), with Linear Algebra: Mathlib that only they use is at most 68 MB of the
   APK. Narrowing them means choosing the tactics each keeps, and the console would lose
-  `import Mathlib.Tactic`.
+  `import Mathlib.Tactic`. Done in the second round, below.
 - Stripping the IR bodies of core functions that have native code (at most about 50 MB; the
   interpreter reads an IR declaration before it looks for native code, and the compiler
   inlines from IR).
 - Building `libleanshared` for size (`-Os`, LTO, identical code folding; 52 MB now).
-- xz instead of zstd (see the results below).
+- xz instead of zstd (see the results below). Done in the second round, below.
 
 ### Results
 
@@ -1742,6 +1742,108 @@ installed.
   filter 71.1 MB; core 188.5 MB (1.9 s), with the filter 179.8 MB, xz -9e 160.1 MB (12.4 s),
   xz -9e with the filter 155.9 MB. xz would save about 60 MB more, unpacking 3.5 to 6.5 times
   slower and with a decoder of its own in the app.
+
+## APK size, second round (v0.6.0)
+
+The user chose the two largest remaining savings: xz instead of zstd, and no `Mathlib.Tactic`
+in the five games that imported it whole.
+
+### Five games import what they use
+
+Logic, Number Theory, Geometry, Program Verification and (since the first round) Linear
+Algebra imported `Mathlib.Tactic`. A player can use only the tactics of a game's inventory:
+GameServer's `findForbiddenTactics` reports any other as "not available in this game" (an
+error at the default difficulty), and likewise theorems outside the inventory. These games'
+inventories are small: 9 tactics (Number Theory), 14 (Logic), 13 (Geometry), 31 (Program
+Verification), 38 (Linear Algebra).
+
+`tools/narrow_imports/narrow_game.sh` writes each game's `narrow-imports.patch` from its Lake
+build: a new module `Game/MathlibImports.lean` replaces every `import Mathlib.Tactic` (and
+Linear Algebra's `import Mathlib`; its first-round patch is replaced). It imports
+- the modules that define a constant the game uses or names (`used_modules.lean`, as in the
+  first round);
+- the modules behind the inventory's tactics (`tactic_modules.lean`): for each tactic syntax
+  whose first token is a tactic of `.lake/gamedata/inventory.json`, the module of the syntax
+  and of its elaborators and macros (Lean's `firstTacticTokens`, the tables of
+  `tacticElabAttribute` and `macroAttribute`);
+- for such a module `Mathlib.Tactic.X.Y…` the module `Mathlib.Tactic.X` when there is one, so
+  that tactics with extensions in other files (`norm_num`, `positivity`, `ring`) keep them.
+
+An inventory entry with no tactic syntax must name a constant (Linear Algebra lists `Not` and
+`ite`), and every constant must have a module; otherwise `narrow_set.py` stops.
+
+The games' Mathlib goes from 4,900 or more modules each to 936 (Number Theory), 628 (Logic),
+1,058 (Geometry), 1,483 (Program Verification) and 2,631 (Linear Algebra, from 3,336). The
+union of all games' libraries loses 3,480 files, 303 MB unpacked of 1,235 MB of Mathlib: what
+`Mathlib.Tactic` brought in that no game needs (the other games, Vector Calculus above all,
+still need most of the tactics). `diff_check.py` compared each game's Lake build before and
+after its patch (the reference solutions with hovers and halves, wrong proofs, single
+tactics, the inventory probes, also as the app checks them). The cost: in the relaxed
+difficulty, where the game allows other tactics and theorems, those outside the narrowed
+imports do not exist; and automation (`simp`, `exact?`, `norm_num`) sees fewer lemmas, which
+the reference solutions do not need.
+
+### The console's common parts of Mathlib
+
+With no game importing it, the app has no `Mathlib.Tactic`. The imports dialog's Mathlib
+choice is now "common parts of Mathlib", eleven imports that the games keep: the
+`Mathlib.Tactic` modules `Common`, `Linarith`, `NormNum`, `Positivity`, `Ring`, `FieldSimp`,
+`IntervalCases` and `GCongr`, and `Mathlib.Data.Real.Basic`, `Mathlib.Data.Nat.Factorial.Basic`
+and `Mathlib.Algebra.BigOperators.Group.Finset.Basic`. 135 of the 168 modules
+`Mathlib.Tactic.X` stay in the app (lost are, e.g., `ModCases`, `Primality`, `ReduceModChar`,
+`Explode`, `ITauto`, `CancelDenoms`); other imports may name any of them. `import Mathlib`
+and `import Mathlib.Tactic` get Lean's error, as any module that is not there.
+
+### xz bundles in parts
+
+`make_bundles.py` compresses with xz (Python's `lzma`): LZMA2 preset 9e with `lc=0, lp=3,
+pb=3` (literal and match positions by 8-byte word: Lean's files are mostly words) and a
+dictionary of at most 32 MiB. On two real bundles, against zstd -19 with the filter: core
+179.1 → 151.5 MB, the Mathlib bundle of 7 games 80.5 → 69.2 MB; plain `xz -9e` gives 155.2
+and 71.0 MB, `lp=3, pb=3` about 2% more. A 32 MiB dictionary costs 0.6% against 64 MiB.
+
+xz decodes slowly: XZ for Java (`org.tukaani:xz`, 0BSD, in place of zstd-jni) on the test
+device's ART decodes the 984 MB core bundle in 26 s and a 378 MB Mathlib bundle in 11.4 s on
+one core. So a bundle of more than 128 MiB is split into parts at module boundaries, each a
+bundle of its own (`NAME.pN.tar.xz`; 0.2% larger), and `ContentStore` extracts several
+bundles at a time: one per processor, at most as many as half the heap allows at 64 MiB each
+(an xz decoder holds its dictionary; five at a time peaked at about 300 MB of heap).
+Promotion (journal, moving the files, record) stays one bundle at a time in the order of the
+list, so recovery is as before. When an extraction or a promotion fails, the install stops
+the other extractions, waits for them and runs the recovery again (as a new process would):
+the other bundles' staged files and a half-promoted bundle are removed before Retry checks
+the free space (`multigame_test.py fail-retry`, with a test hook that fails one bundle). The index marks each bundle `"compression": "xz"`; the app installs no
+bundle without it. `make_bundles.py` compresses the parts in parallel (`--jobs`, at most 16:
+each worker holds a part and an encoder of about 0.4 GB).
+
+### Results (second round)
+
+- APK: 613.8 → 487.0 MB (−126.8 MB, −21%; from test10's 950.6 MB, −49%). Bundles 551 → 424 MB
+  (57 → 76 bundles): Mathlib 254 → 167 MB (unpacked 1,235 → 931 MB), core 179 → 153 MB, the
+  games' own 76 → 70 MB, the other packages 41 → 34 MB. zstd-jni's library (0.6 MB) is gone.
+- What a game's first opening installs: Logic and Number Theory 239 MB → 1,183 MB before,
+  57 → 368 and 73 → 446 MB now; Linear Algebra 270 → 1,325 MB before, 179 → 1,013 MB now.
+  The console's libraries beyond the first launch: 272 → 1,330 MB before, 181 → 1,020 MB now.
+  With every game opened, the libraries take 2,546 MB on the device (2,851 MB before).
+- First launch on the test device (24 bundles, 1.48 GB unpacked, from cleared data; 8
+  processors, a 512 MB heap with `largeHeap`): 13 to 15 s with four extractions at a time,
+  against 8 to 9 s for test12's 16 zstd bundles; the Java heap peaked at about 260 MB. Five
+  at a time (the first budget of 48 MiB each) took about 11 s and peaked at about 300 MB.
+- Every installed file is the file of the content tree, byte for byte: 32,774 files (17,881
+  `.olean` parts) with `install_emulate.py`, and the same SHA-256s on the device after
+  `multigame_test.py all-games`. Two builds gave the same bundles (xz is deterministic).
+- `diff_check.py`, each narrowed game against its build before the patch: no differences
+  (Number Theory 64, Logic 88, Geometry 36, Program Verification 48, Linear Algebra 43
+  reference solutions complete).
+- On the test device: `multigame_test.py all-games`, `app_texts_test.py` (XZ for Java in the
+  notices), `console_test.py imports` (the common parts installed and loaded in 13 s; the
+  twelve Mathlib commands, `exact?` among them, answer as they did with `import Mathlib.Tactic`
+  in test11; `import Mathlib.Tactic` and `import Mathlib` get Lean's error) and `looks` pass.
+- The install's recovery, on the final build: `fail-retry` (five bundles staged when one failed;
+  none left, Retry in the same process installs all 24), `interrupt`, `record-kill`,
+  `rollback-kill`, `recreate`, `concurrent`, `switch`, `storage` and, from test12's zstd
+  bundles, `upgrade-full` and `upgrade-interrupted` pass. (`storage` now waits for Robo's
+  install to finish: with xz it takes about 8 s, longer than the test's fixed wait.)
 
 ## Milestones
 

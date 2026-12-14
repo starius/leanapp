@@ -231,7 +231,7 @@ else:
     t = goto("/about", "en", "Packages of the web client")
     shot("02-about")
     for part in ["About Lean Offline", "Natural Number Game", "Kevin Buzzard", "Mathlib", "lean4game",
-                 "Marcus Zibrowius", "GMP", "zstd-jni", "JuliaMono", "Dušan Pavlić"]:
+                 "Marcus Zibrowius", "GMP", "XZ for Java", "JuliaMono", "Dušan Pavlić"]:
         check(f"about: {part}", part in t, t[:300])
     notices = js("fetch('/api/notices').then(async r => [r.status, (await r.text())])")
     check("about: the license texts", notices[0] == 200 and "License texts" in notices[1]

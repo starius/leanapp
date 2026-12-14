@@ -1,0 +1,36 @@
+diff --git a/Game/MathlibImports.lean b/Game/MathlibImports.lean
+new file mode 100644
+index 0000000..8343b3e
+--- /dev/null
++++ b/Game/MathlibImports.lean
+@@ -0,0 +1,17 @@
++-- The Lean Offline app: the modules that define what the game uses and its tactics,
++-- instead of all of Mathlib.Tactic (content/patches/lean4game-logic/narrow-imports.patch).
++import Lean.Elab.Tactic.BuiltinTactic
++import Lean.Elab.Tactic.ElabTerm
++import Lean.Elab.Tactic.Induction
++import Lean.Elab.Tactic.Repeat
++import Lean.Parser.Tactic
++import Mathlib.Algebra.Algebra.Defs
++import Mathlib.Algebra.Group.Even
++import Mathlib.Algebra.Order.Round
++import Mathlib.Basic.Logic.Basic
++import Mathlib.Control.Traversable.Basic
++import Mathlib.Tactic.ApplyAt
++import Mathlib.Tactic.ApplyWith
++import Mathlib.Tactic.Assume
++import Mathlib.Tactic.Have
++import Mathlib.Tactic.NthRewrite
+diff --git a/Game/Metadata.lean b/Game/Metadata.lean
+index caff787..76c5a54 100755
+--- a/Game/Metadata.lean
++++ b/Game/Metadata.lean
+@@ -4,7 +4,7 @@ import Game.Doc.Definitions
+ import Game.Doc.Tactics
+ import Game.Doc.Lemmas
+ 
+-import Mathlib.Tactic
++import Game.MathlibImports
+ 
+ -- import Game.Tactic.Induction
+ -- import Game.Tactic.Cases

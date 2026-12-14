@@ -1,0 +1,765 @@
+diff --git a/Game/Levels/Congruence/L01_concrete.lean b/Game/Levels/Congruence/L01_concrete.lean
+index 7f9858a..a6577d4 100644
+--- a/Game/Levels/Congruence/L01_concrete.lean
++++ b/Game/Levels/Congruence/L01_concrete.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Metadata
+ import Game.Levels.Definitions
+ import Game.Doc.Definitions
+diff --git a/Game/Levels/Congruence/L02_mod_refl.lean b/Game/Levels/Congruence/L02_mod_refl.lean
+index eb02ec0..966f3cf 100644
+--- a/Game/Levels/Congruence/L02_mod_refl.lean
++++ b/Game/Levels/Congruence/L02_mod_refl.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Congruence.L01_concrete
+ 
+ World "Congruence"
+diff --git a/Game/Levels/Congruence/L03_dvd_imp_mod_zero.lean b/Game/Levels/Congruence/L03_dvd_imp_mod_zero.lean
+index 9fc5fee..5bac069 100644
+--- a/Game/Levels/Congruence/L03_dvd_imp_mod_zero.lean
++++ b/Game/Levels/Congruence/L03_dvd_imp_mod_zero.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Congruence.L02_mod_refl
+ 
+ World "Congruence"
+diff --git a/Game/Levels/Congruence/L04_mod_symm.lean b/Game/Levels/Congruence/L04_mod_symm.lean
+index ac5af39..947be77 100644
+--- a/Game/Levels/Congruence/L04_mod_symm.lean
++++ b/Game/Levels/Congruence/L04_mod_symm.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Congruence.L03_dvd_imp_mod_zero
+ 
+ World "Congruence"
+diff --git a/Game/Levels/Congruence/L05_mod_trans.lean b/Game/Levels/Congruence/L05_mod_trans.lean
+index 23b106e..567ced0 100644
+--- a/Game/Levels/Congruence/L05_mod_trans.lean
++++ b/Game/Levels/Congruence/L05_mod_trans.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Congruence.L04_mod_symm
+ 
+ World "Congruence"
+diff --git a/Game/Levels/Congruence/L06_add_mul_mod.lean b/Game/Levels/Congruence/L06_add_mul_mod.lean
+index 9bdfd8d..97abd24 100644
+--- a/Game/Levels/Congruence/L06_add_mul_mod.lean
++++ b/Game/Levels/Congruence/L06_add_mul_mod.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Congruence.L05_mod_trans
+ 
+ World "Congruence"
+diff --git a/Game/Levels/Congruence/L07_mod_scale.lean b/Game/Levels/Congruence/L07_mod_scale.lean
+index a5bc252..32f3517 100644
+--- a/Game/Levels/Congruence/L07_mod_scale.lean
++++ b/Game/Levels/Congruence/L07_mod_scale.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Congruence.L06_add_mul_mod
+ 
+ World "Congruence"
+diff --git a/Game/Levels/Congruence/L08_mod_dvd.lean b/Game/Levels/Congruence/L08_mod_dvd.lean
+index 68db1e6..25ba0db 100644
+--- a/Game/Levels/Congruence/L08_mod_dvd.lean
++++ b/Game/Levels/Congruence/L08_mod_dvd.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Congruence.L07_mod_scale
+ 
+ World "Congruence"
+diff --git a/Game/Levels/Congruence/L09_mod_split.lean b/Game/Levels/Congruence/L09_mod_split.lean
+index 7238fd5..5a5ad6c 100644
+--- a/Game/Levels/Congruence/L09_mod_split.lean
++++ b/Game/Levels/Congruence/L09_mod_split.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Congruence.L08_mod_dvd
+ 
+ World "Congruence"
+diff --git a/Game/Levels/Definitions.lean b/Game/Levels/Definitions.lean
+index 15c9dcb..acf307a 100644
+--- a/Game/Levels/Definitions.lean
++++ b/Game/Levels/Definitions.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ 
+ 
+ def ModEq (m a b : ℤ) : Prop := m ∣ (a - b)
+diff --git a/Game/Levels/DivRules/L01_div10.lean b/Game/Levels/DivRules/L01_div10.lean
+index 80dad29..7f57ba7 100644
+--- a/Game/Levels/DivRules/L01_div10.lean
++++ b/Game/Levels/DivRules/L01_div10.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Metadata
+ import Game.Levels.Definitions
+ import Game.Doc.Theorems.DivRules
+diff --git a/Game/Levels/DivRules/L02_div2.lean b/Game/Levels/DivRules/L02_div2.lean
+index a443524..9cadbef 100644
+--- a/Game/Levels/DivRules/L02_div2.lean
++++ b/Game/Levels/DivRules/L02_div2.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.DivRules.L01_div10
+ 
+ World "DivRules"
+diff --git a/Game/Levels/DivRules/L03_div5.lean b/Game/Levels/DivRules/L03_div5.lean
+index 3e45177..e6fcc9d 100644
+--- a/Game/Levels/DivRules/L03_div5.lean
++++ b/Game/Levels/DivRules/L03_div5.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.DivRules.L02_div2
+ 
+ World "DivRules"
+diff --git a/Game/Levels/DivRules/L04_div4.lean b/Game/Levels/DivRules/L04_div4.lean
+index d87311a..2946ce6 100644
+--- a/Game/Levels/DivRules/L04_div4.lean
++++ b/Game/Levels/DivRules/L04_div4.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.DivRules.L03_div5
+ 
+ World "DivRules"
+diff --git a/Game/Levels/DivRules/L05_div9.lean b/Game/Levels/DivRules/L05_div9.lean
+index b97f2b6..f7c9880 100644
+--- a/Game/Levels/DivRules/L05_div9.lean
++++ b/Game/Levels/DivRules/L05_div9.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.DivRules.L04_div4
+ 
+ World "DivRules"
+diff --git a/Game/Levels/DivRules/L06_div3.lean b/Game/Levels/DivRules/L06_div3.lean
+index 75bfedd..5bde615 100644
+--- a/Game/Levels/DivRules/L06_div3.lean
++++ b/Game/Levels/DivRules/L06_div3.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.DivRules.L05_div9
+ 
+ World "DivRules"
+diff --git a/Game/Levels/DivRules/L07_div11.lean b/Game/Levels/DivRules/L07_div11.lean
+index 76b3cef..db53b30 100644
+--- a/Game/Levels/DivRules/L07_div11.lean
++++ b/Game/Levels/DivRules/L07_div11.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.DivRules.L06_div3
+ 
+ World "DivRules"
+diff --git a/Game/Levels/Divisibility/L01_first_proof.lean b/Game/Levels/Divisibility/L01_first_proof.lean
+index 94b3c3f..ad8eb26 100644
+--- a/Game/Levels/Divisibility/L01_first_proof.lean
++++ b/Game/Levels/Divisibility/L01_first_proof.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Metadata
+ import Game.Levels.Definitions
+ import Game.Doc.Definitions
+diff --git a/Game/Levels/Divisibility/L02_negative_multiples.lean b/Game/Levels/Divisibility/L02_negative_multiples.lean
+index ebd02e4..be6fdc9 100644
+--- a/Game/Levels/Divisibility/L02_negative_multiples.lean
++++ b/Game/Levels/Divisibility/L02_negative_multiples.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisibility.L01_first_proof
+ 
+ World "Divisibility"
+diff --git a/Game/Levels/Divisibility/L03_dvd_mul_right.lean b/Game/Levels/Divisibility/L03_dvd_mul_right.lean
+index 43fcef8..77c5e6a 100644
+--- a/Game/Levels/Divisibility/L03_dvd_mul_right.lean
++++ b/Game/Levels/Divisibility/L03_dvd_mul_right.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisibility.L02_negative_multiples
+ 
+ World "Divisibility"
+diff --git a/Game/Levels/Divisibility/L04_one_dvd.lean b/Game/Levels/Divisibility/L04_one_dvd.lean
+index 3d77058..9e59943 100644
+--- a/Game/Levels/Divisibility/L04_one_dvd.lean
++++ b/Game/Levels/Divisibility/L04_one_dvd.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisibility.L03_dvd_mul_right
+ 
+ World "Divisibility"
+diff --git a/Game/Levels/Divisibility/L05_dvd_refl.lean b/Game/Levels/Divisibility/L05_dvd_refl.lean
+index 50d4113..9094e02 100644
+--- a/Game/Levels/Divisibility/L05_dvd_refl.lean
++++ b/Game/Levels/Divisibility/L05_dvd_refl.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisibility.L04_one_dvd
+ 
+ World "Divisibility"
+diff --git a/Game/Levels/Divisibility/L06_dvd_zero.lean b/Game/Levels/Divisibility/L06_dvd_zero.lean
+index 8c20629..586cf09 100644
+--- a/Game/Levels/Divisibility/L06_dvd_zero.lean
++++ b/Game/Levels/Divisibility/L06_dvd_zero.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisibility.L05_dvd_refl
+ 
+ World "Divisibility"
+diff --git a/Game/Levels/Divisibility/L07_rewriting.lean b/Game/Levels/Divisibility/L07_rewriting.lean
+index 415cb92..8e4661e 100644
+--- a/Game/Levels/Divisibility/L07_rewriting.lean
++++ b/Game/Levels/Divisibility/L07_rewriting.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisibility.L06_dvd_zero
+ 
+ World "Divisibility"
+diff --git a/Game/Levels/Divisibility/L08_rewriting_backwards.lean b/Game/Levels/Divisibility/L08_rewriting_backwards.lean
+index dcaa7e8..c710204 100644
+--- a/Game/Levels/Divisibility/L08_rewriting_backwards.lean
++++ b/Game/Levels/Divisibility/L08_rewriting_backwards.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisibility.L07_rewriting
+ 
+ World "Divisibility"
+diff --git a/Game/Levels/Divisors/L01_eq_zero_of_zero_dvd.lean b/Game/Levels/Divisors/L01_eq_zero_of_zero_dvd.lean
+index 5ade042..70c5b83 100644
+--- a/Game/Levels/Divisors/L01_eq_zero_of_zero_dvd.lean
++++ b/Game/Levels/Divisors/L01_eq_zero_of_zero_dvd.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisibility
+ 
+ World "Divisors"
+diff --git a/Game/Levels/Divisors/L02_multiples_of_6.lean b/Game/Levels/Divisors/L02_multiples_of_6.lean
+index b3e1659..d336c39 100644
+--- a/Game/Levels/Divisors/L02_multiples_of_6.lean
++++ b/Game/Levels/Divisors/L02_multiples_of_6.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisors.L01_eq_zero_of_zero_dvd
+ 
+ World "Divisors"
+diff --git a/Game/Levels/Divisors/L03_dvd_mul.lean b/Game/Levels/Divisors/L03_dvd_mul.lean
+index adb136d..14b535d 100644
+--- a/Game/Levels/Divisors/L03_dvd_mul.lean
++++ b/Game/Levels/Divisors/L03_dvd_mul.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisors.L02_multiples_of_6
+ 
+ World "Divisors"
+diff --git a/Game/Levels/Divisors/L04_dvd_add.lean b/Game/Levels/Divisors/L04_dvd_add.lean
+index 5860964..b201ffc 100644
+--- a/Game/Levels/Divisors/L04_dvd_add.lean
++++ b/Game/Levels/Divisors/L04_dvd_add.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisors.L03_dvd_mul
+ 
+ World "Divisors"
+diff --git a/Game/Levels/Divisors/L05_dvd_trans.lean b/Game/Levels/Divisors/L05_dvd_trans.lean
+index 999176e..15a343c 100644
+--- a/Game/Levels/Divisors/L05_dvd_trans.lean
++++ b/Game/Levels/Divisors/L05_dvd_trans.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisors.L04_dvd_add
+ 
+ World "Divisors"
+diff --git a/Game/Levels/Divisors/L06_dvd_lin_comb.lean b/Game/Levels/Divisors/L06_dvd_lin_comb.lean
+index fbb5045..1971a26 100644
+--- a/Game/Levels/Divisors/L06_dvd_lin_comb.lean
++++ b/Game/Levels/Divisors/L06_dvd_lin_comb.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Divisors.L05_dvd_trans
+ 
+ World "Divisors"
+diff --git a/Game/Levels/GCD/L01_gcd_def.lean b/Game/Levels/GCD/L01_gcd_def.lean
+index 0d893ed..9a79a76 100644
+--- a/Game/Levels/GCD/L01_gcd_def.lean
++++ b/Game/Levels/GCD/L01_gcd_def.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Metadata
+ import Game.Levels.Definitions
+ import Game.Doc.Definitions
+diff --git a/Game/Levels/GCD/L02_gcd_greatest.lean b/Game/Levels/GCD/L02_gcd_greatest.lean
+index 864ab88..74e3865 100644
+--- a/Game/Levels/GCD/L02_gcd_greatest.lean
++++ b/Game/Levels/GCD/L02_gcd_greatest.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.GCD.L01_gcd_def
+ 
+ World "GCD"
+diff --git a/Game/Levels/GCD/L03_coprime_forward.lean b/Game/Levels/GCD/L03_coprime_forward.lean
+index 8dc61b2..457cbbf 100644
+--- a/Game/Levels/GCD/L03_coprime_forward.lean
++++ b/Game/Levels/GCD/L03_coprime_forward.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.GCD.L02_gcd_greatest
+ 
+ World "GCD"
+diff --git a/Game/Levels/GCD/L04_coprime_backward.lean b/Game/Levels/GCD/L04_coprime_backward.lean
+index e77a053..9a3403f 100644
+--- a/Game/Levels/GCD/L04_coprime_backward.lean
++++ b/Game/Levels/GCD/L04_coprime_backward.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.GCD.L03_coprime_forward
+ 
+ World "GCD"
+diff --git a/Game/Levels/GCD/L05_gcd_symm.lean b/Game/Levels/GCD/L05_gcd_symm.lean
+index 56733a7..25c7651 100644
+--- a/Game/Levels/GCD/L05_gcd_symm.lean
++++ b/Game/Levels/GCD/L05_gcd_symm.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.GCD.L04_coprime_backward
+ 
+ World "GCD"
+diff --git a/Game/Levels/GCD/L06_cancel_coprime.lean b/Game/Levels/GCD/L06_cancel_coprime.lean
+index 65b8c2b..a489bd8 100644
+--- a/Game/Levels/GCD/L06_cancel_coprime.lean
++++ b/Game/Levels/GCD/L06_cancel_coprime.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.GCD.L05_gcd_symm
+ 
+ 
+diff --git a/Game/Levels/GCD/L07_gcd_div_coprime.lean b/Game/Levels/GCD/L07_gcd_div_coprime.lean
+index c007243..418b76a 100644
+--- a/Game/Levels/GCD/L07_gcd_div_coprime.lean
++++ b/Game/Levels/GCD/L07_gcd_div_coprime.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.GCD.L06_cancel_coprime
+ 
+ World "GCD"
+diff --git a/Game/Levels/GCD/L08_cancel_general.lean b/Game/Levels/GCD/L08_cancel_general.lean
+index 2700155..5da6ba1 100644
+--- a/Game/Levels/GCD/L08_cancel_general.lean
++++ b/Game/Levels/GCD/L08_cancel_general.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.GCD.L07_gcd_div_coprime
+ 
+ World "GCD"
+diff --git a/Game/Levels/GCD/L09_gcd_shift.lean b/Game/Levels/GCD/L09_gcd_shift.lean
+index 469870b..1a41360 100644
+--- a/Game/Levels/GCD/L09_gcd_shift.lean
++++ b/Game/Levels/GCD/L09_gcd_shift.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.GCD.L08_cancel_general
+ 
+ World "GCD"
+diff --git a/Game/Levels/LinCong/L01_inv_exists.lean b/Game/Levels/LinCong/L01_inv_exists.lean
+index 07b4e5d..96c8638 100644
+--- a/Game/Levels/LinCong/L01_inv_exists.lean
++++ b/Game/Levels/LinCong/L01_inv_exists.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Metadata
+ import Game.Levels.Definitions
+ import Game.Doc.Definitions
+diff --git a/Game/Levels/LinCong/L02_inv_reverse.lean b/Game/Levels/LinCong/L02_inv_reverse.lean
+index 83c76de..1ccbffe 100644
+--- a/Game/Levels/LinCong/L02_inv_reverse.lean
++++ b/Game/Levels/LinCong/L02_inv_reverse.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.LinCong.L01_inv_exists
+ 
+ World "LinCong"
+diff --git a/Game/Levels/LinCong/L03_inv_unique.lean b/Game/Levels/LinCong/L03_inv_unique.lean
+index 414619e..65ab002 100644
+--- a/Game/Levels/LinCong/L03_inv_unique.lean
++++ b/Game/Levels/LinCong/L03_inv_unique.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.LinCong.L02_inv_reverse
+ 
+ World "LinCong"
+diff --git a/Game/Levels/LinCong/L04_sol_nec.lean b/Game/Levels/LinCong/L04_sol_nec.lean
+index c866409..dd750ff 100644
+--- a/Game/Levels/LinCong/L04_sol_nec.lean
++++ b/Game/Levels/LinCong/L04_sol_nec.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.LinCong.L03_inv_unique
+ 
+ World "LinCong"
+diff --git a/Game/Levels/LinCong/L05_sol_suff.lean b/Game/Levels/LinCong/L05_sol_suff.lean
+index 066f0f1..73a3bb1 100644
+--- a/Game/Levels/LinCong/L05_sol_suff.lean
++++ b/Game/Levels/LinCong/L05_sol_suff.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.LinCong.L04_sol_nec
+ 
+ World "LinCong"
+diff --git a/Game/Levels/LinCong/L06_sol_equiv.lean b/Game/Levels/LinCong/L06_sol_equiv.lean
+index e2c8a02..de5c47e 100644
+--- a/Game/Levels/LinCong/L06_sol_equiv.lean
++++ b/Game/Levels/LinCong/L06_sol_equiv.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.LinCong.L05_sol_suff
+ 
+ World "LinCong"
+diff --git a/Game/Levels/LinCong/L07_sol_shift.lean b/Game/Levels/LinCong/L07_sol_shift.lean
+index 050d1a3..20c8704 100644
+--- a/Game/Levels/LinCong/L07_sol_shift.lean
++++ b/Game/Levels/LinCong/L07_sol_shift.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.LinCong.L06_sol_equiv
+ 
+ World "LinCong"
+diff --git a/Game/Levels/LinCong/L08_euclid.lean b/Game/Levels/LinCong/L08_euclid.lean
+index b75731d..2110848 100644
+--- a/Game/Levels/LinCong/L08_euclid.lean
++++ b/Game/Levels/LinCong/L08_euclid.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.LinCong.L07_sol_shift
+ 
+ World "LinCong"
+diff --git a/Game/Levels/LinCong/L09_crt_exists.lean b/Game/Levels/LinCong/L09_crt_exists.lean
+index 9778eb8..351a9ed 100644
+--- a/Game/Levels/LinCong/L09_crt_exists.lean
++++ b/Game/Levels/LinCong/L09_crt_exists.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.LinCong.L08_euclid
+ 
+ World "LinCong"
+diff --git a/Game/Levels/LinCong/L10_crt_glue.lean b/Game/Levels/LinCong/L10_crt_glue.lean
+index b7ec79b..b20dfbf 100644
+--- a/Game/Levels/LinCong/L10_crt_glue.lean
++++ b/Game/Levels/LinCong/L10_crt_glue.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.LinCong.L09_crt_exists
+ 
+ World "LinCong"
+diff --git a/Game/Levels/ModArith/L01_add.lean b/Game/Levels/ModArith/L01_add.lean
+index 5a3505c..1f66531 100644
+--- a/Game/Levels/ModArith/L01_add.lean
++++ b/Game/Levels/ModArith/L01_add.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Metadata
+ import Game.Levels.Definitions
+ import Game.Doc.Definitions
+diff --git a/Game/Levels/ModArith/L02_sub.lean b/Game/Levels/ModArith/L02_sub.lean
+index 6fa2d8e..7cc7170 100644
+--- a/Game/Levels/ModArith/L02_sub.lean
++++ b/Game/Levels/ModArith/L02_sub.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.ModArith.L01_add
+ 
+ World "ModArith"
+diff --git a/Game/Levels/ModArith/L03_add_const.lean b/Game/Levels/ModArith/L03_add_const.lean
+index a7ec30e..a3c05fc 100644
+--- a/Game/Levels/ModArith/L03_add_const.lean
++++ b/Game/Levels/ModArith/L03_add_const.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.ModArith.L02_sub
+ 
+ World "ModArith"
+diff --git a/Game/Levels/ModArith/L04_mul_const.lean b/Game/Levels/ModArith/L04_mul_const.lean
+index c64b215..712cc3e 100644
+--- a/Game/Levels/ModArith/L04_mul_const.lean
++++ b/Game/Levels/ModArith/L04_mul_const.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.ModArith.L03_add_const
+ 
+ World "ModArith"
+diff --git a/Game/Levels/ModArith/L05_mul.lean b/Game/Levels/ModArith/L05_mul.lean
+index f8ad9af..e684750 100644
+--- a/Game/Levels/ModArith/L05_mul.lean
++++ b/Game/Levels/ModArith/L05_mul.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.ModArith.L04_mul_const
+ 
+ World "ModArith"
+diff --git a/Game/Levels/ModArith/L06_pow.lean b/Game/Levels/ModArith/L06_pow.lean
+index a086757..29786bc 100644
+--- a/Game/Levels/ModArith/L06_pow.lean
++++ b/Game/Levels/ModArith/L06_pow.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.ModArith.L05_mul
+ 
+ World "ModArith"
+diff --git a/Game/Levels/ModArith/L07_poly.lean b/Game/Levels/ModArith/L07_poly.lean
+index 3f15ae6..bb48dbc 100644
+--- a/Game/Levels/ModArith/L07_poly.lean
++++ b/Game/Levels/ModArith/L07_poly.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.ModArith.L06_pow
+ 
+ World "ModArith"
+diff --git a/Game/Levels/Problems/L01_large_powers.lean b/Game/Levels/Problems/L01_large_powers.lean
+index e9e972b..c9fe2f3 100644
+--- a/Game/Levels/Problems/L01_large_powers.lean
++++ b/Game/Levels/Problems/L01_large_powers.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Metadata
+ import Game.Levels.Definitions
+ import Game.Doc.Definitions
+diff --git a/Game/Levels/Problems/L02_cancel.lean b/Game/Levels/Problems/L02_cancel.lean
+index d125c02..8b6f55d 100644
+--- a/Game/Levels/Problems/L02_cancel.lean
++++ b/Game/Levels/Problems/L02_cancel.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Problems.L01_large_powers
+ 
+ World "Problems"
+diff --git a/Game/Levels/Problems/L03_crt.lean b/Game/Levels/Problems/L03_crt.lean
+index 125bb8f..186a6ef 100644
+--- a/Game/Levels/Problems/L03_crt.lean
++++ b/Game/Levels/Problems/L03_crt.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Problems.L02_cancel
+ 
+ World "Problems"
+diff --git a/Game/Levels/Problems/L04_lincong.lean b/Game/Levels/Problems/L04_lincong.lean
+index 4296bd6..e09532f 100644
+--- a/Game/Levels/Problems/L04_lincong.lean
++++ b/Game/Levels/Problems/L04_lincong.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Problems.L03_crt
+ 
+ World "Problems"
+diff --git a/Game/Levels/Problems/L05_euclid.lean b/Game/Levels/Problems/L05_euclid.lean
+index 1d19a46..53e5eb6 100644
+--- a/Game/Levels/Problems/L05_euclid.lean
++++ b/Game/Levels/Problems/L05_euclid.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Problems.L04_lincong
+ 
+ World "Problems"
+diff --git a/Game/Levels/Problems/L06_shrink_shift.lean b/Game/Levels/Problems/L06_shrink_shift.lean
+index 2b7004f..a052100 100644
+--- a/Game/Levels/Problems/L06_shrink_shift.lean
++++ b/Game/Levels/Problems/L06_shrink_shift.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Problems.L05_euclid
+ 
+ 
+diff --git a/Game/Levels/Problems/L07_quadratic.lean b/Game/Levels/Problems/L07_quadratic.lean
+index 26beb63..42ba9d0 100644
+--- a/Game/Levels/Problems/L07_quadratic.lean
++++ b/Game/Levels/Problems/L07_quadratic.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Problems.L06_shrink_shift
+ 
+ World "Problems"
+diff --git a/Game/Levels/Problems/L08_system.lean b/Game/Levels/Problems/L08_system.lean
+index e88080d..535a3bc 100644
+--- a/Game/Levels/Problems/L08_system.lean
++++ b/Game/Levels/Problems/L08_system.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Game.Levels.Problems.L07_quadratic
+ 
+ 
+diff --git a/Game/MathlibImports.lean b/Game/MathlibImports.lean
+new file mode 100644
+index 0000000..e28e155
+--- /dev/null
++++ b/Game/MathlibImports.lean
+@@ -0,0 +1,33 @@
++-- The Lean Offline app: the modules that define what the game uses and its tactics,
++-- instead of all of Mathlib.Tactic (content/patches/NumberTheoryGame/narrow-imports.patch).
++import Lean.Elab.Tactic.ElabTerm
++import Lean.Elab.Tactic.RCases
++import Lean.Elab.Tactic.Unfold
++import Mathlib.Algebra.Algebra.Defs
++import Mathlib.Algebra.Group.Basic
++import Mathlib.Algebra.Group.Defs
++import Mathlib.Algebra.Group.DivInvMonoid
++import Mathlib.Algebra.Group.Int.Defs
++import Mathlib.Algebra.Group.Monoid
++import Mathlib.Algebra.GroupWithZero.Defs
++import Mathlib.Algebra.Polynomial.Basic
++import Mathlib.Algebra.Ring.Defs
++import Mathlib.Algebra.Ring.Int.Defs
++import Mathlib.Algebra.Ring.Nat
++import Mathlib.Basic.Logic.Basic
++import Mathlib.Basic.Unique
++import Mathlib.Data.Int.Cast.Defs
++import Mathlib.Data.Nat.Cast.Defs
++import Mathlib.Tactic.Assume
++import Mathlib.Tactic.Cases
++import Mathlib.Tactic.Have
++import Mathlib.Tactic.Lemma
++import Mathlib.Tactic.NormNum.Basic
++import Mathlib.Tactic.NormNum.Pow
++import Mathlib.Tactic.NormNum.Result
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Ring.Basic
++import Mathlib.Tactic.Ring.Common
++import Mathlib.Tactic.Ring.RingNF
++import Mathlib.Tactic.Use
++import Mathlib.Util.VersoRoles
+diff --git a/Game/Metadata.lean b/Game/Metadata.lean
+index 07bd307..4f169a8 100644
+--- a/Game/Metadata.lean
++++ b/Game/Metadata.lean
+@@ -1,5 +1,5 @@
+ import GameApi
+-import Mathlib.Tactic
++import Game.MathlibImports
+ 
+ /-! Use this file to add things that should be available in all levels.
+ 

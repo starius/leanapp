@@ -17,11 +17,12 @@ installed and prepared (launched once).
                                   runs nothing before Continue (a command writing a marker file);
                                   Lean killed: nothing runs again either; a command handed back by
                                   Stop stays in the input after a kill
-  console_test.py imports [STOCK] clear data; `import Mathlib.Tactic` (the dialog says that not
-                                  all of Mathlib is there): the libraries installed with
+  console_test.py imports [STOCK] clear data; the common parts of Mathlib (the dialog says that
+                                  not all of Mathlib is there): the libraries installed with
                                   progress, console_probe.py's `mathlib` commands (compared with
-                                  STOCK, run with the same header); `import Mathlib`, which the
-                                  app does not have, gets Lean's error; Mathlib.Tactic
+                                  STOCK, run with the same header); `import Mathlib` and
+                                  `import Mathlib.Tactic`, which the app does not have, get Lean's
+                                  error; the common parts again
   console_test.py export          the session saved through the document picker
   console_test.py both            a level and the console at the same time, each with its own Lean
   console_test.py looks           screenshots: languages, the imports dialog, dark mode
@@ -31,7 +32,7 @@ import json, re, sys, time
 sys.path.insert(0, ".")
 from device_test import DevTools, adb, PKG
 from multigame_test import S, expect, failed, sh, shot, launch, set_hooks, api, start, NNG
-from console_probe import CORE, MATHLIB, SEVERITY
+from console_probe import CORE, MATHLIB, MATHLIB_HEADER, SEVERITY
 
 CONSOLE = f"/data/data/{PKG}/files/console"
 MARKER = f"{CONSOLE}/work/marker"
@@ -375,7 +376,7 @@ def t_input():
         seen.append(c.value())
     expect(seen == ["#eval 6 * 7", "#check (1 : Nat) -- →", "#eval 6 * 7", "draft text"], f"history {seen}")
     # import lines open the imports dialog; cancelled (button or Escape), the input stays as typed
-    typed = "import Mathlib.Tactic\n-- then\n#eval 1"
+    typed = MATHLIB_HEADER + "\n-- then\n#eval 1"
     c.set_input(typed)
     c.click("run")
     time.sleep(1)
@@ -608,7 +609,7 @@ def t_imports(stock_json=None):
     shot("console-installing")
     s = c.wait(lambda s: s["phase"] == "ready" and not s["busy"], "Mathlib loaded", 1800)
     print(f"installed and loaded in {time.time() - t0:.0f} s")
-    expect(s["header"] == "import Mathlib.Tactic", f"header {s['header']!r}")
+    expect(s["header"] == MATHLIB_HEADER, f"header {s['header']!r}")
     expect(s["waiting"] and len(s["commands"]) == 1, "the command waits for Continue")
     c.click("continue")
     c.wait(lambda s: not s["busy"] and not s["waiting"], "Continue", 120)
@@ -622,16 +623,21 @@ def t_imports(stock_json=None):
             break
     shot("console-mathlib")
     compare("mathlib", cells, stock)
-    # an import that does not exist: all of Mathlib, which the app does not have
-    c.click("header-chip")
-    time.sleep(0.5)
-    c.eval("document.querySelector('#imports input[value=other]').click(); true")
-    c.eval("""(() => { const t = document.querySelector('#imports textarea'); t.value = 'import Mathlib'
-      t.dispatchEvent(new Event('input', {bubbles: true})); document.querySelector('#imports button.primary').click(); return true })()""")
-    s = c.wait(lambda s: s["phase"] == "stopped" and s["error"], "an import error", 120)
-    expect(s["error"]["kind"] == "header", f"error {s['error']}")
-    print("header answer:", s["headerAnswer"])
-    expect(any(m["severity"] == 1 for m in s["headerAnswer"] or []), "Lean's error at the imports")
+    # imports that do not exist: Mathlib.Tactic, then all of Mathlib, which the app does not have
+    for missing in ("import Mathlib.Tactic", "import Mathlib"):
+        if missing == "import Mathlib":
+            c.request("header", text=MATHLIB_HEADER)
+            c.wait(lambda s: s["phase"] == "ready" and not s["busy"], "the common parts again", 300)
+        c.click("header-chip")
+        time.sleep(0.5)
+        c.eval("document.querySelector('#imports input[value=other]').click(); true")
+        c.eval("""(() => { const t = document.querySelector('#imports textarea'); t.value = %s
+          t.dispatchEvent(new Event('input', {bubbles: true})); document.querySelector('#imports button.primary').click(); return true })()"""
+               % json.dumps(missing))
+        s = c.wait(lambda s: s["phase"] == "stopped" and s["error"], f"an import error ({missing})", 120)
+        expect(s["error"]["kind"] == "header", f"error {s['error']}")
+        print("header answer:", s["headerAnswer"])
+        expect(any(m["severity"] == 1 for m in s["headerAnswer"] or []), f"Lean's error at the imports ({missing})")
     time.sleep(1)
     view = c.eval("""({status: document.getElementById('status').innerText, top: document.getElementById('log').scrollTop,
       cont: document.getElementById('continue-bar').hidden})""")
@@ -658,22 +664,22 @@ def t_imports(stock_json=None):
     # not an import
     r = c.request("header", text="def x := 1")
     expect(not r["ok"] and r["status"] == 400, f"a header with other than imports is refused ({r})")
-    # Mathlib.Tactic
-    r = c.request("header", text="import Mathlib.Tactic")
-    expect(r["ok"], f"Mathlib.Tactic ({r})")
-    c.wait(lambda s: s["phase"] == "ready" and not s["busy"], "Mathlib.Tactic loaded", 300)
+    # the common parts of Mathlib
+    r = c.request("header", text=MATHLIB_HEADER)
+    expect(r["ok"], f"the common parts ({r})")
+    c.wait(lambda s: s["phase"] == "ready" and not s["busy"], "the common parts loaded", 300)
     s = c.state()
     if s["waiting"]:
         c.click("continue")
         c.wait(lambda s: not s["busy"] and not s["waiting"], "Continue", 300)
     dt, ans = c.run("example : (2 : ℝ) + 2 = 4 := by norm_num")
-    expect(ans == [], f"norm_num with Mathlib.Tactic ({ans})")
+    expect(ans == [], f"norm_num with the common parts ({ans})")
     # import lines typed: once the dialog is applied, the rest stays in the input
-    c.set_input("import Mathlib.Data.Real.Basic\n#eval 5")
+    c.set_input("import Mathlib.Data.Nat.Prime.Basic\n#eval 5")
     c.click("run")
     time.sleep(1)
     c.eval("document.querySelector('#imports button.primary').click(); true")
-    s = c.wait(lambda s: s["header"] == "import Mathlib.Tactic\nimport Mathlib.Data.Real.Basic" and s["phase"] == "ready"
+    s = c.wait(lambda s: s["header"] == MATHLIB_HEADER + "\nimport Mathlib.Data.Nat.Prime.Basic" and s["phase"] == "ready"
                and not s["busy"], "the imports applied", 300)
     expect(c.value() == "#eval 5", f"applied: the rest in the input ({c.value()!r})")
 

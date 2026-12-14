@@ -5,17 +5,18 @@ that tests (diff_check.py) run against the installed layout rather than the buil
   install_emulate.py --assets ASSETS_CONTENT_DIR --dest DIR [--game owner/repo ...]
 
 Installs the eager bundles and those of the given games (all games without --game): each
-bundle is extracted to a staging directory, its SHA-256 and file count are verified, its .olean
-files are unfiltered (content/olean_filter.py; the bundle's "filter"), and its files are moved
-into DEST. Prints one line per game: `owner/repo LEAN_PATH GAME_DIR`.
+bundle is decompressed (xz, the bundle's "compression") and extracted to a staging directory,
+its SHA-256 and file count are verified, its .olean files are unfiltered
+(content/olean_filter.py; the bundle's "filter"), and its files are moved into DEST. Prints one line per game: `owner/repo LEAN_PATH GAME_DIR`.
 """
-import argparse, hashlib, json, shutil, subprocess, sys, tarfile
+import argparse, hashlib, json, lzma, shutil, sys, tarfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "content"))
 import olean_filter  # noqa: E402
 
 FILTERS = {None, "olean-ptr"}
+COMPRESSIONS = {"xz"}
 
 
 def main():
@@ -47,10 +48,12 @@ def main():
             sys.exit(f"{b['file']}: SHA-256 mismatch")
         if b.get("filter") not in FILTERS:
             sys.exit(f"{b['file']}: unknown filter {b.get('filter')}")
+        if b.get("compression") not in COMPRESSIONS:
+            sys.exit(f"{b['file']}: unknown compression {b.get('compression')}")
         stage = dest / ".staging" / b["file"]
         shutil.rmtree(stage, ignore_errors=True)
         stage.mkdir(parents=True)
-        tar = subprocess.run(["zstd", "-d", "-c", "--long=27"], input=data, capture_output=True, check=True).stdout
+        tar = lzma.decompress(data, format=lzma.FORMAT_XZ)
         tar_path = stage.parent / (b["file"] + ".tar")
         tar_path.write_bytes(tar)
         with tarfile.open(tar_path) as t:

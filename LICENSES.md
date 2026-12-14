@@ -9,7 +9,7 @@ their authors and links (`assets/credits.json`, from `credits/components.json`,
 Each release is published with two companion files:
 - `lean-offline-VERSION-source.tar.xz`, the source of every part at the revision that was
   built, with its license files (listed in its `SOURCES.md`), except the prebuilt Android
-  libraries (AndroidX, the Kotlin standard library, zstd-jni) and the NDK's C++ runtime;
+  libraries (AndroidX, the Kotlin standard library, XZ for Java) and the NDK's C++ runtime;
 - `lean-offline-VERSION-notices.txt`, this file followed by the license texts of every part:
   the APK's `assets/notices.txt`.
 
@@ -39,7 +39,7 @@ Each release is published with two companion files:
 | mimalloc | `libleanshared.so` | MIT |
 | GMP | `libleanshared.so`, linked statically | LGPL-3.0 (GMP is dual-licensed under LGPLv3 or GPLv2; used here under LGPLv3) |
 | LLVM libc++ (Android NDK) | `libc++_shared.so` | Apache-2.0 with LLVM Exceptions |
-| zstd-jni, with Zstandard | `libzstd-jni-1.5.7-6.so`, `classes.dex` | BSD-2-Clause; Zstandard BSD-3-Clause |
+| XZ for Java | `classes.dex` | 0BSD |
 | AndroidX (webkit, core, annotation and annotation-experimental, lifecycle, versionedparcelable, collection, arch core), Kotlin standard library, JetBrains Java Annotations | `classes.dex` | Apache-2.0 |
 
 ## The GPL-3.0 parts and what the app changes

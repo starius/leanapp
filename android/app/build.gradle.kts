@@ -63,8 +63,8 @@ android {
     }
 
     androidResources {
-        // bundles are already zstd-compressed
-        noCompress += listOf("zst")
+        // bundles are already xz-compressed
+        noCompress += listOf("xz")
     }
 
     compileOptions {
@@ -87,7 +87,7 @@ kotlin {
 
 dependencies {
     implementation("androidx.webkit:webkit:1.14.0")
-    implementation("com.github.luben:zstd-jni:1.5.7-6@aar")
+    implementation("org.tukaani:xz:1.12")
     testImplementation("junit:junit:4.13.2")
     // Android's org.json is a stub in local unit tests
     testImplementation("org.json:json:20240303")

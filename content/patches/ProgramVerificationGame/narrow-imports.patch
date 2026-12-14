@@ -1,0 +1,106 @@
+diff --git a/Game/Machines.lean b/Game/Machines.lean
+index 4cc708d..552d86c 100644
+--- a/Game/Machines.lean
++++ b/Game/Machines.lean
+@@ -1,4 +1,4 @@
+-import Mathlib.Tactic
++import Game.MathlibImports
+ import Cslib.Foundations.Semantics.LTS.Basic
+ import Cslib.Foundations.Semantics.LTS.Simulation
+ import Cslib.Foundations.Semantics.LTS.Bisimulation
+diff --git a/Game/MathlibImports.lean b/Game/MathlibImports.lean
+new file mode 100644
+index 0000000..4c2407d
+--- /dev/null
++++ b/Game/MathlibImports.lean
+@@ -0,0 +1,90 @@
++-- The Lean Offline app: the modules that define what the game uses and its tactics,
++-- instead of all of Mathlib.Tactic (content/patches/ProgramVerificationGame/narrow-imports.patch).
++import Batteries.Classes.Order
++import Cslib.Algorithms.Lean.Sort.Insertion
++import Cslib.Algorithms.Lean.TimeM
++import Cslib.Computability.Automata.Acceptors.Acceptor
++import Cslib.Computability.Automata.DA.Basic
++import Cslib.Foundations.Semantics.FLTS.Basic
++import Cslib.Foundations.Semantics.LTS.Basic
++import Cslib.Foundations.Semantics.LTS.Bisimulation
++import Cslib.Foundations.Semantics.LTS.HasTau
++import Cslib.Foundations.Semantics.LTS.Relation
++import Cslib.Foundations.Semantics.LTS.Simulation
++import Cslib.Foundations.Semantics.LTS.TraceEq
++import Lean.Elab.Tactic.BuiltinTactic
++import Lean.Elab.Tactic.Decide
++import Lean.Elab.Tactic.ElabTerm
++import Lean.Elab.Tactic.Induction
++import Lean.Elab.Tactic.Omega.Frontend
++import Lean.Elab.Tactic.RCases
++import Lean.Elab.Tactic.Rwa
++import Lean.Elab.Tactic.Show
++import Lean.Elab.Tactic.Simp
++import Lean.Elab.Tactic.Simpa
++import Lean.Elab.Tactic.Unfold
++import Lean.Parser.Tactic
++import Mathlib.Algebra.Group.Int.Defs
++import Mathlib.Algebra.Group.Monoid
++import Mathlib.Algebra.Group.Nat.Defs
++import Mathlib.Algebra.Group.Semigroup
++import Mathlib.Algebra.GroupWithZero.Defs
++import Mathlib.Algebra.GroupWithZero.Nat
++import Mathlib.Algebra.NeZero
++import Mathlib.Algebra.Order.Group.Nat
++import Mathlib.Algebra.Order.GroupWithZero.Canonical
++import Mathlib.Algebra.Order.IsBotOne
++import Mathlib.Algebra.Order.Monoid.Canonical.Defs
++import Mathlib.Algebra.Order.Monoid.Defs
++import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
++import Mathlib.Algebra.Order.Monoid.Unbundled.Defs
++import Mathlib.Algebra.Order.Ring.Defs
++import Mathlib.Algebra.Order.Ring.Int
++import Mathlib.Algebra.Order.Ring.Nat
++import Mathlib.Algebra.Order.Round
++import Mathlib.Algebra.Ring.Defs
++import Mathlib.Algebra.Ring.Int.Defs
++import Mathlib.Algebra.Ring.Nat
++import Mathlib.Basic.Finite.Defs
++import Mathlib.Basic.IsEmpty.Defs
++import Mathlib.Basic.Logic.Basic
++import Mathlib.Basic.Real.Basic
++import Mathlib.Computability.Language
++import Mathlib.Control.Basic
++import Mathlib.Control.Traversable.Basic
++import Mathlib.Data.Bool.Basic
++import Mathlib.Data.Int.Cast.Defs
++import Mathlib.Data.Int.Order.Basic
++import Mathlib.Data.List.Sort
++import Mathlib.Data.Nat.Basic
++import Mathlib.Data.Nat.Cast.Defs
++import Mathlib.Data.Part
++import Mathlib.Data.Set.Defs
++import Mathlib.Data.Set.Insert
++import Mathlib.Logic.Function.Defs
++import Mathlib.Logic.Pairwise
++import Mathlib.Logic.Relation
++import Mathlib.Order.Defs.LinearOrder
++import Mathlib.Order.Defs.PartialOrder
++import Mathlib.Order.Defs.Unbundled
++import Mathlib.Order.RelClasses
++import Mathlib.Tactic.ApplyAt
++import Mathlib.Tactic.ApplyWith
++import Mathlib.Tactic.Assume
++import Mathlib.Tactic.Have
++import Mathlib.Tactic.Lemma
++import Mathlib.Tactic.Linter
++import Mathlib.Tactic.Linter.Style
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.NormNum.Basic
++import Mathlib.Tactic.NormNum.Core
++import Mathlib.Tactic.NormNum.Ineq
++import Mathlib.Tactic.NormNum.Result
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Ring.Basic
++import Mathlib.Tactic.Ring.Common
++import Mathlib.Tactic.Ring.RingNF
++import Mathlib.Tactic.SplitIfs
++import Mathlib.Tactic.Tauto
++import Mathlib.Tactic.Use
++import Mathlib.Util.VersoRoles
