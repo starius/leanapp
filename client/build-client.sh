@@ -43,6 +43,8 @@
 # restarted app hands the picked file to the game's import popup (MainActivity.offerPickedFile).
 # intro-code-blocks.patch: an introduction or conclusion is split into chat messages at blank
 # lines, but no longer inside a code block, whose parts showed as separate messages of raw text.
+# step-scroll.patch: tapping inside a proof step (e.g. to copy a hypothesis) selects the step;
+# the panel tapped in no longer jumps to the step's start, only the other panel follows.
 # zz-progress-export-import.patch: the menu's Download and Upload are "Export progress" and
 # "Import progress" (and so in every text that names them, in all languages): nothing leaves
 # the phone or comes from the web.

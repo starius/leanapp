@@ -770,6 +770,9 @@ Patches in `client/`:
 - `intro-code-blocks.patch`: an introduction or conclusion is split into chat messages at blank
   lines, but not inside a fenced code block. A conclusion with a blank line in its code (Logic's
   "And" world) showed the parts of the code as separate messages of raw text.
+- `step-scroll.patch`: tapping inside a proof step selects it, and selecting a step scrolled each
+  panel to the step's start. In a long step that jumped away from what was tapped (e.g. a
+  hypothesis tapped to copy it); now the panel that was tapped in stays, the other one follows.
 
 The app (`bridge.js`): tapping monospaced text copies it to the clipboard, as selecting it by
 hand is hard on a phone. That covers `code` in texts, a goal's expression, a line of

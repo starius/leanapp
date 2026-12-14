@@ -1,0 +1,22 @@
+diff --git a/client/src/hooks/useStepSelection.ts b/client/src/hooks/useStepSelection.ts
+index c168adb..1cdc2fe 100644
+--- a/client/src/hooks/useStepSelection.ts
++++ b/client/src/hooks/useStepSelection.ts
+@@ -66,11 +66,16 @@ export function scrollToTop(
+   scroller.scrollTo({ top: scroller.scrollTop + offset - 8, behavior })
+ }
+ 
+-/** Scrolls to the start of the first element of the selected step inside `ref` */
++/**
++ * Scrolls to the start of the first element of the selected step inside `ref`, unless the step
++ * was selected inside `ref`: there the player sees what they tapped, and a jump to the start
++ * of a long step would lose it (e.g. after tapping a hypothesis to copy it)
++ */
+ export function useScrollToSelectedStep(ref: RefObject<HTMLElement | null>) {
+   const selectedStep = useAtomValue(selectedStepAtom)
+   useEffect(() => {
+     if (selectedStep === undefined) return
++    if (ref.current?.contains(document.activeElement)) return
+     const element = firstStepElement(ref.current, selectedStep)
+     if (element) scrollToTop(element, 'smooth')
+   }, [ref, selectedStep])
