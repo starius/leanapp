@@ -5,7 +5,6 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -65,7 +64,8 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setupSystemBars()
         content = ContentStore.get(this)
-        setContentView(View(this).apply { setBackgroundColor(Color.WHITE) })
+        // the blue strip under the status bar, whose icons are white
+        setContentView(edgeToEdge(View(this)))
         // recovery and the first-launch install first, then the client
         prepareContent(content) { startApp() }
     }

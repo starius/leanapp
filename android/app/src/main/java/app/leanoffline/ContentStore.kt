@@ -140,6 +140,19 @@ class ContentStore private constructor(private val context: Context) {
     private val failedExtract = AtomicBoolean(false)
     /** receives (done, total) compressed bytes of the first-launch install; set by the activity */
     @Volatile var progressListener: ((Long, Long) -> Unit)? = null
+    /**
+     * Whether recovery is deleting files (after an update changed bundles, many thousands of
+     * them, seconds on a slow phone); [removingListener] hears when it starts
+     */
+    @Volatile var removing = false
+        private set
+    @Volatile var removingListener: (() -> Unit)? = null
+
+    private fun startRemoving() {
+        if (removing) return
+        removing = true
+        removingListener?.invoke()
+    }
 
     /** Test builds only: pauses at named points, from `files/test-hooks.json` (root-written). */
     private val hooks: JSONObject? by lazy {
@@ -177,7 +190,19 @@ class ContentStore private constructor(private val context: Context) {
     @Synchronized
     private fun recover() {
         if (recovered) return
-        File(context.filesDir, "content").takeIf { it.exists() }?.deleteRecursively() // v0.1/v0.2
+        try {
+            recoverFiles()
+        } finally {
+            removing = false
+        }
+        recovered = true
+    }
+
+    private fun recoverFiles() {
+        File(context.filesDir, "content").takeIf { it.exists() }?.let { // v0.1/v0.2
+            startRemoving()
+            it.deleteRecursively()
+        }
         staging.deleteRecursively()
         records.mkdirs()
         // an interrupted install. With a record of the same contents it had finished (killed
@@ -188,6 +213,7 @@ class ContentStore private constructor(private val context: Context) {
             val record = recordFile(name)
             val done = sha(j) != null && sha(j) == sha(record)
             if (!done) {
+                startRemoving()
                 if (record.exists()) {
                     deleteListed(record)
                     record.delete()
@@ -204,13 +230,14 @@ class ContentStore private constructor(private val context: Context) {
             val b = bundles[name]
             val sha = try { JSONObject(r.readText()).getString("sha256") } catch (_: Exception) { null }
             if (b == null || b.sha256 != sha) {
+                startRemoving()
                 Log.i(TAG, "removing bundle $name")
+                pause("duringRemoval")
                 deleteListed(r)
                 r.delete()
             }
         }
         pruneEmptyDirs(root)
-        recovered = true
     }
 
     private fun sha(recordOrJournal: File): String? =

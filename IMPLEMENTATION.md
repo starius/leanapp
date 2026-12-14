@@ -205,6 +205,14 @@ work rather than starting its own, and callbacks posted to a destroyed activity 
 
 Every step can be redone after another interruption.
 
+The progress screen ("Preparing the Lean libraries…") shows as soon as there is something to
+unpack, and also when preparing takes longer than 0.3 s with nothing unpacked yet. That is
+mostly recovery deleting the files of bundles that an update changed: thousands of files,
+seconds on an old phone, which showed a blank white screen. While it deletes, the screen
+says "Removing the libraries of the previous version…" with a moving bar.
+`tools/start_screen_test.py OLD.apk NEW.apk` checks it on the rig, with the deletion slowed
+down by a test hook (`duringRemoval`).
+
 Opening a game prefetches its bundles. `start` returns at once with phase `loading`, which
 the client shows as "Loading the libraries of the game…". The process is spawned under the
 lifecycle lock, and only if the instance is still current. Checks wait for installation and

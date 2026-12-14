@@ -17,8 +17,10 @@ import android.widget.TextView
  * Waits for [ContentStore.prepare] (recovery, then the first-launch install), which every
  * activity of the process shares: a recreated activity, or one that Android restores without
  * the others, attaches to the running work instead of starting its own. The progress screen
- * appears only when there is something to install; a failure shows why, with Retry. Then runs
- * [onReady] on the main thread, unless the activity is gone.
+ * appears when there is something to install, or when preparing takes longer than a moment
+ * (e.g. deleting the previous version's files after an update), so that the screen is never
+ * blank for long; a failure shows why, with Retry. Then runs [onReady] on the main thread,
+ * unless the activity is gone.
  */
 fun Activity.prepareContent(content: ContentStore, onReady: () -> Unit) {
     val main = Handler(Looper.getMainLooper())
@@ -37,9 +39,20 @@ fun Activity.prepareContent(content: ContentStore, onReady: () -> Unit) {
         addView(title); addView(detail); addView(bar); addView(status); addView(retry)
     }
     var shown = false
+    var ready = false
+    fun show() {
+        if (!shown) { setContentView(edgeToEdge(layout)); shown = true }
+    }
+    content.removingListener = {
+        onMain {
+            show()
+            if (bar.isIndeterminate) status.text = getString(R.string.preparing_removing)
+        }
+    }
     content.progressListener = { done, total ->
         onMain {
-            if (!shown) { setContentView(edgeToEdge(layout)); shown = true }
+            show()
+            bar.isIndeterminate = false
             bar.progress = if (total > 0) (done * 1000 / total).toInt() else 0
             status.text = getString(
                 R.string.progress_of,
@@ -51,16 +64,28 @@ fun Activity.prepareContent(content: ContentStore, onReady: () -> Unit) {
 
     fun run() {
         retry.visibility = View.GONE
+        bar.isIndeterminate = true
+        status.text = ""
+        // usually ready at once; if not, the screen says what is going on
+        main.postDelayed({
+            if (!isDestroyed && !ready) {
+                show()
+                if (content.removing && bar.isIndeterminate) status.text = getString(R.string.preparing_removing)
+            }
+        }, 300)
         content.prepare().whenComplete { _, err ->
             val e = if (err is java.util.concurrent.CompletionException) err.cause ?: err else err
             onMain {
                 if (e == null) {
+                    ready = true
                     content.progressListener = null
+                    content.removingListener = null
                     onReady()
                     return@onMain
                 }
                 Log.e("LeanOffline", "content install failed", e)
-                if (!shown) { setContentView(edgeToEdge(layout)); shown = true }
+                show()
+                bar.isIndeterminate = false
                 status.text = if (e is NotEnoughStorage) getString(
                     R.string.error_storage,
                     Formatter.formatShortFileSize(this, e.needed),
