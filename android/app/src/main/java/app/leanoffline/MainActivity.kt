@@ -58,6 +58,8 @@ class MainActivity : Activity() {
     private class Picked(val name: String, val text: String?, val error: String?)
     private var pickedAfterRestart: Picked? = null
     private var pageLoaded = false
+    /** How exports ended, for the page (see [exportEnded]) */
+    private val exportResults = mutableListOf<JSONObject>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -144,6 +146,7 @@ class MainActivity : Activity() {
             override fun onPageFinished(view: WebView, url: String?) {
                 pageLoaded = true
                 offerPickedFile()
+                offerExportResults()
             }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -252,9 +255,10 @@ class MainActivity : Activity() {
                 }
                 try {
                     startActivityForResult(intent, REQUEST_SAVE)
-                } catch (_: ActivityNotFoundException) {
+                } catch (e: ActivityNotFoundException) {
                     pendingDownload = null
                     pendingExportFile().delete()
+                    exportEnded(JSONObject().put("status", "failed").put("error", e.message ?: "no app to save files").put("text", text))
                 }
             }
         }
@@ -294,21 +298,43 @@ class MainActivity : Activity() {
                 val text = pendingDownload ?: try { file.takeIf { it.isFile }?.readText() } catch (_: IOException) { null }
                 pendingDownload = null
                 file.delete()
-                val uri = (if (resultCode == RESULT_OK) data?.data else null) ?: return
+                val uri = if (resultCode == RESULT_OK) data?.data else null
+                // the page tells exports apart by their text, e.g. which one is to delete the
+                // progress it saved (client/zz-progress-games.patch)
+                if (uri == null) {
+                    exportEnded(JSONObject().put("status", "cancelled").putOpt("text", text))
+                    return
+                }
                 val delay = content.testHook("slowExport")?.toLongOrNull() ?: 0
                 io.execute {
+                    val result = JSONObject().putOpt("text", text)
+                    val name = displayName(uri) ?: uri.lastPathSegment ?: ""
                     try {
                         if (delay > 0) Thread.sleep(delay) // test builds: a slow write
-                        if (text != null) {
-                            contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) }
-                        } else {
-                            // nothing to save: no empty file
-                            Log.w(TAG, "the text to export is gone")
-                            DocumentsContract.deleteDocument(contentResolver, uri)
+                        if (text == null) throw IOException("the text to export is gone")
+                        val bytes = text.toByteArray(Charsets.UTF_8)
+                        contentResolver.openOutputStream(uri, "wt")?.use { it.write(bytes) }
+                            ?: throw IOException("cannot write $uri")
+                        // the page says what was exported: only what is in the file
+                        val saved = contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                        if (saved == null || !saved.contentEquals(bytes)) {
+                            throw IOException("the saved file differs from the export (${saved?.size} of ${bytes.size} bytes)")
                         }
+                        result.put("status", "saved").put("name", name)
+                        Log.i(TAG, "exported ${bytes.size} bytes")
                     } catch (e: Exception) {
                         Log.e(TAG, "saving failed", e)
+                        // no empty or partial file; if it stays, the page says so
+                        val deleted = try {
+                            DocumentsContract.deleteDocument(contentResolver, uri)
+                        } catch (d: Exception) {
+                            Log.e(TAG, "deleting the failed export failed", d)
+                            false
+                        }
+                        result.put("status", "failed").put("error", e.message ?: e.javaClass.simpleName)
+                        if (!deleted) result.put("leftover", name)
                     }
+                    onMain { exportEnded(result) }
                 }
             }
         }
@@ -333,9 +359,7 @@ class MainActivity : Activity() {
 
     /** The name and text of a picked file (at most [MAX_IMPORT] bytes) */
     private fun readPicked(uri: Uri): Picked {
-        val name = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
-            if (c.moveToFirst()) c.getString(0) else null
-        } ?: uri.lastPathSegment ?: "progress.json"
+        val name = displayName(uri) ?: uri.lastPathSegment ?: "progress.json"
         val bytes = contentResolver.openInputStream(uri)?.use { input ->
             val out = java.io.ByteArrayOutputStream()
             val buf = ByteArray(1 shl 16)
@@ -350,6 +374,14 @@ class MainActivity : Activity() {
         return Picked(name, bytes.toString(Charsets.UTF_8), null)
     }
 
+    private fun displayName(uri: Uri): String? = try {
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        }
+    } catch (_: Exception) {
+        null
+    }
+
     /** Hands [pickedAfterRestart] to the page once it is loaded (client/import-after-restart.patch). */
     private fun offerPickedFile() {
         val picked = pickedAfterRestart ?: return
@@ -361,6 +393,26 @@ class MainActivity : Activity() {
         picked.text?.let { file.put("text", it) }
         picked.error?.let { file.put("error", it) }
         wv.evaluateJavascript("window.leanOfflineImport = $file; dispatchEvent(new Event('leanoffline-import'))", null)
+    }
+
+    /**
+     * Tells the page how saving an export ended (status saved with the file's name and text,
+     * cancelled, or failed with the error), once it is loaded: it may be a page loaded after
+     * Android ended the app (client/zz-progress-games.patch, `ExportPopup`).
+     */
+    private fun exportEnded(result: JSONObject) {
+        exportResults.add(result)
+        offerExportResults()
+    }
+
+    private fun offerExportResults() {
+        val wv = webView ?: return
+        if (!pageLoaded) return
+        while (exportResults.isNotEmpty()) {
+            val result = exportResults.removeAt(0)
+            Log.i(TAG, "export ${result.optString("status")}")
+            wv.evaluateJavascript("window.leanOfflineExport = $result; dispatchEvent(new Event('leanoffline-export'))", null)
+        }
     }
 
     private fun intercept(request: WebResourceRequest): WebResourceResponse? {

@@ -1870,15 +1870,62 @@ returns, and a file picked when the callback is gone is read by the app and hand
 once it is loaded (`window.leanOfflineImport` and the event `leanoffline-import`;
 `client/import-after-restart.patch`). The game's import popup opens with the file chosen and
 checked, as if it had been picked there, and the player confirms the import. Test:
-`save_roundtrip_test.py GAME kill` ends the app while each dialog is shown; the progress after the
-round trip must equal the progress before.
+`progress_files_test.py export-kill import-kill` ends the app while each dialog is shown.
 
 Each save dialog's result takes the kept text and removes the file at once, on the main thread,
-so a slow write of one export cannot remove the text a later export keeps (`save_roundtrip_test.py
-GAME slow`, with the test hook `slowExport`). The text is kept whole or not at all (written to a
+so a slow write of one export cannot remove the text a later export keeps (`progress_files_test.py
+slow`, with the test hook `slowExport`). The text is kept whole or not at all (written to a
 temporary file and renamed); if it is gone when the dialog returns, the empty file the dialog
 created is deleted. A picked file the restarted app cannot read (e.g. larger than 16 MB) opens
 the import popup with the reason.
+
+## Progress files of several games (v0.6.0)
+
+A progress file of the website holds the progress of one game and does not say which: the
+website's client imports it into the game that is open. On the phone that lost progress: a Robo
+file imported while the Set Theory Game was open replaced the Set Theory Game's progress with
+Robo's worlds, which it does not have, and nothing seemed imported. And neither dialog said what
+was exported or imported.
+
+`client/zz-progress-games.patch` makes Export progress and Import progress popups of their own,
+on every page (the menu of the landing page too):
+
+- Export lists the games with any progress (a completed level or a started proof), each with a
+  checkbox and its worlds and levels (e.g. "Robo (10/12 worlds, 50/70 levels)"); the checked ones
+  go to one file, `{"format": "lean-offline-progress", "version": 1, "games": {"g/owner/repo":
+  progress}}`, each game's progress as the website exports it. When the save dialog returns,
+  `MainActivity` writes the file, reads it back and compares, and hands the result to the page
+  (`window.leanOfflineExport`, event `leanoffline-export`; also after Android ended the app, as for
+  imports): the popup says "Exported 2 games to the file …" with each game's worlds and levels as
+  saved, or that the export was cancelled or failed and which games were not exported (and the
+  name of a partial file Android could not delete). Each result carries the text the export
+  wrote; a file's `exported` time tells exports apart, so a result is matched to its own export.
+- "Export & Delete everything" deletes the game's progress only once its file is saved. The game
+  and its progress at the export are kept in local storage with the export's time (so this also
+  works after Android ended the app): when that export's result comes, the game whose progress
+  was exported is deleted, whichever game is open by then, and only if its progress has not
+  changed since; the popup says whether it was deleted, kept, or changed meanwhile. The deletion
+  is written to local storage before the page shows it; if local storage refuses the record
+  or the deletion, the popup says so and the progress stays, stored and shown (if the record
+  is refused, nothing is exported).
+- Import lists the file's games, each with a checkbox, what the file has and what the device has;
+  a game the app does not have, or whose progress is invalid, is shown but cannot be checked. The
+  checked games' progress replaces theirs (other games are not touched), is read back from local
+  storage, and the popup says which games were imported, or which could not be and why. The new
+  progress is written to local storage before the page shows it, so a write that fails (storage
+  full) changes nothing. A file of one game (the website's, or the app's before) is taken as the
+  game that has all its worlds, each with levels in the world's range, whichever game is open; if
+  several games fit, the one in the file's name, and if that does not decide, the popup asks
+  which game it is. A file that fits no game is not imported. A file the user picks while an
+  earlier one is still being read replaces it.
+
+`tools/progress_files_test.py` tests these flows on a device: export (all, some, cancelled, the
+app ended in the save dialog, two exports with a slow write), import (all, some, the app ended in
+the open dialog, a website file while another game is open, a website file with a level beyond
+the game's, a file that fits several games, invalid files, an unknown game, local storage that
+refuses the write), and "Export & Delete everything" (cancelled, saved, another game opened while
+the file is written, the progress changed meanwhile, local storage refusing the record or the
+deletion). At the end it puts the device's progress back as it was.
 
 ## Milestones
 

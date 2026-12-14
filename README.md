@@ -64,9 +64,11 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
   at the revisions built. The notices file has the license texts of every part, including
   the prebuilt Android libraries and the NDK's C++ runtime, whose source is not in the
   archive.
-- Progress is kept on the phone. From a game's menu you can export it to a file and import
-  it again (Export progress, Import progress), in the website's format. Where a game's levels differ between the
-  website and the version in the app, progress may not line up.
+- Progress is kept on the phone. From the menu you can export the progress of the games you choose
+  to one file and import it again (Export progress, Import progress), here or on another phone;
+  each game's progress is in the website's format, and a game's file from the website can be
+  imported too. Where a game's levels differ between the website and the version in the app,
+  progress may not line up.
 - The app opens where you were: the level, world or game you last had open.
 - The inventory's links to the Mathlib documentation open in the app: it has doc-gen4's pages
   of the declarations and tactics the games link to, with their modules (searchable, with
@@ -119,7 +121,7 @@ APK with your own key:
   Android device checks every level as the app does, with the installed libraries, and must
   give the same results as Lean on the build host with the same libraries.
 - `tools/device_test.py`, `ui_test.py`, `multigame_test.py`, `upgrade_test.py` and
-  `save_roundtrip_test.py` test the APK on an Android device or container. They drive the
+  `progress_files_test.py` test the APK on an Android device or container. They drive the
   client through the WebView's debugging protocol, so they need a test build
   (`LEANAPP_WEBVIEW_DEBUG=true`).
 - `tools/console_probe.py` uses the app's Lean on a device as the planned console would,

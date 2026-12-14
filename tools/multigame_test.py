@@ -71,7 +71,7 @@
                                  background and an update that removed it; rotation and a Lean
                                  gone in the background keep the page
   multigame_test.py solve GAME   (data kept) solve GAME's first level through the UI: progress
-                                 for save_roundtrip_test.py
+                                 for progress tests
   multigame_test.py upgrade-full OLD.apk NEW.apk
                                  OLD with NNG progress (ui_test.py) and NNG's and Robo's libraries
                                  installed, upgraded to NEW: progress kept, every record a bundle
@@ -1060,7 +1060,7 @@ def t_sideways():
 
 def t_solve(gid):
     """Solves the first level of GID by typing its reference solution into the game UI (no data
-    cleared): progress in GID, e.g. for save_roundtrip_test.py."""
+    cleared): progress in GID, e.g. for progress tests."""
     dt = api(launch())
     world, level = first_level(gid)
     ref = reference(gid, world, level)

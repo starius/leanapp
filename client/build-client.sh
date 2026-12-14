@@ -48,6 +48,11 @@
 # zz-progress-export-import.patch: the menu's Download and Upload are "Export progress" and
 # "Import progress" (and so in every text that names them, in all languages): nothing leaves
 # the phone or comes from the web.
+# zz-progress-games.patch: Export progress and Import progress are popups on every page: export
+# the chosen games (those with progress) to one file, import the chosen games of a file; both say
+# which games, with their worlds and levels, were exported or imported, or why not
+# (MainActivity reports how saving ended). A file of one game goes to the game whose worlds and
+# levels it fits; if several fit, the player chooses.
 # The patches apply in the order of their names.
 set -euo pipefail
 
