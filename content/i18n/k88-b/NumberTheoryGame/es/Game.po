@@ -151,7 +151,7 @@ msgstr "**El máximo común divisor, al estilo de Bézout**\n"
 "§10\n"
 "\n"
 "**Intuición:**\n"
-"Trabajar directamente con \"el más grande\" es incómodo en Lean: comparar tamaños no se lleva bien con los números negativos, y demostrar que algo es *el* mayor suele significar compararlo, uno por uno, con todos los demás divisores comunes. La condición de Bézout lo evita todo. Resulta que (¡y lo demostrarás en el nivel siguiente!) *cualquier* §11 que cumpla la condición 2, junto con la condición 1, es automáticamente mayor que cualquier otro divisor común, y eso sale gratis, con una demostración corta. Así que, en lugar de tomar \"máximo\" como definición, lo deducimos como teorema.\n"
+"Trabajar directamente con \"el más grande\" es incómodo en Lean: comparar tamaños no se lleva bien con los números negativos, y demostrar que algo es *el* mayor suele significar compararlo, uno por uno, con todos los demás divisores comunes. La condición de Bézout esquiva todo eso. Resulta que (¡y lo demostrarás en el nivel siguiente!) *cualquier* §11 que cumpla la condición 2, junto con la condición 1, es automáticamente mayor que cualquier otro divisor común, y eso sale gratis, con una demostración corta. Así que, en lugar de tomar \"máximo\" como definición, lo deducimos como teorema.\n"
 "\n"
 "Esta definición por sí sola no obliga a que §12 ni a que §13 sea único. En este juego siempre tendremos en mente un testigo concreto y no negativo.\n"
 "\n"
@@ -226,7 +226,7 @@ msgstr "**Divisibilidad (§0)**\n"
 "§7\n"
 "\n"
 "**Intuición:**\n"
-"Pensar en §8 como \"§9 se puede construir enteramente con copias de §10\" suele hacer el razonamiento más fácil que el enunciado existencial formal.\n"
+"Suele ser más fácil razonar pensando en §8 como \"§9 se puede construir enteramente con copias de §10\" que con el enunciado existencial formal.\n"
 "\n"
 "**Ejemplos:**\n"
 "* §11 es cierto porque §12 (aquí nuestro testigo es §13).\n"
@@ -882,7 +882,7 @@ msgid "Now let's move from numerals to integer variables §0 and §1.\n"
 msgstr "Ahora pasemos de los números concretos a las variables enteras §0 y §1.\n"
 "\n"
 "Queremos demostrar que §2 divide a §3. Por definición, esto significa encontrar algún §4 tal que §5.\n"
-"Fíjate bien en la ecuación: ¡el testigo §6 está a la vista de todos!"
+"Fíjate bien en la ecuación: ¡tienes el testigo §6 delante de las narices!"
 
 #: Game/Levels/Divisibility/L03_dvd_mul_right.lean:16
 msgid "Any integer a divides a * b."
@@ -1178,7 +1178,7 @@ msgid "Now let's combine unpacking a hypothesis with proving a new divisibility 
 "Yes! Unpack §5 using §6 to get §7.\n"
 "\n"
 "Since §8, what witness should you §9 to prove §10?"
-msgstr "¡Ahora combinemos desempaquetar una hipótesis con demostrar un nuevo objetivo de divisibilidad!\n"
+msgstr "¡Ahora juntemos las dos cosas: desempaquetar una hipótesis y demostrar un nuevo objetivo de divisibilidad!\n"
 "\n"
 "Supongamos que §0 divide a §1 (§2). ¿Divide también §3 a §4?\n"
 "¡Sí! Desempaqueta §5 con §6 para obtener §7.\n"
@@ -1433,10 +1433,10 @@ msgid "🎉 INCREDIBLE! 🎉\n"
 "Get ready for World 3, where we will introduce a massive new concept built directly on divisibility: **Modular Congruences**!"
 msgstr "🎉 ¡INCREÍBLE! 🎉\n"
 "\n"
-"¡Has conquistado el mundo 2! Al combinar el escalado y la suma de testigos en §0, has demostrado que los divisores comunes siempre dividen a las combinaciones lineales (§1), un teorema que más adelante impulsará la identidad de Bézout y el máximo común divisor.\n"
+"¡Has conquistado el mundo 2! Al combinar el escalado y la suma de testigos en §0, has demostrado que los divisores comunes siempre dividen a las combinaciones lineales (§1), un teorema en el que más adelante se apoyarán la identidad de Bézout y el máximo común divisor.\n"
 "\n"
 "Ya dominas las tácticas fundamentales §2, §3, §4 y §5.\n"
-"Prepárate para el mundo 3, donde presentaremos un concepto nuevo y enorme construido directamente sobre la divisibilidad: ¡las **congruencias modulares**!"
+"Prepárate para el mundo 3, donde presentaremos un gran concepto nuevo construido directamente sobre la divisibilidad: ¡las **congruencias modulares**!"
 
 #: Game/Levels/Divisors.lean:9
 msgid "Algebra of Divisors"
@@ -1700,7 +1700,7 @@ msgstr "**Descomposición del módulo**\n"
 "Si §0, entonces §1 y §2.\n"
 "\n"
 "**Intuición:**\n"
-"Si una diferencia §3 es un múltiplo de §4 (§5), por pura lógica tiene que ser múltiplo de §6 y múltiplo de §7.\n"
+"Si una diferencia §3 es un múltiplo de §4 (§5), por fuerza es también múltiplo de §6 y de §7.\n"
 "Así que, si dos números son congruentes módulo 15, automáticamente son congruentes módulo 3 y módulo 5.\n"
 "¡Es un paso clave hacia el teorema chino del resto!"
 
@@ -1721,7 +1721,7 @@ msgstr "**Congruencias polinómicas**\n"
 "Si §0, entonces §1 para cualquier polinomio §2 con coeficientes enteros.\n"
 "\n"
 "**Intuición:**\n"
-"Esta es la razón por la que la aritmética modular es realmente útil y no una simple curiosidad: la congruencia módulo §3 es compatible con *todas* las operaciones polinómicas, así que puedes reducir números módulo §4 en cualquier punto de un cálculo sin cambiar el resto final. Es lo que hace que la \"aritmética del reloj\" se comporte como la aritmética de verdad."
+"Esta es la razón por la que la aritmética modular es realmente útil y no una simple curiosidad: la congruencia módulo §3 es compatible con *todas* las operaciones polinómicas, así que puedes reducir números módulo §4 en cualquier paso de un cálculo sin cambiar el resto final. Es lo que hace que la \"aritmética del reloj\" se comporte como la aritmética de verdad."
 
 #: Game/Levels/Congruence/L01_concrete.lean:14
 msgid "Your First Congruence"
@@ -1963,7 +1963,7 @@ msgstr "Desplazar un número por un múltiplo de m."
 #. §0: `mod_add_multiple`
 #: Game/Levels/Congruence/L06_add_mul_mod.lean:23
 msgid "Short and sweet. This fact (§0) will be a lifesaver when we prove divisibility rules and solve linear congruences!"
-msgstr "Breve y sencillo. ¡Este resultado (§0) te salvará la vida cuando demostremos criterios de divisibilidad y resolvamos congruencias lineales!"
+msgstr "Lo bueno, si breve, dos veces bueno. ¡Este resultado (§0) te salvará la vida cuando demostremos criterios de divisibilidad y resolvamos congruencias lineales!"
 
 #: Game/Levels/Congruence/L07_mod_scale.lean:7
 msgid "Scaling the Modulus"
@@ -2270,7 +2270,7 @@ msgstr "Multiplicar una congruencia por una constante."
 #. §0: `mod_mul_const`
 #: Game/Levels/ModArith/L04_mul_const.lean:29
 msgid "Very smooth. Keep §0 in mind — you're going to put it to work right now!"
-msgstr "Muy fluido. Ten presente §0: ¡vas a ponerlo a trabajar ahora mismo!"
+msgstr "Ha ido como la seda. Ten presente §0: ¡vas a ponerlo a trabajar ahora mismo!"
 
 #: Game/Levels/ModArith/L05_mul.lean:7
 msgid "Multiplying Congruences"
@@ -2456,7 +2456,7 @@ msgid "Welcome to Modular Arithmetic!\n"
 "By the end of this world, you will combine all of these operations to prove that **polynomials preserve congruences** (§1) — the master key to proving the classic divisibility rules!"
 msgstr "¡Te damos la bienvenida al mundo \"Aritmética modular\"!\n"
 "\n"
-"En el mundo \"Conoce la congruencia\" demostraste que §0 es una relación de equivalencia. Ahora desbloqueamos su verdadero poder algebraico: ¡puedes sumar, restar, multiplicar y elevar a potencias congruencias sin riesgo, igual que las ecuaciones de siempre!\n"
+"En el mundo \"Conoce la congruencia\" demostraste que §0 es una relación de equivalencia. Ahora desbloqueamos su verdadero poder algebraico: ¡puedes sumar, restar y multiplicar congruencias, y elevarlas a potencias, sin ningún riesgo, igual que las ecuaciones de siempre!\n"
 "\n"
 "Al final de este mundo combinarás todas estas operaciones para demostrar que **los polinomios conservan las congruencias** (§1): ¡la llave maestra para demostrar los criterios de divisibilidad clásicos!"
 
@@ -2702,7 +2702,7 @@ msgstr "Este es el famoso criterio: \"Un número es divisible por 9 si la suma d
 "\n"
 "Como §5, tu arma definitiva §6 del mundo \"Aritmética modular\" lo resolverá al instante.\n"
 "\n"
-"*(Aquí lo demostramos para números de 3 cifras como ilustración limpia y concreta; exactamente el mismo argumento, con un polinomio más largo, lo demuestra para números de cualquier longitud.)*"
+"*(Aquí lo demostramos para números de 3 cifras a modo de ejemplo claro y concreto; exactamente el mismo argumento, con un polinomio más largo, lo demuestra para números de cualquier longitud.)*"
 
 #: Game/Levels/DivRules/L05_div9.lean:23
 msgid "The sum of digits rule for 9."
@@ -2893,7 +2893,7 @@ msgstr "**Ley de cancelación para factores coprimos**\n"
 "Si §0 y §1, entonces §2.\n"
 "\n"
 "**Intuición:**\n"
-"Multiplicar ambos lados de una congruencia por el mismo número siempre es seguro. Este teorema muestra que la dirección *inversa*, cancelar un factor común, *también* es segura, pero solo cuando ese factor no tiene ningún divisor común con el módulo. Ser coprimos es precisamente la condición con la que \"dividir\" tiene sentido en la aritmética modular."
+"Multiplicar ambos lados de una congruencia por el mismo número siempre es seguro. Este teorema muestra que la dirección *inversa*, cancelar un factor común, *también* es segura, pero solo cuando ese factor no tiene ningún divisor común con el módulo. Ser coprimos es precisamente la condición que hace que \"dividir\" tenga sentido en la aritmética modular."
 
 #. §0: `mul_left_cancel₀`
 #. §1: `a ≠ 0`
@@ -2929,7 +2929,7 @@ msgstr "**Dividir por el MCD da números coprimos**\n"
 "Si §0, §1, §2 y §3, entonces §4.\n"
 "\n"
 "**Intuición:**\n"
-"Esto encaja exactamente con tu intuición: §5, y al dividir ambos por §6 se obtienen §7 y §8, que en efecto cumplen §9. Una vez que sacas como factor todo lo que dos números tienen en común, lo que queda ya no comparte nada."
+"Esto encaja exactamente con tu intuición: §5, y al dividir ambos por §6 se obtienen §7 y §8, que en efecto cumplen §9. Una vez que extraes todo lo que dos números tienen en común, lo que queda ya no comparte nada."
 
 #. §0: $a \\cdot c \\equiv b \\cdot c \\pmod m$
 #. §1: `IsGCD(c, m) d`
@@ -3186,7 +3186,7 @@ msgstr "Dos enteros §0 y §1 se llaman **coprimos** (o *primos entre sí*) exac
 "\n"
 "**Nota:** en este juego, un enunciado de tipo \"si y solo si\" como este siempre se divide en dos niveles separados, uno por cada sentido de la flecha. Este nivel es el sentido \"§6\"; el siguiente, \"§7\".\n"
 "\n"
-"Este sentido consiste en realidad en desempaquetar la definición: §8 para acceder a las piezas, §9 para separarlas, y devolver las piezas tal cual con §10.\n"
+"En realidad, este sentido no es más que desempaquetar la definición: §8 para acceder a las piezas, §9 para separarlas y §10 para devolverlas tal cual.\n"
 "\n"
 "**Nota:** como solo necesitamos §11 y §12 y no nos interesan los hechos de divisibilidad, podemos usar un guion bajo §13 para descartar esa parte del patrón: §14."
 
@@ -3453,11 +3453,11 @@ msgstr "La ley de cancelación totalmente general para congruencias."
 #. §2: `have ... := by`
 #: Game/Levels/GCD/L08_cancel_general.lean:41
 msgid "You have a plain equation now, §0, but §1 needs an actual congruence, not a bare equation. Wrap it back up: state the congruence with §2, unfold it, and it reduces to exactly the equation you already have."
-msgstr "Ahora tienes una simple ecuación, §0, pero §1 necesita una congruencia de verdad, no una ecuación a secas. Vuelve a envolverla: enuncia la congruencia con §2, despliégala y se reducirá exactamente a la ecuación que ya tienes."
+msgstr "Ahora tienes una simple ecuación, §0, pero §1 necesita una congruencia de verdad, no una ecuación a secas. Vuelve a empaquetarla: enuncia la congruencia con §2, despliégala y se reducirá exactamente a la ecuación que ya tienes."
 
 #: Game/Levels/GCD/L08_cancel_general.lean:49
 msgid "Incredible! You just built the full cancellation law for modular congruences by gluing together two previous theorems and one careful algebraic cancellation. This is exactly how real number-theory results get assembled from smaller pieces."
-msgstr "¡Increíble! Acabas de construir la ley de cancelación completa para las congruencias modulares pegando dos teoremas anteriores y una cuidadosa cancelación algebraica. Así es exactamente como se ensamblan los resultados reales de teoría de números a partir de piezas más pequeñas."
+msgstr "¡Increíble! Acabas de construir la ley de cancelación completa para las congruencias modulares pegando dos teoremas anteriores y una cuidadosa cancelación algebraica. Así es exactamente como se ensamblan los resultados de verdad de la teoría de números a partir de piezas más pequeñas."
 
 #: Game/Levels/GCD/L09_gcd_shift.lean:7
 msgid "A Shift Doesn't Change the GCD (Boss)"
@@ -3597,7 +3597,7 @@ msgid "🎉 MAGNIFICENT! 🎉\n"
 "To be continued in **Linear Congruences and CRT**, where all of this comes together to solve linear congruences and prove the Chinese Remainder Theorem!"
 msgstr "🎉 ¡MAGNÍFICO! 🎉\n"
 "\n"
-"¡Has conquistado el mundo \"En busca del MCD\"! Has construido una teoría funcional del máximo común divisor a partir de una única definición al estilo de Bézout, has demostrado que de verdad merece el nombre de \"máximo\", has deducido la ley de cancelación para coprimos y la general, y has terminado demostrando precisamente el hecho que impulsa el algoritmo de Euclides.\n"
+"¡Has conquistado el mundo \"En busca del MCD\"! Has construido una teoría funcional del máximo común divisor a partir de una única definición al estilo de Bézout, has demostrado que de verdad merece el nombre de \"máximo\", has deducido la ley de cancelación para coprimos y la general, y has terminado demostrando precisamente el hecho en el que se basa el algoritmo de Euclides.\n"
 "\n"
 "Continuará en **Congruencias lineales y TCR**, ¡donde todo esto se junta para resolver congruencias lineales y demostrar el teorema chino del resto!"
 
@@ -3617,7 +3617,7 @@ msgstr "¡Te damos la bienvenida al mundo \"En busca del MCD\"!\n"
 "\n"
 "¿Podemos cancelar un factor común §0 en ambos lados de una congruencia §1? ¡No siempre! Para cancelar factores sin riesgo en aritmética modular, necesitamos entender a fondo el máximo común divisor (MCD).\n"
 "\n"
-"En este mundo definiremos el MCD mediante la identidad de Bézout, demostraremos sus propiedades, desbloquearemos la herramienta definitiva de la teoría de números (la ley de cancelación general) y terminaremos demostrando la invariancia por desplazamiento que impulsa el algoritmo de Euclides. ¡Vamos a encontrar ese MCD!"
+"En este mundo definiremos el MCD mediante la identidad de Bézout, demostraremos sus propiedades, desbloquearemos la herramienta definitiva de la teoría de números (la ley de cancelación general) y terminaremos demostrando la invariancia por desplazamiento en la que se basa el algoritmo de Euclides. ¡Vamos a encontrar ese MCD!"
 
 #. §0: $\\text{IsGCD}(a, m) 1$
 #. §1: $x$
@@ -3769,7 +3769,7 @@ msgstr "**Existencia en el TCR**\n"
 "**Intuición:**\n"
 "Construye §2 a partir de dos piezas usando los testigos de Bézout §3 con §4. El término §5 se comporta como \"§6\" módulo §7 (y se anula módulo §8), mientras que §9 se comporta como \"§10\" módulo §11 (y se anula módulo §12). Así, §13 toma a la vez el valor de §14 módulo §15 y el valor de §16 módulo §17.\n"
 "\n"
-"**Ejemplo:** para resolver §18 y §19: aquí §20, así que §21. Esto da §22. Comprobación: §23 ✓ y §24 ✓."
+"**Ejemplo:** resolvamos §18 y §19. Aquí §20, así que §21. Esto da §22. Comprobación: §23 ✓ y §24 ✓."
 
 #. §0: $x \\equiv a \\pmod m$
 #. §1: $x \\equiv a \\pmod n$
@@ -3959,7 +3959,7 @@ msgid "We now move to general linear equations: §0.\n"
 msgstr "Pasamos ahora a las ecuaciones lineales generales: §0.\n"
 "¿Cuándo tiene solución una ecuación así?\n"
 "\n"
-"Sea §1. Si existe una solución §2, es estrictamente necesario que §3 divida a §4.\n"
+"Sea §1. Si existe una solución §2, necesariamente §3 divide a §4.\n"
 "¡Despliega las definiciones y aplica §5 del mundo 2!"
 
 #. §0: `«{a}» * «{x}» = «{d}» * «{k1}»`
@@ -4167,7 +4167,7 @@ msgstr "Como se explica en la introducción, el testigo es §0. Introdúcelo con
 #. §6: `1`
 #: Game/Levels/LinCong/L09_crt_exists.lean:32
 msgid "To prove this divisibility, you need to factor out §0. Notice that §1 can be algebraically rearranged into §2. If you introduce this equality with §3, you can use §4 to replace §5 with §6, effectively cancelling out the second part."
-msgstr "Para demostrar esta divisibilidad, tienes que sacar §0 como factor común. Fíjate en que §1 se puede reordenar algebraicamente como §2. Si introduces esta igualdad con §3, puedes usar §4 para sustituir §5 por §6, lo que en la práctica anula la segunda parte."
+msgstr "Para demostrar esta divisibilidad, tienes que sacar §0 como factor común. Fíjate en que §1 se puede reordenar algebraicamente como §2. Si introduces esta igualdad con §3, puedes usar §4 para sustituir §5 por §6, con lo que la segunda parte se anula."
 
 #. §0: `«{n}»`
 #: Game/Levels/LinCong/L09_crt_exists.lean:42
@@ -4231,7 +4231,7 @@ msgstr "¡Te damos la bienvenida al jefe final del mundo \"Congruencias lineales
 "\n"
 "Formalmente: §5 y §6 significan §7 y §8. Extrae los testigos, iguala las expresiones y recurre al **lema de Euclides**.\n"
 "\n"
-"**Una trampa con la que hay que tener cuidado:** §9 espera que la hipótesis de coprimos sea §10, pero la tuya es §11: ¡los argumentos están intercambiados! Por suerte, ya demostraste §12 en el mundo \"En busca del MCD\" justo para este momento.\n"
+"**Ojo con una trampa:** §9 espera que la hipótesis de coprimos sea §10, pero la tuya es §11: ¡los argumentos están intercambiados! Por suerte, ya demostraste §12 en el mundo \"En busca del MCD\" justo para este momento.\n"
 "\n"
 "**Estrategia:**\n"
 "1. **Iguala las expresiones:** extrae los testigos de §13, iguala las dos expresiones y deduce que §14.\n"

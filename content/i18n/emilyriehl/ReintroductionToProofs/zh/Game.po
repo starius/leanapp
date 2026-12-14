@@ -188,11 +188,11 @@ msgstr "从余积类型出发的函数 §0 可以*拆分*成 §1 类型和 §2 �
 "\n"
 "反过来，给定任意一对函数 §3 和 §4，可以构建一个 §5 类型的函数。\n"
 "\n"
-"这个函数的定义方法是：引入一个变量元素 §6，然后分成两种情况：对某个 §9，§7 形如 §8 的情况；以及对某个 §12，§10 形如 §11 的情况。\n"
+"这个函数的定义方法是：引入一个变量元素 §6，然后分成两种情况：一种是存在某个 §9，使 §7 形如 §8；另一种是存在某个 §12，使 §10 形如 §11。\n"
 "\n"
 "在第一种情况下，函数 §13 可以用来定义元素 §14；而在第二种情况下，函数 §15 可以用来定义元素 §16。\n"
 "\n"
-"给定一个元素 §17，输入 §18，让 Lean 考虑由余积类型的引入规则产生的两种情况：第一种是对某个 §21，§19 形如 §20；第二种是对某个 §24，§22 形如 §23。\n"
+"给定一个元素 §17，输入 §18，让 Lean 考虑由余积类型的引入规则产生的两种情况：第一种是存在某个 §21，使 §19 形如 §20；第二种是存在某个 §24，使 §22 形如 §23。\n"
 "\n"
 "还有一个与 §25 类似的策略，它允许你为每种情况中出现的元素指定明确的名字。\n"
 "\n"
@@ -371,7 +371,7 @@ msgstr "加法是自然数上的二元函数，也就是说，它的类型是 §
 "\n"
 "特别地，当我们要计算 §13 时，§14 已经定义好了。所以我们可以用它给出定义 §15。由于这是“在右边加一个后继”的定义的一部分，我们有 §16。\n"
 "\n"
-"在这一关中，要你验证加法函数的定义等式，加法函数现在已在你的定理清单中。注意，Lean 喜欢把 §18 写成 §17。"
+"加法函数现在已在你的定理清单中。在这一关中，你要验证它的定义等式。注意，Lean 喜欢把 §18 写成 §17。"
 
 #: Game/Levels/AdvancedFunctionWorld.lean:19
 msgid "Advanced Function World"
@@ -402,7 +402,7 @@ msgstr "或者，你也可以输入 §0，其中用 §1 和 §2 输入尖括号�
 #. §1: `(g ∘ f) x = (g ∘ f) y`
 #: Game/Levels/AdvancedFunctionWorld/L06_ComposingInjectivity.lean:27
 msgid "Alternatively, you could prove lemmas by §0 and then use rewrites to convert the goal into one where you can apply the hypothesis §1. Because the lemmas hold by definitional equality, you were able to skip that step."
-msgstr "或者，你也可以用 §0 证明一些引理，然后用重写把目标转化成可以应用假设 §1 的形式。因为这些引理凭定义相等就成立，所以你可以跳过这一步。"
+msgstr "或者，你也可以用 §0 证明一些引理，然后用重写把目标转化成可以应用假设 §1 的形式。因为这些引理中的等式按定义就成立，所以刚才可以省去这一步。"
 
 #. §0: `(p || !q || r) && (q || !r) && (!p || r)`
 #. §1: `p q r : Bool`
@@ -434,7 +434,7 @@ msgid "An expression involving booleans is in *conjuctive normal form* if it exp
 "You can see this expression in the fourth goal, with §5, §6, and §7 standing in for the yet-to-be-determined boolean variables.\n"
 "\n"
 "Solve the first three goals by §8, §9, and §10 &mdash; replacing the boolean variables by explicit booleans §11 or §12 as appropriate. If you have found the right solution, the final goal should be solvable with §13."
-msgstr "如果一个涉及布尔值的表达式写成了若干析取式的合取（合取中可以有许多公式），而每个析取式（同样可以有许多公式）的各项都是布尔值或布尔值的否定，就称它处于*合取范式*。\n"
+msgstr "如果一个涉及布尔值的表达式是若干析取式的合取（可以有许多个），而每个析取式又是若干布尔值或其否定的析取（同样可以有许多项），就称它是*合取范式*。\n"
 "\n"
 "用 Lean 中合取、析取和否定的另一种记法，合取范式的陈述看起来像这样：\n"
 "\n"
@@ -476,7 +476,7 @@ msgid "An interactive theorem prover &mdash; in this case Lean &mdash; helps the
 "We have such an element by assumption, and you can type §8 to tell Lean this. Then type §9 or click the button §10 to ask Lean to check your work.\n"
 "\n"
 "Here §11 is an example of a *tactic*, which is built into Lean. You can find this in the tactic library on the upper right."
-msgstr "交互式定理证明器——在这里是 Lean——帮助用户——也就是你——跟踪一个证明或一个数学构造的状态。\n"
+msgstr "交互式定理证明器（这里就是 Lean）能帮助用户（也就是你）跟踪一个证明或一个数学构造的状态。\n"
 "\n"
 "在“当前目标”（§0）窗口中，Lean 跟踪着“对象”（§1）和“假设”（§2）——它们合起来给出一个数学陈述的前提——以及“目标”（§3），也就是我们要证明的东西。\n"
 "\n"
@@ -529,11 +529,11 @@ msgid "Another equivalence of types captures the full universal property of copr
 "defined by taking the product of two function types."
 msgstr "另一个类型等价刻画了余积类型完整的泛性质。\n"
 "\n"
-"具体来说，从余积类型出发的函数构成的类型 §0，等价于下面这个函数类型\n"
+"具体来说，从余积类型出发的函数构成的类型 §0，等价于下面这个类型\n"
 "\n"
 "§1\n"
 "\n"
-"它是由两个函数类型取积得到的。"
+"它是两个函数类型的积。"
 
 #. §0: `X → A × B`
 #. §1: `(X → A) × (X → B)`
@@ -547,11 +547,11 @@ msgid "Another equivalence of types captures the full universal property of prod
 "defined by taking the product of two function types."
 msgstr "另一个类型等价刻画了积类型完整的泛性质。\n"
 "\n"
-"具体来说，映到积类型的函数构成的类型 §0，等价于下面这个函数类型\n"
+"具体来说，映到积类型的函数构成的类型 §0，等价于下面这个类型\n"
 "\n"
 "§1\n"
 "\n"
-"它是由两个函数类型取积得到的。"
+"它是两个函数类型的积。"
 
 #. §0: `A`
 #. §1: `A → A → Prop`
@@ -685,7 +685,7 @@ msgstr "函数类型满足结合律吗？为什么？"
 #. §1: `rfl`
 #: Game/Levels/NaturalNumbersWorld/L02_NormalForms.lean:17
 msgid "Arithmetic equations involving explicit numerals such as §0 hold by §1."
-msgstr "涉及具体数字的算术等式，例如 §0，都由 §1 成立。"
+msgstr "涉及具体数字的算术等式，例如 §0，都可以用 §1 证明。"
 
 #: Game/Levels/ClassicalWorld/L05_NegatingImplication.lean:39
 msgid "As an extra challenge, can you solve this level by appealing to the law of excluded middle only once? Alternatively, move on to the Boss Level of Classical World."
@@ -695,7 +695,7 @@ msgstr "作为额外的挑战，你能只借助一次排中律就解决这一关
 #. §1: `cases «{b}»`
 #: Game/Levels/AdvancedFunctionWorld/L14_DoubleNegation.lean:24
 msgid "As our previous theorem is not in the library, we'll have to reprove it. Recall §0 only applies for *definitional* equalities, and we only have this for certain cases of Booleans. Try §1."
-msgstr "由于我们之前的定理不在定理清单中，我们得重新证明它。回忆一下，§0 只适用于*按定义*成立的相等，而对布尔值来说，我们只在某些情况下才有这样的相等。试试 §1。"
+msgstr "之前那个定理不在定理清单中，所以我们得重新证明一遍。回忆一下，§0 只适用于*按定义*成立的相等，而对布尔值来说，我们只在某些情况下才有这样的相等。试试 §1。"
 
 #. §0: `intro`
 #: Game/Levels/ImplicationWorld/L08_Transitivity.lean:22
@@ -742,7 +742,7 @@ msgstr "在证明的这一步，思路是利用元素 §1，在 §0 处应用满
 #: Game/Levels/ClassicalWorld/L04_NegatingConjunction.lean:33
 #: Game/Levels/ClassicalWorld/L04_NegatingConjunction.lean:42
 msgid "Because  §0, it is unlikely that you will be able to prove §1. So instead try to prove §2. You can focus on this goal by using the tactic §3."
-msgstr "由于你有 §0，你不太可能证明 §1。所以改为尝试证明 §2。你可以用 §3 策略专注于这个目标。"
+msgstr "由于有 §0，你大概证明不了 §1，不如改为证明 §2。用 §3 策略可以专注于这个目标。"
 
 #: Game/Levels/AdvancedFunctionWorld/L12_BijectiveImpliesInvertible.lean:6
 msgid "Bijective Implies Invertible"
@@ -833,7 +833,7 @@ msgstr "你能想出如何把其他涉及命题变量的逻辑等价编码成涉
 #. §1: `?`
 #: Game/Levels/FunctionWorld/L08_CompositionRevisited.lean:35
 msgid "Can you solve this level in one line by using §0 with the appropriate thing in place of the §1?"
-msgstr "你能用 §0，并把 §1 换成适当的东西，用一行代码解决这一关吗？"
+msgstr "你能用 §0（把 §1 换成合适的内容），一行代码解决这一关吗？"
 
 #: Game/Levels/NaturalNumbersWorld/L02_NormalForms.lean:22
 msgid "Can you solve this level in one line?"
@@ -855,13 +855,13 @@ msgstr "经典逻辑世界"
 #. §1: `¬ P ∧ ¬ Q`
 #: Game/Levels/ClassicalWorld/L04_NegatingConjunction.lean:54
 msgid "Combined with what we know already, we have established a logical equivalence between  §0 and §1 in classical logic."
-msgstr "结合我们已知的结果，我们就在经典逻辑中确立了 §0 与 §1 之间的逻辑等价。"
+msgstr "再结合已知的结果，我们就证明了：在经典逻辑中，§0 与 §1 是逻辑等价的。"
 
 #. §0: `P → Q`
 #. §1: `¬ Q → ¬ P`
 #: Game/Levels/ClassicalWorld/L02_Contrapositive.lean:38
 msgid "Combined with what we know already, we have established a logical equivalence between the implications §0 and §1 in classical logic."
-msgstr "结合我们已知的结果，我们就在经典逻辑中确立了蕴含 §0 与 §1 之间的逻辑等价。"
+msgstr "再结合已知的结果，我们就证明了：在经典逻辑中，蕴含 §0 与 §1 是逻辑等价的。"
 
 #: Game/Levels/NaturalNumbersWorld/L09_CommutingAddition.lean:6
 msgid "Commuting Addition"
@@ -982,7 +982,7 @@ msgid "Consider a family of propositions that depends on elements drawn from two
 "To extract this data from the proof §13, type §14 to replace §15 by the pair of assumptions §16 and §17.\n"
 "\n"
 "Alternatively, type §18 to extract the elements §19 and §20 from §21."
-msgstr "考虑一个依赖于取自两个不同类型的元素的命题族：\n"
+msgstr "考虑一个命题族，它依赖于分别取自两个不同类型的元素：\n"
 "\n"
 "§0\n"
 "\n"
@@ -1198,7 +1198,7 @@ msgid "Consider a function §0 mapping out of a product type.\n"
 "The process of converting a function of type §24 to one of type §25 is called *currying*. Your task in this level is to define the currying function."
 msgstr "考虑一个从积类型出发的函数 §0。\n"
 "\n"
-"这个函数接受一个元素的有序对——由 §1 和 §2 定义——并返回一个类型为 §3 的元素，记作 §4。这听起来是不是很熟悉？\n"
+"这个函数接受一个由 §1 和 §2 组成的有序对，返回一个类型为 §3 的元素，记作 §4。这听起来是不是很熟悉？\n"
 "\n"
 "回忆一下，类型为 §5 的项是二元函数。\n"
 "\n"
@@ -1318,7 +1318,7 @@ msgstr "考虑一个类型 §0。对任意两个元素 §1，有一个命题 §2
 "\n"
 "在自然数世界中，我们将看到如何证明它的*否定*，即 §20 为真。\n"
 "\n"
-"要理解元素 §22 的命题 §21，我们必须理解：\n"
+"对元素 §22，要理解命题 §21，我们必须理解：\n"
 "\n"
 "* 如何证明形如 §23 的命题。\n"
 "* 如何使用形如 §24 的假设去证明其他命题或定义其他类型的元素。\n"
@@ -1458,13 +1458,13 @@ msgstr "你能看出这与上一关有什么联系吗？"
 
 #: Game/Levels/NegationWorld/L10_TripleNegation.lean:37
 msgid "Does either proof in this logical equivalence seem familiar? Do they both seem familar?"
-msgstr "这个逻辑等价的两个证明中，有哪一个看起来眼熟吗？两个都眼熟吗？"
+msgstr "这个逻辑等价的两个证明中，有看起来眼熟的吗？两个都眼熟吗？"
 
 #. §0: `C : Bool → Type`
 #. §1: `(b : Bool) → C b`
 #: Game/Levels/DependentWorld/L01_Types.lean:27
 msgid "Does the family of types §0 you have just defined have any dependent functions of type §1? If not, could you define a different family of types that would have dependent functions? If so, could you define a different family of types that would not have dependent functions?"
-msgstr "你刚刚定义的类型族 §0 有 §1 类型的依值函数吗？如果没有，你能定义一个有依值函数的不同类型族吗？如果有，你能定义一个没有依值函数的不同类型族吗？"
+msgstr "你刚刚定义的类型族 §0 有 §1 类型的依值函数吗？如果没有，你能换一个类型族，让它有依值函数吗？如果有，你能换一个类型族，让它没有依值函数吗？"
 
 #: Game/Levels/NegationWorld/L10_TripleNegation.lean:22
 msgid "Does this goal seem familiar? If not, it's okay to just follow your nose and let the logical structure guide you."
@@ -1498,13 +1498,13 @@ msgid "Each world will end with a §0, which is intended to be more challenging 
 "You are allowed, if you insist, to solve this level in the same way you solved the previous level. But we challenge you to specify a different element of the type §4 than you used previously."
 msgstr "每个世界都会以一个“Boss 关卡”（§0）收尾，它的设计比之前的关卡更有挑战性。\n"
 "\n"
-"只用 §1 和 §2 这两个策略，很难设计出有挑战性的练习，但尽管如此，我们还是会以一个你也许会觉得有趣的谜题作为结尾。\n"
+"只用 §1 和 §2 这两个策略，很难设计出有挑战性的练习，不过我们还是会以一个你也许会觉得有趣的谜题收尾。\n"
 "\n"
 "你在这一关的任务和上一关一样，是定义类型 §3 中的一个元素。\n"
 "\n"
-"在上一关中，要求你在空上下文中做到这一点。这里我们的上下文包含了一些假设，它们有可能被用来让你的任务变得更容易。\n"
+"上一关要求你在空上下文中做到这一点。而这里的上下文包含了一些假设，也许能让你的任务变得容易些。\n"
 "\n"
-"如果你坚持的话，也可以用解决上一关的同样方法来解决这一关。但我们向你发起挑战：给出类型 §4 的一个与你之前所用不同的元素。"
+"如果你坚持，也可以用上一关的方法来解决这一关。但我们要向你发起挑战：给出类型 §4 中一个与之前不同的元素。"
 
 #: Game/Levels/TypeWorld/L01_Elements.lean:6
 msgid "Elements"
@@ -2260,7 +2260,7 @@ msgstr "在空类型世界的 Boss 关卡中，我们要构造一个相当古怪
 "\n"
 "有趣的是，这些类型都各有一个元素；如果你愿意，可以用它们来定义这些函数。\n"
 "\n"
-"定义这些函数还有其他策略，所以你也许会喜欢尝试用多种方法解决这一关。\n"
+"定义这些函数还有别的办法，你不妨试试用几种不同的方法来解这一关。\n"
 "\n"
 "玩得开心！"
 
@@ -2412,7 +2412,7 @@ msgstr "对类型 §0 和 §1，余积类型 §2 有两种元素。第一种可�
 "\n"
 "Lean 有一个内置函数叫作 §5，现在你可以在定理清单中找到它。\n"
 "\n"
-"如果目标是构造 §6 的一个元素，输入 §7 会把它变成构造 §8 的一个元素的目标。\n"
+"如果目标是构造 §6 的一个元素，输入 §7 后，目标就会变成构造 §8 的一个元素。\n"
 "\n"
 "§9 策略有同样的效果。当目标是余积类型 §10 时，使用 §11 策略就是告诉 Lean：你打算提供一个 §12 类型的元素，然后通过应用函数 §14 把它转换成 §13 类型的元素。因此，输入 §15 会把目标更新为类型 §16。"
 
@@ -2449,7 +2449,7 @@ msgstr "对类型 §0 和 §1，余积类型 §2 有两种元素。第二种可�
 "\n"
 "Lean 有一个内置函数叫作 §5，现在你可以在定理清单中找到它。\n"
 "\n"
-"如果目标是构造 §6 的一个元素，输入 §7 会把它变成构造 §8 的一个元素的目标。\n"
+"如果目标是构造 §6 的一个元素，输入 §7 后，目标就会变成构造 §8 的一个元素。\n"
 "\n"
 "§9 策略有同样的效果。当目标是余积类型 §10 时，使用 §11 策略就是告诉 Lean：你打算提供一个 §12 类型的元素，然后通过应用函数 §14 把它转换成 §13 类型的元素。因此，输入 §15 会把目标更新为类型 §16。\n"
 "\n"
@@ -2665,7 +2665,7 @@ msgstr "函数类型可以迭代。\n"
 "\n"
 "相比之下，类型 §9 的元素是*多元函数*，它们要接受不止一个输入，才返回一个输出。由于这类函数相当常见，人们用简化的记号 §10 作为类型 §11 的缩写。\n"
 "\n"
-"多元函数 §12 先接受一个类型为 §13 的第一个输入和一个类型为 §14 的第二个输入，然后才返回一个类型为 §15 的输出。\n"
+"多元函数 §12 先接受类型为 §13 的第一个输入，再接受类型为 §14 的第二个输入，然后才返回类型为 §15 的输出。\n"
 "\n"
 "也可以把元素 §16 看作一个接受类型为 §17 的元素、返回类型为 §18 的元素的函数。\n"
 "\n"
@@ -2750,7 +2750,7 @@ msgstr "给定函数 §0 和元素 §1，把函数 §3 在 §4 处求值，就�
 #. §4: `Q ∧ P`
 #: Game/Levels/ConjunctionWorld/L03_Symmetry.lean:8
 msgid "Given a hypothesis §0 for some propositions §1 and §2, §3 is a proof of §4."
-msgstr "对某些命题 §1 和 §2，给定假设 §0，§3 就是 §4 的一个证明。"
+msgstr "设 §1 和 §2 是命题，给定假设 §0，则 §3 就是 §4 的一个证明。"
 
 #. §0: `p : x = y`
 #. §1: `rw [p]`
@@ -3039,11 +3039,11 @@ msgstr "给定函数 §0 和 §1，存在一个从 §2 到 §3 的*复合函数*
 "\n"
 "它被定义为这样的函数：先把 §4 映到元素 §5，再映到元素 §6。\n"
 "\n"
-"你能用 §7，并把 §8 换成适当的东西，用一行代码解决这一关吗？\n"
+"你能用 §7（把 §8 换成合适的内容），一行代码解决这一关吗？\n"
 "\n"
 "或者，你也可以用其他策略一步一步地定义所需的函数。\n"
 "\n"
-"要删除一个证明（或一次证明尝试）并重新开始，你可能会发现点击右上角标有 §9 的按钮很有用，它会进入“源代码”模式（§10）。然后删掉你第一个证明（或证明尝试）的所有行。点击 §11 会带你回到“打字机”模式（§12）。\n"
+"要删除一个证明（或一次证明尝试）并重新开始，可以点击右上角标有 §9 的按钮，进入“源代码”模式（§10），然后删掉你第一个证明（或证明尝试）的所有行。点击 §11 即可回到“打字机”模式（§12）。\n"
 "\n"
 "在“打字机”模式（§13）中，你也可以用每一行右侧的“重试”按钮（§14），逐行删除一次证明尝试。"
 
@@ -3203,7 +3203,7 @@ msgstr "这里 Lean 把 §1 写作 §0，其中 §2 是布尔否定函数。"
 #: Game/Levels/DisjunctionWorld/L06_Associativity.lean:31
 #: Game/Levels/DisjunctionWorld/L06_Associativity.lean:33
 msgid "Here the goal is parenthesized as §0. Using your hypothesis, are you trying to prove the left-hand proposition or the right-hand one?"
-msgstr "这里的目标加上括号后是 §0。利用你的假设，你要证明的是左边的命题还是右边的命题？"
+msgstr "这里目标的括号是这样加的：§0。利用你的假设，你要证明的是左边的命题还是右边的命题？"
 
 #. §0: `x = Sum.inl a`
 #. §1: `x = Sum.inr b`
@@ -3238,7 +3238,7 @@ msgstr "这里要求你证明：你刚刚定义的函数在 §0（即 §1）处�
 #: Game/Levels/NegationWorld/L09_NegatingConjunction.lean:31
 #: Game/Levels/NegationWorld/L09_NegatingConjunction.lean:37
 msgid "How can we apply the hypothesis §0?"
-msgstr "我们可以如何应用假设 §0？"
+msgstr "我们该如何应用假设 §0？"
 
 #. §0: `«{h}»`
 #: Game/Levels/DisjunctionWorld/L02_AndImpliesOr.lean:23
@@ -3249,13 +3249,13 @@ msgstr "我们怎样把 §0 转化为目标的证明？"
 #. §0: `«{ne}»`
 #: Game/Levels/QuantifierWorld/L08_NegatingExistence.lean:28
 msgid "How can you use the hypothesis §0?"
-msgstr "你可以如何使用假设 §0？"
+msgstr "假设 §0 可以怎么用？"
 
 #. §0: `«{p}»`
 #. §1: `«{np}»`
 #: Game/Levels/NegationWorld/L10_TripleNegation.lean:33
 msgid "How can you use §0 and §1 to get a contradiction?"
-msgstr "你可以如何用 §0 和 §1 得出矛盾？"
+msgstr "怎样才能用 §0 和 §1 得出矛盾？"
 
 #. §0: `0 : ℕ`
 #. §1: `succ : ℕ → ℕ`
@@ -3424,7 +3424,7 @@ msgstr "如果目标是证明命题 §0，那么 §1 策略会应用蕴含 §2�
 #. §2: `exact s`
 #: Game/Levels/ImplicationWorld/L04_ComposingImplication.lean:37
 msgid "If the goal is to prove §0 and we have a hypothesis §1, the tactic §2 supplies the required proof."
-msgstr "如果目标是证明 §0，而我们有假设 §1，那么 §2 策略就提供了所需的证明。"
+msgstr "如果目标是证明 §0，而我们有假设 §1，那么 §2 就能给出所需的证明。"
 
 #. §0: `P`
 #. §1: `P`
@@ -3442,7 +3442,7 @@ msgstr "如果有一个假设 §0，并且目标的类型是 §1，那么 §2 �
 #: Game/Levels/ProductWorld/L08_ComponentFunctions.lean:32
 #: Game/Levels/ProductWorld/L08_ComponentFunctions.lean:37
 msgid "If this is not the term you want, how can you use it to define the correct term?"
-msgstr "如果这不是你想要的项，你可以如何用它来定义正确的项？"
+msgstr "如果这不是你想要的项，怎样用它来定义正确的项？"
 
 #: Game/Levels/DisjunctionWorld/L02_AndImpliesOr.lean:33
 msgid "If this is your first time solving this level, delete your code and prove the same theorem another way."
@@ -3486,7 +3486,7 @@ msgstr "如果你愿意，可以用 §1 把 §0 的一个证明添加到你的�
 #. §0: `have np : ¬ P := by`
 #: Game/Levels/ClassicalWorld/L06_BossLevel.lean:48
 msgid "If you used editor mode to prove some lemmas in the middle of this proof, it is good practice to indent the lines that form the proof of the lemma following the §0. This makes it more clear which steps are used to prove the lemma and which are used to prove the main goal. Go next to Equality World where we will finally introduce the slippery notion of mathematical equality."
-msgstr "如果你用“源代码”模式在这个证明的中途证明了一些引理，那么好的做法是把构成引理证明的那些行缩进，写在 §0 之后。这样就能更清楚地看出哪些步骤用于证明引理，哪些用于证明主目标。接下来请前往相等世界，在那里我们终于要介绍数学中“相等”这个难以捉摸的概念。"
+msgstr "如果你用“源代码”模式在这个证明的中途证明了一些引理，那么最好把构成引理证明的那些行写在 §0 之后，并加上缩进。这样就能更清楚地看出哪些步骤用于证明引理，哪些用于证明主目标。接下来请前往相等世界，在那里我们终于要介绍数学中“相等”这个难以捉摸的概念。"
 
 #. §0: `Sum.inl`
 #: Game/Levels/EmptyWorld/L06_CoproductWithEmpty.lean:39
@@ -3771,9 +3771,9 @@ msgstr "在否定世界中，我们证明了对任何命题 §0：§1\n"
 "\n"
 "虽然这个证明用到了反证法的策略，感觉像是在应用经典逻辑，但实际上它可以被理解为构造性数学中的一个证明。\n"
 "\n"
-"这是因为我们是在“双重否定消去成立”的假设下论证的，这意味着我们所处的框架中，反证法这一策略本来就适用。\n"
+"这是因为我们是在“双重否定消去成立”的假设下论证的，这意味着在我们所处的框架中，反证法这一策略本来就适用。\n"
 "\n"
-"你可以直接用 §6 立即解决这一关——绕开 Boss——但不妨试着从 §7 开始，看看能否在不借助排中律的情况下完成论证。\n"
+"你可以用 §6 立即解决这一关——绕开 Boss——但不妨试着从 §7 开始，看看能否在不借助排中律的情况下完成论证。\n"
 "\n"
 "在这个证明的中途，你也许想证明几个引理。我们已经看到，如果你能在 §9 处写出这个证明的完整表达式，就可以通过输入 §8 来做到这一点。\n"
 "\n"
@@ -3889,7 +3889,7 @@ msgstr "在否定世界中，我们证明了各种涉及否定的重言式，例
 "\n"
 "所用的构造与这些构造性蕴含的证明类似。\n"
 "\n"
-"在这个世界中，我们研究*经典数学*，它假定了两条额外的公理，每一条都允许使用新的证明技巧。\n"
+"在这个世界中，我们研究*经典数学*，它假定了两条额外的公理，每一条都带来了新的证明技巧。\n"
 "\n"
 "第一条公理叫作*排中律*，它断言对任何命题 §15，§16 为真。\n"
 "\n"
@@ -4231,7 +4231,7 @@ msgstr "在接下来的几关中，我们将研究否定存在量词和全称量
 #: Game/Levels/ImplicationWorld/L04_ComposingImplication.lean:33
 #: Game/Levels/ImplicationWorld/L04_ComposingImplication.lean:35
 msgid "In the presence of a hypothesis §0, the tactic §1 reduces the problem of proving §2 to the problem of proving §3. Can this be used here?"
-msgstr "当存在假设 §0 时，§1 策略会把证明 §2 的问题化归为证明 §3 的问题。这里能用它吗？"
+msgstr "如果有假设 §0，§1 策略会把证明 §2 的问题化归为证明 §3 的问题。这里能用它吗？"
 
 #. §0: `P ∧ Q → R`
 #. §1: `P → Q → R`
@@ -4266,9 +4266,9 @@ msgstr "在上一关中，你用递归定义了函数 §0，并证明了它满�
 "* §1，以及\n"
 "* §2。\n"
 "\n"
-"在这一关中，要你验证一个与之密切相关的性质：作为从 §4 到 §5 的函数，§3。\n"
+"在这一关中，你要验证一个与之密切相关的性质：§3，其中两边都看作从 §4 到 §5 的函数。\n"
 "\n"
-"你还记得如何确立函数之间的相等吗？如果需要提醒，可以重温一下高级函数世界中的“函数外延性”这一关。"
+"你还记得如何证明两个函数相等吗？如果需要提醒，可以重温一下高级函数世界中的“函数外延性”这一关。"
 
 #. §0: `Unit`
 #. §1: `Type`
@@ -4283,7 +4283,7 @@ msgstr "在上一关中，我们引入了类型 §0。它是类型 §1 的一个
 #. §3: `f`
 #: Game/Levels/AdvancedFunctionWorld/L11_InvertibleImpliesBijective.lean:31
 msgid "In the proof that §0 is injective, you used only one half of the invertibility condition. Can you use this observation to state a theorem that proves that §1 is injective under a weaker hypothesis? Similarly, in the proof that §2 is surjective, you used only the other half of the invertibility condition. Can you use this observation to state a theorem that proves that §3 is surjective under a weaker hypothesis?"
-msgstr "在证明 §0 是单射时，你只用到了可逆性条件的一半。你能利用这一观察，陈述一个在更弱的假设下证明 §1 是单射的定理吗？类似地，在证明 §2 是满射时，你只用到了可逆性条件的另一半。你能利用这一观察，陈述一个在更弱的假设下证明 §3 是满射的定理吗？"
+msgstr "在证明 §0 是单射时，你只用到了可逆性条件的一半。根据这一点，你能写出一个在更弱的假设下证明 §1 是单射的定理吗？类似地，在证明 §2 是满射时，你只用到了可逆性条件的另一半。根据这一点，你能写出一个在更弱的假设下证明 §3 是满射的定理吗？"
 
 #. §0: `B C : A → Type`
 #. §1: `A`
@@ -4314,9 +4314,9 @@ msgstr "在这一关中，我们考虑一对由类型 §1 索引的类型族 §0
 "\n"
 "有了这幅图景，依值函数类型 §8 的元素也可以看作类型族 §9 的一个*截面*，因为它在基类型的每个元素上方的纤维中都指定了一个元素。\n"
 "\n"
-"在这一关中，你得到了一个依值函数 §10，它对基类型的每个元素 §12 都指定了纤维之间的一个映射 §11。\n"
+"这一关给了你一个依值函数 §10，它对基类型的每个元素 §12 都指定了纤维之间的一个映射 §11。\n"
 "\n"
-"利用它，你的任务是定义一个函数，把第一个类型族的截面映到第二个类型族的截面。"
+"你的任务是利用它定义一个函数，把第一个类型族的截面映到第二个类型族的截面。"
 
 #. §0: `P`
 #. §1: `A`
@@ -4419,7 +4419,7 @@ msgid "In this level, we will revisit the composition function in the presence o
 "§6\n"
 "\n"
 "This construction will be analogous to something we will encounter in Negation World."
-msgstr "在这一关中，我们将在有空类型参与的情况下重新审视复合函数。\n"
+msgstr "在这一关中，我们将结合空类型，再来看看复合函数。\n"
 "\n"
 "回忆一下，对任何类型 §0、§1 和 §2，复合定义了一个函数：\n"
 "\n"
@@ -4433,7 +4433,7 @@ msgstr "在这一关中，我们将在有空类型参与的情况下重新审视
 "\n"
 "§6\n"
 "\n"
-"这个构造将与我们在否定世界中遇到的某样东西相类似。"
+"这个构造与我们以后在否定世界中会遇到的东西类似。"
 
 #. §0: `¬ (P ∧ Q)`
 #. §1: `P ∧ Q`
@@ -4623,13 +4623,13 @@ msgstr "在这个世界中，我们引入两个基本概念：\n"
 "\n"
 "类型可以有不止一个元素。类型 §9 的元素就是我们熟悉的自然数：§10、§11 等等。\n"
 "\n"
-"相反，元素属于唯一的类型。整数 §12 与自然数 §13 是不同的。这正是类型论有助于精确地交流数学的原因之一：一个元素总是带有它所属类型的信息。\n"
+"反过来，每个元素都只属于唯一一个类型。整数 §12 与自然数 §13 是不同的。这正是类型论有助于精确地交流数学的原因之一：一个元素总是带有它所属类型的信息。\n"
 "\n"
 "数学*命题*可以看作类型的特例。对命题 §14 和 §15，我们把元素 §16 和 §17 看作这些命题为真的*证明*。\n"
 "\n"
 "相反，假命题没有任何元素。在否定世界中，我们将学习如何证明一个命题 §18 为假。\n"
 "\n"
-"命题与类型的区别在于：命题的元素除了见证命题为真之外，不包含任何信息。如果 §19 和 §20 是命题 §21 的两个证明，那么 §22 和 §23 在某种意义下是相等的，这种意义将在相等世界中介绍。"
+"命题与类型的区别在于：命题的元素除了见证命题为真之外，不包含任何信息。如果 §19 和 §20 是命题 §21 的两个证明，那么 §22 和 §23 是相等的，至于是在什么意义下相等，我们将在相等世界中介绍。"
 
 #. §0: `Empty`
 #. §1: `Empty`
@@ -4668,15 +4668,15 @@ msgstr "在这个世界中，我们将介绍*空类型*，它在 Lean 中通常�
 "* 引入规则：说明如何构造给定类型的元素。\n"
 "* 消去规则：说明如何用给定类型的元素去构造其他类型的元素。\n"
 "\n"
-"对空类型来说，没有任何引入规则。这在通俗的说法中就对应于“空类型没有元素”这一想法。\n"
+"对空类型来说，没有任何引入规则。通俗地说，这就是“空类型没有元素”。\n"
 "\n"
 "空类型的消去规则定义了一个从 §1 到任何其他类型 §2 的函数，对类型 §3 没有任何要求。这就给出了函数类型的一个典范元素 §4。\n"
 "\n"
-"还有另一种方式可以理解为什么类型 §5 总有一个元素。\n"
+"为什么类型 §5 总有一个元素？还可以换个角度来理解。\n"
 "\n"
 "要定义一个从类型 §6 到类型 §7 的函数，必须履行以下义务：对每个 §8，都必须指定一个 §9 类型的元素。\n"
 "\n"
-"对从类型 §10 到类型 §11 的函数来说，由于空类型没有元素，所以没有任何义务需要履行。\n"
+"而对从类型 §10 到类型 §11 的函数来说，空类型没有元素，所以根本没有需要履行的义务。\n"
 "\n"
 "在这个世界中，我们将探索涉及 §12 类型的构造。"
 
@@ -4723,7 +4723,7 @@ msgid "In this world, we will introduce the type §0 of natural numbers.\n"
 "The type-theoretic definition of §17 closely resembles Peano's first, second, and fifth axioms and in fact implies the other two, as we will see by the end of this world."
 msgstr "在这个世界中，我们将引入自然数类型 §0。\n"
 "\n"
-"在传统的数学基础中，自然数由一组公理刻画，这组公理大约在同一时期由戴德金和皮亚诺发现，通常称为*皮亚诺公设*。共有五条公理：\n"
+"在传统的数学基础中，自然数由一组公理刻画。这组公理由戴德金和皮亚诺大约同时发现，通常称为*皮亚诺公设*。共有五条公理：\n"
 "\n"
 "  1. 存在一个叫作*零*的自然数 §1。\n"
 "\n"
@@ -4916,7 +4916,7 @@ msgid "Lawvere's fixed point theorem is an abstraction of Cantor's famous diagon
 "In this setting, Lawvere's fixed point theorem asserts the following. If §0 and §1 are any types and §2 is a function, which is surjective when considered as a function from the type §3 to the type §4, then any endomorphism §5 has a fixed point: there exists some §6 so that §7.\n"
 "\n"
 "Your objective in the boss level is to prove this."
-msgstr "劳维尔不动点定理是康托尔著名的对角线论证的一种抽象，它被重新表述成一个关于函数的构造性陈述，而不是一个反证法证明。\n"
+msgstr "劳维尔不动点定理是康托尔著名的对角线论证的一种抽象：它不再是反证法，而是被重新包装成一个关于函数的构造性陈述。\n"
 "\n"
 "这一关的任务是在类型与函数的框架下证明这个结果。（它可以在笛卡儿闭范畴中更一般地陈述。）\n"
 "\n"
@@ -4954,7 +4954,7 @@ msgid "Lean also has a built in type of types denoted §0, which can be found in
 "However, we have introduced a type that is small enough to define an element of §13. Use this to solve this level."
 msgstr "Lean 还内置了一个类型的类型，记作 §0，你可以在定理清单中的“定义”里找到它。\n"
 "\n"
-"更确切地说——为了避免一个被称为*罗素悖论*的矛盾——Lean 内置了一个由类型的类型构成的层级，记作 §1，以*宇宙层级* §2 为参数。\n"
+"更确切地说，为了避免一个被称为*罗素悖论*的矛盾，Lean 内置了一个由类型的类型构成的层级，记作 §1，以*宇宙层级* §2 为参数。\n"
 "\n"
 "这里 §3 是 §4 的同义词，它是最小宇宙层级上的类型的类型。\n"
 "\n"
@@ -5099,7 +5099,7 @@ msgstr "左包含函数"
 
 #: Game/Levels/ImplicationWorld/L05_ProvingImplication.lean:23
 msgid "Let us now explore other implications that are provable with this strategy."
-msgstr "现在我们来探索其他可以用这种证明策略证明的蕴含。"
+msgstr "下面我们来看看，还有哪些蕴含可以用这种证明策略来证明。"
 
 #. §0: `P : A → Prop`
 #. §1: `A`
@@ -5177,7 +5177,7 @@ msgid "Let §0 be a predicate over a type §1.\n"
 "In particular, §17 is our desired proof of the proposition §18."
 msgstr "设 §0 是类型 §1 上的一个谓词。\n"
 "\n"
-"设我们有一个证明 §2，它证明了对所有 §3，§4 都为真。\n"
+"假设我们有一个证明 §2，表明对所有 §3，§4 都为真。\n"
 "\n"
 "那么，只要给定任何一个具体的 §5，我们就可以用 §6 给出 §7 的一个证明。\n"
 "\n"
@@ -5243,7 +5243,7 @@ msgstr "设 §0 是类型 §1 上的一个谓词。\n"
 "\n"
 "再回忆一下刻画析取这一逻辑概念的函数 §13。Lean 使用另一种记号 §14。\n"
 "\n"
-"在这一关中，要你证明存在某个布尔值 §15，使得 §16。\n"
+"在这一关中，你要证明存在某个布尔值 §15，使得 §16。\n"
 "\n"
 "§17 策略用于引入存在量化的谓词的证明。\n"
 "\n"
@@ -5327,7 +5327,7 @@ msgid "Let §0 be a type with an element §1. Then the proposition §2 is always
 "§9. So you can solve the goal by typing simply §10."
 msgstr "设 §0 是一个类型，§1 是它的一个元素。那么命题 §2 总是为真，因为有一个证明 §3 见证了相等的*自反性*。\n"
 "\n"
-"在 Lean 中，§4 是类型 §5 的一个元素的名字。所以要给出 §6 的证明，你可以输入 §7。作为简写，Lean 还定义了一个叫作 §8 的策略，它是 §9 的简写。所以你只需输入 §10 就能解决这个目标。"
+"在 Lean 中，§4 是类型 §5 的一个元素的名字。所以要给出 §6 的证明，你可以输入 §7。Lean 还定义了一个叫作 §8 的策略，作为 §9 的简写。所以你只需输入 §10 就能解决这个目标。"
 
 #: Game/Levels/ConjunctionWorld/L04_LogicalEquivalence.lean:6
 msgid "Logical Equivalence"
@@ -5383,7 +5383,7 @@ msgid "Mathematicians from all over &mdash; most of whom have never met one anot
 "Later worlds will reveal that more complicated types can be built from simpler types, like more complicated mathematical statements can be built from simpler propositions.\n"
 "\n"
 "Let's begin!"
-msgstr "世界各地的数学家——他们中的大多数素未谋面——却在数学宇宙的本质这一问题上达成了惊人程度的共识。这样的共识是如何形成的？\n"
+msgstr "世界各地的数学家——他们中的大多数素未谋面——却在数学宇宙的本质这一问题上达成了惊人的共识。这样的共识是如何形成的？\n"
 "\n"
 "首先，数学家发展出了一套精确的形式语言，可以用它定义新的抽象概念，并毫无歧义地陈述这些概念的性质。数学*命题*是一个结构良好的数学陈述，它要么为真，要么为假，例如：\n"
 "\n"
@@ -5393,20 +5393,20 @@ msgstr "世界各地的数学家——他们中的大多数素未谋面——却
 "\n"
 "数学家借助*证明*——用数理逻辑的形式语言精确表述的证明——来区分哪些命题为真、哪些为假、哪些的真值尚不可知。\n"
 "\n"
-"数学证明的思想虽已有 2000 多年的历史，但书写证明的实践仍在不断演变。如今，数学家可以选择使用一种叫作计算机证明助手的工具：有人在证明定理时，它会实时给出反馈，检验一个仍在构建中的逻辑论证处于什么状态。\n"
+"数学证明的思想虽已有 2000 多年的历史，但书写证明的实践仍在不断演变。如今，数学家可以选择使用一种叫作计算机证明助手的工具：在证明定理的过程中，它会实时给出反馈，检验仍在构建中的逻辑论证当前的状态。\n"
 "\n"
 "本游戏的目标是介绍如何在计算机证明助手中书写证明，同时培养在其他场合构建证明的能力：在纸上、在与朋友的交谈中，或者在脑海里。\n"
 "\n"
 "本游戏还有一个姊妹版本 [Reintroduction to Proofs (Verbose Lean edition)](https://adam.math.hhu.de/#/g/emilyriehl/VerboseReintroductionToProofs)，在那里，同样的关卡是通过书写受控形式的英语句子来解决的，这种受控英语由 [Verbose Lean](https://github.com/PatrickMassot/verbose-lean4) 提供。在本版本中，你将学习证明助手自身那些更简洁的命令。\n"
 "\n"
-"这份证明写作入门有一点需要提醒，我们在此明确说明。我们为讨论数学证明而引入的形式词汇，与大多数数学家所学的那一套有些不同。我们要发展的数学本质上没有变化，但这里引入的形式语言能让我们更容易对证明的每一步都做到完全精确——要让计算机相信一个逻辑论证是正确的，这正是必需的。\n"
+"关于这份证明写作入门，有一点需要特别提醒，我们在此先说清楚。我们为讨论数学证明而引入的形式词汇，与大多数数学家所学的那一套有些不同。我们要发展的数学本质上没有变化，但这里引入的形式语言能让我们更容易对证明的每一步都做到完全精确——要让计算机相信一个逻辑论证是正确的，这正是必需的。\n"
 "\n"
 "具体来说，我们将探索数学*命题*与另一种原始的数学结构——*类型*——之间的类比。类型的例子有：\n"
 "\n"
 "* 自然数类型 §0。\n"
 "* 布尔值类型 §1。\n"
 "\n"
-"每个类型都有它的*元素*，例如 §2 或 §3；元素受一些规则的支配，这些规则说明构造一个元素需要什么，以及如何使用已经构造出的元素。我们将看到，这些规则与逻辑规则高度平行：逻辑规则规定了证明一个命题需要什么，并说明如何用已经证明的命题去证明其他定理。\n"
+"每个类型都有它的*元素*，例如 §2 或 §3；这些元素遵循一定的规则，规则说明构造一个元素需要什么，以及如何使用已经构造出的元素。我们将看到，这些规则与逻辑规则高度平行：逻辑规则规定了证明一个命题需要什么，并说明如何用已经证明的命题去证明其他定理。\n"
 "\n"
 "这套数学的形式词汇叫作*依值类型论*，其中形容词“依值”（dependent）指的是：刚才提到的所有规则，在由已经构造出的类型元素和已经证明的命题组成的任何*上下文*中都适用。\n"
 "\n"
@@ -5444,7 +5444,7 @@ msgid "Modus ponens tells us that under hypotheses §0 and §1 then §2 is true.
 "Can you see why the following theorem is another form of modus ponens?"
 msgstr "肯定前件告诉我们，在假设 §0 和 §1 下，§2 为真。\n"
 "\n"
-"证明由 §3 给出，可以把它看作把蕴含 §5 的证明 §4 应用到 §7 的证明 §6 上所得的结果。\n"
+"证明由 §3 给出：可以把它看作将蕴含 §5 的证明 §4 应用到 §7 的证明 §6 上所得的结果。\n"
 "\n"
 "你能看出为什么下面这个定理是肯定前件的另一种形式吗？"
 
@@ -5610,7 +5610,7 @@ msgstr "注意，现在 Lean 给出了两个目标，它们都要在不同的假
 
 #: Game/Levels/DisjunctionWorld/L03_UsingOr.lean:39
 msgid "Note now that you've completed the proof in the first case, Lean expects you to provide a proof in the second case."
-msgstr "注意，既然你已经完成了第一种情况的证明，Lean 就等着你给出第二种情况的证明了。"
+msgstr "注意，第一种情况证完了，现在 Lean 等着你给出第二种情况的证明。"
 
 #. §0: `Prop`
 #. §1: `Type`
@@ -5716,7 +5716,7 @@ msgstr "现在考虑元素 §0 和 §1。\n"
 "\n"
 "有一个相应的序对 §2，我们可以再对它取投影，定义出项 §3 和 §4。它们与原来的项 §5 和 §6 有什么关系？\n"
 "\n"
-"积类型的另一条*计算规则*告诉我们，按定义有 §7 和 §8，这意味着 §9 可以提供证明。"
+"积类型的另一条*计算规则*告诉我们，按定义有 §7 和 §8，也就是说，可以用 §9 来证明它们。"
 
 #. §0: `exact «{a}»`
 #: Game/Levels/AdvancedFunctionWorld/L12_BijectiveImpliesInvertible.lean:41
@@ -5731,7 +5731,7 @@ msgstr "那么，怎样证明一个合取呢？"
 #: Game/Levels/ClassicalWorld/L04_NegatingConjunction.lean:31
 #: Game/Levels/ClassicalWorld/L04_NegatingConjunction.lean:40
 msgid "Now might be a good time to case split on the hypothesis §0."
-msgstr "现在也许是对假设 §0 分情况讨论的好时机。"
+msgstr "现在或许可以对假设 §0 分情况讨论了。"
 
 #. §0: `«{C}»`
 #. §1: `exact`
@@ -5781,7 +5781,7 @@ msgstr "现在目标是积类型的一个元素。这样的元素要如何定义
 #. §3: `exact «{x}»`
 #: Game/Levels/FunctionWorld/L01_IdentityFunction.lean:37
 msgid "Now the goal is an element of type §0, which should be thought of as result of applying the function to the element §1. In the case of the identity function, we want to return §2 again which is done by typing §3."
-msgstr "现在目标是一个类型为 §0 的元素，应当把它看作把函数应用到元素 §1 上的结果。对恒等函数来说，我们要再次返回 §2，输入 §3 即可做到。"
+msgstr "现在目标是一个类型为 §0 的元素，应当把它看作函数作用在元素 §1 上的结果。对恒等函数来说，我们要原样返回 §2，输入 §3 即可。"
 
 #. §0: `P`
 #. §1: `exact «{p}»`
@@ -5879,7 +5879,7 @@ msgstr "现在我们有三个命题变量 §0、§1 和 §2，以及几个假设
 "\n"
 "最后一个假设提供了 §8 为真的一个证明 §7。我们的目标是得出 §9 为真。\n"
 "\n"
-"这既可以逆向证明——使用 §10 策略——也可以正向证明——直接用我们的假设构造证明。\n"
+"这既可以逆向证明（使用 §10 策略），也可以正向证明（直接用我们的假设构造证明）。\n"
 "\n"
 "不过，也可以用 §11 策略来正向推理，它现在已在你的定理清单中。\n"
 "\n"
@@ -5889,9 +5889,9 @@ msgstr "现在我们有三个命题变量 §0、§1 和 §2，以及几个假设
 "\n"
 "如果你愿意，还可以再次使用 §18 策略，把 §19 的一个证明添加到假设中：输入 §20，添加一个由 §22 定义的证明 §21。\n"
 "\n"
-"§23 策略常常会使证明变长，但也让证明更容易阅读、更容易找到。\n"
+"§23 策略常常会使证明变长，但也让证明更容易读懂、更容易想出来。\n"
 "\n"
-"练习同时使用正向推理和逆向推理来解决这一关。"
+"解这一关时，正向推理和逆向推理都练一练。"
 
 #. §0: `P`
 #. §1: `Q`
@@ -5937,7 +5937,7 @@ msgstr "现在需要你检验：你刚刚定义的函数 §0 确实*就是*否�
 #. §0: `b`
 #: Game/Levels/QuantifierWorld/L04_IntroducingExistence.lean:31
 msgid "Now you are asked to prove a special case of the indexed family of propositions, where the indexing element §0 is specialized to the element you provided."
-msgstr "现在要你证明这个带索引的命题族的一个特例，其中索引元素 §0 被特殊化为你提供的元素。"
+msgstr "现在你要证明这个带索引的命题族的一个特例：把索引元素 §0 换成你提供的那个元素。"
 
 #: Game/Levels/AdvancedFunctionWorld/L15_Isomorphism.lean:52
 msgid "Now you are ready for the Boss Level."
@@ -5986,7 +5986,7 @@ msgstr "再说一次，当 §2 与 §3 *按定义*相等（而不是靠更复杂
 #. §0: `apply Function.Injective.of_comp succ pred`
 #: Game/Levels/NaturalNumbersWorld/L10_SuccessorInjectivity.lean:30
 msgid "One of several options is to start the proof with §0, specializing a general result from Advanced Function World to this particular case. You are now ready for the Boss Level."
-msgstr "可选的做法有好几种，其中之一是用 §0 开始证明，把高级函数世界中的一个一般结果特殊化到这个具体情形。现在你可以挑战 Boss 关卡了。"
+msgstr "做法有好几种，其中一种是用 §0 开始证明，也就是把高级函数世界中的一个一般结果用到这个具体情形上。现在你可以挑战 Boss 关卡了。"
 
 #. §0: `(P ∨ Q) ∨ R`
 #. §1: `P ∨ (Q ∨ R)`
@@ -6035,7 +6035,7 @@ msgstr "积类型满足结合律：对类型 §0、§1 和 §2，类型 §3 与 
 #. §1: `B × A`
 #: Game/Levels/ProductWorld/L04_Symmetry.lean:24
 msgid "Product types are symmetric: an element of type §0 has a corresponding element of type §1 with components swapped."
-msgstr "积类型是对称的：每个类型为 §0 的元素，都对应着一个交换了分量的类型为 §1 的元素。"
+msgstr "积类型是对称的：每个类型为 §0 的元素，交换分量后都得到一个对应的类型为 §1 的元素。"
 
 #: Game/Levels/EqualityWorld/L03_ProjectedPairs.lean:6
 msgid "Projected Pairs"
@@ -6124,7 +6124,7 @@ msgstr "回忆一下，我们在类型世界中看到，Lean 有一个内置的�
 "\n"
 "单位类型是一个命题，意思是它至多有一个元素。\n"
 "\n"
-"更确切地说，如果 §2 是单位类型的元素，那么我们可以通过定义相等，也就是由自反性，证明 §3。"
+"更确切地说，如果 §2 是单位类型的元素，那么我们可以借助定义相等（也就是由自反性）证明 §3。"
 
 #. §0: `f : A → B`
 #. §1: `∀ x y : A, f x = f y → x = y`
@@ -6215,7 +6215,7 @@ msgstr "回忆一下，类型为 §0 的元素可以看作一个二元函数。\
 "\n"
 "给定 §1、§2 和 §3，§4 表示 §5 先应用到 §6 上、再应用到 §7 上的结果。\n"
 "\n"
-"从一个类型为 §8 的函数出发，交换输入这个函数的变量的顺序，就可以定义一个类型为 §9 的函数。\n"
+"从一个类型为 §8 的函数出发，交换它的输入变量的顺序，就可以定义一个类型为 §9 的函数。\n"
 "\n"
 "这里的目标是一个多元函数类型，它接受三个输入——类型分别为 §10、§11 和 §12——并返回一个类型为 §13 的输出。如果你愿意，可以从 §14 开始，一次引入全部三个变量。"
 
@@ -6338,11 +6338,11 @@ msgstr "回忆一下，对任何类型 §0 和 §1，都有一个记作 §2 的*
 "\n"
 "特别地，对任何类型 §3，我们可以构造它与空类型的余积 §4。\n"
 "\n"
-"一般来说，像 §5 这样的余积类型有两种元素：对某个 §7 形如 §6 的元素，以及对 §9 形如 §8 的元素。\n"
+"一般来说，像 §5 这样的余积类型有两种元素：一种形如 §6（对某个 §7），另一种形如 §8（其中 §9）。\n"
 "\n"
 "但空类型没有任何元素。所以第二种情况并不存在。\n"
 "\n"
-"由此可知，类型 §10 与类型 §11 是*等价*的，只是这种意义我们暂时还无法说得精确。\n"
+"由此可知，类型 §10 与类型 §11 是*等价*的，只是这里的“等价”我们暂时还无法给出精确的定义。\n"
 "\n"
 "不过，我们至少可以证明存在函数 §12 和 §13。\n"
 "\n"
@@ -6378,9 +6378,9 @@ msgstr "回忆一下，对任何类型 §0 和 §1，都有一个记作 §2 的*
 "\n"
 "积类型的元素是元素的序对，一个来自第一个类型，一个来自第二个类型。\n"
 "\n"
-"但空类型没有任何元素！所以这意味着积 §5 也不可能有任何元素。\n"
+"但空类型没有任何元素！所以积 §5 也不可能有任何元素。\n"
 "\n"
-"更确切地说，类型 §6 与空类型是*等价*的，只是这种意义我们暂时还无法说得精确。\n"
+"更确切地说，类型 §6 与空类型是*等价*的，只是这里的“等价”我们暂时还无法给出精确的定义。\n"
 "\n"
 "不过，我们至少可以证明存在函数 §7 和 §8；正如在前面某一关中讨论过的，这表明 §9 也不可能有任何元素。\n"
 "\n"
@@ -6408,7 +6408,7 @@ msgstr "回忆一下，对任意类型 §0 和 §1，我们可以构造它们的
 "\n"
 "在这一关中，我们将看到这两个函数定义了类型 §5 与类型 §6 之间的一个等价。这就更完整地刻画了余积的对称性。\n"
 "\n"
-"要定义这个等价，我们需要四项数据。先输入 §7，让 Lean 要求你逐一提供每一项数据。"
+"要定义这个等价，我们需要四项数据。先输入 §7，Lean 就会让你逐项提供这些数据。"
 
 #. §0: `A`
 #. §1: `B`
@@ -6432,7 +6432,7 @@ msgstr "回忆一下，对任意类型 §0 和 §1，我们可以构造它们的
 "\n"
 "在这一关中，我们将看到这两个函数定义了类型 §5 与类型 §6 之间的一个等价。这就更完整地刻画了积的对称性。\n"
 "\n"
-"要定义这个等价，我们需要四项数据。先输入 §7，让 Lean 要求你逐一提供每一项数据。"
+"要定义这个等价，我们需要四项数据。先输入 §7，Lean 就会让你逐项提供这些数据。"
 
 #. §0: `f : A → B`
 #. §1: `g : B → C`
@@ -6579,7 +6579,7 @@ msgstr "回忆一下，§0 和 §1 是表示合取（例如 §2）的分量的�
 #. §7: `rcases`
 #: Game/Levels/DisjunctionWorld/L07_Distributivity.lean:20
 msgid "Recall that §0 and §1. We can introduce these as named variables in the context by typing §2 and §3 where §4 and §5 are variable names you get to pick. This allows you to case split on an explicitly named variable. Alternatively, type §6, or use §7 to name your own variables."
-msgstr "回忆一下，有 §0 和 §1。你可以输入 §2 和 §3，把它们作为带名字的变量引入上下文，其中 §4 和 §5 是你自己选的变量名。这样你就可以对一个明确命名的变量分情况讨论。或者，输入 §6，或用 §7 给变量起你自己的名字。"
+msgstr "回忆一下，有 §0 和 §1。你可以输入 §2 和 §3，把它们作为带名字的变量引入上下文，其中 §4 和 §5 是你自己选的变量名。这样你就可以对一个明确命名的变量分情况讨论。也可以直接输入 §6，或者用 §7 自己给变量起名字。"
 
 #. §0: `¬ Q`
 #. §1: `Q → False`
@@ -6614,7 +6614,7 @@ msgstr "回忆一下函数 §0，它的定义是把布尔值 §1 映到 §2，�
 "\n"
 "在布尔世界中，我们证明了对任意布尔值 §6，都有 §5。\n"
 "\n"
-"在这一关中，我们将应用这个结果，证明作为 §8 类型的函数有 §7。"
+"在这一关中，我们将应用这个结果证明 §7，其中等式两边都看作 §8 类型的函数。"
 
 #. §0: `↔`
 #: Game/Levels/QuantifierWorld/L08_NegatingExistence.lean:24
@@ -6713,16 +6713,16 @@ msgstr "回忆一下数学归纳原理，它适用于任意命题族 §0，断�
 "\n"
 "现在含义略有不同：其中的箭头应当理解为函数，而不是蕴含。\n"
 "\n"
-"它是说：\n"
+"它的意思是：\n"
 "\n"
 "* 给定一个元素 §7，\n"
 "* 以及一个函数，它对所有 §8 定义了一个函数 §9，\n"
 "\n"
 "那么就有一个函数，它对所有 §10 选出一个类型为 §11 的元素。\n"
 "\n"
-"在常值类型族 §12（用类型 §13 定义）的情形下，这最容易理解。\n"
+"最容易理解的是常值类型族 §12（由类型 §13 定义）的情形。\n"
 "\n"
-"这时递归定义了一个类型为 §14 的函数。它是说：\n"
+"这时递归定义了一个类型为 §14 的函数。它的意思是：\n"
 "\n"
 "* 给定一个元素 §15，\n"
 "* 以及一个函数 §16，\n"
@@ -6939,7 +6939,7 @@ msgstr "先找出最外层的逻辑联结词，然后使用与它的引入规则
 #. §1: `f`
 #: Game/Levels/FunctionWorld/L03_UsingFunctionsBackwards.lean:20
 msgid "Start with §0 to apply the function §1 to transform your goal."
-msgstr "先用 §0 应用函数 §1，以变换你的目标。"
+msgstr "先用 §0 应用函数 §1，把目标变换一下。"
 
 #. §0: `intro n`
 #: Game/Levels/NaturalNumbersWorld/L04_Recursion.lean:73
@@ -7028,7 +7028,7 @@ msgstr "设 §0 是平行函数（定义域相同，陪域也相同）。证明 
 "\n"
 "答案涉及依值类型论中一条叫作*函数外延性*的额外公理，我们暂时还无法形式化地陈述它。\n"
 "\n"
-"不过，即使我们还无法构造出 §2 与 §3 相等的证明，我们也可以确立形如 §4 的假设的一个有用推论。\n"
+"不过，虽然我们还无法构造出 §2 与 §3 相等的证明，却可以从形如 §4 的假设推出一个有用的结论。\n"
 "\n"
 "如果两个函数 §5 相等，并且 §6，那么 §7。\n"
 "\n"
@@ -7068,9 +7068,9 @@ msgstr "假设 §0 是一个双射，也就是说，§1 既是单射又是满射
 "\n"
 "要为 §3 定义一个逆函数，我们必须定义一个“撤销” §5 作用的函数 §4。特别地，对元素 §6，我们希望选取 §7，使得 §8。\n"
 "\n"
-"我们关于 §9 是满射的假设告诉我们 §10。但它并没有给出一个“公式”来选出 §11 中的某个特定元素。\n"
+"由 §9 是满射这一假设，我们知道 §10。但它并没有给出一个“公式”来选出 §11 中的某个特定元素。\n"
 "\n"
-"因此，我们必须求助于所谓的*选择公理*来做出明确的选择。我们会在证明进行到那一步时解释如何做到这一点。"
+"因此，我们必须求助于所谓的*选择公理*来做出明确的选择。具体怎么做，等证明进行到那一步时再解释。"
 
 #. §0: `f : A → B`
 #. §1: `x y : A`
@@ -7089,7 +7089,7 @@ msgstr "设 §0 是一个函数。\n"
 "\n"
 "设 §1 是元素，并假设 §2。\n"
 "\n"
-"那么，函数 §3 是*良定义的*，其含义的一部分就是 §4。\n"
+"那么，说函数 §3 是*良定义的*，其中一层意思就是 §4。\n"
 "\n"
 "你能证明这一点吗？"
 
@@ -7178,7 +7178,7 @@ msgstr "函数类型的*消去规则*说明了如何用函数来定义其他类�
 "\n"
 "给定一个函数 §0 和任意元素 §1，你可以把函数 §2 应用到 §3 上，得到一个类型为 §5 的元素 §4。\n"
 "\n"
-"和许多编程语言一样，Lean 用并置（中间隔一个空格）来表示函数应用。因此，§6 是 Lean 中的记号，表示把函数 §8 应用到元素 §9 上得到的 §7 的元素。\n"
+"和许多编程语言一样，Lean 用并置（中间隔一个空格）来表示函数应用。因此在 Lean 中，§6 表示把函数 §8 应用到元素 §9 上所得到的 §7 中的元素。\n"
 "\n"
 "在这一关中，上下文包含元素 §10 和 §11，目标是定义一个类型为 §12 的元素。"
 
@@ -7266,7 +7266,7 @@ msgstr "*排中律*断言：对任何命题 §0，要么 §1 为真，要么 §2
 "\n"
 "注意，与 §8 不同，命题 §9 是函数 §10 的一个*显式参数*。所以如果你只输入 §11，Lean 会问你指的是哪个命题。\n"
 "\n"
-"这是因为在使用反证法时，所涉及的命题 §12 通常可以从上下文中看清楚；而在借助排中律时，往往并不那么清楚。\n"
+"这是因为在使用反证法时，所涉及的命题 §12 通常从上下文就能看出来；而借助排中律时，往往就没那么明显了。\n"
 "\n"
 "看看你能否用排中律证明：对任何命题 §13 和 §14，下面四个合取中有一个成立。"
 
@@ -7324,7 +7324,7 @@ msgstr "*数学归纳原理*——也就是自然数类型的消去规则——�
 "\n"
 "§2\n"
 "\n"
-"用通俗的语言来说，它是说\n"
+"用通俗的话来说，它的意思是\n"
 "\n"
 "“对自然数上的任意谓词 §3，如果 §4 为真，并且对所有自然数 §7，§5 蕴含 §6，那么 §8 为真。”\n"
 "\n"
@@ -7561,7 +7561,7 @@ msgstr "这一关的上下文和目标与上一关完全相同。给定类型 §
 
 #: Game/Levels/QuantifierWorld/L09_NegatingUniversality.lean:31
 msgid "The converse implication is classical but not constructive as you will show in the Boss Level."
-msgstr "反方向的蕴含是经典的，而不是构造性的，你将在 Boss 关卡中证明它。"
+msgstr "反方向的蕴含要用到经典逻辑，并不是构造性的；你将在 Boss 关卡中证明它。"
 
 #. §0: `P ∧ Q`
 #. §1: `P`
@@ -7681,7 +7681,7 @@ msgstr "空类型是一个古怪的类型，那么这个世界的意义何在？
 #. §2: `A`
 #: Game/Levels/EmptyWorld/L01_FromEmpty.lean:25
 msgid "The empty type §0 has no introduction rules. It is an inductive type, meaning that it is in some sense *freely generated* by the elements provided by its introduction rules. In this case, this means that the elimination rule provides a canonical function §1 valued in any type §2."
-msgstr "空类型 §0 没有引入规则。它是一个归纳类型，这意味着它在某种意义上是由其引入规则所提供的元素*自由生成*的。在这里，这意味着消去规则提供了一个取值于任何类型 §2 的典范函数 §1。"
+msgstr "空类型 §0 没有引入规则。它是一个归纳类型，也就是说，在某种意义上，它是由其引入规则所给出的元素*自由生成*的。对空类型来说，这意味着消去规则提供了一个取值于任何类型 §2 的典范函数 §1。"
 
 #. §0: `x y : A`
 #. §1: `p q : x = y`
@@ -7695,7 +7695,7 @@ msgstr "相等类型是一个命题：对 §0，如果 §1，那么 §2。"
 #. §2: `ℕ`
 #: Game/Levels/EquivalenceWorld/L07_BossLevel.lean:43
 msgid "The equivalence between the types §0 and §1 has to do with the fact that both are examples of *inductive types*. In Natural Numbers World, we will finally properly introduce another inductive type, namely the type §2 of natural numbers. Go there next."
-msgstr "类型 §0 与 §1 之间的等价，与它们都是*归纳类型*的例子这一事实有关。在自然数世界中，我们终于要正式引入另一个归纳类型，即自然数类型 §2。接下来请前往那里。"
+msgstr "类型 §0 与 §1 之所以等价，与它们都是*归纳类型*有关。在自然数世界中，我们终于要正式引入另一个归纳类型，即自然数类型 §2。接下来请前往那里。"
 
 #. §0: `ev : A → (A → B) → B`
 #. §1: `fun a f ↦ f a`
@@ -7855,7 +7855,7 @@ msgstr "目标是一个全称量化的陈述。从 §0 开始，考虑一个任�
 #: Game/Levels/DisjunctionWorld/L04_Symmetry.lean:19
 #: Game/Levels/DisjunctionWorld/L04_Symmetry.lean:21
 msgid "The goal is an implication you've already proven. You can use §0 together with the name of that result, to solve this goal in one line. Alternatively, you can just prove it again."
-msgstr "目标是一个你已经证明过的蕴含。你可以把 §0 和那个结果的名字一起使用，一行解决这个目标。或者，你也可以再证明一遍。"
+msgstr "目标是一个你已经证明过的蕴含。你可以用 §0 加上那个结果的名字，一行就解决这个目标。或者，你也可以再证明一遍。"
 
 #: Game/Levels/NegationWorld/L01_ExFalso.lean:20
 msgid "The goal is an implication. What tactic can be used to start a proof?"
@@ -7885,7 +7885,7 @@ msgstr "目标是证明一个蕴含。可以用什么策略来开始？"
 #: Game/Levels/DisjunctionWorld/L06_Associativity.lean:28
 #: Game/Levels/DisjunctionWorld/L06_Associativity.lean:38
 msgid "The hypothesis generated by the §0 tactic isn't directly useable yet. Try §1 again, or §2 to name your own variables."
-msgstr "§0 策略产生的假设还不能直接使用。再试一次 §1，或者用 §2 给变量起你自己的名字。"
+msgstr "§0 策略产生的假设还不能直接使用。再用一次 §1，或者用 §2 自己给变量起名字。"
 
 #. §0: `«{h}»`
 #. §1: `«{P}»`
@@ -7953,7 +7953,7 @@ msgstr "相等类型的引入规则出人意料地弱，它只告诉我们，相
 "\n"
 "§4 与 §5 之间是什么关系？\n"
 "\n"
-"首先，两者都是同一类型 §6 的元素。因此，§7 是一个在数学上有意义的命题，因为一般来说，只要 §9 和 §10 都是属于同一类型的项，问是否 §8 就有数学意义。\n"
+"首先，两者都是同一类型 §6 的元素。因此，§7 是一个在数学上有意义的命题，因为一般来说，只要 §9 和 §10 是同一类型的项，问“§8 是否成立”就有数学意义。\n"
 "\n"
 "在这种情形下，积类型的一条*计算规则*告诉我们，命题 §11 为真，这本质上是由积类型的投影函数和配对函数的定义决定的。因此，证明同样是靠自反性，我们有 §12。\n"
 "\n"
@@ -8013,7 +8013,7 @@ msgstr "排中律蕴含双重否定消去：对任意命题 §0，§1 蕴含 §2
 
 #: Game/Levels/ImplicationWorld/L07_ProvingAssumedImplication.lean:25
 msgid "The lesson of this level is to pay attention to the big picture, namely what exactly you are being asked to prove under what hypotheses."
-msgstr "这一关的要点是：要把握整体，也就是你究竟要在哪些假设下证明什么。"
+msgstr "这一关要告诉你的是：要着眼全局，看清你究竟要在哪些假设下证明什么。"
 
 #. §0: `∧`
 #. §1: `P`
@@ -8112,7 +8112,7 @@ msgid "The logical connective of *disjunction*, denoted by §0, is the mathemati
 "Like the analogy between function types and implication, and product types and conjunction, there is a close analogy between coproduct types and the logical operation of disjunction.\n"
 "\n"
 "In particular, we will use similar notations and the same tactics introduced in Coproduct World."
-msgstr "逻辑联结词*析取*记作 §0，它是“*或*”的数学版本。\n"
+msgstr "逻辑联结词*析取*记作 §0，也就是数学中的“*或*”。\n"
 "\n"
 "对任意命题 §1 和 §2，§3 是一个新命题，它断言 §4 *或* §5 中至少有一个*为真*。\n"
 "\n"
@@ -8121,21 +8121,21 @@ msgstr "逻辑联结词*析取*记作 §0，它是“*或*”的数学版本。\
 "* 如何证明形如 §6 的定理。\n"
 "* 如何使用形如 §7 的假设去证明别的东西。\n"
 "\n"
-"证明 §8 有两种策略：提供 §9 的证明就足够了，提供 §10 的证明也足够了。\n"
+"证明 §8 有两种策略：给出 §9 的证明即可，给出 §10 的证明也可以。\n"
 "\n"
 "注意，数学中的“或”是*可兼的*，意思是如果 §11 和 §12 都为真，那么 §13 也为真。\n"
 "\n"
-"这两种策略合起来定义了析取的两条引入规则。注意，采用其中任一策略的证明都携带着额外的信息。除了得出 §14 为真之外，用第一种策略的证明还会顺带证明 §15 为真（也许是在某些假设之下），而用第二种策略的证明则会顺带证明 §16 为真（也许是在另一些假设之下）。\n"
+"这两种策略合起来，就是析取的两条引入规则。注意，采用其中任一策略的证明都携带着额外的信息。除了得出 §14 为真之外，用第一种策略的证明还会顺带证明 §15 为真（也许是在某些假设之下），而用第二种策略的证明则会顺带证明 §16 为真（也许是在另一些假设之下）。\n"
 "\n"
 "类似地，通过任一条引入规则构造余积类型的元素时，也会携带“这个元素来自左边的类型还是右边的类型”的信息。\n"
 "\n"
 "析取的消去规则说明了如何使用假设 §17 去证明别的东西。\n"
 "\n"
-"我们很快就会发现，使用假设 §18 会引出一种“分情况”论证的证明策略。\n"
+"我们很快就会看到，使用假设 §18 时，要采用“分情况”论证的证明策略。\n"
 "\n"
-"就像函数类型与蕴含、积类型与合取之间的类比一样，余积类型与逻辑上的析取运算之间也有密切的类比。\n"
+"正如函数类型对应蕴含、积类型对应合取，余积类型与逻辑上的析取运算之间也有密切的类比。\n"
 "\n"
-"特别地，我们将使用类似的记法，以及在余积类型世界中引入的同样的策略。"
+"具体来说，我们会使用类似的记法，以及余积类型世界中介绍过的那些策略。"
 
 #. §0: `not : Bool → Bool`
 #. §1: `false`
@@ -8149,11 +8149,11 @@ msgstr "否定函数 §0 把布尔值 §1 映到 §2，把 §3 映到 §4。"
 
 #: Game/Levels/QuantifierWorld/L04_IntroducingExistence.lean:34
 msgid "The next level will give more practice with the existential quantifier."
-msgstr "下一关将让你在存在量词上得到更多练习。"
+msgstr "在下一关中，你将进一步练习使用存在量词。"
 
 #: Game/Levels/DisjunctionWorld/L09_BossLevel.lean:34
 msgid "The next topic in our study of propositional logic is *negation*, which is used to assert that a proposition is false rather than true. But to help us understand it, move on to Empty World to learn about the empty type."
-msgstr "我们研究命题逻辑的下一个主题是*否定*，它用来断言一个命题为假而非为真。不过，为了帮助我们理解它，请先前往空类型世界，学习空类型。"
+msgstr "我们研究命题逻辑的下一个主题是*否定*，它用来断言一个命题为假，而不是为真。不过，为了更好地理解它，请先前往空类型世界，认识一下空类型。"
 
 #. §0: `let`
 #: Game/Levels/ProductWorld/L10_BossLevel.lean:8
@@ -8306,7 +8306,7 @@ msgstr "命题 §0 没有元素。"
 msgid "The proposition §0 is *stronger* than the proposition §1 because §2 is true in general, but the implication §3 does not necessarily hold.\n"
 "\n"
 "Note the implication §4 holds because the mathematical or is *inclusive*, meaning that if §5 and §6 are both true, then §7 is true, and in fact can be proven in two different ways."
-msgstr "命题 §0 比命题 §1 *更强*，因为 §2 一般都成立，而蕴含 §3 却不一定成立。\n"
+msgstr "命题 §0 比命题 §1 *更强*，因为 §2 总是成立，而蕴含 §3 却不一定成立。\n"
 "\n"
 "注意，蕴含 §4 之所以成立，是因为数学中的“或”是*可兼的*，意思是如果 §5 和 §6 都为真，那么 §7 为真，而且事实上可以用两种不同的方法证明。"
 
@@ -8376,7 +8376,7 @@ msgid "The statements of many mathematical propositions require the use of *vari
 "§25 is the proposition that asserts that there is some §26 so that §27 is true.\n"
 "\n"
 "In this world, we will learn how to prove propositions and use hypotheses involving the *universal quantifier* §28 and *existential quantifier* §29."
-msgstr "许多数学命题的陈述需要用到取自先前定义的类型的*变量*。\n"
+msgstr "许多数学命题在陈述时都要用到*变量*，这些变量取自先前定义好的类型。\n"
 "\n"
 "类型 §1 上的*谓词* §0 是一个从 §3 到命题的类型的函数 §2。\n"
 "\n"
@@ -8465,11 +8465,11 @@ msgid "The task in this level is to show another logical equivalence,\n"
 "Recall there is special notation §12 for the proof constructed by applying the hypothesis §13 to the hypothesis §14.\n"
 "\n"
 "This notation is justified by the analogy between proofs of implications like §15 and functions. The proof §16 can be thought of as a function that takes a proof §17 and returns a proof §18."
-msgstr "这一关的任务是证明另一个逻辑等价，这次是在合取起来的两个蕴含 §0 与蕴含 §1 之间；按隐含的括号，后者就是 §2。\n"
+msgstr "这一关的任务是再证明一个逻辑等价，这次是两个蕴含的合取 §0 与蕴含 §1 之间的等价；按隐含的括号，后者就是 §2。\n"
 "\n"
 "这个证明需要用到一个我们有一阵子没用过的想法。我们已经看到，对命题 §3 和 §4，可以这样证明 §5：引入假设 §6 和 §7，此时目标是证明 §8。然后应用假设 §9，把目标归结为证明 §10，而由 §11 我们知道它为真。\n"
 "\n"
-"回忆一下，对把假设 §13 应用到假设 §14 上构造出的证明，有专门的记法 §12。\n"
+"回忆一下，把假设 §13 应用到假设 §14 上构造出的证明，有专门的记法 §12。\n"
 "\n"
 "这种记法的合理性来自 §15 这样的蕴含的证明与函数之间的类比。证明 §16 可以看作一个函数：它接受一个证明 §17，返回一个证明 §18。"
 
@@ -8649,7 +8649,7 @@ msgid "The §0 tactic is now in your library.\n"
 "It is a bit surprising that the last equation §1 holds by §2. This has to do with the way that addition and multiplication are defined in Lean. We will explore the definition of addition in a future level."
 msgstr "§0 策略现在已在你的定理清单中。\n"
 "\n"
-"有点令人惊讶的是，最后一个等式 §1 由 §2 成立。这与 Lean 中加法和乘法的定义方式有关。我们将在后面的关卡中探讨加法的定义。"
+"有点出人意料的是，最后一个等式 §1 可以用 §2 证明。这与 Lean 中加法和乘法的定义方式有关。我们将在后面的关卡中探讨加法的定义。"
 
 #. §0: `assumption`
 #: Game/Levels/TypeWorld/L01_Elements.lean:29
@@ -8668,7 +8668,7 @@ msgstr "§0 策略会尝试用一个类型相符的假设来解决主目标，�
 #. §9: `R`
 #: Game/Levels/FunctionWorld/L01_IdentityFunction.lean:45
 msgid "The §0 tactic, short for *introduction*, is used to introduce one or more hypotheses when the goal is a function type or an implication. It can be used by itself or followed by names for those hypotheses. For example, when the goal is §1, type §2 to add an assumption §3 and update the goal to §4. When the goal is §5, type §6 to add assumptions §7 and §8 and update the goal to §9."
-msgstr "§0 策略是 *introduction*（引入）的缩写，当目标是函数类型或蕴含时，用来引入一个或多个假设。它可以单独使用，也可以在后面跟上这些假设的名字。例如，当目标是 §1 时，输入 §2 会添加假设 §3，并把目标变为 §4。当目标是 §5 时，输入 §6 会添加假设 §7 和 §8，并把目标变为 §9。"
+msgstr "§0 策略的名字是 *introduction*（引入）的缩写。当目标是函数类型或蕴含时，它用来引入一个或多个假设。它可以单独使用，也可以在后面跟上这些假设的名字。例如，当目标是 §1 时，输入 §2 会添加假设 §3，并把目标变为 §4。当目标是 §5 时，输入 §6 会添加假设 §7 和 §8，并把目标变为 §9。"
 
 #. §0: `Empty ⊕ (Empty → Empty)`
 #. §1: `(Empty → Empty) × (Empty → Empty)`
@@ -8691,7 +8691,7 @@ msgid "There are two ways to prove that §0 under the assumption given below. Ca
 "You can also delete a proof attempt in line by line in §5 using the §6 button to the right of that line."
 msgstr "在下面给出的假设下，证明 §0 有两种方法。你能把两种都找出来吗？\n"
 "\n"
-"要删除一个证明（或一次证明尝试）并重新开始，你可能会发现点击右上角标有 §1 的按钮很有用，它会进入“源代码”模式（§2）。然后删掉你第一个证明（或证明尝试）的所有行。点击 §3 会带你回到“打字机”模式（§4）。\n"
+"要删除一个证明（或一次证明尝试）并重新开始，可以点击右上角标有 §1 的按钮，进入“源代码”模式（§2），然后删掉你第一个证明（或证明尝试）的所有行。点击 §3 即可回到“打字机”模式（§4）。\n"
 "\n"
 "在“打字机”模式（§5）中，你也可以用每一行右侧的“重试”按钮（§6），逐行删除一次证明尝试。"
 
@@ -8847,7 +8847,7 @@ msgid "This level contains another tautology whose proof you have seen before.\n
 "In fact, for any proposition §4, its negation §5 and its triple negation §6 are logically equivalent.\n"
 "\n"
 "So we will prove this too."
-msgstr "这一关包含另一个你以前见过其证明的重言式。\n"
+msgstr "这一关又是一个重言式，它的证明你以前已经见过。\n"
 "\n"
 "我们将证明：对任意命题 §0，如果 §1 并非不为假，那么 §2 为假。\n"
 "\n"
@@ -8868,7 +8868,7 @@ msgstr "这个逻辑等价刻画了析取的*泛性质*，说明了数学中的�
 
 #: Game/Levels/NegationWorld/L05_Absurd.lean:26
 msgid "This might be a useful time to apply one of the theorems proven earlier in Negation World."
-msgstr "现在也许正是应用否定世界中前面证明过的某个定理的好时机。"
+msgstr "这时不妨用上否定世界前面证明过的某个定理。"
 
 #. §0: `cases x <;> cases y <;> rfl`
 #. §1: `<;>`
@@ -8889,7 +8889,7 @@ msgstr "这就证明了析取的结合律。"
 #. §1: `rcases`
 #: Game/Levels/DisjunctionWorld/L03_UsingOr.lean:44
 msgid "This proves the symmetry of disjunction. Practice using both the §0 and §1 tactics to get used to them."
-msgstr "这就证明了析取的对称性。多练习使用 §0 和 §1 这两个策略，以便熟悉它们。"
+msgstr "这就证明了析取的对称性。把 §0 和 §1 这两个策略都练一练，熟悉它们的用法。"
 
 #. §0: `Nat.add_comm : ∀ m n : ℕ, m + n = n + m`
 #: Game/Levels/NaturalNumbersWorld/L09_CommutingAddition.lean:32
@@ -8946,7 +8946,7 @@ msgstr "映到空类型"
 #. §1: `A`
 #: Game/Levels/QuantifierWorld/L09_NegatingUniversality.lean:27
 msgid "To apply the hypothesis §0 it would help to have a specific element of §1 to apply it to. Can you see where this might come from?"
-msgstr "要应用假设 §0，最好有一个 §1 的具体元素可以把它应用上去。你能看出这个元素可能从哪里来吗？"
+msgstr "要应用假设 §0，最好手头有一个 §1 的具体元素，可以把它用在这个元素上。你能看出这个元素可能从哪里来吗？"
 
 #. §0: `h`
 #. §1: `a`
@@ -9006,7 +9006,7 @@ msgstr "要定义一个函数（在这里是一个类型为 §0 的元素），�
 #. §3: `left`
 #: Game/Levels/CoproductWorld/L01_LeftInclusion.lean:24
 msgid "To define an element of type §0 by defining an element of type §1 and applying the function §2, start by typing §3."
-msgstr "要通过定义一个 §1 类型的元素再应用函数 §2 来定义一个 §0 类型的元素，先输入 §3。"
+msgstr "如果想先定义一个 §1 类型的元素，再应用函数 §2，从而得到一个 §0 类型的元素，请先输入 §3。"
 
 #. §0: `pred : Nat → Nat`
 #. §1: `match n with | zero => exact ? | succ k => exact ?`
@@ -9075,7 +9075,7 @@ msgstr "要证明析取 §0，只需提供 §1 的证明或 §2 的证明。\n"
 "\n"
 "因此，在 §3 和 §4 都为真的假设下，证明 §5 有两种方法：一种用 §6，一种用 §7。\n"
 "\n"
-"注意，§8 或 §9 是行不通的，因为它们是不同命题的证明，即命题 §10 或命题 §11 的证明。\n"
+"注意，直接输入 §8 或 §9 是行不通的，因为它们证明的是别的命题，即命题 §10 或命题 §11。\n"
 "\n"
 "要给出证明，你有两种选择：归结为证明左边的命题，或者归结为证明右边的命题。\n"
 "\n"
@@ -9128,7 +9128,7 @@ msgid "To prove an implication §0 one needs to give a construction of a proof o
 "When the goal has the form §7, type §8 to introduce an assumption §9 and update the goal to proving §10 &mdash; asking for a proof that §11 is true under the assumption that §12 is true.  It is also possible to type simply §13 in which case Lean will automatically generate a name for the proof of §14.\n"
 "\n"
 "In this level, we will see that for any proposition §15, §16 is true. Indeed, this is the case even if §17 itself is false!"
-msgstr "要证明蕴含 §0，就需要给出一种构造，从假定的 §2 的证明构造出 §1 的证明。\n"
+msgstr "要证明蕴含 §0，就要说明如何从假定的 §2 的证明构造出 §1 的证明。\n"
 "\n"
 "特别地，要证明 §3，只需假设我们有一个证明 §4——即使 §5 为假、这样的证明并不存在——这时新的目标就是找到 §6 的一个证明。\n"
 "\n"
@@ -9151,7 +9151,7 @@ msgid "To prove an implication §0 one needs to give a construction of a proof o
 "In this level we will consider two propositions §4 and §5 and assume that the proposition §6 is true.\n"
 "\n"
 "It follows that §7 is true, no matter whether §8 is true or false. Can you prove this?"
-msgstr "要证明蕴含 §0，就需要给出一种构造，从 §2 的证明构造出 §1 的证明。我们将在下面的例子中看到，引入“§3 为真”这个假设之后，并不一定真的要*使用*它。\n"
+msgstr "要证明蕴含 §0，就要说明如何从 §2 的证明构造出 §1 的证明。我们将在下面的例子中看到，引入“§3 为真”这个假设之后，并不一定真的要*使用*它。\n"
 "\n"
 "在这一关中，我们考虑两个命题 §4 和 §5，并假设命题 §6 为真。\n"
 "\n"
@@ -9170,7 +9170,7 @@ msgstr "要证明一个蕴含（这里它形如 §0），输入 §1，引入假�
 #. §2: `m`
 #: Game/Levels/NaturalNumbersWorld/L03_Induction.lean:42
 msgid "To prove the existential quantifier, type §0 with an explicit numeral in the place of §1 to supply a well-chosen value of §2."
-msgstr "要证明这个存在量化的陈述，输入 §0，并把 §1 换成一个具体的数字，为 §2 提供一个选得恰当的值。"
+msgstr "要证明这个存在量化的陈述，输入 §0，并把 §1 换成一个具体的数字，为 §2 选一个合适的值。"
 
 #. §0: `induction «{n}» with k hk`
 #: Game/Levels/NaturalNumbersWorld/L03_Induction.lean:38
@@ -9281,7 +9281,7 @@ msgstr "试试 §0，让 Lean 考虑涉及元素 §1 的所有可能情况。"
 #. §2: `rcases «{h}» with ⟨p | q, r | s⟩`
 #: Game/Levels/DisjunctionWorld/L08_MoreDistributivity.lean:22
 msgid "Try §0 to start to break apart the hypothesis §1. Alternatively, §2 will break out both the components and the cases associated to this hypothesis."
-msgstr "试试 §0，开始拆分假设 §1。或者，§2 会把这个假设的分量和各种情况一并拆开。"
+msgstr "可以先试试 §0，开始拆分假设 §1。也可以用 §2，把这个假设的分量和各种情况一次全部拆开。"
 
 #. §0: `have rs : R ∨ S := «{h}».2`
 #: Game/Levels/DisjunctionWorld/L08_MoreDistributivity.lean:49
@@ -9395,7 +9395,7 @@ msgstr "输入 §0，让 Lean 考虑“假”的证明的所有可能情况。�
 #. §0: `cases «{p}»`
 #: Game/Levels/EmptyWorld/L01_FromEmpty.lean:19
 msgid "Type §0 to ask Lean to consider all possible cases involving an element of the empty type. As there are no cases, this will complete the proof."
-msgstr "输入 §0，让 Lean 考虑涉及空类型元素的所有可能情况。由于根本没有情况，这就完成了证明。"
+msgstr "输入 §0，让 Lean 考虑涉及空类型元素的所有可能情况。由于一种情况也没有，证明就此完成。"
 
 #. §0: `rcases «{h}» with ⟨b, hb⟩`
 #. §1: `«{h}»`
@@ -9412,7 +9412,7 @@ msgstr "输入 §0，把 §1 替换为一对假设 §2 和 §3。"
 #. §3: `⟨⟩ : True`
 #: Game/Levels/BooleanWorld/L08_NotEqual.lean:38
 msgid "Type §0 to return an element of §1 defined using the function §2 and the element §3."
-msgstr "输入 §0，返回一个用函数 §2 和元素 §3 定义的 §1 的元素。"
+msgstr "输入 §0，返回 §1 的一个元素，它是用函数 §2 和元素 §3 定义的。"
 
 #. §0: `constructor`
 #: Game/Levels/EquivalenceWorld/L03_SwappingInputs.lean:19
@@ -9450,7 +9450,7 @@ msgstr "输入 §0，告诉 Lean 利用“§1 为真”这一假设得出 §2 �
 #: Game/Levels/NaturalNumbersWorld/L03_Induction.lean:52
 #: Game/Levels/NaturalNumbersWorld/L03_Induction.lean:61
 msgid "Type §0 with a well-chosen element in place of the §1."
-msgstr "输入 §0，并把 §1 换成一个选得恰当的元素。"
+msgstr "输入 §0，并把 §1 换成一个合适的元素。"
 
 #: Game/Levels/DependentWorld/L01_Types.lean:7
 msgid "Types"
@@ -9465,14 +9465,14 @@ msgstr "反柯里化"
 #. §2: `P`
 #: Game/Levels/TypeWorld/L02_Proofs.lean:21
 msgid "Under the hypothesis that we have a proposition §0 and a proof §1, we may conclude that §2 is true."
-msgstr "在我们有一个命题 §0 和一个证明 §1 的假设下，我们可以得出 §2 为真。"
+msgstr "假设我们有一个命题 §0 和一个证明 §1，那么我们可以得出 §2 为真。"
 
 #. §0: `A`
 #. §1: `a : A`
 #. §2: `A`
 #: Game/Levels/TypeWorld/L01_Elements.lean:22
 msgid "Under the hypothesis that we have a type §0 and an element §1, we may define an element of §2."
-msgstr "在我们有一个类型 §0 和一个元素 §1 的假设下，我们可以定义 §2 的一个元素。"
+msgstr "假设我们有一个类型 §0 和一个元素 §1，那么我们可以定义 §2 的一个元素。"
 
 #. §0: `A`
 #. §1: `B`
@@ -9481,7 +9481,7 @@ msgstr "在我们有一个类型 §0 和一个元素 §1 的假设下，我们�
 #. §4: `B`
 #: Game/Levels/TypeWorld/L03_ExactElements.lean:23
 msgid "Under the hypothesis that we have types §0 and §1 and elements §2 and §3, we may define an element of type §4."
-msgstr "在我们有类型 §0 和 §1 以及元素 §2 和 §3 的假设下，我们可以定义一个类型为 §4 的元素。"
+msgstr "假设我们有类型 §0 和 §1 以及元素 §2 和 §3，那么我们可以定义一个类型为 §4 的元素。"
 
 #: Game/Levels/EqualityWorld/L08_UnitProposition.lean:6
 msgid "Unit Proposition"
@@ -9546,7 +9546,7 @@ msgstr "使用 §0 策略来定义函数类型中的一个项。"
 #. §0: `have eq1 : (g ∘ f) «{x}» = g (f «{x}») := rfl`
 #: Game/Levels/AdvancedFunctionWorld/L07_CancelingInjectivity.lean:22
 msgid "Use §0 and a similar lemma to give yourself more equalities to rewrite along."
-msgstr "用 §0 以及一个类似的引理，给自己更多可以用来重写的等式。"
+msgstr "用 §0 和一个类似的引理，多准备几个可以用来重写的等式。"
 
 #. §0: `let e := «{f}» «{a}»`
 #. §1: `let e : Empty := «{f}» «{a}»`
@@ -9568,7 +9568,7 @@ msgstr "用 §0 开始你的定义。"
 #. §1: `rcases «{h}» with pr | ps | qr | qs`
 #: Game/Levels/DisjunctionWorld/L08_MoreDistributivity.lean:81
 msgid "Uses §0 or §1 to break the hypothesis into the constituent cases"
-msgstr "用 §0 或 §1 把这个假设拆分成各个组成情况。"
+msgstr "用 §0 或 §1 把这个假设拆成各种情况。"
 
 #: Game/Levels/ConjunctionWorld/L02_UsingAnd.lean:6
 msgid "Using And"
@@ -9613,7 +9613,7 @@ msgid "Using function extensionality, we can give a third logically equivalence 
 "In Lean, isomorphisms of types are also called *equivalences*, perhaps acknowledging a newly discovered connection between dependent type theory and homotopy theory.\n"
 "\n"
 "The goal in this level is to prove the logical equivalence between the conditions that whether §11 is invertible or whether §12 is an isomorphism."
-msgstr "利用函数外延性，我们可以给出“函数 §0 是双射或可逆的”的第三种逻辑等价的刻画。\n"
+msgstr "利用函数外延性，我们可以对“函数 §0 是双射或可逆的”给出第三种与之逻辑等价的刻画。\n"
 "\n"
 "如果存在一个函数 §2，使得 §3 且 §4，就称函数 §1 是一个*同构*。\n"
 "\n"
@@ -9627,7 +9627,7 @@ msgstr "利用函数外延性，我们可以给出“函数 §0 是双射或可�
 
 #: Game/Levels/AdvancedFunctionWorld/L16_BossLevel.lean:30
 msgid "Using our newly understood notion of bijective function, or invertible function, or isomorphism, we can now study what it means for a pair of types to be *equivalent*. Move on to Equivalence World next."
-msgstr "利用我们新理解的双射、可逆函数或同构的概念，我们现在可以研究一对类型*等价*是什么意思。接下来请前往等价世界。"
+msgstr "有了刚刚弄清楚的双射、可逆函数或同构的概念，我们现在可以研究两个类型*等价*是什么意思了。接下来请前往等价世界。"
 
 #. §0: `m`
 #. §1: `n`
@@ -9689,11 +9689,11 @@ msgid "We are now ready for the Boss Level of Implication World.\n"
 "To delete a proof (or proof attempt) and start over click on the button labelled §2 in the upper right hand corner to enter §3. Then delete all the lines of your first proof (or proof attempt). Clicking on §4 takes you back to §5."
 msgstr "现在我们可以挑战蕴含世界的 Boss 关卡了。\n"
 "\n"
-"可以通过输入 §0 等方式一次引入多个假设。你不妨考虑使用一些能帮你记住每个假设证明了哪个命题的名字！\n"
+"输入 §0 这样的命令，就能一次引入多个假设。起名字时，不妨选一些能帮你记住每个假设证明了哪个命题的名字！\n"
 "\n"
-"虽然解决这一关并不需要它，但你也许会喜欢试试最近添加到定理清单“策略”中的 §1 策略。\n"
+"解这一关并不一定要用到它，不过可以试试最近加入定理清单“策略”中的 §1 策略。\n"
 "\n"
-"要删除一个证明（或一次证明尝试）并重新开始，请点击右上角标有 §2 的按钮，进入“源代码”模式（§3）。然后删掉你第一个证明（或证明尝试）的所有行。点击 §4 会带你回到“打字机”模式（§5）。"
+"要删除一个证明（或一次证明尝试）并重新开始，请点击右上角标有 §2 的按钮，进入“源代码”模式（§3），然后删掉你第一个证明（或证明尝试）的所有行。点击 §4 即可回到“打字机”模式（§5）。"
 
 #. §0: `«{h}» : P → Q ∧ R`
 #. §1: `«{p}»: P`
@@ -9714,11 +9714,11 @@ msgid "We can improve our understanding of the symmetry of disjunction as follow
 "For propositions §0 and §1, §2 is true if and only if §3 is true.\n"
 "\n"
 "To prove this you might find it useful to apply the theorem §4 proven in the previous level. It is now in your library."
-msgstr "我们可以按如下方式加深对析取对称性的理解。\n"
+msgstr "下面我们来更深入地理解析取的对称性。\n"
 "\n"
 "对命题 §0 和 §1，§2 为真当且仅当 §3 为真。\n"
 "\n"
-"要证明这一点，你可能会发现应用上一关证明的定理 §4 很有用。它现在已在你的定理清单中。"
+"要证明这一点，不妨应用上一关证明过的定理 §4。它现在已在你的定理清单中。"
 
 #. §0: `Bool.noConfusion`
 #: Game/Levels/BooleanWorld/L08_NotEqual.lean:41
@@ -9874,13 +9874,13 @@ msgstr "我们现在来到了最后的 Boss 关卡。\n"
 "\n"
 "回忆一下，依值函数类型也叫作 *Pi 类型*，可以记作 §0；而依值对类型也叫作 *Sigma 类型*，可以记作 §1。\n"
 "\n"
-"这些另外的记法与用于命题族 §4 的全称量词 §2 和存在量词 §3 更直接地相类似。\n"
+"这两种记法与用于命题族 §4 的全称量词 §2 和存在量词 §3 有更直接的对应。\n"
 "\n"
 "你将在这里构造的类型等价表明，可以把量词 §5 移到量词 §6 的内部。\n"
 "\n"
 "这个等价与我们在量词世界中的观察——全称量词和存在量词的顺序很重要——并不矛盾。\n"
 "\n"
-"在这里，出现在这个等价右边的类型——它被称为*类型论选择公理*——要更加复杂。\n"
+"在这里，这个等价（它被称为*类型论选择公理*）右边的类型要更复杂一些。\n"
 "\n"
 "类型论选择公理是一个类型等价，涉及一个类型 §7、§9 上的一个类型族 §8，以及一个类型族 §10。\n"
 "\n"
@@ -9930,7 +9930,7 @@ msgstr "我们已经看到，任何类型 §0 都有一个从空类型出发的�
 "\n"
 "相比之下，如果有一个从 §3 到空类型 §4 的函数 §2，那么 §5 必定非常特殊：只有当 §6 与空类型*等价*时，这才可能。\n"
 "\n"
-"我们目前还没有定义类型等价所需的全部工具，所以在这一关中，我们观察另一件事。\n"
+"定义类型等价所需的工具我们还没有凑齐，所以这一关先来看另一件事。\n"
 "\n"
 "我们将看到，如果有一个函数 §7，并且有一个元素 §8，那么我们就得到了空类型的一个元素，这确实非常奇怪！\n"
 "\n"
@@ -10119,7 +10119,7 @@ msgid "We now establish a logical equivalence between §0 and §1.\n"
 "The two implications that comprise this logical equivalence are referred to as *currying* and *uncurrying* because they are the logical analogs of the currying and uncurrying operations on functions of two variables.\n"
 "\n"
 "Note the two implications proven in the previous two levels have been added to the theorem library, should you wish to use them. Their full names are §4 and §5."
-msgstr "我们现在来确立 §0 与 §1 之间的逻辑等价。\n"
+msgstr "现在我们来证明 §0 与 §1 逻辑等价。\n"
 "\n"
 "这就是为什么形如 §2 的蕴含比形如 §3 的蕴含常见得多。\n"
 "\n"
@@ -10176,7 +10176,7 @@ msgstr "现在我们暂时离开关于类型及其元素的讨论，把注意力
 "\n"
 "我们从*命题逻辑*开始研究证明。\n"
 "\n"
-"许多数学命题是用逻辑联结词由更简单的命题构成的。正如我们将会发现的，复合命题的结构——也就是哪些联结词出现在哪里——常常提示了证明的方法。\n"
+"许多数学命题是用逻辑联结词由更简单的命题构成的。我们将会看到，复合命题的结构——也就是哪些联结词出现在哪里——往往能提示证明的方法。\n"
 "\n"
 "为了研究这些联结词，我们需要*命题变量*——用 §0、§1、§2 这样的字母表示——它们代表一般的命题，可能为真，也可能为假。\n"
 "\n"
@@ -10199,7 +10199,7 @@ msgstr "现在我们暂时离开关于类型及其元素的讨论，把注意力
 "\n"
 "蕴含的引入规则和消去规则，与函数类型的引入规则和消去规则完全对应。\n"
 "\n"
-"我们对蕴含 §13 和函数类型 §14 使用相同的记号，这一事实更加突显了这个类比。为定义和处理函数而介绍的 Lean 策略，在证明或使用蕴含时也将起到类似的作用。"
+"蕴含 §13 和函数类型 §14 用的是同一种记号，这更突显了这个类比。为定义和处理函数而介绍的 Lean 策略，在证明或使用蕴含时也将起到类似的作用。"
 
 #. §0: `P`
 #. §1: `p : P`
@@ -10231,13 +10231,13 @@ msgstr "我们先热热身，重温一下我们的第一个数学定理，它在
 "\n"
 "这由假设即可得出，你可以输入 §5 告诉 Lean 这一点。\n"
 "\n"
-"但更确切的做法是告诉 Lean：这由假设 §6 得出，这可以通过输入 §7 做到。\n"
+"但更确切的做法是告诉 Lean：这由假设 §6 得出。为此，输入 §7 即可。\n"
 "\n"
 "如果需要复习 §8 和 §9 策略，你可以在右上方定理清单的“策略”中阅读关于它们的更多内容。"
 
 #: Game/Levels/AdvancedFunctionWorld/L09_Invertibility.lean:31
 msgid "We will explore the precise relationship between bijective functions and invertible functions soon. But first, we show that the inverse of an invertible function is again invertible."
-msgstr "我们很快就会探讨双射与可逆函数之间的确切关系。不过首先，我们要证明可逆函数的逆函数也是可逆的。"
+msgstr "我们很快就会探讨双射与可逆函数之间的确切关系。不过在此之前，我们先来证明可逆函数的逆函数也是可逆的。"
 
 #: Game/Levels/EqualityWorld/L11_BossLevel.lean:44
 msgid "We will meet some further applications of the equality type in Boolean World. Head there next."
@@ -10246,7 +10246,7 @@ msgstr "我们将在布尔世界中遇到相等类型的更多应用。接下来
 #. §0: `rw`
 #: Game/Levels/EqualityWorld/L04_Symmetry.lean:34
 msgid "We will now explore other applications of the tactic §0."
-msgstr "接下来我们将探索 §0 策略的其他应用。"
+msgstr "接下来我们来看看 §0 策略的其他用法。"
 
 #. §0: `¬ (false = true)`
 #. §1: `p : false = true`
@@ -10306,7 +10306,7 @@ msgstr "现在，我们终于要证明一个“某个类型的两个元素互不
 
 #: Game/Levels/AdvancedFunctionWorld/L01_TotalFunctions.lean:37
 msgid "We will now study properties that hold of some, but not all, functions."
-msgstr "我们现在来研究一些对某些函数成立、但并非对所有函数都成立的性质。"
+msgstr "现在我们来研究一些性质：它们对某些函数成立，但并非对所有函数都成立。"
 
 #. §0: `A ⊕ B → C`
 #. §1: `(A → C) × (B → C)`
@@ -10416,7 +10416,7 @@ msgstr "我们已经看到，从积类型出发的函数 §0 可以看作一个�
 "\n"
 "这两个函数叫作与 §11 相关联的*分量函数*。\n"
 "\n"
-"你在这一关的任务是定义一个函数，它提取出与映到积类型的函数相关联的分量函数。"
+"你在这一关的任务是定义一个函数，从任意映到积类型的函数中提取出它的分量函数。"
 
 #. §0: `h : P → Q`
 #. §1: `p : P`
@@ -10506,9 +10506,9 @@ msgstr "我们已经看到，映到积类型的函数 §0 可以分解为分量�
 "\n"
 "你在这一关的任务是定义这样一个运算：由一对分量函数产生一个映到积类型的函数。\n"
 "\n"
-"虽然解决这一关并不严格需要它，但我们借这个机会介绍 §9 策略。§10 策略类似于蕴含世界中的 §11 策略，但它用于构造类型的元素，而不是命题的证明。\n"
+"虽然解决这一关并非一定要用它，但我们借这个机会介绍 §9 策略。§10 策略类似于蕴含世界中的 §11 策略，但它用于构造类型的元素，而不是命题的证明。\n"
 "\n"
-"假设你的上下文中有一个元素 §12。利用这个元素，可以定义类型为 §13 和 §14 的函数。§15 策略可以用来以明确的名字把它们添加到你的上下文中。\n"
+"假设你的上下文中有一个元素 §12。利用这个元素，可以定义类型为 §13 和 §14 的函数。§15 策略可以把它们添加到你的上下文中，并指定明确的名字。\n"
 "\n"
 "输入 §16，就会把由 §17 的第一个分量定义的函数添加到你的上下文中，并把它命名为 §18。类似地，输入 §19，就会把由 §20 的第二个分量定义的函数添加到你的上下文中，并把它命名为 §21。\n"
 "\n"
@@ -10638,7 +10638,7 @@ msgstr "两个东西“相同”是什么意思？\n"
 "\n"
 "两个类型“相同”又是什么意思呢？\n"
 "\n"
-"在这个世界中，我们将学到答案：如果两个类型 §9 和 §10 是*等价*的，它们就“相同”。这意味着在我们将要引入的、由 §13 与 §14 之间的*等价*构成的类型 §12 中，有某个元素 §11。\n"
+"在这个世界中，我们将学到答案：如果两个类型 §9 和 §10 是*等价*的，它们就“相同”。也就是说，存在某个元素 §11，它属于我们即将引入的类型 §12，即 §13 与 §14 之间的*等价*构成的类型。\n"
 "\n"
 "要定义 §15 与 §16 之间的一个等价，我们需要四项数据：\n"
 "\n"
@@ -10653,7 +10653,7 @@ msgstr "两个东西“相同”是什么意思？\n"
 "\n"
 "由函数外延性，证明 §28 见证了 §29 这一事实，而证明 §30 见证了 §31 这一事实。两者合起来告诉我们，函数 §32 和 §33 互为*逆函数*。\n"
 "\n"
-"换句话说，如果把 §34 和 §35 看作在类型 §36 和 §37 的元素之间相互转换的运算，那么两个运算都可以通过应用另一个运算来撤销。\n"
+"换句话说，如果把 §34 和 §35 看作在类型 §36 和 §37 的元素之间相互转换的运算，那么任一运算都可以用另一个运算来撤销。\n"
 "\n"
 "数据 §38 有时也被称为*同构*或*双射*，但在 Lean 中，*等价*这个说法更常见。"
 
@@ -10772,7 +10772,7 @@ msgid "What must be true in order to have §0?\n"
 "The aim of this level is to establish a logical equivalence between §14 and §15."
 msgstr "要使 §0 成立，需要什么为真？\n"
 "\n"
-"一方面，如果 §1 为真，那么 §2 为真，因为 §3 蕴含 §4，而后者又蕴含 §5。\n"
+"首先，如果 §1 为真，那么 §2 为真，因为 §3 蕴含 §4，而后者又蕴含 §5。\n"
 "\n"
 "类似的推理表明，如果 §6 为真，那么 §7 为真。\n"
 "\n"
@@ -10780,7 +10780,7 @@ msgstr "要使 §0 成立，需要什么为真？\n"
 "\n"
 "不过，如果 §11 和 §12 *都*为真，那么 §13 为真，你可以用分情况证明的策略来论证这一点。\n"
 "\n"
-"这一关的任务是确立 §14 与 §15 之间的逻辑等价。"
+"这一关的任务是证明 §14 与 §15 逻辑等价。"
 
 #: Game/Levels/EmptyWorld/L06_CoproductWithEmpty.lean:33
 msgid "What proof strategy is available with an element of a coproduct type?"
@@ -10841,7 +10841,7 @@ msgstr "如果拿不准，就先用 §0 策略，后面跟上你喜欢的变量�
 #: Game/Levels/ImplicationWorld/L09_ModusPonensAgain.lean:16
 #: Game/Levels/ImplicationWorld/L09_ModusPonensAgain.lean:18
 msgid "When in doubt, start the proof of an implication with the §0 tactic."
-msgstr "如果拿不准，就用 §0 策略开始证明一个蕴含。"
+msgstr "如果拿不准，证明蕴含时就先用 §0 策略。"
 
 #. §0: `«{P}» → «{P}»`
 #. §1: `intro p`
@@ -10892,7 +10892,7 @@ msgstr "类型为 §0（更常写作 §1）的元素是一个二元函数；而�
 #. §2: `exact ⟨fun f x y ↦ f ⟨x, y⟩, fun f p ↦ f p.1 p.2, fun _ ↦ rfl, fun _ ↦ rfl⟩`
 #: Game/Levels/DependentWorld/L05_Currying.lean:44
 msgid "While our §0 and §1 cannot be used here, this level can still be solved in one line with §2, which also defines the corresponding equivalence of ordinary function types in Equivalence World."
-msgstr "虽然我们的 §0 和 §1 在这里用不上，但这一关仍然可以用 §2 一行解决；在等价世界中，它也定义了普通函数类型之间相应的等价。"
+msgstr "虽然之前的 §0 和 §1 在这里用不上，但这一关仍然可以用 §2 一行解决；在等价世界中，它也定义了普通函数类型之间相应的等价。"
 
 #: Game/Levels/NaturalNumbersWorld/L04_Recursion.lean:69
 msgid "While the goal is complicated to read, the outermost logical connective is a conjunction."
@@ -10903,7 +10903,7 @@ msgstr "虽然这个目标读起来很复杂，但它最外层的逻辑联结词
 #. §2: `a`
 #: Game/Levels/FunctionWorld/L03_UsingFunctionsBackwards.lean:24
 msgid "While the tactics used in this level and the previous one are different, both solutions ultimately tell Lean to use the element §0 built by applying the function §1 to the element §2."
-msgstr "虽然这一关和上一关用的策略不同，但两种解法最终都是让 Lean 使用把函数 §1 应用到元素 §2 上构造出的元素 §0。"
+msgstr "虽然这一关和上一关用的策略不同，但两种解法最终都是让 Lean 使用元素 §0，也就是把函数 §1 应用到元素 §2 上得到的元素。"
 
 #. §0: `n`
 #. §1: `0`
@@ -10912,7 +10912,7 @@ msgstr "虽然这一关和上一关用的策略不同，但两种解法最终都
 #. §4: `right`
 #: Game/Levels/NaturalNumbersWorld/L03_Induction.lean:40
 msgid "You are first asked to prove the base case assuming the natural number §0 from the original statement is §1. Thus your goal is to prove §2. Use the tactic §3 to indicate that you'd like to prove the left-hand statement or §4 to indicate that you'd like to prove the right-hand statement."
-msgstr "首先要你证明基础情形，即假设原陈述中的自然数 §0 是 §1。因此你的目标是证明 §2。用 §3 策略表示你想证明左边的陈述，或用 §4 策略表示你想证明右边的陈述。"
+msgstr "首先你要证明基础情形，也就是原陈述中的自然数 §0 取 §1 的情形。因此你的目标是证明 §2。用 §3 策略表示你想证明左边的陈述，或用 §4 策略表示你想证明右边的陈述。"
 
 #. §0: `«{a}»`
 #. §1: `f «{a}» = «{b}»`
@@ -10939,7 +10939,7 @@ msgstr "你可以点击“重试”（§0）尝试另一种证明。"
 #. §3: `\\l`
 #: Game/Levels/AdvancedFunctionWorld/L03_CancelingSurjectivity.lean:29
 msgid "You can either prove a lemma §0 by replacing the §1 with the definition of the composition function. Or you can try §2 for an appropriate proof of equality using §3 to type the left arrow."
-msgstr "你可以证明一个引理 §0，把其中的 §1 换成按复合函数的定义得到的表达式。或者，你也可以针对一个合适的等式证明试试 §2，其中用 §3 来输入左箭头。"
+msgstr "你可以证明一个引理 §0，把其中的 §1 换成按复合函数的定义得到的表达式。或者，你也可以试试 §2，在其中填入一个合适的等式证明，并用 §3 输入左箭头。"
 
 #. §0: `have : (g ∘ f) «{a}» = ?? := rfl`
 #. §1: `??`
@@ -10964,7 +10964,7 @@ msgstr "你可以明确引用 Lean 提供的那个带名字的假设来解决这
 #: Game/Levels/FunctionWorld/L01_IdentityFunction.lean:40
 msgid "You can solve this level in one line by just giving the entire formula for the function as\n"
 "§0, using §1 to type §2. Here §3 is Lean syntax for the identity function. This tells Lean that the answer is the function defined on an input element §4 to have an output value §5."
-msgstr "你可以用一行代码解决这一关：直接给出这个函数的完整公式 §0，其中 §2 用 §1 输入。这里 §3 是 Lean 中表示恒等函数的语法。它告诉 Lean：答案是这样定义的函数，它在输入元素 §4 上的输出值是 §5。"
+msgstr "你可以用一行代码解决这一关：直接给出这个函数的完整公式 §0，其中 §2 用 §1 输入。这里 §3 是 Lean 中表示恒等函数的语法。它告诉 Lean：答案是这样一个函数——输入元素 §4，输出值为 §5。"
 
 #. §0: `exact`
 #. §1: `«{f}»`
@@ -10985,7 +10985,7 @@ msgstr "你可以用 §0，也可以用 §1 完成证明。你能理解这两个
 #. §3: `B ⊕ C`
 #: Game/Levels/CoproductWorld/L07_Distributivity.lean:28
 msgid "You can use §0 or §1 either on §2 to split it up into components or directly on its component in §3. Be careful to use the syntax that is appropriate for terms of product or coproduct types, respectively."
-msgstr "你可以对 §2 使用 §0 或 §1，把它拆成分量；也可以直接对它在 §3 中的分量使用。注意分别使用适用于积类型的项和余积类型的项的语法。"
+msgstr "你可以对 §2 使用 §0 或 §1，把它拆成分量；也可以直接对它在 §3 中的分量使用。注意积类型的项和余积类型的项要分别使用各自适用的语法。"
 
 #. §0: `have ⟨p, nq⟩ := «{pnq}»`
 #. §1: `p`
@@ -11000,17 +11000,17 @@ msgstr "你可以用 §0 应用合取的消去规则，得到 §2 的证明 §1 
 #. §1: `rcases «{hpqr}» with hpq | hr`
 #: Game/Levels/DisjunctionWorld/L06_Associativity.lean:26
 msgid "You can use §0 to split your hypothesis into cases or §1 to name your own variables."
-msgstr "你可以用 §0 把假设分成几种情况，或者用 §1 给变量起你自己的名字。"
+msgstr "你可以用 §0 把假设分成几种情况，或者用 §1 自己给变量起名字。"
 
 #: Game/Levels/EquivalenceWorld/L06_MoreComponentFunctions.lean:25
 msgid "You have a very close approximation to this function in your library. Can you see how to modify it to have the form you need here?"
-msgstr "你的定理清单中有一个与它非常接近的函数。你能看出该如何修改它，使它具有这里所需的形式吗？"
+msgstr "你的定理清单中有一个与它非常接近的函数。你能看出怎样改一改，让它变成这里需要的形式吗？"
 
 #. §0: `apply`
 #: Game/Levels/AdvancedFunctionWorld/L06_ComposingInjectivity.lean:20
 #: Game/Levels/AdvancedFunctionWorld/L06_ComposingInjectivity.lean:22
 msgid "You have two similar hypotheses. Only one of them applies. Which one is it? Try using the tactic §0"
-msgstr "你有两个相似的假设，但只有其中一个能应用。是哪一个呢？试试使用 §0 策略。"
+msgstr "你有两个相似的假设，但只有其中一个用得上。是哪一个呢？试试使用 §0 策略。"
 
 #: Game/Levels/AdvancedFunctionWorld/L12_BijectiveImpliesInvertible.lean:43
 msgid "You have two things to prove. To break the goals into pieces, type `constructor."
@@ -11060,7 +11060,7 @@ msgid "Your challenge in this level is to define an example of a dependent type 
 "After introducing a generic element §4 use the tactics §5 or §6 to consider the explicit booleans §7 and §8."
 msgstr "你在这一关的挑战是定义一个由布尔值类型索引的依值类型的例子。\n"
 "\n"
-"做到这一点有很多种方法。特别地，定义一个常值类型族是完全可以的。\n"
+"方法有很多。特别地，定义一个常值类型族也完全可以。\n"
 "\n"
 "不过，类型 §0 的消去规则可以用来定义一个非常值的类型族。要定义一个类型族 §1，只需指定类型 §2 和 §3。\n"
 "\n"

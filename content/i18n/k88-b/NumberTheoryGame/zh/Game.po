@@ -151,7 +151,7 @@ msgstr "**最大公约数：贝祖风格**\n"
 "§10\n"
 "\n"
 "**直观理解**：\n"
-"在 Lean 中直接处理“最大”很别扭：比较大小和负数配合得不好，而要证明某个数是*最*大的，通常意味着要把它与其余每个公约数逐一比较。贝祖条件绕开了这一切。事实上（你在下一关就会证明这一点！），满足条件 2、同时满足条件 1 的*任何* §11，都自动大于其余所有公约数——白送的结论，只需一个简短的证明。所以，我们不把“最大”当作定义，而是把它作为定理推导出来。\n"
+"在 Lean 中直接处理“最大”很别扭：一碰上负数，比较大小就很麻烦；而要证明某个数是*最*大的，通常得把它与其余每个公约数逐一比较。贝祖条件绕开了这一切。事实上（你在下一关就会证明这一点！），满足条件 2、同时满足条件 1 的*任何* §11，都自动大于其余所有公约数——这个结论几乎是白送的，证明很短。所以，我们不把“最大”当作定义，而是把它作为定理推导出来。\n"
 "\n"
 "仅凭这个定义，既不能保证 §12，也不能保证 §13 唯一。在这个游戏中，我们心里想的始终是一个确定的、非负的见证。\n"
 "\n"
@@ -1433,7 +1433,7 @@ msgid "🎉 INCREDIBLE! 🎉\n"
 "Get ready for World 3, where we will introduce a massive new concept built directly on divisibility: **Modular Congruences**!"
 msgstr "🎉 不可思议！🎉\n"
 "\n"
-"你征服了世界 2！通过把见证的缩放和相加组合成 §0，你证明了公约数总是整除线性组合（§1）——这个定理以后将为贝祖等式和最大公约数提供动力。\n"
+"你征服了世界 2！通过把见证的缩放和相加组合成 §0，你证明了公约数总是整除线性组合（§1）——以后贝祖等式和最大公约数都要靠这个定理。\n"
 "\n"
 "你已经掌握了基础策略 §2、§3、§4 和 §5。\n"
 "准备好迎接世界 3 吧，在那里我们将引入一个直接建立在整除之上的重大新概念：**模同余**！"
@@ -1459,7 +1459,7 @@ msgstr "欢迎来到世界 2：“约数的代数”！\n"
 "在世界 1 中，你学会了用 §1 给出见证来证明整除目标 §0。\n"
 "现在我们换个角度：如果 §2 是作为**假设**给你的呢？\n"
 "\n"
-"在这个世界里，你将解锁 §3 策略，用它从假设中提取见证。借助它，你将建立一个由代数规则组成的工具箱，展示整除在乘积、和、链（传递性）以及最后的**线性组合**（§4）中如何表现——线性组合是贝祖等式和最大公约数的基石！"
+"在这个世界里，你将解锁 §3 策略，用它从假设中提取见证。借助它，你将打造一套代数规则工具箱，弄清整除在乘积、和、链（传递性）上的表现，最后推广到**线性组合**（§4）——它是贝祖等式和最大公约数的基石！"
 
 #. §0: $a \\equiv a \\pmod m$
 #: Game/Doc/Theorems/Congruence.lean:4
@@ -1564,7 +1564,7 @@ msgstr "**同余式相加**\n"
 "如果两对数各自除以 §3 时余数相同，那么它们的和的余数也相同。\n"
 "例如，模 10（只看末位数字）：\n"
 "如果 §4 且 §5，那么 §6，即 §7。\n"
-"注意 §8。我们刚刚安全地把余数相加了！"
+"注意 §8。余数直接相加，结果照样正确！"
 
 #. §0: $a \\equiv b \\pmod m$
 #. §1: $c \\equiv d \\pmod m$
@@ -1700,7 +1700,7 @@ msgstr "**拆分模数**\n"
 "如果 §0，那么 §1 且 §2。\n"
 "\n"
 "**直观理解**：\n"
-"如果差 §3 是 §4（§5）的倍数，那么从逻辑上说，它必然既是 §6 的倍数，也是 §7 的倍数。\n"
+"如果差 §3 是 §4（§5）的倍数，那么它必然既是 §6 的倍数，也是 §7 的倍数。\n"
 "所以，如果两个数模 15 同余，它们自动既模 3 同余，又模 5 同余。\n"
 "这是通往中国剩余定理的关键一步！"
 
@@ -1721,7 +1721,7 @@ msgstr "**多项式同余**\n"
 "如果 §0，那么对任意整系数多项式 §2，都有 §1。\n"
 "\n"
 "**直观理解**：\n"
-"这正是模运算真正有用、而不只是一个数学趣闻的原因：模 §3 同余与*每一种*多项式运算都相容，所以你可以在计算的任何一步对 §4 取模，而不改变最终的余数。正是这一点让“时钟算术”表现得像真正的算术。"
+"这正是模运算真正有用、而不只是一个数学趣闻的原因：模 §3 同余与*每一种*多项式运算都相容，所以你可以在计算的任何一步对 §4 取模，而不改变最终的余数。正因如此，“时钟算术”才能像真正的算术一样运转。"
 
 #: Game/Levels/Congruence/L01_concrete.lean:14
 msgid "Your First Congruence"
@@ -1750,7 +1750,7 @@ msgstr "欢迎来到世界 3！在这里，我们介绍数论中最有力的思�
 "\n"
 "在 Lean 中，它写作 §4（要输入 §5，请键入 §6 再按空格键）。更多细节请查看**定义**标签页！\n"
 "\n"
-"每当你看到这个记号，就键入 §7，揭示隐藏在下面的整除命题。我们先在一个具体的例子上试试：证明 §8。"
+"每当你看到这个记号，就键入 §7，把藏在下面的整除命题显露出来。我们先在一个具体的例子上试试：证明 §8。"
 
 #: Game/Levels/Congruence/L01_concrete.lean:29
 msgid "Concrete verification of modular congruence."
@@ -1937,7 +1937,7 @@ msgstr "你知道 §0 和 §1。把这两个等式相加：§2。所以你需要
 #. §0: $m$
 #: Game/Levels/Congruence/L05_mod_trans.lean:30
 msgid "Excellent! Reflexivity, symmetry, and transitivity are now complete — congruence modulo §0 is officially an equivalence relation."
-msgstr "太好了！自反性、对称性和传递性都已完成——模 §0 同余正式成为一个等价关系。"
+msgstr "太好了！自反性、对称性和传递性都已证明——模 §0 同余正式成为一个等价关系。"
 
 #: Game/Levels/Congruence/L06_add_mul_mod.lean:7
 msgid "Shifting by the Modulus"
@@ -1963,7 +1963,7 @@ msgstr "把一个数平移 m 的倍数。"
 #. §0: `mod_add_multiple`
 #: Game/Levels/Congruence/L06_add_mul_mod.lean:23
 msgid "Short and sweet. This fact (§0) will be a lifesaver when we prove divisibility rules and solve linear congruences!"
-msgstr "简短利落。这个事实（§0）在我们证明整除判别法和求解线性同余方程时会成为救命稻草！"
+msgstr "简短利落。这个事实（§0）在我们证明整除判别法和求解线性同余方程时会帮上大忙！"
 
 #: Game/Levels/Congruence/L07_mod_scale.lean:7
 msgid "Scaling the Modulus"
@@ -2138,7 +2138,7 @@ msgstr "欢迎来到世界 3：“认识同余”！\n"
 "\n"
 "在这里，我们介绍数论的核心概念之一：**模同余**（§0）。\n"
 "\n"
-"首先，你将证明模 §1 同余构成一个等价关系（自反、对称、传递），并学习如何把数平移模数的倍数。然后，你将学习如何操控模数 §2 本身——放大它、把它缩小为它的约数，以及把乘积形式的模数拆开！"
+"首先，你将证明模 §1 同余构成一个等价关系（自反、对称、传递），并学习如何按模数的倍数平移一个数。然后，你将学习如何操控模数 §2 本身——放大它、把它缩小为它的约数，以及把乘积形式的模数拆开！"
 
 #: Game/Levels/ModArith/L01_add.lean:15
 msgid "Adding Congruences"
@@ -2189,7 +2189,7 @@ msgstr "模 m 的同余式相减。"
 
 #: Game/Levels/ModArith/L02_sub.lean:28
 msgid "Nicely done! Subtraction is just addition in disguise, and modular arithmetic handles it effortlessly."
-msgstr "做得好！减法不过是披着伪装的加法，模运算轻松就能处理它。"
+msgstr "做得好！减法不过是乔装打扮的加法，模运算轻松就能处理它。"
 
 #: Game/Levels/ModArith/L03_add_const.lean:7
 msgid "Adding a Constant"
@@ -2376,7 +2376,7 @@ msgstr "既然我们可以把同余式相乘，那么如果把同余式 §0 自�
 "\n"
 "键入 §5，把证明拆分成两个目标：\n"
 "1. **基础情形（§6）**：证明 §7。\n"
-"2. **归纳步骤**：假设命题对 §8 成立（假设 §9），证明它对 §10 也成立。\n"
+"2. **归纳步骤**：假设命题对 §8 成立（归纳假设 §9），证明它对 §10 也成立。\n"
 "\n"
 "*提示*：在归纳步骤中，用 §11（两次！）把 §12 重写成 §13，把 §14 重写成 §15，然后用 §16 收尾！"
 
@@ -2389,7 +2389,7 @@ msgstr "同余式的幂。"
 msgid "Fantastic! You just performed your first proof by induction, effortlessly reducing powers to multiplication with §0.\n"
 "\n"
 "Now, one last challenge stands between you and the end of Modular Arithmetic!"
-msgstr "棒极了！你刚刚完成了你的第一个归纳证明，借助 §0 毫不费力地把幂归结为乘法。\n"
+msgstr "棒极了！你刚刚完成了第一个归纳证明，借助 §0 毫不费力地把幂归结为乘法。\n"
 "\n"
 "现在，只剩最后一个挑战挡在你和“模运算”世界的终点之间了！"
 
@@ -2416,11 +2416,11 @@ msgid "Welcome to the final boss of Modular Arithmetic!\n"
 "Nothing new to invent here — just snap together §5, §6, §7, and §8 piece by piece, and enjoy watching it all just... work."
 msgstr "欢迎来到“模运算”世界的最终 Boss！\n"
 "\n"
-"你构建的所有工具——自反性、加法、缩放以及同余式的幂——将合成一记令人满足的收尾绝招：如果 §0，那么**任何**整系数多项式在 §1 和 §2 处的取值也模 §3 同余。\n"
+"你构建的所有工具——自反性、加法、缩放以及同余式的幂——将合成一记过瘾的收尾绝招：如果 §0，那么**任何**整系数多项式在 §1 和 §2 处的取值也模 §3 同余。\n"
 "\n"
 "我们来对一个二次多项式证明它：§4。\n"
 "\n"
-"这里不需要发明任何新东西——只要把 §5、§6、§7 和 §8 一块一块拼起来，然后享受看着一切就这么……顺利运转的过程。"
+"这里不需要发明任何新东西——只要把 §5、§6、§7 和 §8 一块一块拼起来，然后好好欣赏一切就这么……水到渠成。"
 
 #: Game/Levels/ModArith/L07_poly.lean:19
 msgid "Polynomials preserve congruences."
@@ -2507,7 +2507,7 @@ msgid "**Divisibility by 9**\n"
 msgstr "**被 9 整除**\n"
 "\n"
 "一个数与它的各位数字之和模 9 同余。\n"
-"这一点之所以成立得如此漂亮，是因为任何数都可以写成一个多项式在 10 处的取值，而 §0。"
+"这条规则之所以如此漂亮，是因为任何数都可以写成某个多项式在 10 处的值，而 §0。"
 
 #: Game/Doc/Theorems/DivRules.lean:48
 msgid "**Divisibility by 3**\n"
@@ -2526,7 +2526,7 @@ msgid "**Divisibility by 11**\n"
 msgstr "**被 11 整除**\n"
 "\n"
 "一个数与它的各位数字的交错和模 11 同余。\n"
-"这是因为 §0，所以数字多项式在 10 处的取值与它在 -1 处的取值同余！"
+"这是因为 §0，所以以各位数字为系数的多项式，在 10 处的值与在 -1 处的值同余！"
 
 #: Game/Levels/DivRules/L01_div10.lean:14
 msgid "Divisibility by 10"
@@ -2725,7 +2725,7 @@ msgid "If the rule for 9 works, the rule for 3 must come for free, because §0.\
 "Just like you shrank the modulus from 10 down to 2 and 5 earlier, shrink the modulus from 9 to 3 here using §1.\n"
 "\n"
 "**Syntax Tip:** When writing your divisibility fact, make sure to specify the type so Lean doesn't default to natural numbers: §2"
-msgstr "如果 9 的判别法成立，3 的判别法一定白送，因为 §0。\n"
+msgstr "如果 9 的判别法成立，那么 3 的判别法自然白送，因为 §0。\n"
 "\n"
 "就像之前你把模数从 10 缩小到 2 和 5 一样，这里用 §1 把模数从 9 缩小到 3。\n"
 "\n"
@@ -2770,7 +2770,7 @@ msgstr "欢迎来到“整除判别法”世界的最终 Boss！\n"
 "当我们把数字的“多项式”（§2）在 -1 处而不是在 10 处取值时，-1 的各次幂会自然地正负交替：§3，而 §4。\n"
 "于是这个多项式神奇地变成了 §5（交错和）！\n"
 "\n"
-"§6 将再次包揽所有的繁重工作——而且和 9 的情形一样，同样的思路可以推广到任意位数的数。"
+"重活还是全交给 §6——而且和 9 的情形一样，同样的思路可以推广到任意位数的数。"
 
 #: Game/Levels/DivRules/L07_div11.lean:22
 msgid "The alternating sum of digits rule for 11."
@@ -2979,7 +2979,7 @@ msgstr "**整除的反对称性（对非负整数）**\n"
 "**为什么需要它**：\n"
 "在整个 §5 上，整除只构成一个*预序*：两个不同的数可以互相整除，只要其中一个是另一个的相反数。但如果限制在非负整数上，整除就成了真正的**偏序**：“互相整除”确实就归结为相等。\n"
 "\n"
-"在这个 Boss 关卡中，我们将证明两个最大公约数的见证互相整除，并正是用这个定理得出它们必然是*同一个*数。"
+"在这个 Boss 关卡中，我们将证明两个最大公约数的见证互相整除，然后正是靠这个定理推出它们必然是*同一个*数。"
 
 #. §0: $a, k, m$
 #. §1: $d_1, d_2$
@@ -3131,7 +3131,7 @@ msgid "Now for the payoff of our definition: let's show that any §0 satisfying 
 "1. §19 to reveal the two divisibility facts and the Bézout witnesses §20 with §21. Since this is a nested conjunction-with-an-existential, §22 can peel apart all the layers at once with a pattern like §23.\n"
 "2. Rewrite the goal §24 backwards using §25 to turn it into §26.\n"
 "3. Close the goal in one line using §27 from World 2!"
-msgstr "现在来收获我们这个定义的回报：我们来证明，任何满足 §1 的 §0 都确实是一个*最大*公约数——也就是说，§2 和 §3 的其他每个公约数也都整除 §4。\n"
+msgstr "现在轮到这个定义带来回报了：我们来证明，任何满足 §1 的 §0 都确实是一个*最大*公约数——也就是说，§2 和 §3 的其他每个公约数也都整除 §4。\n"
 "\n"
 "表述：如果 §5 成立，且 §6 是 §7 和 §8 的*任意*一个公约数（§9 且 §10），那么 §11。\n"
 "\n"
@@ -3307,7 +3307,7 @@ msgstr "这是这个世界的核心定理——也是整个数论中最有用的
 "\n"
 "**能**——但这只是因为 §6 与 §7 互素！没有这个假设，结论就是错的：取 §8，§9。那么 §10（因为 §11），但 §12 却不成立（§13 不是 §14 的倍数）。互素是必不可少的。\n"
 "\n"
-"**关键思路**：由于 §15 与 §16 互素，对某些 §18 有 §17（这正是你在第 3 关证明的！）。把同余式底层的等式乘以 §19，就能让多出来的因子 §20 实际上消失，恰好留下我们想要的东西。\n"
+"**关键思路**：由于 §15 与 §16 互素，对某些 §18 有 §17（这正是你在第 3 关证明的！）。把同余式背后的等式乘以 §19，就相当于去掉了多出来的因子 §20，恰好留下我们想要的东西。\n"
 "\n"
 "这个证明很长，但每一步要么是一个 §21（纯代数恒等式），要么是一个用假设来重写的 §22。一行一行来。"
 
@@ -3368,7 +3368,7 @@ msgid "Here's a natural question: if §0 is a gcd of §1 and §2, and we divide 
 "**Strategy:** §14 to get the Bézout identity §15. Substitute §16 and §17 to get §18, i.e. §19. Since §20, you can *cancel* it from both sides using the new theorem §21, leaving exactly the Bézout identity you need for §22 — with the very same §23!"
 msgstr "一个很自然的问题：如果 §0 是 §1 和 §2 的一个最大公约数，我们把 §3 和 §4 都除以 §5（写成 §6 和 §7），那么商 §8 和 §9 互素吗？\n"
 "\n"
-"是的——而这正是让我们能把*一般*的消去问题归结为你刚刚解决的互素情形的关键。\n"
+"是的——正是靠这一点，我们才能把*一般*的消去问题归结为你刚刚解决的互素情形。\n"
 "\n"
 "这一关需要 §10。（如果 §11，那么也有 §12，而“除以 §13”就没有意义了——你会看到这个假设究竟用在哪里。）\n"
 "\n"
@@ -3457,7 +3457,7 @@ msgstr "你现在有了一个普通的等式 §0，但 §1 需要的是真正的
 
 #: Game/Levels/GCD/L08_cancel_general.lean:49
 msgid "Incredible! You just built the full cancellation law for modular congruences by gluing together two previous theorems and one careful algebraic cancellation. This is exactly how real number-theory results get assembled from smaller pieces."
-msgstr "不可思议！你刚刚把两个之前的定理和一次细致的代数消去拼接在一起，构建出了模同余的完整消去律。真正的数论结果正是这样由较小的部分组装起来的。"
+msgstr "不可思议！你刚刚把之前的两个定理和一次细致的代数消去拼在一起，构建出了模同余的完整消去律。真正的数论结果正是这样由较小的部分组装起来的。"
 
 #: Game/Levels/GCD/L09_gcd_shift.lean:7
 msgid "A Shift Doesn't Change the GCD (Boss)"
@@ -3526,7 +3526,7 @@ msgid "Welcome to the final boss of the GCD world!\n"
 "3. Finally, §41 and §42, together with §43 and §44, give §45 by the antisymmetry lemma (§46) that has just been added to your inventory!"
 msgstr "欢迎来到“寻找最大公约数”世界的最终 Boss！\n"
 "\n"
-"我们要证明处于**欧几里得算法**核心的那个事实：把一个数平移 §0 的倍数，不会改变它与 §1 的最大公约数。\n"
+"我们要证明**欧几里得算法**的核心事实：把一个数平移 §0 的倍数，不会改变它与 §1 的最大公约数。\n"
 "\n"
 "表述：如果 §2 是 §3 和 §4 的一个（非负的）最大公约数，§5 是 §6 和 §7 的一个（非负的）最大公约数，那么 §8。\n"
 "\n"
@@ -3938,7 +3938,7 @@ msgstr "按照思路的第 1 步，用 §0 作为见证，构造一个“存在*
 
 #: Game/Levels/LinCong/L03_inv_unique.lean:43
 msgid "Exactly! Using the cancellation law on congruences works wonderfully here."
-msgstr "完全正确！在这里对同余式使用消去律效果奇佳。"
+msgstr "完全正确！在这里用同余式的消去律再合适不过了。"
 
 #: Game/Levels/LinCong/L04_sol_nec.lean:7
 msgid "Solvability: Necessary Condition"
@@ -3959,7 +3959,7 @@ msgid "We now move to general linear equations: §0.\n"
 msgstr "现在我们来看一般的线性方程：§0。\n"
 "它什么时候有解？\n"
 "\n"
-"设 §1。如果存在解 §2，那么 §3 整除 §4 就是严格必要的。\n"
+"设 §1。如果存在解 §2，那么 §3 必须整除 §4。\n"
 "展开定义，然后应用世界 2 中的 §5！"
 
 #. §0: `«{a}» * «{x}» = «{d}» * «{k1}»`
@@ -4109,12 +4109,12 @@ msgid "We are about to build the Chinese Remainder Theorem, but first, we need a
 "\n"
 "Notice that §3 is exactly the same as saying §4.\n"
 "Since §5 is coprime to §6, can we just cancel §7? Yes, you have §8!"
-msgstr "我们马上就要构建中国剩余定理了，但首先需要一块传奇般的垫脚石：**欧几里得引理**。\n"
+msgstr "我们马上就要构建中国剩余定理了，但首先需要一块赫赫有名的垫脚石：**欧几里得引理**。\n"
 "\n"
 "如果 §0 且 §1，那么 §2。\n"
 "\n"
-"注意，§3 与说 §4 完全是一回事。\n"
-"由于 §5 与 §6 互素，我们能直接消去 §7 吗？能，你有 §8！"
+"注意，§3 其实就是在说 §4。\n"
+"由于 §5 与 §6 互素，我们能直接消去 §7 吗？能——你手里有 §8！"
 
 #: Game/Levels/LinCong/L08_euclid.lean:37
 msgid "Incredible! A simple cancellation yields one of the oldest and most fundamental theorems in number theory."
@@ -4167,12 +4167,12 @@ msgstr "正如引言中解释的，见证是 §0。用 §1 给出它"
 #. §6: `1`
 #: Game/Levels/LinCong/L09_crt_exists.lean:32
 msgid "To prove this divisibility, you need to factor out §0. Notice that §1 can be algebraically rearranged into §2. If you introduce this equality with §3, you can use §4 to replace §5 with §6, effectively cancelling out the second part."
-msgstr "要证明这个整除关系，你需要提出公因子 §0。注意，§1 可以通过代数变形整理成 §2。如果你用 §3 引入这个等式，就可以用 §4 把 §5 替换成 §6，从而实际上消掉第二部分。"
+msgstr "要证明这个整除关系，你需要提出公因子 §0。注意，§1 可以通过代数变形整理成 §2。如果你用 §3 引入这个等式，就可以用 §4 把 §5 替换成 §6，从而把第二部分消掉。"
 
 #. §0: `«{n}»`
 #: Game/Levels/LinCong/L09_crt_exists.lean:42
 msgid "Same trick, mirrored for §0."
-msgstr "同样的技巧，对 §0 镜像地再做一遍。"
+msgstr "同样的技巧，对 §0 再对称地做一遍。"
 
 #: Game/Levels/LinCong/L09_crt_exists.lean:52
 msgid "Magnificent! This explicit witness construction sits at the core of CRT."
@@ -4231,7 +4231,7 @@ msgstr "欢迎来到“线性同余方程与中国剩余定理”世界的最终
 "\n"
 "形式上：§5 和 §6 意味着 §7 和 §8。提取出见证，让两个表达式相等，然后祭出**欧几里得引理**。\n"
 "\n"
-"**需要当心的一个陷阱**：§9 要求的互素条件是 §10，但你的假设是 §11——参数顺序反了！幸运的是，你在“寻找最大公约数”世界中已经证明了 §12，正是为了此刻。\n"
+"**当心一个陷阱**：§9 要求的互素条件是 §10，但你的假设是 §11——参数顺序反了！幸运的是，你在“寻找最大公约数”世界中已经证明了 §12，正是为了此刻。\n"
 "\n"
 "**思路**：\n"
 "1. **让两个表达式相等**：提取出 §13 的见证，令两个表达式相等，推出 §14。\n"
@@ -4303,7 +4303,7 @@ msgstr "欢迎来到“线性同余方程与中国剩余定理”世界！\n"
 "做好准备——这是游戏中理论最深的世界。\n"
 "在这里，我们把最大公约数工具箱和同余结合起来，求解形如 §0 的方程。\n"
 "\n"
-"我们将发现这些方程何时有解、如何求模逆元，证明著名的欧几里得引理，最后迎战理论上的终极 Boss：中国剩余定理！"
+"我们将发现这些方程何时有解、如何求模逆元，证明著名的欧几里得引理，最后迎战理论部分的终极 Boss：中国剩余定理！"
 
 #: Game/Levels/Problems/L01_large_powers.lean:18
 msgid "Huge Powers"
@@ -4328,7 +4328,7 @@ msgstr "我们从一道经典的竞赛题开始：§0 除以 5 的余数是多�
 "如果你试图直接计算 §1，等你算完，宇宙都已经终结了。但你知道同余保持加法和幂！由于 §2 且 §3，你可以先用抽象定理化简底数，再取幂。\n"
 "\n"
 "**思路**：\n"
-"先用 §4 为各个底数建立中间事实，然后用 §5 把它们升到 100 次幂，最后用 §6 把它们加起来。"
+"先用 §4 为各个底数建立中间事实，然后用 §5 对它们取 100 次幂，最后用 §6 把它们加起来。"
 
 #. §0: `have h1 : 17 ≡ 2 (mod 5) := by`
 #: Game/Levels/Problems/L01_large_powers.lean:30
@@ -4411,7 +4411,7 @@ msgstr "是否存在一个数，它以 7 结尾（模 10），但除以 3 余 2�
 #. §1: `exact`
 #: Game/Levels/Problems/L03_crt.lean:29
 msgid "Now let §0 do the heavy lifting! Look at its signature in the theorems list and apply it with §1."
-msgstr "现在让 §0 来承担繁重的工作吧！在定理清单中查看它的签名，然后用 §1 应用它。"
+msgstr "现在把重活交给 §0 吧！在定理清单中查看它的签名，然后用 §1 应用它。"
 
 #. §0: $x = 17$
 #: Game/Levels/Problems/L03_crt.lean:32
@@ -4464,9 +4464,9 @@ msgstr "应用你的定理！在“定理”标签页中查看 §0 的参数。"
 msgid "Excellent! The theorem constructed the solution under the hood.\n"
 "\n"
 "If you trace the algebra of §0, it gives §1, and indeed §2. Abstract theory gives concrete results!"
-msgstr "太好了！这个定理在底层构造出了解。\n"
+msgstr "太好了！这个定理在幕后构造出了解。\n"
 "\n"
-"如果你追踪 §0 中的代数运算，它给出 §1，而确实有 §2。抽象的理论给出了具体的结果！"
+"如果你顺着 §0 的代数推导走一遍，就会得到 §1，而确实有 §2。抽象的理论给出了具体的结果！"
 
 #: Game/Levels/Problems/L05_euclid.lean:7
 msgid "Euclid in Practice"
@@ -4609,7 +4609,7 @@ msgstr "🎉 恭喜你通关数论游戏！🎉\n"
 "\n"
 "你从整除最简单的定义出发，构建了一套庞大的、经过形式化验证的数学理论。你征服了同余、模运算、整除判别法、最大公约数和中国剩余定理——然后用你的抽象工具攻克了真正的数值问题。\n"
 "\n"
-"感谢你的游玩！"
+"感谢游玩！"
 
 #: Game/Levels/Problems.lean:12
 msgid "Problems"
@@ -4625,7 +4625,7 @@ msgstr "欢迎来到压轴大结局：“习题”！\n"
 "\n"
 "你已经征服了游戏的两条分支，建立起一个由抽象定理组成的庞大工具箱——从模运算和整除判别法，到最大公约数、欧几里得引理和中国剩余定理。\n"
 "\n"
-"在这个最后的世界里，我们将用你的定理去攻克那些大到无法直接计算的具体数值问题。让我们对你的理论进行终极检验吧！"
+"在这个最后的世界里，我们将用你的定理去攻克那些大到无法直接计算的具体数值问题。让你的理论接受终极检验吧！"
 
 #: Game.lean:11
 msgid "Number Theory Game"
@@ -4669,7 +4669,7 @@ msgstr "# 欢迎来到数论游戏\n"
 "并证明中国剩余定理这样有力的结论。为此，我们将借助\n"
 "Lean 定理证明器来解决一个个关卡。\n"
 "\n"
-"# 阅读提示\n"
+"# 必读\n"
 "\n"
 "学会使用交互式定理证明器需要时间。\n"
 "测试表明，从这个游戏中收获最多的人，\n"
