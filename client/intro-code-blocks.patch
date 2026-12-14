@@ -1,0 +1,52 @@
+diff --git a/client/src/Chat/Chat.tsx b/client/src/Chat/Chat.tsx
+index b252bf8..2dea22d 100644
+--- a/client/src/Chat/Chat.tsx
++++ b/client/src/Chat/Chat.tsx
+@@ -32,6 +32,7 @@ import {
+   levelInfoAtom,
+   worldConclusionAtom,
+ } from '../state/query-atoms'
++import { closeFences } from '../utils/close-fences'
+ import { useGameTranslation } from '../utils/translation'
+ import { readGameIntroAtom } from './chat-atoms'
+ import { useLevelHints } from './useLevelHints'
+@@ -49,9 +50,37 @@ export function useChatTranslation() {
+   return gameT
+ }
+ 
+-/** Splits an introduction into messages at blank lines */
++/**
++ * Splits an introduction into messages at blank lines, except inside a fenced code block: a
++ * block with blank lines between its commands stays one message
++ */
+ export function splitIntro(text: string) {
+-  return text.split(/\n(\s*\n)+/).filter(part => part.trim())
++  const parts: string[] = []
++  let lines: string[] = []
++  let fence: { char: string; length: number } | undefined
++  for (const line of closeFences(text).split('\n')) {
++    const m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
++    if (m && fence === undefined) {
++      // the info string of a backtick fence has no backticks
++      if (!(m[1][0] === '`' && m[2].includes('`')))
++        fence = { char: m[1][0], length: m[1].length }
++    } else if (
++      m &&
++      fence &&
++      m[1][0] === fence.char &&
++      m[1].length >= fence.length &&
++      !m[2].trim()
++    ) {
++      fence = undefined
++    } else if (fence === undefined && !line.trim()) {
++      parts.push(lines.join('\n'))
++      lines = []
++      continue
++    }
++    lines.push(line)
++  }
++  parts.push(lines.join('\n'))
++  return parts.filter(part => part.trim())
+ }
+ 
+ /**

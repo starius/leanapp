@@ -767,6 +767,9 @@ Patches in `client/`:
 - `inventory-same-names.patch`: items of an inventory tab that share their display name are
   shown by their full names (Robo calls both `Set.subset_iff` and `Finset.subset_iff`
   "subset_iff").
+- `intro-code-blocks.patch`: an introduction or conclusion is split into chat messages at blank
+  lines, but not inside a fenced code block. A conclusion with a blank line in its code (Logic's
+  "And" world) showed the parts of the code as separate messages of raw text.
 
 The app (`bridge.js`): tapping monospaced text copies it to the clipboard, as selecting it by
 hand is hard on a phone. That covers `code` in texts, a goal's expression, a line of

@@ -41,6 +41,8 @@
 # web); a game's cover whole, in its own proportions, and its short description whole.
 # import-after-restart.patch: when Android ended the app while its file picker was shown, the
 # restarted app hands the picked file to the game's import popup (MainActivity.offerPickedFile).
+# intro-code-blocks.patch: an introduction or conclusion is split into chat messages at blank
+# lines, but no longer inside a code block, whose parts showed as separate messages of raw text.
 # zz-progress-export-import.patch: the menu's Download and Upload are "Export progress" and
 # "Import progress" (and so in every text that names them, in all languages): nothing leaves
 # the phone or comes from the web.
