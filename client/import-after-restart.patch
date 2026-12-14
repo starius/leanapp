@@ -1,0 +1,105 @@
+diff --git a/client/src/Navigation/UploadPopup.tsx b/client/src/Navigation/UploadPopup.tsx
+index 82f29e1..1580339 100644
+--- a/client/src/Navigation/UploadPopup.tsx
++++ b/client/src/Navigation/UploadPopup.tsx
+@@ -1,14 +1,32 @@
+ import { useSetAtom } from 'jotai'
+-import { type ChangeEvent, type ReactNode, useId, useState } from 'react'
++import {
++  type ChangeEvent,
++  type ReactNode,
++  useEffect,
++  useId,
++  useRef,
++  useState,
++} from 'react'
+ import { Trans, useTranslation } from 'react-i18next'
+ import { twMerge } from 'tailwind-merge'
+ 
+ import { Button } from '../components/Button'
+ import { Popup } from '../components/Popup'
++import { popupAtom } from '../state/navigation-atoms'
+ import { downloadProgressAtom, progressAtom } from '../state/progress-atoms'
+ import { parseGameProgress } from '../state/progress-schema'
+ import type { GameProgress } from '../state/progress-types'
+ 
++declare global {
++  interface Window {
++    /**
++     * The app: a file picked while Android had ended the app (see `UploadPopup`), its text or
++     * why the app could not read it
++     */
++    leanOfflineImport?: { name: string; text?: string; error?: string }
++  }
++}
++
+ /** Replaces the progress of the current game by the one in a JSON file */
+ export function UploadPopup({
+   open,
+@@ -21,6 +39,10 @@ export function UploadPopup({
+   const setProgress = useSetAtom(progressAtom)
+   const downloadProgress = useSetAtom(downloadProgressAtom)
+   const inputId = useId()
++  const setPopup = useSetAtom(popupAtom)
++  const inputRef = useRef<HTMLInputElement>(null)
++  // the file the app passes in, to show its name in the input
++  const [passed, setPassed] = useState<File | null>(null)
+   // the validated file, or what is wrong with it
+   const [upload, setUpload] = useState<
+     { progress: GameProgress } | { error: string } | null
+@@ -28,11 +50,47 @@ export function UploadPopup({
+ 
+   const close = () => {
+     setUpload(null)
++    setPassed(null)
+     onClose()
+   }
+ 
++  // In the app, Android may end the app while its file picker is shown (to free memory for
++  // the picker). The app then starts again without this popup and hands the picked file to
++  // the page: as `window.leanOfflineImport`, and the event `leanoffline-import` if the page is
++  // already there. The popup opens with the file, as if it had been chosen here.
++  useEffect(() => {
++    const take = () => {
++      const picked = window.leanOfflineImport
++      if (!picked) return
++      delete window.leanOfflineImport
++      const text = picked.text
++      setUpload(
++        text === undefined
++          ? { error: picked.error ?? picked.name }
++          : parseGameProgress(text),
++      )
++      setPassed(
++        text === undefined
++          ? null
++          : new File([text], picked.name, { type: 'application/json' }),
++      )
++      setPopup('upload')
++    }
++    take()
++    window.addEventListener('leanoffline-import', take)
++    return () => window.removeEventListener('leanoffline-import', take)
++  }, [setPopup])
++
++  useEffect(() => {
++    if (!open || !passed || !inputRef.current) return
++    const files = new DataTransfer()
++    files.items.add(passed)
++    inputRef.current.files = files.files
++  }, [open, passed])
++
+   const onFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+     const file = e.target.files?.[0]
++    setPassed(null)
+     setUpload(file ? parseGameProgress(await file.text()) : null)
+   }
+ 
+@@ -61,6 +119,7 @@ export function UploadPopup({
+         {/* remounted on opening, so that no file is selected */}
+         <input
+           key={String(open)}
++          ref={inputRef}
+           id={inputId}
+           type="file"
+           accept=".json,application/json"

@@ -10,6 +10,8 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.DocumentsContract
+import android.provider.OpenableColumns
 import android.text.format.Formatter
 import android.util.Log
 import android.view.View
@@ -28,6 +30,7 @@ import androidx.webkit.WebViewFeature
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.util.Locale
 import java.util.concurrent.Executors
@@ -47,6 +50,14 @@ class MainActivity : Activity() {
 
     private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
     private var pendingDownload: String? = null
+    /**
+     * A file picked for import after Android had ended the app while its picker was shown, for
+     * the page's import popup once the page is there ([offerPickedFile]): its text, or why it
+     * could not be read
+     */
+    private class Picked(val name: String, val text: String?, val error: String?)
+    private var pickedAfterRestart: Picked? = null
+    private var pageLoaded = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -129,6 +140,11 @@ class MainActivity : Activity() {
         wv.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
                 intercept(request)
+
+            override fun onPageFinished(view: WebView, url: String?) {
+                pageLoaded = true
+                offerPickedFile()
+            }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val url = request.url
@@ -224,7 +240,11 @@ class MainActivity : Activity() {
                 }
             }
             "download" -> {
-                pendingDownload = msg.optString("data")
+                val text = msg.optString("data")
+                pendingDownload = text
+                // kept until it is saved: Android may end the app while its save dialog is shown.
+                // Without it (no space), the export still works unless that happens.
+                keepExport(text)
                 val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                     addCategory(Intent.CATEGORY_OPENABLE)
                     type = msg.optString("mime", "application/json")
@@ -234,6 +254,7 @@ class MainActivity : Activity() {
                     startActivityForResult(intent, REQUEST_SAVE)
                 } catch (_: ActivityNotFoundException) {
                     pendingDownload = null
+                    pendingExportFile().delete()
                 }
             }
         }
@@ -244,25 +265,102 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
             REQUEST_OPEN -> {
-                val uri = data?.data
-                fileChooserCallback?.onReceiveValue(if (resultCode == RESULT_OK && uri != null) arrayOf(uri) else null)
+                val uri = if (resultCode == RESULT_OK) data?.data else null
+                val callback = fileChooserCallback
                 fileChooserCallback = null
+                if (callback != null) {
+                    callback.onReceiveValue(uri?.let { arrayOf(it) })
+                } else if (uri != null) {
+                    // Android ended the app while the picker was shown, and the page that asked
+                    // is gone: the new page's import popup gets the file (client/import-after-restart.patch)
+                    Log.i(TAG, "a file was picked before the app restarted")
+                    io.execute {
+                        val picked = try {
+                            readPicked(uri)
+                        } catch (e: Exception) {
+                            // the popup shows why (as for a file that is not progress)
+                            Log.e(TAG, "reading the picked file failed", e)
+                            Picked(uri.lastPathSegment ?: "", null, e.message ?: e.javaClass.simpleName)
+                        }
+                        onMain { pickedAfterRestart = picked; offerPickedFile() }
+                    }
+                }
             }
             REQUEST_SAVE -> {
-                val text = pendingDownload
+                // this export's text: from memory, or kept in the file if Android ended the app
+                // meanwhile. The file is removed here, on the main thread, before a later export
+                // can keep its own text there.
+                val file = pendingExportFile()
+                val text = pendingDownload ?: try { file.takeIf { it.isFile }?.readText() } catch (_: IOException) { null }
                 pendingDownload = null
-                val uri = data?.data
-                if (resultCode == RESULT_OK && uri != null && text != null) {
-                    io.execute {
-                        try {
+                file.delete()
+                val uri = (if (resultCode == RESULT_OK) data?.data else null) ?: return
+                val delay = content.testHook("slowExport")?.toLongOrNull() ?: 0
+                io.execute {
+                    try {
+                        if (delay > 0) Thread.sleep(delay) // test builds: a slow write
+                        if (text != null) {
                             contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) }
-                        } catch (e: IOException) {
-                            Log.e(TAG, "saving failed", e)
+                        } else {
+                            // nothing to save: no empty file
+                            Log.w(TAG, "the text to export is gone")
+                            DocumentsContract.deleteDocument(contentResolver, uri)
                         }
+                    } catch (e: Exception) {
+                        Log.e(TAG, "saving failed", e)
                     }
                 }
             }
         }
+    }
+
+    /** The text being exported, kept until the save dialog returns (see "download") */
+    private fun pendingExportFile() = File(filesDir, "pending-export")
+
+    /** Keeps [text] in [pendingExportFile], whole or not at all. */
+    private fun keepExport(text: String) {
+        val file = pendingExportFile()
+        val tmp = File(file.path + ".tmp")
+        try {
+            FileOutputStream(tmp).use { it.write(text.toByteArray(Charsets.UTF_8)); it.fd.sync() }
+            if (!tmp.renameTo(file)) throw IOException("could not rename $tmp")
+        } catch (e: IOException) {
+            Log.w(TAG, "keeping the export failed", e)
+            tmp.delete()
+            file.delete()
+        }
+    }
+
+    /** The name and text of a picked file (at most [MAX_IMPORT] bytes) */
+    private fun readPicked(uri: Uri): Picked {
+        val name = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        } ?: uri.lastPathSegment ?: "progress.json"
+        val bytes = contentResolver.openInputStream(uri)?.use { input ->
+            val out = java.io.ByteArrayOutputStream()
+            val buf = ByteArray(1 shl 16)
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0) break
+                out.write(buf, 0, n)
+                if (out.size() > MAX_IMPORT) throw IOException("$name is larger than ${MAX_IMPORT shr 20} MB")
+            }
+            out.toByteArray()
+        } ?: throw IOException("cannot open $uri")
+        return Picked(name, bytes.toString(Charsets.UTF_8), null)
+    }
+
+    /** Hands [pickedAfterRestart] to the page once it is loaded (client/import-after-restart.patch). */
+    private fun offerPickedFile() {
+        val picked = pickedAfterRestart ?: return
+        val wv = webView ?: return
+        if (!pageLoaded) return
+        pickedAfterRestart = null
+        Log.i(TAG, "offering the picked file to the page (${picked.text?.length} characters, error ${picked.error})")
+        val file = JSONObject().put("name", picked.name)
+        picked.text?.let { file.put("text", it) }
+        picked.error?.let { file.put("error", it) }
+        wv.evaluateJavascript("window.leanOfflineImport = $file; dispatchEvent(new Event('leanoffline-import'))", null)
     }
 
     private fun intercept(request: WebResourceRequest): WebResourceResponse? {
@@ -378,6 +476,8 @@ class MainActivity : Activity() {
         private const val KEY_PAGE = "page"
         private const val REQUEST_OPEN = 1
         private const val REQUEST_SAVE = 2
+        /** the largest file the app reads for an import after a restart (progress is ~30 kB a game) */
+        private const val MAX_IMPORT = 16 shl 20
         private val CLIENT_LANGUAGES = setOf("en", "de", "es", "fr", "it", "ko", "ru", "uk", "zh")
     }
 }

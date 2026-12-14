@@ -1845,6 +1845,32 @@ each worker holds a part and an encoder of about 0.4 GB).
   bundles, `upgrade-full` and `upgrade-interrupted` pass. (`storage` now waits for Robo's
   install to finish: with xz it takes about 8 s, longer than the test's fixed wait.)
 
+## Progress files when Android ends the app (v0.6.0)
+
+The menu's Download saves a game's progress with Android's save dialog (`ACTION_CREATE_DOCUMENT`),
+and Upload reads one with its open dialog (`ACTION_OPEN_DOCUMENT`, the WebView's file chooser).
+While such a dialog is shown, the app is in the background, and a phone that needs the memory
+ends it (Lean's processes are large). Android then starts the app again and hands the dialog's
+result to the new activity. The import was lost: the WebView's file-chooser callback belonged to
+the old activity, so the restarted app opened the game page with no popup and nothing imported. A
+progress file exported on one phone could not be imported on another (`am kill` while the open
+dialog is shown reproduces it). The export had the same gap: the text to save was only in memory.
+
+Now `MainActivity` keeps the text to export in `files/pending-export` until the save dialog
+returns, and a file picked when the callback is gone is read by the app and handed to the page
+once it is loaded (`window.leanOfflineImport` and the event `leanoffline-import`;
+`client/import-after-restart.patch`). The game's import popup opens with the file chosen and
+checked, as if it had been picked there, and the player confirms the import. Test:
+`save_roundtrip_test.py GAME kill` ends the app while each dialog is shown; the progress after the
+round trip must equal the progress before.
+
+Each save dialog's result takes the kept text and removes the file at once, on the main thread,
+so a slow write of one export cannot remove the text a later export keeps (`save_roundtrip_test.py
+GAME slow`, with the test hook `slowExport`). The text is kept whole or not at all (written to a
+temporary file and renamed); if it is gone when the dialog returns, the empty file the dialog
+created is deleted. A picked file the restarted app cannot read (e.g. larger than 16 MB) opens
+the import popup with the reason.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).
