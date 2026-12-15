@@ -26,6 +26,11 @@ installed and prepared (launched once).
   console_test.py export          the session saved through the document picker
   console_test.py both            a level and the console at the same time, each with its own Lean
   console_test.py looks           screenshots: languages, the imports dialog, dark mode
+  console_test.py separate        each command is read on its own: a session of lines that are
+                                  not commands (each its own error), an unfinished command, an
+                                  unclosed comment (Lean ends; handed back), an unclosed string
+                                  (the commands after it are unconfirmed, not checked), in a
+                                  saved session too
 Each prints its observations and exits 1 on a failed expectation; screenshots go to shots/.
 """
 import json, re, sys, time
@@ -778,8 +783,91 @@ def t_looks():
     adb(S, "shell", "cmd", "uimode", "night", "no")
 
 
+def messages(s, i):
+    return [m["text"] for m in s["commands"][i]["answer"] or []]
+
+
+def write_session(commands):
+    """A saved session of [commands] (no answers), as an older version could have left it"""
+    import base64
+    uid = sh(f"stat -c %u /data/data/{PKG}").strip()
+    data = json.dumps({"format": 1, "header": "", "commands": [{"text": c, "answer": None} for c in commands],
+                       "history": commands, "draft": ""})
+    b64 = base64.b64encode(data.encode()).decode()
+    sh(f"mkdir -p {CONSOLE} && echo {b64} | base64 -d > {CONSOLE}/session.json && chown -R {uid}:{uid} {CONSOLE}")
+
+
+def t_separate():
+    c = open_console(fresh=True)
+    c.ready()
+    # the user's session: before, the lines after `b : B` were skipped by Lean and shown as checked
+    user = ["#eval 2+2", "b : B", "h : ¬(B → C)", "x : B", "y : B → C", "let z := y x", "#check z"]
+    for line in user:
+        c.run(line)
+    s = c.state()
+    got = [messages(s, i) for i in range(len(user))]
+    print("answers:", got)
+    expect(got[0] == ["4"], "#eval 2+2 answers 4")
+    for i in range(1, 6):
+        expect(len(got[i]) == 1 and got[i][0].endswith("expected command"), f"{user[i]!r} gets its own error ({got[i]})")
+    expect(len(got[6]) == 1 and "Unknown identifier" in got[6][0], f"#check z: unknown identifier ({got[6]})")
+    expect(not any(x["unconfirmed"] for x in s["commands"]), "every command is confirmed")
+    oks = c.eval("document.querySelectorAll('.entry .ok').length")
+    expect(oks == 0, f"no command shows Checked ({oks})")
+    expect(c.eval("document.querySelectorAll('.unconfirmed').length") == 0, "no note")
+    shot("console-separate-user")
+    texts = c.eval("document.getElementById('log').innerText")
+    expect("«console»" not in texts and "#print" not in texts, "the markers are not shown")
+    # an unfinished command says what Lean says when it is the last, before and after another
+    c.request("reset")
+    c.wait(lambda s: not s["commands"] and not s["busy"], "reset", 60)
+    c.run("theorem t (P : Prop) (p : P) : P :=")
+    first = messages(c.state(), 0)
+    c.run("#eval 2")
+    s = c.state()
+    print("unfinished:", first, messages(s, 0))
+    expect(first == ["unexpected end of input"], f"the unfinished command, last ({first})")
+    expect(messages(s, 0) == ["unexpected end of input; expected term"], f"…and before another ({messages(s, 0)})")
+    expect(messages(s, 1) == ["2"] and not s["commands"][1]["unconfirmed"], "the next command answers 2")
+    # an unclosed comment as the last command is a fatal error for Lean: the console ends Lean
+    # and hands the command back, as for a crash
+    c.request("reset")
+    c.wait(lambda s: not s["commands"] and not s["busy"], "reset", 60)
+    c.set_input("/- a note")
+    c.click("run")
+    s = c.wait(lambda s: s["note"] and s["note"]["kind"] == "crashed" and s["phase"] == "ready" and not s["busy"], "the comment ends Lean", 120)
+    expect(not s["commands"] and c.value() == "/- a note", f"the comment is handed back ({c.value()!r})")
+    c.set_input("")
+    # an unclosed string, closed by a later quote: the command after it is unconfirmed
+    c.run('#eval "abc')
+    c.run("#eval 2")
+    s = c.state()
+    print("string:", messages(s, 0), messages(s, 1), s["commands"][1]["unconfirmed"])
+    expect(s["commands"][1]["unconfirmed"] and not s["commands"][0]["unconfirmed"], "#eval 2 after an unclosed string is unconfirmed")
+    note = c.eval("[...document.querySelectorAll('.unconfirmed')].map(e => e.innerText)")
+    expect(len(note) == 1 and "may not have read this" in note[0], f"the page says so ({note})")
+    expect(c.eval("document.querySelectorAll('.entry .ok').length") == 0, "no Checked")
+    shot("console-separate-string")
+    c.undo()
+    c.undo()
+    c.run('#eval "abc"')
+    c.run("#eval 2")
+    s = c.state()
+    expect(messages(s, 1) == ["2"] and not s["commands"][1]["unconfirmed"], "closed, the next command answers 2")
+    # a saved session with an unclosed string: after Continue, not "Checked" either
+    adb(S, "shell", "am", "force-stop", PKG)
+    write_session(["#eval 1", '#eval "abc', "#eval 2"])
+    c = open_console()
+    c.ready()
+    c.click("continue")
+    s = c.wait(lambda s: not s["busy"] and not s["waiting"], "Continue", 60)
+    expect(s["commands"][2]["unconfirmed"] and not s["commands"][1]["unconfirmed"], "the saved session: #eval 2 is unconfirmed")
+    expect(c.eval("document.querySelectorAll('.unconfirmed').length") == 1, "with the note")
+
+
 if __name__ == "__main__":
     {"menu": t_menu, "core": t_core, "input": t_input, "stop": t_stop, "kill": t_kill,
-     "imports": t_imports, "export": t_export, "both": t_both, "looks": t_looks}[sys.argv[1]](*sys.argv[2:])
+     "imports": t_imports, "export": t_export, "both": t_both, "looks": t_looks,
+     "separate": t_separate}[sys.argv[1]](*sys.argv[2:])
     print("FAILED:" if failed else "all expectations met", failed if failed else "")
     sys.exit(1 if failed else 0)

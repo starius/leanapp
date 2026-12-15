@@ -187,7 +187,9 @@ function entry(cls, source, messages, opts = {}) {
   else e.append(el('p', 'source none', t('leanOnly')))
   if (opts.label) e.append(el('p', 'label', opts.label))
   if (messages && messages.length) e.append(answer(messages, opts.multiline))
-  else if (messages && opts.checked) e.append(el('p', 'ok', '✓ ' + t('noMessages')))
+  // Lean did not show that it read this command as one of its own: no "Checked"
+  if (opts.unconfirmed) e.append(el('p', 'unconfirmed', [t('unconfirmed'), opts.last && t('unconfirmedLast')].filter(Boolean).join(' ')))
+  else if (messages && !messages.length && opts.checked) e.append(el('p', 'ok', '✓ ' + t('noMessages')))
   if (opts.running) {
     const r = el('p', 'running')
     r.append(el('span', 'spinner'), el('span', 'elapsed'))
@@ -209,6 +211,8 @@ function render(before) {
       running ? null : c.answer, {
         multiline: c.text.includes('\n'),
         checked: c.checked,
+        unconfirmed: c.checked && c.unconfirmed && !running,
+        last: i === s.commands.length - 1,
         running,
         label: saved ? t('saved') : undefined,
       }))

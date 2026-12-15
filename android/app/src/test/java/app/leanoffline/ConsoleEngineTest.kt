@@ -61,7 +61,7 @@ private class Pipe {
 
 /**
  * Lean's file worker as far as the console uses it (it does not answer `initialize`). A line
- * `#eval N` gets the information `N`, a line with `error` an error, `import Bad` an error at the
+ * `#eval N` gets the information `N`, a line `#print "S"` the information `S` (the markers), a line with `error` an error, `import Bad` an error at the
  * header with a fatal error (as Lean reports an import that fails); after a line `crash-worker`
  * it reports a fatal error too; at a line `loop` Lean does not answer, at `crash` (or a header
  * with `Crash`) it ends.
@@ -147,6 +147,7 @@ private class FakeLean : Process() {
                         .put("range", JSONObject().put("start", JSONObject().put("line", i).put("character", 0))
                             .put("end", JSONObject().put("line", i).put("character", l.length))))
                     if (l.startsWith("#eval ")) d(3, l.removePrefix("#eval "))
+                    if (l.startsWith("#print \"")) d(3, l.removePrefix("#print \"").removeSuffix("\""))
                     if ("error" in l) d(1, "an error")
                     if (l == "import Bad") d(1, "unknown module prefix 'Bad'")
                 }
@@ -244,7 +245,8 @@ class ConsoleEngineTest {
         val s = e.idle()
         assertEquals(listOf(emptyList(), listOf("42")), answers(s))
         assertEquals(listOf(true, true), checked(s))
-        assertEquals("def a := 1\n\n#eval 42\n", leans[0].texts.last())
+        assertEquals("def a := 1\n\n${ConsoleSession.SEPARATOR}\n\n#eval 42\n", leans[0].texts.last())
+        assertEquals(listOf(false, false), s.getJSONArray("commands").let { cs -> (0 until cs.length()).map { cs.getJSONObject(it).getBoolean("unconfirmed") } })
         assertEquals(listOf("def a := 1", "#eval 42"), s.getJSONArray("history").let { h -> (0 until h.length()).map { h.getString(it) } })
         assertFalse(s.getBoolean("waiting"))
         // saved before and after Lean's answer
@@ -572,7 +574,7 @@ class ConsoleEngineTest {
         val s = e.waitFor("restarted") { leans.size == 2 && it.optString("phase") == "ready" && it.isNull("busy") }
         assertFalse(leans[0].isAlive)
         // the old Lean got no edit after the crash; the new one has the header only
-        assertEquals("#eval 1\n\ncrash-worker\n", leans[0].texts.last())
+        assertEquals("#eval 1\n\n${ConsoleSession.SEPARATOR}\n\ncrash-worker\n", leans[0].texts.last())
         assertEquals(listOf(""), leans[1].texts)
         assertEquals("crashed", s.getJSONObject("note").getString("kind"))
         assertEquals(listOf(false, false), checked(s))

@@ -145,7 +145,7 @@ class ConsoleEngine(
             .put("header", s.header)
             .put("headerAnswer", s.headerAnswer?.let { a -> JSONArray(a.map { it.toJson() }) } ?: JSONObject.NULL)
             .put("commands", JSONArray(s.commands.map { c ->
-                JSONObject().put("text", c.text).put("checked", c.checked)
+                JSONObject().put("text", c.text).put("checked", c.checked).put("unconfirmed", c.unconfirmed)
                     .put("answer", c.answer?.let { a -> JSONArray(a.map { it.toJson() }) } ?: JSONObject.NULL)
             }))
             .put("history", JSONArray(s.history))
@@ -316,7 +316,7 @@ class ConsoleEngine(
     }
 
     /** The session as a `.lean` file */
-    fun export(): String = synchronized(lock) { session.document() }
+    fun export(): String = synchronized(lock) { session.export() }
 
     /** The system is low on memory: Lean is ended if it is not checking and the console is not shown */
     fun trim() = synchronized(lock) {

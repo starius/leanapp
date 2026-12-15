@@ -59,6 +59,9 @@ const en = {
   busy: 'Lean is busy.',
   continueFirst: 'Continue first: the saved commands are not checked yet.',
   saveFailed: 'Could not save the session: {detail}',
+  unconfirmed:
+    'Lean may not have read this as a command of its own: a command above may not end (an unclosed comment /-, string or «name», or a block such as mutual, which must be one command).',
+  unconfirmedLast: 'Undo removes it; then look at the commands above.',
 }
 
 const de = {
@@ -119,6 +122,9 @@ const de = {
   busy: 'Lean ist beschäftigt.',
   continueFirst: 'Zuerst „Fortsetzen“: Die gespeicherten Befehle sind noch nicht geprüft.',
   saveFailed: 'Die Sitzung konnte nicht gespeichert werden: {detail}',
+  unconfirmed:
+    'Lean hat dies vielleicht nicht als eigenen Befehl gelesen: Ein Befehl weiter oben endet womöglich nicht (ein nicht geschlossener Kommentar /-, String oder «Name» oder ein Block wie mutual, der ein einziger Befehl sein muss).',
+  unconfirmedLast: '„Rückgängig“ entfernt ihn; sieh dir dann die Befehle darüber an.',
 }
 
 const es = {
@@ -179,6 +185,9 @@ const es = {
   busy: 'Lean está ocupado.',
   continueFirst: 'Primero «Continuar»: los comandos guardados aún no se han comprobado.',
   saveFailed: 'No se pudo guardar la sesión: {detail}',
+  unconfirmed:
+    'Puede que Lean no haya leído esto como un comando propio: puede que un comando anterior no termine (un comentario /-, una cadena o un «nombre» sin cerrar, o un bloque como mutual, que debe ser un solo comando).',
+  unconfirmedLast: '«Deshacer» lo elimina; después revisa los comandos de arriba.',
 }
 
 const fr = {
@@ -241,6 +250,9 @@ const fr = {
   continueFirst:
     'D’abord « Continuer » : les commandes enregistrées ne sont pas encore vérifiées.',
   saveFailed: 'Impossible d’enregistrer la session : {detail}',
+  unconfirmed:
+    'Lean n’a peut-être pas lu ceci comme une commande à part entière : une commande plus haut ne se termine peut-être pas (un commentaire /-, une chaîne ou un «nom» non fermé, ou un bloc comme mutual, qui doit tenir en une seule commande).',
+  unconfirmedLast: '« Retirer la dernière commande » la supprime ; regardez ensuite les commandes au-dessus.',
 }
 
 const it = {
@@ -302,6 +314,9 @@ const it = {
   busy: 'Lean è occupato.',
   continueFirst: 'Prima «Continua»: i comandi salvati non sono ancora controllati.',
   saveFailed: 'Impossibile salvare la sessione: {detail}',
+  unconfirmed:
+    'Lean potrebbe non aver letto questo come un comando a sé: un comando più in alto potrebbe non terminare (un commento /-, una stringa o un «nome» non chiusi, oppure un blocco come mutual, che deve essere un unico comando).',
+  unconfirmedLast: '«Rimuovi l’ultimo comando» lo toglie; poi controlla i comandi sopra.',
 }
 
 const ko = {
@@ -362,6 +377,9 @@ const ko = {
   busy: 'Lean이 작업 중입니다.',
   continueFirst: "먼저 '계속'을 누르세요: 저장된 명령은 아직 검사되지 않았습니다.",
   saveFailed: '세션을 저장할 수 없습니다: {detail}',
+  unconfirmed:
+    'Lean이 이것을 독립된 명령으로 읽지 않았을 수 있습니다. 위의 명령 중 하나가 끝나지 않았을 수 있습니다(닫히지 않은 주석 /-, 문자열, «이름», 또는 하나의 명령이어야 하는 mutual 같은 블록).',
+  unconfirmedLast: '\'실행 취소\'로 이 명령을 지운 뒤 위의 명령들을 확인하세요.',
 }
 
 const ptBR = {
@@ -422,6 +440,9 @@ const ptBR = {
   busy: 'O Lean está ocupado.',
   continueFirst: 'Primeiro "Continuar": os comandos salvos ainda não foram verificados.',
   saveFailed: 'Não foi possível salvar a sessão: {detail}',
+  unconfirmed:
+    'O Lean talvez não tenha lido isto como um comando próprio: um comando acima talvez não termine (um comentário /-, uma string ou um «nome» sem fechamento, ou um bloco como mutual, que precisa ser um só comando).',
+  unconfirmedLast: '“Desfazer” o remove; depois confira os comandos acima.',
 }
 
 const ru = {
@@ -482,6 +503,9 @@ const ru = {
   busy: 'Lean занят.',
   continueFirst: 'Сначала «Продолжить»: сохранённые команды ещё не проверены.',
   saveFailed: 'Не удалось сохранить сеанс: {detail}',
+  unconfirmed:
+    'Возможно, Lean прочитал это не как отдельную команду: какая-то команда выше, возможно, не закончена (незакрытый комментарий /-, строка или «имя» либо блок вроде mutual, который должен быть одной командой).',
+  unconfirmedLast: '«Отменить» удалит её; затем посмотрите на команды выше.',
 }
 
 const uk = {
@@ -542,6 +566,9 @@ const uk = {
   busy: 'Lean зайнятий.',
   continueFirst: 'Спершу «Продовжити»: збережені команди ще не перевірено.',
   saveFailed: 'Не вдалося зберегти сеанс: {detail}',
+  unconfirmed:
+    'Можливо, Lean прочитав це не як окрему команду: якась команда вище, можливо, не завершена (незакритий коментар /-, рядок чи «ім’я» або блок на кшталт mutual, який має бути однією командою).',
+  unconfirmedLast: '«Прибрати останню команду» прибере її; потім перегляньте команди вище.',
 }
 
 const zh = {
@@ -601,6 +628,9 @@ const zh = {
   busy: 'Lean 正忙。',
   continueFirst: '请先点“继续”：保存的命令尚未检查。',
   saveFailed: '无法保存会话：{detail}',
+  unconfirmed:
+    'Lean 可能没有把这一条当作独立的命令来读：上面的某条命令可能没有结束（未闭合的注释 /-、字符串或 «名称»，或者像 mutual 这样必须写成一条命令的块）。',
+  unconfirmedLast: '“撤销”会删除它；然后检查上面的命令。',
 }
 
 export const TEXTS = { en, de, es, fr, it, ko, 'pt-BR': ptBR, ru, uk, zh }

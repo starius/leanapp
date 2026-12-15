@@ -1128,8 +1128,9 @@ build host.
 ### Design
 
 **Session.** A console session is a header (import lines) and the commands entered so far,
-kept as one Lean document: the header, then the commands, separated by blank lines. Lean runs
-a command only when the player asks for it.
+kept as one Lean document: the header, then the commands, separated by blank lines (and
+markers, see "Lean console: implementation"). Lean runs a command only when the player asks
+for it.
 - Run: the command is appended and the session saved (before Lean checks it, so that nothing
   is lost), the document is sent (`didChange`), and Lean's answer is `waitForDiagnostics` for
   that version. Each version's diagnostics, all of them, are given to the header and to each
@@ -1234,9 +1235,27 @@ imports and ends Lean.
   it. Lean publishes a version's diagnostics, all of them, before it answers (its
   `waitForDiagnostics` waits for the reporter; without `incrementalDiagnosticSupport` every
   publication has all of them). `ConsoleSession.assign` gives each message to the header or
-  to the command whose lines, with the blank line after, contain its start; a message past the
+  to the command whose lines, with the lines after it, contain its start; a message past the
   end to the last command. Lean reports an unfinished command's parse error at the command's
   last token, so it stays with that command.
+- Each command is read on its own. After a parse error, Lean skips everything up to the next text
+  that parses as a command, and reports nothing while it skips (`Parser.parseCommand`). So
+  `b : B` followed by `x : B` and `let z := y x`, each its own command, gave one error, and the
+  others showed as checked. Between two commands the document therefore has, with blank lines
+  around them, two commands `#print "«console»"`. A command that parses ends the skipping. Lean
+  prints the first marker at its line only if the command before it ended there. The second
+  marker is there for a command that starts with an unclosed `/-`: the comment breaks the
+  command before it, which is then the second marker.
+- A command after the first is *unconfirmed* when the first marker before it is not among the
+  diagnostics. Then Lean may have read it as part of an earlier command (an unclosed comment,
+  string or `«name»`, a `mutual` block over several commands), or found its way back to it. Lean
+  4.36 does both: after `#eval "abc`, a later `#eval 4` answered `4` without the marker before
+  it. So nothing more is claimed. The page shows its messages and a note instead of "Checked".
+  Messages on the markers' lines are not shown: the markers, and what Lean says when a command
+  runs into them. An unfinished command meets the markers' `#print`, so Lean's "unexpected token
+  '#print'; expected …" becomes "unexpected end of input; expected …", Lean's words when the
+  command is the last. That happens only when the command has no `#print` of its own from the
+  message on. Export writes the commands without the markers.
 - Lean ends on Stop, after 5 minutes without an answer, on a crash, a header change, low memory
   while the console is not shown (`onTrimMemory`), or after 10 minutes in the background.
   Every command is then unchecked: the next Lean loads the header only, and Continue checks the
@@ -1300,6 +1319,13 @@ input, the buttons, the menu), on the arm64 rig, with the test APK:
   reload of the page while a command runs.
 - **Both:** a level and the console at the same time; the game's Lean processes are not
   touched by the console's.
+- **Each command on its own** (`separate`): the newcomer's session (`b : B`, `h : ¬(B → C)`,
+  `x : B`, `y : B → C`, `let z := y x`) gives each its own "expected command" error, and no
+  "Checked"; an unfinished `theorem` says "unexpected end of input", before another command too.
+  `/- a note` as the last command is a fatal error for Lean (as before the markers): the console
+  ends Lean and hands the command back, as after a crash. After `#eval "abc`, `#eval 2` is
+  unconfirmed (the string ends at a marker's quote); Undo takes both back; a saved session with
+  the string, after Continue, too.
 - The menu entry, export through the document picker, the ten languages and dark mode.
 
 ## The engine with mimalloc (v0.4.4)
