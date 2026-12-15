@@ -302,6 +302,74 @@ class ConsoleEngineTest {
     }
 
     @Test
+    fun editTakesTheLastCommandBackAsTheDraft() {
+        val e = engine()
+        e.shown(); e.idle()
+        e.run("#eval 1"); e.idle()
+        e.run("#eval 2"); e.idle()
+        assertEquals("#eval 2", e.edit())
+        val s = e.idle()
+        assertEquals(listOf(listOf("1")), answers(s))
+        assertEquals("#eval 2", s.getString("draft"))
+        assertEquals("#eval 1\n", leans[0].texts.last())
+        // saved with the removal
+        val saved = JSONObject(sessionFile.readText())
+        assertEquals("#eval 2", saved.getString("draft"))
+        assertEquals(1, saved.getJSONArray("commands").length())
+        e.run("#eval 3"); e.idle()
+        assertEquals("", e.state().getString("draft"))
+        // not while Lean checks, and not without a command
+        e.run("loop")
+        e.waitFor("running") { it.optString("busy") == "run" }
+        try { e.edit(); fail("edit while busy") } catch (x: ApiError) { assertEquals(409, x.status) }
+        e.undo(); e.idle()
+        e.reset(); e.idle()
+        try { e.edit(); fail("edit of nothing") } catch (x: ApiError) { assertEquals(409, x.status) }
+    }
+
+    @Test
+    fun editOfASavedCommandChangesOnlyTheSession() {
+        val e = engine()
+        e.shown(); e.idle()
+        e.run("#eval 1"); e.idle()
+        e.run("#eval 2"); e.idle()
+        kill(e)
+        val e2 = engine()
+        e2.shown()
+        var s = e2.idle()
+        assertTrue(s.getBoolean("waiting"))
+        val before = leans[0].texts.size
+        assertEquals("#eval 2", e2.edit())
+        s = e2.idle()
+        assertEquals(1, s.getJSONArray("commands").length())
+        assertTrue(s.getBoolean("waiting"))
+        assertEquals(before, leans[0].texts.size)
+    }
+
+    @Test
+    fun editChangesNothingIfTheSessionCannotBeSaved() {
+        val e = engine()
+        e.shown(); e.idle()
+        e.run("#eval 1"); e.idle()
+        e.setDraft("#check Nat")
+        val texts = leans[0].texts.size
+        // the session cannot be written: its file's place is a folder
+        sessionFile.delete()
+        sessionFile.mkdirs()
+        File(sessionFile, "x").writeText("")
+        File(sessionFile.path + ".tmp").mkdirs()
+        File(sessionFile.path + ".tmp", "x").writeText("")
+        try { e.edit(); fail("edited unsaved") } catch (x: ApiError) { assertEquals(507, x.status) }
+        val s = e.state()
+        assertEquals(listOf(listOf("1")), answers(s))
+        assertEquals(listOf(true), checked(s))
+        assertEquals("#check Nat", s.getString("draft"))
+        assertTrue(s.isNull("busy"))
+        assertFalse(s.isNull("saveError"))
+        assertEquals(texts, leans[0].texts.size)
+    }
+
+    @Test
     fun undoAndResetAreEditsOfTheDocument() {
         val e = engine()
         e.shown(); e.idle()

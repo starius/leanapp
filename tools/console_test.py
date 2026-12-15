@@ -30,7 +30,9 @@ installed and prepared (launched once).
                                   not commands (each its own error), an unfinished command, an
                                   unclosed comment (Lean ends; handed back), an unclosed string
                                   (the commands after it are unconfirmed, not checked), in a
-                                  saved session too
+                                  saved session too; Edit takes the last command back
+  console_test.py edit            Edit with the app's reply delayed: text typed meanwhile stays
+                                  (and is the draft) unless the player takes the command
 Each prints its observations and exits 1 on a failed expectation; screenshots go to shots/.
 """
 import json, re, sys, time
@@ -848,8 +850,13 @@ def t_separate():
     expect(len(note) == 1 and "may not have read this" in note[0], f"the page says so ({note})")
     expect(c.eval("document.querySelectorAll('.entry .ok').length") == 0, "no Checked")
     shot("console-separate-string")
-    c.undo()
-    c.undo()
+    # Edit takes `#eval 2` back, then the string (the page asks before it replaces `#eval 2`)
+    c.click("edit")
+    s = c.wait(lambda s: len(s["commands"]) == 1 and not s["busy"], "Edit", 60)
+    expect(c.value() == "#eval 2" and s["draft"] == "#eval 2", f"Edit: the command is in the input and the draft ({c.value()!r})")
+    c.click("edit")
+    s = c.wait(lambda s: len(s["commands"]) == 0 and not s["busy"], "Edit again", 60)
+    expect(c.value() == '#eval "abc', f"Edit again: the string is in the input ({c.value()!r})")
     c.run('#eval "abc"')
     c.run("#eval 2")
     s = c.state()
@@ -865,9 +872,38 @@ def t_separate():
     expect(c.eval("document.querySelectorAll('.unconfirmed').length") == 1, "with the note")
 
 
+def t_edit():
+    c = open_console(fresh=True)
+    c.ready()
+    for keep, typed in ((True, "#eval 7"), (False, None), (False, "#eval 9")):
+        cmd = "#eval 5"
+        c.run(cmd)
+        c.set_input("")
+        c.hold_replies()
+        c.click("edit")
+        c.wait(lambda s: not s["commands"] and not s["busy"], "the app took the command back", 60)
+        expect(c.eval("!document.getElementById('edit')"), "no second Edit while the first waits")
+        if typed:
+            c.set_input(typed)
+        # the page asks whether the command replaces what was typed
+        c.eval(f"window.confirm = () => {'false' if keep else 'true'}; true")
+        c.release_replies()
+        time.sleep(1.5)
+        s = c.fresh()
+        c.eval("window.confirm = () => true; true")
+        v = c.value()
+        if keep:
+            expect(v == typed and s["draft"] == typed, f"typed meanwhile and kept: {v!r}, the draft {s['draft']!r}")
+            expect("history" in (c.note() or ""), f"the note says where the command is ({c.note()!r})")
+            expect(s["history"][-1] == cmd, "the command is in the history")
+        else:
+            expect(v == cmd and s["draft"] == cmd, f"{'typed meanwhile, replaced' if typed else 'nothing typed'}: the command is in the input ({v!r}, draft {s['draft']!r})")
+        c.set_input("")
+
+
 if __name__ == "__main__":
     {"menu": t_menu, "core": t_core, "input": t_input, "stop": t_stop, "kill": t_kill,
      "imports": t_imports, "export": t_export, "both": t_both, "looks": t_looks,
-     "separate": t_separate}[sys.argv[1]](*sys.argv[2:])
+     "separate": t_separate, "edit": t_edit}[sys.argv[1]](*sys.argv[2:])
     print("FAILED:" if failed else "all expectations met", failed if failed else "")
     sys.exit(1 if failed else 0)

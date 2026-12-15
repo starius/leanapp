@@ -153,6 +153,7 @@ class ConsoleActivity : Activity() {
                             "stop" -> e.stop()
                             "start" -> e.start()
                             "undo" -> e.undo()
+                            "edit" -> out.put("text", e.edit())
                             "reset" -> e.reset()
                             "header" -> e.setHeader(msg.optString("text"))
                             "draft" -> e.setDraft(msg.optString("text"))

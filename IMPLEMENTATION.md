@@ -1289,6 +1289,13 @@ a crash, imports that cannot be loaded) stays too. The abbreviations' adapter fo
 is the app's own (the client's is GPL-3.0 and written for its editor); it tells the rewriter
 every change, and does not replace an abbreviation while a keyboard composes a word.
 
+**Edit** on the last command (`ConsoleEngine.edit`, one operation): the command is removed, as
+Undo does, and its text becomes the draft, saved before Lean sees the change (if the session
+cannot be saved, nothing changes); the page puts it into the input. Text typed while the page
+waits for the reply stays unless the player takes the command (it is in the history). With a
+proof that ends early, this is the games' step by step: Lean's "unsolved goals" shows the
+hypotheses and the goal, Edit, add a tactic, Run.
+
 **Tests.** JVM (`ConsoleSessionTest`, `ConsoleEngineTest` with a fake file worker on pipes):
 the document and the messages' assignment, saving, Stop, Undo and Reset while Lean checks,
 crashes, timeouts, fatal errors, installations that end after Stop, low memory, a session that
@@ -1324,8 +1331,11 @@ input, the buttons, the menu), on the arm64 rig, with the test APK:
   "Checked"; an unfinished `theorem` says "unexpected end of input", before another command too.
   `/- a note` as the last command is a fatal error for Lean (as before the markers): the console
   ends Lean and hands the command back, as after a crash. After `#eval "abc`, `#eval 2` is
-  unconfirmed (the string ends at a marker's quote); Undo takes both back; a saved session with
+  unconfirmed (the string ends at a marker's quote); Edit takes both back; a saved session with
   the string, after Continue, too.
+- **Edit** (`edit`), with the app's reply held back: text typed meanwhile stays, as the draft,
+  when the player keeps it, and the note points to the history; else the command is in the
+  input.
 - The menu entry, export through the document picker, the ten languages and dark mode.
 
 ## The engine with mimalloc (v0.4.4)

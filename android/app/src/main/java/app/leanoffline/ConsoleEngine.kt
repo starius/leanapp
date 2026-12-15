@@ -267,6 +267,35 @@ class ConsoleEngine(
         pushLocked()
     }
 
+    /**
+     * Takes the last command back, for the player to change it and run it again: it is removed
+     * (as Undo does when Lean is not busy) and its text becomes the draft, saved with the
+     * removal before Lean sees it; if the session cannot be saved, nothing changes (507).
+     * Returns the text.
+     */
+    fun edit(): String = synchronized(lock) {
+        val s = session
+        if (busy != null) throw ApiError(409, "Lean is busy")
+        val c = s.commands.lastOrNull() ?: throw ApiError(409, "No command to edit")
+        val draft = s.draft
+        s.commands.removeAt(s.commands.size - 1)
+        s.draft = c.text
+        if (!saveLocked()) {
+            s.commands += c
+            s.draft = draft
+            pushLocked()
+            throw ApiError(507, "Could not save the session: $saveError")
+        }
+        // with saved commands waiting for Continue only the session changes
+        if (lean != null && s.commands.none { !it.checked }) {
+            val id = beginLocked("edit")
+            val n = s.commands.size
+            worker.execute { check(id, n) }
+        }
+        pushLocked()
+        c.text
+    }
+
     fun reset() = synchronized(lock) {
         val s = session
         when {

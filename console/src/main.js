@@ -185,6 +185,13 @@ function entry(cls, source, messages, opts = {}) {
   const e = el('section', 'entry ' + cls)
   if (source !== null) e.append(el('pre', 'source', source))
   else e.append(el('p', 'source none', t('leanOnly')))
+  if (opts.edit) {
+    const b = el('button', 'edit', t('edit'))
+    b.id = 'edit'
+    b.type = 'button'
+    b.addEventListener('click', edit)
+    e.append(b)
+  }
   if (opts.label) e.append(el('p', 'label', opts.label))
   if (messages && messages.length) e.append(answer(messages, opts.multiline))
   // Lean did not show that it read this command as one of its own: no "Checked"
@@ -213,6 +220,8 @@ function render(before) {
         checked: c.checked,
         unconfirmed: c.checked && c.unconfirmed && !running,
         last: i === s.commands.length - 1,
+        // the last command can be taken back into the input, to change it and run it again
+        edit: i === s.commands.length - 1 && !s.busy && !sending && !editing,
         running,
         label: saved ? t('saved') : undefined,
       }))
@@ -362,7 +371,7 @@ function saveDraftSoon() {
 }
 function saveDraft() {
   clearTimeout(draftTimer)
-  if (sending) return
+  if (sending || editing) return
   if (input.value !== draftSent && state) {
     draftSent = input.value
     request('draft', { text: input.value })
@@ -414,8 +423,47 @@ function leadingImports(text) {
   return imports.length ? { imports, rest: lines.slice(i).join('\n').trim() } : null
 }
 
+/**
+ * While Edit waits for the app's reply: {typed: the input when Edit was asked for}. Text typed
+ * meanwhile stays unless the player wants the command instead; the command is in the history.
+ */
+let editing = null
+
+/** Takes the last command back into the input (asks first if the input has other text) */
+async function edit() {
+  if (!state || state.busy || sending || editing || !state.commands.length) return
+  const text = state.commands[state.commands.length - 1].text
+  const typed = input.value.trim()
+  if (typed && typed !== text && !confirm(t('editReplace'))) return
+  // the app saves the command as the draft: no draft of the page's meanwhile
+  clearTimeout(draftTimer)
+  editing = { typed: input.value }
+  render(state)
+  let reply
+  try {
+    reply = await request('edit')
+  } finally {
+    const changed = input.value !== editing.typed
+    editing = null
+    if (reply && reply.ok && (!changed || !input.value.trim() || input.value === reply.text || confirm(t('editReplace')))) {
+      historyPos = null
+      draftSent = reply.text
+      abbr.set(reply.text)
+      grow()
+      input.focus()
+    } else if (reply && reply.ok) {
+      // what was typed meanwhile stays, as the draft
+      draftSent = reply.text
+      saveDraftSoon()
+      showNote(t('inHistory'))
+    }
+    render(state)
+  }
+  if (!reply.ok) showError(reply)
+}
+
 async function run() {
-  if (!state || state.busy || state.waiting || sending) return
+  if (!state || state.busy || state.waiting || sending || editing) return
   const text = (await abbr.finish()).trim()
   if (!text) return
   // import lines go to the imports: the dialog with them; once applied, the rest stays in the input
