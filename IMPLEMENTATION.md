@@ -1289,12 +1289,27 @@ a crash, imports that cannot be loaded) stays too. The abbreviations' adapter fo
 is the app's own (the client's is GPL-3.0 and written for its editor); it tells the rewriter
 every change, and does not replace an abbreviation while a keyboard composes a word.
 
-**Edit** on the last command (`ConsoleEngine.edit`, one operation): the command is removed, as
-Undo does, and its text becomes the draft, saved before Lean sees the change (if the session
-cannot be saved, nothing changes); the page puts it into the input. Text typed while the page
-waits for the reply stays unless the player takes the command (it is in the history). With a
-proof that ends early, this is the games' step by step: Lean's "unsolved goals" shows the
-hypotheses and the goal, Edit, add a tactic, Run.
+**For learners.** A Lean newcomer from the games typed `b : B`, `x : B`, `y : B → C` and
+`let z := y x` as commands, the way the games show hypotheses, and could not tell what the
+console wants. So:
+- *Edit* on the last command (`ConsoleEngine.edit`, one operation): the command is removed, as
+  Undo does, and its text becomes the draft, saved before Lean sees the change (if the session
+  cannot be saved, nothing changes); the page puts it into the input. Text typed while the
+  page waits for the reply stays unless the player takes the command (it is in the history).
+  With a proof that ends early, this is the games' step by step: Lean's "unsolved goals" shows
+  the hypotheses and the goal, Edit, add a tactic, Run.
+- *Examples*, in the log of a session without commands and in the menu: `#eval`, `#check`, a
+  `def` and its use, a proof with tactics run as one block, the same proof ended early to show
+  the goal, and hypotheses with `variable` and what `#check` builds from them. A tap puts an
+  example into the input; it does not run it. The hypotheses come last: Lean adds a session's
+  variables to the context of each later `example`, so the goals Lean shows would list them
+  (with a `✝` where a proof reuses a name).
+- *Hints* under a command whose first word Lean did not take as a command ("…; expected
+  command" at it): for `x : B` (names, then `:`) `variable (x : B)`, which can be put into
+  the input (Lean takes an unknown `B` as a new type or proposition), or the statement
+  `example (x : B) : … := by …`; for a tactic, that it goes after `by`; for `let x := v`,
+  `def x := v`; else the command words. And under a command that ends with `in`, which applies
+  to the next command only (here: the markers).
 
 **Tests.** JVM (`ConsoleSessionTest`, `ConsoleEngineTest` with a fake file worker on pipes):
 the document and the messages' assignment, saving, Stop, Undo and Reset while Lean checks,
@@ -1336,6 +1351,9 @@ input, the buttons, the menu), on the arm64 rig, with the test APK:
 - **Edit** (`edit`), with the app's reply held back: text typed meanwhile stays, as the draft,
   when the player keeps it, and the note points to the history; else the command is in the
   input.
+- **Learners** (`learner`): the examples in a new session and from the menu, each tapped and
+  run, with the answer its text promises (the goal of the proof ended early); Edit continues
+  that proof to the end; the hints (and none under an ordinary error); in Russian too.
 - The menu entry, export through the document picker, the ten languages and dark mode.
 
 ## The engine with mimalloc (v0.4.4)

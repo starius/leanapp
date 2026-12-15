@@ -33,6 +33,9 @@ installed and prepared (launched once).
                                   saved session too; Edit takes the last command back
   console_test.py edit            Edit with the app's reply delayed: text typed meanwhile stays
                                   (and is the draft) unless the player takes the command
+  console_test.py learner         the examples (in a new session and from the menu): each, tapped
+                                  and run, gets the answer its text promises; Edit continues a
+                                  proof; the hints under commands that are not commands
 Each prints its observations and exits 1 on a failed expectation; screenshots go to shots/.
 """
 import json, re, sys, time
@@ -901,9 +904,105 @@ def t_edit():
         c.set_input("")
 
 
+def tap_example(c, code, menu):
+    """Taps the example [code]: from the menu's dialog, or in the card of a new session"""
+    if menu:
+        c.menu("examples")
+        time.sleep(0.3)
+    where = "#examples" if menu else ".examples-card"
+    ok = c.eval(f"""(() => {{ const b = [...document.querySelectorAll('{where} .example-code')].find(b => b.textContent === {json.dumps(code)})
+      if (!b) return false; b.click(); return true }})()""")
+    expect(ok, f"the example {code!r} is there")
+    if menu:
+        expect(not c.eval("document.getElementById('examples').open"), "the dialog closes")
+    v = c.value()
+    expect(v == code, f"tapped, the example is in the input ({v!r})")
+
+
+def last_hint(c):
+    return c.eval("(() => { const h = [...document.querySelectorAll('.entry')].pop().querySelector('.hint'); return h && h.innerText })()")
+
+
+def t_learner():
+    c = open_console(fresh=True)
+    c.ready()
+    n = c.eval("document.querySelectorAll('.examples-card .example-code').length")
+    expect(n == 10, f"a new session shows the examples ({n})")
+    top = c.eval("document.getElementById('log').scrollTop")
+    expect(top == 0, f"…from their start ({top})")
+    shot("console-learner-empty")
+    # each example, as its text says
+    want = [
+        ("#eval 2 + 2", lambda a: a == ["4"]),
+        ("#eval (List.range 10).map (· ^ 2)", lambda a: a == ["[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]"]),
+        ("#check 2 + 2 = 4", lambda a: a == ["2 + 2 = 4 : Prop"]),
+        ("#check Nat.add_comm", lambda a: len(a) == 1 and a[0].startswith("Nat.add_comm") and "n + m = m + n" in a[0]),
+        ("def double (n : Nat) : Nat := 2 * n", lambda a: a == []),
+        ("#eval double 21", lambda a: a == ["42"]),
+        ("example (P Q : Prop) (p : P) (q : Q) : P ∧ Q := by\n  constructor\n  · exact p\n  · exact q", lambda a: a == []),
+        ("example (P Q : Prop) (p : P) (q : Q) : P ∧ Q := by\n  constructor",
+         lambda a: len(a) == 1 and a[0].startswith("unsolved goals") and "⊢ P" in a[0] and "⊢ Q" in a[0] and "✝" not in a[0]),
+        ("variable (A B : Prop) (a : A) (b : B)", lambda a: a == []),
+        ("#check (⟨a, b⟩ : A ∧ B)", lambda a: a == ["⟨a, b⟩ : A ∧ B"]),
+    ]
+    for i, (code, ok) in enumerate(want):
+        tap_example(c, code, menu=i > 0)
+        c.click("run")
+        s = c.wait(lambda s: len(s["commands"]) == i + 1 and s["commands"][-1]["checked"] and not s["busy"], f"an answer to {code!r}", 120)
+        a = messages(s, i)
+        print(f"{code!r}: {a}")
+        expect(ok(a) and not s["commands"][-1]["unconfirmed"], f"the example {code.splitlines()[0]!r} answers as its text says")
+        if i == 0:
+            expect(c.eval("document.querySelectorAll('.examples-card').length") == 0, "with a command, the card is gone")
+        if code.endswith("constructor"):
+            # the goal as in the games, only the proof's own hypotheses; Edit continues the proof
+            shot("console-learner-goal")
+            expect("A B : Prop" not in a[0], "no hypotheses of other examples")
+            c.click("edit")
+            c.wait(lambda s: len(s["commands"]) == i and not s["busy"], "Edit", 60)
+            expect(c.value() == code, "Edit: the proof is in the input")
+            c.run(c.value() + "\n  · exact p\n  · exact q")
+            a = messages(c.state(), i)
+            expect(a == [], f"the proof, continued, is complete ({a})")
+    # the hints
+    c.request("reset")
+    c.wait(lambda s: not s["commands"] and not s["busy"], "reset", 60)
+    c.run("b : B")
+    h = last_hint(c)
+    print("hint:", repr(h))
+    expect(h and "variable" in h and "variable (b : B)" in h, "b : B: the hint offers variable (b : B)")
+    shot("console-learner-hint")
+    ok = c.eval("(() => { const b = [...document.querySelectorAll('.entry')].pop().querySelector('.hint .example-code'); if (!b) return false; b.click(); return true })()")
+    expect(ok and c.value() == "variable (b : B)", f"tapped, it is in the input ({c.value()!r})")
+    _, a = c.run(c.value())
+    expect(a == [], f"variable (b : B) is taken ({a})")
+    for text, needle in [("exact b", "tactic"), ("let z := b", "def z := b"), ("B → C", "command word"),
+                         ("open Nat in", "right after it")]:
+        c.run(text)
+        h = last_hint(c)
+        print(f"{text!r}: {h!r}")
+        expect(h is not None and needle in h, f"{text!r}: the hint says {needle!r}")
+    for text in ("#check zzz", "#eval 1"):
+        c.run(text)
+        expect(last_hint(c) is None, f"{text!r}: no hint")
+    # Russian: the texts are translated
+    c.eval("localStorage.setItem('i18nextLng', 'ru'); location.reload(); true")
+    time.sleep(2)
+    c = Console()
+    c.request("reset")
+    c.wait(lambda s: not s["commands"] and not s["busy"], "reset", 60)
+    time.sleep(0.5)
+    shot("console-learner-ru-empty")
+    c.run("x : B")
+    h = last_hint(c)
+    expect(h and "variable (x : B)" in h and "гипотез" in h, f"ru hint ({h!r})")
+    shot("console-learner-ru-hint")
+    c.eval("localStorage.setItem('i18nextLng', 'en'); true")
+
+
 if __name__ == "__main__":
     {"menu": t_menu, "core": t_core, "input": t_input, "stop": t_stop, "kill": t_kill,
      "imports": t_imports, "export": t_export, "both": t_both, "looks": t_looks,
-     "separate": t_separate, "edit": t_edit}[sys.argv[1]](*sys.argv[2:])
+     "separate": t_separate, "learner": t_learner, "edit": t_edit}[sys.argv[1]](*sys.argv[2:])
     print("FAILED:" if failed else "all expectations met", failed if failed else "")
     sys.exit(1 if failed else 0)

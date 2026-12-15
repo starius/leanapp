@@ -50,6 +50,10 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
   sums), or other modules of the games' libraries. The app has the parts of Mathlib that its
   games use, not all of Mathlib, so neither `import Mathlib` nor `import Mathlib.Tactic` works.
   The first import unpacks the libraries no game opened so far has (up to 1.3 GB).
+- Examples for learners, shown in a new session and in the menu: computing, asking what
+  something is, definitions, proofs with tactics, with the goal shown as in the games, and
+  hypotheses as in the games (`variable`). Tap one to put it into the input. A command that is
+  not a command, such as `x : B` or a tactic on its own, gets a hint on what to write instead.
 - Edit (the last command goes back into the input, to change it and run it again), Undo (the
   last command), Reset (all of them), Stop (a command that takes too long; it goes back into
   the input), history, Lean's Unicode abbreviations (`\to` becomes `→`), and export as a

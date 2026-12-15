@@ -70,6 +70,7 @@ const MENU = [
   ['reset', () => {
     if (confirm(t('resetConfirm'))) request('reset').then(showError)
   }],
+  ['examples', () => openExamples()],
   ['imports', () => openImports()],
   ['export', () => send({ type: 'export', name: 'Console.lean' })],
   ['start', () => request('start').then(showError)],
@@ -194,6 +195,7 @@ function entry(cls, source, messages, opts = {}) {
   }
   if (opts.label) e.append(el('p', 'label', opts.label))
   if (messages && messages.length) e.append(answer(messages, opts.multiline))
+  if (opts.hint) e.append(opts.hint)
   // Lean did not show that it read this command as one of its own: no "Checked"
   if (opts.unconfirmed) e.append(el('p', 'unconfirmed', [t('unconfirmed'), opts.last && t('unconfirmedLast')].filter(Boolean).join(' ')))
   else if (messages && !messages.length && opts.checked) e.append(el('p', 'ok', '✓ ' + t('noMessages')))
@@ -222,15 +224,21 @@ function render(before) {
         last: i === s.commands.length - 1,
         // the last command can be taken back into the input, to change it and run it again
         edit: i === s.commands.length - 1 && !s.busy && !sending && !editing,
+        hint: c.checked && !running ? hintFor(c) : null,
         running,
         label: saved ? t('saved') : undefined,
       }))
   })
+  // a new session: what to type
+  if (!s.commands.length) log.append(examplesCard())
   const grew = !before || s.commands.length !== before.commands.length
   const headerError = !!s.error && s.error.kind === 'header'
   // Lean's message about the imports is at the top
   if (headerError && !(before && before.error && before.error.kind === 'header')) log.scrollTop = 0
-  else if (atBottom || grew) log.scrollTop = log.scrollHeight
+  // the examples of a new session are read from their start
+  else if (!s.commands.length) {
+    if (grew) log.scrollTop = 0
+  } else if (atBottom || grew) log.scrollTop = log.scrollHeight
   $('header-chip').textContent = shortHeader(s.header)
   // with imports Lean cannot load, Continue would fail again: the status offers Imports
   $('continue-bar').hidden = !s.waiting || headerError
@@ -534,6 +542,129 @@ $('log').addEventListener('click', event => {
   pre.classList.add('copied')
   setTimeout(() => pre.classList.remove('copied'), 400)
 })
+
+// ---- examples and hints ----
+
+/** The examples: [title, text, commands] (one command may have several lines) */
+const EXAMPLES = [
+  ['exCompute', 'exComputeText', ['#eval 2 + 2', '#eval (List.range 10).map (· ^ 2)']],
+  ['exCheck', 'exCheckText', ['#check 2 + 2 = 4', '#check Nat.add_comm']],
+  ['exDefine', 'exDefineText', ['def double (n : Nat) : Nat := 2 * n', '#eval double 21']],
+  ['exProve', 'exProveText', ['example (P Q : Prop) (p : P) (q : Q) : P ∧ Q := by\n  constructor\n  · exact p\n  · exact q']],
+  ['exGoal', 'exGoalText', ['example (P Q : Prop) (p : P) (q : Q) : P ∧ Q := by\n  constructor']],
+  ['exHyp', 'exHypText', ['variable (A B : Prop) (a : A) (b : B)', '#check (⟨a, b⟩ : A ∧ B)']],
+]
+const TIPS = ['exTip1', 'exTip2', 'exTip3']
+
+/** Puts [text] into the input, asking first if the input has other text */
+function putInInput(text) {
+  const typed = input.value.trim()
+  if (typed && typed !== text && !confirm(t('replaceInput'))) return false
+  historyPos = null
+  abbr.set(text)
+  grow()
+  input.focus()
+  return true
+}
+
+/** A command to tap: it goes into the input (not run) */
+function codeButton(text, then) {
+  const b = el('button', 'example-code', text)
+  b.type = 'button'
+  b.addEventListener('click', () => {
+    if (putInInput(text) && then) then()
+  })
+  return b
+}
+
+function examplesContent(then) {
+  const box = el('div', 'examples')
+  box.append(el('p', 'intro', t('examplesIntro')))
+  for (const [title, text, codes] of EXAMPLES) {
+    box.append(el('h3', null, t(title)), el('p', null, t(text)))
+    for (const c of codes) box.append(codeButton(c, then))
+  }
+  box.append(el('h3', null, t('exTips')))
+  const ul = el('ul')
+  for (const k of TIPS) ul.append(el('li', null, t(k)))
+  box.append(ul)
+  return box
+}
+
+/** In the log of a session without commands */
+function examplesCard() {
+  const card = el('section', 'entry examples-card')
+  card.append(el('h2', null, t('examples')), examplesContent())
+  return card
+}
+
+function openExamples() {
+  const dialog = $('examples')
+  const close = () => dialog.close()
+  const head = el('div', 'dialog-head')
+  const x = el('button', 'icon', '✕')
+  x.type = 'button'
+  x.setAttribute('aria-label', t('close'))
+  x.addEventListener('click', close)
+  head.append(el('h2', null, t('examples')), x)
+  dialog.replaceChildren(head, examplesContent(close))
+  dialog.showModal()
+}
+
+// Lean's tactics, as a command's first word: the command is a step of a proof
+const TACTICS = new Set(`exact intro intros apply rw rewrite rwa simp simp_all simpa constructor cases rcases obtain
+  induction rfl use refine left right exfalso contradiction assumption trivial omega decide ring ring_nf linarith
+  nlinarith norm_num positivity field_simp specialize unfold by_contra by_cases push_neg exists existsi show have
+  suffices change symm subst split contrapose tauto aesop nth_rewrite nth_rw exact? apply? gcongr interval_cases
+  ext funext congr calc repeat all_goals any_goals try skip`.split(/\s+/))
+const NAME = String.raw`[\p{L}_][\p{L}\p{N}_'!?₀-₉]*`
+const HYPOTHESIS = new RegExp(String.raw`^(${NAME}(?:\s+${NAME})*)\s*:(?!=)\s*(\S.*)$`, 'u')
+
+/**
+ * A hint under a command whose first word Lean did not take as a command (its "…; expected
+ * command" at the first character), or that ends with `in`: an element, or null
+ */
+function hintFor(c) {
+  const text = c.text
+  const lines = text.split('\n')
+  const first = lines[0]
+  const at = first.length - first.trimStart().length
+  const notCommand = (c.answer || []).some(m => m.severity === 1 && m.line === 0 && m.character === at && /; expected command$/.test(m.text))
+  const box = el('div', 'hint')
+  const say = (key, params) => box.append(el('p', null, t(key, params)))
+  const examplesLink = () => {
+    const b = el('button', 'inline', t('examples'))
+    b.type = 'button'
+    b.addEventListener('click', () => openExamples())
+    box.append(b)
+  }
+  const suggest = code => box.append(el('p', 'put', t('putInInput')), codeButton(code))
+  if (notCommand) {
+    const word = first.trim().split(/\s+/)[0]
+    const hyp = lines.length === 1 && first.trim().match(HYPOTHESIS)
+    const letDef = text.trim().match(/^let\s+([\s\S]+?)\s*:=\s*([\s\S]+)$/)
+    if (hyp && !TACTICS.has(hyp[1].split(/\s+/)[0]) && !/(^|\s)in$/.test(hyp[2])) {
+      const h = `${hyp[1]} : ${hyp[2]}`
+      say('hintHypothesis', { hyp: h })
+      suggest(`variable (${h})`)
+    } else if (TACTICS.has(word)) {
+      say('hintTactic', { word })
+      examplesLink()
+    } else if (letDef) {
+      say('hintLet')
+      suggest(`def ${letDef[1]} := ${letDef[2]}`)
+    } else {
+      say('hintCommand')
+      examplesLink()
+    }
+    return box
+  }
+  if (/(^|\s)in$/.test(lines[lines.length - 1].trim())) {
+    say('hintIn')
+    return box
+  }
+  return null
+}
 
 // ---- imports ----
 
