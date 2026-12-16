@@ -1,0 +1,48 @@
+diff --git a/Game/Doc/doc.lean b/Game/Doc/doc.lean
+index f87468b..6b6fb62 100644
+--- a/Game/Doc/doc.lean
++++ b/Game/Doc/doc.lean
+@@ -260,6 +260,15 @@ If we know `P,Q`  then we can conclude that `P,Q` have the same truth value, i.e
+ -/
+ TheoremDoc iff_of_true as "iff_of_true" in "Logic"
+ 
++/--
++`iff_iff_and_or_not_and_not : (a ↔ b) ↔ a ∧ b ∨ ¬a ∧ ¬b`
++
++Two propositions have the same truth value when both are true or both are false.
++
++`iff_iff_and_or_not_and_not.symm` goes the other way: it replaces `a ∧ b ∨ ¬a ∧ ¬b` by `a ↔ b`.
++-/
++TheoremDoc iff_iff_and_or_not_and_not as "iff_iff_and_or_not_and_not" in "Logic"
++
+ /--
+ 
+ -/
+diff --git a/Game/Levels/DSL_Knights_Knaves/L10_allofus2.lean b/Game/Levels/DSL_Knights_Knaves/L10_allofus2.lean
+index f4dc03f..2c43d20 100644
+--- a/Game/Levels/DSL_Knights_Knaves/L10_allofus2.lean
++++ b/Game/Levels/DSL_Knights_Knaves/L10_allofus2.lean
+@@ -62,3 +62,4 @@ Conclusion
+ "
+ "
+ 
++NewTheorem not_false
+diff --git a/Game/Levels/DSL_Knights_Knaves/L11_allofus.lean b/Game/Levels/DSL_Knights_Knaves/L11_allofus.lean
+index 1441721..a712e35 100644
+--- a/Game/Levels/DSL_Knights_Knaves/L11_allofus.lean
++++ b/Game/Levels/DSL_Knights_Knaves/L11_allofus.lean
+@@ -103,4 +103,3 @@ Get `¬A.isKnight`
+ Conclusion
+ "
+ "
+-NewTheorem not_false
+diff --git a/Game/Levels/KnightsAndKnaves2/L03_iff_iff.lean b/Game/Levels/KnightsAndKnaves2/L03_iff_iff.lean
+index 5ff0cc6..2c221fb 100644
+--- a/Game/Levels/KnightsAndKnaves2/L03_iff_iff.lean
++++ b/Game/Levels/KnightsAndKnaves2/L03_iff_iff.lean
+@@ -81,3 +81,5 @@ Now that you know `Robert`, conclude `Ira`
+ Conclusion
+ "
+ "
++
++NewTheorem iff_iff_and_or_not_and_not

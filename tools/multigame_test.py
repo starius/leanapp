@@ -48,6 +48,8 @@
   multigame_test.py inventory-names  clear data; Robo's two "subset_iff" by their full names
   multigame_test.py inventory-insert  clear data; the inventory's arrow inserts the shortest name
                                  the level resolves (Logic or_inl, Robo's two subset_iff)
+  multigame_test.py inventory-docs  clear data; a theorem a level's text names is in its
+                                 inventory, with its doc (KnK 2/3; en, ru), and completes it
   multigame_test.py truth-tables clear data; Knights and Knaves' truth table (en, ru), lines, scrolls
   multigame_test.py logic-solutions  clear data; a Logic conclusion's solution, pasted, works
   multigame_test.py logic-translations  clear data; Logic in Russian: the poem, Mafia (ru, uk)
@@ -1053,6 +1055,36 @@ def t_inventory_insert():
         dt = api(DevTools(S))
 
 
+def t_inventory_docs():
+    """Knights and Knaves 2, level 3 (clear data; en, ru): the text tells the player to rewrite with
+    iff_iff_and_or_not_and_not, so the inventory offers it with its doc, in the player's language
+    (content/patches/KnightsAndKnaves-Lean4Game/inventory.patch); written without `.symm`, which
+    the game server checks, it completes the level."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, KNK)
+    poll_phases(dt, iid)
+    name = "iff_iff_and_or_not_and_not"
+    for lang, tabs, doc in [("en", ["Open Inventory", "Theorems", "Logic"], "both are true or both are false"),
+                            ("ru", ["Открыть: Инвентарь", "Теоремы"], "когда оба истинны или оба ложны")]:
+        path = f"/g/{KNK}/knightsandknaves2/3"
+        dt.eval(f"localStorage.setItem('i18nextLng','{lang}'); location.href='{path}'; true")
+        time.sleep(8)
+        dt = api(DevTools(S))
+        wait_ready(dt, path)
+        for label in tabs:
+            print("click", label, dt.eval(CLICK_NTH + f"({json.dumps(label)}, -1)"))
+            time.sleep(2)
+        print("click", name, dt.eval(CLICK_NTH + f"({json.dumps(name)}, -1)"))
+        time.sleep(3)
+        shot(f"82-knk-inventory-{lang}")
+        text = dt.eval("document.body.innerText") or ""
+        expect(doc in text, f"KnK 2/3 ({lang}): the inventory has {name} with its doc")
+    dt, text = solve(dt, f"/g/{KNK}/knightsandknaves2/3",
+                     ["rw [← iff_iff_and_or_not_and_not] at stR", "exact ⟨stR.mpr stI, stI.mpr (stR.mpr stI)⟩"])
+    shot("82-knk-solved")
+    expect("Level completed" in text, "KnK 2/3: a proof with iff_iff_and_or_not_and_not completes the level")
+
+
 def solve(dt, path, steps, lang="en"):
     dt.eval(f"localStorage.setItem('i18nextLng','{lang}'); location.href='{path}'; true")
     time.sleep(8)
@@ -2010,6 +2042,7 @@ if __name__ == "__main__":
      "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map, "catalog": t_catalog,
      "goal-tabs": t_goal_tabs, "errors": t_errors, "lost-retry": t_lost_retry,
      "inventory-names": t_inventory_names, "inventory-insert": t_inventory_insert,
+     "inventory-docs": t_inventory_docs,
      "truth-tables": t_truth_tables, "logic-solutions": t_logic_solutions,
      "logic-translations": t_logic_translations, "copy": t_copy, "sideways": t_sideways,
      "lost-instance": t_lost_instance, "crash-loop": t_crash_loop, "worker-crash": t_worker_crash,
