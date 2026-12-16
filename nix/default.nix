@@ -97,6 +97,7 @@ in
   inherit ndk aapt2 androidSdk mathlibCache engine client console contentMerged content docs credits apk;
   default = apk;
   sign = callPackage ./sign.nix { inherit androidSdk apk; };
+  verify = callPackage ./verify.nix { inherit androidSdk apk; };
   lean = lake.lean;
   toolchain-test = callPackage ./toolchain-test.nix {
     inherit ndk aapt2;

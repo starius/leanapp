@@ -1989,6 +1989,39 @@ refuses the write), and "Export & Delete everything" (cancelled, saved, another 
 the file is written, the progress changed meanwhile, local storage refusing the record or the
 deletion). At the end it puts the device's progress back as it was.
 
+## Checking a published APK (v0.6.1)
+
+The unsigned APK is reproducible ("Building with Nix"), but a signature cannot be: only the key's
+owner can make it. F-Droid's answer for apps signed by their developers is to copy the published
+APK's signature onto one's own unsigned build and check that the result verifies (apksigcopier);
+then the published APK is exactly the build plus the signature. `nix run .#verify -- APK` does
+that (BUILDING.md, "Checking a published APK"), and prints the signing certificate's SHA-256 to
+compare with the one in README.md: that the APK is the build and that it is the developer's are
+two separate checks. An APK whose signature does not verify is refused before any comparison
+(a file outside what the signature covers would otherwise pass the comparison of contents), and
+so is an archive that names a file twice, which a reader could take either copy of
+(`tools/compare_apk_contents_test.py`).
+
+v0.6.0 does not pass it. `apksigner sign` (build-tools 35) added a v1 (JAR) signature
+(`META-INF/LEANOFFL.SF`, `.RSA`, `MANIFEST.MF`) and redid the archive's alignment: every entry
+after `classes.dex` moved by 4 bytes. Neither apksigcopier nor its documented remedy for
+build-tools 35 (padding the unsigned APK like apksigner, `zipalign.py --pad-like-apksigner`, page
+sizes 4, 16 and 64) reproduces that layout. Its contents do match: all 524 files of the build,
+byte for byte, plus the three v1 files (`nix/compare-apk-contents.py`; `verify` reports this as
+CONTENTS MATCH).
+
+Since v0.6.1 `nix run .#sign` signs with `--v1-signing-enabled false --v4-signing-enabled false
+--alignment-preserved` (the app needs Android 10, which checks v2 and later signatures; the key is
+the same, so it installs over earlier versions), and checks the result with `apksigcopier compare`.
+With a throwaway key on the v0.6.0 build: the signed APK is the unsigned one plus a 4,680-byte v3
+signing block, `apksigcopier compare` passes, and `apksigcopier copy` makes the signed APK byte
+for byte from the unsigned one.
+
+On a fresh x86_64 machine (Debian 12, 26 cores, 104 GB, an empty Nix store, Nix 2.36.1 from the
+official installer with flakes enabled) the final tree of v0.6.1's changes built with
+`nix build .` in 1 h 20 min, to the same store path as on the machine that signed it, and
+`nix run .#verify` on the signed APK said MATCH with the release certificate.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).

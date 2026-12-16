@@ -116,7 +116,15 @@ APK with your own key:
 
     nix run .#sign -- lean-offline.apk --ks my-release.jks --ks-key-alias release
 
-[BUILDING.md](BUILDING.md) explains the build, and how to build without Nix.
+To check that a published APK is this build (it then differs only by its signature):
+
+    nix run .#verify -- lean-offline-VERSION.apk
+
+The published APKs are signed with the certificate whose SHA-256 is
+`99ae6eb4ce37628d8eb8cf07ef1962bba41b5deb36da082d2a1297ede2ab2b31` (`CN=Lean Offline`).
+
+[BUILDING.md](BUILDING.md) explains the build, how to check a published APK, and how to build
+without Nix.
 
 ## Tests
 

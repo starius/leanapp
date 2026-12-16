@@ -26,8 +26,29 @@ outside the Nix store:
     nix run .#sign -- lean-offline-VERSION.apk --ks my-release.jks --ks-key-alias release
 
 The options after the file name are `apksigner sign`'s; without `--ks-pass` it asks for the
-password. It checks the APK's alignment, signs a copy and verifies it. To install the result
-in place of the published app, uninstall that app first ([LICENSES.md](LICENSES.md)).
+password. It checks the APK's alignment, signs a copy and verifies it. The signed APK is the
+unsigned one plus an APK Signature Scheme v3 block and nothing else: no v1 (JAR) signature, the
+archive's alignment kept (`--alignment-preserved`), no v4 signature file; it checks that with
+apksigcopier. To install the result in place of the published app, uninstall that app first
+([LICENSES.md](LICENSES.md)).
+
+### Checking a published APK
+
+The build is reproducible: the same source gives the same unsigned APK, byte for byte, on any
+x86_64 or aarch64 Linux machine. A signature cannot be reproduced without the key, so a
+published APK is checked the way F-Droid checks reproducible builds signed by their developers:
+copy its signature onto your own build and see whether the result verifies. In a checkout of
+the release's tag (or the release's source archive):
+
+    nix run .#verify -- lean-offline-VERSION.apk
+
+builds the unsigned APK (if it is not built yet), prints both SHA-256s and the APK's signing
+certificate, and says MATCH (exit status 0) if the published APK is exactly this build plus its
+signature. That it is the developer's APK is a separate check: the certificate's SHA-256 must be
+the one in [README.md](README.md#building). APKs signed before v0.6.1 have a v1 signature and a
+layout that the signing tool changed; for them it compares the files inside instead (CONTENTS
+MATCH, exit status 3). An APK whose signature does not verify, or that differs, gets exit
+status 1.
 
 Building accepts the license of the Android SDK (the flake sets
 `android_sdk.accept_license`).

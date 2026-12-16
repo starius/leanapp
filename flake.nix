@@ -20,6 +20,10 @@
           type = "app";
           program = "${(import ./nix { inherit pkgs; }).sign}/bin/lean-offline-sign";
         };
+        verify = {
+          type = "app";
+          program = "${(import ./nix { inherit pkgs; }).verify}/bin/lean-offline-verify";
+        };
       });
       checks = forAll (pkgs: { inherit (import ./nix { inherit pkgs; }) toolchain-test; });
     };
