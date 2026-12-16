@@ -1,0 +1,14 @@
+diff --git a/Game/Levels/InnerProductWorld/Level06.lean b/Game/Levels/InnerProductWorld/Level06.lean
+index 4b19c7d..880b7b9 100644
+--- a/Game/Levels/InnerProductWorld/Level06.lean
++++ b/Game/Levels/InnerProductWorld/Level06.lean
+@@ -71,7 +71,8 @@ Statement ortho_decom (u v : V) (h : v ≠ 0) : orthogonal (u - (⟪u,v⟫ / (
+   suffices h_nonzero : ⟪v, v⟫ ≠ 0
+   Hint (hidden := true) "Try `field_simp [h_nonzero]`"
+   · field_simp [h_nonzero]
+-    grind -- TODO
++    Hint (hidden := true) "Try `simp`"
++    simp
+   Hint "Now prove that ⟪v,v⟫ ≠ 0 when v ≠ 0"
+   Hint (hidden := true) "Try `intro contr`"
+   intro contr

@@ -2126,6 +2126,14 @@ a text, the theorem a level proves, the goal of a later level) and listed with t
 `tools/inventory_exceptions.json`; the audit fails on a finding that is not listed, and on a
 listed one that no longer occurs.
 
+The levels whose reference solution does not complete upstream (`tools/level_fixtures.json`)
+were read for the same problem in their hints. Linear Algebra's Inner Product World 6 had it:
+its hints lead step by step to the last one, `grind` (marked TODO upstream), which the level
+does not allow, and no hint was given for it. `last-step-hint.patch` ends the proof with
+`simp`, as the fixture does, with a hint "Try `simp`" (a translation key every catalog has). In
+the other levels the hints point to a step that works (Knights and Knaves' DSL 4 says to type
+`∨`, Set Theory 9 suggests `knight_or_knave`), or there are none for the step.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).
