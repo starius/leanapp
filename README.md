@@ -8,7 +8,7 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.6.0. The app has the games and a Lean console. Offline books and importing Lean
+Version 0.6.1. The app has the games and a Lean console. Offline books and importing Lean
 projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
