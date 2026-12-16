@@ -48,7 +48,7 @@
   multigame_test.py inventory-names  clear data; Robo's two "subset_iff" by their full names
   multigame_test.py truth-tables clear data; Knights and Knaves' truth table (en, ru), lines, scrolls
   multigame_test.py logic-solutions  clear data; a Logic conclusion's solution, pasted, works
-  multigame_test.py logic-translations  clear data; Logic in Russian: the poem
+  multigame_test.py logic-translations  clear data; Logic in Russian: the poem, Mafia (ru, uk)
   multigame_test.py copy         clear data; tapping monospaced text copies it
   multigame_test.py sideways     a sideways drag does not pull the proof off the screen
   multigame_test.py lost-instance  Lean killed, then stopped as when idle: a command still gets its
@@ -1071,14 +1071,19 @@ def t_logic_solutions():
 
 
 def t_logic_translations():
-    """The Logic game in Russian (clear data): OrIntro 5 is a poem."""
+    """The Logic game in Russian (clear data): OrIntro 5 is a poem, IffIntro 5 and 6 play
+    Mafia; in Ukrainian too; no Resistance or spies left."""
     dt = api(launch(clear=True))
     st, iid = start(dt, LOGIC)
     poll_phases(dt, iid)
-    for lang, path, want in [("ru", "orintro/5", ["Все ликуют там и тут", "Так иль этак — повезёт!"])]:
+    for lang, path, want in [("ru", "orintro/5", ["Все ликуют там и тут", "Так иль этак — повезёт!"]),
+                             ("ru", "iffintro/5", ["Мафию", "Кто мирный, а кто мафиози?", "Петя — за мафию"]),
+                             ("ru", "iffintro/6", ["«Мафию»", "играют за мирных"]),
+                             ("uk", "iffintro/5", ["Мафію", "Хто мирний, а хто мафіозі?"])]:
         dt, text = page_text(dt, f"/g/{LOGIC}/{path}", lang)
         shot(f"84-logic-{lang}-{path.replace('/', '-')}")
-        expect(all(w in text for w in want), f"Logic {path} ({lang}): {want}")
+        bad = [w for w in ("Сопротивлен", "шпион", "Опір", "Опор", "шпигун") if w in text]
+        expect(all(w in text for w in want) and not bad, f"Logic {path} ({lang}): {want}, none of {bad}")
 
 
 def t_copy():

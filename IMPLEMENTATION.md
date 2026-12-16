@@ -2055,10 +2055,12 @@ the others comments, and puts `exact` before terms. Now every block completes it
 does every commented alternative on its own; the one block left is NotIntro 2's list of types,
 which is not a proof. Only code changes, so again no translation key does.
 
-**Russian.** The Russian OrIntro 5 of the Logic game (the cake, the refund) is a poem.
-`tools/i18n_tool.py check` no longer counts a single backslash ending a line (a hard line break)
-as a backslash copied from the template, so a translation may break lines where the English does
-not.
+**Russian and Ukrainian.** IffIntro 5 and 6 of the Logic game are rounds of the board game *The
+Resistance*; the catalogs now play *Mafia* («Мафия», «Мафія»), the party game with two hidden
+teams that players there know (who plays for the civilians, who for the mafia). The Russian
+OrIntro 5 (the cake, the refund) is a poem. `tools/i18n_tool.py check` no longer counts a
+single backslash ending a line (a hard line break) as a backslash copied from the template, so a
+translation may break lines where the English does not.
 
 ## Milestones
 
