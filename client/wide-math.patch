@@ -1,0 +1,13 @@
+diff --git a/client/src/components/Markdown.tsx b/client/src/components/Markdown.tsx
+index c2f55bfe..76f3bd63 100644
+--- a/client/src/components/Markdown.tsx
++++ b/client/src/components/Markdown.tsx
+@@ -28,6 +28,8 @@ export function Markdown({
+         '[&_pre]:overflow-auto [&_pre]:rounded-sm [&_pre]:bg-slate-200 [&_pre]:py-2.5',
+         '[&_pre]:pl-1 [&_pre]:leading-normal [&_pre]:text-slate-800',
+         'dark:[&_pre]:bg-slate-800 dark:[&_pre]:text-slate-200 [&_pre_code]:p-0',
++        // display math wider than the text (a truth table on a phone) scrolls sideways too
++        '[&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden',
+         // headings, only moderately larger than the text (overrides the global `h1`)
+         '[&_h1]:mt-4 [&_h1]:mb-2 [&_h1]:text-[1.4em] [&_h1]:leading-tight',
+         '[&_h2]:mt-3 [&_h2]:mb-2 [&_h2]:text-[1.25em] [&_h2]:leading-tight',

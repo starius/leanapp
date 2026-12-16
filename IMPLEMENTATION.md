@@ -2033,7 +2033,9 @@ client's versions (690 blocks) found such problems only there (19 blocks).
 `content/patches/KnightsAndKnaves-Lean4Game/truth-tables.patch` rewrites all 30 tables of the game
 to display math (`$$` lines) with single row breaks. A translation key holds math as one
 placeholder (`§n`, filled from the game's text), so the keys do not change and every language
-shows the fixed tables.
+shows the fixed tables. On a phone a table of five columns is wider than the text; display math
+was cut off at the right, and `client/wide-math.patch` makes it scroll sideways, as code blocks
+do.
 
 ## Milestones
 

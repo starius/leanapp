@@ -46,7 +46,7 @@
   multigame_test.py lost-retry   clear data; a lost error simulated (test hook): the app reports
                                  that Lean stopped; correcting the command in the game works
   multigame_test.py inventory-names  clear data; Robo's two "subset_iff" by their full names
-  multigame_test.py truth-tables clear data; Knights and Knaves' truth table (en, ru)
+  multigame_test.py truth-tables clear data; Knights and Knaves' truth table (en, ru), scrolls
   multigame_test.py copy         clear data; tapping monospaced text copies it
   multigame_test.py sideways     a sideways drag does not pull the proof off the screen
   multigame_test.py lost-instance  Lean killed, then stopped as when idle: a command still gets its
@@ -998,7 +998,8 @@ def solve(dt, path, steps, lang="en"):
 
 def t_truth_tables():
     """Knights and Knaves Logic 8, solved (clear data; en, ru): its truth table is display math
-    with five columns of five rows, no KaTeX error (content/patches/KnightsAndKnaves-Lean4Game)."""
+    with five columns of five rows, no KaTeX error (content/patches/KnightsAndKnaves-Lean4Game);
+    wider than a phone's screen, it scrolls sideways (client/wide-math.patch)."""
     dt = api(launch(clear=True))
     st, iid = start(dt, KNK)
     poll_phases(dt, iid)
@@ -1007,7 +1008,9 @@ def t_truth_tables():
       // KaTeX ends each column with an empty strut
       const cells = [...d.querySelectorAll('.col-align-c')]
         .map(c => [...c.querySelectorAll('.vlist > span')].filter(s => s.textContent.trim()).length)
-      return {errors: document.querySelectorAll('.katex-error').length, columns: cells.length, rows: cells} })()"""
+      d.scrollLeft = 1000
+      return {errors: document.querySelectorAll('.katex-error').length, columns: cells.length, rows: cells,
+              wide: d.scrollWidth > d.clientWidth, scrolled: d.scrollLeft > 0} })()"""
     for lang in ("en", "ru"):
         dt, text = solve(dt, f"/g/{KNK}/logic/8", ["exact PsameQ.mp hP"], lang)
         time.sleep(3)
@@ -1016,6 +1019,9 @@ def t_truth_tables():
         shot(f"81-knk-table-{lang}")
         expect(t is not None and t["errors"] == 0 and t["columns"] == 5 and all(r == 5 for r in t["rows"]),
                f"KnK Logic 8 ({lang}): the truth table has 5 columns of 5 rows, no error")
+        expect(t is not None and (not t["wide"] or t["scrolled"]),
+               f"KnK Logic 8 ({lang}): a table wider than the screen scrolls sideways")
+        shot(f"81-knk-table-{lang}-scrolled")
 
 
 def t_copy():
