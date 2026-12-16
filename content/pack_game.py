@@ -29,7 +29,10 @@ SLIM = Path(__file__).resolve().parent / "slim_oleans.lean"
 
 
 def run(cmd, cwd, **kw):
-    return subprocess.run(cmd, cwd=cwd, check=True, text=True, capture_output=True, **kw)
+    r = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, **kw)
+    if r.returncode != 0:
+        sys.exit(f"{' '.join(map(str, cmd))} failed ({r.returncode}):\n{r.stdout}{r.stderr}")
+    return r
 
 
 def main():
