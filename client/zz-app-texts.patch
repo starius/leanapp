@@ -454,7 +454,7 @@ index 0000000..be82685
 +                </a>
 +                {g.authors.length > 0 && <> · {t('credits.by', { authors: g.authors.join(', ') })}</>}
 +                {' · '}
-+                {g.license}
++                {t('credits.license', { license: g.license })}
 +                {translationLines(g, t).map(line => (
 +                  <div key={line} className="text-sm">
 +                    {line}
@@ -497,7 +497,7 @@ index 0000000..be82685
 +            </a>
 +            {e.version && <> {e.version}</>}
 +            {e.authors && <> · {e.authors}</>}
-+            {e.license && <> · {e.license}</>}
++            {e.license && <> · {t('credits.license', { license: e.license })}</>}
 +          </li>
 +        ))}
 +      </ul>

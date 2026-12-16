@@ -244,8 +244,10 @@ else:
     check("JuliaMono: the client's stylesheet loads it", js("document.fonts.load('16px JuliaMono').then(f => f.length)") >= 1)
     first = js("(() => { const h = document.querySelector('h3'); "
                "return [h?.innerText, h?.nextElementSibling?.innerText] })()")
+    # "License: MIT": "Boris Nagaev · MIT" read as if he worked at MIT
     check("about: the app itself first, with its author and license", first[0] == "This app"
-          and all(s in (first[1] or "") for s in ["Lean Offline", "Boris Nagaev", "MIT"]), str(first))
+          and all(s in (first[1] or "") for s in ["Lean Offline", "Boris Nagaev", "License: MIT"]), str(first))
+    check("about: every license named as one", "· Apache-2.0" not in t and "License: Apache-2.0" in t, t[:300])
     # Robo's title is a key of its translations: About shows it as the tiles do
     t = wait_for("Scribble", 60)
     check("about: games by their titles", "Scribble" in t and "[Game]" not in t, t[:300])
@@ -410,6 +412,7 @@ if not BEFORE:
     t = goto("/about", "ru", "Знайка", 60)
     shot("31-ru-about")
     check("ru: About: Robo by its Russian title", "Знайка" in t and "[Game]" not in t, t[:300])
+    check("ru: About: licenses named as such", "Лицензия: MIT" in t and "· MIT" not in t, t[:300])
 
     # --- the app's Ukrainian translations: every game
     games = js("fetch('/api/games').then(r => r.json()).then(g => Object.fromEntries("
