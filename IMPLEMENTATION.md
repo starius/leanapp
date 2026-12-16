@@ -2043,6 +2043,13 @@ The tables' horizontal lines were missing in every game: rehype-katex renders wi
 `client/zz-single-katex.patch` makes rehype-katex use the client's KaTeX (an npm override), the
 version the scans above used.
 
+**Solutions in the Logic game.** The conclusions of the Logic game show solutions to copy.
+Some named the hypotheses `h₁`, `h₂`, ... where the levels (also upstream) have `h1`, `h2`, ...,
+and ImpIntro 6's tip used `P`, `Q` where the level has `C`, `D`, so they failed when pasted.
+`content/patches/lean4game-logic/hypothesis-names.patch` names them as the levels do, also in
+the texts around (IffIntro 5, ImpIntro 4 to 6, NotIntro 5, OrIntro 3's description). Only code
+changes, so again no translation key does.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).

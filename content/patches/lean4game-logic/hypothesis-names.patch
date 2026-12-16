@@ -1,0 +1,179 @@
+diff --git a/Game/Levels/IffIntro/L05.lean b/Game/Levels/IffIntro/L05.lean
+index 6563e05..09f36ce 100644
+--- a/Game/Levels/IffIntro/L05.lean
++++ b/Game/Levels/IffIntro/L05.lean
+@@ -27,7 +27,7 @@ You're playing a round of *The Resistance*. You've been diligently figuring out
+ # The `rw` tactic
+ Depending on the order you've chosen to do the tutorial worlds, you may not yet be familiar with all the symbols in the current proof state. In fact, you may not even have unlocked the tools in your inventory necessary to complete this level. Don't worry, the rewrite tactic makes this level a breeze.\\
+ \\
+-First, take a look at the proof state and notice that `h₂` and the Goal are extremely similar. In fact, if you replace every occurrence of `L` with `P`, then the two would be identical. That's where `rw` comes in.
++First, take a look at the proof state and notice that `h2` and the Goal are extremely similar. In fact, if you replace every occurrence of `L` with `P`, then the two would be identical. That's where `rw` comes in.
+ \\
+ If you have `hpq : P ↔ Q` then `rw [hpq]` will change all `P`s in the goal to `Q`s. It's the way to “substitute in”.\\
+ \\
+@@ -83,31 +83,31 @@ Oh, how nice! A fast solution to a complex problem.
+ ----
+ If you've read the inventory page for `rw`, you may have seen another solution too. You can use the backwards arrow “`←`” to change `P`s to `L`s instead of `L`s to `P`s. Also, you can change a hypothesis instead of the goal.
+ ```
+-rw [← h₁] at h₂
+-exact h₂
++rw [← h1] at h2
++exact h2
+ ```
+ 
+ Here's an example of what this looks like without the `rw` tactic — if you want to try this solution, copy & paste the following text to the editor input mode.
+ ```
+ exact ⟨
+-  λh₃ ↦ have ⟨a,c,np⟩ := h₂.mp (
++  λh₃ ↦ have ⟨a,c,np⟩ := h2.mp (
+     λh₄ ↦ h₃ (λ⟨hl₅,hr₅⟩ l ↦ h₄ ⟨
+       λa ↦ or_elim
+         (hl₅ a)
+         or_inl
+-        (imp_trans h₁.mpr ≫ or_inr)
++        (imp_trans h1.mpr ≫ or_inr)
+     ,
+       λ_ ↦ hr₅ (or_inl l)
+-    ⟩ (h₁.mp l))
++    ⟩ (h1.mp l))
+   )
+-  ⟨a, c, h₁.mp ≫ np⟩
++  ⟨a, c, h1.mp ≫ np⟩
+ ,
+   λ⟨a,c,nl⟩ _ ↦ false_elim (
+-    h₂.mpr
+-      ⟨a, c, h₁.mpr ≫ nl⟩
++    h2.mpr
++      ⟨a, c, h1.mpr ≫ nl⟩
+       λ_ _ ↦ c
+   )
+ ⟩
+ ```
+-The thing to notice here is that this long-form solution needs both `h₁.mp` and `h₁.mpr`. Keep in mind that though it’s often tempting to try to use conditionals (`→`), rewrite **requires** a biconditional (`↔`) to work.
++The thing to notice here is that this long-form solution needs both `h1.mp` and `h1.mpr`. Keep in mind that though it’s often tempting to try to use conditionals (`→`), rewrite **requires** a biconditional (`↔`) to work.
+ "
+diff --git a/Game/Levels/ImpIntro/L04.lean b/Game/Levels/ImpIntro/L04.lean
+index 3632bc1..16b5673 100755
+--- a/Game/Levels/ImpIntro/L04.lean
++++ b/Game/Levels/ImpIntro/L04.lean
+@@ -49,6 +49,6 @@ AH ha! Well done.
+ ----
+ For the math-inclined, because the expression for an implication is a function, you can also use function composition.
+ ```
+-exact h₂ ∘ h₁
++exact h2 ∘ h1
+ ```
+ "
+diff --git a/Game/Levels/ImpIntro/L05.lean b/Game/Levels/ImpIntro/L05.lean
+index 0dc25b1..4bf4fac 100755
+--- a/Game/Levels/ImpIntro/L05.lean
++++ b/Game/Levels/ImpIntro/L05.lean
+@@ -36,15 +36,15 @@ You still have your todo list as evidence that you're planning a party. Will it
+ Sometimes visuals can make a logical argument much easier to digest. Here is a diagram you've drawn depicting Riffin's notes so far.
+ $$
+ \\begin{CD}
+-  P  @>{h₁}>> Q       @>{h₂}>> R \\\\
+-  @.         @VV{h₃}V           \\\\
+-  S  @>>{h₄}> T       @>>{h₅}> U
++  P  @>{h1}>> Q       @>{h2}>> R \\\\
++  @.         @VV{h3}V           \\\\
++  S  @>>{h4}> T       @>>{h5}> U
+ \\end{CD}
+ $$
+ # Reminder
+ The Precedence definition page explains that function application is left-associative. So these 2 are the same:
+-- `h₁ h₂ h₃ h₄ h₅`
+-- `((((h₁ h₂) h₃) h₄) h₅)`
++- `h1 h2 h3 h4 h5`
++- `((((h1 h2) h3) h4) h5)`
+ "
+ 
+ /-- Riffin is bringing a unicorn snack -/
+@@ -82,23 +82,23 @@ Amazing! He is bringing a snack and you have evidence to prove it too!
+ ----
+ Here are two solutions to Riffin's puzzle. Sometimes it's helpful to see the same puzzles solved in more than one way.
+ ```
+-have q := h₁ p
+-have t := h₃ q
+-have u := h₅ t
++have q := h1 p
++have t := h3 q
++have u := h5 t
+ exact u
+ ```
+ or nest them together:
+ ```
+-exact h₅ (h₃ (h₁ p))
++exact h5 (h3 (h1 p))
+ ```
+ or use the `imp_trans` theorem from the previous world:
+ ```
+-have hpt := imp_trans h₁ h₃
+-have hpu := imp_trans hpt h₅
++have hpt := imp_trans h1 h3
++have hpu := imp_trans hpt h5
+ exact hpu p
+ ```
+ or if you've seen the infix operator for `imp_trans`:
+ ```
+-exact (h₁ ≫ h₃ ≫ h₅) p
++exact (h1 ≫ h3 ≫ h5) p
+ ```
+ "
+diff --git a/Game/Levels/ImpIntro/L06.lean b/Game/Levels/ImpIntro/L06.lean
+index 6d02306..b74e82f 100755
+--- a/Game/Levels/ImpIntro/L06.lean
++++ b/Game/Levels/ImpIntro/L06.lean
+@@ -35,11 +35,11 @@ Cool. Chips and Dip!
+ # A Tip!
+ If you're writing a function with more than one parameter, you can just list the parameters. That's a shorthand for nested function declarations.
+ ```
+-λ(p : P) ↦ λ(q : Q) ↦ h (and_intro p q)
++λ(c : C) ↦ λ(d : D) ↦ h (and_intro c d)
+ -- can be written as:
+-λ(p : P)(q : Q) ↦ h (and_intro p q)
+--- Or because the propositions of p and
+--- q are clear from the goal:
+-λp q ↦ h (and_intro p q)
++λ(c : C)(d : D) ↦ h (and_intro c d)
++-- Or because the propositions of c and
++-- d are clear from the goal:
++λc d ↦ h (and_intro c d)
+ ```
+ "
+diff --git a/Game/Levels/NotIntro/L05.lean b/Game/Levels/NotIntro/L05.lean
+index 3b6a751..5287178 100755
+--- a/Game/Levels/NotIntro/L05.lean
++++ b/Game/Levels/NotIntro/L05.lean
+@@ -26,15 +26,15 @@ Conclusion "
+ Congratulations. Did you recognise this proof? It's actually a slightly less general version of the proof you used in the \"**→ Tutotial world, level 4**\" to show that implication is transitive.
+ 
+ ---
+-Thinking of `h₂` as `Q → False`, you can actually use your imp_trans theorem here.
++Thinking of `h2` as `Q → False`, you can actually use your imp_trans theorem here.
+ ```
+-exact λp ↦ h₂ (h₁ p)
++exact λp ↦ h2 (h1 p)
+ ```
+ ```
+-exact imp_trans h₁ h₂
++exact imp_trans h1 h2
+ ```
+ For the math-inclined, because the expression for an implication is a function, you can also use function composition.
+ ```
+-exact h₂ ∘ h₁
++exact h2 ∘ h1
+ ```
+ "
+diff --git a/Game/Levels/OrIntro/L03.lean b/Game/Levels/OrIntro/L03.lean
+index 76b14a0..80c0230 100755
+--- a/Game/Levels/OrIntro/L03.lean
++++ b/Game/Levels/OrIntro/L03.lean
+@@ -35,6 +35,6 @@ have r : R := or_elim pvq pr qr
+ ```
+ "
+ 
+-/-- `or_elim h₃ ... ...` -/
++/-- `or_elim h3 ... ...` -/
+ Statement (B C I : Prop)(h1 : C → B)(h2 : I → B)(h3 : C ∨ I) : B := by
+   exact or_elim h3 h1 h2
