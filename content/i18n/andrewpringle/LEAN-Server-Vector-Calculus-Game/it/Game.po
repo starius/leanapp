@@ -1362,6 +1362,30 @@ msgstr "Una costante sommata a sinistra di una funzione scalare non ne cambia la
 "§0"
 
 #. §0: ```lean
+#. example : Continuous (fun _ : ℝ => (1 : ℝ)) := by
+#.   exact continuous_const
+#. ```
+#: Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean:44
+msgid "A constant function is continuous.\n"
+"\n"
+"### Worked usage example\n"
+"\n"
+"The constant function 1 is continuous.\n"
+"\n"
+"Examples use the namespaces and notation opened in the calculus levels.\n"
+"\n"
+"§0"
+msgstr "Una funzione costante è continua.\n"
+"\n"
+"### Esempio d'uso svolto\n"
+"\n"
+"La funzione costante 1 è continua.\n"
+"\n"
+"Gli esempi usano i namespace e le notazioni aperti nei livelli del gioco.\n"
+"\n"
+"§0"
+
+#. §0: ```lean
 #. example : ∀ (a b k : ℝ), (2 : ℝ) * ∫ (x : ℝ) in a..b, k = (2 : ℝ) * ((b - a) * k) := by
 #.   intro a b k
 #.   have established := constant_integral a b k
@@ -1464,6 +1488,36 @@ msgstr "Una funzione scalare costante ha derivata nulla.\n"
 #: Game/Levels/MultivariableLandscapes/L01_AConstrainedDomain.lean:11
 msgid "A constrained domain"
 msgstr "Un dominio vincolato"
+
+#. §0: `hf : Continuous f`
+#. §1: `hf.intervalIntegrable a b`
+#. §2: `f`
+#. §3: `a`
+#. §4: `b`
+#. §5: `intervalIntegral.integral_sub`
+#. §6: ```lean
+#. example : IntervalIntegrable (fun y : ℝ => y) volume 0 1 := by
+#.   exact continuous_id.intervalIntegrable 0 1
+#. ```
+#: Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean:70
+msgid "A continuous function is interval integrable on every interval. For §0, §1 proves that §2 is interval integrable between §3 and §4, as §5 requires.\n"
+"\n"
+"### Worked usage example\n"
+"\n"
+"Continuity of the identity gives its integrability on [0, 1].\n"
+"\n"
+"Examples use the namespaces and notation opened in the calculus levels.\n"
+"\n"
+"§6"
+msgstr "Una funzione continua è integrabile su ogni intervallo. Per §0, §1 dimostra che §2 è integrabile sull'intervallo tra §3 e §4, come richiede §5.\n"
+"\n"
+"### Esempio d'uso svolto\n"
+"\n"
+"La continuità dell'identità dà la sua integrabilità su [0, 1].\n"
+"\n"
+"Gli esempi usano i namespace e le notazioni aperti nei livelli del gioco.\n"
+"\n"
+"§6"
 
 #. §0: ```lean
 #. example : Continuous (fun p : Vec => p 2) := by
@@ -1732,6 +1786,33 @@ msgstr "La somma di un primo addendo positivo e di un secondo addendo non negati
 "Gli esempi usano i namespace e le notazioni aperti nei livelli del gioco.\n"
 "\n"
 "§0"
+
+#. §0: `mul_eq_zero.mp`
+#. §1: `a * b = 0`
+#. §2: `a = 0 ∨ b = 0`
+#. §3: ```lean
+#. example (x : ℝ) (h : (x - 1) * (x + 1) = 0) : x - 1 = 0 ∨ x + 1 = 0 := by
+#.   exact mul_eq_zero.mp h
+#. ```
+#: Game/Levels/OptimizationArena/L05_LagrangeEquations.lean:29
+msgid "A product is zero exactly when one of its factors is zero. The forward direction §0 turns a proof of §1 into a proof of §2.\n"
+"\n"
+"### Worked usage example\n"
+"\n"
+"The forward direction splits a zero product into the two factor cases.\n"
+"\n"
+"Examples use the namespaces and notation opened in the calculus levels.\n"
+"\n"
+"§3"
+msgstr "Un prodotto è zero esattamente quando uno dei suoi fattori è zero. La direzione diretta §0 trasforma una dimostrazione di §1 in una dimostrazione di §2.\n"
+"\n"
+"### Esempio d'uso svolto\n"
+"\n"
+"La direzione diretta divide un prodotto nullo nei due casi, uno per ciascun fattore.\n"
+"\n"
+"Gli esempi usano i namespace e le notazioni aperti nei livelli del gioco.\n"
+"\n"
+"§3"
 
 #. §0: ```lean
 #. example (x : ℝ) (hx : 0 ≤ x) : 0 ≤ x * 5 := by
@@ -8729,6 +8810,30 @@ msgstr "L'identità alla base della stima concreta della salita più ripida per 
 "### Esempio d'uso svolto\n"
 "\n"
 "Usiamo l'uguaglianza già stabilita per calcolare il doppio della quantità. La riscrittura sostituisce l'espressione nota all'interno di un calcolo più ampio.\n"
+"\n"
+"Gli esempi usano i namespace e le notazioni aperti nei livelli del gioco.\n"
+"\n"
+"§0"
+
+#. §0: ```lean
+#. example : Continuous (fun y : ℝ => y) := by
+#.   exact continuous_id
+#. ```
+#: Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean:57
+msgid "The identity function is continuous.\n"
+"\n"
+"### Worked usage example\n"
+"\n"
+"The function y ↦ y is continuous.\n"
+"\n"
+"Examples use the namespaces and notation opened in the calculus levels.\n"
+"\n"
+"§0"
+msgstr "La funzione identità è continua.\n"
+"\n"
+"### Esempio d'uso svolto\n"
+"\n"
+"La funzione y ↦ y è continua.\n"
 "\n"
 "Gli esempi usano i namespace e le notazioni aperti nei livelli del gioco.\n"
 "\n"

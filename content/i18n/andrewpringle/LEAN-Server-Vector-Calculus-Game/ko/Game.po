@@ -1362,6 +1362,30 @@ msgstr "스칼라 함수 앞에 상수를 더해도 도함수는 바뀌지 않�
 "§0"
 
 #. §0: ```lean
+#. example : Continuous (fun _ : ℝ => (1 : ℝ)) := by
+#.   exact continuous_const
+#. ```
+#: Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean:44
+msgid "A constant function is continuous.\n"
+"\n"
+"### Worked usage example\n"
+"\n"
+"The constant function 1 is continuous.\n"
+"\n"
+"Examples use the namespaces and notation opened in the calculus levels.\n"
+"\n"
+"§0"
+msgstr "상수 함수는 연속입니다.\n"
+"\n"
+"### 사용 예제\n"
+"\n"
+"상수 함수 1은 연속입니다.\n"
+"\n"
+"예제에서는 미적분 단계들에서 열어 둔 네임스페이스와 표기법을 사용합니다.\n"
+"\n"
+"§0"
+
+#. §0: ```lean
 #. example : ∀ (a b k : ℝ), (2 : ℝ) * ∫ (x : ℝ) in a..b, k = (2 : ℝ) * ((b - a) * k) := by
 #.   intro a b k
 #.   have established := constant_integral a b k
@@ -1464,6 +1488,36 @@ msgstr "상수인 스칼라 함수의 도함수는 0입니다.\n"
 #: Game/Levels/MultivariableLandscapes/L01_AConstrainedDomain.lean:11
 msgid "A constrained domain"
 msgstr "제약이 있는 정의역"
+
+#. §0: `hf : Continuous f`
+#. §1: `hf.intervalIntegrable a b`
+#. §2: `f`
+#. §3: `a`
+#. §4: `b`
+#. §5: `intervalIntegral.integral_sub`
+#. §6: ```lean
+#. example : IntervalIntegrable (fun y : ℝ => y) volume 0 1 := by
+#.   exact continuous_id.intervalIntegrable 0 1
+#. ```
+#: Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean:70
+msgid "A continuous function is interval integrable on every interval. For §0, §1 proves that §2 is interval integrable between §3 and §4, as §5 requires.\n"
+"\n"
+"### Worked usage example\n"
+"\n"
+"Continuity of the identity gives its integrability on [0, 1].\n"
+"\n"
+"Examples use the namespaces and notation opened in the calculus levels.\n"
+"\n"
+"§6"
+msgstr "연속 함수는 모든 구간에서 적분가능합니다. §0 가정이 있으면 §1 식은 §2 함수가 §3에서 §4까지의 구간에서 적분가능하다는 것을 증명하며, 이는 §5 정리가 요구하는 조건입니다.\n"
+"\n"
+"### 사용 예제\n"
+"\n"
+"항등 함수의 연속성으로부터 [0, 1]에서의 적분가능성을 얻습니다.\n"
+"\n"
+"예제에서는 미적분 단계들에서 열어 둔 네임스페이스와 표기법을 사용합니다.\n"
+"\n"
+"§6"
 
 #. §0: ```lean
 #. example : Continuous (fun p : Vec => p 2) := by
@@ -1732,6 +1786,33 @@ msgstr "양수인 첫째 항과 음이 아닌 둘째 항의 합은 양수입니�
 "예제에서는 미적분 단계들에서 열어 둔 네임스페이스와 표기법을 사용합니다.\n"
 "\n"
 "§0"
+
+#. §0: `mul_eq_zero.mp`
+#. §1: `a * b = 0`
+#. §2: `a = 0 ∨ b = 0`
+#. §3: ```lean
+#. example (x : ℝ) (h : (x - 1) * (x + 1) = 0) : x - 1 = 0 ∨ x + 1 = 0 := by
+#.   exact mul_eq_zero.mp h
+#. ```
+#: Game/Levels/OptimizationArena/L05_LagrangeEquations.lean:29
+msgid "A product is zero exactly when one of its factors is zero. The forward direction §0 turns a proof of §1 into a proof of §2.\n"
+"\n"
+"### Worked usage example\n"
+"\n"
+"The forward direction splits a zero product into the two factor cases.\n"
+"\n"
+"Examples use the namespaces and notation opened in the calculus levels.\n"
+"\n"
+"§3"
+msgstr "곱이 0인 것은 인수 중 하나가 0인 것과 동치입니다. 정방향 §0 식은 §1 식의 증명을 §2 식의 증명으로 바꿉니다.\n"
+"\n"
+"### 사용 예제\n"
+"\n"
+"정방향은 0인 곱을 인수마다 하나씩, 두 경우로 나눕니다.\n"
+"\n"
+"예제에서는 미적분 단계들에서 열어 둔 네임스페이스와 표기법을 사용합니다.\n"
+"\n"
+"§3"
 
 #. §0: ```lean
 #. example (x : ℝ) (hx : 0 ≤ x) : 0 ≤ x * 5 := by
@@ -8729,6 +8810,30 @@ msgstr "그래디언트 (3,4,0)에 대한 구체적인 최대 상승 상계의 �
 "### 사용 예제\n"
 "\n"
 "이미 증명한 등식을 이용해 그 양의 두 배를 계산해 봅시다. 재작성은 더 큰 계산 속에 있는 알려진 식을 바꿔 넣습니다.\n"
+"\n"
+"예제에서는 미적분 단계들에서 열어 둔 네임스페이스와 표기법을 사용합니다.\n"
+"\n"
+"§0"
+
+#. §0: ```lean
+#. example : Continuous (fun y : ℝ => y) := by
+#.   exact continuous_id
+#. ```
+#: Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean:57
+msgid "The identity function is continuous.\n"
+"\n"
+"### Worked usage example\n"
+"\n"
+"The function y ↦ y is continuous.\n"
+"\n"
+"Examples use the namespaces and notation opened in the calculus levels.\n"
+"\n"
+"§0"
+msgstr "항등 함수는 연속입니다.\n"
+"\n"
+"### 사용 예제\n"
+"\n"
+"함수 y ↦ y는 연속입니다.\n"
 "\n"
 "예제에서는 미적분 단계들에서 열어 둔 네임스페이스와 표기법을 사용합니다.\n"
 "\n"

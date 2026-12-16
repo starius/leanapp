@@ -1,0 +1,78 @@
+diff --git a/Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean b/Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean
+index 79fab8c..1569314 100644
+--- a/Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean
++++ b/Game/Levels/DoubleIntegralValley/L03_ReverseTheOrder.lean
+@@ -41,7 +41,46 @@ example (f g : ℝ → ℝ) (hf : IntervalIntegrable f volume 0 4) (hg : Interva
+   rw [intervalIntegral.integral_sub hf hg]
+ ``` -/
+ TheoremDoc intervalIntegral.integral_sub as "integral_sub" in "Calculus"
+-NewTheorem integral_id intervalIntegral.integral_sub
++/-- A constant function is continuous.
++
++### Worked usage example
++
++The constant function 1 is continuous.
++
++Examples use the namespaces and notation opened in the calculus levels.
++
++```lean
++example : Continuous (fun _ : ℝ => (1 : ℝ)) := by
++  exact continuous_const
++``` -/
++TheoremDoc continuous_const as "continuous_const" in "Calculus"
++/-- The identity function is continuous.
++
++### Worked usage example
++
++The function y ↦ y is continuous.
++
++Examples use the namespaces and notation opened in the calculus levels.
++
++```lean
++example : Continuous (fun y : ℝ => y) := by
++  exact continuous_id
++``` -/
++TheoremDoc continuous_id as "continuous_id" in "Calculus"
++/-- A continuous function is interval integrable on every interval. For `hf : Continuous f`, `hf.intervalIntegrable a b` proves that `f` is interval integrable between `a` and `b`, as `intervalIntegral.integral_sub` requires.
++
++### Worked usage example
++
++Continuity of the identity gives its integrability on [0, 1].
++
++Examples use the namespaces and notation opened in the calculus levels.
++
++```lean
++example : IntervalIntegrable (fun y : ℝ => y) volume 0 1 := by
++  exact continuous_id.intervalIntegrable 0 1
++``` -/
++TheoremDoc Continuous.intervalIntegrable as "Continuous.intervalIntegrable" in "Calculus"
++NewTheorem integral_id intervalIntegral.integral_sub continuous_const continuous_id Continuous.intervalIntegrable
+ 
+ /-- Verify reversed bounds by evaluating both integrals.
+ 
+diff --git a/Game/Levels/OptimizationArena/L05_LagrangeEquations.lean b/Game/Levels/OptimizationArena/L05_LagrangeEquations.lean
+index 4e91696..b2ac703 100644
+--- a/Game/Levels/OptimizationArena/L05_LagrangeEquations.lean
++++ b/Game/Levels/OptimizationArena/L05_LagrangeEquations.lean
+@@ -26,7 +26,20 @@ example (x y : ℝ) (h : 3*x = 3*y) : x = y := by
+   exact h
+ ``` -/
+ TheoremDoc mul_left_cancel₀ as "mul_left_cancel₀" in "Calculus"
+-NewTheorem mul_left_cancel₀
++/-- A product is zero exactly when one of its factors is zero. The forward direction `mul_eq_zero.mp` turns a proof of `a * b = 0` into a proof of `a = 0 ∨ b = 0`.
++
++### Worked usage example
++
++The forward direction splits a zero product into the two factor cases.
++
++Examples use the namespaces and notation opened in the calculus levels.
++
++```lean
++example (x : ℝ) (h : (x - 1) * (x + 1) = 0) : x - 1 = 0 ∨ x + 1 = 0 := by
++  exact mul_eq_zero.mp h
++``` -/
++TheoremDoc mul_eq_zero as "mul_eq_zero" in "Calculus"
++NewTheorem mul_left_cancel₀ mul_eq_zero
+ 
+ /-- Solve the Lagrange multiplier system and find both candidates.
+ 
