@@ -47,6 +47,7 @@
                                  that Lean stopped; correcting the command in the game works
   multigame_test.py inventory-names  clear data; Robo's two "subset_iff" by their full names
   multigame_test.py truth-tables clear data; Knights and Knaves' truth table (en, ru), lines, scrolls
+  multigame_test.py logic-solutions  clear data; a Logic conclusion's solution, pasted, works
   multigame_test.py copy         clear data; tapping monospaced text copies it
   multigame_test.py sideways     a sideways drag does not pull the proof off the screen
   multigame_test.py lost-instance  Lean killed, then stopped as when idle: a command still gets its
@@ -90,6 +91,27 @@ S = "127.0.0.1:5555"
 LIB = f"/data/data/{PKG}/files/lib"
 NNG, ROBO = "leanprover-community/nng4", "hhu-adam/robo"
 LOGIC, KNK = "trequetrum/lean4game-logic", "jadabouhawili/knightsandknaves-lean4game"
+# Logic IffIntro 5: the conclusion's long solution (content/patches/lean4game-logic)
+LOGIC_IFF5_LONG = """exact ⟨
+  λh₃ ↦ have ⟨a,c,np⟩ := h2.mp (
+    λh₄ ↦ h₃ (λ⟨hl₅,hr₅⟩ l ↦ h₄ ⟨
+      λa ↦ or_elim
+        (hl₅ a)
+        or_inl
+        (imp_trans h1.mpr ≫ or_inr)
+    ,
+      λ_ ↦ hr₅ (or_inl l)
+    ⟩ (h1.mp l))
+  )
+  ⟨a, c, h1.mp ≫ np⟩
+,
+  λ⟨a,c,nl⟩ _ ↦ false_elim (
+    h2.mpr
+      ⟨a, c, h1.mpr ≫ nl⟩
+      λ_ _ ↦ c
+  )
+⟩
+"""
 failed = []
 
 
@@ -1030,6 +1052,23 @@ def t_truth_tables():
         shot(f"81-knk-table-{lang}-scrolled")
 
 
+def t_logic_solutions():
+    """Logic IffIntro 5 (clear data): the long solution of its conclusion, typed as one step,
+    completes the level, and the conclusion shows it and the short one, both with the level's
+    h1, h2 (content/patches/lean4game-logic)."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, LOGIC)
+    poll_phases(dt, iid)
+    dt, text = solve(dt, f"/g/{LOGIC}/iffintro/5", [LOGIC_IFF5_LONG])
+    blocks = [b.strip() for b in dt.eval("[...document.querySelectorAll('pre')].map(p => p.innerText)") or []]
+    print(len(blocks), [b[:40] for b in blocks])
+    shot("82-logic-pasted")
+    expect("Level completed" in text, "Logic IffIntro 5: the conclusion's long solution, pasted, completes it")
+    expect(LOGIC_IFF5_LONG.strip() in blocks and "rw [← h1] at h2\nexact h2" in blocks
+           and not any("h₁" in b or "h₂" in b for b in blocks),
+           "Logic IffIntro 5: the conclusion shows that solution, and the other one with h1, h2")
+
+
 def t_copy():
     """Tapping monospaced text copies it (NNG Tutorial 1, clear data): the goal's expression and
     a hypothesis line are copied (the app logs each copy); a tap on a hypothesis name inserts it
@@ -1909,7 +1948,7 @@ if __name__ == "__main__":
      "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map, "catalog": t_catalog,
      "goal-tabs": t_goal_tabs, "errors": t_errors, "lost-retry": t_lost_retry,
      "inventory-names": t_inventory_names,
-     "truth-tables": t_truth_tables, "copy": t_copy, "sideways": t_sideways,
+     "truth-tables": t_truth_tables, "logic-solutions": t_logic_solutions, "copy": t_copy, "sideways": t_sideways,
      "lost-instance": t_lost_instance, "crash-loop": t_crash_loop, "worker-crash": t_worker_crash,
      "level-switch": t_level_switch, "prepare": t_prepare, "timeout": t_timeout,
      "single-doc": t_single_doc, "loading-view": t_loading_view, "fence": t_fence,

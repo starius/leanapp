@@ -2043,12 +2043,17 @@ The tables' horizontal lines were missing in every game: rehype-katex renders wi
 `client/zz-single-katex.patch` makes rehype-katex use the client's KaTeX (an npm override), the
 version the scans above used.
 
-**Solutions in the Logic game.** The conclusions of the Logic game show solutions to copy.
-Some named the hypotheses `h₁`, `h₂`, ... where the levels (also upstream) have `h1`, `h2`, ...,
-and ImpIntro 6's tip used `P`, `Q` where the level has `C`, `D`, so they failed when pasted.
-`content/patches/lean4game-logic/hypothesis-names.patch` names them as the levels do, also in
-the texts around (IffIntro 5, ImpIntro 4 to 6, NotIntro 5, OrIntro 3's description). Only code
-changes, so again no translation key does.
+**Solutions in the Logic game.** The conclusions of the Logic game show solutions to copy. Of
+their 43 code blocks, checked with `tools/check_level.py` as pasted, 19 did not complete the level:
+10 named the hypotheses `h₁`, `h₂`, ... where the levels (also upstream) have `h1`, `h2`, ...; one
+used `P`, `Q` where the level has `C`, `D`; 7 listed several alternatives in one block, so that
+pasting it fails after the first (no goals); 4 were terms without `exact`. Two patches
+(`content/patches/lean4game-logic/`): `hypothesis-names.patch` names the hypotheses as the levels
+do, also in the texts around (IffIntro 5, ImpIntro 4 to 6, NotIntro 5, OrIntro 3's
+description); `pasteable-solutions.patch` keeps the first alternative of a block as code and makes
+the others comments, and puts `exact` before terms. Now every block completes its level, and so
+does every commented alternative on its own; the one block left is NotIntro 2's list of types,
+which is not a proof. Only code changes, so again no translation key does.
 
 ## Milestones
 
