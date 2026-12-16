@@ -1,0 +1,837 @@
+diff --git a/Game/Doc/doc.lean b/Game/Doc/doc.lean
+index e4230f1..f87468b 100644
+--- a/Game/Doc/doc.lean
++++ b/Game/Doc/doc.lean
+@@ -14,17 +14,17 @@ hnP : P → False
+ ```
+ 
+ ## Truth table
+-$
++$$
+ \begin{array}{|c|c|}
+ \hline
+-P & ¬P \\\\
++P & ¬P \\
+ \hline
+-T & F \\\\
++T & F \\
+ \hline
+-F & T \\\\
++F & T \\
+ \hline
+ \end{array}
+-$
++$$
+ 
+ Notice that this definition is an implication and that the truth table with `¬P` and the truth table with `P → False` are identical.
+ 
+@@ -86,21 +86,21 @@ Logical implication `P → Q` is made up of two components:
+ `P → Q` is read as 'If P is true, then Q is true.
+ 
+ # Truth table
+-$
++$$
+ \begin{array}{|c|c|c|}
+ \hline
+-P & Q & P → Q \\\\
++P & Q & P → Q \\
+ \hline
+-T & T & T \\\\
++T & T & T \\
+ \hline
+-T & F & F \\\\
++T & F & F \\
+ \hline
+-F & T & T \\\\
++F & T & T \\
+ \hline
+-F & F & T \\\\
++F & F & T \\
+ \hline
+ \end{array}
+-$
++$$
+ 
+ A statement `P → Q` is false when `P` is true and `Q` false, it's true otherwise.
+ 
+@@ -130,19 +130,19 @@ We can conclude from this that `P ∧ Q` is true in only one case: when `P` is t
+ In truth table form, this looks like:
+ 
+ $$
+-\\begin{array}{|c|c|c|}
+-\\hline
+-x=2 & y=6 & x=2 ∧ y=6 \\\\\\\\
+-\\hline
+-T & T & T \\\\\\\\
+-\\hline
+-T & F & F \\\\\\\\
+-\\hline
+-F & T & F \\\\\\\\
+-\\hline
+-F & F & F \\\\\\\\
+-\\hline
+-\\end{array}
++\begin{array}{|c|c|c|}
++\hline
++x=2 & y=6 & x=2 ∧ y=6 \\
++\hline
++T & T & T \\
++\hline
++T & F & F \\
++\hline
++F & T & F \\
++\hline
++F & F & F \\
++\hline
++\end{array}
+ $$
+ 
+ Restart the level and use these two alternative techniques to solve it:
+@@ -155,21 +155,21 @@ DefinitionDoc logic_and as "and" in "Prop"
+ `∨`
+ 
+ # Truth Table
+-$
++$$
+ \begin{array}{|c|c|c|}
+ \hline
+-P & Q & \text{P or Q} \\\\
++P & Q & \text{P or Q} \\
+ \hline
+-T & T & T \\\\
++T & T & T \\
+ \hline
+-T & F & T \\\\
++T & F & T \\
+ \hline
+-F & T & T \\\\
++F & T & T \\
+ \hline
+-F & F & F \\\\
++F & F & F \\
+ \hline
+ \end{array}
+-$
++$$
+ 
+ From the truth table, we can see that if one of `P`,`Q` is true then `P ∨ Q` is true.
+ 
+@@ -282,38 +282,38 @@ TheoremDoc not_iff_self as "not_iff_self" in "Logic"
+ 
+ /--
+ Notice that `¬(P or Q)`,
+-$
++$$
+ \begin{array}{|c | c|c|}
+ \hline
+-P & Q & \text{¬(P or Q)} \\\\
++P & Q & \text{¬(P or Q)} \\
+ \hline
+-T & T & F \\\\
++T & T & F \\
+ \hline
+-T & F & F \\\\
++T & F & F \\
+ \hline
+-F & T & F \\\\
++F & T & F \\
+ \hline
+-F & F & T \\\\
++F & F & T \\
+ \hline
+ \end{array}
+-$
++$$
+ 
+ has the same truth table as `¬P and ¬Q`
+-$
++$$
+ \begin{array}{|c | c|c|}
+ \hline
+-P & Q & \text{¬P and ¬Q} \\\\
++P & Q & \text{¬P and ¬Q} \\
+ \hline
+-T & T & F \\\\
++T & T & F \\
+ \hline
+-T & F & F \\\\
++T & F & F \\
+ \hline
+-F & T & F \\\\
++F & T & F \\
+ \hline
+-F & F & T \\\\
++F & F & T \\
+ \hline
+ \end{array}
+-$
++$$
+ 
+ Therefore, they are equivalent and can be interchanged.
+ -/
+@@ -321,38 +321,38 @@ TheoremDoc not_or as "not_or" in "Logic"
+ 
+ /--
+ Notice that `¬(P and Q)`,
+-$
++$$
+ \begin{array}{|c | c|c|}
+ \hline
+-P & Q & \text{¬(P and Q)} \\\\
++P & Q & \text{¬(P and Q)} \\
+ \hline
+-T & T & F \\\\
++T & T & F \\
+ \hline
+-T & F & T \\\\
++T & F & T \\
+ \hline
+-F & T & T \\\\
++F & T & T \\
+ \hline
+-F & F & T \\\\
++F & F & T \\
+ \hline
+ \end{array}
+-$
++$$
+ 
+ has the same truth table as `¬P or ¬Q`
+-$
++$$
+ \begin{array}{|c | c|c|}
+ \hline
+-P & Q & \text{¬P or ¬Q} \\\\
++P & Q & \text{¬P or ¬Q} \\
+ \hline
+-T & T & F \\\\
++T & T & F \\
+ \hline
+-T & F & T \\\\
++T & F & T \\
+ \hline
+-F & T & T \\\\
++F & T & T \\
+ \hline
+-F & F & T \\\\
++F & F & T \\
+ \hline
+ \end{array}
+-$
++$$
+ 
+ Therefore, they are equivalent and can be interchanged.
+ -/
+@@ -401,21 +401,21 @@ TheoremDoc true_implies as "true_implies" in "Logic"
+ /--
+ `¬(P ↔ Q)` means that `P` ,`Q` don't have the same truth value, i.e. one of them is true and the other is false.
+ 
+-$
+-\\begin{array}{|c | c|c|}
+-\\hline
+-P & Q & \\text{¬(P ↔ Q)} \\\\\\\\
+-\\hline
+-T & T & F \\\\\\\\
+-\\hline
+-F & F & F \\\\\\\\
+-\\hline
+-T & F & T \\\\\\\\
+-\\hline
+-F & T & T \\\\\\\\
+-\\hline
+-\\end{array}
+-$
++$$
++\begin{array}{|c | c|c|}
++\hline
++P & Q & \text{¬(P ↔ Q)} \\
++\hline
++T & T & F \\
++\hline
++F & F & F \\
++\hline
++T & F & T \\
++\hline
++F & T & T \\
++\hline
++\end{array}
++$$
+ 
+ We can conclude that for `¬(P ↔ Q)`:
+ - `¬P`,`Q` have the same truth value (`¬P ↔ Q`)
+@@ -426,21 +426,21 @@ TheoremDoc not_iff as "not_iff" in "Logic"
+ /--
+ `¬(P ↔ Q)` means that `P` ,`Q` don't have the same truth value, i.e. one of them is true and the other is false.
+ 
+-$
+-\\begin{array}{|c | c|c|}
+-\\hline
+-P & Q & \\text{¬(P ↔ Q)} \\\\\\\\
+-\\hline
+-T & T & F \\\\\\\\
+-\\hline
+-F & F & F \\\\\\\\
+-\\hline
+-T & F & T \\\\\\\\
+-\\hline
+-F & T & T \\\\\\\\
+-\\hline
+-\\end{array}
+-$
++$$
++\begin{array}{|c | c|c|}
++\hline
++P & Q & \text{¬(P ↔ Q)} \\
++\hline
++T & T & F \\
++\hline
++F & F & F \\
++\hline
++T & F & T \\
++\hline
++F & T & T \\
++\hline
++\end{array}
++$$
+ 
+ We can conclude that for `¬(P ↔ Q)`:
+ - `¬P`,`Q` have the same truth value (`¬P ↔ Q`)
+@@ -606,21 +606,21 @@ DefinitionDoc KnightsKnaves as "Knights and Knaves"
+ 
+ /-
+ We have the following correspondence:
+-$
+-\\begin{array}{|c|c|c|}
+-\\hline
+-\\text{Old way} & \\text{New way} \\\\
+-\\hline
+-h : A ∈ Knight & h : A \\\\
+-\\hline
+-h : A ∉ Knight & h : ¬A \\\\
+-\\hline
+-h : A ∈ Knave  & h : ¬A \\\\
+-\\hline
+-h : A ∉ Knave  & h : ¬¬A \\\\
+-\\hline
+-\\end{array}
+-$
++$$
++\begin{array}{|c|c|c|}
++\hline
++\text{Old way} & \text{New way} \\
++\hline
++h : A ∈ Knight & h : A \\
++\hline
++h : A ∉ Knight & h : ¬A \\
++\hline
++h : A ∈ Knave  & h : ¬A \\
++\hline
++h : A ∉ Knave  & h : ¬¬A \\
++\hline
++\end{array}
++$$
+ 
+ 
+ The translation of statements made by each inhabitant into a propositional formula remains the same, using `↔` but of course instead of `A ∈ Knight` we just have `A` and instead of `A ∈ Knave` we just have `¬A`.
+@@ -646,17 +646,17 @@ Knight ∩ Knave = ∅
+ ```
+ 
+ Correspondence:
+-$
+-\\begin{array}{|c|c|c|}
+-\\hline
+-\\text{Old way} & \\text{New way} \\\\
+-\\hline
+-h : A ∈ Knight ∨ A ∈ Knave & h : A ∨ ¬A \\\\
+-\\hline
+-h : Knight ∩ Knave = ∅ & h: ¬(A ∧ ¬A)  \\\\
+-\\hline
+-\\end{array}
+-$
++$$
++\begin{array}{|c|c|c|}
++\hline
++\text{Old way} & \text{New way} \\
++\hline
++h : A ∈ Knight ∨ A ∈ Knave & h : A ∨ ¬A \\
++\hline
++h : Knight ∩ Knave = ∅ & h: ¬(A ∧ ¬A)  \\
++\hline
++\end{array}
++$$
+ -/
+ 
+ /--
+@@ -858,21 +858,21 @@ DefinitionDoc UnicodeSymbols as "Unicode Symbols"
+ `P ↔ Q`  is defined as `(P → Q) ∧ (Q → P)`.
+ 
+ Its truth table looks like the folowing:
+-$
++$$
+ \begin{array}{|c c|c c|c|}
+ \hline
+-P & Q & P → Q & Q → P & P ↔ Q \\\\
++P & Q & P → Q & Q → P & P ↔ Q \\
+ \hline
+-T & T & T & T & T \\\\
++T & T & T & T & T \\
+ \hline
+-T & F & F & T & F \\\\
++T & F & F & T & F \\
+ \hline
+-F & T & T & F & F \\\\
++F & T & T & F & F \\
+ \hline
+-F & F & T & T & T \\\\
++F & F & T & T & T \\
+ \hline
+ \end{array}
+-$
++$$
+ 
+ So, `P ↔ Q` is true when `P,Q` are true or `P,Q` are false, i.e. when `P` and `Q` have the same truth value. Therefore, `P` and `Q` are equivalent from a truth value perspective regardless what the statement of `P` and of `Q` is.
+ 
+diff --git a/Game/Doc/tactic_doc.lean b/Game/Doc/tactic_doc.lean
+index 21d0bfd..fc4dd4b 100644
+--- a/Game/Doc/tactic_doc.lean
++++ b/Game/Doc/tactic_doc.lean
+@@ -98,32 +98,32 @@ This is because from `False`, anything follows. `contradiction` exemplifies this
+ 
+ Let's check the `→` truth table:
+ $$
+-\\begin{array}{|c|c|c|}
+-\\hline
+-P & Q & P → Q \\\\
+-\\hline
+-T & T & T \\\\
+-\\hline
+-T & F & F \\\\
+-\\hline
+-F & T & T \\\\
+-\\hline
+-F & F & T \\\\
+-\\hline
+-\\end{array}
++\begin{array}{|c|c|c|}
++\hline
++P & Q & P → Q \\
++\hline
++T & T & T \\
++\hline
++T & F & F \\
++\hline
++F & T & T \\
++\hline
++F & F & T \\
++\hline
++\end{array}
+ $$
+ 
+ Let's focus on part of the truth table where `P` is `False`, because we want to see what `False` implies.
+ $$
+-\\begin{array}{|c|c|c|}
+-\\hline
+-Q & False → Q \\\\
+-\\hline
+-T & T \\\\
+-\\hline
+-F & T \\\\
+-\\hline
+-\\end{array}
++\begin{array}{|c|c|c|}
++\hline
++Q & False → Q \\
++\hline
++T & T \\
++\hline
++F & T \\
++\hline
++\end{array}
+ $$
+ 
+ We have that the implication `False → Q` is true regardless what `Q` represents.
+diff --git a/Game/Levels/Logic/L04_Or.lean b/Game/Levels/Logic/L04_Or.lean
+index 5efaf4c..9fff721 100644
+--- a/Game/Levels/Logic/L04_Or.lean
++++ b/Game/Levels/Logic/L04_Or.lean
+@@ -32,21 +32,21 @@ Statement {P Q: Prop} (hP : P)
+ Conclusion
+ "
+ Its truth table is as follows:
+-$
++$$
+ \\begin{array}{|c|c|c|}
+ \\hline
+-P & Q & \\text{P or Q} \\\\\\\\
++P & Q & \\text{P or Q} \\\\
+ \\hline
+-T & T & T \\\\\\\\
++T & T & T \\\\
+ \\hline
+-T & F & T \\\\\\\\
++T & F & T \\\\
+ \\hline
+-F & T & T \\\\\\\\
++F & T & T \\\\
+ \\hline
+-F & F & F \\\\\\\\
++F & F & F \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ From this truth table, we conclude that to prove `P or Q`, we need either `P` being true or `Q` being true.
+ "
+diff --git a/Game/Levels/Logic/L06_ImpGoal.lean b/Game/Levels/Logic/L06_ImpGoal.lean
+index 41fa327..e94306d 100644
+--- a/Game/Levels/Logic/L06_ImpGoal.lean
++++ b/Game/Levels/Logic/L06_ImpGoal.lean
+@@ -34,21 +34,21 @@ The previous two levels showed how to use an implication and how to prove an imp
+ 
+ 
+ # Truth table
+-$
++$$
+ \\begin{array}{|c|c|c|}
+ \\hline
+-P & Q & P → Q \\\\\\\\
++P & Q & P → Q \\\\
+ \\hline
+-T & T & T \\\\\\\\
++T & T & T \\\\
+ \\hline
+-T & F & F \\\\\\\\
++T & F & F \\\\
+ \\hline
+-F & T & T \\\\\\\\
++F & T & T \\\\
+ \\hline
+-F & F & T \\\\\\\\
++F & F & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ A statement `P → Q` is false when `P` is true and `Q` false, it's true otherwise.
+ This is because this is the only case where the meaning of `P → Q` is violated, i.e. we have that `P` is true so `Q` is supposed to be true as well but it's not.
+diff --git a/Game/Levels/Logic/L08_LogicalEquivalence.lean b/Game/Levels/Logic/L08_LogicalEquivalence.lean
+index b411a1c..14fbe85 100644
+--- a/Game/Levels/Logic/L08_LogicalEquivalence.lean
++++ b/Game/Levels/Logic/L08_LogicalEquivalence.lean
+@@ -36,21 +36,21 @@ Statement {P Q : Prop} (PsameQ : P ↔ Q) (hP : P)
+ Conclusion
+ "
+ `↔` truth table:
+-$
++$$
+ \\begin{array}{|c c|c c|c|}
+ \\hline
+-P & Q & P → Q & Q → P & P → Q ∧ Q → P \\\\\\\\
++P & Q & P → Q & Q → P & (P → Q) ∧ (Q → P) \\\\
+ \\hline
+-T & T & T & T & T \\\\\\\\
++T & T & T & T & T \\\\
+ \\hline
+-T & F & F & T & F \\\\\\\\
++T & F & F & T & F \\\\
+ \\hline
+-F & T & T & F & F \\\\\\\\
++F & T & T & F & F \\\\
+ \\hline
+-F & F & T & T & T \\\\\\\\
++F & F & T & T & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ So, `P ↔ Q` is true when `P,Q` are true or `P,Q` are false, i.e. when `P` and `Q` have the same
+ truth value. Therefore, `P` and `Q` are equivalent from a truth value perspective.
+diff --git a/Game/Levels/Logic/L09_Not.lean b/Game/Levels/Logic/L09_Not.lean
+index 935f07e..e993e5c 100644
+--- a/Game/Levels/Logic/L09_Not.lean
++++ b/Game/Levels/Logic/L09_Not.lean
+@@ -46,49 +46,49 @@ Why `¬P` is defined as `P → False` and does this match our intuition of what
+ 
+ 
+ In truth table form, this is what the behavior of `¬P` should be:
+-$
++$$
+ \\begin{array}{|c|c|}
+ \\hline
+-P & ¬P \\\\\\\\
++P & ¬P \\\\
+ \\hline
+-T & F \\\\\\\\
+-F & T \\\\\\\\
++T & F \\\\
++F & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ We will show that `P → False` behaves the same way
+ 
+ 
+ Consider the `→` truth table:
+-$
++$$
+ \\begin{array}{|c|c|c|}
+ \\hline
+-P & Q & P → Q \\\\\\\\
++P & Q & P → Q \\\\
+ \\hline
+-T & T & T \\\\\\\\
++T & T & T \\\\
+ \\hline
+-T & F & F \\\\\\\\
++T & F & F \\\\
+ \\hline
+-F & T & T \\\\\\\\
++F & T & T \\\\
+ \\hline
+-F & F & T \\\\\\\\
++F & F & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ Let's focus on the rows where `Q=False`,
+-$
++$$
+ \\begin{array}{|c|c|}
+ \\hline
+-P & P → False \\\\\\\\
++P & P → False \\\\
+ \\hline
+-T & F \\\\\\\\
++T & F \\\\
+ \\hline
+-F & T \\\\\\\\
++F & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ Notice that regardless of the truth value of `P`, the two propositions `¬P` and `P → False` have
+ the same truth table. Therefore, they can be used interchangeably and essentially have the same
+diff --git a/Game/Levels/Logic/L10_False.lean b/Game/Levels/Logic/L10_False.lean
+index f6ce74a..c179d48 100644
+--- a/Game/Levels/Logic/L10_False.lean
++++ b/Game/Levels/Logic/L10_False.lean
+@@ -14,15 +14,15 @@ Let's check the `→` truth table:
+ $$
+ \\begin{array}{|c|c|c|}
+ \\hline
+-P & Q & P → Q \\\\\\\\
++P & Q & P → Q \\\\
+ \\hline
+-T & T & T \\\\\\\\
++T & T & T \\\\
+ \\hline
+-T & F & F \\\\\\\\
++T & F & F \\\\
+ \\hline
+-F & T & T \\\\\\\\
++F & T & T \\\\
+ \\hline
+-F & F & T \\\\\\\\
++F & F & T \\\\
+ \\hline
+ \\end{array}
+ $$
+@@ -31,11 +31,11 @@ Let's focus on part of the truth table where `P` is `False`, because we want to
+ $$
+ \\begin{array}{|c|c|c|}
+ \\hline
+-Q & False → Q \\\\\\\\
++Q & False → Q \\\\
+ \\hline
+-T & T \\\\\\\\
++T & T \\\\
+ \\hline
+-F & T \\\\\\\\
++F & T \\\\
+ \\hline
+ \\end{array}
+ $$
+diff --git a/Game/Levels/Simp_World/L03_not_or.lean b/Game/Levels/Simp_World/L03_not_or.lean
+index 65e0077..8dcb849 100644
+--- a/Game/Levels/Simp_World/L03_not_or.lean
++++ b/Game/Levels/Simp_World/L03_not_or.lean
+@@ -8,39 +8,39 @@ Title "`not_or`"
+ Introduction
+ "
+ Notice that `¬(P or Q)`
+-$
++$$
+ \\begin{array}{|c | c|c|}
+ \\hline
+-P & Q & \\text{¬(P or Q)} \\\\\\\\
++P & Q & \\text{¬(P or Q)} \\\\
+ \\hline
+-T & T & F \\\\\\\\
++T & T & F \\\\
+ \\hline
+-T & F & F \\\\\\\\
++T & F & F \\\\
+ \\hline
+-F & T & F \\\\\\\\
++F & T & F \\\\
+ \\hline
+-F & F & T \\\\\\\\
++F & F & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ has the same truth table as `¬P and ¬Q`
+ 
+-$
++$$
+ \\begin{array}{|c | c|c|}
+ \\hline
+-P & Q & \\text{¬P and ¬Q} \\\\\\\\
++P & Q & \\text{¬P and ¬Q} \\\\
+ \\hline
+-T & T & F \\\\\\\\
++T & T & F \\\\
+ \\hline
+-T & F & F \\\\\\\\
++T & F & F \\\\
+ \\hline
+-F & T & F \\\\\\\\
++F & T & F \\\\
+ \\hline
+-F & F & T \\\\\\\\
++F & F & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ Therefore, they are equivalent and can be interchanged.
+ 
+diff --git a/Game/Levels/Simp_World/L04_not_and_or.lean b/Game/Levels/Simp_World/L04_not_and_or.lean
+index 015f468..6337086 100644
+--- a/Game/Levels/Simp_World/L04_not_and_or.lean
++++ b/Game/Levels/Simp_World/L04_not_and_or.lean
+@@ -9,38 +9,38 @@ Title "`not_and_or`"
+ Introduction
+ "
+ Notice that `¬(P and Q)`,
+-$
++$$
+ \\begin{array}{|c | c|c|}
+ \\hline
+-P & Q & \\text{¬(P and Q)} \\\\\\\\
++P & Q & \\text{¬(P and Q)} \\\\
+ \\hline
+-T & T & F \\\\\\\\
++T & T & F \\\\
+ \\hline
+-T & F & T \\\\\\\\
++T & F & T \\\\
+ \\hline
+-F & T & T \\\\\\\\
++F & T & T \\\\
+ \\hline
+-F & F & T \\\\\\\\
++F & F & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ has the same truth table as `¬P or ¬Q`
+-$
++$$
+ \\begin{array}{|c | c|c|}
+ \\hline
+-P & Q & \\text{¬P or ¬Q} \\\\\\\\
++P & Q & \\text{¬P or ¬Q} \\\\
+ \\hline
+-T & T & F \\\\\\\\
++T & T & F \\\\
+ \\hline
+-T & F & T \\\\\\\\
++T & F & T \\\\
+ \\hline
+-F & T & T \\\\\\\\
++F & T & T \\\\
+ \\hline
+-F & F & T \\\\\\\\
++F & F & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ Therefore, they are equivalent and can be interchanged.
+ 
+diff --git a/Game/Levels/Simp_World/L05_not_not.lean b/Game/Levels/Simp_World/L05_not_not.lean
+index 5383992..14852db 100644
+--- a/Game/Levels/Simp_World/L05_not_not.lean
++++ b/Game/Levels/Simp_World/L05_not_not.lean
+@@ -12,17 +12,17 @@ In this level, you will learn 'proof by contradiction'.
+ To prove `P`, you would assume `¬P` and then prove false, i.e. you would be proving `¬P → False` which is `¬¬P`.
+ 
+ The truth table shows that `¬¬P` is equivalent to `P`,
+-$
++$$
+ \\begin{array}{|c | c|c|}
+ \\hline
+-P & ¬P & \\text{¬¬P}\\\\\\\\
++P & ¬P & \\text{¬¬P}\\\\
+ \\hline
+-T & F & T \\\\\\\\
++T & F & T \\\\
+ \\hline
+-F & T & F \\\\\\\\
++F & T & F \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ There are two ways to solve this level, and you should try both.
+ 
+diff --git a/Game/Levels/Simp_World/L08_not_iff.lean b/Game/Levels/Simp_World/L08_not_iff.lean
+index 7d7b4a8..9976f30 100644
+--- a/Game/Levels/Simp_World/L08_not_iff.lean
++++ b/Game/Levels/Simp_World/L08_not_iff.lean
+@@ -10,21 +10,21 @@ Introduction
+ "
+ `¬(P ↔ Q)` means that `P` ,`Q` don't have the same truth value, i.e. one of them is true and the other is false.
+ 
+-$
++$$
+ \\begin{array}{|c | c|c|}
+ \\hline
+-P & Q & \\text{¬(P ↔ Q)} \\\\\\\\
++P & Q & \\text{¬(P ↔ Q)} \\\\
+ \\hline
+-T & T & F \\\\\\\\
++T & T & F \\\\
+ \\hline
+-F & F & F \\\\\\\\
++F & F & F \\\\
+ \\hline
+-T & F & T \\\\\\\\
++T & F & T \\\\
+ \\hline
+-F & T & T \\\\\\\\
++F & T & T \\\\
+ \\hline
+ \\end{array}
+-$
++$$
+ 
+ We can conclude that for `¬(P ↔ Q)`:
+ - `¬P`,`Q` have the same truth value (`¬P ↔ Q`)

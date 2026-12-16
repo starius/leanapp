@@ -2022,6 +2022,19 @@ official installer with flakes enabled) the final tree of v0.6.1's changes built
 `nix build .` in 1 h 20 min, to the same store path as on the machine that signed it, and
 `nix run .#verify` on the signed APK said MATCH with the release certificate.
 
+## Texts of the games (v0.6.1)
+
+**Truth tables in Knights and Knaves.** The client (remark-math 6, KaTeX 0.19.1) showed the
+game's truth tables garbled: a header over the text above, rows far apart, a column below the
+table. They are inline math (`$` lines around an array) with rows ending in `\\\\\\\\` in the Lean
+string, `\\\\` in the text, which KaTeX reads as two row breaks; four docstrings wrote even
+`\\begin` doubled, a KaTeX error in red. A scan of every math block of the 11 games with the
+client's versions (690 blocks) found such problems only there (19 blocks).
+`content/patches/KnightsAndKnaves-Lean4Game/truth-tables.patch` rewrites all 30 tables of the game
+to display math (`$$` lines) with single row breaks. A translation key holds math as one
+placeholder (`§n`, filled from the game's text), so the keys do not change and every language
+shows the fixed tables.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).
