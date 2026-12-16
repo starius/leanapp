@@ -361,9 +361,11 @@ def t_concurrent():
 def t_interrupt():
     dt = api(launch(clear=True))
     # kill the app the moment a journal appears (files are being moved into place)
+    # kill as soon as a journal shows (the pid looked up before: a small bundle's journal can be
+    # gone by then), and list the bundles after the kill, what the next start finds
     watcher = subprocess.Popen(["sudo", "docker", "exec", "redroid", "sh", "-c",
-        f"while ! ls {LIB}/.bundles/*.journal >/dev/null 2>&1; do :; done; "
-        f"ls {LIB}/.bundles/; kill -9 $(pidof {PKG})"], stdout=subprocess.PIPE, text=True)
+        f"p=$(pidof {PKG}); while ! ls {LIB}/.bundles/*.journal >/dev/null 2>&1; do :; done; "
+        f"kill -9 $p; ls {LIB}/.bundles/"], stdout=subprocess.PIPE, text=True)
     start(dt, ROBO)
     out, _ = watcher.communicate(timeout=600)
     print("killed during promotion; .bundles was:", out.split())
@@ -425,15 +427,22 @@ def consistent(label):
 
 
 def t_upgrade_interrupted(old, new):
-    adb(S, "uninstall", PKG, check=False)
-    print(adb(S, "install", old).strip())
-    dt = api(launch())
-    watcher = subprocess.Popen(["sudo", "docker", "exec", "redroid", "sh", "-c",
-        f"while ! ls {LIB}/.bundles/*.journal >/dev/null 2>&1; do :; done; "
-        f"ls {LIB}/.bundles/; kill -9 $(pidof {PKG})"], stdout=subprocess.PIPE, text=True)
-    start(dt, ROBO)
-    out, _ = watcher.communicate(timeout=600)
-    journals = [f[:-len(".journal")] for f in out.split() if f.endswith(".journal")]
+    # Kill the app as soon as a journal shows, and list the bundles after the kill: what the next
+    # start finds. A small bundle can finish between the two, and then the kill interrupted
+    # nothing; that is a miss of the test, not of the app, so it starts over (at most 5 times).
+    for attempt in range(5):
+        adb(S, "uninstall", PKG, check=False)
+        print(adb(S, "install", old).strip())
+        dt = api(launch())
+        watcher = subprocess.Popen(["sudo", "docker", "exec", "redroid", "sh", "-c",
+            f"p=$(pidof {PKG}); while ! ls {LIB}/.bundles/*.journal >/dev/null 2>&1; do :; done; "
+            f"kill -9 $p; ls {LIB}/.bundles/"], stdout=subprocess.PIPE, text=True)
+        start(dt, ROBO)
+        out, _ = watcher.communicate(timeout=600)
+        journals = [f[:-len(".journal")] for f in out.split() if f.endswith(".journal")]
+        print(f"attempt {attempt + 1}: journals when killed: {journals}")
+        if journals:
+            break
     expect(bool(journals), "killed while a journal existed")
     old_idx, new_idx = apk_index(old), apk_index(new)
     for b in journals:
