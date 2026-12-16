@@ -158,9 +158,11 @@ def check_entry(e, s):
         errors.append("headings differ")
     # lean-i18n doubles the backslashes outside code in the template's texts (the client
     # doubles them to look a text up), but a translation is shown as it is: a backslash copied
-    # from the template shows up as one, e.g. before a quote or a hard line break
+    # from the template shows up as one, e.g. before a quote or a hard line break. A single
+    # backslash ending a line is a hard line break, which a translation may add (a poem)
     outside = i18n_po.extract_code_blocks(s)[0]
-    if outside.count("\\") > m.count("\\") / 2:
+    breaks, doubled_breaks = re.compile(r"(?<!\\)\\\n"), re.compile(r"(?<!\\)\\\\\n")
+    if breaks.sub("\n", outside).count("\\") > doubled_breaks.sub("\n", m).count("\\") / 2:
         errors.append("more backslashes outside code than the game's text has (the template "
                       "doubles them)")
     elif len(re.findall(r"(?<!\\)\\\n", outside)) < len(re.findall(r"(?<!\\)\\\\\n", m)):

@@ -109,6 +109,8 @@ msgstr ""
                       i18n_tool.check_entry(e, 'Di \\\\"ve\\\\".\\\\\nLuego.')[0])
         self.assertIn("fewer hard line breaks (a backslash at a line's end) than the English",
                       i18n_tool.check_entry(e, 'Di «ve».\nLuego.')[1])
+        # more hard line breaks than the English (a poem) are fine
+        self.assertEqual(i18n_tool.check_entry(e, 'Di «ve».\\\nLuego,\\\nya.'), ([], []))
 
     def test_warnings(self):
         self.assertIn("same as the English", i18n_tool.check_entry(self.entry(3), self.entry(3).msgid)[1])

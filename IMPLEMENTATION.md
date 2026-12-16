@@ -2055,6 +2055,11 @@ the others comments, and puts `exact` before terms. Now every block completes it
 does every commented alternative on its own; the one block left is NotIntro 2's list of types,
 which is not a proof. Only code changes, so again no translation key does.
 
+**Russian.** The Russian OrIntro 5 of the Logic game (the cake, the refund) is a poem.
+`tools/i18n_tool.py check` no longer counts a single backslash ending a line (a hard line break)
+as a backslash copied from the template, so a translation may break lines where the English does
+not.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).

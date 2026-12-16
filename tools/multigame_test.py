@@ -48,6 +48,7 @@
   multigame_test.py inventory-names  clear data; Robo's two "subset_iff" by their full names
   multigame_test.py truth-tables clear data; Knights and Knaves' truth table (en, ru), lines, scrolls
   multigame_test.py logic-solutions  clear data; a Logic conclusion's solution, pasted, works
+  multigame_test.py logic-translations  clear data; Logic in Russian: the poem
   multigame_test.py copy         clear data; tapping monospaced text copies it
   multigame_test.py sideways     a sideways drag does not pull the proof off the screen
   multigame_test.py lost-instance  Lean killed, then stopped as when idle: a command still gets its
@@ -1069,6 +1070,17 @@ def t_logic_solutions():
            "Logic IffIntro 5: the conclusion shows that solution, and the other one with h1, h2")
 
 
+def t_logic_translations():
+    """The Logic game in Russian (clear data): OrIntro 5 is a poem."""
+    dt = api(launch(clear=True))
+    st, iid = start(dt, LOGIC)
+    poll_phases(dt, iid)
+    for lang, path, want in [("ru", "orintro/5", ["Все ликуют там и тут", "Так иль этак — повезёт!"])]:
+        dt, text = page_text(dt, f"/g/{LOGIC}/{path}", lang)
+        shot(f"84-logic-{lang}-{path.replace('/', '-')}")
+        expect(all(w in text for w in want), f"Logic {path} ({lang}): {want}")
+
+
 def t_copy():
     """Tapping monospaced text copies it (NNG Tutorial 1, clear data): the goal's expression and
     a hypothesis line are copied (the app logs each copy); a tap on a hypothesis name inserts it
@@ -1948,7 +1960,8 @@ if __name__ == "__main__":
      "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map, "catalog": t_catalog,
      "goal-tabs": t_goal_tabs, "errors": t_errors, "lost-retry": t_lost_retry,
      "inventory-names": t_inventory_names,
-     "truth-tables": t_truth_tables, "logic-solutions": t_logic_solutions, "copy": t_copy, "sideways": t_sideways,
+     "truth-tables": t_truth_tables, "logic-solutions": t_logic_solutions,
+     "logic-translations": t_logic_translations, "copy": t_copy, "sideways": t_sideways,
      "lost-instance": t_lost_instance, "crash-loop": t_crash_loop, "worker-crash": t_worker_crash,
      "level-switch": t_level_switch, "prepare": t_prepare, "timeout": t_timeout,
      "single-doc": t_single_doc, "loading-view": t_loading_view, "fence": t_fence,
