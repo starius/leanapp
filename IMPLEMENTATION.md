@@ -2084,6 +2084,48 @@ by their full names. `tools/short_names_test.py` tests ambiguity, private declar
 and shadowing on a small environment. The file is parsed after `import Game`, with the game's
 notations: NumberTheoryGame's `(mod` token broke a binder named `module`.
 
+## Every level's inventory offers what the level uses (v0.6.2)
+
+Knights and Knaves' Propositional Knights and Knaves 3 tells the player to rewrite with
+`iff_iff_and_or_not_and_not.symm`, a theorem the game's inventory does not have. Written so, it
+works: the game server checks a theorem against the inventory only if the name resolves to a
+constant without fields (`GameServer/Runner.lean`), and `X.symm` does not. Written without the
+field, it fails ("not available in this game"), and the player does not find it in the
+inventory either.
+
+`tools/inventory_audit.py` looks for this in every level of every game: the names of its
+reference solution and of the code in its introduction and hints (`…`; commented-out hints are
+skipped), resolved by `tools/inventory_audit.lean` in the level's scope in the installed game,
+like `content/short_names.lean`. A theorem is missing if the game's inventory does not have it,
+or has it locked (a later level introduces it) or disabled at the level. Names the level's
+binders bind (not the names in their types) and its tactics are skipped. Of 23 findings in
+v0.6.1, 15 were real, in three games; they are fixed by patches
+(`content/patches/REPO/inventory.patch`):
+
+- Knights and Knaves: a documented `iff_iff_and_or_not_and_not` from Propositional Knights and
+  Knaves 3 on; `not_false` from DSL 10 on, the level whose text first tells the player to use
+  it (it came with DSL 11).
+- Vector Calculus: `mul_eq_zero` from Optimization Arena 5 on, and `continuous_const`,
+  `continuous_id` and `Continuous.intervalIntegrable` from Double Integral Valley 3 on, which
+  its reference solution needs for `intervalIntegral.integral_sub`. Their docs follow the
+  game's own, with an example checked in the game.
+- Linear Algebra: `inner_smul_right_v`, `inner_add_right_v`, `left_smul_ortho` and
+  `ortho_swap`, which hints of Inner Product World 3, 5 and 7 tell the player to use. Where the
+  levels open both `Set` and `Finset`, `union_subset` and `subset_insert` resolve to the Set
+  and the Finset theorem, and the game server rejects the Finset one, so the hints'
+  `union_subset hs ht` failed; the hints and the inventory now name `Set.union_subset` and
+  `Set.subset_insert`, as the game already names `Finset.subset_union_left`. The inventory's
+  `inner_smul_left` is the game's theorem `LinearAlgebraGame.inner_smul_left`, but its doc,
+  Inner Product World 3's introduction and the hints of levels 3 and 6 told the player to write
+  the class field `InnerProductSpace_v.inner_smul_left`, which the game server rejects; they
+  name the theorem.
+
+Only code changes in the existing texts, so their translation keys stay; the new docs are
+translated in every language of the game. The other 8 findings are fine (a tactic mentioned in
+a text, the theorem a level proves, the goal of a later level) and listed with the reason in
+`tools/inventory_exceptions.json`; the audit fails on a finding that is not listed, and on a
+listed one that no longer occurs.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).
