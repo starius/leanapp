@@ -1,0 +1,184 @@
+diff --git a/Game/Levels/InnerProductWorld/Level01.lean b/Game/Levels/InnerProductWorld/Level01.lean
+index ce24687..a9c0437 100644
+--- a/Game/Levels/InnerProductWorld/Level01.lean
++++ b/Game/Levels/InnerProductWorld/Level01.lean
+@@ -91,7 +91,7 @@ TheoremDoc LinearAlgebraGame.inner_add_left as "inner_add_left" in "Inner Produc
+ For any vectors `v, w`, and a scalar `a`, ⟪a • v, w⟫ = a * ⟪v, w⟫. This means that scalar multiplication
+ commutes with the inner product.
+ 
+-**Usage:** Use `InnerProductSpace_v.inner_smul_left` when applying this theorem.
++**Usage:** Use `LinearAlgebraGame.inner_smul_left` when applying this theorem.
+ -/
+ TheoremDoc LinearAlgebraGame.inner_smul_left as "inner_smul_left" in "Inner Product"
+ 
+diff --git a/Game/Levels/InnerProductWorld/Level03.lean b/Game/Levels/InnerProductWorld/Level03.lean
+index cbc00c8..4e5c778 100644
+--- a/Game/Levels/InnerProductWorld/Level03.lean
++++ b/Game/Levels/InnerProductWorld/Level03.lean
+@@ -26,8 +26,8 @@ of what you are rewriting, as you need to do with `.symm` The syntax looks like
+ 
+ ## Note on `InnerProductSpace_v`
+ Some of the axioms and theorems you have share names with other theorems. If you run into a bug saying
+-\"Ambiguous, possible interpretations\", try specifying the exact name of your theorem by putting `InnerProductSpace_v.`
+-in front of the theorem name (e.g., `InnerProductSpace_v.inner_smul_left`).
++\"Ambiguous, possible interpretations\", try specifying the exact name of your theorem by putting `LinearAlgebraGame.`
++in front of the theorem name (e.g., `LinearAlgebraGame.inner_smul_left`).
+ "
+ 
+ /--
+@@ -130,7 +130,13 @@ The square root of a positive real number is positive.
+ -/
+ TheoremDoc Real.sqrt_pos as "Real.sqrt_pos" in "ℝ"
+ 
+-NewTheorem norm_nonneg Left.mul_nonneg sq_eq_sq₀ mul_assoc Complex.mul_conj Complex.normSq_eq_norm_sq Complex.re_ofReal_mul Complex.add_re Complex.conj_re add_nonneg le_trans mul_nonneg add_sq Real.sqrt_pos LinearAlgebraGame.norm_nonneg_v LinearAlgebraGame.norm_sq_eq
++/--
++`inner_smul_right_v a v w` states that a scalar comes out of the second slot of the inner product
++conjugated: `⟪v, a • w⟫ = conj a * ⟪v, w⟫`.
++-/
++TheoremDoc LinearAlgebraGame.inner_smul_right_v as "inner_smul_right_v" in "Inner Product"
++
++NewTheorem LinearAlgebraGame.inner_smul_right_v norm_nonneg Left.mul_nonneg sq_eq_sq₀ mul_assoc Complex.mul_conj Complex.normSq_eq_norm_sq Complex.re_ofReal_mul Complex.add_re Complex.conj_re add_nonneg le_trans mul_nonneg add_sq Real.sqrt_pos LinearAlgebraGame.norm_nonneg_v LinearAlgebraGame.norm_sq_eq
+ -- sq_eq_sq -- TODO
+ 
+ DisabledTheorem LinearAlgebraGame.sca_mul sca_mul
+@@ -166,8 +172,8 @@ Statement sca_mul (a : ℂ) (v: V) : ‖a • v‖= ‖a‖ * ‖v‖ := by
+   tactic can help you find when to use `exact`."
+   Hint (hidden := true) "Try `repeat rw[norm_sq_eq]`"
+   repeat rw[norm_sq_eq]
+-  Hint (hidden := true) "Try `rw [InnerProductSpace_v.inner_smul_left]`"
+-  rw [InnerProductSpace_v.inner_smul_left]
++  Hint (hidden := true) "Try `rw [LinearAlgebraGame.inner_smul_left]`"
++  rw [LinearAlgebraGame.inner_smul_left]
+   Hint (hidden := true) "Try `rw [inner_smul_right_v]`"
+   rw [inner_smul_right_v]
+   Hint (hidden := true) "Try `rw[← mul_assoc]`"
+diff --git a/Game/Levels/InnerProductWorld/Level05.lean b/Game/Levels/InnerProductWorld/Level05.lean
+index 1b215a5..f32b7cc 100644
+--- a/Game/Levels/InnerProductWorld/Level05.lean
++++ b/Game/Levels/InnerProductWorld/Level05.lean
+@@ -21,7 +21,14 @@ This is the Pythagorean Theorem. If you have vectors `u v`, and `h : orthogonal
+ -/
+ TheoremDoc LinearAlgebraGame.pythagorean as "pythagorean" in "Inner Product"
+ 
++/--
++`inner_add_right_v u v w` states that the inner product is additive in the second slot:
++`⟪u, v + w⟫ = ⟪u, v⟫ + ⟪u, w⟫`.
++-/
++TheoremDoc LinearAlgebraGame.inner_add_right_v as "inner_add_right_v" in "Inner Product"
++
+ NewTheorem LinearAlgebraGame.norm_sq_eq LinearAlgebraGame.inner_add_left LinearAlgebraGame.inner_conj_symm
++  LinearAlgebraGame.inner_add_right_v
+ 
+ variable {V : Type} [AddCommGroup V] [VectorSpace ℂ V] [InnerProductSpace_v V]
+ open Function Set VectorSpace Real InnerProductSpace_v Complex
+diff --git a/Game/Levels/InnerProductWorld/Level06.lean b/Game/Levels/InnerProductWorld/Level06.lean
+index 7d10a57..4b19c7d 100644
+--- a/Game/Levels/InnerProductWorld/Level06.lean
++++ b/Game/Levels/InnerProductWorld/Level06.lean
+@@ -51,8 +51,8 @@ Statement ortho_decom (u v : V) (h : v ≠ 0) : orthogonal (u - (⟪u,v⟫ / (
+   Hint (hidden := true) "Try `unfold orthogonal`"
+   unfold orthogonal
+   Hint "Expand the inner product using linearity properties."
+-  Hint (hidden := true) "Try `rw[inner_minus_left, InnerProductSpace_v.inner_smul_left]`"
+-  rw[inner_minus_left, InnerProductSpace_v.inner_smul_left]
++  Hint (hidden := true) "Try `rw[inner_minus_left, LinearAlgebraGame.inner_smul_left]`"
++  rw[inner_minus_left, LinearAlgebraGame.inner_smul_left]
+   Hint "Simplify the norm squared expression."
+   Hint (hidden := true) "Try `unfold norm_v`"
+   unfold norm_v
+diff --git a/Game/Levels/InnerProductWorld/Level07.lean b/Game/Levels/InnerProductWorld/Level07.lean
+index 1c88a50..9daa5b9 100644
+--- a/Game/Levels/InnerProductWorld/Level07.lean
++++ b/Game/Levels/InnerProductWorld/Level07.lean
+@@ -124,7 +124,19 @@ lemma norm_sq_scaled_eq {V : Type} [AddCommGroup V] [VectorSpace ℂ V]  [InnerP
+   simp [c_def]
+   field_simp [ne_of_gt v_pos]
+ 
+-NewTheorem LinearAlgebraGame.norm_zero_v LinearAlgebraGame.pythagorean LinearAlgebraGame.inner_self_nonneg
++/--
++`left_smul_ortho u v c h` is a proof that if `h : orthogonal u v`, then `c • u` is orthogonal to `v`:
++`orthogonal (c • u) v`.
++-/
++TheoremDoc LinearAlgebraGame.left_smul_ortho as "left_smul_ortho" in "Inner Product"
++
++/--
++`ortho_swap u v h` is a proof that if `h : orthogonal u v`, then `orthogonal v u`.
++-/
++TheoremDoc LinearAlgebraGame.ortho_swap as "ortho_swap" in "Inner Product"
++
++NewTheorem LinearAlgebraGame.left_smul_ortho LinearAlgebraGame.ortho_swap
++  LinearAlgebraGame.norm_zero_v LinearAlgebraGame.pythagorean LinearAlgebraGame.inner_self_nonneg
+   LinearAlgebraGame.inner_self_eq_zero LinearAlgebraGame.sca_mul LinearAlgebraGame.ortho_decom
+   LinearAlgebraGame.norm_nonneg_v LinearAlgebraGame.inner_zero_right_v mul_le_mul_of_nonneg_right
+   div_mul_cancel sq_nonneg LinearAlgebraGame.le_of_sq_le_sq
+diff --git a/Game/Levels/LinearIndependenceSpanWorld/Level07.lean b/Game/Levels/LinearIndependenceSpanWorld/Level07.lean
+index 8a44ccd..ab7ce94 100644
+--- a/Game/Levels/LinearIndependenceSpanWorld/Level07.lean
++++ b/Game/Levels/LinearIndependenceSpanWorld/Level07.lean
+@@ -48,8 +48,8 @@ give you an arbitrary `x` in the domain of `f` and `g`.
+ This level requires multiple new theorems, particularly ones about Finsets and sums. There are two theorems
+ about vector spaces that can be proven quite easily, but they are still nice to have without needing
+ to prove them first. Instead of explaining them all here, you can look at them on the right side of
+-the screen. The new theorems are: `coe_union`, `union_subset`, `sub_smul`, `sum_add_distrib`, `sum_sub_distrib`,
+-`subset_union_left`, `subset_union_right`, `sum_subset`, `sub_eq_zero`, and `notMem_union`.
++the screen. The new theorems are: `coe_union`, `Set.union_subset`, `sub_smul`, `sum_add_distrib`, `sum_sub_distrib`,
++`Finset.subset_union_left`, `Finset.subset_union_right`, `sum_subset`, `sub_eq_zero`, and `notMem_union`.
+ If you need more theorems, you can either prove them in lemmas, or if you want, you can go to the world
+ select menu and turn \"Rules\" to \"none\", which should allow you to use any tactic or theorem in Lean.
+ 
+@@ -215,8 +215,8 @@ f = g := by
+   rw[coe_union] at hS
+ 
+   Hint "Now we can use the fact that both s and t are subsets of S to show their union is too."
+-  Hint (hidden := true) "Try `specialize hS (union_subset hs ht)`"
+-  specialize hS (union_subset hs ht)
++  Hint (hidden := true) "Try `specialize hS (Set.union_subset hs ht)`"
++  specialize hS (Set.union_subset hs ht)
+ 
+   Hint "We need to show that the sum of the difference function equals zero."
+   Hint "This follows from our helper lemma about equal linear combinations."
+diff --git a/Game/Levels/LinearIndependenceSpanWorld/Level09.lean b/Game/Levels/LinearIndependenceSpanWorld/Level09.lean
+index 7b47b58..d9bfbb2 100644
+--- a/Game/Levels/LinearIndependenceSpanWorld/Level09.lean
++++ b/Game/Levels/LinearIndependenceSpanWorld/Level09.lean
+@@ -106,10 +106,10 @@ lemma fw_sum_equality (K V : Type) [Field K] [AddCommGroup V] [VectorSpace K V]
+   rw[hfw]
+ 
+ /--
+-`subset_insert` is a proof that any set is a subset of itself with an element inserted. In Lean, the
++`Set.subset_insert` is a proof that any set is a subset of itself with an element inserted. In Lean, the
+ syntax is as follows: if `s : Set T` is a set, and you have `x : T`, then `s ⊆ Set.insert x s`
+ -/
+-TheoremDoc Set.subset_insert as "subset_insert" in "Sets"
++TheoremDoc Set.subset_insert as "Set.subset_insert" in "Sets"
+ 
+ /--
+ `Finset.Subset.antisymm_iff` is a proof that two Finsets are equal if and only if they are subsets of each other.
+@@ -272,8 +272,8 @@ Statement remove_redundant_span
+   apply Set.union_subset hsw
+   Hint (hidden := true) "Try `simp`"
+   simp
+-  Hint (hidden := true) "Try `exact subset_trans hsx (subset_insert w S)`"
+-  exact subset_trans hsx (subset_insert w S)
++  Hint (hidden := true) "Try `exact subset_trans hsx (Set.subset_insert w S)`"
++  exact subset_trans hsx (Set.subset_insert w S)
+ 
+   Hint "In order to manipulate the sum better, it would be nice to rewrite the set you are summing over."
+   Hint "We need to show that `sw ∪ (sx \\ \{{w}}) = (sw ∪ sx) \\ \{{w}}` when `w ∉ sw`."
+diff --git a/Game/Levels/VectorSpaceWorld/Level05.lean b/Game/Levels/VectorSpaceWorld/Level05.lean
+index 1b5ed61..7bb7a0d 100644
+--- a/Game/Levels/VectorSpaceWorld/Level05.lean
++++ b/Game/Levels/VectorSpaceWorld/Level05.lean
+@@ -55,10 +55,10 @@ Statement subspace_neg {W : Set V} (hW : isSubspace (K := K) (V := V) W) : ∀ (
+ 
+ -- Add set theory theorems needed by LinearIndependenceSpanWorld
+ /--
+-`union_subset` is a proof that if `a ⊆ c` and `b ⊆ c`, then `a ∪ b ⊆ c`. This means that if you
++`Set.union_subset` is a proof that if `a ⊆ c` and `b ⊆ c`, then `a ∪ b ⊆ c`. This means that if you
+ have two sets that are subsets of the same set, their union is also a subset of that set.
+ -/
+-TheoremDoc Set.union_subset as "union_subset" in "Sets"
++TheoremDoc Set.union_subset as "Set.union_subset" in "Sets"
+ 
+ NewTheorem Set.union_subset Finset.subset_union_left Finset.subset_union_right
+ 
