@@ -2037,6 +2037,12 @@ shows the fixed tables. On a phone a table of five columns is wider than the tex
 was cut off at the right, and `client/wide-math.patch` makes it scroll sideways, as code blocks
 do.
 
+The tables' horizontal lines were missing in every game: rehype-katex renders with its own KaTeX
+0.16, while the client loads the stylesheet of its KaTeX 0.19.1, which renamed the classes of
+`\hline` (`hline` to `katex-hline`) and of over- and underlines, so they had no style.
+`client/zz-single-katex.patch` makes rehype-katex use the client's KaTeX (an npm override), the
+version the scans above used.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).

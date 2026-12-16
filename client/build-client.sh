@@ -55,6 +55,11 @@
 # which games, with their worlds and levels, were exported or imported, or why not
 # (MainActivity reports how saving ended). A file of one game goes to the game whose worlds and
 # levels it fits; if several fit, the player chooses.
+# zz-single-katex.patch: rehype-katex renders math with the client's KaTeX (0.19.1, an npm
+# override), whose stylesheet the client loads; with its own KaTeX 0.16 the classes that 0.19
+# renamed (`hline`, now `katex-hline`, and the over- and underlines) had no style, and the
+# horizontal lines of tables were missing. Named to apply last, after zz-mobile-only.patch
+# also changed package-lock.json.
 # The patches apply in the order of their names.
 set -euo pipefail
 
