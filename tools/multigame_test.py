@@ -46,6 +46,8 @@
   multigame_test.py lost-retry   clear data; a lost error simulated (test hook): the app reports
                                  that Lean stopped; correcting the command in the game works
   multigame_test.py inventory-names  clear data; Robo's two "subset_iff" by their full names
+  multigame_test.py inventory-insert  clear data; the inventory's arrow inserts the shortest name
+                                 the level resolves (Logic or_inl, Robo's two subset_iff)
   multigame_test.py truth-tables clear data; Knights and Knaves' truth table (en, ru), lines, scrolls
   multigame_test.py logic-solutions  clear data; a Logic conclusion's solution, pasted, works
   multigame_test.py logic-translations  clear data; Logic in Russian: the poem, Mafia (ru, uk)
@@ -1008,6 +1010,49 @@ def t_inventory_names():
            "the two items called subset_iff are shown by their full names")
 
 
+def inventory_arrow(dt, name):
+    """Clicks the inventory's arrow of `name` in an empty input; the input's text after it"""
+    dt.eval(CLEAR_INPUT)
+    r = dt.eval(CLICK_NTH + f"({json.dumps(f'Insert {chr(39)}{name}{chr(39)}')}, -1)")
+    time.sleep(1.5)
+    return r, (dt.eval("document.querySelector('textarea')?.value") or "").strip()
+
+
+def t_inventory_insert():
+    """The inventory's arrow inserts a theorem by the shortest name that the level resolves to it
+    (content/short_names.lean, clear data). Logic OrIntro 5 (`open GameLogic`): `or_inl` for
+    GameLogic.or_inl, and a proof written with it completes the level. Robo Babylon 5, which
+    opens Finset and not Set: `subset_iff` for Finset.subset_iff, Set.subset_iff in full (both
+    shown by their full names)."""
+    dt = api(launch(clear=True))
+    for gid, path, tabs, cases in [
+            (LOGIC, f"/g/{LOGIC}/orintro/5", ["Open Inventory", "Theorems", "∨"],
+             [("or_inl", "or_inl"), ("or_elim", "or_elim")]),
+            (ROBO, f"/g/{ROBO}/babylon/5", ["Open Inventory", "Theorems", "Set"],
+             [("Set.subset_iff", "Set.subset_iff"), ("Finset.subset_iff", "subset_iff")])]:
+        st, iid = start(dt, gid)
+        poll_phases(dt, iid)
+        dt.eval(f"localStorage.setItem('i18nextLng','en'); location.href='{path}'; true")
+        time.sleep(8)
+        dt = api(DevTools(S))
+        wait_ready(dt, path)
+        for shown, want in cases:
+            # on a phone an insertion goes back to the proof: the inventory is opened each time
+            for label in tabs:
+                print("click", label, dt.eval(CLICK_NTH + f"({json.dumps(label)}, -1)"))
+                time.sleep(2)
+            r, got = inventory_arrow(dt, shown)
+            print(shown, r, repr(got))
+            expect(got == want, f"{gid}: the arrow of {shown} inserts {want!r}")
+            shot(f"80-insert-{gid.split('/')[1]}-{want}")
+        if gid == LOGIC:
+            typed(dt, "exact or_elim h2 (λc ↦ or_inl (h1 c)) or_inr")
+            time.sleep(8)
+            expect("Level completed" in (dt.eval("document.body.innerText") or ""),
+                   "Logic OrIntro 5: a proof with the inserted or_inl completes the level")
+        dt = api(DevTools(S))
+
+
 def solve(dt, path, steps, lang="en"):
     dt.eval(f"localStorage.setItem('i18nextLng','{lang}'); location.href='{path}'; true")
     time.sleep(8)
@@ -1964,7 +2009,7 @@ if __name__ == "__main__":
      "upgrade-interrupted": t_upgrade_interrupted, "all-games": t_all_games,
      "upgrade-full": t_upgrade_full, "solve": t_solve, "world-map": t_world_map, "catalog": t_catalog,
      "goal-tabs": t_goal_tabs, "errors": t_errors, "lost-retry": t_lost_retry,
-     "inventory-names": t_inventory_names,
+     "inventory-names": t_inventory_names, "inventory-insert": t_inventory_insert,
      "truth-tables": t_truth_tables, "logic-solutions": t_logic_solutions,
      "logic-translations": t_logic_translations, "copy": t_copy, "sideways": t_sideways,
      "lost-instance": t_lost_instance, "crash-loop": t_crash_loop, "worker-crash": t_worker_crash,

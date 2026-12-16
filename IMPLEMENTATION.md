@@ -2062,6 +2062,28 @@ OrIntro 5 (the cake, the refund) is a poem. `tools/i18n_tool.py check` no longer
 single backslash ending a line (a hard line break) as a backslash copied from the template, so a
 translation may break lines where the English does not.
 
+## The inventory's arrow inserts the shortest name (v0.6.1)
+
+The arrow beside a theorem in the inventory inserted its full name, e.g. `GameLogic.or_inl`,
+where the level opens `GameLogic` and `or_inl` is what a player writes. The client inserts the
+theorem's `insert` text if it has one, else its name. `content/short_names.lean`, run by
+`pack_game.py` in each built game, finds for every level and every theorem of its inventory the
+shortest suffix of the name that Lean resolves, in the level's scope (namespace, `open`s; the
+game server checks proofs in it), to that theorem and nothing else, and that is not a name of
+the level's statement or `variable`s (a hypothesis would shadow it); `pack_game.py` writes it into
+the level's data as the theorem's `insert`. It runs in the game's whole environment, which has
+every declaration of a level's document and maybe more; the level's module is the main module,
+so that its private declarations count. A name is used only if none of the names Lean looks up
+for it (under each enclosing namespace, at the root, in each opened namespace) is an alias: an
+`export` after the level could make a lookup succeed here that finds nothing at the level, and
+a later lookup could find another declaration there. Without aliases, each lookup at the level
+finds a part of what it finds here, and the theorem itself, so a name that is the theorem and
+nothing else here is so at the level. Names that two open namespaces share keep their
+namespace: Robo's `Set.subset_iff` and `Finset.subset_iff`, which the inventory already shows
+by their full names. `tools/short_names_test.py` tests ambiguity, private declarations, aliases
+and shadowing on a small environment. The file is parsed after `import Game`, with the game's
+notations: NumberTheoryGame's `(mod` token broke a binder named `module`.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).

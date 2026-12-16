@@ -31,7 +31,8 @@ let
   # what a game's build reads (a change elsewhere in content/ does not rebuild the games)
   contentScripts = lib.fileset.toSource {
     root = ../content;
-    fileset = lib.fileset.unions [ ../content/pack_game.py ../content/slim_oleans.lean ];
+    fileset = lib.fileset.unions [ ../content/pack_game.py ../content/slim_oleans.lean
+      ../content/short_names.lean ];
   };
   games = lib.foldl (built: game: built ++ [ (callPackage ./game.nix {
     inherit lake mathlibCache contentScripts game;

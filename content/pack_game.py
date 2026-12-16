@@ -7,6 +7,7 @@ Collects exactly what the Lean engine reads for this game:
     slim_oleans.lean), grouped by package and revision so identical
     dependencies can be shared between games,
   * the game's level sources, `.lake/gamedata` and `.i18n/*/Game.json`,
+    with the shortest name of each theorem in a level as its `insert` (short_names.lean),
   * the Lean options Lake would pass to the server (`lake setup-file`), recorded in
     `app-game.json` because the engine runs without Lake on the device.
 
@@ -26,6 +27,7 @@ from pathlib import Path
 
 ARTIFACT_EXTS = [".olean", ".olean.server", ".olean.private", ".ir", ".ir.sig"]
 SLIM = Path(__file__).resolve().parent / "slim_oleans.lean"
+SHORT_NAMES = Path(__file__).resolve().parent / "short_names.lean"
 
 
 def run(cmd, cwd, **kw):
@@ -33,6 +35,31 @@ def run(cmd, cwd, **kw):
     if r.returncode != 0:
         sys.exit(f"{' '.join(map(str, cmd))} failed ({r.returncode}):\n{r.stdout}{r.stderr}")
     return r
+
+
+def short_names(game):
+    """{world: {level: {theorem: shortest name}}} of the built game (content/short_names.lean)"""
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = Path(tmp) / "ShortNames.lean", Path(tmp) / "short-names.json"
+        src.write_text("import Game\n" + SHORT_NAMES.read_text())
+        run(["lake", "env", "lean", str(src)], game, env=dict(os.environ, SHORT_NAMES_OUT=str(out)))
+        return json.loads(out.read_text())
+
+
+def apply_short_names(gamedata, names):
+    """Sets the `insert` of each theorem of names[world][level] in the level's data, unless it
+    has one; returns how many were set. The client inserts `insert` for the inventory's arrow."""
+    count = 0
+    for world, levels in sorted(names.items()):
+        for level, theorems in sorted(levels.items()):
+            f = gamedata / f"level__{world}__{level}.json"
+            data = json.loads(f.read_text())
+            for tile in data.get("theorems") or []:
+                if tile["name"] in theorems and tile.get("insert") is None:
+                    tile["insert"] = theorems[tile["name"]]
+                    count += 1
+            f.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    return count
 
 
 def main():
@@ -116,6 +143,9 @@ def main():
         shutil.copyfile(f, d)
     shutil.copytree(game / ".lake" / "gamedata", gdir / ".lake" / "gamedata", dirs_exist_ok=True,
                     copy_function=shutil.copyfile)
+    # the inventory's arrow inserts a theorem by its shortest name in the level
+    print(f"{owner}/{repo}: short names for",
+          apply_short_names(gdir / ".lake" / "gamedata", short_names(game)), "theorems")
     for f in game.glob(".i18n/*/Game.json"):
         d = gdir / f.relative_to(game)
         d.parent.mkdir(parents=True, exist_ok=True)
