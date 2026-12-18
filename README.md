@@ -103,6 +103,13 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
 
 [IMPLEMENTATION.md](IMPLEMENTATION.md) has the design, and the results of every version.
 
+## Desktop browser version
+
+An experimental browser-only port is in [`web/`](web/README.md). It builds the desktop
+lean4game interface with a matching WebAssembly Lean engine and local game libraries.
+The output is static files for localhost or, after validation, static hosting. See
+its README for build instructions and the current verification requirements.
+
 ## Building
 
 On Linux (x86_64 or aarch64) with Nix and flakes:

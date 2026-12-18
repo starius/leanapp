@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Assemble a static directory with the desktop client, wasm64 Lean and game libraries."""
+import argparse
+import gzip
+import hashlib
+import json
+import re
+import shutil
+import struct
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PACK_SIZE = 24 * 1024 * 1024
+
+def packs_for(root, paths, out, prefix, compression=6):
+    packs, chunk, size = [], [], 0
+    def flush():
+        nonlocal chunk, size
+        if not chunk: return
+        name = f'packs/{prefix}-{len(packs):03}.pack.gz'
+        with (out / name).open('wb') as raw:
+            with gzip.GzipFile(fileobj=raw, mode='wb', mtime=0, compresslevel=compression) as stream:
+                for path in chunk:
+                    relative = path.relative_to(root).as_posix().encode()
+                    data = path.read_bytes()
+                    stream.write(struct.pack('<II', len(relative), len(data)))
+                    stream.write(relative); stream.write(data)
+        packs.append(name)
+        chunk, size = [], 0
+    for path in paths:
+        if size + path.stat().st_size > PACK_SIZE: flush()
+        chunk.append(path); size += path.stat().st_size
+    flush()
+    return packs
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--client', type=Path, required=True, help='built desktop client/dist')
+    parser.add_argument('--engine', type=Path, required=True, help='engine/build-lean-web.sh output')
+    parser.add_argument('--content', type=Path, required=True, help='content/build_game.py output (unpacked tree)')
+    parser.add_argument('--credits', type=Path, required=True, help='credits/make_credits.py output')
+    parser.add_argument('--docs', type=Path)
+    parser.add_argument('--console', type=Path, required=True, help='console/build-console.sh output')
+    parser.add_argument('--out', type=Path, required=True, help='new, empty output directory')
+    args = parser.parse_args()
+    engine = json.loads((args.engine / 'engine.json').read_text())
+    if engine.get('pointerBits') != 64 or not engine.get('gmp'):
+        parser.error('The packaged libraries require a 64-bit GMP engine.')
+    games = json.loads((args.content / 'games.json').read_text())
+    catalog_spec = json.loads((HERE.parent / 'content/games.json').read_text())
+    metadata = {f"{g['owner']}/{g['repo']}".lower(): g for g in catalog_spec['games']}
+    for game in games:
+        spec = metadata.get(f"{game['owner']}/{game['repo']}".lower(), {})
+        game['credits'] = dict(spec['credits'], url=spec['url']) if spec.get('credits') else None
+    if not games: parser.error('No games built')
+    for game in games:
+        if game['leanGithash'] != engine['leanGithash']:
+            parser.error(f"Engine/library commit mismatch: {game['owner']}/{game['repo']}")
+    for f in ('lean.js', 'lean.wasm'):
+        if not (args.engine / f).is_file(): parser.error(f'Missing engine: {f}')
+    if args.out.exists() and any(args.out.iterdir()): parser.error('--out must be empty (to avoid stale engine/library files)')
+    out = args.out
+    out.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(args.client, out, dirs_exist_ok=True)
+    shutil.copytree(HERE / 'runtime', out / 'runtime')
+    shutil.copytree(args.engine, out / 'engine')
+    for f in ('boot.mjs', 'console-boot.mjs', 'service-worker.mjs', 'serve.py'):
+        shutil.copyfile(HERE / f, out / f)
+    for f in ('credits.json', 'notices.txt'):
+        shutil.copyfile(args.credits / f, out / f)
+    shutil.copyfile(HERE / 'README-bundle.txt', out / 'README.txt')
+    credits = json.loads((out / 'credits.json').read_text())
+    credits['games'] = [dict(g.get('credits') or {}, id=f"{g['owner']}/{g['repo']}", title=g['title']) for g in games]
+    (out / 'credits.json').write_text(json.dumps(credits, ensure_ascii=False))
+    shutil.copytree(args.console, out / 'console')
+    console_index = (out / 'console/index.html').read_text().replace('<script src="console.js"></script>', '<script type="module" src="../console-boot.mjs"></script>')
+    (out / 'console/index.html').write_text(console_index)
+    font = next((out / 'assets').glob('JuliaMono-Regular*.ttf'))
+    shutil.copyfile(font, out / 'console/JuliaMono-Regular.ttf')
+    with (out / 'console/console.css').open('a') as css:
+        css.write('\nbody{font-size:16px}\n@media(min-width:1000px){#log{margin-right:420px}#input-area{position:fixed;right:0;top:64px;bottom:0;width:420px;border-left:1px solid var(--line)}#input{min-height:240px}#continue-bar{margin-right:420px}}\n')
+    if args.docs: shutil.copytree(args.docs, out / 'docs')
+    tree = args.content / 'tree'
+    (out / 'packs').mkdir()
+    units = {}
+    catalog = catalog_spec['catalog']
+    order = {gid.lower(): (i, j, group['group']) for i, group in enumerate(catalog) for j, gid in enumerate(group['games'])}
+    games.sort(key=lambda g: order.get(f"{g['owner']}/{g['repo']}".lower(), (999, 999, ''))[:2])
+    for game in games:
+        game['group'] = order.get(f"{game['owner']}/{game['repo']}".lower(), (999, 999, None))[2]
+        game['packs'] = []
+        for unit in [*game['leanPath'], game['dir']]:
+            if unit not in units:
+                paths = sorted(p for p in (tree / unit).rglob('*') if p.is_file() and (unit != game['dir'] or p.relative_to(tree / unit).parts[0] != 'lib'))
+                if not paths: parser.error(f'Missing content unit: {unit}')
+                tag = hashlib.sha256(unit.encode()).hexdigest()[:16]
+                units[unit] = packs_for(tree, paths, out, tag)
+            game['packs'].extend(units[unit])
+        # Static API files and sources, outside the compressed engine filesystem.
+        shutil.copytree(tree / game['dir'], out / 'content' / game['dir'],
+                        ignore=shutil.ignore_patterns('lib'), dirs_exist_ok=True)
+    index = (out / 'index.html').read_text()
+    entry = re.search(r'<script\b[^>]*type="module"[^>]*src="([^"]+)"[^>]*></script>', index)
+    if not entry: parser.error('Cannot find client module entry in index.html')
+    client_entry = entry.group(1).lstrip('/')
+    index = index[:entry.start()] + '<script type="module" src="./boot.mjs"></script>' + index[entry.end():]
+    index = index.replace('"/assets/', '"./assets/').replace('href="/', 'href="./').replace('<body>', '<body><p id="boot-status" role="status" style="padding:2rem;font:1rem system-ui">Starting Lean Offline…</p>')
+    (out / 'index.html').write_text(index)
+    for path in (out / 'assets').glob('*.css'):
+        path.write_text(path.read_text().replace('url(/assets/', 'url(./'))
+    (out / '.nojekyll').touch()
+    console = {
+        'dir': 'console', 'options': {},
+        'leanPath': sorted({p for g in games for p in g['leanPath'] if p.startswith('lean/')},
+                           key=lambda p: ('/core@' not in p, p)),
+        'packs': sorted({pack for unit, packs in units.items() if unit.startswith('lean/') for pack in packs}),
+    }
+    manifest = {'engine': engine, 'clientEntry': client_entry, 'games': games, 'console': console, 'hasDocs': bool(args.docs)}
+    (out / 'runtime.json').write_text(json.dumps(manifest, indent=1))
+    pwa = json.loads((out / 'manifest.json').read_text())
+    pwa.update(name='Lean Offline', short_name='Lean Offline', start_url='./', scope='./', id='./')
+    for icon in pwa.get('icons', []): icon['src'] = icon['src'].lstrip('/')
+    (out / 'manifest.json').write_text(json.dumps(pwa, indent=1))
+    print(f'Static bundle: {out.resolve()}')
+    print(f'Run: python3 {out / "serve.py"} {out}')
+
+if __name__ == '__main__': main()

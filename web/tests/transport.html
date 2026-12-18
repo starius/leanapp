@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Threaded wasm64 transport test</title>
+<p id="result">Starting transport test…</p>
+<script type="module">
+import { Ring } from './runtime/ring.mjs'
+const result = document.getElementById('result')
+const worker = new Worker('./runtime/lean-worker.js')
+worker.onerror = event => { result.textContent = event.message }
+worker.onmessage = ({ data }) => {
+  if (data.type === 'error') result.textContent = data.error
+  if (data.type !== 'ready') return
+  const input = new Ring(data.buffer, data.rings[0])
+  const output = new Ring(data.buffer, data.rings[1])
+  const expected = 'Threaded transport passed: ∀ α → β'
+  input.write(new TextEncoder().encode(expected))
+  const poll = setInterval(() => {
+    const bytes = output.read()
+    if (!bytes.length) return
+    const actual = new TextDecoder().decode(bytes)
+    result.textContent = actual === expected ? actual : 'Transport failed: ' + actual
+    clearInterval(poll); worker.terminate()
+  }, 20)
+}
+worker.postMessage({ type: 'start', base: new URL('./', location.href).href,
+  game: { dir: 'console', leanPath: [] }, uri: 'file:///content/console/Console.lean', packs: [] })
+</script>

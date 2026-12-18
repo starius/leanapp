@@ -1,0 +1,98 @@
+// Launch Chromium with --remote-debugging-port=9222, then pass the static bundle URL.
+import assert from 'node:assert/strict'
+const url = process.argv[2]
+if (!url) throw new Error('usage: node web/tests/browser-smoke.mjs http://localhost:8000/ [--ui-only]')
+const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
+const target = await fetch(`${devtools}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' }).then(r => r.json())
+const socket = new WebSocket(target.webSocketDebuggerUrl)
+await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject })
+let nextId = 0
+const pending = new Map(), requests = []
+socket.onmessage = ({ data }) => {
+  const message = JSON.parse(data)
+  if (message.method === 'Network.requestWillBeSent') requests.push(message.params.request.url)
+  if (message.id) {
+    const p = pending.get(message.id)
+    if (!p) return
+    pending.delete(message.id); clearTimeout(p.timer)
+    if (message.error) p.reject(new Error(message.error.message))
+    else p.resolve(message.result)
+  }
+}
+function call(method, params = {}) {
+  const id = ++nextId
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Timed out: ${method}`)) }, 600000)
+    pending.set(id, { resolve, reject, timer }); socket.send(JSON.stringify({ id, method, params }))
+  })
+}
+async function evaluate(expression) {
+  const result = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
+  if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails))
+  return result.result.value
+}
+try {
+  await call('Network.enable')
+  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
+  for (let i = 0; i < 60; i++) {
+    await new Promise(r => setTimeout(r, 500))
+    if (await evaluate('crossOriginIsolated && document.body.innerText.includes("Natural Number Game")')) break
+    if (i === 59) throw new Error('Desktop catalog did not load')
+  }
+  assert.ok(await evaluate('crossOriginIsolated'))
+  assert.ok(await evaluate('[...document.images].some(image => image.complete && image.naturalWidth > 0)'))
+  const gameHref = await evaluate('[...document.querySelectorAll("a")].find(a => a.textContent === "Natural Number Game").href')
+  assert.ok(gameHref.startsWith(new URL(url).origin + new URL(url).pathname + '#/g/'), gameHref)
+  await evaluate(`[...document.links].find(a => a.href === ${JSON.stringify(gameHref)}).click()`)
+  for (let i = 0; i < 60; i++) {
+    if (await evaluate('document.body.innerText.includes("Tutorial")')) break
+    const error = await evaluate('document.body.innerText.includes("Something unexpected happened")')
+    if (error || i === 59) throw new Error('Game page failed to render: ' + await evaluate('document.body.innerText'))
+    await new Promise(r => setTimeout(r, 500))
+  }
+  // Exercise the same-origin API shim directly; the proof still runs in a real worker.
+  if (!process.argv.includes('--ui-only') && !process.argv.includes('--ui-proof-only')) {
+    const result = await evaluate(`(async () => {
+      const start = await fetch('/api/lean/start/leanprover-community/nng4', {method:'POST'}).then(r=>r.json());
+      const check = async (tactics, level = 1) => {
+        const response = await fetch('/api/lean/instances/'+start.id+'/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({world:'Tutorial',level,difficulty:2,inventory:[],tactics,hovers:true})});
+        const result=await response.json(); if(!response.ok)throw new Error(result.error); return result;
+      };
+      return {empty:await check([]),wrong:await check(['exact True.intro']),solved:await check(['rfl']),next:await check(['rw [h]','rfl'],2)};
+    })()`)
+    assert.ok(result.empty.steps[0].goals.length)
+    assert.equal(result.empty.completed, false)
+    assert.equal(result.wrong.completed, false)
+    assert.ok(result.wrong.steps.some(s => s.diagnostics.some(d => d.severity === 1)))
+    assert.equal(result.solved.completed, true)
+    assert.equal(result.next.completed, true)
+    console.log('Real Lean: initial goals, wrong proof and completed proofs across two levels passed.')
+  }
+  if (process.argv.includes('--ui-proof') || process.argv.includes('--ui-proof-only')) {
+    await evaluate('location.hash="/g/leanprover-community/nng4/tutorial/1"')
+    for (let i = 0; i < 1200; i++) {
+      if (await evaluate('!!document.querySelector("textarea:not([disabled])")')) break
+      if (i === 1199) throw new Error('Game input never became ready: '+await evaluate('document.body.innerText'))
+      await new Promise(r => setTimeout(r, 100))
+    }
+    await evaluate('document.querySelector("textarea:not([disabled])").focus()')
+    await call('Input.insertText', {text:'rfl'})
+    await evaluate('document.querySelector("textarea:not([disabled])").closest("form").requestSubmit()')
+    for (let i = 0; i < 600; i++) {
+      if (await evaluate('document.body.innerText.includes("Level completed!")')) break
+      if (i === 599) throw new Error('Proof completion was not rendered: '+await evaluate('document.body.innerText'))
+      await new Promise(r => setTimeout(r, 100))
+    }
+    const progress = await evaluate('JSON.parse(localStorage.getItem("game_progress")).games["g/leanprover-community/nng4"].data.Tutorial[1]')
+    assert.equal(progress.completed, true)
+    assert.deepEqual(progress.proof, ['rfl'])
+    console.log('Desktop proof input, completion rendering and saved progress passed.')
+  }
+  const external = requests.filter(request => /^https?:/.test(request) && new URL(request).origin !== new URL(url).origin)
+  assert.deepEqual(external, [], 'Application requested an external resource')
+  console.log('Desktop catalog, images, subpath links and browser isolation passed.')
+} finally {
+  socket.close()
+  for (const p of pending.values()) { clearTimeout(p.timer); p.reject(new Error('Test ended')) }
+  await fetch(`${devtools}/json/close/${target.id}`)
+}

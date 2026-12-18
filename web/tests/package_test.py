@@ -1,0 +1,75 @@
+"""Exercise real packaging with small synthetic content, including nested hosting."""
+import gzip
+import importlib.util
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+spec = importlib.util.spec_from_file_location('package_web', Path(__file__).parents[1] / 'package.py')
+package_web = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(package_web)
+
+class PacksTest(unittest.TestCase):
+    def test_roundtrip_paths_and_binary_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'tree'; root.mkdir()
+            out = Path(tmp) / 'out'; (out / 'packs').mkdir(parents=True)
+            paths = [root / 'core/Init.olean', root / 'game/世界.lean']
+            for i, path in enumerate(paths):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(bytes(range(256)) + str(i).encode())
+            packs = package_web.packs_for(root, paths, out, 'test')
+            data = gzip.decompress((out / packs[0]).read_bytes())
+            decoded = {}
+            while data:
+                path_size, size = struct.unpack('<II', data[:8]); data = data[8:]
+                name = data[:path_size].decode(); data = data[path_size:]
+                decoded[name] = data[:size]; data = data[size:]
+            self.assertEqual(decoded, {p.relative_to(root).as_posix(): p.read_bytes() for p in paths})
+            before = (out / packs[0]).read_bytes()
+            package_web.packs_for(root, paths, out, 'test')
+            self.assertEqual(before, (out / packs[0]).read_bytes())
+
+if __name__ == '__main__': unittest.main()
+
+class BundleTest(unittest.TestCase):
+    def test_static_bundle_and_engine_version_guard(self):
+        import json
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            client, engine, content, console, credits = [root / n for n in ('client', 'engine', 'content', 'console', 'credits')]
+            for path in (client / 'assets', engine, content, console, credits): path.mkdir(parents=True, exist_ok=True)
+            (client / 'index.html').write_text('<html><head><link rel="manifest" href="/manifest.json"><script type="module" src="/assets/client.js"></script></head><body><div id="root"></div></body></html>')
+            (client / 'assets/client.js').write_text('// packaging fixture only')
+            (client / 'assets/JuliaMono-Regular-test.ttf').write_bytes(b'font fixture')
+            (client / 'manifest.json').write_text('{"icons":[{"src":"/logo192.png"}]}')
+            (engine / 'engine.json').write_text(json.dumps({'pointerBits': 64, 'gmp': True, 'leanGithash': 'test-revision'}))
+            for name in ('lean.js', 'lean.wasm'): (engine / name).write_bytes(b'packaging fixture; never executed')
+            (console / 'index.html').write_text('<script src="console.js"></script>')
+            (console / 'console.css').write_text('body{}')
+            (credits / 'credits.json').write_text('{"groups":[]}')
+            (credits / 'notices.txt').write_text('test notices')
+            game_dir = 'games/alice/test'
+            core = 'lean/4.36.0/core@test'
+            tree = content / 'tree'
+            for name in (f'{game_dir}/lib/Game.olean', f'{core}/Init.olean', f'{game_dir}/.lake/gamedata/game.json'):
+                path = tree / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(b'fixture')
+            games = [{'owner': 'alice', 'repo': 'test', 'title': 'Test', 'dir': game_dir, 'leanPath': [f'{game_dir}/lib', core], 'leanGithash': 'test-revision'}]
+            (content / 'games.json').write_text(json.dumps(games))
+            command = ['python3', str(Path(__file__).parents[1] / 'package.py'), '--client', str(client), '--engine', str(engine), '--content', str(content), '--console', str(console), '--credits', str(credits)]
+            out = root / 'out'
+            subprocess.run([*command, '--out', str(out)], check=True, capture_output=True)
+            runtime = json.loads((out / 'runtime.json').read_text())
+            self.assertEqual(runtime['console']['leanPath'], [core])
+            self.assertTrue(all((out / pack).is_file() for pack in runtime['games'][0]['packs']))
+            self.assertEqual(json.loads((out / 'manifest.json').read_text())['icons'][0]['src'], 'logo192.png')
+            self.assertIn('href="./manifest.json"', (out / 'index.html').read_text())
+            self.assertTrue((out / '.nojekyll').exists())
+            self.assertFalse((out / 'content' / game_dir / 'lib').exists())
+            self.assertIn('../console-boot.mjs', (out / 'console/index.html').read_text())
+            games[0]['leanGithash'] = 'different-revision'
+            (content / 'games.json').write_text(json.dumps(games))
+            bad = subprocess.run([*command, '--out', str(root / 'bad')], capture_output=True, text=True)
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn('Engine/library commit mismatch', bad.stderr)
