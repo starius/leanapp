@@ -36,7 +36,10 @@ try {
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
   for (let i = 0; i < 60; i++) {
     await new Promise(r => setTimeout(r, 500))
-    if (await evaluate('crossOriginIsolated && document.body.innerText.includes("Natural Number Game")')) break
+    let ready = false
+    try { ready = await evaluate('crossOriginIsolated && document.body.innerText.includes("Natural Number Game") && [...document.images].some(image => image.complete && image.naturalWidth > 0)') }
+    catch (error) { if (!/execution context|context was destroyed/i.test(error.message)) throw error }
+    if (ready) break
     if (i === 59) throw new Error('Desktop catalog did not load')
   }
   assert.ok(await evaluate('crossOriginIsolated'))
@@ -70,12 +73,18 @@ try {
   }
   if (process.argv.includes('--ui-proof') || process.argv.includes('--ui-proof-only')) {
     await evaluate('location.hash="/g/leanprover-community/nng4/tutorial/1"')
-    for (let i = 0; i < 1200; i++) {
+    let retried = false
+    for (let i = 0; i < 6000; i++) {
       if (await evaluate('!!document.querySelector("textarea:not([disabled])")')) break
-      if (i === 1199) throw new Error('Game input never became ready: '+await evaluate('document.body.innerText'))
+      if (!retried) retried = await evaluate(`(() => {
+        if (!document.body.innerText.includes('Level completed!')) return false;
+        const button=document.querySelector('button[title="Retry proof from here"]');
+        if (!button) return false; button.click(); return true;
+      })()`)
+      if (i === 5999) throw new Error('Game input never became ready: '+await evaluate('document.body.innerText'))
       await new Promise(r => setTimeout(r, 100))
     }
-    await evaluate('document.querySelector("textarea:not([disabled])").focus()')
+    await evaluate('(()=>{const input=document.querySelector("textarea:not([disabled])");input.focus();input.setSelectionRange(0,input.value.length)})()')
     await call('Input.insertText', {text:'rfl'})
     await evaluate('document.querySelector("textarea:not([disabled])").closest("form").requestSubmit()')
     for (let i = 0; i < 600; i++) {

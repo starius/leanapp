@@ -18,14 +18,21 @@ class PacksTest(unittest.TestCase):
             for i, path in enumerate(paths):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(bytes(range(256)) + str(i).encode())
-            packs = package_web.packs_for(root, paths, out, 'test')
+            index = {'packs': {}, 'files': {}}
+            packs = package_web.packs_for(root, paths, out, 'test', index=index)
             data = gzip.decompress((out / packs[0]).read_bytes())
+            raw_data = data
             decoded = {}
             while data:
                 path_size, size = struct.unpack('<II', data[:8]); data = data[8:]
                 name = data[:path_size].decode(); data = data[path_size:]
                 decoded[name] = data[:size]; data = data[size:]
             self.assertEqual(decoded, {p.relative_to(root).as_posix(): p.read_bytes() for p in paths})
+            import hashlib
+            for path, (pack, offset, size) in index['files'].items():
+                self.assertEqual(raw_data[offset:offset+size], (root / path).read_bytes())
+                self.assertEqual(index['packs'][pack]['size'], len(raw_data))
+                self.assertEqual(index['packs'][pack]['sha256'], hashlib.sha256((out / pack).read_bytes()).hexdigest())
             before = (out / packs[0]).read_bytes()
             package_web.packs_for(root, paths, out, 'test')
             self.assertEqual(before, (out / packs[0]).read_bytes())
@@ -68,6 +75,8 @@ class BundleTest(unittest.TestCase):
             subprocess.run([*command, '--out', str(out)], check=True, capture_output=True)
             runtime = json.loads((out / 'runtime.json').read_text())
             self.assertEqual(runtime['console']['leanPath'], [core])
+            self.assertEqual(runtime['libraryIndex'], 'library-index.json')
+            self.assertIn(core + '/Init.olean', json.loads((out / 'library-index.json').read_text())['files'])
             self.assertTrue(all((out / pack).is_file() for pack in runtime['games'][0]['packs']))
             self.assertEqual(json.loads((out / 'manifest.json').read_text())['icons'][0]['src'], 'logo192.png')
             self.assertIn('href="./manifest.json"', (out / 'index.html').read_text())

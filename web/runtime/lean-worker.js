@@ -10,7 +10,7 @@ if (self.name.startsWith('em-pthread')) {
     event.preventDefault()
   })
   try {
-    const { base, game, uri, packs } = data
+    const { base, game, uri, packs, libraryIndex } = data
     self.Module = {
       noInitialRun: true,
       thisProgram: '/content/bin/lean',
@@ -25,19 +25,30 @@ if (self.name.startsWith('em-pthread')) {
         install().then(() => Module.removeRunDependency('content')).catch(fail)
       }],
       onRuntimeInitialized() {
-        self.postMessage({ type: 'ready', buffer: Module.HEAPU8.buffer,
-          rings: [0, 1, 2].map(n => Number(Module._lean_web_ring(n))) })
-        const options = Object.entries(game.options || {}).map(([k, v]) => `-D${k}=${v}`)
-        try { Module.callMain(['--worker', '-j2', ...options, uri]) }
-        catch (error) { fail(error) }
+        const channel = new MessageChannel()
+        const transport = new Worker(new URL('runtime/transport-worker.mjs', base), { type: 'module' })
+        transport.onerror = event => fail(new Error(event.message))
+        transport.onmessage = ({ data }) => {
+          if (data.type !== 'ready') return
+          self.postMessage({ type: 'ready', port: channel.port1 }, [channel.port1])
+          const options = Object.entries(game.options || {}).map(([k, v]) => `-D${k}=${v}`)
+          try { Module.callMain(['--worker', '-j2', ...options, uri]) }
+          catch (error) { fail(error) }
+        }
+        transport.postMessage({ buffer: Module.HEAPU8.buffer,
+          rings: [0, 1, 2].map(n => Number(Module._lean_web_ring(n))), port: channel.port2 }, [channel.port2])
       },
     }
     function fail(error) { self.postMessage({ type: 'error', error: String(error?.stack || error) }) }
     async function install() {
       const FS = Module.FS
+      if (libraryIndex) {
+        importScripts(new URL('runtime/library-fs.js', base).href)
+        await leanInstallLibraries(FS, base, packs, libraryIndex)
+      }
       const decoder = new TextDecoder()
       let count = 0
-      for (const pack of packs) {
+      for (const pack of libraryIndex ? [] : packs) {
         const response = await fetch(new URL(pack, base))
         if (!response.ok) throw new Error(`Missing library pack: ${pack}`)
         const buffer = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()

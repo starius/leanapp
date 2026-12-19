@@ -1,12 +1,11 @@
 # Compile the wasm64/GMP engine from fetched sources inside the Nix sandbox.
-{ lib, stdenv, fetchFromGitHub, fetchurl, emscripten, cmake, gnumake, ninja, python3
-, git, m4, perl, pkg-config, which, lean, sources, webSources, engineScripts
+{ lib, stdenv, runCommand, fetchFromGitHub, fetchurl, emscripten, cmake, gnumake, ninja, python3
+, git, m4, perl, pkg-config, which, lean, sources, webSources, engineScripts, gluePatch
 , gmpSrc ? fetchurl { inherit (sources.gmp) url hash; } }:
 let
   gh = s: fetchFromGitHub { inherit (s) owner repo rev hash; };
-in
-stdenv.mkDerivation {
-  pname = "lean-web-engine";
+  raw = stdenv.mkDerivation {
+  pname = "lean-web-engine-raw";
   version = sources.lean.version;
   dontUnpack = true;
   dontConfigure = true;
@@ -30,7 +29,7 @@ stdenv.mkDerivation {
     # wasm64/pthreads system libraries are built locally, never in a shared or store cache.
     export EM_CACHE=$TMPDIR/emscripten-cache
     mkdir -p $EM_CACHE
-    LEAN_SRC_HASH=${sources.lean.src.rev} LEAN_HOST_TOOLCHAIN=${lean} BUILD_DIR=$B \
+    LEAN_WEB_PATCH_GLUE=0 LEAN_SRC_HASH=${sources.lean.src.rev} LEAN_HOST_TOOLCHAIN=${lean} BUILD_DIR=$B \
       JOBS=$NIX_BUILD_CORES bash ${engineScripts}/build-lean-web.sh
     runHook postBuild
   '';
@@ -45,4 +44,13 @@ stdenv.mkDerivation {
     platforms = [ "x86_64-linux" "aarch64-linux" ];
     license = with lib.licenses; [ asl20 mit lgpl3Plus ];
   };
-}
+};
+in runCommand "lean-web-engine-${sources.lean.version}" {
+  nativeBuildInputs = [ python3 ];
+  dontFixup = true;
+  passthru = { inherit emscripten raw; };
+  inherit (raw) meta;
+} ''
+  cp -r --no-preserve=mode ${raw} $out
+  python3 ${gluePatch} $out/lean.js
+''

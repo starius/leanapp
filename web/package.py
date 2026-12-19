@@ -19,12 +19,13 @@ def copy_tree(source, target, **kwargs):
     for path in [target, *target.rglob('*')]:
         path.chmod(path.stat().st_mode | stat.S_IWUSR)
 
-def packs_for(root, paths, out, prefix, compression=6):
+def packs_for(root, paths, out, prefix, compression=6, index=None):
     packs, chunk, size = [], [], 0
     def flush():
         nonlocal chunk, size
         if not chunk: return
         name = f'packs/{prefix}-{len(packs):03}.pack.gz'
+        entries, offset = [], 0
         with (out / name).open('wb') as raw:
             with gzip.GzipFile(fileobj=raw, mode='wb', mtime=0, compresslevel=compression) as stream:
                 for path in chunk:
@@ -32,6 +33,15 @@ def packs_for(root, paths, out, prefix, compression=6):
                     data = path.read_bytes()
                     stream.write(struct.pack('<II', len(relative), len(data)))
                     stream.write(relative); stream.write(data)
+                    offset += 8 + len(relative)
+                    entries.append((relative.decode(), offset, len(data)))
+                    offset += len(data)
+        if index is not None:
+            with (out / name).open('rb') as packed:
+                digest = hashlib.file_digest(packed, 'sha256').hexdigest()
+            index['packs'][name] = {'sha256': digest, 'size': offset}
+            for path, start, length in entries:
+                index['files'][path] = [name, start, length]
         packs.append(name)
         chunk, size = [], 0
     for path in paths:
@@ -90,6 +100,7 @@ def main():
     tree = args.content / 'tree'
     (out / 'packs').mkdir()
     units = {}
+    library_index = {'version': 1, 'packs': {}, 'files': {}}
     catalog = catalog_spec['catalog']
     order = {gid.lower(): (i, j, group['group']) for i, group in enumerate(catalog) for j, gid in enumerate(group['games'])}
     games.sort(key=lambda g: order.get(f"{g['owner']}/{g['repo']}".lower(), (999, 999, ''))[:2])
@@ -101,7 +112,7 @@ def main():
                 paths = sorted(p for p in (tree / unit).rglob('*') if p.is_file() and (unit != game['dir'] or p.relative_to(tree / unit).parts[0] != 'lib'))
                 if not paths: parser.error(f'Missing content unit: {unit}')
                 tag = hashlib.sha256(unit.encode()).hexdigest()[:16]
-                units[unit] = packs_for(tree, paths, out, tag)
+                units[unit] = packs_for(tree, paths, out, tag, index=library_index)
             game['packs'].extend(units[unit])
         # Static API files and sources, outside the compressed engine filesystem.
         shutil.copytree(tree / game['dir'], out / 'content' / game['dir'],
@@ -122,7 +133,8 @@ def main():
                            key=lambda p: ('/core@' not in p, p)),
         'packs': sorted({pack for unit, packs in units.items() if unit.startswith('lean/') for pack in packs}),
     }
-    manifest = {'engine': engine, 'clientEntry': client_entry, 'games': games, 'console': console, 'hasDocs': bool(args.docs)}
+    (out / 'library-index.json').write_text(json.dumps(library_index, separators=(',', ':')))
+    manifest = {'engine': engine, 'clientEntry': client_entry, 'games': games, 'console': console, 'hasDocs': bool(args.docs), 'libraryIndex': 'library-index.json'}
     (out / 'runtime.json').write_text(json.dumps(manifest, indent=1))
     pwa = json.loads((out / 'manifest.json').read_text())
     pwa.update(name='Lean Offline', short_name='Lean Offline', start_url='./', scope='./', id='./')

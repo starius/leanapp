@@ -109,8 +109,10 @@ An experimental browser-only port is in [`web/`](web/README.md). It builds the d
 lean4game interface with a matching WebAssembly Lean engine and local game libraries.
 The output is static files for localhost or, after validation, static hosting. See
 its README for build instructions and the current verification requirements.
-`nix build .#web-nng4` builds a smaller Natural Number Game bundle; `nix build .#web`
-includes the full catalog. `nix run .#web-nng4` serves the sample locally.
+`nix build .#web` includes all 11 games; `nix run .#web` serves them locally.
+`nix build .#web-nng4` builds a smaller Natural Number Game bundle.
+Libraries use a browser disk cache to reduce RAM use; the engine runs entirely
+inside the browser and needs no external proof-checking backend.
 
 ## Building
 

@@ -89,16 +89,29 @@ let
     fileset = lib.fileset.unions [ ../web ../engine ../LICENSE ../credits/licenses.py
                                    ../content/games.json ];
   };
+  # Runtime/test/documentation edits should not rebuild the npm license scan, and
+  # changing a browser test should not recompress the complete game catalog.
+  webBundleSources = lib.fileset.toSource {
+    root = ../.;
+    fileset = lib.fileset.unions [ ../web/package.py ../web/runtime ../web/boot.mjs
+      ../web/console-boot.mjs ../web/service-worker.mjs ../web/serve.py
+      ../web/README-bundle.txt ../content/games.json ];
+  };
+  webNoticeSources = lib.fileset.toSource {
+    root = ../.;
+    fileset = lib.fileset.unions [ ../LICENSE ../credits/licenses.py ../web/make-notices.py ];
+  };
   webEngineScripts = lib.fileset.toSource {
     root = ../engine;
     fileset = lib.fileset.unions [ ../engine/build-lean-web.sh ../engine/patch-lean-sources.py
-      ../engine/patch-lean-web.py ../engine/patch-web-glue.py ../engine/check-web-abi.py
+      ../engine/patch-lean-web.py ../engine/check-web-abi.py
       ../engine/web-stdio.h ];
   };
   webEngine = callPackage ./web-engine.nix {
     inherit sources webSources;
     lean = lake.lean;
     engineScripts = webEngineScripts;
+    gluePatch = ../engine/patch-web-glue.py;
   };
   webClient = callPackage ./web-client.nix {
     inherit client;
@@ -106,12 +119,12 @@ let
   };
   webCredits = callPackage ./web-credits.nix {
     inherit sources webSources lake client clientPatches;
-    appSources = webApp;
+    appSources = webNoticeSources;
     emscripten = webEngine.emscripten;
   };
   web = callPackage ./web.nix {
     inherit console content;
-    appSources = webApp;
+    appSources = webBundleSources;
     client = webClient;
     engine = webEngine;
     credits = webCredits;

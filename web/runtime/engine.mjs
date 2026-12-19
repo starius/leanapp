@@ -1,5 +1,4 @@
 import { normalizeResult } from './results.mjs'
-import { Ring } from './ring.mjs'
 import { Lsp, frame } from './lsp.mjs'
 
 /** Import groups can reuse one file worker, as in Android's LevelDocuments. */
@@ -33,46 +32,43 @@ export class BrowserEngine {
         else if (data.type === 'log') console.debug('[Lean]', data.text)
         else if (data.type === 'ready') {
           clearTimeout(timer); this.rejectStart = null
-          this.input = new Ring(data.buffer, data.rings[0])
-          const output = new Ring(data.buffer, data.rings[1])
-          const stderr = new Ring(data.buffer, data.rings[2])
+          const port = this.port = data.port
           const decoder = new TextDecoder()
-          this.queue = []
           this.diagnostics = new Map()
-          this.lsp = new Lsp(bytes => this.queue.push(bytes), (method, params) => {
-            if (method === 'textDocument/publishDiagnostics') this.diagnostics.set(params.version, params.diagnostics)
-          })
-          this.poll = setInterval(() => {
-            try {
-              while (this.queue.length) {
-                const bytes = this.queue[0]
-                const chunk = bytes.subarray(0, 65536)
-                if (!this.input.write(chunk)) break
-                if (chunk.length === bytes.length) this.queue.shift()
-                else this.queue[0] = bytes.subarray(chunk.length)
+          this.lsp = new Lsp(bytes => port.postMessage(bytes, [bytes.buffer]), (method, params) => {
+            if (method === 'textDocument/publishDiagnostics') {
+              this.diagnostics.set(params.version, params.diagnostics)
+              for (const version of this.diagnostics.keys()) {
+                if (version < this.version - 1) this.diagnostics.delete(version)
               }
-              this.lsp.parser.push(output.read())
-              const errors = stderr.read()
-              if (errors.length) console.debug('[Lean]', decoder.decode(errors, { stream: true }))
+            }
+          })
+          port.onmessage = ({ data }) => {
+            if (this.worker !== worker || this.port !== port) return
+            try {
+              if (data.type === 'stdout') this.lsp.parser.push(data.bytes)
+              else if (data.type === 'stderr') console.debug('[Lean]', decoder.decode(data.bytes, { stream: true }))
+              else if (data.type === 'error') this.fail(new Error(data.error))
             } catch (error) { this.fail(error) }
-          }, 20)
+          }
           // File workers consume initialize without responding to it.
-          this.queue.push(frame({ jsonrpc: '2.0', id: 0, method: 'initialize', params: { processId: null, rootUri: null, capabilities: {} } }))
+          const initialize = frame({ jsonrpc: '2.0', id: 0, method: 'initialize', params: { processId: null, rootUri: null, capabilities: {} } })
+          port.postMessage(initialize, [initialize.buffer])
           resolve()
         }
       }
       const packs = [...new Set(game.packs)]
-      worker.postMessage({ type: 'start', base: this.base.href, game, uri, packs })
+      worker.postMessage({ type: 'start', base: this.base.href, game, uri, packs, libraryIndex: this.manifest.libraryIndex })
     })
   }
   fail(error) { this.stop(error) }
   stop(error = new Error('Lean stopped'), cancelQueued = true) {
     if (cancelQueued) this.epoch++
     this.rejectStart?.(error); this.rejectStart = null
-    clearInterval(this.poll)
+    this.port?.close(); this.port = null
     this.worker?.terminate(); this.worker = null
     this.lsp?.close(error); this.lsp = null
-    this.uri = null; this.game = null; this.input = null; this.queue = []; this.diagnostics = null
+    this.uri = null; this.game = null; this.diagnostics = null
   }
   check(game, input, readJSON, readText) {
     const epoch = this.epoch

@@ -4,14 +4,16 @@ This is a browser-only port. A static HTTP server serves files; Lean runs in a W
 Worker on the user's computer. There is no Lean process, Node API, Android bridge,
 CDN or remote proof-checking service at runtime.
 
-This port is experimental. The prepared sample bundle at `build/standalone` contains
-the Natural Number Game; the build accepts the complete existing game catalog too.
+This port is experimental. The default `web` target includes all 11 games from the
+existing catalog. The smaller `web-nng4` target contains the Natural Number Game.
 
 ## Verification status
 
 Tested with desktop Chromium 159 on a plain static server at a nested URL:
 
 - Desktop catalog, cover images, game page, hash navigation and shared-memory isolation.
+- All 11 catalog tiles and covers, with initial goals, rejection of a wrong proof
+  and completion of a reference proof in one level per game, on a plain static server.
 - Real Lean 4.36: initial goals, rejection of a wrong proof, and completed proofs in
   NNG Tutorial levels 1 and 2, using `Game.checkProof` and the same packed libraries
   as Android. Native Lean also completes Tutorial/1 with these libraries.
@@ -21,10 +23,34 @@ Tested with desktop Chromium 159 on a plain static server at a nested URL:
 - Unit tests cover UTF-8 transport, thread rings, API paths, result normalization,
   packing, engine/library compatibility and saved-console replay.
 
-The sample is about 431 MiB. Its first check loads roughly 1 GiB of libraries and
-uses several GB of RAM. The generated JavaScript loader uses compact exports and
-cached symbol indices to avoid repeatedly scanning the engine's large export table.
 Full parity across all 879 levels and other browsers has not been verified.
+
+### Memory and library storage
+
+Library files are read from a content-addressed browser disk cache (OPFS). Only
+packs actually read by Lean are fetched, checked and streamed to disk. The virtual
+filesystem retains metadata and one 1 MiB read buffer, instead of every library's
+contents. Common packs are shared between games, console sessions and tabs. The
+cache works offline from the bundled files; no external service is involved.
+
+The generated loader also avoids duplicate aliases for Lean exports and unused
+dynamic-linking globals, caches symbol indices, creates threads on demand and
+retains at most one idle thread. Function-table ordering is preserved for native
+symbol lookup across threads. Old diagnostic versions are discarded. A transport
+worker owns the shared engine buffer; the page holds a message port, so stopping
+or switching engines releases the old heap without waiting for page garbage collection.
+
+In the same Chromium 159 setup, the Nix NNG sample's Tutorial/1 with `rfl` reduced
+settled renderer RSS from **5.89 GiB to about 2.9 GiB** (about 50%). This is a Linux
+process measurement
+after a real proof and garbage collection; Chrome's task-manager figures may
+differ. The WebAssembly heap still accounts for about 1.3 GiB, and larger levels
+can require more. The full-catalog browser check reached **5.8 GiB** while loading
+the larger Mathlib-based games. There is no universal 3 GiB limit. The NNG sample's
+library cache uses roughly 1.1 GB of disk space. These figures describe those tests,
+not a maximum for every level.
+Three consecutive engine starts also finish at about 2.9 GiB without forced page
+garbage collection.
 
 ## Build
 
@@ -55,7 +81,7 @@ The Android APK remains the default package.
 
 ### Without Nix
 
-Use Linux, Python 3, Node 20+, the native Lean **v4.36.0** release toolchain, and
+Use Linux, Python 3.11+, Node 20+, the native Lean **v4.36.0** release toolchain, and
 Emscripten (the port is being tested with 6.0.9). CMake, Make, Git, curl and a native
 C compiler are also needed. The full engine/content build is substantial; use a
 machine with at least the resources described in [BUILDING.md](../BUILDING.md).
@@ -99,14 +125,18 @@ python3 build/standalone/serve.py build/standalone
 
 Any ordinary static server works, including `python3 -m http.server` in the output
 directory. Use a recent desktop browser with WebAssembly Memory64, shared memory,
-module service workers and gzip DecompressionStream support. Chromium is the initial
-validation target. Opening `index.html` as a `file://` URL does not work: browsers
+module service workers, gzip DecompressionStream, Web Locks and OPFS read-only
+synchronous access handles. Chromium in a normal window is the initial validation
+target. Private browsing may restrict the required storage. Opening `index.html`
+as a `file://` URL does not work: browsers
 restrict workers and service workers there. No internet connection is needed when
 serving the complete directory from localhost.
 
 Progress and console history are stored in the browser's storage for that origin.
 Keep the same hostname and port to keep using that progress, or export it before
-switching origins. Clearing site data deletes it. Saved console commands require
+switching origins. The library disk cache belongs to the same origin; clearing site
+data deletes both progress and cached libraries. The cache is rebuilt from the
+bundle when needed. Saved console commands require
 Continue before running again, because commands can execute code.
 
 ## Static hosting later
@@ -130,11 +160,35 @@ To reproduce the C++/JavaScript transport check without building Lean, run
 `web/serve.py`. This test exercises pthread startup and Unicode bytes; it does not
 check a proof.
 
-With Chromium running with `--remote-debugging-port=9222`, run
+With a dedicated Chromium profile (`--user-data-dir=/tmp/lean-browser-test`)
+running with `--remote-debugging-port=9222`, run
 `node web/tests/browser-smoke.mjs http://localhost:8000/` to check actual NNG
 proofs through the browser API, or add `--ui-only` to check the catalog and game page alone. `--ui-proof` also
 submits a tactic through the desktop interface and checks saved progress.
 `node web/tests/browser-console.mjs http://localhost:8000/` exercises the real console.
+
+Check one reference proof, empty goals and an invalid proof in **every bundled game**:
+
+```sh
+python3 web/tests/catalog-cases.py result-web > build/web-catalog-cases.json
+node web/tests/browser-catalog.mjs http://localhost:8000/ build/web-catalog-cases.json
+```
+
+For a repeatable memory measurement, use a dedicated Chromium instance and close
+other tabs in that instance. The benchmark creates and closes its own proof tab:
+
+```sh
+chromium --remote-debugging-port=9222 --user-data-dir=/tmp/lean-memory-test about:blank
+node web/tests/browser-memory.mjs http://localhost:8000/ build/web-memory.json
+# Also check that restarting the engine releases its previous heaps:
+node web/tests/browser-memory.mjs http://localhost:8000/ build/web-restarts.json --restarts=3
+```
+
+The report includes worker heap/filesystem sizes and thread counts. On Linux it
+also reads renderer RSS/PSS from `/proc`, before and after page garbage collection;
+compare `largestRendererRssBeforeGc` and `largestRendererRss` using the
+same Chromium build and settings. Set `LEAN_BROWSER_DEBUG_URL` to use a different
+DevTools port. Browser tests require Node with a built-in `WebSocket` (Node 22+).
 
 Release checks must use the real packaged engine in a desktop browser: load a
 world, inspect its empty goals/hints, submit a wrong proof, complete a level, move

@@ -1,0 +1,69 @@
+// Read-only library files. A separate worker handles asynchronous fetch/storage
+// while an Emscripten filesystem call waits synchronously for a bounded byte buffer.
+async function leanInstallLibraries(FS, base, packs, indexPath) {
+  const response = await fetch(new URL(indexPath, base), { cache: 'no-store' })
+  if (!response.ok) throw new Error('The library index is missing.')
+  const index = await response.json()
+  if (index.version !== 1) throw new Error('Unsupported library index version.')
+  const selected = new Set(packs)
+  const buffer = new SharedArrayBuffer(16 + 1024 * 1024)
+  const control = new Int32Array(buffer, 0, 4)
+  const bytes = new Uint8Array(buffer, 16)
+  const io = new Worker(new URL('runtime/library-worker.mjs', base), { type: 'module' })
+  await new Promise((resolve, reject) => {
+    io.onerror = event => reject(new Error(event.message))
+    io.onmessage = ({ data }) => {
+      if (data.type === 'ready') resolve()
+      else if (data.type === 'error') reject(new Error(data.error))
+    }
+    io.postMessage({ type: 'init', base, packs: Object.fromEntries(packs.map(p => [p, index.packs[p]])), buffer })
+  })
+  io.onmessage = ({ data }) => { if (data.type === 'stats') self.leanWebLibraryStats = data.stats }
+  io.onerror = event => {
+    const message = new TextEncoder().encode(event.message || 'Library storage worker failed')
+    bytes.set(message.subarray(0, bytes.length))
+    Atomics.store(control, 1, Math.min(message.length, bytes.length))
+    Atomics.store(control, 0, 3); Atomics.notify(control, 0)
+  }
+  const decoder = new TextDecoder()
+  let cachedPack, cachedOffset = 0, cachedSize = 0
+  function read(pack, offset, target, start, length, end) {
+    let done = 0
+    while (done < length) {
+      const position = offset + done
+      if (cachedPack === pack && position >= cachedOffset && position < cachedOffset + cachedSize) {
+        const count = Math.min(length - done, cachedOffset + cachedSize - position)
+        target.set(bytes.subarray(position - cachedOffset, position - cachedOffset + count), start + done)
+        done += count
+        continue
+      }
+      const count = Math.min(bytes.length, end - position)
+      Atomics.store(control, 0, 1)
+      io.postMessage({ type: 'read', pack, offset: offset + done, length: count })
+      while (Atomics.load(control, 0) === 1) {
+        const status = Atomics.wait(control, 0, 1, 120000)
+        if (status === 'timed-out') throw new Error(`Timed out loading Lean library ${pack}`)
+      }
+      const size = Atomics.load(control, 1)
+      if (Atomics.load(control, 0) === 3) throw new Error(decoder.decode(bytes.subarray(0, size)))
+      cachedPack = pack; cachedOffset = position; cachedSize = size
+      if (!size) break
+    }
+    return done
+  }
+  for (const [path, [pack, offset, size]] of Object.entries(index.files)) {
+    if (!selected.has(pack)) continue
+    const absolute = '/content/' + path
+    FS.mkdirTree(absolute.slice(0, absolute.lastIndexOf('/')))
+    FS.createDataFile(absolute.slice(0, absolute.lastIndexOf('/')), absolute.split('/').at(-1), null, true, false)
+    const node = FS.lookupPath(absolute).node
+    node.usedBytes = size
+    node.stream_ops = {
+      ...node.stream_ops,
+      read(stream, target, start, length, position) {
+        return read(pack, offset + position, target, start, Math.max(0, Math.min(length, size - position)), offset + size)
+      },
+      mmap() { throw new Error('Library mappings must use Lean’s allocated region reader.') },
+    }
+  }
+}

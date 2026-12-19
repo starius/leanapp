@@ -34,7 +34,10 @@ async function evaluate(expression) {
 async function waitFor(expression, description, limit = 120000) {
   const end = Date.now() + limit
   while (Date.now() < end) {
-    if (await evaluate(expression)) return
+    try { if (await evaluate(expression)) return }
+    catch (error) {
+      if (!/execution context|context was destroyed/i.test(error.message)) throw error
+    }
     await new Promise(r => setTimeout(r, 100))
   }
   throw new Error('Timed out: ' + description + ': ' + await evaluate('document.body.innerText'))

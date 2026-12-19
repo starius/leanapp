@@ -43,7 +43,7 @@ sed -i "s|@BASH@|$BASH|" "$BUILD/web-cc"
 chmod +x "$BUILD/web-cc"
 FLAGS='-sMEMORY64=1 -pthread'
 # Classic workers allow compact global exports instead of a 100+ MB list of declarations.
-LINK_FLAGS="-sMEMORY64=1 -sDECLARE_ASM_MODULE_EXPORTS=0 -sINITIAL_MEMORY=268435456 -sMAXIMUM_MEMORY=8589934592 -sSTACK_SIZE=16777216 -sPTHREAD_POOL_SIZE=8 -sPROXY_TO_PTHREAD=1 -sEXPORTED_RUNTIME_METHODS=FS,ENV,HEAPU8,callMain,addRunDependency,removeRunDependency"
+LINK_FLAGS="-sMEMORY64=1 -sDECLARE_ASM_MODULE_EXPORTS=0 -sINITIAL_MEMORY=268435456 -sMAXIMUM_MEMORY=8589934592 -sSTACK_SIZE=16777216 -sPTHREAD_POOL_SIZE=0 -sPROXY_TO_PTHREAD=1 -sEXPORTED_RUNTIME_METHODS=FS,ENV,HEAPU8,callMain,addRunDependency,removeRunDependency"
 emcmake cmake -S "$BUILD/lean4" -B "$BUILD/stage" "${LIBUV_ARGS[@]}" \
   -DSTAGE1_LEAN_EXTRA_LAKE_OPTS="Init Std Lean LeanExport LeanIR" \
   -DSTAGE1_PREV_STAGE="$HOST_TOOLCHAIN" -DLEANTAR="$HOST_TOOLCHAIN/bin/leantar" \
@@ -61,7 +61,7 @@ python3 "$HERE/check-web-abi.py" "$BUILD/lean4/src" "$BUILD/stage/stage1/lib/tem
 cmake --build "$BUILD/stage/stage1" --target lean -j"$JOBS"
 mkdir -p "$BUILD/out"
 cp "$BUILD/stage/stage1/bin/lean.js" "$BUILD/stage/stage1/bin/lean.wasm" "$BUILD/out/"
-python3 "$HERE/patch-web-glue.py" "$BUILD/out/lean.js"
+if [ "${LEAN_WEB_PATCH_GLUE:-1}" != 0 ]; then python3 "$HERE/patch-web-glue.py" "$BUILD/out/lean.js"; fi
 for f in "$BUILD/stage/stage1/bin/"*.worker.js; do [ ! -f "$f" ] || cp "$f" "$BUILD/out/"; done
 python3 - "$BUILD/out" "$REV" <<'PY'
 import json, sys
