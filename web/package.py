@@ -6,11 +6,18 @@ import hashlib
 import json
 import re
 import shutil
+import stat
 import struct
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PACK_SIZE = 24 * 1024 * 1024
+
+def copy_tree(source, target, **kwargs):
+    """Copy static inputs, making the copies editable even when inputs are in /nix/store."""
+    shutil.copytree(source, target, **kwargs)
+    for path in [target, *target.rglob('*')]:
+        path.chmod(path.stat().st_mode | stat.S_IWUSR)
 
 def packs_for(root, paths, out, prefix, compression=6):
     packs, chunk, size = [], [], 0
@@ -61,9 +68,9 @@ def main():
     if args.out.exists() and any(args.out.iterdir()): parser.error('--out must be empty (to avoid stale engine/library files)')
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(args.client, out, dirs_exist_ok=True)
-    shutil.copytree(HERE / 'runtime', out / 'runtime')
-    shutil.copytree(args.engine, out / 'engine')
+    copy_tree(args.client, out, dirs_exist_ok=True)
+    copy_tree(HERE / 'runtime', out / 'runtime')
+    copy_tree(args.engine, out / 'engine')
     for f in ('boot.mjs', 'console-boot.mjs', 'service-worker.mjs', 'serve.py'):
         shutil.copyfile(HERE / f, out / f)
     for f in ('credits.json', 'notices.txt'):
@@ -72,7 +79,7 @@ def main():
     credits = json.loads((out / 'credits.json').read_text())
     credits['games'] = [dict(g.get('credits') or {}, id=f"{g['owner']}/{g['repo']}", title=g['title']) for g in games]
     (out / 'credits.json').write_text(json.dumps(credits, ensure_ascii=False))
-    shutil.copytree(args.console, out / 'console')
+    copy_tree(args.console, out / 'console')
     console_index = (out / 'console/index.html').read_text().replace('<script src="console.js"></script>', '<script type="module" src="../console-boot.mjs"></script>')
     (out / 'console/index.html').write_text(console_index)
     font = next((out / 'assets').glob('JuliaMono-Regular*.ttf'))

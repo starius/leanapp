@@ -13,7 +13,7 @@ command -v emcc >/dev/null || { echo 'Emscripten is required (emcc, emcmake, emc
 mkdir -p "$BUILD"
 BUILD="$(cd "$BUILD" && pwd)"
 [ -d "$BUILD/lean4" ] || git clone --depth 1 --branch v4.36.0 https://github.com/leanprover/lean4 "$BUILD/lean4"
-[ "$(git -C "$BUILD/lean4" rev-parse HEAD)" = "$REV" ]
+[ "${LEAN_SRC_HASH:-$(git -C "$BUILD/lean4" rev-parse HEAD)}" = "$REV" ]
 [ -d "$BUILD/gmp-6.3.0" ] || { curl -fL https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz -o "$BUILD/gmp.tar.xz"; tar xJf "$BUILD/gmp.tar.xz" -C "$BUILD"; }
 if [ ! -f "$BUILD/gmp-install/lib/libgmp.a" ]; then
   (cd "$BUILD/gmp-6.3.0"
@@ -24,20 +24,27 @@ if [ ! -f "$BUILD/gmp-install/lib/libgmp.a" ]; then
    emmake make install)
 fi
 python3 "$HERE/patch-lean-sources.py" "$BUILD/lean4"
-python3 "$HERE/patch-lean-web.py" "$BUILD/lean4"
+LIBUV_ARGS=()
+if [ -d "$BUILD/libuv" ]; then
+  python3 "$HERE/patch-lean-web.py" "$BUILD/lean4" --libuv-source "$BUILD/libuv"
+  LIBUV_ARGS=(-DLEAN_WEB_LIBUV_SOURCE="$BUILD/libuv")
+else
+  python3 "$HERE/patch-lean-web.py" "$BUILD/lean4"
+fi
 cat > "$BUILD/web-cc" <<'WRAPPER'
-#!/usr/bin/env bash
+#!@BASH@
 for arg in "$@"; do
   if [ "$arg" = -c ]; then exec emcc -sMEMORY64=1 -pthread "$@"; fi
 done
 # Emscripten's C++ driver selects libc++ and the exception runtime when linking.
 exec em++ -sMEMORY64=1 -pthread "$@"
 WRAPPER
+sed -i "s|@BASH@|$BASH|" "$BUILD/web-cc"
 chmod +x "$BUILD/web-cc"
 FLAGS='-sMEMORY64=1 -pthread'
 # Classic workers allow compact global exports instead of a 100+ MB list of declarations.
 LINK_FLAGS="-sMEMORY64=1 -sDECLARE_ASM_MODULE_EXPORTS=0 -sINITIAL_MEMORY=268435456 -sMAXIMUM_MEMORY=8589934592 -sSTACK_SIZE=16777216 -sPTHREAD_POOL_SIZE=8 -sPROXY_TO_PTHREAD=1 -sEXPORTED_RUNTIME_METHODS=FS,ENV,HEAPU8,callMain,addRunDependency,removeRunDependency"
-emcmake cmake -S "$BUILD/lean4" -B "$BUILD/stage" \
+emcmake cmake -S "$BUILD/lean4" -B "$BUILD/stage" "${LIBUV_ARGS[@]}" \
   -DSTAGE1_LEAN_EXTRA_LAKE_OPTS="Init Std Lean LeanExport LeanIR" \
   -DSTAGE1_PREV_STAGE="$HOST_TOOLCHAIN" -DLEANTAR="$HOST_TOOLCHAIN/bin/leantar" \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS="$FLAGS" -DCMAKE_CXX_FLAGS="$FLAGS" \

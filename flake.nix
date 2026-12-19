@@ -1,5 +1,5 @@
 {
-  description = "Lean Offline: Lean 4 games and their checking, offline on Android";
+  description = "Lean Offline: offline Lean 4 games on Android and in desktop browsers";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
@@ -15,7 +15,17 @@
     in
     {
       packages = forAll (pkgs: import ./nix { inherit pkgs; });
-      apps = forAll (pkgs: {
+      apps = forAll (pkgs: let
+        packages = import ./nix { inherit pkgs; };
+        serve = bundle: {
+          type = "app";
+          program = toString (pkgs.writeShellScript "lean-offline-web" ''
+            exec ${pkgs.python3}/bin/python3 ${bundle}/serve.py ${bundle} "$@"
+          '');
+        };
+      in {
+        web = serve packages.web;
+        web-nng4 = serve packages.web-nng4;
         sign = {
           type = "app";
           program = "${(import ./nix { inherit pkgs; }).sign}/bin/lean-offline-sign";
@@ -25,6 +35,8 @@
           program = "${(import ./nix { inherit pkgs; }).verify}/bin/lean-offline-verify";
         };
       });
-      checks = forAll (pkgs: { inherit (import ./nix { inherit pkgs; }) toolchain-test; });
+      checks = forAll (pkgs: {
+        inherit (import ./nix { inherit pkgs; }) toolchain-test web-tests;
+      });
     };
 }

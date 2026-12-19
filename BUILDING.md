@@ -16,6 +16,12 @@ The APK is assembled from six parts, each built from pinned sources:
 
 ## With Nix
 
+The standalone desktop browser targets are described in [web/README.md](web/README.md#with-nix):
+`nix build .#web` builds the full catalog and `nix build .#web-nng4` builds a smaller
+Natural Number Game bundle. The default target below remains the Android APK.
+The local server started by `nix run .#web-nng4` disables HTTP caching so rebuilt
+files are refreshed even though Nix gives outputs fixed timestamps.
+
 On Linux (x86_64 or aarch64) with Nix, flakes enabled:
 
     nix build .
@@ -69,10 +75,14 @@ Every part is a package of the flake (`nix build .#NAME`):
 | `docs` | doc-gen4 built offline, then `docgen/build_docs.py` with Mathlib's prebuilt files |
 | `credits` | `credits/make_credits.py` with the pinned sources and the client's npm packages |
 | `apk` (default) | the unsigned APK: `apk-inputs.sh`, Gradle offline, `check-apk.sh` |
+| `web`, `web-nng4`, `web-with-docs` | standalone browser files: full catalog, NNG sample, or full catalog with documentation |
+| `web-engine`, `web-client`, `web-credits` | the browser's wasm64 engine, desktop client, and license notices |
+| `web-tests` | browser runtime and packaging unit tests, including read-only Nix inputs |
 | `lean`, `ndk`, `aapt2`, `androidSdk` | the tools |
 
 The games are built one after another: a game's `lake build` uses every core and a lot of
-memory. `nix flake check` runs `toolchain-test`, which exercises the Android tools.
+memory. `nix flake check` runs `toolchain-test`, which exercises the Android tools,
+and `web-tests` for the browser runtime and packaging.
 
 Google ships the NDK's compiler toolchain and `aapt2` only for x86_64 Linux. On an aarch64
 host the flake runs these same programs under QEMU user-mode emulation (`nix/x86-64.nix`,
@@ -86,6 +96,8 @@ takes an hour.
 ### Pinned inputs
 
 - `flake.lock`: nixpkgs.
+- `nix/web-sources.json`: the browser-specific libuv source (its Emscripten and LLVM
+  toolchain comes from the nixpkgs pin).
 - `nix/sources.json`: every source with its hash: Lean (source, and the release toolchains
   that build the games), libuv, OpenSSL, CaDiCaL, mimalloc, GMP, lean4game, each game and
   each Lake package of their manifests, doc-gen4 with the packages of its manifest, and MathJax.

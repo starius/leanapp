@@ -57,6 +57,12 @@ class BundleTest(unittest.TestCase):
                 path = tree / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(b'fixture')
             games = [{'owner': 'alice', 'repo': 'test', 'title': 'Test', 'dir': game_dir, 'leanPath': [f'{game_dir}/lib', core], 'leanGithash': 'test-revision'}]
             (content / 'games.json').write_text(json.dumps(games))
+            # Real Nix inputs have read-only directories and files. Packaging edits
+            # copied HTML/CSS and adds console assets without changing those inputs.
+            for directory in (client, console):
+                for path in directory.rglob('*'):
+                    path.chmod(0o555 if path.is_dir() else 0o444)
+                directory.chmod(0o555)
             command = ['python3', str(Path(__file__).parents[1] / 'package.py'), '--client', str(client), '--engine', str(engine), '--content', str(content), '--console', str(console), '--credits', str(credits)]
             out = root / 'out'
             subprocess.run([*command, '--out', str(out)], check=True, capture_output=True)

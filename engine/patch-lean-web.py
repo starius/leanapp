@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Patch the pinned Lean shell and stdio for the browser file worker."""
-import sys
+import argparse
 from pathlib import Path
 def update(path, text):
     if not path.exists() or path.read_text() != text:
         path.write_text(text)
 
-root = Path(sys.argv[1])
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('source', type=Path)
+parser.add_argument('--libuv-source', type=Path, help='prefetched writable libuv v1.48.0 source')
+args = parser.parse_args()
+root = args.source
 shell = root / 'src/util/shell.cpp'
 s = shell.read_text()
 a = s.index('    EM_ASM(\n', s.index('extern "C" LEAN_EXPORT int lean_main'))
@@ -52,7 +56,43 @@ cmake = root / 'src/CMakeLists.txt'
 s = cmake.read_text()
 s = s.replace('set(LIBUV_EMSCRIPTEN_FLAGS "${EMSCRIPTEN_SETTINGS}")',
               'set(LIBUV_EMSCRIPTEN_FLAGS "${EMSCRIPTEN_SETTINGS} ${CMAKE_C_FLAGS}")')
+# Nix supplies this source by hash. Keep the ordinary Git-based build as the fallback.
+if 'if(LEAN_WEB_LIBUV_SOURCE)' not in s:
+    start = s.index('  ExternalProject_Add(\n    libuv\n')
+    end = s.index('\n  set(LIBUV_INCLUDE_DIRS', start)
+    original = s[start:end]
+    local = '''  if(LEAN_WEB_LIBUV_SOURCE)
+    ExternalProject_Add(libuv
+      PREFIX libuv SOURCE_DIR "${LEAN_WEB_LIBUV_SOURCE}"
+      DOWNLOAD_COMMAND "" UPDATE_COMMAND "" PATCH_COMMAND ""
+      CMAKE_ARGS
+        -DCMAKE_BUILD_TYPE=Release -DLIBUV_BUILD_TESTS=OFF -DLIBUV_BUILD_SHARED=OFF -DCMAKE_AR=${CMAKE_AR}
+        -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE} -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+        -DCMAKE_C_FLAGS=${LIBUV_EMSCRIPTEN_FLAGS}
+      BUILD_IN_SOURCE ON INSTALL_COMMAND "")
+  else()
+'''
+    s = s[:start] + local + original + '\n  endif()' + s[end:]
+    # The include/archive locations also have to name the supplied source directory.
+    s = s.replace('  set(LIBUV_INCLUDE_DIRS "${CMAKE_BINARY_DIR}/libuv/src/libuv/include")\n'
+                  '  set(LIBUV_LDFLAGS "${CMAKE_BINARY_DIR}/libuv/src/libuv/libuv.a")',
+                  '''  if(LEAN_WEB_LIBUV_SOURCE)
+    set(LIBUV_INCLUDE_DIRS "${LEAN_WEB_LIBUV_SOURCE}/include")
+    set(LIBUV_LDFLAGS "${LEAN_WEB_LIBUV_SOURCE}/libuv.a")
+  else()
+    set(LIBUV_INCLUDE_DIRS "${CMAKE_BINARY_DIR}/libuv/src/libuv/include")
+    set(LIBUV_LDFLAGS "${CMAKE_BINARY_DIR}/libuv/src/libuv/libuv.a")
+  endif()''')
 update(cmake, s)
+if args.libuv_source:
+    cmake = args.libuv_source / 'CMakeLists.txt'
+    s = cmake.read_text()
+    marker = 'if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")'
+    if marker not in s:
+        s = s.replace('if(CMAKE_SYSTEM_NAME STREQUAL "Linux")',
+                      marker + '\n  list(APPEND uv_sources src/unix/no-proctitle.c)\nendif()\n\n'
+                      'if(CMAKE_SYSTEM_NAME STREQUAL "Linux")', 1)
+        update(cmake, s)
 
 system = root / 'src/runtime/uv/system.cpp'
 s = system.read_text().replace('lean_uv_os_get_group() {', 'lean_uv_os_get_group(uint64_t) {')

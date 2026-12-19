@@ -28,6 +28,33 @@ Full parity across all 879 levels and other browsers has not been verified.
 
 ## Build
 
+### With Nix
+
+On x86_64 or aarch64 Linux, build the smaller Natural Number Game bundle:
+
+```sh
+nix build .#web-nng4 -o result-web
+nix run .#web-nng4 -- --port 8000
+# Open http://localhost:8000/
+```
+
+`nix build .#web -o result-web` includes the full game catalog. `web-with-docs`
+also includes the offline documentation. The `web` and `web-nng4` apps only run
+the static HTTP server. You can copy the complete output directory to another
+computer and use any suitable static server there, without Nix installed.
+
+The flake fetches sources and npm packages by hash. Engine compilation and bundle
+assembly run in the Nix sandbox without network access; the existing pinned Lean
+toolchain and game builds are shared with Android. Emscripten/LLVM are pinned by
+`flake.lock`; the browser's libuv 1.48.0 source is pinned separately in
+`nix/web-sources.json`. This build does not need the Android SDK or NDK.
+
+Individual targets are `web-engine`, `web-client`, `web-credits`, and `web-tests`.
+Run `nix build .#web-tests` for the unit tests; `nix flake check` includes them too.
+The Android APK remains the default package.
+
+### Without Nix
+
 Use Linux, Python 3, Node 20+, the native Lean **v4.36.0** release toolchain, and
 Emscripten (the port is being tested with 6.0.9). CMake, Make, Git, curl and a native
 C compiler are also needed. The full engine/content build is substantial; use a

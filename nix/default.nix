@@ -1,8 +1,9 @@
-# The parts of the APK and the APK itself; see BUILDING.md.
+# The APK and standalone browser builds; see BUILDING.md and web/README.md.
 { pkgs }:
 let
   inherit (pkgs) lib callPackage;
   sources = lib.importJSON ./sources.json;
+  webSources = lib.importJSON ./web-sources.json;
   hashes = lib.importJSON ./hashes.json;
   orFake = h: if h == null || h == "" then lib.fakeHash else h;
   dir = d: lib.fileset.toSource { root = d; fileset = d; };
@@ -74,6 +75,51 @@ let
     python3 ${contentFinalize}/finalize_content.py $out --i18n ${contentFinalize}/i18n \
       --games ${contentFinalize}/games.json
   '';
+  # A smaller, complete web build for trying the port without building every game.
+  nngIndex = lib.findFirst (i: lib.toLower (builtins.elemAt sources.games i).id
+    == "leanprover-community/nng4") (throw "NNG4 source pin is missing")
+    (lib.range 0 (lib.length sources.games - 1));
+  contentNNG = pkgs.runCommand "lean-offline-content-nng4" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+    cp -r --no-preserve=mode ${builtins.elemAt games nngIndex} $out
+    python3 ${contentFinalize}/finalize_content.py $out --i18n ${contentFinalize}/i18n \
+      --games ${contentFinalize}/games.json
+  '';
+  webApp = lib.fileset.toSource {
+    root = ../.;
+    fileset = lib.fileset.unions [ ../web ../engine ../LICENSE ../credits/licenses.py
+                                   ../content/games.json ];
+  };
+  webEngineScripts = lib.fileset.toSource {
+    root = ../engine;
+    fileset = lib.fileset.unions [ ../engine/build-lean-web.sh ../engine/patch-lean-sources.py
+      ../engine/patch-lean-web.py ../engine/patch-web-glue.py ../engine/check-web-abi.py
+      ../engine/web-stdio.h ];
+  };
+  webEngine = callPackage ./web-engine.nix {
+    inherit sources webSources;
+    lean = lake.lean;
+    engineScripts = webEngineScripts;
+  };
+  webClient = callPackage ./web-client.nix {
+    inherit client;
+    webPatch = ../web/patch-client.py;
+  };
+  webCredits = callPackage ./web-credits.nix {
+    inherit sources webSources lake client clientPatches;
+    appSources = webApp;
+    emscripten = webEngine.emscripten;
+  };
+  web = callPackage ./web.nix {
+    inherit console content;
+    appSources = webApp;
+    client = webClient;
+    engine = webEngine;
+    credits = webCredits;
+  };
+  webNNG = web.override {
+    content = contentNNG;
+    credits = webCredits.override { games = [ (builtins.elemAt sources.games nngIndex) ]; };
+  };
   # the About page's credits and the license texts in the APK (from the merged content: its Lake
   # packages; a translation does not change them)
   appCredits = lib.fileset.toSource {
@@ -96,6 +142,13 @@ let
 in
 {
   inherit ndk aapt2 androidSdk mathlibCache engine client console contentMerged content docs credits apk;
+  inherit web;
+  web-nng4 = webNNG;
+  web-with-docs = web.override { inherit docs; };
+  web-engine = webEngine;
+  web-client = webClient;
+  web-credits = webCredits;
+  web-tests = callPackage ./web-tests.nix { appSources = webApp; };
   default = apk;
   sign = callPackage ./sign.nix { inherit androidSdk apk; };
   verify = callPackage ./verify.nix { inherit androidSdk apk; };
