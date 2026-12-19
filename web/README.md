@@ -18,6 +18,8 @@ Tested with desktop Chromium 159 on a plain static server at a nested URL:
   NNG Tutorial levels 1 and 2, using `Game.checkProof` and the same packed libraries
   as Android. Native Lean also completes Tutorial/1 with these libraries.
 - Submitting `rfl` through the desktop interface completes the level and saves progress.
+- Clicking code or monospaced goal text copies it, preserving selections and controls;
+  the browser copy command handles denied asynchronous clipboard writes.
 - Real console evaluation, definitions across commands, Undo, Stop, reload without
   replay and explicit Continue.
 - Unit tests cover UTF-8 transport, thread rings, API paths, result normalization,
@@ -166,6 +168,8 @@ running with `--remote-debugging-port=9222`, run
 proofs through the browser API, or add `--ui-only` to check the catalog and game page alone. `--ui-proof` also
 submits a tactic through the desktop interface and checks saved progress.
 `node web/tests/browser-console.mjs http://localhost:8000/` exercises the real console.
+Add `--clipboard --ui-only` to `browser-smoke.mjs` to check native clipboard writes,
+multiline code, goal text, selection/control exclusions and the copy-command fallback.
 
 Check one reference proof, empty goals and an invalid proof in **every bundled game**:
 

@@ -1,7 +1,7 @@
 // Launch Chromium with --remote-debugging-port=9222, then pass the static bundle URL.
 import assert from 'node:assert/strict'
 const url = process.argv[2]
-if (!url) throw new Error('usage: node web/tests/browser-smoke.mjs http://localhost:8000/ [--ui-only]')
+if (!url) throw new Error('usage: node web/tests/browser-smoke.mjs http://localhost:8000/ [--ui-only] [--clipboard]')
 const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
 const target = await fetch(`${devtools}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' }).then(r => r.json())
 const socket = new WebSocket(target.webSocketDebuggerUrl)
@@ -52,6 +52,61 @@ try {
     const error = await evaluate('document.body.innerText.includes("Something unexpected happened")')
     if (error || i === 59) throw new Error('Game page failed to render: ' + await evaluate('document.body.innerText'))
     await new Promise(r => setTimeout(r, 500))
+  }
+  if (process.argv.includes('--clipboard')) {
+    await call('Browser.grantPermissions', { origin: new URL(url).origin, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] })
+    await call('Page.bringToFront')
+    await evaluate(`(() => {
+      const fixture=document.createElement('div');fixture.id='clipboard-test';
+      fixture.style.cssText='position:fixed;inset:0 auto auto 0;z-index:99999;background:white;color:black;padding:16px;font:16px Arial';
+      fixture.innerHTML='<pre><code id="copy-code">  rw [h]&#10;rfl  </code></pre>'+
+        '<div id="copy-goal" style="font-family:monospace"><span id="copy-goal-token">n : ℕ</span></div>'+
+        '<button id="copy-button"><code>button action</code></button>'+
+        '<a id="copy-link" href="#clipboard-test"><code>link action</code></a>'+
+        '<div id="copy-tab" role="tab" style="font-family:monospace">tab action</div>'+
+        '<input id="copy-input" value="editor text" style="font-family:monospace">'+
+        '<div id="copy-editable" contenteditable="true" style="font-family:monospace">editable text</div>'+
+        '<p id="copy-prose">ordinary text</p>'+
+        '<code id="copy-cancelled">cancelled action</code>';
+      document.body.append(fixture);
+      document.getElementById('copy-link').onclick=event=>event.preventDefault();
+      document.getElementById('copy-cancelled').onclick=event=>event.preventDefault();
+    })()`)
+    async function click(id) {
+      const { x, y } = await evaluate(`(()=>{const r=document.getElementById(${JSON.stringify(id)}).getClientRects()[0];return{x:r.x+4,y:r.y+r.height/2}})()`)
+      await call('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, x, y })
+      await call('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, x, y })
+    }
+    async function copied(expected) {
+      for (let i = 0; i < 40; i++) {
+        if (await evaluate('navigator.clipboard.readText()') === expected) return
+        await new Promise(r => setTimeout(r, 50))
+      }
+      assert.equal(await evaluate('navigator.clipboard.readText()'), expected)
+    }
+    const command = ['rw [h]', 'rfl'].join(String.fromCharCode(10))
+    await evaluate('navigator.clipboard.writeText("before")')
+    await click('copy-code'); await copied(command)
+    assert.ok(await evaluate('document.getElementById("copy-code").classList.contains("lean-offline-copied")'))
+    await click('copy-goal-token'); await copied('n : ℕ')
+    for (const id of ['copy-button', 'copy-link', 'copy-tab', 'copy-input', 'copy-editable', 'copy-prose', 'copy-cancelled']) {
+      await evaluate('getSelection().removeAllRanges();navigator.clipboard.writeText("unchanged")')
+      await click(id)
+      await new Promise(r => setTimeout(r, 100))
+      await copied('unchanged')
+    }
+    await evaluate(`(() => {
+      const range=document.createRange();range.selectNodeContents(document.getElementById('copy-code'));
+      getSelection().removeAllRanges();getSelection().addRange(range);
+      document.getElementById('copy-code').click();
+    })()`)
+    await new Promise(r => setTimeout(r, 100))
+    await copied('unchanged')
+    assert.equal(await evaluate('getSelection().isCollapsed'), false)
+    await evaluate(`getSelection().removeAllRanges();Object.defineProperty(navigator.clipboard,'writeText',{configurable:true,value:()=>Promise.reject(new DOMException('Test denied write','NotAllowedError'))})`)
+    await click('copy-code'); await copied(command)
+    await evaluate(`delete navigator.clipboard.writeText;document.getElementById('clipboard-test').remove()`)
+    console.log('Real clipboard: code, goal text, preserved selection/controls and denied-API fallback passed.')
   }
   // Exercise the same-origin API shim directly; the proof still runs in a real worker.
   if (!process.argv.includes('--ui-only') && !process.argv.includes('--ui-proof-only')) {

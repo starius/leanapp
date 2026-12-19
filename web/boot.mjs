@@ -1,5 +1,6 @@
 import { isolate } from './runtime/isolation.mjs'
 import { installApi } from './runtime/api.mjs'
+import { installTapToCopy } from './runtime/clipboard.mjs'
 const base = new URL('./', import.meta.url)
 const status = document.getElementById('boot-status')
 try {
@@ -8,6 +9,7 @@ try {
     if (!response.ok) throw new Error('The standalone bundle is incomplete: runtime.json is missing.')
     const manifest = await response.json()
     installApi(base, manifest)
+    installTapToCopy()
     if (manifest.hasDocs) {
       const docs = await fetch(new URL('docs/offline-docs.json', base)).then(r => r.json())
       document.addEventListener('click', event => {
