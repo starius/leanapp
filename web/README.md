@@ -69,6 +69,15 @@ check. Time inside its read handler fell from 27.1 s to 3.2 s with cached librar
 These are individual instrumented runs, with overlapping phases; another cached
 run took 36.7 s under different load. Reusing that engine for Tutorial/2 took 4.4 s.
 
+The catalog's 79 NNG levels have 77 distinct direct-import lists. The current engine
+reuses a worker only for identical imports, so most level transitions restart it.
+Lean's stock file worker deliberately requests a process restart when imports
+change (`setupImports` in Lean 4.36's `Server/FileWorker.lean`). A substantial
+improvement needs a persistent import/environment cache with correct per-level
+visibility; simply disabling that restart guard or importing all future levels
+would risk changing the checker behavior. Allowing draft text while Lean starts
+could also reduce the wait before typing, independently of actual checker startup.
+
 The main startup target is importing libraries and creating the Lean environment.
 Useful next experiments are batching OPFS cache writes while preserving atomic
 publication, avoiding unnecessary engine restarts, and preparing the exact next
