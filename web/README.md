@@ -76,20 +76,40 @@ change (`setupImports` in Lean 4.36's `Server/FileWorker.lean`). A substantial
 improvement needs a persistent import/environment cache with correct per-level
 visibility; simply disabling that restart guard or importing all future levels
 would risk changing the checker behavior. Allowing draft text while Lean starts
-could also reduce the wait before typing, independently of actual checker startup.
+now lets the player type immediately, independently of actual checker startup.
+Execute and Enter remain blocked until the initial goals arrive. That result
+preserves the draft; checking a submitted command still locks the editor normally.
 
-The main startup target is importing libraries and creating the Lean environment.
-Useful next experiments are batching OPFS cache writes while preserving atomic
-publication, avoiding unnecessary engine restarts, and preparing the exact next
-level's environment while the player reads. Keeping an environment ready retains
-its RAM, so only one should be kept active.
+The retained disk-write optimization combines small decompressor chunks into
+1 MiB writes. It keeps atomic OPFS publication, checks the full decompressed size
+before publishing, and aborts failed writes. It never buffers an entire raw pack.
+Two runs on a 24 MiB core pack measured 379–551 ms with direct streaming versus
+204–265 ms with batching. A subsequent paired cold-cache Tutorial/1 check measured
+85.5 s before versus 46.1 s after, with time inside library reads falling from
+52.5 s to 19.4 s. Both loaded the same 62 packs and checked the same proof.
+Host and disk load vary considerably, as the earlier measurements show; these
+are observed runs, not guaranteed startup times. The Lean heap and settled RAM
+remain approximately the same.
+
+Engine files now live under a digest of both `lean.js` and `lean.wasm`.
+The bundled server allows long-lived HTTP caching only for these immutable engine
+URLs; manifests, HTML and mutable files still use `no-store`. A glue-only update
+changes the URL even when the Lean revision is unchanged, and fixed Nix timestamps
+cannot cause a stale engine. The console and pthreads use the same versioned URL.
+This enables browser engine/code caching on repeat loads; imports still dominate
+startup. Three real worker starts fetched each engine file only once. Compiled-code
+reuse depends on browser policy and was not measured separately. See
+[V8's code-caching guidance](https://v8.dev/blog/wasm-code-caching).
+
+Further startup work should target importing libraries and creating the Lean
+environment. Preparing the exact next level while the player reads retains that
+environment's RAM, so only one should be kept active.
 
 For larger RAM reductions, investigate the native symbol lookup/export machinery
 and the amount of core IR loaded. A wasm32 build would also require a matching new
-library/toolchain build and compatibility checks. These are proposals, not measured
-improvements. Engine HTTP/code caching is worth fixing alongside asset versioning;
-the current development server deliberately sends `no-store` to prevent stale Nix
-outputs. See [V8's code-caching guidance](https://v8.dev/blog/wasm-code-caching).
+library/toolchain build and compatibility checks. These remain proposals, not
+measured improvements. Core IR cannot simply be omitted: the pinned interpreter's
+native symbol lookup also consults IR declarations.
 
 ## Build
 
@@ -208,6 +228,9 @@ submits a tactic through the desktop interface and checks saved progress.
 Add `--clipboard --ui-only` to `browser-smoke.mjs` to check native clipboard writes,
 multiline code, goal text, the brief Copied message and its timer, selection/control
 exclusions and the copy-command fallback.
+Add `--ui-proof-only --startup-draft` to test typing during a held initial check,
+blocked submission, draft preservation and a real completed proof. This option
+clears progress in the dedicated test profile.
 
 Check one reference proof, empty goals and an invalid proof in **every bundled game**:
 
@@ -215,6 +238,9 @@ Check one reference proof, empty goals and an invalid proof in **every bundled g
 python3 web/tests/catalog-cases.py result-web > build/web-catalog-cases.json
 node web/tests/browser-catalog.mjs http://localhost:8000/ build/web-catalog-cases.json
 ```
+
+Use `--game=hhu-adam/robo` for a targeted Mathlib check after a runtime change;
+the catalog/cover checks still cover all bundled games.
 
 For a repeatable memory measurement, use a dedicated Chromium instance and close
 other tabs in that instance. The benchmark creates and closes its own proof tab:
@@ -224,9 +250,12 @@ chromium --remote-debugging-port=9222 --user-data-dir=/tmp/lean-memory-test abou
 node web/tests/browser-memory.mjs http://localhost:8000/ build/web-memory.json
 # Also check that restarting the engine releases its previous heaps:
 node web/tests/browser-memory.mjs http://localhost:8000/ build/web-restarts.json --restarts=3
+# First-use timing: deletes only the library disk cache in this test origin.
+node web/tests/browser-memory.mjs http://localhost:8000/ build/web-cold.json --cold-cache
 ```
 
-The report includes worker heap/filesystem sizes and thread counts. On Linux it
+The report includes elapsed proof-check startup time for each restart, worker
+heap/filesystem sizes and thread counts. On Linux it
 also reads renderer RSS/PSS from `/proc`, before and after page garbage collection;
 compare `largestRendererRssBeforeGc` and `largestRendererRss` using the
 same Chromium build and settings. Set `LEAN_BROWSER_DEBUG_URL` to use a different

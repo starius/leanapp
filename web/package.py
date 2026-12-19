@@ -80,7 +80,15 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     copy_tree(args.client, out, dirs_exist_ok=True)
     copy_tree(HERE / 'runtime', out / 'runtime')
-    copy_tree(args.engine, out / 'engine')
+    # Stable content URLs let the browser cache the large engine across worker
+    # restarts/reloads. Hash both files: a glue-only fix must change the URL too.
+    engine_hash = hashlib.sha256()
+    for name in ('lean.js', 'lean.wasm'):
+        engine_hash.update(name.encode() + b'\0')
+        with (args.engine / name).open('rb') as source:
+            while chunk := source.read(1024 * 1024): engine_hash.update(chunk)
+    engine_path = f'engine/{engine_hash.hexdigest()}/'
+    copy_tree(args.engine, out / engine_path)
     for f in ('boot.mjs', 'console-boot.mjs', 'service-worker.mjs', 'serve.py'):
         shutil.copyfile(HERE / f, out / f)
     for f in ('credits.json', 'notices.txt'):
@@ -134,7 +142,7 @@ def main():
         'packs': sorted({pack for unit, packs in units.items() if unit.startswith('lean/') for pack in packs}),
     }
     (out / 'library-index.json').write_text(json.dumps(library_index, separators=(',', ':')))
-    manifest = {'engine': engine, 'clientEntry': client_entry, 'games': games, 'console': console, 'hasDocs': bool(args.docs), 'libraryIndex': 'library-index.json'}
+    manifest = {'engine': engine, 'enginePath': engine_path, 'clientEntry': client_entry, 'games': games, 'console': console, 'hasDocs': bool(args.docs), 'libraryIndex': 'library-index.json'}
     (out / 'runtime.json').write_text(json.dumps(manifest, indent=1))
     pwa = json.loads((out / 'manifest.json').read_text())
     pwa.update(name='Lean Offline', short_name='Lean Offline', start_url='./', scope='./', id='./')

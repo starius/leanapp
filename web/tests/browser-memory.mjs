@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 const [url, reportPath] = process.argv.slice(2)
-if (!reportPath) throw Error('usage: node web/tests/browser-memory.mjs BUNDLE_URL REPORT.json [--restarts=3]')
+if (!reportPath) throw Error('usage: node web/tests/browser-memory.mjs BUNDLE_URL REPORT.json [--restarts=3] [--cold-cache]')
 const restarts = Number(process.argv.find(a => a.startsWith('--restarts='))?.split('=')[1] || 1)
 assert.ok(Number.isInteger(restarts) && restarts > 0)
 const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
@@ -65,6 +65,11 @@ try {
     await new Promise(r => setTimeout(r, 500))
     if (i === 119) throw Error('Catalog did not load')
   }
+  if (process.argv.includes('--cold-cache')) await evaluate(`(async()=>{
+    const root=await navigator.storage.getDirectory();
+    try {await root.removeEntry('lean-library-cache-v1',{recursive:true})}
+    catch(error){if(error.name!=='NotFoundError')throw error}
+  })()`)
   const result = await evaluate(`(async()=>{
     const base=new URL('./',location.href);
     const {BrowserEngine}=await import(new URL('runtime/engine.mjs',base));
@@ -72,13 +77,15 @@ try {
     const game=manifest.games.find(g=>g.repo==='nng4');
     const engine=window.memoryTestEngine=new BrowserEngine(base,manifest);
     const read=async p=>{const r=await fetch(new URL('content/'+p,base));if(!r.ok)throw Error(p);return r.text()};
-    let result;
+    let result;const startupMs=[];
     for(let i=0;i<${restarts};i++) {
       engine.stop();
+      const started=performance.now();
       result=await engine.check(game,{world:'Tutorial',level:1,tactics:['rfl'],hovers:true},async p=>JSON.parse(await read(p)),read);
+      startupMs.push(performance.now()-started);
       if(!result.completed)throw Error('Proof failed on engine start '+(i+1));
     }
-    return {completed:result.completed,restarts:${restarts}};
+    return {completed:result.completed,restarts:${restarts},startupMs};
   })()`)
   assert.equal(result.completed, true)
   const version = await fetch(devtools + '/json/version').then(r => r.json())

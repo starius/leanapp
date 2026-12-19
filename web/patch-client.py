@@ -28,6 +28,19 @@ p = root / 'client/src/components/Link.tsx'
 s = p.read_text().replace('<a href={href}', '<a href={new URL("#" + href, document.baseURI).href}', 1)
 p.write_text(s)
 
+# Drafts can be typed during the initial import. Keep submission blocked until
+# goals arrive, and keep the usual edit lock while checking a submitted command.
+p = root / 'client/src/Masks/Typewriter/CommandInput.tsx'
+s = p.read_text()
+s = s.replace('  disabled,\n', '  disabled,\n  inputDisabled = disabled,\n', 1)
+s = s.replace('  disabled: boolean\n', '  disabled: boolean\n  inputDisabled?: boolean\n', 1)
+s = s.replace('        disabled={disabled}', '        disabled={inputDisabled}', 1)
+p.write_text(s)
+p = root / 'client/src/Masks/Typewriter/TypewriterInput.tsx'
+s = p.read_text().replace('const disabled = isFetching || loading || otherGoal', 'const disabled = isFetching || !data || otherGoal', 1)
+s = s.replace('      disabled={disabled}', '      disabled={disabled}\n      inputDisabled={otherGoal || (!!data && isFetching)}', 1)
+p.write_text(s)
+
 # Browser storage and network behavior differ from Android's permission model.
 import json
 import re

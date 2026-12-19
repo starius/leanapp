@@ -2,8 +2,11 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 const [url, casesPath] = process.argv.slice(2)
-if (!casesPath) throw Error('usage: node web/tests/browser-catalog.mjs BUNDLE_URL CASES.json')
+if (!casesPath) throw Error('usage: node web/tests/browser-catalog.mjs BUNDLE_URL CASES.json [--game=OWNER/REPO]')
 const cases = JSON.parse(await readFile(casesPath, 'utf8'))
+const gameFilter = process.argv.find(arg => arg.startsWith('--game='))?.slice(7)
+const selected = gameFilter ? cases.filter(c => c.game === gameFilter) : cases
+assert.ok(selected.length, 'No reference case for ' + gameFilter)
 const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
 const target = await fetch(`${devtools}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' }).then(r => r.json())
 const socket = new WebSocket(target.webSocketDebuggerUrl)
@@ -53,7 +56,7 @@ try {
     }));
   })()`)
   assert.ok(images.every(i => i.width > 0))
-  for (const { game, ...input } of cases) {
+  for (const { game, ...input } of selected) {
     const result = await evaluate(`(async()=>{
       const start=await fetch('/api/lean/start/'+${JSON.stringify(game)},{method:'POST'}).then(r=>r.json());
       const check=async input=>{
@@ -73,7 +76,7 @@ try {
     console.log(`${game}: ${input.world}/${input.level} goals, wrong proof, completed reference passed.`)
   }
   assert.deepEqual(requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin), [])
-  console.log(`All ${cases.length} bundled games passed with local files only.`)
+  console.log(`All ${selected.length} selected games passed with local files only.`)
 } finally {
   socket.close()
   for (const p of pending.values()) { clearTimeout(p.timer); p.reject(Error('Test ended')) }

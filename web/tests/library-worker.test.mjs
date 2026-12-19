@@ -20,7 +20,7 @@ test('library worker persists verified packs, reopens them read-only and reports
         async getFile() { return new Blob([files.get(name)]) },
         async createWritable() {
           const chunks = []
-          return new WritableStream({ write(bytes) { chunks.push(bytes) }, async close() {
+          return new WritableStream({ write(bytes) { chunks.push(bytes.slice()) }, async close() {
             files.set(name, new Uint8Array(await new Blob(chunks).arrayBuffer()))
           } })
         },
@@ -71,4 +71,54 @@ test('library worker persists verified packs, reopens them read-only and reports
   const damaged = await start({ sha256: 'invalid-digest', size: body.length })
   assert.match(new TextDecoder().decode(await read(damaged)), /Damaged Lean library pack/)
   assert.equal(damaged.control[0], 3)
+  const incomplete = await start({ sha256, size: body.length + 1 })
+  assert.match(new TextDecoder().decode(await read(incomplete)), /Incomplete Lean library pack/)
+  assert.deepEqual(files.get(sha256 + '.pack'), body, 'failed replacement must preserve the published cache')
+})
+
+test('pack writes are bounded, byte-exact and abort before publishing on failure', async () => {
+  const source = await readFile(new URL('../runtime/library-worker.mjs', import.meta.url), 'utf8')
+  const context = vm.createContext({ self: {}, TextEncoder, Uint8Array })
+  vm.runInContext(source, context)
+  const writePack = vm.runInContext('writePack', context)
+  const body = Uint8Array.from({ length: 3 * 1024 * 1024 + 71 }, (_, i) => i % 251)
+  async function run({ size = body.length, failWrite = false, failRead = false } = {}) {
+    const writes = []
+    let offset = 0, closed = false, aborted = false, cancelled = false
+    const stream = new ReadableStream({
+      pull(controller) {
+        if (failRead && offset > 0) { controller.error(Error('decompression failed')); return }
+        if (offset === body.length) { controller.close(); return }
+        const next = Math.min(offset + 17003, body.length)
+        controller.enqueue(body.subarray(offset, next)); offset = next
+      },
+      cancel() { cancelled = true },
+    })
+    const file = { async createWritable() {
+      return new WritableStream({
+        write(bytes) { if (failWrite) throw Error('disk full'); writes.push(bytes.slice()) },
+        close() { closed = true },
+        abort() { aborted = true },
+      })
+    } }
+    let error
+    try { await writePack(stream, file, size) } catch (e) { error = e }
+    assert.ok(writes.every(b => b.length <= 1024 * 1024))
+    return { writes, closed, aborted, cancelled, error }
+  }
+  const complete = await run()
+  assert.equal(complete.error, undefined)
+  assert.equal(complete.closed, true)
+  assert.deepEqual(complete.writes.map(b => b.length), [1048576, 1048576, 1048576, 71])
+  assert.deepEqual(new Uint8Array(await new Blob(complete.writes).arrayBuffer()), body)
+  for (const options of [{ size: body.length + 1 }, { size: body.length - 1 }, { failRead: true }]) {
+    const result = await run(options)
+    assert.ok(result.error)
+    assert.equal(result.closed, false)
+    assert.equal(result.aborted, true)
+  }
+  const full = await run({ failWrite: true })
+  assert.match(full.error.message, /disk full/)
+  assert.equal(full.closed, false)
+  assert.equal(full.cancelled, true)
 })

@@ -74,6 +74,9 @@ class BundleTest(unittest.TestCase):
             out = root / 'out'
             subprocess.run([*command, '--out', str(out)], check=True, capture_output=True)
             runtime = json.loads((out / 'runtime.json').read_text())
+            engine_path = runtime['enginePath']
+            self.assertRegex(engine_path, r'^engine/[0-9a-f]{64}/$')
+            self.assertEqual((out / engine_path / 'lean.wasm').read_bytes(), (engine / 'lean.wasm').read_bytes())
             self.assertEqual(runtime['console']['leanPath'], [core])
             self.assertEqual(runtime['libraryIndex'], 'library-index.json')
             self.assertIn(core + '/Init.olean', json.loads((out / 'library-index.json').read_text())['files'])
@@ -83,6 +86,12 @@ class BundleTest(unittest.TestCase):
             self.assertTrue((out / '.nojekyll').exists())
             self.assertFalse((out / 'content' / game_dir / 'lib').exists())
             self.assertIn('../console-boot.mjs', (out / 'console/index.html').read_text())
+            # A glue-only change must invalidate engine URLs, despite a matching
+            # Lean revision and the fixed timestamps of Nix source files.
+            (engine / 'lean.js').write_bytes(b'new glue with the same Lean revision')
+            newer = root / 'newer'
+            subprocess.run([*command, '--out', str(newer)], check=True, capture_output=True)
+            self.assertNotEqual(json.loads((newer / 'runtime.json').read_text())['enginePath'], engine_path)
             games[0]['leanGithash'] = 'different-revision'
             (content / 'games.json').write_text(json.dumps(games))
             bad = subprocess.run([*command, '--out', str(root / 'bad')], capture_output=True, text=True)

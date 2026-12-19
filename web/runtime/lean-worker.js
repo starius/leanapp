@@ -10,12 +10,12 @@ if (self.name.startsWith('em-pthread')) {
     event.preventDefault()
   })
   try {
-    const { base, game, uri, packs, libraryIndex } = data
+    const { base, game, uri, packs, libraryIndex, enginePath = 'engine/' } = data
     self.Module = {
       noInitialRun: true,
       thisProgram: '/content/bin/lean',
-      mainScriptUrlOrBlob: new URL('engine/lean.js', base).href,
-      locateFile: name => new URL(`engine/${name}`, base).href,
+      mainScriptUrlOrBlob: new URL(enginePath + 'lean.js', base).href,
+      locateFile: name => new URL(enginePath + name, base).href,
       print: text => self.postMessage({ type: 'log', text }),
       printErr: text => self.postMessage({ type: 'log', text }),
       onExit: code => self.postMessage({ type: 'error', error: `Lean exited (code ${code})` }),
@@ -81,7 +81,7 @@ if (self.name.startsWith('em-pthread')) {
       Module.ENV.LEAN_SYSROOT = '/content'
       Module.ENV.LEAN_SRC_PATH = '/content/' + game.dir
     }
-    importScripts(new URL('engine/lean.js', base).href)
+    importScripts(new URL(enginePath + 'lean.js', base).href)
   } catch (error) {
     self.postMessage({ type: 'error', error: String(error?.stack || error) })
   }

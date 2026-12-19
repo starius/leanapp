@@ -6,6 +6,39 @@ const stats = { loadedPacks: 0, cachedPacks: 0, diskBytes: 0, bytesRead: 0 }
 const encoder = new TextEncoder()
 const scratch = new Uint8Array(1024 * 1024)
 let lastReport = 0
+// DecompressionStream emits small chunks. Coalesce them before crossing the
+// storage boundary, without buffering a whole decompressed pack in memory.
+async function writePack(stream, file, expectedSize) {
+  const reader = stream.getReader()
+  const writer = (await file.createWritable()).getWriter()
+  const batch = new Uint8Array(1024 * 1024)
+  let used = 0, total = 0
+  try {
+    for (;;) {
+      const { value, done } = await reader.read()
+      if (done) break
+      total += value.length
+      if (total > expectedSize) throw new Error('Incomplete Lean library pack: unexpected size')
+      let offset = 0
+      while (offset < value.length) {
+        const count = Math.min(batch.length - used, value.length - offset)
+        batch.set(value.subarray(offset, offset + count), used)
+        used += count; offset += count
+        if (used === batch.length) { await writer.write(batch); used = 0 }
+      }
+    }
+    if (total !== expectedSize) throw new Error('Incomplete Lean library pack: unexpected size')
+    if (used) await writer.write(batch.subarray(0, used))
+    // Publish only a complete pack. OPFS writable streams replace the old file
+    // atomically on close; failed downloads leave the previous cache untouched.
+    await writer.close()
+  } catch (error) {
+    await Promise.allSettled([reader.cancel(error), writer.abort(error)])
+    throw error
+  } finally {
+    reader.releaseLock(); writer.releaseLock()
+  }
+}
 async function openPack(name) {
   if (handles.has(name)) return handles.get(name)
   const meta = packs[name]
@@ -19,8 +52,7 @@ async function openPack(name) {
       const compressed = await response.arrayBuffer()
       const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', compressed))].map(b => b.toString(16).padStart(2, '0')).join('')
       if (digest !== meta.sha256) throw new Error(`Damaged Lean library pack: ${name}`)
-      const writable = await file.createWritable()
-      await new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip')).pipeTo(writable)
+      await writePack(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip')), file, meta.size)
       if ((await file.getFile()).size !== meta.size) throw new Error(`Incomplete Lean library pack: ${name}`)
       stats.loadedPacks++
     } else stats.cachedPacks++

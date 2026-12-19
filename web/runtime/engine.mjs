@@ -58,7 +58,7 @@ export class BrowserEngine {
         }
       }
       const packs = [...new Set(game.packs)]
-      worker.postMessage({ type: 'start', base: this.base.href, game, uri, packs, libraryIndex: this.manifest.libraryIndex })
+      worker.postMessage({ type: 'start', base: this.base.href, game, uri, packs, libraryIndex: this.manifest.libraryIndex, enginePath: this.manifest.enginePath })
     })
   }
   fail(error) { this.stop(error) }
