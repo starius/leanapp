@@ -47,8 +47,18 @@ async function copyText(text) {
 
 export function installTapToCopy() {
   const style = document.createElement('style')
-  style.textContent = '.lean-offline-copied{outline:2px solid currentColor;outline-offset:1px;border-radius:3px}'
+  style.textContent = '.lean-offline-copied{outline:2px solid currentColor;outline-offset:1px;border-radius:3px}' +
+    '.lean-offline-copy-notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2147483647;' +
+    'padding:8px 14px;border-radius:6px;background:#1f2937;color:white;font:14px system-ui,sans-serif;' +
+    'box-shadow:0 2px 10px #0003;pointer-events:none}.lean-offline-copy-notice[hidden]{display:none}'
   document.head.append(style)
+  const notice = document.createElement('output')
+  notice.className = 'lean-offline-copy-notice'
+  notice.setAttribute('role', 'status')
+  notice.setAttribute('aria-live', 'polite')
+  notice.hidden = true
+  document.body.append(notice)
+  let noticeTimeout
   document.addEventListener('click', async event => {
     if (event.defaultPrevented || event.button !== 0) return
     const selection = getSelection()
@@ -58,6 +68,10 @@ export function installTapToCopy() {
     if (!text) return
     try {
       if (!await copyText(text)) return
+      notice.textContent = 'Copied'
+      notice.hidden = false
+      clearTimeout(noticeTimeout)
+      noticeTimeout = setTimeout(() => { notice.hidden = true; notice.textContent = '' }, 1500)
       unit.classList.add('lean-offline-copied')
       setTimeout(() => unit.classList.remove('lean-offline-copied'), 400)
     } catch (error) { console.warn('Could not copy text', error) }

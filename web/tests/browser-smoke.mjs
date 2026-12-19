@@ -88,7 +88,13 @@ try {
     await evaluate('navigator.clipboard.writeText("before")')
     await click('copy-code'); await copied(command)
     assert.ok(await evaluate('document.getElementById("copy-code").classList.contains("lean-offline-copied")'))
+    assert.equal(await evaluate('document.querySelector(".lean-offline-copy-notice:not([hidden])").textContent'), 'Copied')
+    await new Promise(r => setTimeout(r, 1000))
     await click('copy-goal-token'); await copied('n : ℕ')
+    await new Promise(r => setTimeout(r, 700))
+    assert.ok(await evaluate('!!document.querySelector(".lean-offline-copy-notice:not([hidden])")'), 'another copy must restart the notice timer')
+    await new Promise(r => setTimeout(r, 1000))
+    assert.ok(await evaluate('document.querySelector(".lean-offline-copy-notice").hidden'), 'copy notice must disappear')
     for (const id of ['copy-button', 'copy-link', 'copy-tab', 'copy-input', 'copy-editable', 'copy-prose', 'copy-cancelled']) {
       await evaluate('getSelection().removeAllRanges();navigator.clipboard.writeText("unchanged")')
       await click(id)

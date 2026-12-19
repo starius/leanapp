@@ -54,6 +54,34 @@ not a maximum for every level.
 Three consecutive engine starts also finish at about 2.9 GiB without forced page
 garbage collection.
 
+### Startup investigation
+
+Instrumented NNG Tutorial/1 runs on the same Chromium 159 machine measured:
+
+| Phase | Empty library disk cache | Populated library disk cache |
+| --- | ---: | ---: |
+| Wasm fetch and instantiation | 1.5 s | 1.3 s |
+| Complete worker startup, including filesystem setup | 3.6 s | 3.8 s |
+| First completed proof, from the start | 49.7 s | 23.1 s |
+
+The filesystem serviced about 26,000 reads and delivered 1.0 GiB during that first
+check. Time inside its read handler fell from 27.1 s to 3.2 s with cached libraries.
+These are individual instrumented runs, with overlapping phases; another cached
+run took 36.7 s under different load. Reusing that engine for Tutorial/2 took 4.4 s.
+
+The main startup target is importing libraries and creating the Lean environment.
+Useful next experiments are batching OPFS cache writes while preserving atomic
+publication, avoiding unnecessary engine restarts, and preparing the exact next
+level's environment while the player reads. Keeping an environment ready retains
+its RAM, so only one should be kept active.
+
+For larger RAM reductions, investigate the native symbol lookup/export machinery
+and the amount of core IR loaded. A wasm32 build would also require a matching new
+library/toolchain build and compatibility checks. These are proposals, not measured
+improvements. Engine HTTP/code caching is worth fixing alongside asset versioning;
+the current development server deliberately sends `no-store` to prevent stale Nix
+outputs. See [V8's code-caching guidance](https://v8.dev/blog/wasm-code-caching).
+
 ## Build
 
 ### With Nix
@@ -169,7 +197,8 @@ proofs through the browser API, or add `--ui-only` to check the catalog and game
 submits a tactic through the desktop interface and checks saved progress.
 `node web/tests/browser-console.mjs http://localhost:8000/` exercises the real console.
 Add `--clipboard --ui-only` to `browser-smoke.mjs` to check native clipboard writes,
-multiline code, goal text, selection/control exclusions and the copy-command fallback.
+multiline code, goal text, the brief Copied message and its timer, selection/control
+exclusions and the copy-command fallback.
 
 Check one reference proof, empty goals and an invalid proof in **every bundled game**:
 
