@@ -103,7 +103,9 @@ takes an hour.
   that build the games), libuv, OpenSSL, CaDiCaL, mimalloc, GMP, lean4game, each game and
   each Lake package of their manifests, doc-gen4 with the packages of its manifest, and MathJax.
   `nix/update-sources.py` regenerates it from `content/games.json` and the games' and
-  doc-gen4's `lake-manifest.json`.
+  doc-gen4's `lake-manifest.json`. Game manifests are read after their compatibility
+  patches, so the pins match the versions actually built. `--games-only` refreshes
+  game inputs while retaining engine, toolchain and documentation pins.
 - `content/games.json` is shared by APK and web, including groups, credits and translations.
   `cover_image` selects app-owned artwork from `content/covers`; the finalize step copies
   it and updates tile metadata before either platform packs its content.
@@ -111,6 +113,10 @@ takes an hour.
   `validation_targets` builds extra correctness models, such as QIGame's `Model`, before
   packing. Only the `Game` import closure is distributed, so a validation-only model does
   not enlarge the runtime libraries. Both the Nix and manual builders honor these fields.
+  `package_patches` maps a pinned Lake package name to patches in
+  `content/patches/REPO`, applied after dependency checkout and before Lake loads it.
+  Three-Valued Semantics uses this for its original linglib dependency; its port
+  preserves the imported course API on Lean 4.36.
 - `nix/hashes.json`: hashes known only from a build: the Mathlib cache and the client's npm
   packages. To update one, set it to `""` and build: Nix reports the new hash.
 - `nix/gradle-deps.json`: the Gradle and Maven artifacts (nixpkgs' Gradle support). To update

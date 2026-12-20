@@ -4,19 +4,27 @@ This is a browser-only port. A static HTTP server serves files; Lean runs in a W
 Worker on the user's computer. There is no Lean process, Node API, Android bridge,
 CDN or remote proof-checking service at runtime.
 
-This port is experimental. The default `web` target includes all 14 games from the
+This port is experimental. The default `web` target includes all 17 games from the
 existing catalog. The smaller `web-nng4` target contains the Natural Number Game.
 
 ## Verification status
 
-Tested with desktop Chromium 159 on a plain static server at a nested URL:
+Tested with desktop Chromium 159 on a plain static server, including earlier
+nested-URL checks and the 0.8.0 course checks at the root URL:
 
 - Desktop catalog, cover images, game page, hash navigation and shared-memory isolation.
-- All 14 catalog tiles, available covers, group placement and desktop two-column layout.
-  The original eleven games have earlier one-level proof smoke tests. For the three
-  new games, first/last-level checks passed all 46 references across 23 worlds, with
+- All 17 catalog tiles and covers, group placement and desktop two-column layout.
+  The original eleven games have earlier one-level proof smoke tests. For the algebra
+  and two quantum courses, first/last-level checks passed 46 references across 23 worlds, with
   empty/invalid proofs checked in each world and only local network requests.
   Native Lean separately passed every one of their 233 references.
+- Physics, Three-Valued Semantics and Microeconomics add 77 levels. All 77 references
+  pass native checks; all 77 browser references pass with world-start negative checks
+  and revisits. The finite-menu existence reference uses a flatter induction to stay
+  within the browser's WebAssembly stack depth. Very deeply nested player proofs
+  can still reach that limit. All 27 additional language dictionaries and translated
+  inventory category selections were checked. See the
+  [0.8.0 validation record](../research/physics-semantics-microeconomics-validation-2026-12-20.json).
 - Real Lean 4.36: initial goals, rejection of a wrong proof, and completed proofs in
   NNG Tutorial levels 1 and 2, using `Game.checkProof` and the same packed libraries
   as Android. Native Lean also completes Tutorial/1 with these libraries.
@@ -28,7 +36,7 @@ Tested with desktop Chromium 159 on a plain static server at a nested URL:
 - Unit tests cover UTF-8 transport, thread rings, API paths, result normalization,
   packing, engine/library compatibility and saved-console replay.
 
-Full parity across all 1,112 levels and other browsers has not been verified.
+Full parity across all 1,189 levels and other browsers has not been verified.
 
 ### Memory and library storage
 
@@ -39,6 +47,13 @@ Separate QIGame validation continued during these runs, so timings are observati
 not isolated benchmark guarantees; RSS samples are not captured allocation peaks.
 The raw reports are in `research/abstract-algebra-browser-memory*-2026-12-20.json`.
 Caching helps startup, while course imports still require substantial RAM.
+
+The first Physics reference was also sampled in a fresh, dedicated Chromium profile:
+about **4.1 GiB** renderer RSS after GC, with **66.7 / 36.8 s** for its first and second
+starts. Two independent proof replays were active during this measurement; these
+timings are not a controlled comparison with the algebra samples. Memory remains
+substantial and this sample is not a peak or upper bound. `browser-memory.mjs`
+accepts `--case-file=CASE.json`, an object from `catalog-cases.py`, to profile another course.
 
 Library files are read from a content-addressed browser disk cache (OPFS). Only
 packs actually read by Lean are fetched, checked and streamed to disk. The virtual
@@ -293,4 +308,4 @@ the console's `#eval`, `#check`, definitions across commands, Undo, Stop, saved
 session Continue and file export. Test again from a nested URL on a plain static
 server with no configured isolation headers, and with external requests blocked.
 Compare proof results against `tools/check_level.py` / `tools/run_gates.py`; the
-small transport tests do not establish proof-checking parity for all 1,112 levels.
+small transport tests do not establish proof-checking parity for all 1,189 levels.

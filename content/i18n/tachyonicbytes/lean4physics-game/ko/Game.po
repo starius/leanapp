@@ -1,0 +1,1834 @@
+msgid ""
+msgstr "Project-Id-Version: tachyonicbytes/lean4physics-game\n"
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Game-Revision: 1bae85e5a5c9dde1abef66971c931c597f9e8e4d\n"
+"Last-Translator: Astra 6.3 Ultra\n"
+"X-Review-Scope: Reviewed against Lean statements and course context. Native-speaker review pending."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:6
+msgid "A conserved energy-volume product"
+msgstr "에너지와 부피로 나타낸 보존량"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:34
+msgid "A constant need not be specified in advance: an existential statement can assert that such a value exists. Here you supplied it explicitly. We will meet similar statements when Physlib derives constant velocity from zero acceleration."
+msgstr "상수를 미리 정할 필요는 없습니다. 존재 명제로 그런 값이 있다는 것을 나타낼 수 있습니다. 여기서는 그 값을 직접 제시했습니다. 나중에 Physlib에서 가속도가 0이라는 조건으로부터 속도가 일정함을 이끌어 낼 때 비슷한 명제가 나옵니다."
+
+#. §0: $$
+#. \\frac{x(t_2)-x(t_1)}{t_2-t_1}=v(t_1),\\qquad t_2\\ne t_1.
+#. $$
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:13
+msgid "A free particle follows a straight-line trajectory. Show that its average velocity over any nonzero time interval agrees with its instantaneous velocity at the start of that interval.\n"
+"\n"
+"§0\n"
+"\n"
+"This challenge brings together your displacement, average-velocity and instantaneous-velocity results. Decide which earlier results connect the two sides. All the tools you need are already in your inventory. Optional hints are available if you get stuck."
+msgstr "자유 입자가 직선을 따라 등속 운동을 합니다. 길이가 0이 아닌 임의의 시간 구간에서 평균 속도가 그 구간의 시작 시각에서의 순간 속도와 같음을 보이세요.\n"
+"\n"
+"§0\n"
+"\n"
+"이 과제에서는 변위, 평균 속도, 순간 속도에 관한 결과를 한데 모읍니다. 앞서 얻은 결과 중 어떤 것이 등식의 양변을 연결하는지 판단하세요. 필요한 도구는 모두 인벤토리에 있습니다. 막히면 힌트를 열어 볼 수 있습니다."
+
+#. §0: `s : FreeParticle`
+#. §1: `s.mass`
+#. §2: `s.mass_pos`
+#. §3: $m>0$
+#. §4: `exact h`
+#. §5: `FreeParticle`
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:12
+msgid "A free particle is an idealised object with zero net force acting on it. Its mass is positive. We study its motion along a straight line, ignoring its size and internal structure.\n"
+"\n"
+"Physlib represents the particle with §0. This structure stores two fields: §1, a real number, and §2, a proof that the mass is positive. The physical condition is §3.\n"
+"\n"
+"Your first proof is to retrieve that condition. The tactic §4 finishes a goal when h already proves it. Here the proof is stored inside the particle itself.\n"
+"\n"
+"A particle is not its motion. Physlib supplies trajectories separately, and the zero-force equation of motion is a separate proposition. Merely choosing a §5 and a trajectory does not prove that the trajectory obeys that equation. We will first study straight-line motions, then connect them to Newton's law in Acceleration."
+msgstr "자유 입자는 작용하는 알짜힘이 0인 이상화된 물체입니다. 입자의 질량은 양수입니다. 여기서는 크기와 내부 구조를 무시하고 직선 위에서의 운동을 살펴봅니다.\n"
+"\n"
+"Physlib에서는 입자를 §0으로 나타냅니다. 이 구조체에는 두 필드가 있습니다. §1에는 실수가, §2에는 질량이 양수라는 증명이 들어 있습니다. 이 물리적 조건을 식으로 쓰면 §3입니다.\n"
+"\n"
+"첫 번째 증명에서는 이 조건을 꺼내 쓰면 됩니다. 전술 §4는 h가 이미 목표를 증명할 때 그 목표를 닫습니다. 여기서는 증명이 입자 자체에 들어 있습니다.\n"
+"\n"
+"입자와 그 운동은 구별해야 합니다. Physlib에서는 궤적을 따로 주며, 알짜힘이 0일 때의 운동 방정식도 별개의 명제입니다. §5와 궤적을 선택하는 것만으로는 그 궤적이 운동 방정식을 만족한다는 증명이 되지 않습니다. 먼저 직선 운동을 살펴본 다음 ‘가속도’ 세계에서 이 운동을 뉴턴 법칙과 연결합니다."
+
+#. §0: $v_0$
+#. §1: $v(t)=v_0$
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:14
+msgid "A free particle obeys the zero-force equation of motion at every instant, and its trajectory is twice continuously differentiable. Prove that one velocity describes its entire motion.\n"
+"\n"
+"The conclusion is that some constant §0 satisfies §1 for every t. That constant need not be zero: a free particle can keep moving.\n"
+"\n"
+"Combine the two preceding results. The particle supplies positive mass, hLaw supplies the equation of motion, and hcont supplies smoothness. No additional physical assumption is needed."
+msgstr "자유 입자가 모든 시각에 알짜힘이 0인 운동 방정식을 만족하며 궤적은 두 번 연속 미분 가능합니다. 하나의 속도로 운동 전체를 설명할 수 있음을 증명하세요.\n"
+"\n"
+"결론은 모든 t에 대해 §1을 만족하는 상수 §0이 존재한다는 것입니다. 그 상수가 꼭 0일 필요는 없습니다. 자유 입자는 계속 움직일 수 있습니다.\n"
+"\n"
+"앞의 두 결과를 결합하세요. 입자에서 질량이 양수라는 증명을, hLaw에서 운동 방정식을, hcont에서 매끄러움 조건을 얻습니다. 더 필요한 물리적 가정은 없습니다."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:8
+msgid "A linear velocity law"
+msgstr "시간에 따라 선형으로 변하는 속도"
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:22
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:25
+msgid "A pointwise velocity law determines the velocity function."
+msgstr "각 시각의 속도를 정하는 법칙은 속도 함수를 결정합니다."
+
+#. §0: $$
+#. ma(t)=0\\quad\\Longrightarrow\\quad E_k(t)=\\frac12 mv_0^2\\quad\\text{for smooth motion}.
+#. $$
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:13
+msgid "A smooth free-particle trajectory obeys Newton's law at every instant. Prove that its kinetic energy has one value throughout the motion.\n"
+"\n"
+"§0\n"
+"\n"
+"The Acceleration boss already established what this equation of motion implies about velocity. Combine that result with the kinetic-energy definition and the existence-proof technique from the preceding level.\n"
+"\n"
+"The equation of motion and smoothness are explicit assumptions. An arbitrary trajectory does not come with a conservation law."
+msgstr "자유 입자의 매끄러운 궤적이 모든 시각에 뉴턴 법칙을 만족합니다. 운동 내내 운동 에너지의 값이 하나로 일정함을 증명하세요.\n"
+"\n"
+"§0\n"
+"\n"
+"가속도의 최종 과제에서 이 운동 방정식이 속도에 대해 무엇을 뜻하는지 이미 증명했습니다. 그 결과를 운동 에너지의 정의 및 이전 단계에서 쓴 존재 증명 기법과 결합하세요.\n"
+"\n"
+"운동 방정식과 매끄러움은 명시적인 가정입니다. 임의의 궤적에 보존 법칙이 저절로 주어지지는 않습니다."
+
+#. §0: $$
+#. v(t)=0\\quad\\text{for every }t.
+#. $$
+#. §1: `∃ v`
+#. §2: `use 0`
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:12
+msgid "A stationary object is a special case of constant velocity: its velocity is always zero.\n"
+"\n"
+"§0\n"
+"\n"
+"The symbol §1 asks you to provide a velocity that makes the rest of the statement true. Use §2 to choose zero. The remaining goal is an equality at every time.\n"
+"\n"
+"Introduce an arbitrary time, then reuse the stationary-velocity result you proved earlier. This combines an existential witness (“there is a constant”) with a universal claim (“it works at every instant”)."
+msgstr "정지 상태는 속도가 일정한 경우의 하나입니다. 정지한 물체의 속도는 언제나 0입니다.\n"
+"\n"
+"§0\n"
+"\n"
+"기호 §1은 나머지 명제가 참이 되도록 하는 속도를 하나 제시하라는 뜻입니다. §2 명령으로 0을 선택하세요. 이제 모든 시각에 등식이 성립함을 보이면 됩니다.\n"
+"\n"
+"임의의 시각을 도입한 다음 앞서 증명한 정지 상태의 속도에 관한 결과를 다시 사용하세요. 여기서는 존재를 보이는 구체적인 값(‘어떤 상수가 있다’)과 보편 명제(‘그 값이 모든 시각에 들어맞는다’)를 결합합니다."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:37
+msgid "A stationary position curve has zero instantaneous velocity. This is a result about its motion, obtained from the derivative of its position."
+msgstr "위치가 변하지 않으면 순간 속도는 0입니다. 위치를 미분해 물체의 운동에 관한 이 결과를 얻었습니다."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:8
+msgid "A straight line has constant slope"
+msgstr "직선의 기울기는 일정하다"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:29
+msgid "A temperature reading depends on a chosen scale. This type uses absolute scales with zero at absolute zero; Celsius is not represented by simply storing its numerical reading."
+msgstr "온도 측정값은 선택한 온도 눈금에 따라 달라집니다. 이 타입은 절대 영도를 0으로 삼는 절대온도 눈금을 사용합니다. 섭씨 온도의 수치만 그대로 저장해서는 해당 온도를 나타낼 수 없습니다."
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:6
+msgid "A temperature rise"
+msgstr "온도 상승"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:6
+msgid "Absolute temperature"
+msgstr "절대 온도"
+
+#: Game/Levels/Acceleration.lean:11
+msgid "Acceleration"
+msgstr "가속도"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:36
+msgid "Acceleration is a at every chosen instant. For a linear velocity law, average and instantaneous acceleration agree, just as they did for velocity in uniform motion."
+msgstr "어떤 시각을 택해도 가속도는 a입니다. 속도가 시간에 따라 선형으로 변할 때 평균 가속도와 순간 가속도는 일치합니다. 등속 운동에서 평균 속도와 순간 속도가 일치했던 것과 같습니다."
+
+#. §0: $a(t)=dv/dt$
+#: Game/Levels/Acceleration.lean:12
+msgid "Acceleration measures change in velocity: §0. Continue studying the same free-particle model, without introducing a different kind of particle.\n"
+"\n"
+"Calculate interval averages, differentiate an affine velocity law and identify zero acceleration. Then introduce the free-particle equation of motion and the smoothness needed to deduce constant velocity. The boss combines these results to establish uniform motion from Newton's law."
+msgstr "가속도는 속도의 변화를 나타내며 §0으로 표현합니다. 다른 종류의 입자를 도입하지 않고 같은 자유 입자 모형을 계속 공부합니다.\n"
+"\n"
+"구간의 평균을 계산하고 속도를 나타내는 아핀 함수를 미분하며 가속도가 언제 0인지 알아봅니다. 이어서 자유 입자의 운동 방정식과 속도가 일정함을 이끌어 내는 데 필요한 매끄러움 조건을 도입합니다. 최종 과제에서는 이 결과들을 결합해 뉴턴 법칙으로부터 등속 운동을 이끌어 냅니다."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:21
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:24
+msgid "Affine average and instantaneous velocities agree on nonzero intervals."
+msgstr "위치가 시간의 아핀 함수이면 시간 차이가 0이 아닌 구간에서 평균 속도와 순간 속도가 같습니다."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:22
+#: Game/Levels/UniformMotion/L03_Displacement.lean:25
+msgid "Affine displacement equals velocity times elapsed time."
+msgstr "위치가 시간의 아핀 함수이면 변위는 속도와 경과 시간의 곱입니다."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:24
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:27
+msgid "Affine velocity equals the slope."
+msgstr "위치가 시간의 아핀 함수이면 속도는 그 기울기와 같습니다."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:22
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:25
+msgid "Affine velocity has average acceleration a."
+msgstr "속도가 시간의 아핀 함수이면 평균 가속도는 a입니다."
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:23
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:26
+msgid "Affine velocity has instantaneous acceleration a."
+msgstr "속도가 시간의 아핀 함수이면 순간 가속도는 a입니다."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:22
+#: Game/Levels/UniformMotion/L07_Uniform.lean:25
+msgid "Affine velocity is constant."
+msgstr "위치가 시간의 아핀 함수이면 속도는 일정합니다."
+
+#. §0: `change Time.deriv (fun _ : Time => x₀) t = 0`
+#. §1: `exact Time.deriv_const x₀`
+#: Game/Levels/UniformMotion/L05_AtRest.lean:33
+msgid "After §0, use §1."
+msgstr "§0 다음에 §1을 사용하세요."
+
+#. §0: `rw [hvel, hvel]`
+#. §1: `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by`
+#. §2: `ring`
+#. §3: `rw [h]`
+#. §4: `exact mul_div_cancel_right₀ a hΔ`
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:31
+msgid "After §0, write §1 with an indented §2. Then use §3 and §4."
+msgstr "§0 다음에 §1을 쓰고 다음 줄에 §2를 들여 쓰세요. 이어서 §3과 §4를 사용하세요."
+
+#. §0: $c=1$
+#. §1: $U_a=2$
+#. §2: $V_a=8$
+#. §3: $U_b=4$
+#. §4: $V_b$
+#. §5: $$
+#. U_a=2,\\quad V_a=8,\\quad U_b=4,\\quad S_a=S_b.
+#. $$
+#. §6: `(by norm_num)`
+#: Game/Levels/Thermodynamics/L08_Compression.lean:11
+msgid "An ideal gas undergoes an isentropic compression in the model with §0. The initial internal energy is §1 and volume is §2; the final internal energy is §3. All values use fixed consistent units. Determine the final volume §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Find an invariant from the preceding lessons that connects these states, then solve for the unknown volume. You already have the physical relation and arithmetic tools you need. Known positive numerical values can be certified with §6 when applying your earlier theorem.\n"
+"\n"
+"Equal entropy is an explicit assumption about this process. The endpoint numbers alone do not establish it, and an adiabatic process need not be isentropic if it is irreversible."
+msgstr "§0인 모델에서 이상 기체가 등엔트로피 압축을 겪습니다. 초기 내부 에너지는 §1이고 초기 부피는 §2이며 최종 내부 에너지는 §3입니다. 모든 값에 고정된 일관된 단위를 사용합니다. 최종 부피 §4를 구하세요.\n"
+"\n"
+"§5\n"
+"\n"
+"앞선 학습 내용에서 두 상태를 연결하는 불변량을 찾아 미지의 부피를 구하세요. 필요한 물리 관계식과 산술 도구는 이미 갖추고 있습니다. 앞서 증명한 정리를 적용할 때 주어진 수치가 양수임을 §6으로 증명할 수 있습니다.\n"
+"\n"
+"이 과정에서 엔트로피가 같다는 것은 명시적인 가정입니다. 처음과 끝의 수치만으로는 이를 증명할 수 없습니다. 비가역 단열 과정은 반드시 등엔트로피 과정인 것은 아닙니다."
+
+#. §0: $$
+#. c\\ln\\!\\left(\\frac{U_a}{U_b}\\right)+\\ln\\!\\left(\\frac{V_a}{V_b}\\right)=0.
+#. $$
+#. §1: `adiabatic_relation_log`
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:10
+msgid "An isentropic process keeps entropy constant. A reversible adiabatic process is an important example. Adiabatic means no heat transfer; that condition alone does not ensure constant entropy for an irreversible process.\n"
+"\n"
+"§0\n"
+"\n"
+"The hypothesis hS says that the two states have equal entropy at the same N. Physlib's §1 turns it into c*log(Ua/Ub) + log(Va/Vb) = 0.\n"
+"\n"
+"All energy and volume values, the amount N, the reference energy and volume, and R carry explicit positivity hypotheses. Pass them to the theorem in their displayed order, then hS. The reference amount N₀ is unchanged on both sides; physical use also chooses it positive, though this library implication does not need that hypothesis.\n"
+"\n"
+"This level uses a provided thermodynamic theorem. You do not need to manipulate logarithms yourself."
+msgstr "등엔트로피 과정에서는 엔트로피가 일정합니다. 가역 단열 과정이 대표적인 예입니다. 단열은 열전달이 없다는 뜻입니다. 비가역 과정에서는 이 조건만으로 엔트로피가 일정하다고 보장할 수 없습니다.\n"
+"\n"
+"§0\n"
+"\n"
+"가정 hS는 N이 같은 두 상태에서 엔트로피가 같다는 뜻입니다. 여기에 Physlib의 §1을 적용하면 c*log(Ua/Ub) + log(Va/Vb) = 0을 얻습니다.\n"
+"\n"
+"모든 에너지와 부피 값, 물질량 N, 기준 에너지와 기준 부피, R이 양수라는 가정이 명시되어 있습니다. 표시된 순서대로 정리에 전달하고 마지막에 hS를 전달하세요. 양변의 기준 물질량 N₀는 같습니다. 물리적으로는 이 값도 양수로 선택하지만 이 라이브러리의 해당 정리에는 그 가정이 필요하지 않습니다.\n"
+"\n"
+"이 단계에서는 주어진 열역학 정리를 사용합니다. 로그식을 직접 변형할 필요는 없습니다."
+
+#. §0: $$
+#. \\Delta T=350\\ \\mathrm{K}-300\\ \\mathrm{K}=50\\ \\mathrm{K}.
+#. $$
+#. §1: `(T : ℝ)`
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:10
+msgid "An object starts at 300 K and finishes at 350 K. Find the temperature rise by subtracting the initial reading from the final reading.\n"
+"\n"
+"§0\n"
+"\n"
+"Writing §1 views a Physlib temperature as an ordinary real number so we can subtract. Temperature rises can have either sign even though absolute temperature readings are nonnegative. Kelvin and Celsius temperature differences have the same numerical size.\n"
+"\n"
+"A rise of 50 K is not an amount of heat. Relating transferred energy to temperature change would also require a material model, such as a heat capacity."
+msgstr "물체의 온도가 처음에 300 K였다가 나중에 350 K가 됩니다. 나중 온도에서 처음 온도를 빼서 온도 변화량을 구하세요.\n"
+"\n"
+"§0\n"
+"\n"
+"§1이라고 쓰면 Physlib의 온도를 일반 실수로 다루어 뺄셈할 수 있습니다. 절대온도는 음이 아니지만 온도 변화량은 양수일 수도 음수일 수도 있습니다. 온도 차이는 켈빈으로 나타내든 섭씨로 나타내든 수치가 같습니다.\n"
+"\n"
+"온도가 50 K 상승했다는 것은 열량을 나타내지 않습니다. 전달된 에너지와 온도 변화의 관계를 알려면 열용량과 같은 물질의 특성을 반영한 모델도 필요합니다."
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:31
+msgid "Apply the library result with the eight positivity proofs, then the equal-entropy proof."
+msgstr "라이브러리 정리에 양수 조건의 증명 여덟 개와 엔트로피가 같다는 증명을 차례로 전달하세요."
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:32
+msgid "Apply the library theorem to the trajectory, zero-acceleration hypothesis and smoothness hypothesis."
+msgstr "궤적과 가속도가 0이라는 가정, 매끄러움 가정에 라이브러리 정리를 적용하세요."
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:21
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:24
+msgid "At c = 1, equal entropy conserves U V."
+msgstr "c = 1일 때 엔트로피가 같으면 U V가 보존됩니다."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:8
+msgid "At every instant"
+msgstr "모든 순간에"
+
+#. §0: $p=mv$
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:35
+msgid "At fixed mass, multiplying velocity by two multiplies momentum by two. This follows directly from §0."
+msgstr "질량이 일정할 때 속도에 2를 곱하면 운동량에도 2가 곱해집니다. 이는 §0에서 바로 따릅니다."
+
+#. §0: `exact theoremName arguments`
+#. §1: `q t = x₀ + v * t.val`
+#. §2: $$
+#. \\bar v=\\frac{x(t_2)-x(t_1)}{t_2-t_1}=v,\\qquad t_2\\ne t_1.
+#. $$
+#. §3: `apply`
+#. §4: `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`
+#. §5: `·`
+#. §6: `PhysicsGame.affine_displacement q x₀ v hpos t₁ t₂`
+#. §7: `mul_div_cancel_right₀`
+#. §8: `htime`
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:12
+msgid "Average signed velocity is displacement divided by elapsed time. §0 uses a theorem to finish a goal. The previous level proved the displacement formula for the motion law §1.\n"
+"\n"
+"§2\n"
+"\n"
+"We will prove this in two steps. The tactic §3 works backwards from a theorem to its assumptions. Use §4 to choose a middle expression. This creates two equality goals. Start each proof with an indented §5 bullet; Lean shows which goal you are working on.\n"
+"\n"
+"Reuse your result, §6, to replace the numerator. Then cancel the elapsed time using the inventory theorem §7.\n"
+"\n"
+"A forward physical interval has positive elapsed time. For this cancellation, the weaker assumption §8 that it is nonzero is enough. An interval of zero duration cannot determine an average velocity."
+msgstr "부호를 고려한 평균 속도는 변위를 시간 차로 나눈 값입니다. §0은 정리를 사용해 목표를 닫습니다. 앞 단계에서는 운동 법칙 §1에 따른 변위 공식을 증명했습니다.\n"
+"\n"
+"§2\n"
+"\n"
+"두 단계로 나누어 증명해 봅시다. 전술 §3는 정리의 결론에서 가정으로 거슬러 올라갑니다. §4로 중간에 놓을 식을 선택하세요. 그러면 등식 두 개가 목표가 됩니다. 각 증명은 들여쓰기한 뒤 글머리 기호 §5로 시작하세요. Lean이 현재 어느 목표를 다루고 있는지 보여 줍니다.\n"
+"\n"
+"이미 증명한 결과 §6을 다시 사용해 분자를 바꾸세요. 그런 다음 인벤토리에 있는 정리 §7로 시간 차를 약분하세요.\n"
+"\n"
+"시간이 앞으로 흐르는 물리적 구간에서는 시간 차가 양수입니다. 약분할 때는 시간 차가 0이 아니라는 더 약한 가정 §8만으로 충분합니다. 길이가 0인 시간 구간으로는 평균 속도를 구할 수 없습니다."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:10
+msgid "Boss: Newton's law gives uniform motion"
+msgstr "최종 과제: 뉴턴 법칙에서 등속 운동 이끌어 내기"
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:7
+msgid "Boss: compress an ideal gas"
+msgstr "최종 과제: 이상 기체 압축하기"
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:9
+msgid "Boss: energy from the equation of motion"
+msgstr "최종 과제: 운동 방정식으로 에너지 보존 증명하기"
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:9
+msgid "Boss: every interval tells the same story"
+msgstr "최종 과제: 어느 시간 구간에서나 같은 결과"
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:27
+msgid "Both states share their energy and amount terms. Expand the formulas and simplify log(1)."
+msgstr "두 상태의 에너지 항과 물질량 항은 같습니다. 공식을 펼치고 log(1)을 간단히 하세요."
+
+#: Game.lean:16
+msgid "Built with Lean4Game and [Physlib](https://github.com/leanprover-community/physlib).\n"
+"This project is independent of the sibling Quantum Computing Game."
+msgstr "Lean4Game과 [Physlib](https://github.com/leanprover-community/physlib)으로 만들었습니다. 이 프로젝트는 같은 계열의 Quantum Computing Game과 독립적으로 진행됩니다."
+
+#: Game.lean:27
+msgid "Calculus"
+msgstr "미분법"
+
+#. §0: $$
+#. a(t)=0\\quad\\Longrightarrow\\quad v(t)=v_0\\quad\\text{for smooth motion}.
+#. $$
+#. §1: `ContDiff ℝ 2 q`
+#. §2: `FreeParticle.velocity_const_of_zero_acc q hacc hcont`
+#. §3: `Time.deriv q`
+#. §4: `s.velocity q`
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:12
+msgid "Can we go the other way? Physlib proves that a sufficiently smooth trajectory with zero acceleration everywhere has constant velocity.\n"
+"\n"
+"§0\n"
+"\n"
+"The assumption §1 says that q has continuous derivatives through order two. This regularity matters: Lean's derivative operator is defined even for functions without a derivative. A bare equality involving that total operator cannot replace a smoothness assumption.\n"
+"\n"
+"Use Physlib's §2. Its statement uses §3 for velocity, which is exactly how §4 is defined. Lean recognises this equality of definitions.\n"
+"\n"
+"The conclusion says there exists a single real velocity v valid at every instant. It does not say that v is zero."
+msgstr "반대 방향으로도 갈 수 있을까요? Physlib은 궤적이 충분히 매끄럽고 모든 시각에 가속도가 0이면 속도가 일정함을 증명합니다.\n"
+"\n"
+"§0\n"
+"\n"
+"가정 §1은 q의 1차 및 2차 도함수가 연속이라는 뜻입니다. Lean의 미분 연산자는 미분 불가능한 함수에도 정의되므로 이 정칙성 조건이 중요합니다. 모든 입력에 정의된 이 연산자를 포함하는 등식만으로는 매끄러움 가정을 대신할 수 없습니다.\n"
+"\n"
+"Physlib의 §2를 사용하세요. 이 정리는 속도를 §3으로 표현합니다. 이는 정확히 §4의 정의입니다. Lean은 두 표현이 정의상 같음을 알아봅니다.\n"
+"\n"
+"결론은 모든 시각에 공통으로 적용되는 하나의 실수 속도 v가 존재한다는 것입니다. v가 0이라는 뜻은 아닙니다."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:34
+msgid "Changing the chosen position origin changes x₀ but not this displacement. The law gives displacement = v × elapsed time, for any two instants."
+msgstr "위치의 원점을 바꾸면 x₀은 달라지지만 이 변위는 그대로입니다. 임의의 두 시각에 대해 이 법칙으로부터 ‘변위 = v × 시간 차’를 얻습니다."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:29
+msgid "Choose mass times the constant velocity as your conserved value, then prove it works at an arbitrary instant."
+msgstr "질량과 일정한 속도의 곱을 보존되는 값으로 택하고 임의의 시각에 이 값이 맞음을 증명하세요."
+
+#. §0: $$
+#. \\bar a=\\frac{v_2-v_1}{\\Delta t}=\\frac{4-10}{3}=-2\\ \\mathrm{m/s^2}.
+#. $$
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:12
+msgid "Choose seconds and metres as our consistent coordinate units. A particle's signed velocity is 10 m/s at t₁ and 4 m/s at t₂, three seconds later. Average acceleration is change in velocity divided by elapsed time, so its unit is m/s².\n"
+"\n"
+"§0\n"
+"\n"
+"Use the measurements to calculate the average acceleration. Both endpoint velocities are positive, and the final speed is smaller than the initial speed. The negative average acceleration records the net decrease in signed velocity. Negative instantaneous acceleration can instead increase speed when velocity is negative.\n"
+"\n"
+"As before, the coordinate API leaves units implicit. We assume measurements of an existing trajectory; we do not impose an equation of motion."
+msgstr "시간과 위치 좌표의 단위로 초와 미터를 일관되게 사용합시다. 입자의 부호 있는 속도는 시각 t₁에 10 m/s이고, 3초 뒤인 t₂에 4 m/s입니다. 평균 가속도는 속도 변화량을 경과 시간으로 나눈 값이므로 단위는 m/s²입니다.\n"
+"\n"
+"§0\n"
+"\n"
+"측정값으로 평균 가속도를 계산하세요. 구간 양 끝에서 속도는 모두 양수이고 나중 속력은 처음 속력보다 작습니다. 평균 가속도가 음수라는 사실은 구간 전체에서 부호 있는 속도가 감소했음을 나타냅니다. 반면 속도가 음수일 때는 순간 가속도가 음수이면 속력이 커질 수 있습니다.\n"
+"\n"
+"앞에서처럼 좌표 API에는 단위가 명시되어 있지 않습니다. 주어진 궤적에 대한 측정값을 가정할 뿐, 운동 방정식을 부과하지는 않습니다."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:32
+msgid "Choose the displayed middle quotient with Eq.trans. Solve the displacement rewrite and cancellation as two separate goals."
+msgstr "Eq.trans로 제시된 중간 분수를 선택하세요. 변위를 다시 쓰는 일과 약분하는 일을 두 목표로 나누어 해결하세요."
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:28
+msgid "Choose zero as the witness, introduce the arbitrary time, and reuse your stationary-velocity theorem."
+msgstr "증인으로 0을 택하고 임의의 시각을 도입한 뒤 정지 상태의 속도 정리를 다시 쓰세요."
+
+#. §0: $$
+#. \\Delta S=R\\ln 2.
+#. $$
+#. §1: $R\\ln 2$
+#. §2: `norm_num`
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:10
+msgid "Compare two ideal-gas equilibrium states with U = N = 1. Keep all reference values at 1 and double the volume from 1 to 2.\n"
+"\n"
+"§0\n"
+"\n"
+"Subtract the initial entropy from the final entropy. The result should be §1: only the volume term changes. Again use §2 with the entropy formula and log(1) rule.\n"
+"\n"
+"For the physical model R is positive, so this is a positive entropy change. This comparison alone does not specify a path, heat transfer or work. In the ideal-gas model a free expansion of an isolated gas can have this combination of fixed internal energy and increasing entropy; it is not an isentropic expansion."
+msgstr "U = N = 1인 이상 기체의 두 평형 상태를 비교하세요. 모든 기준값을 1로 유지하고 부피를 1에서 2로 두 배 늘리세요.\n"
+"\n"
+"§0\n"
+"\n"
+"최종 엔트로피에서 초기 엔트로피를 빼세요. 부피 항만 달라지므로 결과는 §1이어야 합니다. 다시 §2를 엔트로피 공식과 log(1) 규칙에 함께 사용하세요.\n"
+"\n"
+"물리 모델에서 R은 양수이므로 엔트로피가 증가합니다. 두 상태를 비교하는 것만으로는 과정의 경로, 열전달량, 일을 정할 수 없습니다. 이상 기체 모델에서 고립된 기체가 자유 팽창할 때 내부 에너지는 일정한 채 엔트로피가 증가할 수 있습니다. 이런 팽창은 등엔트로피 팽창이 아닙니다."
+
+#. §0: `hreverse`
+#. §1: $$
+#. v_2=-v_1\\quad\\Longrightarrow\\quad E_{k,2}=E_{k,1}.
+#. $$
+#. §2: `ring`
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:12
+msgid "Compare two possible trajectories for the same particle. At the chosen instant their velocities are opposites: §0 says the second velocity is minus the first.\n"
+"\n"
+"§1\n"
+"\n"
+"Their kinetic energies are equal because squaring removes the sign. This compares two states; it does not claim that reversing a moving particle requires no interaction.\n"
+"\n"
+"Rewrite both kinetic-energy expressions using the definition twice, then use the velocity relation. The tactic §2 checks the remaining algebra, including the square of a negative number."
+msgstr "같은 입자가 따를 수 있는 두 궤적을 비교하세요. 선택한 시각에 두 속도는 서로 반대입니다. §0은 두 번째 속도가 첫 번째 속도에 음수 부호를 붙인 값이라는 뜻입니다.\n"
+"\n"
+"§1\n"
+"\n"
+"제곱하면 부호가 사라지므로 두 운동 에너지는 같습니다. 여기서는 두 상태를 비교합니다. 움직이는 입자가 아무런 상호 작용 없이 방향을 바꿀 수 있다는 주장은 아닙니다.\n"
+"\n"
+"정의를 두 번 적용해 두 운동 에너지 식을 다시 쓴 뒤 속도 사이의 관계를 사용하세요. 전술 §2는 음수의 제곱을 비롯해 남은 대수 계산을 확인합니다."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:27
+msgid "Connect the equation of motion to zero acceleration, and zero acceleration to constant velocity."
+msgstr "운동 방정식에서 가속도가 0임을 이끌어 내고, 이로부터 속도가 일정함을 보이세요."
+
+#. §0: $$
+#. v(t)=v_0\\quad\\Longrightarrow\\quad p(t)=mv_0.
+#. $$
+#. §1: `obtain ⟨v, hv⟩ := hvel`
+#. §2: `∃ p, ∀ t, s.linearMomentum q t = p`
+#. §3: `s.mass * v`
+#. §4: `use`
+#. §5: `intro t`
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:12
+msgid "Conservation means that one value works at every instant. Suppose there exists a velocity that is constant throughout the motion. Its value has not yet been named.\n"
+"\n"
+"§0\n"
+"\n"
+"Use §1 to open the existential hypothesis: v is the velocity it supplies, and hv proves that the velocity is v at every instant. This tactic lets you use a value whose existence has been proved without choosing its numerical value yourself.\n"
+"\n"
+"The goal §2 asks for a single conserved momentum. Supply §3 with §4, choose an arbitrary instant with §5, then rewrite the definition and hv. The same way of opening an existence result will help in the boss."
+msgstr "보존된다는 것은 모든 시각에 같은 값이 적용된다는 뜻입니다. 운동 내내 일정한 속도가 존재한다고 가정합시다. 아직 그 값에 이름을 붙이지 않았습니다.\n"
+"\n"
+"§0\n"
+"\n"
+"§1로 존재 가정을 분해하세요. 이 가정에서 얻은 속도가 v이고 모든 시각에 속도가 v라는 증명이 hv입니다. 이 전술을 쓰면 존재가 증명된 값의 구체적인 수치를 직접 택하지 않고도 그 값을 사용할 수 있습니다.\n"
+"\n"
+"목표 §2는 보존되는 하나의 운동량 값을 요구합니다. §4로 §3을 제시하고 §5로 임의의 시각을 택한 뒤 정의와 hv로 다시 쓰세요. 존재 명제를 이렇게 분해하는 방법은 최종 과제에도 도움이 됩니다."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:26
+#: Game/Levels/UniformMotion/L05_AtRest.lean:29
+msgid "Constant position gives zero velocity."
+msgstr "위치가 일정하면 속도는 0입니다."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:22
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:25
+msgid "Constant velocity conserves momentum."
+msgstr "속도가 일정하면 운동량이 보존됩니다."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:8
+msgid "Constant velocity, conserved momentum"
+msgstr "일정한 속도와 운동량 보존"
+
+#. §0: `t : ℝ≥0`
+#: Game/Doc/Thermodynamics.lean:10
+msgid "Constructs an absolute temperature from §0."
+msgstr "§0으로 절대 온도를 구성합니다."
+
+#. §0: `HasDerivAt`
+#. §1: `Time.deriv`
+#: Game/Doc/UniformMotion.lean:28
+msgid "Converts a real-coordinate §0 certificate into a §1 equality."
+msgstr "실수 좌표에서의 §0 증명을 §1에 관한 등식으로 바꿉니다."
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:9
+msgid "Differentiate velocity"
+msgstr "속도 미분하기"
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:8
+msgid "Double velocity, double momentum"
+msgstr "속도가 두 배면 운동량도 두 배"
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:8
+msgid "Double velocity, four times the energy"
+msgstr "속도가 두 배면 에너지는 네 배"
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:20
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:23
+msgid "Doubling normalised volume at fixed energy changes entropy by R log(2)."
+msgstr "에너지가 일정할 때 정규화한 부피를 두 배로 하면 엔트로피가 R log(2)만큼 변합니다."
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:22
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:25
+msgid "Doubling velocity doubles momentum at fixed mass."
+msgstr "질량이 일정할 때 속도가 두 배가 되면 운동량도 두 배가 됩니다."
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:35
+msgid "Doubling velocity doubles momentum but quadruples kinetic energy. The different dependence on velocity is a useful distinction between the two quantities."
+msgstr "속도가 두 배가 되면 운동량은 두 배, 운동 에너지는 네 배가 됩니다. 속도에 따라 달라지는 방식으로 두 물리량을 구별할 수 있습니다."
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:22
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:25
+msgid "Doubling velocity quadruples kinetic energy at fixed mass."
+msgstr "질량이 일정할 때 속도가 두 배가 되면 운동 에너지는 네 배가 됩니다."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:8
+msgid "Energy of motion"
+msgstr "운동에 따른 에너지"
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:6
+msgid "Entropy at a reference state"
+msgstr "기준 상태의 엔트로피"
+
+#. §0: $R\\ln 2$
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:31
+msgid "Entropy changes by §0 in this comparison. Entropy and internal energy are distinct state quantities: one can change while the other stays fixed."
+msgstr "이 비교에서 엔트로피 변화량은 §0입니다. 엔트로피와 내부 에너지는 서로 다른 상태량입니다. 하나가 일정하게 유지되는 동안 다른 하나는 변할 수 있습니다."
+
+#. §0: `c*Real.log(Ua/Ub) + Real.log(Va/Vb) = 0`
+#: Game/Doc/Thermodynamics.lean:33
+msgid "Equal entropy at fixed N gives §0.\n"
+"Pass positivity proofs for Ua, Ub, Va, Vb, N, U₀, V₀, R, then entropy equality hS."
+msgstr "N이 일정할 때 엔트로피가 같으면 §0이 성립합니다. Ua, Ub, Va, Vb, N, U₀, V₀, R이 양수라는 증명들을 전달한 뒤 엔트로피가 같다는 증명 hS를 전달하세요."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:20
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:23
+msgid "Equal entropy at fixed amount conserves U^c V."
+msgstr "물질량이 일정하고 엔트로피가 같으면 U^c V가 보존됩니다."
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:22
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:25
+msgid "Equal entropy at fixed amount gives the logarithmic relation."
+msgstr "물질량이 일정할 때 엔트로피가 같으면 로그 관계식이 성립합니다."
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:6
+msgid "Equal entropy constrains the states"
+msgstr "엔트로피가 같을 때 상태에 주어지는 제약"
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:35
+msgid "Equal entropy couples internal energy and volume. The equation is a relation between two states, with the amount of gas held fixed."
+msgstr "엔트로피가 같다는 조건은 내부 에너지와 부피를 연결합니다. 이 식은 기체의 물질량이 일정할 때 두 상태 사이의 관계를 나타냅니다."
+
+#. §0: `Ua ^ c * Va = Ub ^ c * Vb`
+#: Game/Doc/Thermodynamics.lean:37
+msgid "Equal entropy gives §0; use the log relation’s positivity proofs and hS."
+msgstr "엔트로피가 같으면 §0이 성립합니다. 로그 관계식에 쓴 양수 조건의 증명들과 hS를 사용하세요."
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:34
+msgid "Equality at every instant gives equality of the functions. You can now rewrite this velocity law even when the function appears inside a derivative."
+msgstr "모든 시각의 값이 같으면 함수가 같습니다. 이제 속도 함수가 미분 연산 안에 나타나도 이 속도 공식으로 다시 쓸 수 있습니다."
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:37
+msgid "Every affine position law has zero acceleration, regardless of its position origin or constant velocity. Acceleration measures change in velocity."
+msgstr "위치가 시간의 아핀 함수이면 위치 원점이나 일정한 속도의 값에 관계없이 가속도는 0입니다. 가속도는 속도의 변화를 나타냅니다."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:24
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:27
+msgid "Every nonzero interval has average velocity v."
+msgstr "시간 차이가 0이 아닌 모든 구간에서 평균 속도는 v입니다."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:44
+msgid "Every nonzero interval has the same average signed velocity v. Next we connect this interval calculation to instantaneous velocity."
+msgstr "길이가 0이 아닌 모든 시간 구간에서 부호를 고려한 평균 속도는 똑같이 v입니다. 이제 구간에 대한 이 계산을 순간 속도와 연결합니다."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:30
+msgid "Expand each energy expression, substitute the opposite velocity, then check the polynomial identity."
+msgstr "두 에너지 식을 펼치고 반대 속도를 대입한 뒤 다항식 항등식을 확인하세요."
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:30
+msgid "Expand the two kinetic energies and substitute hdouble. The square is why the factor becomes four."
+msgstr "두 운동 에너지 식을 펼치고 hdouble을 대입하세요. 제곱하기 때문에 배수가 4가 됩니다."
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:6
+msgid "Expansion at fixed internal energy"
+msgstr "내부 에너지가 일정한 팽창"
+
+#: Game.lean:20
+msgid "Explore physics formalised in Physlib, starting with uniform motion."
+msgstr "등속 운동부터 시작해 Physlib으로 형식화한 물리학을 탐구해 보세요."
+
+#: Game.lean:8
+msgid "Explore physics through the definitions and theorems of Physlib.\n"
+"Start with uniform motion: position, displacement and velocity on a straight track.\n"
+"Then explore acceleration, momentum and kinetic energy, or take the thermal branch.\n"
+"A separate thermal branch explores absolute temperature, ideal-gas entropy\n"
+"and isentropic compression.\n"
+"\n"
+"This game assumes you have completed the Natural Number Game. It introduces\n"
+"additional Lean tools as they become useful for physics."
+msgstr "Physlib의 정의와 정리를 통해 물리학을 탐구해 보세요. 등속 운동부터 시작해 직선 위의 위치, 변위, 속도를 살펴봅니다. 이어서 가속도, 운동량, 운동 에너지를 공부하거나 열역학으로 넘어갈 수 있습니다. 열역학에서는 절대 온도, 이상 기체의 엔트로피, 등엔트로피 압축을 다룹니다.\n"
+"\n"
+"이 게임은 Natural Number Game을 마쳤다고 가정합니다. 물리학 문제를 풀 때 필요한 Lean 도구를 그때그때 소개합니다."
+
+#: Game.lean:7
+#: Game.lean:19
+msgid "Exploring Physlib"
+msgstr "Physlib 탐구하기"
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:30
+msgid "Expose Time.deriv, apply the bridge theorem, then supply the real affine derivative at t.val."
+msgstr "Time.deriv를 드러내고 두 미분 표현을 연결하는 정리를 적용한 뒤 실수 아핀 함수의 t.val에서의 미분계수를 제시하세요."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:29
+msgid "Expose the kinetic-energy formula, insert the mass and velocity, then calculate."
+msgstr "운동 에너지 공식을 펼치고 질량과 속도를 대입한 뒤 계산하세요."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:29
+msgid "Expose the momentum formula, then replace mass and velocity with their measured values."
+msgstr "운동량 공식을 펼친 뒤 질량과 속도의 측정값을 대입하세요."
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:27
+msgid "Find the theorem connecting the free-particle equation of motion to zero acceleration."
+msgstr "자유 입자의 운동 방정식과 가속도가 0이라는 결론을 연결하는 정리를 찾으세요."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:36
+msgid "First connect the original quotient to the middle expression by rewriting its displacement."
+msgstr "먼저 원래 분수에서 변위를 다시 써서 중간 식을 얻으세요."
+
+#: Game/Doc/UniformMotion.lean:37
+msgid "Fixed, strictly positive mass; kilograms in these lessons."
+msgstr "고정된 양의 질량입니다. 여기서는 킬로그램을 씁니다."
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:36
+msgid "For smooth motion, zero acceleration everywhere forces velocity to be constant. Together with the preceding level, this completes our opening study of uniform motion and acceleration. The boss will ask you to combine this result with the free-particle equation of motion."
+msgstr "운동이 매끄럽고 모든 시각에 가속도가 0이면 속도는 반드시 일정합니다. 이 결과와 이전 단계의 결과로 등속 운동과 가속도의 기초 학습을 마칩니다. 최종 과제에서는 이 결과를 자유 입자의 운동 방정식과 결합합니다."
+
+#. §0: $UV$
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:36
+msgid "For this model parameter, the invariant is §0. Reusing the earlier theorem keeps its equal-entropy and positivity assumptions visible."
+msgstr "이 모델 매개변수에 대한 불변량은 §0입니다. 이전 정리를 다시 사용하면 엔트로피가 같고 각 값이 양수라는 가정을 명확히 확인할 수 있습니다."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:43
+msgid "For uniform motion, every nonzero interval average agrees with instantaneous velocity. That agreement need not hold for a general trajectory.\n"
+"\n"
+"You evaluated a trajectory, proved a displacement law, checked instantaneous velocity and combined your earlier results. The next world can ask what happens when velocity changes: acceleration."
+msgstr "등속 운동에서는 길이가 0이 아닌 모든 시간 구간의 평균 속도가 순간 속도와 일치합니다. 일반적인 궤적에서는 두 값이 꼭 같을 필요가 없습니다.\n"
+"\n"
+"궤적의 함숫값을 구하고 변위 법칙을 증명했으며 순간 속도를 확인하고 앞선 결과를 종합했습니다. 다음 세계에서는 속도가 변할 때 어떤 일이 일어나는지, 즉 가속도를 살펴봅니다."
+
+#: Game.lean:27
+msgid "Free particles"
+msgstr "자유 입자"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:20
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:23
+msgid "Free particles have positive mass."
+msgstr "자유 입자의 질량은 양수입니다."
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:8
+msgid "From values to a function"
+msgstr "함숫값에서 함수로"
+
+#: Game/Levels/MomentumEnergy.lean:12
+msgid "How do mass and velocity determine momentum and kinetic energy? Calculate both, compare the effects of reversing or doubling velocity, then prove conservation statements.\n"
+"\n"
+"Continue here after Acceleration. We use Physlib's one-dimensional free-particle model, with kilograms, metres and seconds throughout. The final level explicitly assumes the free-particle equation of motion and the smoothness needed for its conservation theorem."
+msgstr "질량과 속도는 운동량과 운동 에너지를 어떻게 결정할까요? 두 물리량을 계산하고 속도의 방향을 뒤집거나 속도를 두 배로 했을 때의 효과를 비교한 뒤 보존 법칙을 증명하세요.\n"
+"\n"
+"가속도를 마친 뒤 여기서 이어 가세요. Physlib의 일차원 자유 입자 모형을 사용하며 단위는 계속 킬로그램, 미터, 초를 씁니다. 마지막 단계에서는 자유 입자의 운동 방정식과 보존 정리에 필요한 매끄러움을 명시적으로 가정합니다."
+
+#. §0: $$
+#. p=2\\cdot(-3)=-6\\ \\mathrm{kg\\,m/s}.
+#. $$
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:12
+msgid "In one dimension, momentum is signed just like velocity. Since the particle's mass is positive, momentum points in the same direction as velocity.\n"
+"\n"
+"§0\n"
+"\n"
+"This time the mass is 2 kg and the velocity is -3 m/s. The minus sign means motion in the negative coordinate direction. Calculate the signed momentum using the same Physlib definition."
+msgstr "일차원에서 운동량은 속도처럼 부호가 있습니다. 입자의 질량이 양수이므로 운동량은 속도와 같은 방향을 가리킵니다.\n"
+"\n"
+"§0\n"
+"\n"
+"이번에는 질량이 2 kg이고 속도는 -3 m/s입니다. 음수 부호는 좌표축의 음의 방향으로 움직인다는 뜻입니다. Physlib의 같은 정의로 부호가 있는 운동량을 계산하세요."
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:26
+msgid "Insert the two absolute readings, then subtract."
+msgstr "두 절대 온도를 대입한 뒤 빼세요."
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:30
+msgid "Insert the two velocities and elapsed time, then calculate."
+msgstr "두 속도와 경과 시간을 대입한 뒤 계산하세요."
+
+#. §0: `Time.deriv (s.velocity q) t`
+#. §1: $$
+#. \\frac{d}{dt}(v_0+at)=a.
+#. $$
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:13
+msgid "Instantaneous acceleration is the time derivative of instantaneous velocity. In the FreeParticle API there is no separate acceleration definition: we write §0 directly.\n"
+"\n"
+"§1\n"
+"\n"
+"Use your previous result to replace the entire velocity function by its affine law. Then use the same derivative bridge and real affine certificate as in Uniform motion. This time their input is velocity, so the resulting slope a is acceleration.\n"
+"\n"
+"The hypothesis describes the velocity of an existing trajectory. This level proves a consequence of that hypothesis; constructing a quadratic position function is a later exercise."
+msgstr "순간 가속도는 순간 속도를 시간에 대해 미분한 값입니다. FreeParticle API에는 가속도가 따로 정의되어 있지 않아 §0을 직접 씁니다.\n"
+"\n"
+"§1\n"
+"\n"
+"앞서 얻은 결과로 속도 함수 전체를 아핀 식으로 바꾸세요. 그런 다음 등속 운동에서 썼던 두 미분 표현을 연결하는 정리와 실수 아핀 함수의 미분 증명을 다시 사용하세요. 이번에는 속도를 미분하므로 결과로 얻은 기울기 a가 가속도입니다.\n"
+"\n"
+"가정은 주어진 궤적의 속도를 설명합니다. 이 단계에서는 그 가정에서 따르는 결과를 증명합니다. 이차함수로 위치를 구성하는 일은 이후 연습 문제로 남겨 둡니다."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:8
+msgid "Instantaneous velocity at rest"
+msgstr "정지 상태의 순간 속도"
+
+#. §0: $$
+#. x(t)=x_0\\quad\\Longrightarrow\\quad v(t)=0.
+#. $$
+#. §1: `s.velocity q t`
+#. §2: `s : FreeParticle`
+#. §3: `q`
+#. §4: `fun _ : Time => x₀`
+#. §5: `exact h`
+#. §6: `h`
+#. §7: `change`
+#. §8: `Time.deriv (fun _ : Time => x₀) t = 0`
+#: Game/Levels/UniformMotion/L05_AtRest.lean:12
+msgid "Instantaneous velocity is the rate of change of position at one instant: the derivative of the trajectory. For a graph, this is its slope at that instant. A horizontal position graph has slope zero.\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib writes instantaneous velocity as §1. Here §2 supplies the particle model, while §3 supplies the trajectory. Its mass does not enter this kinematic calculation. A trajectory alone does not assert an equation of motion.\n"
+"\n"
+"The expression §4 is a constant function: it returns x₀ for every time, ignoring its input.\n"
+"\n"
+"The tactic §5 finishes a goal when §6 proves it. You can also supply a library theorem and its arguments this way.\n"
+"\n"
+"Use §7 to display the goal as §8. Then use Physlib's derivative theorem for constant functions. Constant functions are differentiable, and this theorem supplies their derivative value."
+msgstr "순간 속도는 한 시각에서의 위치 변화율, 즉 궤적의 미분값입니다. 그래프에서는 그 시각에서의 접선 기울기에 해당합니다. 위치 그래프가 수평이면 기울기는 0입니다.\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib에서는 순간 속도를 §1로 씁니다. 여기서 §2는 입자 모형을, §3는 궤적을 제공합니다. 이 운동학 계산에는 입자의 질량이 들어가지 않습니다. 궤적만 주어져서는 운동 방정식이 성립한다고 할 수 없습니다.\n"
+"\n"
+"표현식 §4는 상수 함수입니다. 입력을 무시하고 모든 시각에 x₀을 반환합니다.\n"
+"\n"
+"전술 §5는 §6로 목표를 증명할 수 있을 때 목표를 닫습니다. 라이브러리 정리와 그 인수도 이런 방식으로 줄 수 있습니다.\n"
+"\n"
+"§7를 사용해 목표를 §8로 나타내세요. 그런 다음 Physlib의 상수 함수 미분 정리를 사용하세요. 상수 함수는 미분 가능하며 이 정리는 그 미분값을 알려 줍니다."
+
+#. §0: `t.val`
+#: Game/Doc/UniformMotion.lean:4
+msgid "Instants; §0 is the coordinate in a chosen origin and time unit."
+msgstr "시각입니다. §0은 선택한 시간 원점과 단위에 따른 좌표입니다."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:28
+msgid "Introduce an arbitrary time, then apply your single-instant result."
+msgstr "임의의 시각을 도입하고 한 시각에 대해 얻은 결과를 적용하세요."
+
+#. §0: `v₂ = 2 * v₁`
+#. §1: $$
+#. v_2=2v_1\\quad\\Longrightarrow\\quad p_2=2p_1.
+#. $$
+#. §2: `hdouble`
+#. §3: `ring`
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:12
+msgid "Keep the mass fixed and compare two trajectories whose velocities at an instant satisfy §0.\n"
+"\n"
+"§1\n"
+"\n"
+"Momentum is proportional to velocity. Prove that the second momentum is twice the first, for any values satisfying the hypothesis. This includes negative velocities and zero.\n"
+"\n"
+"Expand both momentum expressions, insert §2, and use §3 to rearrange the products. No numerical measurements are needed."
+msgstr "질량은 고정하고 한 시각의 속도가 §0을 만족하는 두 궤적을 비교하세요.\n"
+"\n"
+"§1\n"
+"\n"
+"운동량은 속도에 비례합니다. 가정을 만족하는 어떤 값에 대해서도 두 번째 운동량이 첫 번째의 두 배임을 증명하세요. 속도가 음수이거나 0인 경우도 포함합니다.\n"
+"\n"
+"두 운동량 식을 펼치고 §2를 대입한 뒤 §3으로 곱을 정리하세요. 구체적인 측정값은 필요하지 않습니다."
+
+#. §0: $E_k=\\frac12 mv^2$
+#. §1: $$
+#. E_k=\\frac12 mv^2,\\qquad E_k=\\frac12\\cdot2\\cdot3^2=9\\ \\mathrm{J}.
+#. $$
+#. §2: `s.kineticEnergy q t`
+#. §3: `FreeParticle.kineticEnergy`
+#. §4: `v^2`
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:12
+msgid "Kinetic energy is the energy associated with motion. For this classical particle, §0. The square makes velocity enter differently from the momentum formula.\n"
+"\n"
+"§1\n"
+"\n"
+"Physlib calls this quantity §2. With mass in kilograms and velocity in metres per second, energy is in joules, written J.\n"
+"\n"
+"Return to mass 2 kg and velocity 3 m/s. Rewrite with §3, insert the measurements, and check the arithmetic. In Lean, §4 means v squared."
+msgstr "운동 에너지는 운동과 관련된 에너지입니다. 이 고전역학적 입자에는 §0이 성립합니다. 속도를 제곱하기 때문에 운동량 공식과는 속도가 미치는 영향이 다릅니다.\n"
+"\n"
+"§1\n"
+"\n"
+"Physlib에서는 이 물리량을 §2라고 부릅니다. 질량을 킬로그램으로, 속도를 초당 미터로 나타내면 에너지의 단위는 줄이며 기호는 J입니다.\n"
+"\n"
+"질량 2 kg, 속도 3 m/s인 경우로 돌아갑시다. §3으로 다시 쓰고 측정값을 대입한 뒤 계산을 확인하세요. Lean에서 §4는 v의 제곱입니다."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:8
+msgid "Mass times velocity"
+msgstr "질량과 속도의 곱"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:20
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:23
+msgid "Mass two at velocity minus three gives momentum minus six."
+msgstr "질량이 2이고 속도가 −3이면 운동량은 −6입니다."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:22
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:25
+msgid "Mass two at velocity three gives kinetic energy nine."
+msgstr "질량이 2이고 속도가 3이면 운동 에너지는 9입니다."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:22
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:25
+msgid "Mass two at velocity three gives momentum six."
+msgstr "질량이 2이고 속도가 3이면 운동량은 6입니다."
+
+#. §0: $x(t)=x_0+vt$
+#: Game/Levels/UniformMotion.lean:13
+msgid "Meet Physlib's free-particle model, then describe its motion along a straight line. The model stores a positive mass; its trajectory and equation of motion are supplied separately.\n"
+"\n"
+"For uniform motion, equal time intervals give equal displacements. In a chosen coordinate system the position law is §0. We use metres and seconds throughout. The final boss connects interval averages to instantaneous velocity.\n"
+"\n"
+"Start here after the Natural Number Game. We introduce the Lean tools you need, and supply the calculus fact for a straight line. Acceleration will later connect these motions to the zero-force equation of motion."
+msgstr "Physlib의 자유 입자 모형을 살펴보고 직선 위에서의 운동을 기술해 보세요. 모형에는 양수인 질량이 저장됩니다. 궤적과 운동 방정식은 따로 주어집니다.\n"
+"\n"
+"등속 운동에서는 같은 시간 동안의 변위가 같습니다. 선택한 좌표계에서 위치를 나타내는 법칙은 §0입니다. 단위로는 일관되게 미터와 초를 사용합니다. 최종 과제에서는 구간의 평균 속도를 순간 속도와 연결합니다.\n"
+"\n"
+"Natural Number Game을 마쳤다면 이 세계부터 시작하세요. 필요한 Lean 도구를 소개하고 직선에 관한 미적분학 결과를 제공합니다. 나중에 ‘가속도’ 세계에서 이 운동을 알짜힘이 0인 운동 방정식과 연결합니다."
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:8
+msgid "Meet the free particle"
+msgstr "자유 입자 알아보기"
+
+#: Game.lean:27
+msgid "Momentum and energy"
+msgstr "운동량과 에너지"
+
+#: Game/Levels/MomentumEnergy.lean:11
+msgid "Momentum and kinetic energy"
+msgstr "운동량과 운동 에너지"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:8
+msgid "Momentum has a direction"
+msgstr "운동량에는 방향이 있다"
+
+#: Game.lean:27
+msgid "Motion algebra"
+msgstr "운동에 쓰이는 대수"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:29
+msgid "Name a function equality for the constant velocity, rewrite it, then differentiate the constant."
+msgstr "속도 함수가 상수 함수와 같다는 등식에 이름을 붙이고 이 등식으로 다시 쓴 뒤 상수를 미분하세요."
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:30
+msgid "Name the preceding conserved-product result at c = 1, then simplify the powers in that fact."
+msgstr "앞서 증명한 곱의 보존 결과에 c = 1을 대입해 이름을 붙인 뒤 그 식의 거듭제곱을 간단히 하세요."
+
+#: Game/Doc/Thermodynamics.lean:24
+msgid "Natural logarithm; physical inputs here are positive, dimensionless ratios."
+msgstr "자연로그입니다. 여기서는 양수인 무차원 비를 진수로 사용합니다."
+
+#: Game/Doc/Thermodynamics.lean:4
+msgid "Nonnegative absolute temperature in chosen units; Celsius readings require an offset."
+msgstr "선택한 단위로 나타낸 0 이상의 절대 온도입니다. 섭씨 온도는 영점을 보정해야 합니다."
+
+#: Game/Doc/Thermodynamics.lean:7
+msgid "Nonnegative absolute-temperature coordinate."
+msgstr "0 이상인 절대 온도의 수치입니다."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:40
+msgid "Now cancel the nonzero elapsed time in the middle expression."
+msgstr "이제 중간 식에서 0이 아닌 시간 차이를 약분하세요."
+
+#. §0: $U$
+#. §1: $V$
+#. §2: $N$
+#. §3: $N$
+#. §4: `entropy c R s₀ U₀ V₀ N₀ U V N`
+#. §5: $$
+#. \\begin{aligned}
+#. S(U,V,N)={}&Ns_0+NR\\Bigl[c\\ln(U/U_0)\\\\ %
+#. &\\qquad+\\ln(V/V_0)\\\\ %
+#. &\\qquad-(c+1)\\ln(N/N_0)\\Bigr].
+#. \\end{aligned}
+#. $$
+#. §6: `Real.log`
+#. §7: `Real.log_one`
+#. §8: $\\ln 1=0$
+#. §9: $U=V=N=1$
+#. §10: `norm_num [entropy, Real.log_one]`
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:10
+msgid "Now describe an ideal-gas state. The variables are macroscopic: §0 is internal energy, §1 is volume, and §2 is the amount of gas. Physical states and reference scales are positive. We will compare states at fixed §3, with equal entropy when a process is isentropic.\n"
+"\n"
+"Physlib represents this model through an entropy function, not an IdealGas structure. Its function is §4. R is the matching gas constant; c is a dimensionless model parameter. The reference constants U₀, V₀, N₀ and s₀ fix the entropy convention.\n"
+"\n"
+"§5\n"
+"\n"
+"This is the entropy formula represented by Physlib. You need not develop logarithms: §6 is the natural logarithm, and §7 says §8.\n"
+"\n"
+"Choose consistent units so the positive reference values U₀, V₀ and N₀ are all 1. At the reference state §9, every ratio is 1. Prove that the entropy is s₀. §10 opens the supplied formula and calculates."
+msgstr "이제 거시적인 변수로 이상 기체의 상태를 나타내세요. §0는 내부 에너지, §1는 부피, §2은 기체의 물질량입니다. 물리적 상태 변수의 값과 기준 척도는 양수입니다. §3을 고정한 채 두 상태를 비교합니다. 등엔트로피 과정이라면 두 상태의 엔트로피가 같습니다.\n"
+"\n"
+"Physlib는 이 모델을 엔트로피 함수 §4로 나타내며 별도의 IdealGas 구조체를 사용하지 않습니다. R은 해당 기체 상수이고 c는 무차원 모델 매개변수입니다. 기준 상수 U₀, V₀, N₀, s₀가 엔트로피의 기준을 정합니다.\n"
+"\n"
+"§5\n"
+"\n"
+"이 식이 Physlib에서 나타내는 엔트로피 공식입니다. 로그 이론을 직접 전개할 필요는 없습니다. §6는 자연로그이고 §7은 §8이 성립한다는 정리입니다.\n"
+"\n"
+"양수인 기준값 U₀, V₀, N₀가 모두 1이 되도록 서로 일관된 단위를 선택하세요. 기준 상태 §9에서 각 비율은 1입니다. 엔트로피가 s₀임을 증명하세요. §10을 사용하면 주어진 공식을 펼쳐 계산할 수 있습니다."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:32
+msgid "Open the definition of velocity with change, then find the constant-function derivative theorem."
+msgstr "change로 속도의 정의를 펼친 뒤 상수 함수의 도함수에 관한 정리를 찾으세요."
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:31
+msgid "Open the entropy formula: all three logarithms are log(1)."
+msgstr "엔트로피 공식을 펼치세요. 세 로그가 모두 log(1)입니다."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:22
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:25
+msgid "Opposite velocities give equal kinetic energies."
+msgstr "속도가 서로 반대이면 운동 에너지는 같습니다."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:35
+msgid "Opposite velocities have the same square and therefore the same kinetic energy. Momentum distinguishes these directions; kinetic energy does not."
+msgstr "서로 반대인 속도는 제곱이 같으므로 운동 에너지도 같습니다. 운동량은 두 방향을 구별하지만 운동 에너지는 구별하지 않습니다."
+
+#. §0: $$
+#. U_a^c V_a=U_b^c V_b.
+#. $$
+#. §1: `Real.rpow`
+#. §2: `Ua ^ c`
+#. §3: `adiabatic_relation_Ua_mul_Va_eq_Ub_mul_Vb`
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:10
+msgid "Physlib also expresses the same equal-entropy relation without logarithms: Ua^c * Va = Ub^c * Vb.\n"
+"\n"
+"§0\n"
+"\n"
+"Here c is a real number. Lean writes the real power using §1; the notation §2 chooses it because c has type ℝ. Positive energies make these real powers suitable for the thermodynamic model.\n"
+"\n"
+"Use §3 with the same hypotheses as before. Its name is long, but the proof has the same structure: positive state data plus equal entropy imply a relation between the two states."
+msgstr "Physlib는 같은 등엔트로피 관계를 로그 없이 Ua^c * Va = Ub^c * Vb로도 나타냅니다.\n"
+"\n"
+"§0\n"
+"\n"
+"여기서 c는 실수입니다. Lean에서는 실수 지수 거듭제곱에 §1을 사용합니다. c의 타입이 ℝ이므로 §2라고 쓰면 이 연산이 선택됩니다. 에너지가 양수이므로 이 실수 지수 거듭제곱은 열역학 모델에 적합합니다.\n"
+"\n"
+"이전과 같은 가정으로 §3을 사용하세요. 이름은 길지만 증명 구조는 같습니다. 상태량이 양수이고 엔트로피가 같다는 조건에서 두 상태 사이의 관계가 따라옵니다."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:38
+msgid "Physlib's instantaneous velocity agrees with the coefficient v. The supplied calculus fact certifies the derivative of a real straight line; the bridge connects that fact to the library's Time and velocity APIs."
+msgstr "Physlib의 순간 속도는 계수 v와 일치합니다. 주어진 미적분학 결과는 그래프가 직선인 실함수의 미분값을 보장합니다. 연결 정리는 이 결과를 라이브러리의 Time 및 속도 API와 이어 줍니다."
+
+#: Game/Levels/UniformMotion/L02_Position.lean:8
+msgid "Position is a function"
+msgstr "위치를 함수로 나타내기"
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:31
+msgid "Positive mass lets Physlib deduce zero acceleration from the zero-force equation of motion. The equation is an assumption about the trajectory, while positive mass is stored in the particle."
+msgstr "질량이 양수이므로 Physlib은 알짜힘이 0인 운동 방정식에서 가속도가 0임을 이끌어 낼 수 있습니다. 운동 방정식은 궤적에 관한 가정이고 질량이 양수라는 증명은 입자에 저장되어 있습니다."
+
+#: Game/Doc/UniformMotion.lean:13
+msgid "Positive mass; trajectories and equations of motion are supplied separately."
+msgstr "질량은 양수입니다. 궤적과 운동 방정식은 따로 줍니다."
+
+#: Game/Doc/Tactics.lean:15
+msgid "Proves equality by definitions; a preceding rewrite may already close the goal."
+msgstr "정의에 따라 등식을 증명합니다. 앞선 다시 쓰기만으로 목표가 이미 해결될 수도 있습니다."
+
+#: Game/Doc/Tactics.lean:9
+msgid "Proves numerical equalities and inequalities after measurements are substituted."
+msgstr "측정값을 대입한 뒤 수로 이루어진 등식과 부등식을 증명합니다."
+
+#: Game/Doc/Tactics.lean:18
+msgid "Proves polynomial identities; it does not cancel variable denominators."
+msgstr "다항식 항등식을 증명합니다. 변수가 든 분모는 약분하지 않습니다."
+
+#. §0: `U ^ c`
+#: Game/Doc/Thermodynamics.lean:30
+msgid "Real powers §0, used here with positive U."
+msgstr "실수 지수 거듭제곱 §0입니다. 여기서 U는 양수입니다."
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:30
+msgid "Replace both momenta by mass times velocity, then use the doubling hypothesis."
+msgstr "두 운동량을 각각 질량과 속도의 곱으로 바꾼 뒤 속도가 두 배라는 가정을 쓰세요."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:29
+msgid "Replace both position values using hpos. The remaining goal is a polynomial identity."
+msgstr "hpos로 두 위치 값을 바꾸세요. 남는 목표는 다항식 항등식입니다."
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:22
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:25
+msgid "Rest is uniform motion with velocity zero."
+msgstr "정지는 속도가 0인 등속 운동입니다."
+
+#. §0: $$
+#. v(t)=v\\quad\\Longrightarrow\\quad a(t)=0.
+#. $$
+#. §1: `have`
+#. §2: `funext`
+#. §3: `fun _ : Time => v`
+#. §4: `PhysicsGame.linear_velocity_at`
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:13
+msgid "Return to the position law x₀ + v * t.val. You already proved that its velocity is v at every instant. Show that its acceleration is zero.\n"
+"\n"
+"§0\n"
+"\n"
+"First use §1 and §2 to name an equality hv between the entire velocity function and the constant function §3. Prove its pointwise goal using §4 from Uniform motion.\n"
+"\n"
+"Rewrite with hv, then apply Physlib's constant derivative theorem. A nonzero constant velocity still gives zero acceleration: the particle need not be at rest."
+msgstr "위치 공식 x₀ + v * t.val로 돌아갑시다. 모든 시각에 속도가 v임은 이미 증명했습니다. 이제 가속도가 0임을 보이세요.\n"
+"\n"
+"§0\n"
+"\n"
+"먼저 §1과 §2를 사용해 속도 함수 전체가 상수 함수 §3과 같다는 등식에 hv라는 이름을 붙이세요. 각 점에서 값이 같다는 목표는 등속 운동에서 얻은 §4로 증명하세요.\n"
+"\n"
+"hv로 다시 쓴 뒤 Physlib의 상수 함수 미분 정리를 적용하세요. 일정한 속도가 0이 아니어도 가속도는 0입니다. 입자가 꼭 정지해 있어야 하는 것은 아닙니다."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:8
+msgid "Reverse direction, keep the energy"
+msgstr "방향을 바꿔도 에너지는 그대로"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:30
+msgid "Rewrite the velocity function using the previous exercise, then apply the derivative bridge."
+msgstr "이전 문제의 결과로 속도 함수를 다시 쓴 뒤 두 미분 표현을 연결하는 정리를 적용하세요."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:30
+msgid "Rewrite the velocity law, use ring for the numerator, and cancel the nonzero elapsed time."
+msgstr "속도 법칙으로 다시 쓰고 분자에 ring을 적용한 뒤 0이 아닌 시간 차이를 약분하세요."
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:23
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:26
+msgid "Smooth free-particle dynamics conserves kinetic energy."
+msgstr "자유 입자가 매끄럽게 운동하면 운동 에너지가 보존됩니다."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:20
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:23
+msgid "Smooth free-particle dynamics gives constant velocity."
+msgstr "자유 입자의 궤적이 매끄러우면 운동 법칙에서 속도가 일정함이 따릅니다."
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:24
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:27
+msgid "Smooth zero-acceleration motion has constant velocity."
+msgstr "충분히 매끄러운 운동에서 가속도가 0이면 속도는 일정합니다."
+
+#: Game/Doc/Tactics.lean:39
+msgid "Solves linear real/rational arithmetic from existing hypotheses; it does not supply physical laws."
+msgstr "주어진 가정으로 실수나 유리수의 선형 산술 문제를 풉니다. 물리 법칙은 따로 제시해야 합니다."
+
+#. §0: $c=1$
+#. §1: $U_aV_a=U_bV_b$
+#. §2: $$
+#. c=1\\quad\\Longrightarrow\\quad U_aV_a=U_bV_b.
+#. $$
+#. §3: `have h := ...`
+#. §4: `PhysicsGame.isentropic_energy_volume`
+#. §5: `norm_num at h`
+#. §6: `exact h`
+#. §7: $c=1$
+#. §8: `linarith`
+#. §9: `h : 2 * x = 10`
+#. §10: `x = 5`
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:11
+msgid "Specialise the previous result to the model parameter §0. The real first power simplifies, leaving §1.\n"
+"\n"
+"§2\n"
+"\n"
+"The tactic §3 names an intermediate result. Obtain h from your earned §4, passing 1 for c and then the remaining parameters and hypotheses. §5 simplifies its real first powers; §6 finishes.\n"
+"\n"
+"This §7 case is a deliberately simple parameter choice, not a universal value for every gas. For the numerical challenge next, §8 combines real arithmetic equalities and inequalities. For example, from a hypothesis §9 it can prove §10. It solves the arithmetic after the physical invariant has been supplied."
+msgstr "이전 결과를 모델 매개변수가 §0인 경우에 적용하세요. 실수 지수가 1인 거듭제곱을 단순화하면 §1이 남습니다.\n"
+"\n"
+"§2\n"
+"\n"
+"전술 §3은 중간 결과에 이름을 붙입니다. 앞서 증명한 §4에 c의 값으로 1을 전달하고 나머지 매개변수와 가정을 차례로 전달해 h를 얻으세요. §5는 실수 지수가 1인 거듭제곱을 단순화하고 §6는 증명을 마칩니다.\n"
+"\n"
+"§7인 경우는 계산을 단순하게 하려고 선택한 것으로, 모든 기체에 공통인 값은 아닙니다. 다음 수치 문제에서 §8은 실수의 등식과 부등식을 결합합니다. 예를 들어 가정 §9로부터 §10을 증명할 수 있습니다. 물리적 불변량을 제시하면 이 전술이 나머지 산술 계산을 처리합니다."
+
+#. §0: `change Time.deriv (fun u : Time => x₀ + v * u.val) t = v`
+#. §1: `apply Time.deriv_eq_of_hasDerivAt`
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:31
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:30
+msgid "Start with §0, then §1."
+msgstr "§0으로 시작한 뒤 §1을 사용하세요."
+
+#. §0: `apply PhysicsGame.zero_acceleration_constant_velocity s q`
+#. §1: `·`
+#. §2: `exact PhysicsGame.free_particle_zero_acceleration s q hLaw`
+#. §3: `exact hcont`
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:28
+msgid "Start with §0. In the first §1 goal use §2; in the second use §3."
+msgstr "§0으로 시작하세요. §1로 표시한 첫 번째 목표에는 §2를, 두 번째 목표에는 §3을 사용하세요."
+
+#. §0: `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`
+#. §1: `·`
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:33
+msgid "Start with §0. Use a §1 bullet for each remaining goal."
+msgstr "§0으로 시작하세요. 남은 목표마다 §1을 붙이세요."
+
+#. §0: $$
+#. v(t)=v_0+at\\quad\\Longrightarrow\\quad \\bar a=a.
+#. $$
+#. §1: `have h : P := by`
+#. §2: `ring`
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:12
+msgid "Suppose the instantaneous velocity of a trajectory is v₀ + a * t.val at every instant. The coefficient a is the slope of its velocity graph.\n"
+"\n"
+"§0\n"
+"\n"
+"Prove that every interval with nonzero elapsed time has average acceleration a. First rewrite both velocities using hvel. Then establish the numerator identity with a local fact.\n"
+"\n"
+"The tactic §1 opens a proof of P, then makes the result available as h in the original goal. Indent its proof. Here §2 proves the change-in-velocity identity; the cancellation theorem finishes the quotient."
+msgstr "궤적의 순간 속도가 매 순간 v₀ + a * t.val이라고 가정합시다. 계수 a는 속도 그래프의 기울기입니다.\n"
+"\n"
+"§0\n"
+"\n"
+"시간 차이가 0이 아닌 모든 구간에서 평균 가속도가 a임을 증명하세요. 먼저 hvel로 두 속도를 다시 쓰고 분자에 관한 항등식을 보조 명제로 증명하세요.\n"
+"\n"
+"전술 §1은 P의 증명을 시작합니다. 증명이 끝나면 원래 목표에서 그 결과를 h라는 이름으로 쓸 수 있습니다. 증명 부분은 들여 쓰세요. 여기서는 §2로 속도 변화량에 관한 항등식을 증명하고 약분 정리로 분수 계산을 마칩니다."
+
+#: Game/Levels/Thermodynamics.lean:11
+msgid "Temperature and an Ideal Gas"
+msgstr "온도와 이상 기체"
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:35
+msgid "The average acceleration is −2 m/s². Endpoint measurements alone do not say that acceleration was constant throughout the interval."
+msgstr "평균 가속도는 −2 m/s²입니다. 구간 양 끝의 측정값만으로는 구간 내내 가속도가 일정했다고 할 수 없습니다."
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:7
+msgid "The case c = 1"
+msgstr "c = 1인 경우"
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:29
+msgid "The conserved-product theorem takes the same arguments as the logarithmic theorem."
+msgstr "곱의 보존 정리에는 로그 관계식의 정리와 같은 인수를 전달합니다."
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:25
+msgid "The constructor and value theorem fit together directly."
+msgstr "값에 관한 정리를 생성자에 바로 적용할 수 있습니다."
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:37
+msgid "The equation of motion and smoothness imply zero acceleration, then constant velocity, then conserved kinetic energy. You have connected a physical law to a conservation result, using Physlib's existing definitions and theorem. This completes the current mechanics branch."
+msgstr "운동 방정식과 매끄러움으로부터 가속도가 0이고, 따라서 속도가 일정하며, 결국 운동 에너지가 보존됨을 이끌어 냈습니다. Physlib의 기존 정의와 정리를 사용해 물리 법칙과 보존 결과를 연결했습니다. 현재 역학 과정은 여기서 마칩니다."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:34
+msgid "The first goal says the explicit function obeys its own formula at every instant."
+msgstr "첫 번째 목표는 명시적으로 주어진 함수가 모든 시각에 자신의 식을 만족한다는 것입니다."
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:20
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:23
+msgid "The free-particle equation implies zero acceleration."
+msgstr "자유 입자의 운동 방정식에서 가속도가 0임이 따릅니다."
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:8
+msgid "The free-particle equation of motion"
+msgstr "자유 입자의 운동 방정식"
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:20
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:23
+msgid "The given initial and final absolute temperatures differ by fifty."
+msgstr "주어진 처음과 마지막 절대 온도의 차이는 50입니다."
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:21
+#: Game/Levels/Thermodynamics/L08_Compression.lean:24
+msgid "The given isentropic compression halves the volume."
+msgstr "주어진 등엔트로피 압축으로 부피가 절반이 됩니다."
+
+#. §0: `x₀ + v * t.val`
+#. §1: $$
+#. x(t)=x_0+vt\\quad\\Longrightarrow\\quad \\frac{dx}{dt}=v.
+#. $$
+#. §2: `PhysicsGame.Calculus.affine_hasDerivAt x₀ v τ`
+#. §3: `fun σ : ℝ => x₀ + v * σ`
+#. §4: `HasDerivAt f v τ`
+#. §5: `Time.deriv`
+#. §6: `change`
+#. §7: `Time.deriv_eq_of_hasDerivAt`
+#. §8: `apply`
+#. §9: `t.val`
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:12
+msgid "The graph of §0 is a straight line. Its slope is v, so we expect the instantaneous velocity to be v at any chosen instant.\n"
+"\n"
+"§1\n"
+"\n"
+"We supply one mathematical calculus fact: §2 proves that the real function §3 has derivative v at coordinate τ. The proposition §4 is a certificate that this derivative exists and equals v. You do not need to develop calculus from limits here.\n"
+"\n"
+"First expose §5 using §6, as in the previous level. Physlib's bridge §7 turns a real-coordinate derivative certificate into a time derivative.\n"
+"\n"
+"The tactic §8 works backwards: match the bridge's conclusion to the goal, then prove its remaining assumption. Finish by supplying the affine derivative certificate at §9."
+msgstr "§0의 그래프는 직선입니다. 그 기울기가 v이므로 어느 시각을 택해도 순간 속도가 v일 것으로 예상됩니다.\n"
+"\n"
+"§1\n"
+"\n"
+"여기서는 미적분학의 한 가지 결과를 제공합니다. §2는 실함수 §3의 좌표 τ에서의 미분값이 v임을 증명합니다. 명제 §4는 이 미분값이 존재하고 v와 같다는 것을 나타냅니다. 여기서 극한부터 시작해 미적분학을 전개할 필요는 없습니다.\n"
+"\n"
+"먼저 앞 단계처럼 §6를 사용해 §5가 드러나도록 하세요. Physlib의 연결 정리 §7을 이용하면 실수 좌표에 대한 미분의 증명에서 시간에 대한 미분을 얻을 수 있습니다.\n"
+"\n"
+"전술 §8는 목표에서 거꾸로 출발합니다. 연결 정리의 결론을 목표에 맞춘 다음 남은 가정을 증명하세요. 마지막으로 §9에서의 아핀 함수 미분에 관한 증명을 제시하세요."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:34
+msgid "The kinetic energy is 9 J. This quantity is different from the momentum, which was 6 kg m/s for the same mass and velocity."
+msgstr "운동 에너지는 9 J입니다. 운동량은 이와 다른 물리량으로, 같은 질량과 속도에서 6 kg m/s였습니다."
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:22
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:25
+msgid "The measured average acceleration is minus two."
+msgstr "측정한 평균 가속도는 −2입니다."
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:32
+msgid "The momentum is -6 kg m/s. Its magnitude is 6, and its sign records the direction of motion. A negative momentum does not mean a negative mass."
+msgstr "운동량은 -6 kg m/s입니다. 크기는 6이고 부호는 운동 방향을 나타냅니다. 운동량이 음수라고 해서 질량이 음수인 것은 아닙니다."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:34
+msgid "The momentum is 6 kg m/s in the positive direction. Mass and velocity both enter the momentum formula."
+msgstr "운동량은 양의 방향으로 6 kg m/s입니다. 운동량 공식에는 질량과 속도가 모두 들어갑니다."
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:26
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:29
+msgid "The normalised reference state has entropy s₀."
+msgstr "정규화한 기준 상태의 엔트로피는 s₀입니다."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:8
+msgid "The origin cancels"
+msgstr "초기 위치가 소거된다"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:25
+msgid "The particle stores both a mass and a proof that it is positive."
+msgstr "입자에는 질량과 그 값이 양수라는 증명이 모두 저장되어 있습니다."
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:29
+msgid "The positive-mass condition is built into the model, so every Physlib free particle supplies this proof. Next we describe a possible motion by giving its position as a function of time."
+msgstr "질량이 양수라는 조건이 모형에 들어 있으므로 Physlib의 모든 자유 입자에서 이 증명을 얻을 수 있습니다. 이제 위치를 시간의 함수로 주어 가능한 운동 하나를 기술해 봅시다."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:33
+msgid "The product U^c * V is the same at the two isentropic states. This is the actual invariant proved by the pinned Physlib model; it is not yet a statement about pressure or a complete heat-engine cycle."
+msgstr "엔트로피가 같은 두 상태에서 곱 U^c * V의 값은 같습니다. 이것이 여기서 사용하는 버전의 Physlib 모델이 증명하는 불변량입니다. 아직 압력이나 열기관의 전체 순환 과정에 관한 결론은 내리지 않았습니다."
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:35
+msgid "The reference value s₀ sets the entropy convention for this normalised amount of gas. The ratios inside the logarithms compare like quantities, so they are dimensionless."
+msgstr "기준값 s₀는 이렇게 정규화한 기체의 물질량에 대한 엔트로피의 기준을 정합니다. 로그 안의 비율은 같은 종류의 물리량을 비교하므로 무차원입니다."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:39
+msgid "The remaining assumption is already one of your hypotheses."
+msgstr "남은 전제는 이미 주어진 가정 중 하나입니다."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:34
+msgid "The remaining goal is a HasDerivAt certificate about a real affine function."
+msgstr "남은 목표는 실수 아핀 함수에 대한 HasDerivAt 증명입니다."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:8
+msgid "The same average on every interval"
+msgstr "모든 구간에서 같은 평균 속도"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:20
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:23
+msgid "The temperature constructor preserves its value."
+msgstr "온도 생성자는 수치를 보존합니다."
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:31
+msgid "The temperature rise is 50 K. This calculation describes a change of state without asserting how much energy was transferred."
+msgstr "온도가 50 K 상승했습니다. 이 계산은 상태의 변화를 나타내며 에너지가 얼마나 전달되었는지는 알려 주지 않습니다."
+
+#: Game/Levels/UniformMotion/L02_Position.lean:24
+#: Game/Levels/UniformMotion/L02_Position.lean:27
+msgid "The trajectory reaches position fourteen at time four."
+msgstr "시각 4에 궤적의 위치는 14입니다."
+
+#. §0: `rfl`
+#. §1: `rfl`
+#: Game/Levels/UniformMotion/L02_Position.lean:35
+msgid "The trajectory tells us where the object is, rather than only how far it travelled. The coefficient 3 suggests a constant rate of motion; later in this world we will verify it with Physlib's velocity definition.\n"
+"\n"
+"The familiar §0 tactic is also available in this world. A rewrite or calculation may finish a goal without a final §1."
+msgstr "궤적을 보면 물체가 얼마나 멀리 이동했는지뿐 아니라 어디에 있는지도 알 수 있습니다. 계수 3을 보면 속도가 일정할 것으로 예상됩니다. 이 세계의 뒷부분에서 Physlib의 속도 정의를 이용해 이를 확인합니다.\n"
+"\n"
+"이 세계에서는 익숙한 전술 §0도 사용할 수 있습니다. 식을 다시 쓰거나 계산하는 것만으로도 목표가 닫혀 마지막에 §1을 쓸 필요가 없을 때가 있습니다."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:38
+msgid "The velocity intercept cancels. Average acceleration depends on the slope a, not the chosen initial velocity or time origin."
+msgstr "속도 그래프의 절편은 소거됩니다. 평균 가속도는 기울기 a에 따라 결정되며 처음 속도나 시간 원점의 선택과 무관합니다."
+
+#. §0: $UV$
+#: Game/Levels/Thermodynamics/L08_Compression.lean:34
+msgid "The volume falls from 8 to 4 as internal energy doubles from 2 to 4, while §0 stays 16. You have now explored absolute temperature, entropy changes and a genuine thermodynamic invariant using Physlib."
+msgstr "내부 에너지가 2에서 4로 두 배가 될 때 부피는 8에서 4로 줄어들고 §0는 16으로 유지됩니다. Physlib를 이용해 절대온도, 엔트로피 변화, 열역학적 불변량을 살펴보았습니다."
+
+#: Game.lean:27
+msgid "Thermodynamics"
+msgstr "열역학"
+
+#. §0: `Temperature`
+#. §1: $$
+#. T=300\\ \\mathrm{K}.
+#. $$
+#. §2: `ℝ≥0`
+#. §3: `Temperature.ofNNReal`
+#. §4: `.val`
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:10
+msgid "Thermodynamics studies thermal states, energy and processes. Start with Physlib's §0, which wraps a nonnegative real number in a chosen absolute temperature scale.\n"
+"\n"
+"§1\n"
+"\n"
+"The notation §2 means nonnegative real numbers. §3 constructs a temperature from one; §4 reads its nonnegative value. Choose kelvin consistently here and check the value of 300 K using the library theorem.\n"
+"\n"
+"Zero represents absolute zero. This representation does not imply that any physical cooling process can reach it. Celsius readings need an offset before becoming absolute temperatures; −10 °C is not a negative absolute temperature."
+msgstr "열역학은 열적 상태와 에너지, 과정을 연구합니다. 먼저 Physlib의 §0 타입을 살펴보세요. 이 타입은 선택한 절대온도 눈금에서 음이 아닌 실수 하나를 담습니다.\n"
+"\n"
+"§1\n"
+"\n"
+"기호 §2는 음이 아닌 실수를 나타냅니다. §3은 이런 수로 온도를 만들고 §4은 그 온도의 음이 아닌 값을 읽습니다. 여기서는 일관되게 켈빈을 사용하고 라이브러리의 정리로 300 K의 값을 확인하세요.\n"
+"\n"
+"0은 절대 영도를 나타냅니다. 이 표현이 물리적인 냉각 과정으로 절대 영도에 도달할 수 있다는 뜻은 아닙니다. 섭씨 온도를 절대온도로 바꾸려면 일정한 값을 더해야 합니다. −10 °C는 절대온도가 음수라는 뜻이 아닙니다."
+
+#. §0: $U$
+#. §1: $V$
+#. §2: $N$
+#. §3: $S(U,V,N)$
+#: Game/Levels/Thermodynamics.lean:12
+msgid "This branch introduces a different physical model: an ideal gas. It approximates a gas by neglecting the particles' own volume and their interactions apart from collisions. We study a macroscopic state, rather than tracking individual particle trajectories.\n"
+"\n"
+"Begin with absolute temperature, then describe a gas state using internal energy §0, volume §1 and amount of gas §2. The pinned Physlib module represents the ideal-gas model by an entropy function §3 and theorems about it; it does not package it in an IdealGas structure. The microscopic picture motivates the model but is not formalised by these exercises.\n"
+"\n"
+"The temperature type and entropy state coordinates are separate APIs. We use consistent units and positive physical state values. After exploring entropy, the boss asks you to determine the final volume of an isentropic compression, meaning a process with equal initial and final entropy. This branch follows Uniform Motion of a Free Particle; its proofs do not use calculus."
+msgstr "이 분기에서는 이상 기체라는 물리 모델을 새로 소개합니다. 입자 자체의 부피와 충돌 이외의 입자 간 상호작용을 무시해 기체를 근사합니다. 개별 입자의 궤적을 추적하지 않고 거시적인 상태를 연구합니다.\n"
+"\n"
+"절대온도부터 시작해 내부 에너지 §0, 부피 §1, 물질량 §2로 기체 상태를 나타내세요. 여기서 사용하는 버전의 Physlib 모듈은 이상 기체 모델을 엔트로피 함수 §3과 그에 관한 정리로 표현합니다. 별도의 IdealGas 구조체는 사용하지 않습니다. 미시적인 설명은 모델의 배경이 되지만 이 연습 문제에서는 형식화하지 않습니다.\n"
+"\n"
+"온도 타입과 엔트로피 함수의 상태 좌표는 서로 다른 API를 사용합니다. 단위는 일관되게 사용하고 물리적 상태량은 양수로 둡니다. 엔트로피를 공부한 뒤 마지막 문제에서는 등엔트로피 압축의 최종 부피를 구합니다. 이 과정에서는 초기 엔트로피와 최종 엔트로피가 같습니다. 이 분기는 ‘자유 입자의 등속 운동’에 이어지며 증명에 미적분을 사용하지 않습니다."
+
+#. §0: `t₂.val - t₁.val`
+#: Game/Doc/UniformMotion.lean:7
+msgid "Time coordinate; §0 is signed elapsed time."
+msgstr "시간 좌표입니다. §0은 부호가 있는 시간 차이입니다."
+
+#: Game/Doc/UniformMotion.lean:19
+msgid "Time derivative. Lean defines it everywhere; physical use requires differentiability."
+msgstr "시간에 대한 도함수입니다. Lean에서는 모든 점에서 정의되지만 물리적으로 쓰려면 미분 가능해야 합니다."
+
+#. §0: $$
+#. v(t)=v_0+at.
+#. $$
+#. §1: `funext u`
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:12
+msgid "To differentiate a velocity law, it helps to write equality of entire functions. The hypothesis gives equality at every instant; the goal equates the velocity function with the affine function itself.\n"
+"\n"
+"§0\n"
+"\n"
+"The tactic §1 proves two functions equal by choosing an arbitrary input u and asking you to prove their outputs equal. The remaining goal is exactly hvel at that instant.\n"
+"\n"
+"This step lets later rewrites replace a whole function inside Time.deriv."
+msgstr "속도 공식을 미분하려면 함수 전체가 같다는 등식을 쓰는 것이 편리합니다. 가정은 각 시각의 값이 같다고 말합니다. 목표는 속도 함수와 아핀 함수 자체가 같음을 보이는 것입니다.\n"
+"\n"
+"§0\n"
+"\n"
+"전술 §1은 두 함수가 같음을 증명하기 위해 임의의 입력 u를 택하고 그 입력에서 두 출력이 같음을 증명하도록 합니다. 남은 목표는 바로 해당 시각에 hvel을 적용한 결과입니다.\n"
+"\n"
+"이 단계를 거치면 나중에 다시 쓰기를 할 때 Time.deriv 안의 함수 전체를 바꿀 수 있습니다."
+
+#: Game.lean:27
+msgid "Trajectories"
+msgstr "궤적"
+
+#. §0: `rw [hpos, htime]`
+#. §1: `norm_num`
+#: Game/Levels/UniformMotion/L02_Position.lean:31
+msgid "Try §0, then §1."
+msgstr "§0 다음에 §1을 시도해 보세요."
+
+#: Game/Levels/UniformMotion.lean:12
+msgid "Uniform Motion of a Free Particle"
+msgstr "자유 입자의 등속 운동"
+
+#: Game.lean:27
+msgid "Uniform motion"
+msgstr "등속 운동"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:9
+msgid "Uniform motion has zero acceleration"
+msgstr "등속 운동의 가속도는 0이다"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:23
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:26
+msgid "Uniform motion has zero acceleration."
+msgstr "등속 운동의 가속도는 0입니다."
+
+#. §0: $$
+#. v(t)=v\\quad\\text{for every }t.
+#. $$
+#. §1: `∀ t : Time`
+#. §2: `intro t`
+#. §3: `PhysicsGame.linear_velocity_at`
+#: Game/Levels/UniformMotion/L07_Uniform.lean:12
+msgid "Uniform motion means that velocity is constant throughout the motion, not merely that one interval has a particular average.\n"
+"\n"
+"§0\n"
+"\n"
+"The goal now begins §1: the statement must hold at every instant. Use §2 to choose an arbitrary instant and leave the velocity equality as your goal. Then reuse your previous theorem §3 at that instant.\n"
+"\n"
+"Because t is arbitrary, this proves the statement for every instant; checking just a few numerical times would not suffice."
+msgstr "등속 운동에서는 운동하는 내내 속도가 일정합니다. 한 구간에서의 평균 속도가 특정 값이라는 것만으로는 충분하지 않습니다.\n"
+"\n"
+"§0\n"
+"\n"
+"이제 목표는 §1로 시작합니다. 모든 시각에 명제가 성립해야 합니다. §2로 임의의 시각을 도입해 속도에 관한 등식을 목표로 남기세요. 그런 다음 앞서 증명한 정리 §3을 그 시각에 적용하세요.\n"
+"\n"
+"t를 임의로 택했으므로 이로써 모든 시각에 명제가 성립함을 증명한 것입니다. 시각을 나타내는 수 몇 개만 확인해서는 충분하지 않습니다."
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:29
+msgid "Use function extensionality, then specialise the velocity hypothesis."
+msgstr "함수 외연성을 적용한 뒤 속도에 관한 가정을 해당 시각에 적용하세요."
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:27
+msgid "Use p = m v again, keeping the minus sign in the velocity measurement."
+msgstr "속도 측정값의 음수 부호를 유지하면서 p = m v를 다시 사용하세요."
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:29
+msgid "Use the c = 1 invariant to obtain a linear equation for Vb, then solve it."
+msgstr "c = 1일 때의 보존량으로 Vb에 관한 일차방정식을 세운 뒤 풀어 보세요."
+
+#: Game/Levels/UniformMotion/L02_Position.lean:30
+msgid "Use the motion law at the instant in the goal, then insert the time coordinate."
+msgstr "목표에 나온 시각에 운동 법칙을 적용한 뒤 시간 좌표를 대입하세요."
+
+#. §0: `v₂ = 2 * v₁`
+#. §1: $$
+#. v_2=2v_1\\quad\\Longrightarrow\\quad E_{k,2}=4E_{k,1}.
+#. $$
+#. §2: $E_k=\\frac12 mv^2$
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:12
+msgid "Use the same comparison, §0, but now consider kinetic energy.\n"
+"\n"
+"§1\n"
+"\n"
+"Velocity is squared in §2. Consequently the factor two is also squared, giving four times the energy at the same mass.\n"
+"\n"
+"Expand both energy expressions, substitute the velocity relation and prove the algebraic identity. As before, this compares possible states rather than describing the process of accelerating between them."
+msgstr "이전과 같은 관계 §0을 두고 이번에는 운동 에너지를 살펴봅시다.\n"
+"\n"
+"§1\n"
+"\n"
+"§2에서는 속도를 제곱합니다. 따라서 인수 2도 제곱되므로 질량이 같을 때 에너지는 네 배가 됩니다.\n"
+"\n"
+"두 에너지 식을 펼치고 속도 사이의 관계를 대입해 대수적 항등식을 증명하세요. 앞에서처럼 가능한 상태들을 비교할 뿐, 두 상태 사이의 가속 과정을 설명하지는 않습니다."
+
+#. §0: `rw [hv₂, hv₁, hΔ]`
+#. §1: `norm_num`
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:31
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:27
+msgid "Use §0 followed by §1."
+msgstr "§0 다음에 §1을 사용하세요."
+
+#. §0: `rw [PhysicsGame.affine_velocity_function s q v₀ a hvel]`
+#. §1: `apply Time.deriv_eq_of_hasDerivAt`
+#. §2: `exact PhysicsGame.Calculus.affine_hasDerivAt v₀ a t.val`
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:31
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:31
+msgid "Use §0, then §1 and §2."
+msgstr "§0 다음에 §1과 §2를 사용하세요."
+
+#. §0: `obtain ⟨v, hv⟩ := hvel`
+#. §1: `use s.mass * v`
+#. §2: `intro t`
+#. §3: `rw [FreeParticle.linearMomentum, hv]`
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:30
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:31
+msgid "Use §0, then §1, §2, and §3."
+msgstr "§0 다음에 §1, §2, §3을 사용하세요."
+
+#. §0: `rw [hpos, hpos]`
+#. §1: `ring`
+#: Game/Levels/UniformMotion/L03_Displacement.lean:30
+#: Game/Levels/UniformMotion/L07_Uniform.lean:29
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:35
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:30
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:30
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:28
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:30
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:31
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:31
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:31
+#: Game/Levels/Thermodynamics/L08_Compression.lean:30
+msgid "Use §0, then §1."
+msgstr "§0을 사용한 뒤 §1을 사용하세요."
+
+#. §0: `use 0`
+#. §1: `intro t`
+#. §2: `exact PhysicsGame.stationary_velocity s x₀ t`
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:29
+msgid "Use §0, §1, then §2."
+msgstr "§0, §1 다음에 §2를 사용하세요."
+
+#. §0: `exact s.mass_pos`
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:26
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:37
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:41
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:35
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:40
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:28
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:33
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:26
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:32
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:28
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:32
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:30
+msgid "Use §0."
+msgstr "§0을 사용하세요."
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:8
+msgid "Velocity changes"
+msgstr "속도의 변화"
+
+#. §0: $p=mv$
+#. §1: $$
+#. p=mv,\\qquad p=2\\cdot3=6\\ \\mathrm{kg\\,m/s}.
+#. $$
+#. §2: `s.linearMomentum q t`
+#. §3: `s.mass`
+#. §4: `FreeParticle.linearMomentum`
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:12
+msgid "Velocity describes motion. Momentum also takes the particle's mass into account: §0. At a fixed velocity, momentum is proportional to mass.\n"
+"\n"
+"§1\n"
+"\n"
+"We continue in one dimension, using kilograms, metres and seconds. Physlib writes momentum as §2, where §3 is the particle's fixed positive mass. Its unit here is kg m/s. The definition can be evaluated on any trajectory; conservation will need extra assumptions later.\n"
+"\n"
+"A particle of mass 2 kg has velocity 3 m/s at the chosen instant. Find its momentum. Rewrite with §4, insert the two measurements, then calculate."
+msgstr "속도는 운동을 설명합니다. 운동량은 §0과 같이 입자의 질량도 고려합니다. 속도가 일정할 때 운동량은 질량에 비례합니다.\n"
+"\n"
+"§1\n"
+"\n"
+"계속해서 일차원에서 킬로그램, 미터, 초를 사용합니다. Physlib에서 운동량은 §2로 쓰며, §3은 입자의 고정된 양의 질량입니다. 여기서 운동량의 단위는 kg m/s입니다. 어떤 궤적에서도 정의에 따라 운동량을 계산할 수 있지만 나중에 운동량 보존을 증명하려면 추가 가정이 필요합니다.\n"
+"\n"
+"질량이 2 kg인 입자가 선택한 시각에 3 m/s의 속도로 움직입니다. 운동량을 구하세요. §4로 다시 쓰고 두 측정값을 대입한 뒤 계산하세요."
+
+#. §0: $$m a(t)=0.$$
+#. §1: `s.NewtonsSecondLaw q t`
+#. §2: `FreeParticle.accel_zero s q hLaw`
+#. §3: `Time.deriv (Time.deriv q)`
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:12
+msgid "We can evaluate velocity and acceleration for a trajectory without yet asserting a physical law. Now require the motion to obey Newton's second law with zero net force:\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib writes this condition as §1. The hypothesis hLaw says it holds at every instant. Since the particle's mass is positive, Physlib can cancel it and conclude that acceleration is zero everywhere.\n"
+"\n"
+"Use §2. Its conclusion uses §3, which agrees with the displayed acceleration by the definition of velocity. The next lesson will explain the smoothness assumption needed to go from zero acceleration to constant velocity."
+msgstr "물리 법칙을 아직 가정하지 않고도 궤적의 속도와 가속도를 계산할 수 있습니다. 이제 알짜힘이 0일 때의 뉴턴 제2법칙을 운동이 만족한다고 가정합시다.\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib은 이 조건을 §1로 씁니다. 가정 hLaw는 모든 시각에 이 조건이 성립한다고 말합니다. 입자의 질량은 양수이므로 Physlib은 질량을 약분해 모든 시각에 가속도가 0이라는 결론을 내릴 수 있습니다.\n"
+"\n"
+"§2를 사용하세요. 결론에 나오는 §3은 속도의 정의에 따라 화면에 보이는 가속도와 일치합니다. 다음 수업에서는 가속도가 0이라는 사실에서 속도가 일정함을 이끌어 내는 데 필요한 매끄러움 가정을 설명합니다."
+
+#. §0: `FreeParticle.Trajectory`
+#. §1: `Time → ℝ`
+#. §2: `q`
+#. §3: `q t`
+#. §4: `t`
+#. §5: $$
+#. x(t)=2+3t,\\qquad x(4)=14.
+#. $$
+#. §6: `t.val`
+#. §7: `hpos : ∀ u, q u = 2 + 3 * u.val`
+#. §8: `rw [hpos, htime]`
+#. §9: `norm_num`
+#: Game/Levels/UniformMotion/L02_Position.lean:12
+msgid "Welcome! We begin with an object moving along a straight track at a steady velocity. Describe its position at every instant using Physlib's §0, an abbreviation for §1. A function §2 assigns a position coordinate §3 to an instant §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Choose a time origin, a position origin, positive directions and consistent units: seconds and metres in this example. We use §6 as the time coordinate in those choices. This coordinate API leaves units implicit, so keep the same units throughout.\n"
+"\n"
+"The hypothesis §7 says that at every instant the position is 2 plus 3 times the time coordinate. Here 2 is the initial position in metres and 3 is the velocity coefficient in metres per second.\n"
+"\n"
+"Find the position when the time coordinate is 4. §8 replaces the position with the motion law and inserts the time. Then §9 checks the arithmetic. The inventory on the right explains each tactic."
+msgstr "환영합니다! 직선 궤도를 따라 일정한 속도로 움직이는 물체부터 살펴봅시다. Physlib의 §0을 사용해 매 순간 물체의 위치를 기술하세요. 이는 §1의 약칭입니다. 함수 §2는 시각 §4에 위치 좌표 §3을 대응시킵니다.\n"
+"\n"
+"§5\n"
+"\n"
+"시간의 원점과 위치의 원점, 각 축의 양의 방향, 서로 일관된 단위를 정하세요. 이 예에서는 초와 미터를 씁니다. 이렇게 정한 시간 좌표로 §6을 사용합니다. 이 좌표 API에서는 단위를 명시하지 않으므로 처음부터 끝까지 같은 단위를 쓰세요.\n"
+"\n"
+"가정 §7은 매 순간 물체의 위치가 시간 좌표의 3배에 2를 더한 값이라는 뜻입니다. 여기서 2는 미터로 나타낸 초기 위치이고, 3은 초당 미터로 나타낸 속도 계수입니다.\n"
+"\n"
+"시간 좌표가 4일 때의 위치를 구하세요. §8은 위치를 운동 법칙에 주어진 식으로 바꾸고 시간을 대입합니다. 이어서 §9가 산술 계산을 확인합니다. 각 전술의 설명은 인벤토리에 있습니다."
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:30
+msgid "What constant quantity does the Acceleration boss supply, and what energy value would it determine?"
+msgstr "가속도의 최종 과제에서 얻은 일정한 물리량은 무엇인가요? 이 물리량으로 어떤 에너지 값을 구할 수 있나요?"
+
+#. §0: `q t = x₀ + v * t.val`
+#. §1: `x₀`
+#. §2: `v`
+#. §3: $$
+#. \\Delta x=x(t_2)-x(t_1)=v(t_2-t_1).
+#. $$
+#. §4: `v`
+#. §5: `hpos`
+#. §6: `ring`
+#: Game/Levels/UniformMotion/L03_Displacement.lean:12
+msgid "Write the general straight-line motion law as §0. The real number §1 is the position at time coordinate zero; §2 may be positive, zero or negative.\n"
+"\n"
+"§3\n"
+"\n"
+"Subtract the positions at two instants. Show that the initial position cancels, leaving the coefficient §4 multiplied by the signed elapsed time.\n"
+"\n"
+"First use §5 to rewrite both positions. The new tactic §6 checks polynomial algebra over real numbers, including expanding brackets and cancelling matching terms. It is useful when the arithmetic contains variables rather than just numbers."
+msgstr "등속 직선 운동의 일반적인 법칙을 §0으로 쓰세요. 실수 §1은 시간 좌표가 0일 때의 위치입니다. §2는 양수일 수도, 0일 수도, 음수일 수도 있습니다.\n"
+"\n"
+"§3\n"
+"\n"
+"두 시각의 위치를 서로 빼세요. 초기 위치가 소거되어 계수 §4에 부호를 고려한 시간 차를 곱한 값만 남음을 보이세요.\n"
+"\n"
+"먼저 §5로 두 위치를 모두 다시 쓰세요. 새 전술 §6은 괄호를 풀고 같은 항을 소거하는 등 실수 계수 다항식의 식 변형을 확인합니다. 수와 함께 변수가 들어 있는 식을 계산할 때 유용합니다."
+
+#. §0: `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by`
+#. §1: `funext u`
+#. §2: `exact PhysicsGame.linear_velocity_at s x₀ v u`
+#. §3: `rw [hv]`
+#. §4: `exact Time.deriv_const v`
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:30
+msgid "Write §0, followed by indented §1 and §2. Finish with §3 and §4."
+msgstr "§0을 쓰고 §1과 §2를 들여 쓰세요. §3과 §4로 마무리하세요."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:36
+msgid "You exhibited a single momentum value that works throughout the motion. The placement of the existential before the universal matters: the conserved value cannot depend on the instant."
+msgstr "운동 내내 성립하는 하나의 운동량 값을 제시했습니다. 보존되는 값은 시각에 따라 달라질 수 없으므로 존재 한정사가 전칭 한정사보다 앞에 와야 합니다."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:33
+msgid "You have derived uniform motion from the free-particle equation of motion, keeping the positive-mass and smoothness conditions visible. Momentum and kinetic energy will use this result to establish conservation."
+msgstr "질량이 양수이고 궤적이 매끄럽다는 조건을 명시한 채 자유 입자의 운동 방정식에서 등속 운동을 이끌어 냈습니다. 운동량과 운동 에너지에서는 이 결과로 보존 법칙을 증명합니다."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:33
+msgid "You have proved constant velocity at every instant. Uniform motion can have positive, negative or zero velocity; “constant” does not mean “positive”."
+msgstr "모든 시각에 속도가 일정함을 증명했습니다. 등속 운동의 속도는 양수일 수도, 음수일 수도, 0일 수도 있습니다. ‘일정하다’는 말이 ‘양수이다’라는 뜻은 아닙니다."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:29
+msgid "Your interval and instantaneous results each identify a velocity. What common value connects them?"
+msgstr "구간과 한 시각에 대해 얻은 두 결과는 각각 속도를 알려 줍니다. 두 속도의 공통된 값은 무엇인가요?"
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:8
+msgid "Zero acceleration implies constant velocity"
+msgstr "가속도가 0이면 속도는 일정하다"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:8
+msgid "Zero is a constant velocity"
+msgstr "0도 일정한 속도다"
+
+#. §0: `HasDerivAt f v τ`
+#: Game/Doc/UniformMotion.lean:22
+msgid "§0 certifies that f has derivative v at τ."
+msgstr "§0은 τ에서 f의 미분계수가 v임을 보입니다."
+
+#. §0: `intro t`
+#. §1: `∀ t, P t`
+#. §2: `P t`
+#: Game/Doc/Tactics.lean:24
+msgid "§0 chooses an arbitrary t when proving §1, leaving §2."
+msgstr "§1을 증명할 때 §0은 임의의 t를 택하고 §2를 목표로 남깁니다."
+
+#. §0: `exact h`
+#. §1: `exact theoremName arguments`
+#: Game/Doc/Tactics.lean:3
+msgid "§0 closes the goal with proof h; use §1 for a theorem."
+msgstr "§0은 증명 h로 목표를 해결합니다. 정리를 쓸 때는 §1을 사용하세요."
+
+#. §0: `apply Eq.trans (b := middle)`
+#. §1: `a = middle`
+#. §2: `middle = c`
+#. §3: `·`
+#: Game/Doc/UniformMotion.lean:43
+msgid "§0 creates goals §1 and §2. Use separate §3 bullets."
+msgstr "§0은 목표 §1과 §2를 만듭니다. 각 목표에 §3을 따로 쓰세요."
+
+#. §0: `kineticEnergy_conserved s q hLaw hcont`
+#. §1: `ContDiff ℝ 2 q`
+#: Game/Doc/MomentumEnergy.lean:9
+msgid "§0 gives constant energy from the free-particle equation and §1."
+msgstr "§0은 자유 입자의 운동 방정식과 §1로부터 에너지 보존을 이끌어 냅니다."
+
+#. §0: `velocity_const_of_zero_acc q hacc hcont`
+#. §1: `ContDiff ℝ 2 q`
+#: Game/Doc/Acceleration.lean:6
+msgid "§0 gives constant velocity from zero acceleration and §1."
+msgstr "§0은 가속도가 0이라는 조건과 §1로부터 속도가 일정함을 이끌어 냅니다."
+
+#. §0: `accel_zero s q hLaw`
+#. §1: `∀ t, s.NewtonsSecondLaw q t`
+#: Game/Doc/Acceleration.lean:12
+msgid "§0 gives zero acceleration from §1, using positive mass."
+msgstr "§0은 질량이 양수라는 사실을 이용해 §1로부터 가속도가 0임을 이끌어 냅니다."
+
+#. §0: `apply theoremName`
+#. §1: `·`
+#: Game/Doc/Tactics.lean:21
+msgid "§0 leaves the theorem’s assumptions as goals. Supply arguments as needed; use §1 for separate goals."
+msgstr "§0은 정리의 가정들을 증명할 목표로 남깁니다. 필요한 인수를 주고 각 목표를 §1로 구분하세요."
+
+#. §0: `have h : P := by`
+#: Game/Doc/Tactics.lean:33
+msgid "§0 names an intermediate proof. Indent its proof, then return to the original indentation."
+msgstr "§0은 중간 증명에 이름을 붙입니다. 증명 부분은 들여 쓰고 이후에는 원래 들여쓰기로 돌아가세요."
+
+#. §0: `obtain ⟨v, hv⟩ := h`
+#. §1: `h : ∃ v, P v`
+#: Game/Doc/Tactics.lean:30
+msgid "§0 opens §1, naming its witness v and proof hv."
+msgstr "§0은 §1을 증인 v와 증명 hv로 분해합니다."
+
+#. §0: `Time.deriv_const x₀`
+#: Game/Doc/UniformMotion.lean:25
+msgid "§0 proves that a constant position has derivative zero."
+msgstr "§0은 위치가 일정하면 그 도함수가 0임을 증명합니다."
+
+#. §0: `mul_div_cancel_right₀ v hΔ`
+#. §1: `v * Δ / Δ = v`
+#. §2: `hΔ : Δ ≠ 0`
+#: Game/Doc/UniformMotion.lean:34
+msgid "§0 proves §1 for §2."
+msgstr "§0은 §2라는 가정하에 §1을 증명합니다."
+
+#. §0: `exact s.mass_pos`
+#. §1: `0 < s.mass`
+#: Game/Doc/UniformMotion.lean:40
+#: Game/Doc/Thermodynamics.lean:16
+msgid "§0 proves §1."
+msgstr "§0은 §1을 증명합니다."
+
+#. §0: `funext u`
+#. §1: `f = g`
+#. §2: `f u = g u`
+#: Game/Doc/Tactics.lean:36
+msgid "§0 reduces function equality §1 to §2 for arbitrary u."
+msgstr "§0은 함수의 등식 §1을 임의의 u에 대한 §2로 바꿉니다."
+
+#. §0: `change expression`
+#: Game/Doc/Tactics.lean:12
+msgid "§0 replaces the goal with a definitionally equal form."
+msgstr "§0은 목표를 정의상 같은 형태로 바꿉니다."
+
+#. §0: `rw [h₁, h₂]`
+#. §1: `rw [← h]`
+#: Game/Doc/Tactics.lean:6
+msgid "§0 rewrites using equalities in order; §1 rewrites backwards."
+msgstr "§0은 등식을 순서대로 적용해 다시 씁니다. §1은 등식을 반대 방향으로 적용합니다."
+
+#. §0: `use value`
+#: Game/Doc/Tactics.lean:27
+msgid "§0 supplies an existential witness, leaving its property to prove."
+msgstr "§0은 존재 명제의 증인을 제시합니다. 그 증인이 조건을 만족함을 증명하면 됩니다."
+
+#. §0: `Real.log 1 = 0`
+#: Game/Doc/Thermodynamics.lean:27
+msgid "§0."
+msgstr "§0."
+
+#. §0: `entropy c R s₀ U₀ V₀ N₀ U V N`
+#: Game/Doc/Thermodynamics.lean:19
+msgid "§0: ideal-gas entropy in fixed units.\n"
+"U, V, N are energy, volume and amount; c, R are model constants; subscript-zero values set references.\n"
+"Physical states and reference scales are positive. Equal entropy is a separate process assumption."
+msgstr "§0은 고정된 단위로 나타낸 이상 기체의 엔트로피입니다. U, V, N은 각각 내부 에너지, 부피, 물질량이고 c와 R은 모형 상수입니다. 아래 첨자 0은 기준값을 나타냅니다. 상태 변수와 기준 척도는 양수입니다. 과정에서 엔트로피가 같다는 조건은 따로 가정합니다."
+
+#. §0: `ℝ≥0`
+#: Game/Doc/Thermodynamics.lean:13
+msgid "§0: nonnegative real numbers."
+msgstr "§0은 0 이상의 실수를 나타냅니다."
+
+#. §0: `Time → ℝ`
+#: Game/Doc/UniformMotion.lean:10
+msgid "§0: position over time; no equation of motion is assumed."
+msgstr "§0은 시간에 따른 위치입니다. 운동 방정식은 가정하지 않습니다."
+
+#. §0: `ContDiff ℝ 2 q`
+#: Game/Doc/Acceleration.lean:3
+msgid "§0: q is twice continuously differentiable; this is not an equation of motion."
+msgstr "§0은 q가 두 번 연속 미분 가능하다는 뜻입니다. 운동 방정식은 아닙니다."
+
+#. §0: `s.velocity q t = Time.deriv q t`
+#: Game/Doc/UniformMotion.lean:16
+msgid "§0: signed velocity; units are implicit."
+msgstr "§0은 부호가 있는 속도입니다. 단위는 명시하지 않습니다."
+
+#. §0: `affine_hasDerivAt x₀ v τ`
+#. §1: `x₀ + v * σ`
+#: Game/Doc/UniformMotion.lean:31
+msgid "§0: the real function §1 has derivative v."
+msgstr "§0은 실함수 §1의 도함수가 v임을 뜻합니다."
+
+#. §0: `s.mass * Time.deriv (s.velocity q) t = 0`
+#: Game/Doc/Acceleration.lean:9
+msgid "§0: the zero-force equation of motion, assumed separately."
+msgstr "§0은 알짜힘이 0일 때의 운동 방정식으로, 별도로 가정합니다."
+
+#. §0: `s.kineticEnergy q t = (1 / 2) * s.mass * (s.velocity q t)^2`
+#: Game/Doc/MomentumEnergy.lean:6
+msgid "§0; nonnegative energy, in joules."
+msgstr "§0은 0 이상인 에너지이며 단위는 줄입니다."
+
+#. §0: `s.linearMomentum q t = s.mass * s.velocity q t`
+#: Game/Doc/MomentumEnergy.lean:3
+msgid "§0; signed momentum, in kg m/s."
+msgstr "§0은 부호가 있는 운동량이며 단위는 kg m/s입니다."

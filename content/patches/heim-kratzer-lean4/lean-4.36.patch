@@ -1,0 +1,298 @@
+diff --git a/Game.lean b/Game.lean
+index f42074c..4e22e00 100644
+--- a/Game.lean
++++ b/Game.lean
+@@ -15,7 +15,7 @@ last two compare theories of presupposition projection with each other and with
+ Every definition and theorem in the game comes from linglib, a Lean library of formal
+ linguistics, so the objects you prove things about are the ones its analyses use.
+ 
+-Click on a world to start.
++Start with Truth tables.
+ "
+ 
+ Info "
+@@ -33,4 +33,8 @@ projection with each other and score them against experimental data."
+ 
+ Dependency TruthTables → Laws → OrderMatters → Map → Data
+ 
++run_cmd do
++  for label in ["Data", "Lattice", "Map"] do
++    label.markForTranslation
++
+ MakeGame
+diff --git a/Game/Doc/Definitions.lean b/Game/Doc/Definitions.lean
+index d37b45f..51005dc 100644
+--- a/Game/Doc/Definitions.lean
++++ b/Game/Doc/Definitions.lean
+@@ -1,4 +1,4 @@
+-import GameServer
++import GameApi
+ import Linglib.Logic.Trivalent.Basic
+ import Eval.Presupposition.Account
+ 
+diff --git a/Game/Doc/Tactics.lean b/Game/Doc/Tactics.lean
+index f2bb522..c71acb2 100644
+--- a/Game/Doc/Tactics.lean
++++ b/Game/Doc/Tactics.lean
+@@ -1,4 +1,4 @@
+-import GameServer
++import GameApi
+ 
+ /-- `rfl` closes a goal `a = b` when both sides compute to the same value. -/
+ TacticDoc rfl
+diff --git a/Game/Doc/Theorems.lean b/Game/Doc/Theorems.lean
+index 32408b9..902deb6 100644
+--- a/Game/Doc/Theorems.lean
++++ b/Game/Doc/Theorems.lean
+@@ -1,4 +1,4 @@
+-import GameServer
++import GameApi
+ import Eval.Presupposition.ChemlaSchlenker2012
+ import Lab.Colinguistics.QuantifiedLimitedSymmetry
+ 
+diff --git a/Game/Levels/TruthTables/L01_TrueAndUndefined.lean b/Game/Levels/TruthTables/L01_TrueAndUndefined.lean
+index 4b7618a..18b0e97 100644
+--- a/Game/Levels/TruthTables/L01_TrueAndUndefined.lean
++++ b/Game/Levels/TruthTables/L01_TrueAndUndefined.lean
+@@ -11,7 +11,7 @@ undefined. In Strong Kleene logic the conjunction is undefined, since the minimu
+ is `0`.
+ 
+ The goal below is an equation that holds by computation: both sides evaluate to the same value.
+-The tactic `rfl` closes such a goal. Type `rfl` and press Execute.
++The tactic `rfl` closes such a goal. Enter `rfl` to prove the equation.
+ "
+ 
+ /-- The conjunction of a true and an undefined sentence is undefined. -/
+diff --git a/Game/Metadata.lean b/Game/Metadata.lean
+index c259e12..1e96732 100644
+--- a/Game/Metadata.lean
++++ b/Game/Metadata.lean
+@@ -1,3 +1,4 @@
++import GameApi
+ import GameServer
+ import Linglib.Logic.Trivalent.Basic
+ import Eval.Presupposition.ChemlaSchlenker2012
+diff --git a/lake-manifest.json b/lake-manifest.json
+index 62eced8..1671c5a 100644
+--- a/lake-manifest.json
++++ b/lake-manifest.json
+@@ -11,61 +11,31 @@
+    "inputRev": "d4d49fc2d416f9c986610584e64e8fac823608f6",
+    "inherited": false,
+    "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/lean4game.git",
+-   "type": "git",
+-   "subDir": "server",
+-   "scope": "hhu-adam",
+-   "rev": "9f0aadcc19cb9edc808ff29f38210cac3eec20d6",
+-   "name": "GameServer",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.35.0",
+-   "inherited": false,
+-   "configFile": "lakefile.lean"},
+   {"url": "https://github.com/leanprover-community/mathlib4",
+    "type": "git",
+    "subDir": null,
+-   "scope": "",
+-   "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
++   "scope": "leanprover-community",
++   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "name": "mathlib",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+-   "inherited": true,
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover/doc-gen4",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "",
+-   "rev": "0e1ffe2e4ba5ecfdfaf15c65b8d3805dbb7134ae",
+-   "name": "«doc-gen4»",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "0e1ffe2e4ba5ecfdfaf15c65b8d3805dbb7134ae",
+-   "inherited": true,
++   "inputRev": "v4.36.0",
++   "inherited": false,
+    "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/hhu-adam/lean-i18n",
++  {"url": "https://github.com/hhu-adam/GameServer.git",
+    "type": "git",
+    "subDir": null,
+    "scope": "hhu-adam",
+-   "rev": "83015d7010f332c2e83bcf2f88c89eb06f9e1d7d",
+-   "name": "i18n",
++   "rev": "8d7bd73afb67c560c277570e3f513a4a354a00e4",
++   "name": "GameServer",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.35.0",
+-   "inherited": true,
++   "inputRev": "v4.36.0",
++   "inherited": false,
+    "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/batteries",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover-community",
+-   "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+-   "name": "batteries",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "main",
+-   "inherited": true,
+-   "configFile": "lakefile.toml"},
+   {"url": "https://github.com/leanprover-community/plausible",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
++   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "name": "plausible",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -75,7 +45,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
++   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "name": "LeanSearchClient",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -85,7 +55,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
++   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "name": "importGraph",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -95,7 +65,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
++   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "name": "proofwidgets",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -105,7 +75,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "4a174c490d8707121c4a9290800489f105d85e07",
++   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "name": "aesop",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "master",
+@@ -115,62 +85,42 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
++   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "name": "Qq",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "master",
+    "inherited": true,
+    "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover/leansqlite",
++  {"url": "https://github.com/leanprover-community/batteries",
+    "type": "git",
+    "subDir": null,
+-   "scope": "",
+-   "rev": "4ed2f27ecf81792abc8ff848670ac4356d0c4794",
+-   "name": "leansqlite",
++   "scope": "leanprover-community",
++   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
++   "name": "batteries",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+    "inherited": true,
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover/lean4-cli",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover",
+-   "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+-   "name": "Cli",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.35.0",
+-   "inherited": true,
+    "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/fgdorais/lean4-unicode-basic",
++  {"url": "https://github.com/hhu-adam/lean-i18n",
+    "type": "git",
+    "subDir": null,
+-   "scope": "",
+-   "rev": "6e48acac3a91665fcdc4a20d50b7ce6b7b41711f",
+-   "name": "UnicodeBasic",
++   "scope": "hhu-adam",
++   "rev": "b932dae1f0872da19f53594ddb922fead0d7b793",
++   "name": "i18n",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "main",
++   "inputRev": "v4.36.0",
+    "inherited": true,
+    "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/dupuisf/BibtexQuery",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "",
+-   "rev": "876b844aa52183cbcc0d82fdd4d1fc349f0dac34",
+-   "name": "BibtexQuery",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "master",
+-   "inherited": true,
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/acmepjz/md4lean",
++  {"url": "https://github.com/leanprover/lean4-cli",
+    "type": "git",
+    "subDir": null,
+-   "scope": "",
+-   "rev": "31907cc18f48a95384f99cee5582c00fb39e0f67",
+-   "name": "MD4Lean",
++   "scope": "leanprover",
++   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
++   "name": "Cli",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "main",
++   "inputRev": "v4.36.0",
+    "inherited": true,
+-   "configFile": "lakefile.lean"}],
++   "configFile": "lakefile.toml"}],
+  "name": "Game",
+  "lakeDir": ".lake",
+  "fixedToolchain": false}
+diff --git a/lakefile.lean b/lakefile.lean
+index ca7ee45..f3f2275 100644
+--- a/lakefile.lean
++++ b/lakefile.lean
+@@ -23,7 +23,7 @@ Deactivate local version with `lake update -R`.
+ def RemoteGameServer : Dependency := {
+   name := `GameServer
+   scope := "hhu-adam"
+-  src? := DependencySrc.git "https://github.com/leanprover-community/lean4game.git" leanVersion "server"
++  src? := DependencySrc.git "https://github.com/hhu-adam/GameServer.git" leanVersion .none
+   version := .git leanVersion
+   opts := ∅
+ }
+@@ -51,10 +51,9 @@ require "leanprover-community" / mathlib @ git leanVersion
+ ```
+  -/
+ 
+--- require "leanprover-community" / mathlib @ git leanVersion
++require "leanprover-community" / mathlib @ git leanVersion
+ 
+-/-- linglib, at a commit that has `Eval/Presupposition` and `Lab/Colinguistics`. Mathlib comes
+-with it, at the revision linglib pins. -/
++/-- linglib, at a commit that has `Eval/Presupposition` and `Lab/Colinguistics`. -/
+ require linglib from git
+   "https://github.com/linglib-community/linglib" @ "d4d49fc2d416f9c986610584e64e8fac823608f6"
+ 
+diff --git a/lean-toolchain b/lean-toolchain
+index a6aff06..00f8483 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.35.0
++leanprover/lean4:v4.36.0

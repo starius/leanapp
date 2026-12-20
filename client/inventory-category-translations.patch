@@ -1,0 +1,36 @@
+--- a/client/src/Inventory/Inventory.tsx
++++ b/client/src/Inventory/Inventory.tsx
+@@ -6,8 +6,10 @@
+ 
+ import type { ApiInventoryTile } from '../api'
+ import { insertAtom } from '../Masks/mask-atoms'
+-import { levelIdAtom } from '../state/location-atoms'
++import { gameIdAtom, levelIdAtom } from '../state/location-atoms'
+ import { difficultyAtom } from '../state/progress-atoms'
++import { gameInfoAtom } from '../state/query-atoms'
++import { useGameTranslation } from '../utils/translation'
+ import { Documentation } from './Documentation'
+ import {
+   currentInventoryTilesAtom,
+@@ -109,6 +111,12 @@
+ 
+ /** The categories of the current tab, if there are several */
+ function SubtabBar() {
++  const gameId = useAtomValue(gameIdAtom)
++  const { data: gameInfo } = useAtomValue(gameInfoAtom)
++  const { t: gameT } = useGameTranslation(
++    gameId ?? '',
++    gameInfo?.settings?.allowEmptyTranslations,
++  )
+   const [subtab, setSubtab] = useAtom(inventorySubtabAtom)
+   const options = useAtomValue(inventorySubtabOptionsAtom)
+   const newTiles = useAtomValue(inventoryCurrentTabNewTilesAtom)
+@@ -124,7 +132,7 @@
+           hasRecent={recentTiles.some(it => it.category === category)}
+           onClick={() => setSubtab(category)}
+         >
+-          {category}
++          {gameT(category)}
+         </Tab>
+       ))}
+     </div>

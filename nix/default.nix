@@ -161,10 +161,12 @@ in
   catalog-tests = let
     testSources = lib.fileset.toSource {
       root = ../.;
-      fileset = lib.fileset.unions [ ../tools/catalog_test.py ../content/games.json ./sources.json ];
+      fileset = lib.fileset.unions [ ../tools/catalog_test.py ../tools/source_pins_test.py
+        ../tools/build_game_test.py ../content/build_game.py
+        ../content/games.json ../credits/components.json ./sources.json ./update-sources.py ];
     };
-  in pkgs.runCommand "lean-offline-catalog-tests" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-    python3 ${testSources}/tools/catalog_test.py
+  in pkgs.runCommand "lean-offline-catalog-tests" { nativeBuildInputs = [ pkgs.python3 pkgs.git ]; } ''
+    python3 -m unittest discover -s ${testSources}/tools -p '*_test.py'
     touch $out
   '';
   web-with-docs = web.override { inherit docs; };

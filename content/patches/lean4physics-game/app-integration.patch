@@ -1,0 +1,54 @@
+--- a/lakefile.lean
++++ b/lakefile.lean
+@@ -7,7 +7,7 @@
+   "https://github.com/leanprover-community/physlib.git" @
+     "d0fd66544a9d230412656f15c2f90395c37bba67"
+ 
+-package PhysicsGame where
++package Game where
+   leanOptions := #[
+     ⟨`linter.all, false⟩,
+     ⟨`pp.showLetValues, true⟩,
+--- a/lake-manifest.json
++++ b/lake-manifest.json
+@@ -121,6 +121,6 @@
+    "inputRev": "v4.36.0",
+    "inherited": true,
+    "configFile": "lakefile.toml"}],
+- "name": "PhysicsGame",
++ "name": "Game",
+  "lakeDir": ".lake",
+  "fixedToolchain": false}
+--- a/Game/Levels/Acceleration/L05_UniformHasZero.lean
++++ b/Game/Levels/Acceleration/L05_UniformHasZero.lean
+@@ -1,6 +1,6 @@
+ import Game.Metadata
+ import Game.Doc.Acceleration
+-import Game.Levels.UniformMotion.L06_LinearVelocity
++import Game.Levels.UniformMotion
+ 
+ open ClassicalMechanics
+ 
+--- a/Game/Levels/MomentumEnergy/L08_EnergyConservation.lean
++++ b/Game/Levels/MomentumEnergy/L08_EnergyConservation.lean
+@@ -1,6 +1,6 @@
+ import Game.Metadata
+ import Game.Doc.MomentumEnergy
+-import Game.Levels.Acceleration.L08_NewtonBoss
++import Game.Levels.Acceleration
+ 
+ open ClassicalMechanics
+ 
+--- a/Game.lean
++++ b/Game.lean
+@@ -23,4 +23,10 @@
+ Dependency UniformMotion → Thermodynamics
+ Dependency Acceleration → MomentumEnergy
+ 
++-- Inventory labels are displayed with the game's translations in Lean Offline.
++run_cmd do
++  for label in ["Calculus", "Free particles", "Momentum and energy", "Motion algebra",
++                "Thermodynamics", "Trajectories", "Uniform motion"] do
++    label.markForTranslation
++
+ MakeGame

@@ -1,0 +1,381 @@
+diff --git a/Eval/Presupposition/Chemla2009a.lean b/Eval/Presupposition/Chemla2009a.lean
+index 5afa28e..523087e 100644
+--- a/Eval/Presupposition/Chemla2009a.lean
++++ b/Eval/Presupposition/Chemla2009a.lean
+@@ -274,9 +274,10 @@ private theorem not_predictsUniversal_clause
+   refine absurd (h Unit countermodel rfl Set.univ (hK _ _ _ _ _ _ _ _ _ rfl ?_) () trivial
+     ⟨9, by decide⟩) (by simp [countermodel])
+   refine transparentAt_scopeTruth_iff.2 fun _ _ D D' hD hD' ↦ ?_
+-  have hA : (fun e ↦ ((), e) ∈ (Formula.atom Predicate.student).truth countermodel) =
+-      (Set.univ : Set Student) := funext fun _ ↦ eq_true (Set.mem_univ _)
+-  rw [hA, toDet_countermodel (fun e he ↦ hD e he) d, toDet_countermodel (fun e he ↦ hD' e he) d]
++  have hA : {e | ((), e) ∈ (Formula.atom Predicate.student).truth countermodel} =
++      (Set.univ : Set Student) := Set.ext fun _ ↦ Iff.rfl
++  rw [hA, toDet_countermodel (D := Set.ofPred D) (fun e he ↦ hD e he) d,
++    toDet_countermodel (D := Set.ofPred D') (fun e he ↦ hD' e he) d]
+ 
+ private theorem predicted_of_parse (hacc : T.acceptsClause = some acc)
+     (p : Determiner → QuantifiedClause Predicate) :
+diff --git a/Lab/Colinguistics/QuantifiedLimitedSymmetry.lean b/Lab/Colinguistics/QuantifiedLimitedSymmetry.lean
+index 476de7a..03a82ff 100644
+--- a/Lab/Colinguistics/QuantifiedLimitedSymmetry.lean
++++ b/Lab/Colinguistics/QuantifiedLimitedSymmetry.lean
+@@ -128,8 +128,8 @@ variable [Finite E] {q : NumberTree}
+ /-- A restrictor with an individual on whose row the quantifier is not constant gives values that
+ depend on the scope, so it is stable for no truth value. -/
+ private theorem not_stable {X : E → Prop} {e : E} (he : X e)
+-    (hc : ¬ q.ConstantOnRow {x | X x}.ncard) {c : Prop} (h : ∀ B, q.toDet X B ↔ c) : False :=
+-  hc ((NumberTree.dependsOn_toDet_compl_singleton_iff X e).1
++    (hc : ¬ q.ConstantOnRow {x | X x}.ncard) {c : Prop} (h : ∀ B, q.toDet (Set.ofPred X) (Set.ofPred B) ↔ c) : False :=
++  hc ((NumberTree.dependsOn_toDet_compl_singleton_iff (Set.ofPred X) e).1
+     (fun B B' _ ↦ propext ((h B).trans (h B').symm)) he)
+ 
+ /-- In a restrictor, incremental Transparency requires every individual to satisfy the
+@@ -152,7 +152,7 @@ theorem restrictorLS_iff (h1 : ¬ q.ConstantOnRow 1) :
+     obtain rfl := (Prod.ext_iff.1 he').2
+     exact he hπ
+   have h0 (B : W → E → Prop) : w ∈ restrictorTruth q B (π ⊓ {(w, e)}) ↔ q 0 0 :=
+-    toDet_of_forall_not hX (B w)
++    toDet_of_forall_not (X := {x | (w, x) ∈ π ⊓ {(w, e)}}) hX {x | B w x}
+   have hrow : ¬ q.ConstantOnRow {x | (w, x) ∈ ({(w, e)} : Set (W × E))}.ncard := by
+     rwa [show {x | (w, x) ∈ ({(w, e)} : Set (W × E))} = {e} from Set.ext fun x ↦ by simp,
+       Set.ncard_singleton]
+@@ -180,7 +180,7 @@ theorem restrictorLS_neg_iff (hrow : ∀ n, 0 < n → ¬ q.ConstantOnRow n) :
+         (hrow _ ((Set.ncard_pos (Set.toFinite _)).2 ⟨e, he⟩)) fun B ↦ hc fun _ ↦ B
+     intro B
+     rw [← hc B]
+-    refine iff_of_eq (congrArg (q.toDet · (B w)) (funext fun e ↦ propext ?_))
++    refine iff_of_eq (congrArg (q.toDet · {x | B w x}) (Set.ext fun e ↦ ?_))
+     exact ⟨fun hd ↦ (hX e fun h ↦ hd h.2).elim, fun hd ↦ (hX e hd).elim⟩
+   refine ⟨fun ht f hf ↦ ?_, fun hf' f hf ↦ ?_⟩
+   · obtain ⟨B, rfl⟩ := hf
+diff --git a/Linglib/Core/Logic/Function/DependsOn.lean b/Linglib/Core/Logic/Function/DependsOn.lean
+index c100e7d..0e670a6 100644
+--- a/Linglib/Core/Logic/Function/DependsOn.lean
++++ b/Linglib/Core/Logic/Function/DependsOn.lean
+@@ -77,3 +77,11 @@ theorem isLeast_dependsOn (hs : s.Finite) (hf : DependsOn f s) :
+ theorem isLeast_dependsOn_of_finite [Finite ι] (f : (Π i, α i) → β) :
+     IsLeast {t | DependsOn f t} {i | ¬ DependsOn f {i}ᶜ} :=
+   isLeast_dependsOn finite_univ (dependsOn_univ f)
++
++/-- Mathlib 4.36 packages a predicate in `Set.ofPred`. A function on sets depends on
++coordinates in `s` exactly when it agrees on sets with the same membership there. -/
++theorem dependsOn_ofPred_iff {g : Set ι → β} :
++    DependsOn (fun p ↦ g (Set.ofPred p)) s ↔
++      ∀ ⦃X Y : Set ι⦄, (∀ i ∈ s, (i ∈ X) = (i ∈ Y)) → g X = g Y :=
++  ⟨fun h X Y hXY ↦ h (x := (· ∈ X)) (y := (· ∈ Y)) hXY,
++    fun h p q hpq ↦ h (X := Set.ofPred p) (Y := Set.ofPred q) hpq⟩
+diff --git a/Linglib/Semantics/Dynamic/FileChange.lean b/Linglib/Semantics/Dynamic/FileChange.lean
+index d4dbb28..7c70b05 100644
+--- a/Linglib/Semantics/Dynamic/FileChange.lean
++++ b/Linglib/Semantics/Dynamic/FileChange.lean
+@@ -119,7 +119,7 @@ stratum `{x}`. -/
+ def atomVar (pred : M → Prop) (x : V) : FCP W V M := ofState (State.atomAt x fun _ ↦ pred)
+ 
+ theorem atomW_eq (pred : W → Prop) : atomW pred F = Part.some {p ∈ F | pred p.world} := by
+-  rw [atomW, ofState_apply, State.mul_eq_sep_of_uniformAt fun _ h ↦ h.1, State.mul_stratum_empty]
++  rw [atomW, ofState_apply, State.mul_eq_sep_of_uniformAt (Set.sep_subset _ _), State.mul_stratum_empty]
+   congr 1
+   ext r
+   refine and_congr_right fun _ ↦ ?_
+diff --git a/Linglib/Semantics/Dynamic/State.lean b/Linglib/Semantics/Dynamic/State.lean
+index 98682be..ea6d237 100644
+--- a/Linglib/Semantics/Dynamic/State.lean
++++ b/Linglib/Semantics/Dynamic/State.lean
+@@ -72,9 +72,11 @@ instance : HasSubset (State W V M) := ⟨fun s s' => ∀ ⦃p⦄, p ∈ s → p
+ @[reducible] instance : EmptyCollection (State W V M) :=
+   inferInstanceAs (EmptyCollection (Set _))
+ 
+-@[reducible] instance : Union (State W V M) := inferInstanceAs (Union (Set _))
++@[reducible] instance : Union (State W V M) :=
++  ⟨fun s t ↦ Set.union s t⟩
+ 
+-@[reducible] instance : Inter (State W V M) := inferInstanceAs (Inter (Set _))
++@[reducible] instance : Inter (State W V M) :=
++  ⟨fun s t ↦ Set.inter s t⟩
+ 
+ @[reducible] instance : SDiff (State W V M) := inferInstanceAs (SDiff (Set _))
+ 
+@@ -404,7 +406,7 @@ theorem UniformAt.mul_eq_inter (hs : UniformAt X s) (hs' : UniformAt X s') :
+     rw [Possibility.restrict_eq_self (hs r hr)]
+ 
+ /-- Restriction of a state: pointwise, by direct image. -/
+-def restrict (X : Set V) (s : State W V M) : State W V M :=
++noncomputable def restrict (X : Set V) (s : State W V M) : State W V M :=
+   Possibility.restrict X '' s
+ 
+ theorem mem_restrict : p ∈ s.restrict X ↔ ∃ q ∈ s, q.restrict X = p :=
+diff --git a/Linglib/Semantics/Presupposition/LocalContext.lean b/Linglib/Semantics/Presupposition/LocalContext.lean
+index 1f5eaff..7708e98 100644
+--- a/Linglib/Semantics/Presupposition/LocalContext.lean
++++ b/Linglib/Semantics/Presupposition/LocalContext.lean
+@@ -158,21 +158,22 @@ variable {ι : Type*} {C : Set W} {env : Set (Set ι → Set W)} {x : Set ι}
+ context and under each continuation, the truth value depends only on the gap's denotation within
+ the restriction. -/
+ theorem transparent_iff_dependsOn :
+-    Transparent C env x ↔ ∀ f ∈ env, ∀ w ∈ C, DependsOn (fun d : Set ι ↦ w ∈ f d) x := by
+-  have h (d d' : Set ι) : x ⊓ d = x ⊓ d' ↔ ∀ i ∈ x, d i = d' i :=
++    Transparent C env x ↔ ∀ f ∈ env, ∀ w ∈ C, DependsOn (fun p ↦ w ∈ f (Set.ofPred p)) x := by
++  have h (d d' : Set ι) : x ⊓ d = x ⊓ d' ↔ ∀ i ∈ x, (i ∈ d) = (i ∈ d') :=
+     ⟨fun h i hi ↦ propext ⟨fun hd ↦ (h ▸ ⟨hi, hd⟩ : i ∈ x ⊓ d').2,
+       fun hd ↦ (h ▸ ⟨hi, hd⟩ : i ∈ x ⊓ d).2⟩,
+       fun h ↦ Set.ext fun i ↦ and_congr_right fun hi ↦ Iff.of_eq (h i hi)⟩
+   rw [transparent_iff_factorsThrough]
+-  exact forall₂_congr fun f _ ↦ forall₂_congr fun w _ ↦
+-    ⟨fun hf d d' hd ↦ hf ((h d d').2 hd), fun hf d d' hd ↦ hf ((h d d').1 hd)⟩
++  refine forall₂_congr fun f _ ↦ forall₂_congr fun w _ ↦ ?_
++  rw [dependsOn_ofPred_iff (g := fun d ↦ w ∈ f d)]
++  exact ⟨fun hf d d' hd ↦ hf ((h d d').2 hd), fun hf d d' hd ↦ hf ((h d d').1 hd)⟩
+ 
+ /-- If each truth value at a world of the context depends on finitely many indices, the local
+ context is the set of indices on which some such truth value depends. -/
+ theorem isLocalContext_of_dependsOn
+-    (h : ∀ f ∈ env, ∀ w ∈ C, ∃ s : Set ι, s.Finite ∧ DependsOn (fun d : Set ι ↦ w ∈ f d) s) :
++    (h : ∀ f ∈ env, ∀ w ∈ C, ∃ s : Set ι, s.Finite ∧ DependsOn (fun p ↦ w ∈ f (Set.ofPred p)) s) :
+     IsLocalContext C env
+-      {i | ∃ f ∈ env, ∃ w ∈ C, ¬ DependsOn (fun d : Set ι ↦ w ∈ f d) {i}ᶜ} := by
++      {i | ∃ f ∈ env, ∃ w ∈ C, ¬ DependsOn (fun p ↦ w ∈ f (Set.ofPred p)) {i}ᶜ} := by
+   refine ⟨transparent_iff_dependsOn.2 fun f hf w hw ↦ ?_, fun y hy i ⟨f, hf, w, hw, hi⟩ ↦ ?_⟩
+   · obtain ⟨s, hs, hd⟩ := h f hf w hw
+     exact (isLeast_dependsOn hs hd).1.mono fun i hi ↦ ⟨f, hf, w, hw, hi⟩
+diff --git a/Linglib/Semantics/Presupposition/QuantifiedLocalContext.lean b/Linglib/Semantics/Presupposition/QuantifiedLocalContext.lean
+index 0a57a5e..72eb2c2 100644
+--- a/Linglib/Semantics/Presupposition/QuantifiedLocalContext.lean
++++ b/Linglib/Semantics/Presupposition/QuantifiedLocalContext.lean
+@@ -62,18 +62,18 @@ variable {W E : Type*}
+ /-- The truth set of `(Q A. _)`, as a function of the denotation of its scope, is the set of worlds
+ at which `q` holds of the restrictor and of the scope's individuals there. -/
+ def scopeTruth (q : NumberTree) (A : W → E → Prop) (d : Set (W × E)) : Set W :=
+-  {w | q.toDet (A w) fun e ↦ (w, e) ∈ d}
++  {w | q.toDet {e | A w e} {e | (w, e) ∈ d}}
+ 
+ /-- The truth set of `(Q _. B)` as a function of the denotation of its restrictor. -/
+ def restrictorTruth (q : NumberTree) (B : W → E → Prop) (d : Set (W × E)) : Set W :=
+-  {w | q.toDet (fun e ↦ (w, e) ∈ d) (B w)}
++  {w | q.toDet {e | (w, e) ∈ d} {e | B w e}}
+ 
+ theorem dependsOn_slice_iff {w v : W} {e : E} {g : (E → Prop) → Prop} :
+-    DependsOn (fun d : Set (W × E) ↦ g fun x ↦ (w, x) ∈ d) {(v, e)}ᶜ ↔
++    DependsOn (fun d : W × E → Prop ↦ g fun x ↦ d (w, x)) {(v, e)}ᶜ ↔
+       (v = w → DependsOn g {e}ᶜ) := by
+   refine ⟨fun h hv D D' hD ↦ ?_, fun h d d' hd ↦ ?_⟩
+   · subst hv
+-    have := h (x := {p | p.1 = v ∧ D p.2}) (y := {p | p.1 = v ∧ D' p.2}) fun ⟨u, x⟩ hux ↦ by
++    have := h (x := fun p ↦ p.1 = v ∧ D p.2) (y := fun p ↦ p.1 = v ∧ D' p.2) fun ⟨u, x⟩ hux ↦ by
+       by_cases hu : u = v
+       · subst hu
+         exact congrArg (u = u ∧ ·) (hD x fun hx ↦ hux (by rw [hx]; rfl))
+@@ -85,7 +85,7 @@ theorem dependsOn_slice_iff {w v : W} {e : E} {g : (E → Prop) → Prop} :
+     · exact congrArg g (funext fun x ↦ hd (w, x) fun h' ↦ hv (Prod.ext_iff.1 h').1.symm)
+ 
+ theorem dependsOn_slice [Finite E] (w : W) (g : (E → Prop) → Prop) :
+-    ∃ s : Set (W × E), s.Finite ∧ DependsOn (fun d : Set (W × E) ↦ g fun x ↦ (w, x) ∈ d) s :=
++    ∃ s : Set (W × E), s.Finite ∧ DependsOn (fun d : W × E → Prop ↦ g fun x ↦ d (w, x)) s :=
+   ⟨{w} ×ˢ Set.univ, (Set.finite_singleton w).prod Set.finite_univ,
+     fun _ _ hd ↦ congrArg g (funext fun x ↦ hd (w, x) ⟨rfl, trivial⟩)⟩
+ 
+@@ -96,7 +96,7 @@ theorem transparentAt_scopeTruth_iff {q : NumberTree} {A : W → E → Prop} {C
+     {P a : Set (W × E)} :
+     TransparentAt C {scopeTruth q A} P a ↔ ∀ w ∈ C, ∀ D D' : E → Prop,
+       (∀ e, (w, e) ∈ P → (D e ↔ (w, e) ∈ a)) → (∀ e, (w, e) ∈ P → (D' e ↔ (w, e) ∈ a)) →
+-        (q.toDet (A w) D ↔ q.toDet (A w) D') := by
++        (q.toDet {e | A w e} (Set.ofPred D) ↔ q.toDet {e | A w e} (Set.ofPred D')) := by
+   classical
+   simp only [transparentAt_iff, Set.mem_singleton_iff, forall_eq]
+   refine ⟨fun h w hw D D' hD hD' ↦ ?_, fun h d d' hd hd' w hw ↦ ?_⟩
+@@ -124,11 +124,17 @@ theorem isLocalContext_scopeTruth (A : W → E → Prop) (C : Set W) :
+     IsLocalContext C {scopeTruth q A}
+       {p | p.1 ∈ C ∧ A p.1 p.2 ∧ ¬ q.ConstantOnRow {x | A p.1 x}.ncard} := by
+   convert isLocalContext_of_dependsOn (C := C) (env := {scopeTruth q A}) fun f hf w _ ↦
+-    (Set.mem_singleton_iff.1 hf) ▸ dependsOn_slice w (q.toDet (A w)) using 1
++    (Set.mem_singleton_iff.1 hf) ▸ dependsOn_slice w (fun p ↦ q.toDet {e | A w e} (Set.ofPred p)) using 1
+   ext ⟨v, e⟩
+   simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff, exists_eq_left]
+-  change _ ↔ ∃ w ∈ C, ¬ DependsOn (fun d : Set (W × E) ↦ q.toDet (A w) fun x ↦ (w, x) ∈ d) _
+-  simp only [dependsOn_slice_iff, NumberTree.dependsOn_toDet_compl_singleton_iff, not_imp]
++  change _ ↔ ∃ w ∈ C, ¬ DependsOn (fun d : W × E → Prop ↦ q.toDet {e | A w e} {x | d (w, x)}) _
++  have dep (w : W) :
++      DependsOn (fun d : W × E → Prop ↦ q.toDet {e | A w e} {x | d (w, x)}) {(v, e)}ᶜ ↔
++      (v = w → A w e → q.ConstantOnRow {x | A w x}.ncard) := by
++    rw [dependsOn_slice_iff (g := fun p ↦ q.toDet {e | A w e} (Set.ofPred p)),
++      NumberTree.dependsOn_toDet_compl_singleton_iff]
++    rfl
++  simp only [dep, not_imp]
+   exact ⟨fun ⟨hv, ha, hc⟩ ↦ ⟨v, hv, rfl, ha, hc⟩, fun ⟨_, hw, rfl, ha, hc⟩ ↦ ⟨hw, ha, hc⟩⟩
+ 
+ /-- A presupposition triggered in the nuclear scope projects universally over the restrictor. It
+@@ -151,16 +157,16 @@ theorem isLocalContext_restrictorTruth (C : Set W) :
+   convert isLocalContext_of_dependsOn (C := C) (env := Set.range (restrictorTruth q))
+     (fun f hf w _ ↦ by
+       obtain ⟨B, rfl⟩ := hf
+-      exact dependsOn_slice (E := E) w (q.toDet · (B w))) using 1
++      exact dependsOn_slice (E := E) w (fun p ↦ q.toDet (Set.ofPred p) {e | B w e})) using 1
+   ext ⟨v, e⟩
+   simp only [Set.mem_ofPred_eq, Set.exists_range_iff]
+   refine ⟨fun ⟨hv, hc⟩ ↦ ?_, fun ⟨B, w, hw, hB⟩ ↦ ?_⟩
+   · obtain ⟨B, hB⟩ := (NumberTree.exists_not_dependsOn_toDet_restrictor_iff e).2 hc
+-    exact ⟨fun _ ↦ B, v, hv, fun h ↦ hB ((dependsOn_slice_iff (g := (q.toDet · B))).1 h rfl)⟩
++    exact ⟨fun _ e ↦ e ∈ B, v, hv, fun h ↦ hB ((dependsOn_slice_iff (g := (fun p ↦ q.toDet (Set.ofPred p) B))).1 h rfl)⟩
+   · obtain rfl : v = w := by_contra fun hv ↦
+-      hB ((dependsOn_slice_iff (g := (q.toDet · (B w)))).2 fun h ↦ (hv h).elim)
++      hB ((dependsOn_slice_iff (g := (fun p ↦ q.toDet (Set.ofPred p) {e | B w e}))).2 fun h ↦ (hv h).elim)
+     exact ⟨hw, (NumberTree.exists_not_dependsOn_toDet_restrictor_iff e).1
+-      ⟨B v, fun h ↦ hB ((dependsOn_slice_iff (g := (q.toDet · (B v)))).2 fun _ ↦ h)⟩⟩
++      ⟨{e | B v e}, fun h ↦ hB ((dependsOn_slice_iff (g := (fun p ↦ q.toDet (Set.ofPred p) {e | B v e}))).2 fun _ ↦ h)⟩⟩
+ 
+ /-- A presupposition triggered in the restrictor, with every scope as a continuation, projects
+ universally over the domain. It is transparent iff every individual satisfies it at each world of
+diff --git a/Linglib/Semantics/Quantification/NumberTree.lean b/Linglib/Semantics/Quantification/NumberTree.lean
+index 96fd564..492db43 100644
+--- a/Linglib/Semantics/Quantification/NumberTree.lean
++++ b/Linglib/Semantics/Quantification/NumberTree.lean
+@@ -931,7 +931,8 @@ theorem toDet_all_iff {A B : Set α} : NumberTree.all.toDet A B ↔ A ⊆ B := b
+ /-- The determiner denotation of a tree depends on whether an individual is in its scope only if
+ the individual is in its restrictor and the tree is not constant on the restrictor's row. -/
+ theorem dependsOn_toDet_compl_singleton_iff (A : Set α) (e : α) :
+-    DependsOn (q.toDet A) {e}ᶜ ↔ (e ∈ A → q.ConstantOnRow A.ncard) := by
++    DependsOn (fun p ↦ q.toDet A (Set.ofPred p)) {e}ᶜ ↔ (e ∈ A → q.ConstantOnRow A.ncard) := by
++  rw [dependsOn_ofPred_iff]
+   refine ⟨fun hdep hA ↦ by_contra fun hc ↦ ?_, fun h D D' hD ↦ propext ?_⟩
+   · obtain ⟨a, b, hab, hq⟩ := not_constantOnRow_iff.1 hc
+     obtain ⟨S, hS, hSb⟩ := Set.exists_subset_card_eq (s := A \ {e}) (n := b)
+@@ -954,7 +955,7 @@ theorem dependsOn_toDet_compl_singleton_iff (A : Set α) (e : α) :
+       have := Set.ncard_inter_add_ncard_sdiff_eq_ncard A D
+       have := Set.ncard_inter_add_ncard_sdiff_eq_ncard A D'
+       exact h hA _ _ _ _ (by omega) (by omega)
+-    · have hs : ∀ P : Prop → Prop, {x | x ∈ A ∧ P (D x)} = {x | x ∈ A ∧ P (D' x)} := fun P ↦
++    · have hs : ∀ P : Prop → Prop, {x | x ∈ A ∧ P (x ∈ D)} = {x | x ∈ A ∧ P (x ∈ D')} := fun P ↦
+         Set.ext fun x ↦ by
+           by_cases hx : x = e
+           · subst hx; simp [hA]
+@@ -963,7 +964,11 @@ theorem dependsOn_toDet_compl_singleton_iff (A : Set α) (e : α) :
+       exact Iff.of_eq (congrArg₂ q (congrArg Set.ncard (hs Not)) (congrArg Set.ncard (hs id)))
+ 
+ theorem exists_not_dependsOn_toDet_restrictor_iff (e : α) :
+-    (∃ B, ¬ DependsOn (fun A ↦ q.toDet A B) {e}ᶜ) ↔ ¬ q.ConstantBelow (Nat.card α) := by
++    (∃ B, ¬ DependsOn (fun p ↦ q.toDet (Set.ofPred p) B) {e}ᶜ) ↔ ¬ q.ConstantBelow (Nat.card α) := by
++  have dep (B : Set α) : DependsOn (fun p ↦ q.toDet (Set.ofPred p) B) {e}ᶜ ↔
++      ∀ ⦃A A' : Set α⦄, (∀ i ∈ ({e}ᶜ : Set α), (i ∈ A) = (i ∈ A')) → q.toDet A B = q.toDet A' B :=
++    dependsOn_ofPred_iff (g := fun A ↦ q.toDet A B)
++  simp only [dep]
+   refine ⟨fun ⟨B, hB⟩ hc ↦ hB fun A A' _ ↦ propext ?_, fun hc ↦ ?_⟩
+   · show q.toDet A B ↔ q.toDet A' B
+     rw [toDet_apply, toDet_apply]
+diff --git a/Studies/Heim1983.lean b/Studies/Heim1983.lean
+index 443a805..d289f24 100644
+--- a/Studies/Heim1983.lean
++++ b/Studies/Heim1983.lean
+@@ -325,7 +325,7 @@ theorem File.pointAt_eq_pointAt :
+     (File.pointAt_le_pointAt.mpr ⟨le_rfl, hw.symm, heq.symm⟩)⟩
+ 
+ /-- The state of a file at the cards `X`. -/
+-def File.toState (X : Set ℕ) (c : File M W) : State W ℕ M := File.pointAt X '' c
++noncomputable def File.toState (X : Set ℕ) (c : File M W) : State W ℕ M := File.pointAt X '' c
+ 
+ theorem File.mem_toState {p : Possibility W ℕ (Flat M)} :
+     p ∈ c.toState X ↔ ∃ gw ∈ c, File.pointAt X gw = p := Iff.rfl
+diff --git a/Studies/Kalomoiros2023.lean b/Studies/Kalomoiros2023.lean
+index 28174a9..36a2973 100644
+--- a/Studies/Kalomoiros2023.lean
++++ b/Studies/Kalomoiros2023.lean
+@@ -395,6 +395,7 @@ theorem limitedSymmetryAt_not_and_second :
+   refine ⟨fun h w hw hpa ↦ by_contra fun hq ↦ ?_, fun h w hw hq ↦ ?_⟩
+   · have := h w hw hq 0 le_rfl
+     ls_at this
++    exact hpa this
+   · have hpa : w ∈ I p ∩ I a := by_contra fun hpa ↦ hq (h hw hpa)
+     obtain ⟨hp, ha⟩ := hpa
+     ls_points
+diff --git a/Studies/Schlenker2009.lean b/Studies/Schlenker2009.lean
+index 1bb4dc6..00587b5 100644
+--- a/Studies/Schlenker2009.lean
++++ b/Studies/Schlenker2009.lean
+@@ -866,8 +866,13 @@ theorem transparent_infinitelyMany_of_finite {P : Set (Unit × ℕ)}
+     (hP : {n | ((), n) ∉ P}.Finite) : Transparent Set.univ {infinitelyMany} P := by
+   rintro f rfl d ⟨⟩ -
+   change {n | ((), n) ∈ P ∩ d}.Infinite ↔ {n | ((), n) ∈ d}.Infinite
+-  exact ⟨fun h ↦ h.mono fun _ hn ↦ hn.2,
+-    fun h ↦ (h.sdiff hP).mono fun _ hn ↦ ⟨by simpa using hn.2, hn.1⟩⟩
++  constructor
++  · intro h
++    apply h.mono
++    exact fun _ hn ↦ hn.2
++  · intro h
++    apply (h.sdiff hP).mono
++    exact fun _ hn ↦ ⟨by simpa using hn.2, hn.1⟩
+ 
+ /-- The scope of *infinitely many* has no local context. Leaving out any one individual is
+ transparent, so a least transparent restriction would contain no individual, but the empty
+@@ -897,8 +902,8 @@ theorem transparentAt_not_transparent_no :
+     have h1' : D' 1 := (hD' 1 rfl).2 trivial
+     simp only [NumberTree.toDet_apply, NumberTree.no]
+     refine iff_of_false (fun h ↦ ?_) fun h ↦ ?_
+-    · exact (Set.ncard_eq_zero (s := Set.univ ∩ D)).1 h |>.subset ⟨trivial, h1⟩ |>.elim
+-    · exact (Set.ncard_eq_zero (s := Set.univ ∩ D')).1 h |>.subset ⟨trivial, h1'⟩ |>.elim
++    · exact (Set.ncard_eq_zero (s := Set.univ ∩ Set.ofPred D)).1 h |>.subset ⟨trivial, h1⟩ |>.elim
++    · exact (Set.ncard_eq_zero (s := Set.univ ∩ Set.ofPred D')).1 h |>.subset ⟨trivial, h1'⟩ |>.elim
+   · have := (transparent_scopeTruth_iff NumberTree.no).1 h () rfl (fun hc ↦ ?_) 0 trivial
+     · exact absurd this (by decide)
+     · have h2 : {_x : Fin 2 | True}.ncard = 2 := by simp
+@@ -936,8 +941,8 @@ fails of an individual takes the value `ρR` gives it for that individual, and e
+ scope the value `ρS` gives it (items 24–25, individual by individual). -/
+ def resolve (w : W) (ρR ρS : E → SyntacticEnvironment Atom → Atom → Atom → Prop)
+     (c : QuantifiedClause Atom) : Prop :=
+-  c.quantifier.toDet (fun e ↦ Schlenker2009.resolve J (w, e) (ρR e) [] c.restrictor)
+-    fun e ↦ Schlenker2009.resolve J (w, e) (ρS e) [] c.scope
++  c.quantifier.toDet {e | Schlenker2009.resolve J (w, e) (ρR e) [] c.restrictor}
++    {e | Schlenker2009.resolve J (w, e) (ρS e) [] c.scope}
+ 
+ /-- A clause is Kleene-defined at `w` when every resolution of its trigger tokens gives it the same
+ value (items 27–28). -/
+@@ -992,8 +997,8 @@ private theorem resolve_iff_of_triggers {F : Formula Atom} (hF : F.triggers = []
+   resolve_of_middleKleene_ne_zero J (middleKleene_ne_zero_of_triggers J hF) ρ []
+ 
+ private theorem resolve_trigger_iff (hR : R.triggers = []) {w : W} {ρR ρS} :
+-    resolve J w ρR ρS ⟨q, R, .trigger p a⟩ ↔ q.toDet (fun e ↦ (w, e) ∈ R.truth J)
+-      fun e ↦ (w, e) ∈ J p ∧ (w, e) ∈ J a ∨ (w, e) ∉ J p ∧ ρS e [] p a := by
++    resolve J w ρR ρS ⟨q, R, .trigger p a⟩ ↔ q.toDet {e | (w, e) ∈ R.truth J}
++      {e | (w, e) ∈ J p ∧ (w, e) ∈ J a ∨ (w, e) ∉ J p ∧ ρS e [] p a} := by
+   simp only [resolve, Schlenker2009.resolve, resolve_iff_of_triggers J hR]
+ 
+ private theorem forall_resolution_iff {P A : E → Prop} (G : (E → Prop) → Prop) :
+diff --git a/lakefile.lean b/lakefile.lean
+index 0d8f125..438da12 100644
+--- a/lakefile.lean
++++ b/lakefile.lean
+@@ -6,27 +6,14 @@ package linglib where
+   description := "A Lean 4 library for formal linguistics: semantics, syntax, pragmatics, morphology, phonology, and processing — formalized across competing frameworks for high interconnection density."
+   homepage := "https://linglib.io/"
+   keywords := #["linguistics", "formal-semantics", "formal-syntax", "phonology", "pragmatics", "morphology", "lean4", "mathlib"]
+-  -- Projects that depend on linglib at a release tag download the compiled files
+-  -- attached to that release (by .github/workflows/release-build.yml) instead of
+-  -- compiling linglib. If the download fails, Lake builds from source as before.
+-  preferReleaseBuild := true
+-  -- One archive for all platforms: linglib has no native code, and its .olean files
+-  -- do not depend on the operating system. Revisit if linglib adds native code.
+-  buildArchive := "linglib.tar.gz"
+   leanOptions := #[⟨`autoImplicit, false⟩,
+     -- TODO: remove once mathlib's strict-defeq transition completes; mathlib v4.35.0 still
+     -- turns it off declaration by declaration (`DeriveFintype` enum path and simp
+     -- defeq-matching break without it).
+     ⟨`backward.isDefEq.respectTransparency, false⟩]
+ 
+--- Documentation generator; pin must match lean-toolchain version
+--- Find the right commit at: https://github.com/leanprover/doc-gen4/commits/main
+-require «doc-gen4» from git
+-  "https://github.com/leanprover/doc-gen4" @ "0e1ffe2e4ba5ecfdfaf15c65b8d3805dbb7134ae"
+-
+--- Mathlib last so its dependency versions take precedence
+ require mathlib from git
+-  "https://github.com/leanprover-community/mathlib4" @ "56a005855ea17e0b0958f73ec801ae140b0a1679"
++  "https://github.com/leanprover-community/mathlib4" @ "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+ 
+ @[default_target]
+ lean_lib Linglib where
+diff --git a/lean-toolchain b/lean-toolchain
+index a6aff06..00f8483 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.35.0
++leanprover/lean4:v4.36.0

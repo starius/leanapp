@@ -1,5 +1,5 @@
 {
- "comment": "The games bundled with the app, pinned to upstream commits. build_game.py builds and packages them with the dependency versions of their lake-manifest.json. owner/repo is the upstream game (the save identity); a commit that is only on an upstream pull request is fetched by its \"ref\". \"patches\" are applied to the checkout in order (content/patches/REPO/). \"catalog\" is the app's list of games: its groups, easiest first, each with a heading in the app (client/tile-groups.patch), and the order of the games in them. It is kept apart from the order of \"games\", in which the games build, each after the one before, so that changing the list does not rebuild the games. \"credits\" names who made a game, as the game itself names them (its authors; the game engine's are credited with lean4game), its license and, by language, its translators, or \"app\" for a translation of this app's (content/i18n) with who reviewed it: the app shows them on the game's page, in its Game Info and on the About page. \"source_dir\" optionally selects a relative Lake workspace within the repository; root notices are retained. \"validation_targets\" are additional Lake correctness-model targets built before packaging; only the Game import closure is shipped.",
+ "comment": "The games bundled with the app, pinned to upstream commits. build_game.py builds and packages them with the dependency versions of their lake-manifest.json. owner/repo is the upstream game (the save identity); a commit that is only on an upstream pull request is fetched by its \"ref\". \"patches\" are applied to the checkout in order (content/patches/REPO/). \"catalog\" is the app's list of games: its groups, easiest first, each with a heading in the app (client/tile-groups.patch), and the order of the games in them. It is kept apart from the order of \"games\", in which the games build, each after the one before, so that changing the list does not rebuild the games. \"credits\" names who made a game, as the game itself names them (its authors; the game engine's are credited with lean4game), its license and, by language, its translators, or \"app\" for a translation of this app's (content/i18n) with who reviewed it: the app shows them on the game's page, in its Game Info and on the About page. \"source_dir\" optionally selects a relative Lake workspace within the repository; root notices are retained. \"validation_targets\" are additional Lake correctness-model targets built before packaging; only the Game import closure is shipped. \"package_patches\" maps a pinned Lake package name to compatibility patches relative to content/patches/REPO; applied after dependency checkout and before build.",
  "catalog": [
   {
    "group": "start",
@@ -22,10 +22,13 @@
    "group": "university",
    "games": [
     "hhu-adam/Robo",
+    "linglib-community/heim-kratzer-lean4",
     "ZRTMRH/LinearAlgebraGame",
     "PeterQJD/AbstractAlgebraGame",
+    "artdol/MicroeconomicsGame",
     "GitHubAvailable/ProgramVerificationGame",
     "andrewpringle/LEAN-Server-Vector-Calculus-Game",
+    "tachyonicbytes/lean4physics-game",
     "tachyonicbytes/lean4quantum-game",
     "etjoa002/QIGame"
    ]
@@ -1009,6 +1012,229 @@
    "validation_targets": [
     "Model"
    ]
+  },
+  {
+   "owner": "tachyonicbytes",
+   "repo": "lean4physics-game",
+   "url": "https://github.com/tachyonicbytes/lean4physics-game",
+   "commit": "1bae85e5a5c9dde1abef66971c931c597f9e8e4d",
+   "patches": [
+    "app-integration.patch"
+   ],
+   "credits": {
+    "license": "Apache-2.0",
+    "authors": [
+     "Iulian Birlica"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex und Astra 6.3 (technische Prüfung)"
+      }
+     },
+     "es": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex y Astra 6.3 (revisión técnica)"
+      }
+     },
+     "fr": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex et Astra 6.3 (révision technique)"
+      }
+     },
+     "it": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex e Astra 6.3 (revisione tecnica)"
+      }
+     },
+     "ko": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex 및 Astra 6.3 (기술 검토)"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex e Astra 6.3 (revisão técnica)"
+      }
+     },
+     "ru": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex и Astra 6.3 (техническая проверка)"
+      }
+     },
+     "uk": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex і Astra 6.3 (технічна перевірка)"
+      }
+     },
+     "zh": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex 与 Astra 6.3（技术审查）"
+      }
+     }
+    }
+   },
+   "cover_image": "physics.png"
+  },
+  {
+   "owner": "linglib-community",
+   "repo": "heim-kratzer-lean4",
+   "url": "https://github.com/linglib-community/heim-kratzer-lean4",
+   "commit": "fba6939fa52ce09d04e9abfaf05e204e76139b94",
+   "patches": [
+    "lean-4.36.patch"
+   ],
+   "package_patches": {
+    "linglib": [
+     "linglib-4.36.patch"
+    ]
+   },
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "Robert Hawkins",
+     "linglib-community contributors"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex und Astra 6.3 (technische Prüfung)"
+      }
+     },
+     "es": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex y Astra 6.3 (revisión técnica)"
+      }
+     },
+     "fr": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex et Astra 6.3 (révision technique)"
+      }
+     },
+     "it": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex e Astra 6.3 (revisione tecnica)"
+      }
+     },
+     "ko": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex 및 Astra 6.3 (기술 검토)"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex e Astra 6.3 (revisão técnica)"
+      }
+     },
+     "ru": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex и Astra 6.3 (техническая проверка)"
+      }
+     },
+     "uk": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex і Astra 6.3 (технічна перевірка)"
+      }
+     },
+     "zh": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex 与 Astra 6.3（技术审查）"
+      }
+     }
+    }
+   },
+   "cover_image": "semantics.png"
+  },
+  {
+   "owner": "artdol",
+   "repo": "MicroeconomicsGame",
+   "url": "https://github.com/artdol/MicroeconomicsGame",
+   "commit": "c58e05b777a5eef43cdeb7fab10acf3dcf138fc4",
+   "patches": [
+    "lean-4.36.patch",
+    "course-guidance.patch"
+   ],
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "artdol"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex und Astra 6.3 (technische Prüfung)"
+      }
+     },
+     "es": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex y Astra 6.3 (revisión técnica)"
+      }
+     },
+     "fr": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex et Astra 6.3 (révision technique)"
+      }
+     },
+     "it": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex e Astra 6.3 (revisione tecnica)"
+      }
+     },
+     "ko": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex 및 Astra 6.3 (기술 검토)"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex e Astra 6.3 (revisão técnica)"
+      }
+     },
+     "ru": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex и Astra 6.3 (техническая проверка)"
+      }
+     },
+     "uk": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex і Astra 6.3 (технічна перевірка)"
+      }
+     },
+     "zh": {
+      "app": {
+       "translator": "Astra 6.3",
+       "reviewer": "Codex 与 Astra 6.3（技术审查）"
+      }
+     }
+    }
+   },
+   "cover_image": "microeconomics.png"
   }
  ]
 }

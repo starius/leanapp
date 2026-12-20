@@ -8,12 +8,12 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.7.1. The app has the games and a Lean console. Offline books and importing Lean
+Version 0.8.0. The app has the games and a Lean console. Offline books and importing Lean
 projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
 
-Fourteen games, 1,112 levels. The app lists them in three groups, easiest first
+Seventeen games, 1,189 levels. The app lists them in three groups, easiest first
 ([why](IMPLEMENTATION.md#the-order-of-the-games-v044)):
 
 | Group | Game | Levels | Translated by the game |
@@ -26,19 +26,25 @@ Fourteen games, 1,112 levels. The app lists them in three groups, easiest first
 |  | [Hilbert Geometry Game](https://github.com/mmasdeu/geometry) | 36 | en |
 |  | [Reintroduction to Proofs](https://github.com/emilyriehl/ReintroductionToProofs) | 158 | en, ru |
 | University courses | [Robo](https://github.com/hhu-adam/Robo) | 157 | de, en, es, ru, zh |
+|  | [Three-Valued Semantics](https://github.com/linglib-community/heim-kratzer-lean4) | 24 | en |
 |  | [Linear Algebra Game](https://github.com/ZRTMRH/LinearAlgebraGame) | 43 | en |
 |  | [The Abstract Algebra Game](https://github.com/PeterQJD/AbstractAlgebraGame) | 46 | en |
+|  | [Microeconomics Game](https://github.com/artdol/MicroeconomicsGame) | 20 | en |
 |  | [Introduction to Program Verification](https://github.com/GitHubAvailable/ProgramVerificationGame) | 48 | en, zh |
 |  | [Vector Calculus in Lean](https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game) | 96 | en |
+|  | [Exploring Physlib](https://github.com/tachyonicbytes/lean4physics-game) | 33 | en |
 |  | [The Quantum Computing Game](https://github.com/tachyonicbytes/lean4quantum-game) | 74 | en |
 |  | [Quantum Game](https://github.com/etjoa002/QIGame) | 113 | en |
 
 Every game is in ten languages: de, en, es, fr, it, ko, pt-BR, ru, uk and zh. Where a game
 had no translation into a language, or only part of one, the app adds its own. The original
-eleven games use translations by Claude and Codex, reviewed by Boris Nagaev. The three new
-courses use local NLLB-200 drafts with code/markup checks and selected corrections by
+eleven games use translations by Claude and Codex, reviewed by Boris Nagaev. The algebra
+and two quantum courses use local NLLB-200 drafts with code/markup checks and selected corrections by
 Codex and Astra 6.3. Detected damaged symbols or missing Lean names fall back to English.
 The review is partial; native-speaker and full mathematical-language review are pending. A game's Info page names its translators and reviewers.
+Physics, Three-Valued Semantics and Microeconomics use context-based translations by
+Astra 6.3, with Lean identifier and markup checks and technical review with Codex.
+Native-speaker review of these translations is still pending.
 The app's own texts are in the same ten languages.
 
 This is a curated catalog. More current-engine courses, older ports and translation variants
@@ -46,6 +52,10 @@ are recorded in [the discovery inventory](research/lean-game-integration-2026-12
 Among the original eleven games, seven use the lean4game maintainers' ports to Lean v4.36;
 five ports were still open pull requests when pinned. `content/games.json` pins each game
 and assigns its group once for both Android and web.
+
+The 0.8.0 [integration review](research/physics-semantics-microeconomics-2026-12-20.md)
+records the three course ports, contextual translations, browser-compatible induction proof,
+resource observations and validation limits.
 
 ## Lean console
 
@@ -116,7 +126,7 @@ An experimental browser-only port is in [`web/`](web/README.md). It builds the d
 lean4game interface with a matching WebAssembly Lean engine and local game libraries.
 The output is static files for localhost or, after validation, static hosting. See
 its README for build instructions and the current verification requirements.
-`nix build .#web` includes all 14 games; `nix run .#web` serves them locally.
+`nix build .#web` includes all 17 games; `nix run .#web` serves them locally.
 `nix build .#web-nng4` builds a smaller Natural Number Game bundle.
 Libraries use a browser disk cache to reduce RAM use; the engine runs entirely
 inside the browser and needs no external proof-checking backend.

@@ -1,0 +1,1834 @@
+msgid ""
+msgstr "Project-Id-Version: tachyonicbytes/lean4physics-game\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Game-Revision: 1bae85e5a5c9dde1abef66971c931c597f9e8e4d\n"
+"Last-Translator: Astra 6.3 Ultra\n"
+"X-Review-Scope: Reviewed against Lean statements and course context. Native-speaker review pending."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:6
+msgid "A conserved energy-volume product"
+msgstr "由能量的幂与体积相乘得到的守恒量"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:34
+msgid "A constant need not be specified in advance: an existential statement can assert that such a value exists. Here you supplied it explicitly. We will meet similar statements when Physlib derives constant velocity from zero acceleration."
+msgstr "常数不必预先指定，可以用存在命题断言有这样一个值。这里你明确给出了这个值。以后用 Physlib 从加速度为零推出速度恒定时，还会遇到类似的命题。"
+
+#. §0: $$
+#. \\frac{x(t_2)-x(t_1)}{t_2-t_1}=v(t_1),\\qquad t_2\\ne t_1.
+#. $$
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:13
+msgid "A free particle follows a straight-line trajectory. Show that its average velocity over any nonzero time interval agrees with its instantaneous velocity at the start of that interval.\n"
+"\n"
+"§0\n"
+"\n"
+"This challenge brings together your displacement, average-velocity and instantaneous-velocity results. Decide which earlier results connect the two sides. All the tools you need are already in your inventory. Optional hints are available if you get stuck."
+msgstr "一个自由粒子沿直线做匀速运动。证明在任意时长非零的区间内，它的平均速度与区间起始时刻的瞬时速度相同。\n"
+"\n"
+"§0\n"
+"\n"
+"这项挑战综合运用你已经得到的位移、平均速度和瞬时速度的相关结论。想一想，哪些结论能把等式的两边联系起来？需要的工具都已在工具栏中。遇到困难时可以查看提示。"
+
+#. §0: `s : FreeParticle`
+#. §1: `s.mass`
+#. §2: `s.mass_pos`
+#. §3: $m>0$
+#. §4: `exact h`
+#. §5: `FreeParticle`
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:12
+msgid "A free particle is an idealised object with zero net force acting on it. Its mass is positive. We study its motion along a straight line, ignoring its size and internal structure.\n"
+"\n"
+"Physlib represents the particle with §0. This structure stores two fields: §1, a real number, and §2, a proof that the mass is positive. The physical condition is §3.\n"
+"\n"
+"Your first proof is to retrieve that condition. The tactic §4 finishes a goal when h already proves it. Here the proof is stored inside the particle itself.\n"
+"\n"
+"A particle is not its motion. Physlib supplies trajectories separately, and the zero-force equation of motion is a separate proposition. Merely choosing a §5 and a trajectory does not prove that the trajectory obeys that equation. We will first study straight-line motions, then connect them to Newton's law in Acceleration."
+msgstr "自由粒子是所受合力为零的理想化物体，质量为正。我们研究它沿直线的运动，忽略它的大小和内部结构。\n"
+"\n"
+"Physlib 用 §0 表示粒子。这个结构体包含两个字段。§1 是一个实数，§2 是质量为正的证明。这个物理条件写成公式就是 §3。\n"
+"\n"
+"第一个证明要做的是取出这一条件。若 h 已经证明了目标，策略 §4 就能完成证明。这里，证明就保存在粒子本身的结构中。\n"
+"\n"
+"要区分粒子和它的运动。在 Physlib 中，轨迹要另外给出，合力为零时的运动方程也是一个单独的命题。仅仅选定一个 §5 和一条轨迹，还不能证明该轨迹满足这个方程。我们先研究直线运动，之后在“加速度”世界中把这些运动与牛顿定律联系起来。"
+
+#. §0: $v_0$
+#. §1: $v(t)=v_0$
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:14
+msgid "A free particle obeys the zero-force equation of motion at every instant, and its trajectory is twice continuously differentiable. Prove that one velocity describes its entire motion.\n"
+"\n"
+"The conclusion is that some constant §0 satisfies §1 for every t. That constant need not be zero: a free particle can keep moving.\n"
+"\n"
+"Combine the two preceding results. The particle supplies positive mass, hLaw supplies the equation of motion, and hcont supplies smoothness. No additional physical assumption is needed."
+msgstr "一个自由粒子在每一时刻都满足合力为零时的运动方程，且轨迹二阶连续可微。证明整个运动过程可由同一个速度描述。\n"
+"\n"
+"结论是存在常数 §0，使得对任意 t 都有 §1。这个常数不一定为零，自由粒子可以持续运动。\n"
+"\n"
+"结合前两关的结果。粒子提供质量为正的证明，hLaw 给出运动方程，hcont 给出光滑性。无需额外的物理假设。"
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:8
+msgid "A linear velocity law"
+msgstr "速度随时间线性变化"
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:22
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:25
+msgid "A pointwise velocity law determines the velocity function."
+msgstr "逐点给出的速度规律确定了速度函数。"
+
+#. §0: $$
+#. ma(t)=0\\quad\\Longrightarrow\\quad E_k(t)=\\frac12 mv_0^2\\quad\\text{for smooth motion}.
+#. $$
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:13
+msgid "A smooth free-particle trajectory obeys Newton's law at every instant. Prove that its kinetic energy has one value throughout the motion.\n"
+"\n"
+"§0\n"
+"\n"
+"The Acceleration boss already established what this equation of motion implies about velocity. Combine that result with the kinetic-energy definition and the existence-proof technique from the preceding level.\n"
+"\n"
+"The equation of motion and smoothness are explicit assumptions. An arbitrary trajectory does not come with a conservation law."
+msgstr "自由粒子的一条光滑轨迹在每一时刻都满足牛顿定律。证明它的动能在整个运动过程中取同一个值。\n"
+"\n"
+"§0\n"
+"\n"
+"“加速度”的最终挑战已经证明了这个运动方程对速度有何推论。将该结果与动能的定义和上一关证明存在性的方法结合起来。\n"
+"\n"
+"运动方程和光滑性都是明确给出的假设。任意一条轨迹并不自带守恒定律。"
+
+#. §0: $$
+#. v(t)=0\\quad\\text{for every }t.
+#. $$
+#. §1: `∃ v`
+#. §2: `use 0`
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:12
+msgid "A stationary object is a special case of constant velocity: its velocity is always zero.\n"
+"\n"
+"§0\n"
+"\n"
+"The symbol §1 asks you to provide a velocity that makes the rest of the statement true. Use §2 to choose zero. The remaining goal is an equality at every time.\n"
+"\n"
+"Introduce an arbitrary time, then reuse the stationary-velocity result you proved earlier. This combines an existential witness (“there is a constant”) with a universal claim (“it works at every instant”)."
+msgstr "静止是速度恒定的一种特殊情形。静止物体的速度始终为零。\n"
+"\n"
+"§0\n"
+"\n"
+"符号 §1 要求你给出一个速度，使得命题的其余部分成立。用 §2 选取零。剩下的目标是证明一个等式在每个时刻都成立。\n"
+"\n"
+"引入任意时刻，再用先前证明的关于静止物体速度的结论。这里将存在性命题的见证（“有这样一个常数”）与全称命题（“这个值适用于每一时刻”）结合了起来。"
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:37
+msgid "A stationary position curve has zero instantaneous velocity. This is a result about its motion, obtained from the derivative of its position."
+msgstr "位置不变时，瞬时速度为零。这个关于运动的结论是通过对位置求导得到的。"
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:8
+msgid "A straight line has constant slope"
+msgstr "直线的斜率恒定"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:29
+msgid "A temperature reading depends on a chosen scale. This type uses absolute scales with zero at absolute zero; Celsius is not represented by simply storing its numerical reading."
+msgstr "温度读数取决于所选的温标。这个类型采用以绝对零度为零点的绝对温标，因此不能直接存入摄氏温度的数值来表示相应的温度。"
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:6
+msgid "A temperature rise"
+msgstr "温度升高"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:6
+msgid "Absolute temperature"
+msgstr "绝对温度"
+
+#: Game/Levels/Acceleration.lean:11
+msgid "Acceleration"
+msgstr "加速度"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:36
+msgid "Acceleration is a at every chosen instant. For a linear velocity law, average and instantaneous acceleration agree, just as they did for velocity in uniform motion."
+msgstr "任取一个时刻，加速度都为 a。速度随时间线性变化时，平均加速度和瞬时加速度相等，就像匀速运动中平均速度和瞬时速度相等一样。"
+
+#. §0: $a(t)=dv/dt$
+#: Game/Levels/Acceleration.lean:12
+msgid "Acceleration measures change in velocity: §0. Continue studying the same free-particle model, without introducing a different kind of particle.\n"
+"\n"
+"Calculate interval averages, differentiate an affine velocity law and identify zero acceleration. Then introduce the free-particle equation of motion and the smoothness needed to deduce constant velocity. The boss combines these results to establish uniform motion from Newton's law."
+msgstr "加速度衡量速度的变化，即 §0。我们继续研究同一个自由粒子模型，不引入其他类型的粒子。\n"
+"\n"
+"计算区间平均值，对速度的仿射函数求导，并判断加速度何时为零。随后引入自由粒子的运动方程，以及推出速度恒定所需的光滑性条件。最终挑战将结合这些结果，从牛顿定律推出匀速运动。"
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:21
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:24
+msgid "Affine average and instantaneous velocities agree on nonzero intervals."
+msgstr "位置是时间的仿射函数时，任意非零时长内的平均速度都等于瞬时速度。"
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:22
+#: Game/Levels/UniformMotion/L03_Displacement.lean:25
+msgid "Affine displacement equals velocity times elapsed time."
+msgstr "位置是时间的仿射函数时，位移等于速度乘以时间差。"
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:24
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:27
+msgid "Affine velocity equals the slope."
+msgstr "位置是时间的仿射函数时，速度等于直线的斜率。"
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:22
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:25
+msgid "Affine velocity has average acceleration a."
+msgstr "若速度是时间的仿射函数，平均加速度为 a。"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:23
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:26
+msgid "Affine velocity has instantaneous acceleration a."
+msgstr "若速度是时间的仿射函数，瞬时加速度为 a。"
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:22
+#: Game/Levels/UniformMotion/L07_Uniform.lean:25
+msgid "Affine velocity is constant."
+msgstr "位置是时间的仿射函数时，速度恒定。"
+
+#. §0: `change Time.deriv (fun _ : Time => x₀) t = 0`
+#. §1: `exact Time.deriv_const x₀`
+#: Game/Levels/UniformMotion/L05_AtRest.lean:33
+msgid "After §0, use §1."
+msgstr "在 §0 之后使用 §1。"
+
+#. §0: `rw [hvel, hvel]`
+#. §1: `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by`
+#. §2: `ring`
+#. §3: `rw [h]`
+#. §4: `exact mul_div_cancel_right₀ a hΔ`
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:31
+msgid "After §0, write §1 with an indented §2. Then use §3 and §4."
+msgstr "在 §0 后写 §1，下一行缩进写 §2。然后使用 §3 和 §4。"
+
+#. §0: $c=1$
+#. §1: $U_a=2$
+#. §2: $V_a=8$
+#. §3: $U_b=4$
+#. §4: $V_b$
+#. §5: $$
+#. U_a=2,\\quad V_a=8,\\quad U_b=4,\\quad S_a=S_b.
+#. $$
+#. §6: `(by norm_num)`
+#: Game/Levels/Thermodynamics/L08_Compression.lean:11
+msgid "An ideal gas undergoes an isentropic compression in the model with §0. The initial internal energy is §1 and volume is §2; the final internal energy is §3. All values use fixed consistent units. Determine the final volume §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Find an invariant from the preceding lessons that connects these states, then solve for the unknown volume. You already have the physical relation and arithmetic tools you need. Known positive numerical values can be certified with §6 when applying your earlier theorem.\n"
+"\n"
+"Equal entropy is an explicit assumption about this process. The endpoint numbers alone do not establish it, and an adiabatic process need not be isentropic if it is irreversible."
+msgstr "在 §0 的模型中，理想气体经历等熵压缩。初始内能为 §1，初始体积为 §2，最终内能为 §3。所有量均采用固定且相互一致的单位。求最终体积 §4。\n"
+"\n"
+"§5\n"
+"\n"
+"在前面的课程中找出联系这两个状态的不变量，再解出未知体积。你已经掌握了所需的物理关系式和算术工具。应用先前的定理时，可以用 §6 证明给定的数值为正。\n"
+"\n"
+"熵相等是对这一过程明确作出的假设。仅凭初态和末态的数值不能证明这一点。不可逆的绝热过程不一定是等熵过程。"
+
+#. §0: $$
+#. c\\ln\\!\\left(\\frac{U_a}{U_b}\\right)+\\ln\\!\\left(\\frac{V_a}{V_b}\\right)=0.
+#. $$
+#. §1: `adiabatic_relation_log`
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:10
+msgid "An isentropic process keeps entropy constant. A reversible adiabatic process is an important example. Adiabatic means no heat transfer; that condition alone does not ensure constant entropy for an irreversible process.\n"
+"\n"
+"§0\n"
+"\n"
+"The hypothesis hS says that the two states have equal entropy at the same N. Physlib's §1 turns it into c*log(Ua/Ub) + log(Va/Vb) = 0.\n"
+"\n"
+"All energy and volume values, the amount N, the reference energy and volume, and R carry explicit positivity hypotheses. Pass them to the theorem in their displayed order, then hS. The reference amount N₀ is unchanged on both sides; physical use also chooses it positive, though this library implication does not need that hypothesis.\n"
+"\n"
+"This level uses a provided thermodynamic theorem. You do not need to manipulate logarithms yourself."
+msgstr "等熵过程中的熵保持不变，可逆绝热过程就是一个重要例子。绝热表示没有热量传递。对于不可逆过程，仅凭这个条件并不能保证熵不变。\n"
+"\n"
+"§0\n"
+"\n"
+"假设 hS 表示两个状态在 N 相同的情况下熵相等。利用 Physlib 中的 §1，可以推出 c*log(Ua/Ub) + log(Va/Vb) = 0。\n"
+"\n"
+"题目明确假设所有能量值和体积值、物质的量 N、参考能量、参考体积以及 R 都为正。按显示顺序将这些假设传给定理，最后传入 hS。两边的参考物质的量 N₀ 相同。在物理应用中也会将它取为正值，尽管库中的这条蕴含关系不需要这一假设。\n"
+"\n"
+"本关使用已给出的热力学定理，无需自行变换对数式。"
+
+#. §0: $$
+#. \\Delta T=350\\ \\mathrm{K}-300\\ \\mathrm{K}=50\\ \\mathrm{K}.
+#. $$
+#. §1: `(T : ℝ)`
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:10
+msgid "An object starts at 300 K and finishes at 350 K. Find the temperature rise by subtracting the initial reading from the final reading.\n"
+"\n"
+"§0\n"
+"\n"
+"Writing §1 views a Physlib temperature as an ordinary real number so we can subtract. Temperature rises can have either sign even though absolute temperature readings are nonnegative. Kelvin and Celsius temperature differences have the same numerical size.\n"
+"\n"
+"A rise of 50 K is not an amount of heat. Relating transferred energy to temperature change would also require a material model, such as a heat capacity."
+msgstr "一个物体的温度从 300 K 升至 350 K。用末温减去初温，求温度的变化量。\n"
+"\n"
+"§0\n"
+"\n"
+"写成 §1 就能把 Physlib 中的温度当作普通实数来做减法。尽管绝对温度非负，温度的变化量却可正可负。用开尔文或摄氏度表示温差，数值相同。\n"
+"\n"
+"升温 50 K 并不表示热量的多少。要把传递的能量与温度变化联系起来，还需要描述材料性质的模型，例如给出热容。"
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:31
+msgid "Apply the library result with the eight positivity proofs, then the equal-entropy proof."
+msgstr "应用库中的定理，先给出八个正性证明，再给出熵相等的证明。"
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:32
+msgid "Apply the library theorem to the trajectory, zero-acceleration hypothesis and smoothness hypothesis."
+msgstr "将库中的定理应用于轨迹、零加速度假设和光滑性假设。"
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:21
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:24
+msgid "At c = 1, equal entropy conserves U V."
+msgstr "当 c = 1 时，熵相等则 U V 保持不变。"
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:8
+msgid "At every instant"
+msgstr "每一时刻"
+
+#. §0: $p=mv$
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:35
+msgid "At fixed mass, multiplying velocity by two multiplies momentum by two. This follows directly from §0."
+msgstr "质量不变时，速度乘以二，动量也乘以二。这可由 §0 直接推出。"
+
+#. §0: `exact theoremName arguments`
+#. §1: `q t = x₀ + v * t.val`
+#. §2: $$
+#. \\bar v=\\frac{x(t_2)-x(t_1)}{t_2-t_1}=v,\\qquad t_2\\ne t_1.
+#. $$
+#. §3: `apply`
+#. §4: `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`
+#. §5: `·`
+#. §6: `PhysicsGame.affine_displacement q x₀ v hpos t₁ t₂`
+#. §7: `mul_div_cancel_right₀`
+#. §8: `htime`
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:12
+msgid "Average signed velocity is displacement divided by elapsed time. §0 uses a theorem to finish a goal. The previous level proved the displacement formula for the motion law §1.\n"
+"\n"
+"§2\n"
+"\n"
+"We will prove this in two steps. The tactic §3 works backwards from a theorem to its assumptions. Use §4 to choose a middle expression. This creates two equality goals. Start each proof with an indented §5 bullet; Lean shows which goal you are working on.\n"
+"\n"
+"Reuse your result, §6, to replace the numerator. Then cancel the elapsed time using the inventory theorem §7.\n"
+"\n"
+"A forward physical interval has positive elapsed time. For this cancellation, the weaker assumption §8 that it is nonzero is enough. An interval of zero duration cannot determine an average velocity."
+msgstr "带符号的平均速度等于位移除以时间差。§0 可以用一条定理完成证明。上一关已经证明了运动规律 §1 所对应的位移公式。\n"
+"\n"
+"§2\n"
+"\n"
+"我们分两步来证明。策略 §3 从定理的结论反推它需要的前提。用 §4 选取一个中间表达式，就会得到两个等式目标。每段证明都要先缩进，再以项目符号 §5 开头。Lean 会显示当前处理的目标。\n"
+"\n"
+"再次使用你已证明的 §6 来替换分子。然后用工具栏中的定理 §7 约去时间差。\n"
+"\n"
+"从较早的时刻到较晚的时刻，时间差为正。要完成这里的约分，只需更弱的假设 §8，即时间差不为零。时长为零的区间无法确定平均速度。"
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:10
+msgid "Boss: Newton's law gives uniform motion"
+msgstr "最终挑战：由牛顿定律推出匀速运动"
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:7
+msgid "Boss: compress an ideal gas"
+msgstr "最终挑战：压缩理想气体"
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:9
+msgid "Boss: energy from the equation of motion"
+msgstr "最终挑战：由运动方程推出能量守恒"
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:9
+msgid "Boss: every interval tells the same story"
+msgstr "最终挑战：每个区间都给出相同结果"
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:27
+msgid "Both states share their energy and amount terms. Expand the formulas and simplify log(1)."
+msgstr "两个状态中的能量项和物质的量项相同。展开公式并化简 log(1)。"
+
+#: Game.lean:16
+msgid "Built with Lean4Game and [Physlib](https://github.com/leanprover-community/physlib).\n"
+"This project is independent of the sibling Quantum Computing Game."
+msgstr "使用 Lean4Game 和 [Physlib](https://github.com/leanprover-community/physlib) 构建。本项目与同系列的 Quantum Computing Game 相互独立。"
+
+#: Game.lean:27
+msgid "Calculus"
+msgstr "微分学"
+
+#. §0: $$
+#. a(t)=0\\quad\\Longrightarrow\\quad v(t)=v_0\\quad\\text{for smooth motion}.
+#. $$
+#. §1: `ContDiff ℝ 2 q`
+#. §2: `FreeParticle.velocity_const_of_zero_acc q hacc hcont`
+#. §3: `Time.deriv q`
+#. §4: `s.velocity q`
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:12
+msgid "Can we go the other way? Physlib proves that a sufficiently smooth trajectory with zero acceleration everywhere has constant velocity.\n"
+"\n"
+"§0\n"
+"\n"
+"The assumption §1 says that q has continuous derivatives through order two. This regularity matters: Lean's derivative operator is defined even for functions without a derivative. A bare equality involving that total operator cannot replace a smoothness assumption.\n"
+"\n"
+"Use Physlib's §2. Its statement uses §3 for velocity, which is exactly how §4 is defined. Lean recognises this equality of definitions.\n"
+"\n"
+"The conclusion says there exists a single real velocity v valid at every instant. It does not say that v is zero."
+msgstr "反过来也成立吗？Physlib 证明了，若轨迹足够光滑且加速度处处为零，则速度恒定。\n"
+"\n"
+"§0\n"
+"\n"
+"假设 §1 表明 q 的一阶和二阶导数都连续。这个正则性条件很重要，因为 Lean 的求导算子即使对不可导函数也有定义。仅凭一个涉及该全定义算子的等式，无法取代光滑性假设。\n"
+"\n"
+"使用 Physlib 的 §2。它的陈述用 §3 表示速度，这正是 §4 的定义。Lean 能识别这种定义相等。\n"
+"\n"
+"结论是存在同一个实数速度值 v，适用于所有时刻。它并没有说 v 为零。"
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:34
+msgid "Changing the chosen position origin changes x₀ but not this displacement. The law gives displacement = v × elapsed time, for any two instants."
+msgstr "改变位置原点会改变 x₀，却不会改变这段位移。对于任意两个时刻，运动规律都给出等式“位移 = v × 时间差”。"
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:29
+msgid "Choose mass times the constant velocity as your conserved value, then prove it works at an arbitrary instant."
+msgstr "选取质量与恒定速度的乘积作为守恒值，再证明它适用于任意时刻。"
+
+#. §0: $$
+#. \\bar a=\\frac{v_2-v_1}{\\Delta t}=\\frac{4-10}{3}=-2\\ \\mathrm{m/s^2}.
+#. $$
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:12
+msgid "Choose seconds and metres as our consistent coordinate units. A particle's signed velocity is 10 m/s at t₁ and 4 m/s at t₂, three seconds later. Average acceleration is change in velocity divided by elapsed time, so its unit is m/s².\n"
+"\n"
+"§0\n"
+"\n"
+"Use the measurements to calculate the average acceleration. Both endpoint velocities are positive, and the final speed is smaller than the initial speed. The negative average acceleration records the net decrease in signed velocity. Negative instantaneous acceleration can instead increase speed when velocity is negative.\n"
+"\n"
+"As before, the coordinate API leaves units implicit. We assume measurements of an existing trajectory; we do not impose an equation of motion."
+msgstr "统一选取秒和米作为时间与位置坐标的单位。粒子在 t₁ 时刻的带符号速度为 10 m/s，三秒后的 t₂ 时刻为 4 m/s。平均加速度等于速度的变化量除以经过的时间，因此单位是 m/s²。\n"
+"\n"
+"§0\n"
+"\n"
+"用测量值计算平均加速度。区间两端的速度都为正，末速率比初速率小。平均加速度为负，反映了带符号速度在整个区间内的净减少量。如果速度为负，负的瞬时加速度反而可以使速率增大。\n"
+"\n"
+"和之前一样，坐标 API 不显式标注单位。我们假定已有一条轨迹的测量值，不对它施加运动方程。"
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:32
+msgid "Choose the displayed middle quotient with Eq.trans. Solve the displacement rewrite and cancellation as two separate goals."
+msgstr "用 Eq.trans 选取给出的中间分式。将重写位移和约分作为两个独立的目标分别完成。"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:28
+msgid "Choose zero as the witness, introduce the arbitrary time, and reuse your stationary-velocity theorem."
+msgstr "选择零作为见证，引入任意时刻，再用静止时的速度定理。"
+
+#. §0: $$
+#. \\Delta S=R\\ln 2.
+#. $$
+#. §1: $R\\ln 2$
+#. §2: `norm_num`
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:10
+msgid "Compare two ideal-gas equilibrium states with U = N = 1. Keep all reference values at 1 and double the volume from 1 to 2.\n"
+"\n"
+"§0\n"
+"\n"
+"Subtract the initial entropy from the final entropy. The result should be §1: only the volume term changes. Again use §2 with the entropy formula and log(1) rule.\n"
+"\n"
+"For the physical model R is positive, so this is a positive entropy change. This comparison alone does not specify a path, heat transfer or work. In the ideal-gas model a free expansion of an isolated gas can have this combination of fixed internal energy and increasing entropy; it is not an isentropic expansion."
+msgstr "比较理想气体在 U = N = 1 时的两个平衡态。保持所有参考值为 1，将体积从 1 加倍到 2。\n"
+"\n"
+"§0\n"
+"\n"
+"用末态的熵减去初态的熵。由于只有体积项发生变化，结果应为 §1。再次将 §2 与熵公式和 log(1) 的规则结合使用。\n"
+"\n"
+"在物理模型中，R 为正，因此熵增加。仅比较这两个状态无法确定过程路径、传热量或做功量。在理想气体模型中，孤立气体自由膨胀时可以出现内能不变而熵增加的情况。这样的膨胀不是等熵膨胀。"
+
+#. §0: `hreverse`
+#. §1: $$
+#. v_2=-v_1\\quad\\Longrightarrow\\quad E_{k,2}=E_{k,1}.
+#. $$
+#. §2: `ring`
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:12
+msgid "Compare two possible trajectories for the same particle. At the chosen instant their velocities are opposites: §0 says the second velocity is minus the first.\n"
+"\n"
+"§1\n"
+"\n"
+"Their kinetic energies are equal because squaring removes the sign. This compares two states; it does not claim that reversing a moving particle requires no interaction.\n"
+"\n"
+"Rewrite both kinetic-energy expressions using the definition twice, then use the velocity relation. The tactic §2 checks the remaining algebra, including the square of a negative number."
+msgstr "比较同一粒子的两条可能轨迹。在选定时刻，两个速度互为相反数。§0 表明第二个速度等于第一个速度的相反数。\n"
+"\n"
+"§1\n"
+"\n"
+"因为平方会消去符号，所以动能相等。这里比较的是两个状态，并没有声称运动中的粒子无需相互作用就能反向。\n"
+"\n"
+"用两次定义重写两个动能表达式，再使用速度之间的关系。策略 §2 会检验余下的代数运算，包括负数的平方。"
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:27
+msgid "Connect the equation of motion to zero acceleration, and zero acceleration to constant velocity."
+msgstr "先由运动方程推出加速度为零，再推出速度恒定。"
+
+#. §0: $$
+#. v(t)=v_0\\quad\\Longrightarrow\\quad p(t)=mv_0.
+#. $$
+#. §1: `obtain ⟨v, hv⟩ := hvel`
+#. §2: `∃ p, ∀ t, s.linearMomentum q t = p`
+#. §3: `s.mass * v`
+#. §4: `use`
+#. §5: `intro t`
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:12
+msgid "Conservation means that one value works at every instant. Suppose there exists a velocity that is constant throughout the motion. Its value has not yet been named.\n"
+"\n"
+"§0\n"
+"\n"
+"Use §1 to open the existential hypothesis: v is the velocity it supplies, and hv proves that the velocity is v at every instant. This tactic lets you use a value whose existence has been proved without choosing its numerical value yourself.\n"
+"\n"
+"The goal §2 asks for a single conserved momentum. Supply §3 with §4, choose an arbitrary instant with §5, then rewrite the definition and hv. The same way of opening an existence result will help in the boss."
+msgstr "守恒意味着同一个值适用于每一时刻。假设存在一个在整个运动过程中保持恒定的速度。我们还没有给它的值命名。\n"
+"\n"
+"§0\n"
+"\n"
+"用 §1 拆解存在性假设，得到速度 v 和证明 hv，后者说明每一时刻的速度都是 v。这条策略允许你使用一个已证存在的值，而无需亲自选择具体的数值。\n"
+"\n"
+"目标 §2 要求给出同一个守恒的动量值。用 §4 给出 §3，用 §5 选取任意时刻，再用定义和 hv 重写。最终挑战也会用到这种拆解存在性结论的方法。"
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:26
+#: Game/Levels/UniformMotion/L05_AtRest.lean:29
+msgid "Constant position gives zero velocity."
+msgstr "位置不变时速度为零。"
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:22
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:25
+msgid "Constant velocity conserves momentum."
+msgstr "速度恒定时动量守恒。"
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:8
+msgid "Constant velocity, conserved momentum"
+msgstr "速度恒定，动量守恒"
+
+#. §0: `t : ℝ≥0`
+#: Game/Doc/Thermodynamics.lean:10
+msgid "Constructs an absolute temperature from §0."
+msgstr "由 §0 构造绝对温度。"
+
+#. §0: `HasDerivAt`
+#. §1: `Time.deriv`
+#: Game/Doc/UniformMotion.lean:28
+msgid "Converts a real-coordinate §0 certificate into a §1 equality."
+msgstr "将实数坐标下的 §0 证明转换成关于 §1 的等式。"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:9
+msgid "Differentiate velocity"
+msgstr "对速度求导"
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:8
+msgid "Double velocity, double momentum"
+msgstr "速度加倍，动量加倍"
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:8
+msgid "Double velocity, four times the energy"
+msgstr "速度加倍，能量变为四倍"
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:20
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:23
+msgid "Doubling normalised volume at fixed energy changes entropy by R log(2)."
+msgstr "能量不变时，归一化体积加倍，熵的变化量为 R log(2)。"
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:22
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:25
+msgid "Doubling velocity doubles momentum at fixed mass."
+msgstr "质量不变时，速度加倍，动量也加倍。"
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:35
+msgid "Doubling velocity doubles momentum but quadruples kinetic energy. The different dependence on velocity is a useful distinction between the two quantities."
+msgstr "速度加倍，动量变为两倍，动能变为四倍。两者对速度的依赖方式不同，可据此区分。"
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:22
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:25
+msgid "Doubling velocity quadruples kinetic energy at fixed mass."
+msgstr "质量不变时，速度加倍，动能变为四倍。"
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:8
+msgid "Energy of motion"
+msgstr "运动的能量"
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:6
+msgid "Entropy at a reference state"
+msgstr "参考状态下的熵"
+
+#. §0: $R\\ln 2$
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:31
+msgid "Entropy changes by §0 in this comparison. Entropy and internal energy are distinct state quantities: one can change while the other stays fixed."
+msgstr "在这次比较中，熵的变化量为 §0。熵和内能是不同的状态量。一个可以改变，另一个则保持不变。"
+
+#. §0: `c*Real.log(Ua/Ub) + Real.log(Va/Vb) = 0`
+#: Game/Doc/Thermodynamics.lean:33
+msgid "Equal entropy at fixed N gives §0.\n"
+"Pass positivity proofs for Ua, Ub, Va, Vb, N, U₀, V₀, R, then entropy equality hS."
+msgstr "固定 N 时，熵相等可推出 §0。依次传入 Ua、Ub、Va、Vb、N、U₀、V₀、R 为正的证明，再传入熵相等的证明 hS。"
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:20
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:23
+msgid "Equal entropy at fixed amount conserves U^c V."
+msgstr "物质的量固定且熵相等时，U^c V 保持不变。"
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:22
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:25
+msgid "Equal entropy at fixed amount gives the logarithmic relation."
+msgstr "物质的量固定时，熵相等可推出对数关系式。"
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:6
+msgid "Equal entropy constrains the states"
+msgstr "等熵条件对状态的约束"
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:35
+msgid "Equal entropy couples internal energy and volume. The equation is a relation between two states, with the amount of gas held fixed."
+msgstr "熵相等这一条件把内能和体积联系起来。这个等式描述了气体物质的量固定时两个状态之间的关系。"
+
+#. §0: `Ua ^ c * Va = Ub ^ c * Vb`
+#: Game/Doc/Thermodynamics.lean:37
+msgid "Equal entropy gives §0; use the log relation’s positivity proofs and hS."
+msgstr "熵相等可推出 §0。使用对数关系式中的正性证明和 hS。"
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:34
+msgid "Equality at every instant gives equality of the functions. You can now rewrite this velocity law even when the function appears inside a derivative."
+msgstr "每一时刻的值相等，就能推出函数相等。现在，即使速度函数出现在导数内部，也可以用这个速度公式重写。"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:37
+msgid "Every affine position law has zero acceleration, regardless of its position origin or constant velocity. Acceleration measures change in velocity."
+msgstr "只要位置是时间的仿射函数，无论位置原点和恒定速度取何值，加速度都为零。加速度衡量的是速度的变化。"
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:24
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:27
+msgid "Every nonzero interval has average velocity v."
+msgstr "在任意时长非零的区间上，平均速度都为 v。"
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:44
+msgid "Every nonzero interval has the same average signed velocity v. Next we connect this interval calculation to instantaneous velocity."
+msgstr "在任意时长非零的区间内，带符号的平均速度都相同，等于 v。接下来，我们把这个区间上的计算与瞬时速度联系起来。"
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:30
+msgid "Expand each energy expression, substitute the opposite velocity, then check the polynomial identity."
+msgstr "展开两个能量表达式，代入相反的速度，再验证多项式恒等式。"
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:30
+msgid "Expand the two kinetic energies and substitute hdouble. The square is why the factor becomes four."
+msgstr "展开两个动能表达式，用 hdouble 代入。平方后，倍数变为四。"
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:6
+msgid "Expansion at fixed internal energy"
+msgstr "内能不变时的膨胀"
+
+#: Game.lean:20
+msgid "Explore physics formalised in Physlib, starting with uniform motion."
+msgstr "从匀速运动入手，探索 Physlib 中形式化的物理学。"
+
+#: Game.lean:8
+msgid "Explore physics through the definitions and theorems of Physlib.\n"
+"Start with uniform motion: position, displacement and velocity on a straight track.\n"
+"Then explore acceleration, momentum and kinetic energy, or take the thermal branch.\n"
+"A separate thermal branch explores absolute temperature, ideal-gas entropy\n"
+"and isentropic compression.\n"
+"\n"
+"This game assumes you have completed the Natural Number Game. It introduces\n"
+"additional Lean tools as they become useful for physics."
+msgstr "从 Physlib 的定义和定理入手探索物理学。先研究匀速运动，了解直线上的位置、位移和速度。接着可以学习加速度、动量和动能，也可以进入热力学分支，研究绝对温度、理想气体的熵和等熵压缩。\n"
+"\n"
+"本游戏假定你已完成 Natural Number Game。随着物理问题的需要，你将学到更多 Lean 工具。"
+
+#: Game.lean:7
+#: Game.lean:19
+msgid "Exploring Physlib"
+msgstr "探索 Physlib"
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:30
+msgid "Expose Time.deriv, apply the bridge theorem, then supply the real affine derivative at t.val."
+msgstr "显出 Time.deriv，应用联系两种导数表示的定理，然后给出实仿射函数在 t.val 处的导数。"
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:29
+msgid "Expose the kinetic-energy formula, insert the mass and velocity, then calculate."
+msgstr "展开动能公式，代入质量和速度，再计算。"
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:29
+msgid "Expose the momentum formula, then replace mass and velocity with their measured values."
+msgstr "展开动量公式，再代入质量和速度的测量值。"
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:27
+msgid "Find the theorem connecting the free-particle equation of motion to zero acceleration."
+msgstr "找出由自由粒子运动方程推出加速度为零的定理。"
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:36
+msgid "First connect the original quotient to the middle expression by rewriting its displacement."
+msgstr "先重写原分式中的位移，得到中间表达式。"
+
+#: Game/Doc/UniformMotion.lean:37
+msgid "Fixed, strictly positive mass; kilograms in these lessons."
+msgstr "固定且严格为正的质量，这里以千克为单位。"
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:36
+msgid "For smooth motion, zero acceleration everywhere forces velocity to be constant. Together with the preceding level, this completes our opening study of uniform motion and acceleration. The boss will ask you to combine this result with the free-particle equation of motion."
+msgstr "对足够光滑的运动，加速度处处为零就会使速度恒定。结合上一关，我们完成了对匀速运动和加速度的初步研究。最终挑战需要你将这一结果和自由粒子的运动方程结合起来。"
+
+#. §0: $UV$
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:36
+msgid "For this model parameter, the invariant is §0. Reusing the earlier theorem keeps its equal-entropy and positivity assumptions visible."
+msgstr "对于这个模型参数，不变量是 §0。复用之前的定理，可以清楚地看到熵相等和各量为正这两类假设。"
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:43
+msgid "For uniform motion, every nonzero interval average agrees with instantaneous velocity. That agreement need not hold for a general trajectory.\n"
+"\n"
+"You evaluated a trajectory, proved a displacement law, checked instantaneous velocity and combined your earlier results. The next world can ask what happens when velocity changes: acceleration."
+msgstr "做匀速运动时，任意时长非零的区间内的平均速度都与瞬时速度相同。对一般的轨迹而言，两者未必相同。\n"
+"\n"
+"你已经求出了轨迹函数的值，证明了位移规律，验证了瞬时速度，并综合运用了先前的结果。在下一个世界中，我们会研究速度发生变化时的情形，认识加速度。"
+
+#: Game.lean:27
+msgid "Free particles"
+msgstr "自由粒子"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:20
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:23
+msgid "Free particles have positive mass."
+msgstr "自由粒子的质量为正。"
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:8
+msgid "From values to a function"
+msgstr "从函数值到函数"
+
+#: Game/Levels/MomentumEnergy.lean:12
+msgid "How do mass and velocity determine momentum and kinetic energy? Calculate both, compare the effects of reversing or doubling velocity, then prove conservation statements.\n"
+"\n"
+"Continue here after Acceleration. We use Physlib's one-dimensional free-particle model, with kilograms, metres and seconds throughout. The final level explicitly assumes the free-particle equation of motion and the smoothness needed for its conservation theorem."
+msgstr "质量和速度如何决定动量与动能？计算这两个量，比较速度反向和速度加倍的影响，再证明守恒结论。\n"
+"\n"
+"完成“加速度”后从这里继续。我们沿用 Physlib 的一维自由粒子模型，始终采用千克、米和秒。最后一关明确假设自由粒子满足运动方程，且轨迹具有证明守恒定理所需的光滑性。"
+
+#. §0: $$
+#. p=2\\cdot(-3)=-6\\ \\mathrm{kg\\,m/s}.
+#. $$
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:12
+msgid "In one dimension, momentum is signed just like velocity. Since the particle's mass is positive, momentum points in the same direction as velocity.\n"
+"\n"
+"§0\n"
+"\n"
+"This time the mass is 2 kg and the velocity is -3 m/s. The minus sign means motion in the negative coordinate direction. Calculate the signed momentum using the same Physlib definition."
+msgstr "在一维运动中，动量和速度一样带有符号。由于粒子的质量为正，动量与速度同向。\n"
+"\n"
+"§0\n"
+"\n"
+"这次质量为 2 kg，速度为 -3 m/s。负号表示沿坐标轴的负方向运动。用 Physlib 中同一个定义计算带符号的动量。"
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:26
+msgid "Insert the two absolute readings, then subtract."
+msgstr "代入两个绝对温度读数，再相减。"
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:30
+msgid "Insert the two velocities and elapsed time, then calculate."
+msgstr "代入两个速度和经过的时间，再计算。"
+
+#. §0: `Time.deriv (s.velocity q) t`
+#. §1: $$
+#. \\frac{d}{dt}(v_0+at)=a.
+#. $$
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:13
+msgid "Instantaneous acceleration is the time derivative of instantaneous velocity. In the FreeParticle API there is no separate acceleration definition: we write §0 directly.\n"
+"\n"
+"§1\n"
+"\n"
+"Use your previous result to replace the entire velocity function by its affine law. Then use the same derivative bridge and real affine certificate as in Uniform motion. This time their input is velocity, so the resulting slope a is acceleration.\n"
+"\n"
+"The hypothesis describes the velocity of an existing trajectory. This level proves a consequence of that hypothesis; constructing a quadratic position function is a later exercise."
+msgstr "瞬时加速度是瞬时速度对时间的导数。FreeParticle 的 API 没有单独定义加速度，我们直接写 §0。\n"
+"\n"
+"§1\n"
+"\n"
+"用上一题的结果将整个速度函数替换为它的仿射表达式。然后，像在“匀速运动”中一样，使用联系两种导数表示的定理和实仿射函数的求导证明。这次求导的对象是速度，因此所得斜率 a 就是加速度。\n"
+"\n"
+"假设描述了已有轨迹的速度。这一关要证明该假设的一个推论，构造二次位置函数则留待后面的练习。"
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:8
+msgid "Instantaneous velocity at rest"
+msgstr "静止时的瞬时速度"
+
+#. §0: $$
+#. x(t)=x_0\\quad\\Longrightarrow\\quad v(t)=0.
+#. $$
+#. §1: `s.velocity q t`
+#. §2: `s : FreeParticle`
+#. §3: `q`
+#. §4: `fun _ : Time => x₀`
+#. §5: `exact h`
+#. §6: `h`
+#. §7: `change`
+#. §8: `Time.deriv (fun _ : Time => x₀) t = 0`
+#: Game/Levels/UniformMotion/L05_AtRest.lean:12
+msgid "Instantaneous velocity is the rate of change of position at one instant: the derivative of the trajectory. For a graph, this is its slope at that instant. A horizontal position graph has slope zero.\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib writes instantaneous velocity as §1. Here §2 supplies the particle model, while §3 supplies the trajectory. Its mass does not enter this kinematic calculation. A trajectory alone does not assert an equation of motion.\n"
+"\n"
+"The expression §4 is a constant function: it returns x₀ for every time, ignoring its input.\n"
+"\n"
+"The tactic §5 finishes a goal when §6 proves it. You can also supply a library theorem and its arguments this way.\n"
+"\n"
+"Use §7 to display the goal as §8. Then use Physlib's derivative theorem for constant functions. Constant functions are differentiable, and this theorem supplies their derivative value."
+msgstr "瞬时速度是位置在某一时刻的变化率，也就是轨迹函数在这一时刻的导数。在图像上，它对应于这一时刻的切线斜率。若位置图像是一条水平线，斜率就是零。\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib 将瞬时速度写作 §1。这里 §2 给出粒子模型，§3 给出轨迹。这项运动学计算用不到粒子的质量。仅仅给出轨迹并不意味着它满足某个运动方程。\n"
+"\n"
+"表达式 §4 表示常值函数。它忽略输入，在每个时刻都返回 x₀。\n"
+"\n"
+"如果 §6 能证明目标，策略 §5 就能完成证明。也可以用这种方式给出库中的定理及其参数。\n"
+"\n"
+"先用 §7 把目标显示为 §8，再使用 Physlib 中关于常值函数求导的定理。常值函数可微，这条定理给出了导数的值。"
+
+#. §0: `t.val`
+#: Game/Doc/UniformMotion.lean:4
+msgid "Instants; §0 is the coordinate in a chosen origin and time unit."
+msgstr "时刻。§0 是选定时间原点和单位后的时间坐标。"
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:28
+msgid "Introduce an arbitrary time, then apply your single-instant result."
+msgstr "引入任意时刻，再应用你对单个时刻证明的结论。"
+
+#. §0: `v₂ = 2 * v₁`
+#. §1: $$
+#. v_2=2v_1\\quad\\Longrightarrow\\quad p_2=2p_1.
+#. $$
+#. §2: `hdouble`
+#. §3: `ring`
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:12
+msgid "Keep the mass fixed and compare two trajectories whose velocities at an instant satisfy §0.\n"
+"\n"
+"§1\n"
+"\n"
+"Momentum is proportional to velocity. Prove that the second momentum is twice the first, for any values satisfying the hypothesis. This includes negative velocities and zero.\n"
+"\n"
+"Expand both momentum expressions, insert §2, and use §3 to rearrange the products. No numerical measurements are needed."
+msgstr "保持质量不变，比较两条轨迹。它们在某一时刻的速度满足 §0。\n"
+"\n"
+"§1\n"
+"\n"
+"动量与速度成正比。证明只要满足假设，无论具体取值如何，第二个动量都是第一个动量的两倍。这也包括速度为负或为零的情形。\n"
+"\n"
+"展开两个动量表达式，代入 §2，再用 §3 整理乘积。无需具体的测量值。"
+
+#. §0: $E_k=\\frac12 mv^2$
+#. §1: $$
+#. E_k=\\frac12 mv^2,\\qquad E_k=\\frac12\\cdot2\\cdot3^2=9\\ \\mathrm{J}.
+#. $$
+#. §2: `s.kineticEnergy q t`
+#. §3: `FreeParticle.kineticEnergy`
+#. §4: `v^2`
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:12
+msgid "Kinetic energy is the energy associated with motion. For this classical particle, §0. The square makes velocity enter differently from the momentum formula.\n"
+"\n"
+"§1\n"
+"\n"
+"Physlib calls this quantity §2. With mass in kilograms and velocity in metres per second, energy is in joules, written J.\n"
+"\n"
+"Return to mass 2 kg and velocity 3 m/s. Rewrite with §3, insert the measurements, and check the arithmetic. In Lean, §4 means v squared."
+msgstr "动能是与运动相关的能量。对于这个经典粒子，有 §0。由于速度要取平方，它对动能的影响与对动量的影响不同。\n"
+"\n"
+"§1\n"
+"\n"
+"Physlib 将这个量称为 §2。若质量用千克、速度用米每秒表示，则能量的单位为焦耳，记作 J。\n"
+"\n"
+"回到质量为 2 kg、速度为 3 m/s 的情形。用 §3 重写，代入测量值并核对计算。在 Lean 中，§4 表示 v 的平方。"
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:8
+msgid "Mass times velocity"
+msgstr "质量乘以速度"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:20
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:23
+msgid "Mass two at velocity minus three gives momentum minus six."
+msgstr "质量为 2、速度为 −3 时，动量为 −6。"
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:22
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:25
+msgid "Mass two at velocity three gives kinetic energy nine."
+msgstr "质量为 2、速度为 3 时，动能为 9。"
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:22
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:25
+msgid "Mass two at velocity three gives momentum six."
+msgstr "质量为 2、速度为 3 时，动量为 6。"
+
+#. §0: $x(t)=x_0+vt$
+#: Game/Levels/UniformMotion.lean:13
+msgid "Meet Physlib's free-particle model, then describe its motion along a straight line. The model stores a positive mass; its trajectory and equation of motion are supplied separately.\n"
+"\n"
+"For uniform motion, equal time intervals give equal displacements. In a chosen coordinate system the position law is §0. We use metres and seconds throughout. The final boss connects interval averages to instantaneous velocity.\n"
+"\n"
+"Start here after the Natural Number Game. We introduce the Lean tools you need, and supply the calculus fact for a straight line. Acceleration will later connect these motions to the zero-force equation of motion."
+msgstr "先认识 Physlib 的自由粒子模型，再描述粒子沿直线的运动。模型中存有一个正的质量值，轨迹和运动方程则分别给出。\n"
+"\n"
+"在匀速运动中，相等的时间间隔对应相等的位移。在选定的坐标系下，位置随时间变化的规律是 §0。全程使用米和秒作为单位。最终挑战将区间内的平均速度与瞬时速度联系起来。\n"
+"\n"
+"完成 Natural Number Game 后，请从这里开始。我们会介绍所需的 Lean 工具，并提供关于直线的微积分结论。稍后，在“加速度”世界里，我们将把这些运动与合力为零时的运动方程联系起来。"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:8
+msgid "Meet the free particle"
+msgstr "认识自由粒子"
+
+#: Game.lean:27
+msgid "Momentum and energy"
+msgstr "动量与能量"
+
+#: Game/Levels/MomentumEnergy.lean:11
+msgid "Momentum and kinetic energy"
+msgstr "动量与动能"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:8
+msgid "Momentum has a direction"
+msgstr "动量有方向"
+
+#: Game.lean:27
+msgid "Motion algebra"
+msgstr "运动学中的代数"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:29
+msgid "Name a function equality for the constant velocity, rewrite it, then differentiate the constant."
+msgstr "为速度函数等于常函数的等式命名，用它重写，再对常数求导。"
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:30
+msgid "Name the preceding conserved-product result at c = 1, then simplify the powers in that fact."
+msgstr "为 c = 1 时的乘积守恒结果命名，再化简其中的幂。"
+
+#: Game/Doc/Thermodynamics.lean:24
+msgid "Natural logarithm; physical inputs here are positive, dimensionless ratios."
+msgstr "自然对数。这里的物理量之比为正且无量纲，用作对数的真数。"
+
+#: Game/Doc/Thermodynamics.lean:4
+msgid "Nonnegative absolute temperature in chosen units; Celsius readings require an offset."
+msgstr "用选定单位表示的非负绝对温度。摄氏温度读数需要加上零点偏移量。"
+
+#: Game/Doc/Thermodynamics.lean:7
+msgid "Nonnegative absolute-temperature coordinate."
+msgstr "绝对温度的非负数值。"
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:40
+msgid "Now cancel the nonzero elapsed time in the middle expression."
+msgstr "现在约去中间表达式中非零的时间差。"
+
+#. §0: $U$
+#. §1: $V$
+#. §2: $N$
+#. §3: $N$
+#. §4: `entropy c R s₀ U₀ V₀ N₀ U V N`
+#. §5: $$
+#. \\begin{aligned}
+#. S(U,V,N)={}&Ns_0+NR\\Bigl[c\\ln(U/U_0)\\\\ %
+#. &\\qquad+\\ln(V/V_0)\\\\ %
+#. &\\qquad-(c+1)\\ln(N/N_0)\\Bigr].
+#. \\end{aligned}
+#. $$
+#. §6: `Real.log`
+#. §7: `Real.log_one`
+#. §8: $\\ln 1=0$
+#. §9: $U=V=N=1$
+#. §10: `norm_num [entropy, Real.log_one]`
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:10
+msgid "Now describe an ideal-gas state. The variables are macroscopic: §0 is internal energy, §1 is volume, and §2 is the amount of gas. Physical states and reference scales are positive. We will compare states at fixed §3, with equal entropy when a process is isentropic.\n"
+"\n"
+"Physlib represents this model through an entropy function, not an IdealGas structure. Its function is §4. R is the matching gas constant; c is a dimensionless model parameter. The reference constants U₀, V₀, N₀ and s₀ fix the entropy convention.\n"
+"\n"
+"§5\n"
+"\n"
+"This is the entropy formula represented by Physlib. You need not develop logarithms: §6 is the natural logarithm, and §7 says §8.\n"
+"\n"
+"Choose consistent units so the positive reference values U₀, V₀ and N₀ are all 1. At the reference state §9, every ratio is 1. Prove that the entropy is s₀. §10 opens the supplied formula and calculates."
+msgstr "现在用宏观变量描述理想气体的状态。§0 是内能，§1 是体积，§2 是气体的物质的量。物理状态的这些量和参考尺度都取正值。我们将在 §3 固定时比较两个状态。如果过程是等熵的，两者的熵就相等。\n"
+"\n"
+"Physlib 通过熵函数 §4 表示这个模型，没有使用 IdealGas 结构。R 是相应的气体常数，c 是无量纲的模型参数。参考常数 U₀、V₀、N₀ 和 s₀ 确定了熵的取值约定。\n"
+"\n"
+"§5\n"
+"\n"
+"这就是 Physlib 中的熵公式。你不必自行建立对数理论。§6 是自然对数，§7 表明 §8。\n"
+"\n"
+"选取相互一致的单位，使正的参考值 U₀、V₀ 和 N₀ 都等于 1。在参考状态 §9 下，每个比值都等于 1。证明熵为 s₀。用 §10 展开给定公式并完成计算。"
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:32
+msgid "Open the definition of velocity with change, then find the constant-function derivative theorem."
+msgstr "用 change 展开速度定义，再找到常函数求导定理。"
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:31
+msgid "Open the entropy formula: all three logarithms are log(1)."
+msgstr "展开熵的公式。三个对数都是 log(1)。"
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:22
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:25
+msgid "Opposite velocities give equal kinetic energies."
+msgstr "速度互为相反数时，动能相等。"
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:35
+msgid "Opposite velocities have the same square and therefore the same kinetic energy. Momentum distinguishes these directions; kinetic energy does not."
+msgstr "互为相反数的速度平方相同，因此动能相同。动量能区分这两个方向，动能则不能。"
+
+#. §0: $$
+#. U_a^c V_a=U_b^c V_b.
+#. $$
+#. §1: `Real.rpow`
+#. §2: `Ua ^ c`
+#. §3: `adiabatic_relation_Ua_mul_Va_eq_Ub_mul_Vb`
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:10
+msgid "Physlib also expresses the same equal-entropy relation without logarithms: Ua^c * Va = Ub^c * Vb.\n"
+"\n"
+"§0\n"
+"\n"
+"Here c is a real number. Lean writes the real power using §1; the notation §2 chooses it because c has type ℝ. Positive energies make these real powers suitable for the thermodynamic model.\n"
+"\n"
+"Use §3 with the same hypotheses as before. Its name is long, but the proof has the same structure: positive state data plus equal entropy imply a relation between the two states."
+msgstr "Physlib 也给出了不含对数的等熵关系式 Ua^c * Va = Ub^c * Vb。\n"
+"\n"
+"§0\n"
+"\n"
+"这里 c 是实数。Lean 用 §1 表示实数幂。由于 c 的类型为 ℝ，记号 §2 会选用这种运算。能量为正，因此这些实数幂适用于这个热力学模型。\n"
+"\n"
+"在与之前相同的假设下使用 §3。虽然定理名称很长，但证明结构没有变。由状态量为正和熵相等，可以推出两个状态之间的关系。"
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:38
+msgid "Physlib's instantaneous velocity agrees with the coefficient v. The supplied calculus fact certifies the derivative of a real straight line; the bridge connects that fact to the library's Time and velocity APIs."
+msgstr "Physlib 定义的瞬时速度与系数 v 一致。给出的微积分结论确定了图像为直线的实函数的导数。衔接定理将这一结论与库中的 Time 和速度接口联系起来。"
+
+#: Game/Levels/UniformMotion/L02_Position.lean:8
+msgid "Position is a function"
+msgstr "用函数表示位置"
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:31
+msgid "Positive mass lets Physlib deduce zero acceleration from the zero-force equation of motion. The equation is an assumption about the trajectory, while positive mass is stored in the particle."
+msgstr "有了质量为正的条件，Physlib 就能从合力为零的运动方程推出加速度为零。运动方程是对轨迹的假设，质量为正的证明则保存在粒子中。"
+
+#: Game/Doc/UniformMotion.lean:13
+msgid "Positive mass; trajectories and equations of motion are supplied separately."
+msgstr "质量为正。轨迹和运动方程另行给出。"
+
+#: Game/Doc/Tactics.lean:15
+msgid "Proves equality by definitions; a preceding rewrite may already close the goal."
+msgstr "按定义证明等式。前一步重写可能已经完成了目标。"
+
+#: Game/Doc/Tactics.lean:9
+msgid "Proves numerical equalities and inequalities after measurements are substituted."
+msgstr "代入测量值后，证明数值等式和不等式。"
+
+#: Game/Doc/Tactics.lean:18
+msgid "Proves polynomial identities; it does not cancel variable denominators."
+msgstr "证明多项式恒等式。不能约去含变量的分母。"
+
+#. §0: `U ^ c`
+#: Game/Doc/Thermodynamics.lean:30
+msgid "Real powers §0, used here with positive U."
+msgstr "实指数幂 §0，这里 U 为正。"
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:30
+msgid "Replace both momenta by mass times velocity, then use the doubling hypothesis."
+msgstr "将两个动量都换成质量与速度的乘积，再使用速度加倍的假设。"
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:29
+msgid "Replace both position values using hpos. The remaining goal is a polynomial identity."
+msgstr "用 hpos 替换两个位置值。剩下的目标是多项式恒等式。"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:22
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:25
+msgid "Rest is uniform motion with velocity zero."
+msgstr "静止是速度为零的匀速运动。"
+
+#. §0: $$
+#. v(t)=v\\quad\\Longrightarrow\\quad a(t)=0.
+#. $$
+#. §1: `have`
+#. §2: `funext`
+#. §3: `fun _ : Time => v`
+#. §4: `PhysicsGame.linear_velocity_at`
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:13
+msgid "Return to the position law x₀ + v * t.val. You already proved that its velocity is v at every instant. Show that its acceleration is zero.\n"
+"\n"
+"§0\n"
+"\n"
+"First use §1 and §2 to name an equality hv between the entire velocity function and the constant function §3. Prove its pointwise goal using §4 from Uniform motion.\n"
+"\n"
+"Rewrite with hv, then apply Physlib's constant derivative theorem. A nonzero constant velocity still gives zero acceleration: the particle need not be at rest."
+msgstr "回到位置公式 x₀ + v * t.val。你已经证明每一时刻的速度都是 v。现在证明加速度为零。\n"
+"\n"
+"§0\n"
+"\n"
+"先用 §1 和 §2 引入等式 hv，表明整个速度函数等于常函数 §3。用“匀速运动”中的 §4 证明逐点相等的目标。\n"
+"\n"
+"用 hv 重写，再应用 Physlib 中的常函数求导定理。即便恒定速度非零，加速度仍为零，所以粒子不必静止。"
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:8
+msgid "Reverse direction, keep the energy"
+msgstr "方向反转，能量不变"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:30
+msgid "Rewrite the velocity function using the previous exercise, then apply the derivative bridge."
+msgstr "用上一题的结果重写速度函数，再应用联系两种导数表示的定理。"
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:30
+msgid "Rewrite the velocity law, use ring for the numerator, and cancel the nonzero elapsed time."
+msgstr "用速度公式重写，借助 ring 整理分子，再约去非零的时间差。"
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:23
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:26
+msgid "Smooth free-particle dynamics conserves kinetic energy."
+msgstr "自由粒子沿光滑轨迹运动时，动能守恒。"
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:20
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:23
+msgid "Smooth free-particle dynamics gives constant velocity."
+msgstr "对轨迹光滑的自由粒子，运动方程可推出速度恒定。"
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:24
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:27
+msgid "Smooth zero-acceleration motion has constant velocity."
+msgstr "足够光滑的运动若加速度为零，则速度恒定。"
+
+#: Game/Doc/Tactics.lean:39
+msgid "Solves linear real/rational arithmetic from existing hypotheses; it does not supply physical laws."
+msgstr "根据已有假设解决实数或有理数上的线性算术问题。物理定律需要另行给出。"
+
+#. §0: $c=1$
+#. §1: $U_aV_a=U_bV_b$
+#. §2: $$
+#. c=1\\quad\\Longrightarrow\\quad U_aV_a=U_bV_b.
+#. $$
+#. §3: `have h := ...`
+#. §4: `PhysicsGame.isentropic_energy_volume`
+#. §5: `norm_num at h`
+#. §6: `exact h`
+#. §7: $c=1$
+#. §8: `linarith`
+#. §9: `h : 2 * x = 10`
+#. §10: `x = 5`
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:11
+msgid "Specialise the previous result to the model parameter §0. The real first power simplifies, leaving §1.\n"
+"\n"
+"§2\n"
+"\n"
+"The tactic §3 names an intermediate result. Obtain h from your earned §4, passing 1 for c and then the remaining parameters and hypotheses. §5 simplifies its real first powers; §6 finishes.\n"
+"\n"
+"This §7 case is a deliberately simple parameter choice, not a universal value for every gas. For the numerical challenge next, §8 combines real arithmetic equalities and inequalities. For example, from a hypothesis §9 it can prove §10. It solves the arithmetic after the physical invariant has been supplied."
+msgstr "将上一个结果用于模型参数 §0 的情况。化简指数为一的实数幂后，得到 §1。\n"
+"\n"
+"§2\n"
+"\n"
+"策略 §3 用来给中间结果命名。用已证明的 §4 得到 h。先将 1 作为 c 的值传入，再传入其余参数和假设。用 §5 化简其中指数为一的实数幂，用 §6 完成证明。\n"
+"\n"
+"选择 §7 是为了简化问题，并非所有气体都使用这个参数值。在接下来的数值挑战中，§8 可以组合实数等式和不等式。例如，它能根据假设 §9 证明 §10。给出物理不变量后，它就能解决余下的算术问题。"
+
+#. §0: `change Time.deriv (fun u : Time => x₀ + v * u.val) t = v`
+#. §1: `apply Time.deriv_eq_of_hasDerivAt`
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:31
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:30
+msgid "Start with §0, then §1."
+msgstr "先写 §0，再用 §1。"
+
+#. §0: `apply PhysicsGame.zero_acceleration_constant_velocity s q`
+#. §1: `·`
+#. §2: `exact PhysicsGame.free_particle_zero_acceleration s q hLaw`
+#. §3: `exact hcont`
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:28
+msgid "Start with §0. In the first §1 goal use §2; in the second use §3."
+msgstr "先用 §0。在 §1 标记的第一个目标中使用 §2，第二个目标中使用 §3。"
+
+#. §0: `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`
+#. §1: `·`
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:33
+msgid "Start with §0. Use a §1 bullet for each remaining goal."
+msgstr "先用 §0。为每个剩余目标分别加上 §1 标记。"
+
+#. §0: $$
+#. v(t)=v_0+at\\quad\\Longrightarrow\\quad \\bar a=a.
+#. $$
+#. §1: `have h : P := by`
+#. §2: `ring`
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:12
+msgid "Suppose the instantaneous velocity of a trajectory is v₀ + a * t.val at every instant. The coefficient a is the slope of its velocity graph.\n"
+"\n"
+"§0\n"
+"\n"
+"Prove that every interval with nonzero elapsed time has average acceleration a. First rewrite both velocities using hvel. Then establish the numerator identity with a local fact.\n"
+"\n"
+"The tactic §1 opens a proof of P, then makes the result available as h in the original goal. Indent its proof. Here §2 proves the change-in-velocity identity; the cancellation theorem finishes the quotient."
+msgstr "假设轨迹上每一时刻的瞬时速度都为 v₀ + a * t.val。系数 a 是速度图像的斜率。\n"
+"\n"
+"§0\n"
+"\n"
+"证明在任意时长非零的区间内，平均加速度都是 a。先用 hvel 重写两个速度，再用一个局部结论证明关于分子的恒等式。\n"
+"\n"
+"策略 §1 开始对 P 的证明，证明完成后，就可以在原目标中用 h 引用结果。证明部分要缩进。这里用 §2 证明速度变化量的恒等式，再用约分定理处理商。"
+
+#: Game/Levels/Thermodynamics.lean:11
+msgid "Temperature and an Ideal Gas"
+msgstr "温度与理想气体"
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:35
+msgid "The average acceleration is −2 m/s². Endpoint measurements alone do not say that acceleration was constant throughout the interval."
+msgstr "平均加速度为 −2 m/s²。仅凭两端的测量值，无法断定整个区间内的加速度恒定。"
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:7
+msgid "The case c = 1"
+msgstr "c = 1 的情形"
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:29
+msgid "The conserved-product theorem takes the same arguments as the logarithmic theorem."
+msgstr "乘积守恒定理与对数关系定理使用相同的参数。"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:25
+msgid "The constructor and value theorem fit together directly."
+msgstr "数值定理可直接用于这个构造器。"
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:37
+msgid "The equation of motion and smoothness imply zero acceleration, then constant velocity, then conserved kinetic energy. You have connected a physical law to a conservation result, using Physlib's existing definitions and theorem. This completes the current mechanics branch."
+msgstr "由运动方程和光滑性，依次推出加速度为零、速度恒定和动能守恒。你利用 Physlib 已有的定义和定理，从一条物理定律推导出了守恒结论。目前的力学分支到此结束。"
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:34
+msgid "The first goal says the explicit function obeys its own formula at every instant."
+msgstr "第一个目标说明，显式给出的函数在每一时刻都满足它自身的公式。"
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:20
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:23
+msgid "The free-particle equation implies zero acceleration."
+msgstr "自由粒子的运动方程蕴含加速度为零。"
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:8
+msgid "The free-particle equation of motion"
+msgstr "自由粒子的运动方程"
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:20
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:23
+msgid "The given initial and final absolute temperatures differ by fifty."
+msgstr "给定的初、末绝对温度相差 50。"
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:21
+#: Game/Levels/Thermodynamics/L08_Compression.lean:24
+msgid "The given isentropic compression halves the volume."
+msgstr "给定的等熵压缩使体积减半。"
+
+#. §0: `x₀ + v * t.val`
+#. §1: $$
+#. x(t)=x_0+vt\\quad\\Longrightarrow\\quad \\frac{dx}{dt}=v.
+#. $$
+#. §2: `PhysicsGame.Calculus.affine_hasDerivAt x₀ v τ`
+#. §3: `fun σ : ℝ => x₀ + v * σ`
+#. §4: `HasDerivAt f v τ`
+#. §5: `Time.deriv`
+#. §6: `change`
+#. §7: `Time.deriv_eq_of_hasDerivAt`
+#. §8: `apply`
+#. §9: `t.val`
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:12
+msgid "The graph of §0 is a straight line. Its slope is v, so we expect the instantaneous velocity to be v at any chosen instant.\n"
+"\n"
+"§1\n"
+"\n"
+"We supply one mathematical calculus fact: §2 proves that the real function §3 has derivative v at coordinate τ. The proposition §4 is a certificate that this derivative exists and equals v. You do not need to develop calculus from limits here.\n"
+"\n"
+"First expose §5 using §6, as in the previous level. Physlib's bridge §7 turns a real-coordinate derivative certificate into a time derivative.\n"
+"\n"
+"The tactic §8 works backwards: match the bridge's conclusion to the goal, then prove its remaining assumption. Finish by supplying the affine derivative certificate at §9."
+msgstr "§0 的图像是一条直线。它的斜率是 v，因此我们预计，无论选取哪个时刻，瞬时速度都应为 v。\n"
+"\n"
+"§1\n"
+"\n"
+"这里提供一个微积分结论。§2 证明实函数 §3 在坐标 τ 处的导数为 v。命题 §4 表明这个导数存在且等于 v。这里不需要从极限开始建立微积分理论。\n"
+"\n"
+"先跟上一关一样，用 §6 让目标中的 §5 显示出来。借助 Physlib 中的衔接定理 §7，可以从关于实数坐标的导数证明得到关于时间的导数。\n"
+"\n"
+"策略 §8 从目标反推前提。先将衔接定理的结论与目标匹配，再证明余下的前提。最后，给出仿射函数在 §9 处的导数证明。"
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:34
+msgid "The kinetic energy is 9 J. This quantity is different from the momentum, which was 6 kg m/s for the same mass and velocity."
+msgstr "动能为 9 J。动量是另一个物理量，在相同质量和速度下为 6 kg m/s。"
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:22
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:25
+msgid "The measured average acceleration is minus two."
+msgstr "测得的平均加速度为 −2。"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:32
+msgid "The momentum is -6 kg m/s. Its magnitude is 6, and its sign records the direction of motion. A negative momentum does not mean a negative mass."
+msgstr "动量为 -6 kg m/s，大小为 6，符号表示运动方向。动量为负并不意味着质量为负。"
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:34
+msgid "The momentum is 6 kg m/s in the positive direction. Mass and velocity both enter the momentum formula."
+msgstr "动量为 6 kg m/s，沿正方向。动量公式中既有质量，也有速度。"
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:26
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:29
+msgid "The normalised reference state has entropy s₀."
+msgstr "归一化参考状态的熵为 s₀。"
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:8
+msgid "The origin cancels"
+msgstr "初始位置相消"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:25
+msgid "The particle stores both a mass and a proof that it is positive."
+msgstr "粒子中既存有质量，也存有质量为正的证明。"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:29
+msgid "The positive-mass condition is built into the model, so every Physlib free particle supplies this proof. Next we describe a possible motion by giving its position as a function of time."
+msgstr "质量为正是模型内置的条件，因此 Physlib 中的每个自由粒子都能提供这个证明。接下来，我们把位置写成时间的函数，描述一种可能的运动。"
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:33
+msgid "The product U^c * V is the same at the two isentropic states. This is the actual invariant proved by the pinned Physlib model; it is not yet a statement about pressure or a complete heat-engine cycle."
+msgstr "在熵相等的两个状态下，乘积 U^c * V 的值相同。这就是本课程所用版本的 Physlib 模型证明的不变量。我们还没有得到关于压强或完整热机循环的结论。"
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:35
+msgid "The reference value s₀ sets the entropy convention for this normalised amount of gas. The ratios inside the logarithms compare like quantities, so they are dimensionless."
+msgstr "参考值 s₀ 确定了这一归一化气体物质的量下的熵值约定。对数中的比值由同类物理量相除得到，因此没有量纲。"
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:39
+msgid "The remaining assumption is already one of your hypotheses."
+msgstr "剩下的前提已在你的假设中。"
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:34
+msgid "The remaining goal is a HasDerivAt certificate about a real affine function."
+msgstr "剩下的目标是为实仿射函数证明 HasDerivAt。"
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:8
+msgid "The same average on every interval"
+msgstr "各时间区间的平均速度相同"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:20
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:23
+msgid "The temperature constructor preserves its value."
+msgstr "温度构造器保持数值不变。"
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:31
+msgid "The temperature rise is 50 K. This calculation describes a change of state without asserting how much energy was transferred."
+msgstr "温度上升了 50 K。这个计算描述了状态变化，但没有说明传递了多少能量。"
+
+#: Game/Levels/UniformMotion/L02_Position.lean:24
+#: Game/Levels/UniformMotion/L02_Position.lean:27
+msgid "The trajectory reaches position fourteen at time four."
+msgstr "时刻为 4 时，轨迹的位置坐标为 14。"
+
+#. §0: `rfl`
+#. §1: `rfl`
+#: Game/Levels/UniformMotion/L02_Position.lean:35
+msgid "The trajectory tells us where the object is, rather than only how far it travelled. The coefficient 3 suggests a constant rate of motion; later in this world we will verify it with Physlib's velocity definition.\n"
+"\n"
+"The familiar §0 tactic is also available in this world. A rewrite or calculation may finish a goal without a final §1."
+msgstr "轨迹告诉我们物体在哪里，而不只是它走了多远。系数 3 提示我们，物体可能在做匀速运动。本世界稍后会用 Physlib 对速度的定义验证这一点。\n"
+"\n"
+"在这个世界里也能使用熟悉的 §0 策略。有时重写或计算就能完成证明，无需在最后加上 §1。"
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:38
+msgid "The velocity intercept cancels. Average acceleration depends on the slope a, not the chosen initial velocity or time origin."
+msgstr "速度图像的截距相消。平均加速度取决于斜率 a，与所选的初速度和时间原点无关。"
+
+#. §0: $UV$
+#: Game/Levels/Thermodynamics/L08_Compression.lean:34
+msgid "The volume falls from 8 to 4 as internal energy doubles from 2 to 4, while §0 stays 16. You have now explored absolute temperature, entropy changes and a genuine thermodynamic invariant using Physlib."
+msgstr "体积从 8 降到 4，内能从 2 加倍到 4，而 §0 保持为 16。你已经借助 Physlib 研究了绝对温度、熵变和一个热力学不变量。"
+
+#: Game.lean:27
+msgid "Thermodynamics"
+msgstr "热力学"
+
+#. §0: `Temperature`
+#. §1: $$
+#. T=300\\ \\mathrm{K}.
+#. $$
+#. §2: `ℝ≥0`
+#. §3: `Temperature.ofNNReal`
+#. §4: `.val`
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:10
+msgid "Thermodynamics studies thermal states, energy and processes. Start with Physlib's §0, which wraps a nonnegative real number in a chosen absolute temperature scale.\n"
+"\n"
+"§1\n"
+"\n"
+"The notation §2 means nonnegative real numbers. §3 constructs a temperature from one; §4 reads its nonnegative value. Choose kelvin consistently here and check the value of 300 K using the library theorem.\n"
+"\n"
+"Zero represents absolute zero. This representation does not imply that any physical cooling process can reach it. Celsius readings need an offset before becoming absolute temperatures; −10 °C is not a negative absolute temperature."
+msgstr "热力学研究热状态、能量和过程。先认识 Physlib 中的 §0 类型，它封装了选定绝对温标下的一个非负实数。\n"
+"\n"
+"§1\n"
+"\n"
+"记号 §2 表示非负实数。§3 用一个非负实数构造温度，§4 则读取温度的非负数值。这里统一使用开尔文，并用库中的定理核对 300 K 的数值。\n"
+"\n"
+"零表示绝对零度。这样的表示方式并不意味着某种物理冷却过程能达到绝对零度。摄氏温度读数要加上一个偏移量才能换算成绝对温度。−10 °C 并不表示绝对温度为负。"
+
+#. §0: $U$
+#. §1: $V$
+#. §2: $N$
+#. §3: $S(U,V,N)$
+#: Game/Levels/Thermodynamics.lean:12
+msgid "This branch introduces a different physical model: an ideal gas. It approximates a gas by neglecting the particles' own volume and their interactions apart from collisions. We study a macroscopic state, rather than tracking individual particle trajectories.\n"
+"\n"
+"Begin with absolute temperature, then describe a gas state using internal energy §0, volume §1 and amount of gas §2. The pinned Physlib module represents the ideal-gas model by an entropy function §3 and theorems about it; it does not package it in an IdealGas structure. The microscopic picture motivates the model but is not formalised by these exercises.\n"
+"\n"
+"The temperature type and entropy state coordinates are separate APIs. We use consistent units and positive physical state values. After exploring entropy, the boss asks you to determine the final volume of an isentropic compression, meaning a process with equal initial and final entropy. This branch follows Uniform Motion of a Free Particle; its proofs do not use calculus."
+msgstr "这一分支介绍理想气体模型。它忽略粒子自身的体积以及碰撞以外的粒子间相互作用，以此近似描述气体。我们研究宏观状态，无需追踪每个粒子的运动轨迹。\n"
+"\n"
+"先学习绝对温度，再用内能 §0、体积 §1 和物质的量 §2 描述气体状态。这里使用的 Physlib 模块版本通过熵函数 §3 及相关定理表示理想气体模型，没有将它封装成 IdealGas 结构。微观图像为模型提供了直观依据，本组练习并未将其形式化。\n"
+"\n"
+"温度类型和熵函数的状态坐标使用不同的接口。我们采用相互一致的单位，并让各物理状态量取正值。学习熵之后，你需要在最终挑战中求出一次等熵压缩后的体积。该过程中，初态和末态的熵相等。这一分支接续“自由粒子的匀速运动”，证明不涉及微积分。"
+
+#. §0: `t₂.val - t₁.val`
+#: Game/Doc/UniformMotion.lean:7
+msgid "Time coordinate; §0 is signed elapsed time."
+msgstr "时间坐标。§0 是带符号的时间差。"
+
+#: Game/Doc/UniformMotion.lean:19
+msgid "Time derivative. Lean defines it everywhere; physical use requires differentiability."
+msgstr "时间导数。Lean 在每一点都给出定义，物理应用则要求函数可微。"
+
+#. §0: $$
+#. v(t)=v_0+at.
+#. $$
+#. §1: `funext u`
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:12
+msgid "To differentiate a velocity law, it helps to write equality of entire functions. The hypothesis gives equality at every instant; the goal equates the velocity function with the affine function itself.\n"
+"\n"
+"§0\n"
+"\n"
+"The tactic §1 proves two functions equal by choosing an arbitrary input u and asking you to prove their outputs equal. The remaining goal is exactly hvel at that instant.\n"
+"\n"
+"This step lets later rewrites replace a whole function inside Time.deriv."
+msgstr "对速度公式求导时，先写出两个函数整体相等会很有帮助。假设给出的是每一时刻的值相等，目标则是速度函数与仿射函数本身相等。\n"
+"\n"
+"§0\n"
+"\n"
+"为证明两个函数相等，策略 §1 引入任意输入 u，并要求你证明相应的输出相等。剩下的目标恰好就是 hvel 在该时刻的结论。\n"
+"\n"
+"这样，在之后的重写中就能替换 Time.deriv 内部的整个函数。"
+
+#: Game.lean:27
+msgid "Trajectories"
+msgstr "轨迹"
+
+#. §0: `rw [hpos, htime]`
+#. §1: `norm_num`
+#: Game/Levels/UniformMotion/L02_Position.lean:31
+msgid "Try §0, then §1."
+msgstr "试试先用 §0，再用 §1。"
+
+#: Game/Levels/UniformMotion.lean:12
+msgid "Uniform Motion of a Free Particle"
+msgstr "自由粒子的匀速运动"
+
+#: Game.lean:27
+msgid "Uniform motion"
+msgstr "匀速运动"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:9
+msgid "Uniform motion has zero acceleration"
+msgstr "匀速运动的加速度为零"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:23
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:26
+msgid "Uniform motion has zero acceleration."
+msgstr "匀速运动的加速度为零。"
+
+#. §0: $$
+#. v(t)=v\\quad\\text{for every }t.
+#. $$
+#. §1: `∀ t : Time`
+#. §2: `intro t`
+#. §3: `PhysicsGame.linear_velocity_at`
+#: Game/Levels/UniformMotion/L07_Uniform.lean:12
+msgid "Uniform motion means that velocity is constant throughout the motion, not merely that one interval has a particular average.\n"
+"\n"
+"§0\n"
+"\n"
+"The goal now begins §1: the statement must hold at every instant. Use §2 to choose an arbitrary instant and leave the velocity equality as your goal. Then reuse your previous theorem §3 at that instant.\n"
+"\n"
+"Because t is arbitrary, this proves the statement for every instant; checking just a few numerical times would not suffice."
+msgstr "匀速运动意味着整个运动过程中速度恒定。只知道某一个区间内的平均速度取某个值还不够。\n"
+"\n"
+"§0\n"
+"\n"
+"现在目标以 §1 开头，表示命题必须在每个时刻都成立。用 §2 引入任意时刻，剩下的目标就是关于速度的等式。然后把先前证明的定理 §3 应用于这个时刻。\n"
+"\n"
+"由于 t 是任意选取的，这就证明了命题对所有时刻都成立。只代入几个具体的时间数值来检验是不够的。"
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:29
+msgid "Use function extensionality, then specialise the velocity hypothesis."
+msgstr "使用函数外延性，再将速度假设特化到所选时刻。"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:27
+msgid "Use p = m v again, keeping the minus sign in the velocity measurement."
+msgstr "再次使用 p = m v，保留速度测量值的负号。"
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:29
+msgid "Use the c = 1 invariant to obtain a linear equation for Vb, then solve it."
+msgstr "用 c = 1 时的不变量得到关于 Vb 的一次方程，再求解。"
+
+#: Game/Levels/UniformMotion/L02_Position.lean:30
+msgid "Use the motion law at the instant in the goal, then insert the time coordinate."
+msgstr "对目标中的时刻应用运动规律，再代入时间坐标。"
+
+#. §0: `v₂ = 2 * v₁`
+#. §1: $$
+#. v_2=2v_1\\quad\\Longrightarrow\\quad E_{k,2}=4E_{k,1}.
+#. $$
+#. §2: $E_k=\\frac12 mv^2$
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:12
+msgid "Use the same comparison, §0, but now consider kinetic energy.\n"
+"\n"
+"§1\n"
+"\n"
+"Velocity is squared in §2. Consequently the factor two is also squared, giving four times the energy at the same mass.\n"
+"\n"
+"Expand both energy expressions, substitute the velocity relation and prove the algebraic identity. As before, this compares possible states rather than describing the process of accelerating between them."
+msgstr "仍然按 §0 比较两个速度，这次考察动能。\n"
+"\n"
+"§1\n"
+"\n"
+"在 §2 中，速度要取平方。因此因子二也要取平方，质量相同时动能就变为四倍。\n"
+"\n"
+"展开两个动能表达式，代入速度关系并证明代数恒等式。和之前一样，这里比较可能的状态，并不描述从一个状态加速到另一个状态的过程。"
+
+#. §0: `rw [hv₂, hv₁, hΔ]`
+#. §1: `norm_num`
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:31
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:27
+msgid "Use §0 followed by §1."
+msgstr "先使用 §0，再使用 §1。"
+
+#. §0: `rw [PhysicsGame.affine_velocity_function s q v₀ a hvel]`
+#. §1: `apply Time.deriv_eq_of_hasDerivAt`
+#. §2: `exact PhysicsGame.Calculus.affine_hasDerivAt v₀ a t.val`
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:31
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:31
+msgid "Use §0, then §1 and §2."
+msgstr "先用 §0，再用 §1 和 §2。"
+
+#. §0: `obtain ⟨v, hv⟩ := hvel`
+#. §1: `use s.mass * v`
+#. §2: `intro t`
+#. §3: `rw [FreeParticle.linearMomentum, hv]`
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:30
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:31
+msgid "Use §0, then §1, §2, and §3."
+msgstr "先用 §0，再用 §1、§2 和 §3。"
+
+#. §0: `rw [hpos, hpos]`
+#. §1: `ring`
+#: Game/Levels/UniformMotion/L03_Displacement.lean:30
+#: Game/Levels/UniformMotion/L07_Uniform.lean:29
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:35
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:30
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:30
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:28
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:30
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:31
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:31
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:31
+#: Game/Levels/Thermodynamics/L08_Compression.lean:30
+msgid "Use §0, then §1."
+msgstr "先用 §0，再用 §1。"
+
+#. §0: `use 0`
+#. §1: `intro t`
+#. §2: `exact PhysicsGame.stationary_velocity s x₀ t`
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:29
+msgid "Use §0, §1, then §2."
+msgstr "先用 §0、§1，再用 §2。"
+
+#. §0: `exact s.mass_pos`
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:26
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:37
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:41
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:35
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:40
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:28
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:33
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:26
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:32
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:28
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:32
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:30
+msgid "Use §0."
+msgstr "使用 §0。"
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:8
+msgid "Velocity changes"
+msgstr "速度的变化"
+
+#. §0: $p=mv$
+#. §1: $$
+#. p=mv,\\qquad p=2\\cdot3=6\\ \\mathrm{kg\\,m/s}.
+#. $$
+#. §2: `s.linearMomentum q t`
+#. §3: `s.mass`
+#. §4: `FreeParticle.linearMomentum`
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:12
+msgid "Velocity describes motion. Momentum also takes the particle's mass into account: §0. At a fixed velocity, momentum is proportional to mass.\n"
+"\n"
+"§1\n"
+"\n"
+"We continue in one dimension, using kilograms, metres and seconds. Physlib writes momentum as §2, where §3 is the particle's fixed positive mass. Its unit here is kg m/s. The definition can be evaluated on any trajectory; conservation will need extra assumptions later.\n"
+"\n"
+"A particle of mass 2 kg has velocity 3 m/s at the chosen instant. Find its momentum. Rewrite with §4, insert the two measurements, then calculate."
+msgstr "速度描述运动，动量还考虑粒子的质量，即 §0。速度固定时，动量与质量成正比。\n"
+"\n"
+"§1\n"
+"\n"
+"我们继续研究一维运动，采用千克、米和秒。Physlib 将动量写成 §2，其中 §3 是粒子固定且为正的质量。这里动量的单位是 kg m/s。对任何轨迹都能按定义求动量，之后证明动量守恒则需要额外的假设。\n"
+"\n"
+"质量为 2 kg 的粒子在选定时刻的速度为 3 m/s。求它的动量。用 §4 重写，代入两个测量值，再计算。"
+
+#. §0: $$m a(t)=0.$$
+#. §1: `s.NewtonsSecondLaw q t`
+#. §2: `FreeParticle.accel_zero s q hLaw`
+#. §3: `Time.deriv (Time.deriv q)`
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:12
+msgid "We can evaluate velocity and acceleration for a trajectory without yet asserting a physical law. Now require the motion to obey Newton's second law with zero net force:\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib writes this condition as §1. The hypothesis hLaw says it holds at every instant. Since the particle's mass is positive, Physlib can cancel it and conclude that acceleration is zero everywhere.\n"
+"\n"
+"Use §2. Its conclusion uses §3, which agrees with the displayed acceleration by the definition of velocity. The next lesson will explain the smoothness assumption needed to go from zero acceleration to constant velocity."
+msgstr "即使尚未假设任何物理定律，也能求出一条轨迹的速度和加速度。现在要求运动满足合力为零时的牛顿第二定律。\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib 将这个条件写成 §1。假设 hLaw 表明它在每一时刻都成立。由于粒子的质量为正，Physlib 可以约去质量，推出加速度处处为零。\n"
+"\n"
+"使用 §2。其结论中用到的 §3 按速度的定义与这里显示的加速度一致。下一课会说明，从加速度为零推出速度恒定需要怎样的光滑性假设。"
+
+#. §0: `FreeParticle.Trajectory`
+#. §1: `Time → ℝ`
+#. §2: `q`
+#. §3: `q t`
+#. §4: `t`
+#. §5: $$
+#. x(t)=2+3t,\\qquad x(4)=14.
+#. $$
+#. §6: `t.val`
+#. §7: `hpos : ∀ u, q u = 2 + 3 * u.val`
+#. §8: `rw [hpos, htime]`
+#. §9: `norm_num`
+#: Game/Levels/UniformMotion/L02_Position.lean:12
+msgid "Welcome! We begin with an object moving along a straight track at a steady velocity. Describe its position at every instant using Physlib's §0, an abbreviation for §1. A function §2 assigns a position coordinate §3 to an instant §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Choose a time origin, a position origin, positive directions and consistent units: seconds and metres in this example. We use §6 as the time coordinate in those choices. This coordinate API leaves units implicit, so keep the same units throughout.\n"
+"\n"
+"The hypothesis §7 says that at every instant the position is 2 plus 3 times the time coordinate. Here 2 is the initial position in metres and 3 is the velocity coefficient in metres per second.\n"
+"\n"
+"Find the position when the time coordinate is 4. §8 replaces the position with the motion law and inserts the time. Then §9 checks the arithmetic. The inventory on the right explains each tactic."
+msgstr "欢迎！先来看一个沿直轨道匀速运动的物体。用 Physlib 中的 §0 描述它在每一时刻的位置。这个类型是 §1 的简写。函数 §2 将时刻 §4 映射到位置坐标 §3。\n"
+"\n"
+"§5\n"
+"\n"
+"选定计时起点、位置原点、各坐标轴的正方向和相互协调的单位。本例使用秒和米。在这些约定下，我们用 §6 作为时间坐标。这个坐标接口没有显式标出单位，因此要始终使用同一套单位。\n"
+"\n"
+"假设 §7 表示，在每一时刻，位置都等于时间坐标的 3 倍加上 2。这里的 2 是初始位置，以米为单位，3 是速度系数，以米每秒为单位。\n"
+"\n"
+"求时间坐标为 4 时的位置。§8 用运动规律给出的表达式替换位置，再代入时间。然后用 §9 核对算术计算。工具栏中有每条策略的说明。"
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:30
+msgid "What constant quantity does the Acceleration boss supply, and what energy value would it determine?"
+msgstr "“加速度”的最终挑战给出了哪个恒定的物理量？它能确定怎样的能量值？"
+
+#. §0: `q t = x₀ + v * t.val`
+#. §1: `x₀`
+#. §2: `v`
+#. §3: $$
+#. \\Delta x=x(t_2)-x(t_1)=v(t_2-t_1).
+#. $$
+#. §4: `v`
+#. §5: `hpos`
+#. §6: `ring`
+#: Game/Levels/UniformMotion/L03_Displacement.lean:12
+msgid "Write the general straight-line motion law as §0. The real number §1 is the position at time coordinate zero; §2 may be positive, zero or negative.\n"
+"\n"
+"§3\n"
+"\n"
+"Subtract the positions at two instants. Show that the initial position cancels, leaving the coefficient §4 multiplied by the signed elapsed time.\n"
+"\n"
+"First use §5 to rewrite both positions. The new tactic §6 checks polynomial algebra over real numbers, including expanding brackets and cancelling matching terms. It is useful when the arithmetic contains variables rather than just numbers."
+msgstr "将匀速直线运动的一般规律写成 §0。实数 §1 是时间坐标为零时的位置。§2 可以为正、为零或为负。\n"
+"\n"
+"§3\n"
+"\n"
+"将两个时刻的位置相减。证明初始位置相消，剩下的就是系数 §4 与带符号的时间差的乘积。\n"
+"\n"
+"先用 §5 重写两个位置。新策略 §6 可以核对实数上的多项式运算，包括展开括号、消去相同的项等。当算式中除了数字还有变量时，这条策略格外有用。"
+
+#. §0: `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by`
+#. §1: `funext u`
+#. §2: `exact PhysicsGame.linear_velocity_at s x₀ v u`
+#. §3: `rw [hv]`
+#. §4: `exact Time.deriv_const v`
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:30
+msgid "Write §0, followed by indented §1 and §2. Finish with §3 and §4."
+msgstr "写下 §0，再缩进写 §1 和 §2。最后使用 §3 和 §4。"
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:36
+msgid "You exhibited a single momentum value that works throughout the motion. The placement of the existential before the universal matters: the conserved value cannot depend on the instant."
+msgstr "你找到了整个运动过程中通用的同一个动量值。存在量词必须在全称量词之前，因为守恒值不能依赖于时刻。"
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:33
+msgid "You have derived uniform motion from the free-particle equation of motion, keeping the positive-mass and smoothness conditions visible. Momentum and kinetic energy will use this result to establish conservation."
+msgstr "你从自由粒子的运动方程推导出了匀速运动，并明确保留了质量为正和轨迹光滑的条件。“动量与动能”将用这个结果证明守恒定律。"
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:33
+msgid "You have proved constant velocity at every instant. Uniform motion can have positive, negative or zero velocity; “constant” does not mean “positive”."
+msgstr "你已经证明了每一时刻的速度都相同。匀速运动的速度可以为正、为负或为零。“恒定”并不意味着“为正”。"
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:29
+msgid "Your interval and instantaneous results each identify a velocity. What common value connects them?"
+msgstr "区间上的结论和单个时刻的结论各给出一个速度。它们的共同值是什么？"
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:8
+msgid "Zero acceleration implies constant velocity"
+msgstr "加速度为零则速度恒定"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:8
+msgid "Zero is a constant velocity"
+msgstr "零速度也是恒定速度"
+
+#. §0: `HasDerivAt f v τ`
+#: Game/Doc/UniformMotion.lean:22
+msgid "§0 certifies that f has derivative v at τ."
+msgstr "§0 表明 f 在 τ 处的导数为 v。"
+
+#. §0: `intro t`
+#. §1: `∀ t, P t`
+#. §2: `P t`
+#: Game/Doc/Tactics.lean:24
+msgid "§0 chooses an arbitrary t when proving §1, leaving §2."
+msgstr "证明 §1 时，§0 引入任意的 t，留下目标 §2。"
+
+#. §0: `exact h`
+#. §1: `exact theoremName arguments`
+#: Game/Doc/Tactics.lean:3
+msgid "§0 closes the goal with proof h; use §1 for a theorem."
+msgstr "§0 用证明 h 完成目标。要使用定理，请写 §1。"
+
+#. §0: `apply Eq.trans (b := middle)`
+#. §1: `a = middle`
+#. §2: `middle = c`
+#. §3: `·`
+#: Game/Doc/UniformMotion.lean:43
+msgid "§0 creates goals §1 and §2. Use separate §3 bullets."
+msgstr "§0 生成目标 §1 和 §2。每个目标各用一个 §3 标记。"
+
+#. §0: `kineticEnergy_conserved s q hLaw hcont`
+#. §1: `ContDiff ℝ 2 q`
+#: Game/Doc/MomentumEnergy.lean:9
+msgid "§0 gives constant energy from the free-particle equation and §1."
+msgstr "§0 由自由粒子的运动方程和 §1 推出能量守恒。"
+
+#. §0: `velocity_const_of_zero_acc q hacc hcont`
+#. §1: `ContDiff ℝ 2 q`
+#: Game/Doc/Acceleration.lean:6
+msgid "§0 gives constant velocity from zero acceleration and §1."
+msgstr "§0 根据加速度为零和 §1 推出速度恒定。"
+
+#. §0: `accel_zero s q hLaw`
+#. §1: `∀ t, s.NewtonsSecondLaw q t`
+#: Game/Doc/Acceleration.lean:12
+msgid "§0 gives zero acceleration from §1, using positive mass."
+msgstr "§0 利用质量为正这一条件，由 §1 推出加速度为零。"
+
+#. §0: `apply theoremName`
+#. §1: `·`
+#: Game/Doc/Tactics.lean:21
+msgid "§0 leaves the theorem’s assumptions as goals. Supply arguments as needed; use §1 for separate goals."
+msgstr "§0 将定理的前提留作待证目标。按需给出参数，用 §1 分隔各个目标。"
+
+#. §0: `have h : P := by`
+#: Game/Doc/Tactics.lean:33
+msgid "§0 names an intermediate proof. Indent its proof, then return to the original indentation."
+msgstr "§0 为中间证明命名。写证明时增加缩进，写完后恢复原来的缩进。"
+
+#. §0: `obtain ⟨v, hv⟩ := h`
+#. §1: `h : ∃ v, P v`
+#: Game/Doc/Tactics.lean:30
+msgid "§0 opens §1, naming its witness v and proof hv."
+msgstr "§0 拆解 §1，将见证命名为 v，将证明命名为 hv。"
+
+#. §0: `Time.deriv_const x₀`
+#: Game/Doc/UniformMotion.lean:25
+msgid "§0 proves that a constant position has derivative zero."
+msgstr "§0 证明位置恒定时其导数为零。"
+
+#. §0: `mul_div_cancel_right₀ v hΔ`
+#. §1: `v * Δ / Δ = v`
+#. §2: `hΔ : Δ ≠ 0`
+#: Game/Doc/UniformMotion.lean:34
+msgid "§0 proves §1 for §2."
+msgstr "§0 在条件 §2 下证明 §1。"
+
+#. §0: `exact s.mass_pos`
+#. §1: `0 < s.mass`
+#: Game/Doc/UniformMotion.lean:40
+#: Game/Doc/Thermodynamics.lean:16
+msgid "§0 proves §1."
+msgstr "§0 证明 §1。"
+
+#. §0: `funext u`
+#. §1: `f = g`
+#. §2: `f u = g u`
+#: Game/Doc/Tactics.lean:36
+msgid "§0 reduces function equality §1 to §2 for arbitrary u."
+msgstr "§0 将函数相等的目标 §1 化为对任意 u 证明 §2。"
+
+#. §0: `change expression`
+#: Game/Doc/Tactics.lean:12
+msgid "§0 replaces the goal with a definitionally equal form."
+msgstr "§0 把目标换成与它定义相等的形式。"
+
+#. §0: `rw [h₁, h₂]`
+#. §1: `rw [← h]`
+#: Game/Doc/Tactics.lean:6
+msgid "§0 rewrites using equalities in order; §1 rewrites backwards."
+msgstr "§0 按顺序用各个等式重写。§1 反向重写。"
+
+#. §0: `use value`
+#: Game/Doc/Tactics.lean:27
+msgid "§0 supplies an existential witness, leaving its property to prove."
+msgstr "§0 为存在命题给出一个见证，接下来要证明它满足相应的性质。"
+
+#. §0: `Real.log 1 = 0`
+#: Game/Doc/Thermodynamics.lean:27
+msgid "§0."
+msgstr "§0。"
+
+#. §0: `entropy c R s₀ U₀ V₀ N₀ U V N`
+#: Game/Doc/Thermodynamics.lean:19
+msgid "§0: ideal-gas entropy in fixed units.\n"
+"U, V, N are energy, volume and amount; c, R are model constants; subscript-zero values set references.\n"
+"Physical states and reference scales are positive. Equal entropy is a separate process assumption."
+msgstr "§0 是用固定单位表示的理想气体熵。U、V、N 分别是内能、体积和物质的量，c、R 是模型常数，下标零表示参考值。状态变量和参考尺度均为正。熵相等是对过程另加的假设。"
+
+#. §0: `ℝ≥0`
+#: Game/Doc/Thermodynamics.lean:13
+msgid "§0: nonnegative real numbers."
+msgstr "§0 表示非负实数。"
+
+#. §0: `Time → ℝ`
+#: Game/Doc/UniformMotion.lean:10
+msgid "§0: position over time; no equation of motion is assumed."
+msgstr "§0 表示位置随时间的变化，不预设运动方程。"
+
+#. §0: `ContDiff ℝ 2 q`
+#: Game/Doc/Acceleration.lean:3
+msgid "§0: q is twice continuously differentiable; this is not an equation of motion."
+msgstr "§0 表示 q 二阶连续可微。这不是运动方程。"
+
+#. §0: `s.velocity q t = Time.deriv q t`
+#: Game/Doc/UniformMotion.lean:16
+msgid "§0: signed velocity; units are implicit."
+msgstr "§0 是带符号的速度，单位未显式标出。"
+
+#. §0: `affine_hasDerivAt x₀ v τ`
+#. §1: `x₀ + v * σ`
+#: Game/Doc/UniformMotion.lean:31
+msgid "§0: the real function §1 has derivative v."
+msgstr "§0 表明实函数 §1 的导数为 v。"
+
+#. §0: `s.mass * Time.deriv (s.velocity q) t = 0`
+#: Game/Doc/Acceleration.lean:9
+msgid "§0: the zero-force equation of motion, assumed separately."
+msgstr "§0 是合力为零时的运动方程，需要单独假设。"
+
+#. §0: `s.kineticEnergy q t = (1 / 2) * s.mass * (s.velocity q t)^2`
+#: Game/Doc/MomentumEnergy.lean:6
+msgid "§0; nonnegative energy, in joules."
+msgstr "§0 是非负的能量，单位为焦耳。"
+
+#. §0: `s.linearMomentum q t = s.mass * s.velocity q t`
+#: Game/Doc/MomentumEnergy.lean:3
+msgid "§0; signed momentum, in kg m/s."
+msgstr "§0 是带符号的动量，单位为 kg m/s。"

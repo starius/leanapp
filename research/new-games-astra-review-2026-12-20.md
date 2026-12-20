@@ -87,3 +87,7 @@ The [inventory JSON](lean-game-integration-2026-12-20-v2.json) has 137 distinct 
 ## Verification boundary
 
 I checked the [recorded validation](game-integration-validation-2026-12-20.json) against the built game metadata for Abstract Algebra `00482712ccb0`, QC `7e648596343b` and QI `7c8582a35d52`. The record contains **233 successful native references** and **46 browser references**, first and last in each of 23 worlds, with negative checks at world starts. APK packaging, JVM tests and content parity passed in that record. I did not rerun those builds or test an Android device. The [cold](abstract-algebra-browser-memory-2026-12-20.json) and [cached](abstract-algebra-browser-memory-warm-2026-12-20.json) algebra observations show about 3.1 and 3.3 GiB in the largest Chromium renderer after GC for one tutorial case. These are sampled desktop values under concurrent work, neither peaks nor Android estimates. Test a long proof and a saved-session resume on real hardware before drawing mobile performance conclusions.
+
+## Implementation update
+
+Physics, Three-Valued Semantics and Microeconomics from the priorities above were subsequently integrated in Lean Offline 0.8.0. The [implementation record](physics-semantics-microeconomics-2026-12-20.md) documents the ports, full native/browser reference checks, translations and remaining validation limits. This update records the implementation; the source review above remains a dated assessment.

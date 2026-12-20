@@ -1,0 +1,1834 @@
+msgid ""
+msgstr "Project-Id-Version: tachyonicbytes/lean4physics-game\n"
+"Language: pt-BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Game-Revision: 1bae85e5a5c9dde1abef66971c931c597f9e8e4d\n"
+"Last-Translator: Astra 6.3 Ultra\n"
+"X-Review-Scope: Reviewed against Lean statements and course context. Native-speaker review pending."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:6
+msgid "A conserved energy-volume product"
+msgstr "Um produto que envolve energia e volume e se conserva"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:34
+msgid "A constant need not be specified in advance: an existential statement can assert that such a value exists. Here you supplied it explicitly. We will meet similar statements when Physlib derives constant velocity from zero acceleration."
+msgstr "Não é preciso especificar de antemão o valor de uma constante. Uma afirmação existencial pode simplesmente dizer que esse valor existe. Aqui você o forneceu explicitamente. Vamos encontrar afirmações semelhantes quando a Physlib deduzir da aceleração nula que a velocidade é constante."
+
+#. §0: $$
+#. \\frac{x(t_2)-x(t_1)}{t_2-t_1}=v(t_1),\\qquad t_2\\ne t_1.
+#. $$
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:13
+msgid "A free particle follows a straight-line trajectory. Show that its average velocity over any nonzero time interval agrees with its instantaneous velocity at the start of that interval.\n"
+"\n"
+"§0\n"
+"\n"
+"This challenge brings together your displacement, average-velocity and instantaneous-velocity results. Decide which earlier results connect the two sides. All the tools you need are already in your inventory. Optional hints are available if you get stuck."
+msgstr "Uma partícula livre segue uma trajetória retilínea. Mostre que sua velocidade média em qualquer intervalo de tempo de duração não nula coincide com sua velocidade instantânea no início desse intervalo.\n"
+"\n"
+"§0\n"
+"\n"
+"Este desafio reúne seus resultados sobre deslocamento, velocidade média e velocidade instantânea. Decida quais resultados anteriores ligam os dois lados da igualdade. Você já tem todas as ferramentas necessárias no inventário. Se precisar de ajuda, pode consultar as dicas."
+
+#. §0: `s : FreeParticle`
+#. §1: `s.mass`
+#. §2: `s.mass_pos`
+#. §3: $m>0$
+#. §4: `exact h`
+#. §5: `FreeParticle`
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:12
+msgid "A free particle is an idealised object with zero net force acting on it. Its mass is positive. We study its motion along a straight line, ignoring its size and internal structure.\n"
+"\n"
+"Physlib represents the particle with §0. This structure stores two fields: §1, a real number, and §2, a proof that the mass is positive. The physical condition is §3.\n"
+"\n"
+"Your first proof is to retrieve that condition. The tactic §4 finishes a goal when h already proves it. Here the proof is stored inside the particle itself.\n"
+"\n"
+"A particle is not its motion. Physlib supplies trajectories separately, and the zero-force equation of motion is a separate proposition. Merely choosing a §5 and a trajectory does not prove that the trajectory obeys that equation. We will first study straight-line motions, then connect them to Newton's law in Acceleration."
+msgstr "Uma partícula livre é um objeto idealizado sobre o qual a força resultante é nula. Sua massa é positiva. Estudamos o movimento da partícula ao longo de uma reta, desconsiderando seu tamanho e sua estrutura interna.\n"
+"\n"
+"A Physlib representa a partícula por §0. Essa estrutura tem dois campos. O primeiro, §1, é um número real e o segundo, §2, é uma prova de que a massa é positiva. A condição física é §3.\n"
+"\n"
+"Sua primeira prova consiste em recuperar essa condição. A tática §4 resolve uma meta quando h já é uma prova dela. Aqui a prova fica armazenada na própria partícula.\n"
+"\n"
+"A partícula e seu movimento são coisas distintas. Na Physlib, as trajetórias são fornecidas separadamente, e a equação do movimento para uma força resultante nula é uma proposição à parte. Escolher uma §5 e uma trajetória não basta para provar que a trajetória satisfaz essa equação. Primeiro estudaremos movimentos retilíneos e depois, no mundo “Aceleração”, vamos relacioná-los à lei de Newton."
+
+#. §0: $v_0$
+#. §1: $v(t)=v_0$
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:14
+msgid "A free particle obeys the zero-force equation of motion at every instant, and its trajectory is twice continuously differentiable. Prove that one velocity describes its entire motion.\n"
+"\n"
+"The conclusion is that some constant §0 satisfies §1 for every t. That constant need not be zero: a free particle can keep moving.\n"
+"\n"
+"Combine the two preceding results. The particle supplies positive mass, hLaw supplies the equation of motion, and hcont supplies smoothness. No additional physical assumption is needed."
+msgstr "Uma partícula livre obedece a cada instante à equação de movimento com força resultante nula, e sua trajetória tem derivadas contínuas até a segunda ordem. Prove que uma mesma velocidade descreve todo o movimento.\n"
+"\n"
+"A conclusão diz que existe uma constante §0 que satisfaz §1 para todo t. Essa constante não precisa ser zero. Uma partícula livre pode continuar se movendo.\n"
+"\n"
+"Combine os dois resultados anteriores. A partícula fornece a positividade da massa, hLaw fornece a equação de movimento e hcont fornece a suavidade. Nenhuma outra hipótese física é necessária."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:8
+msgid "A linear velocity law"
+msgstr "Uma lei linear para a velocidade"
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:22
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:25
+msgid "A pointwise velocity law determines the velocity function."
+msgstr "A lei da velocidade em cada instante determina a função velocidade."
+
+#. §0: $$
+#. ma(t)=0\\quad\\Longrightarrow\\quad E_k(t)=\\frac12 mv_0^2\\quad\\text{for smooth motion}.
+#. $$
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:13
+msgid "A smooth free-particle trajectory obeys Newton's law at every instant. Prove that its kinetic energy has one value throughout the motion.\n"
+"\n"
+"§0\n"
+"\n"
+"The Acceleration boss already established what this equation of motion implies about velocity. Combine that result with the kinetic-energy definition and the existence-proof technique from the preceding level.\n"
+"\n"
+"The equation of motion and smoothness are explicit assumptions. An arbitrary trajectory does not come with a conservation law."
+msgstr "Uma trajetória suave de uma partícula livre obedece à lei de Newton a cada instante. Prove que a energia cinética tem um mesmo valor durante todo o movimento.\n"
+"\n"
+"§0\n"
+"\n"
+"O desafio final de Aceleração já estabeleceu o que essa equação de movimento implica para a velocidade. Combine o resultado com a definição de energia cinética e a técnica de prova de existência do nível anterior.\n"
+"\n"
+"A equação de movimento e a suavidade são hipóteses explícitas. Uma trajetória arbitrária não vem acompanhada de uma lei de conservação."
+
+#. §0: $$
+#. v(t)=0\\quad\\text{for every }t.
+#. $$
+#. §1: `∃ v`
+#. §2: `use 0`
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:12
+msgid "A stationary object is a special case of constant velocity: its velocity is always zero.\n"
+"\n"
+"§0\n"
+"\n"
+"The symbol §1 asks you to provide a velocity that makes the rest of the statement true. Use §2 to choose zero. The remaining goal is an equality at every time.\n"
+"\n"
+"Introduce an arbitrary time, then reuse the stationary-velocity result you proved earlier. This combines an existential witness (“there is a constant”) with a universal claim (“it works at every instant”)."
+msgstr "Um objeto em repouso é um caso particular de movimento com velocidade constante. Sua velocidade é sempre zero.\n"
+"\n"
+"§0\n"
+"\n"
+"O símbolo §1 pede que você forneça uma velocidade que torne verdadeiro o restante da afirmação. Use §2 para escolher zero. Resta provar uma igualdade que deve valer a cada instante.\n"
+"\n"
+"Introduza um instante arbitrário e reutilize o resultado que você provou sobre a velocidade em repouso. Assim, você combina uma testemunha de existência (“há uma constante”) com uma afirmação universal (“ela serve para todos os instantes”)."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:37
+msgid "A stationary position curve has zero instantaneous velocity. This is a result about its motion, obtained from the derivative of its position."
+msgstr "Quando a posição permanece fixa, a velocidade instantânea é zero. Esse resultado sobre o movimento é obtido a partir da derivada da posição."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:8
+msgid "A straight line has constant slope"
+msgstr "Uma reta tem inclinação constante"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:29
+msgid "A temperature reading depends on a chosen scale. This type uses absolute scales with zero at absolute zero; Celsius is not represented by simply storing its numerical reading."
+msgstr "A leitura de temperatura depende da escala escolhida. Este tipo usa escalas absolutas com origem no zero absoluto. Para representar uma leitura em graus Celsius, não basta armazenar seu valor numérico."
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:6
+msgid "A temperature rise"
+msgstr "Um aumento de temperatura"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:6
+msgid "Absolute temperature"
+msgstr "Temperatura absoluta"
+
+#: Game/Levels/Acceleration.lean:11
+msgid "Acceleration"
+msgstr "Aceleração"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:36
+msgid "Acceleration is a at every chosen instant. For a linear velocity law, average and instantaneous acceleration agree, just as they did for velocity in uniform motion."
+msgstr "A aceleração é a em qualquer instante escolhido. Quando a velocidade é uma função afim do tempo, as acelerações média e instantânea coincidem, como ocorria com as velocidades no movimento uniforme."
+
+#. §0: $a(t)=dv/dt$
+#: Game/Levels/Acceleration.lean:12
+msgid "Acceleration measures change in velocity: §0. Continue studying the same free-particle model, without introducing a different kind of particle.\n"
+"\n"
+"Calculate interval averages, differentiate an affine velocity law and identify zero acceleration. Then introduce the free-particle equation of motion and the smoothness needed to deduce constant velocity. The boss combines these results to establish uniform motion from Newton's law."
+msgstr "A aceleração mede a variação da velocidade segundo §0. Continuamos a estudar o mesmo modelo de partícula livre, sem introduzir outro tipo de partícula.\n"
+"\n"
+"Calcule médias em intervalos, derive uma lei afim da velocidade e identifique quando a aceleração é nula. Depois introduza a equação de movimento da partícula livre e a suavidade necessária para deduzir a velocidade constante. O desafio final reúne esses resultados para estabelecer o movimento uniforme a partir da lei de Newton."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:21
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:24
+msgid "Affine average and instantaneous velocities agree on nonzero intervals."
+msgstr "Se a posição é uma função afim, as velocidades média e instantânea coincidem em todo intervalo de duração não nula."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:22
+#: Game/Levels/UniformMotion/L03_Displacement.lean:25
+msgid "Affine displacement equals velocity times elapsed time."
+msgstr "Se a posição é uma função afim, o deslocamento é a velocidade vezes o tempo decorrido."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:24
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:27
+msgid "Affine velocity equals the slope."
+msgstr "Se a posição é uma função afim, a velocidade é igual à inclinação da reta."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:22
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:25
+msgid "Affine velocity has average acceleration a."
+msgstr "Se a velocidade é uma função afim, a aceleração média é a."
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:23
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:26
+msgid "Affine velocity has instantaneous acceleration a."
+msgstr "Se a velocidade é uma função afim, a aceleração instantânea é a."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:22
+#: Game/Levels/UniformMotion/L07_Uniform.lean:25
+msgid "Affine velocity is constant."
+msgstr "Se a posição é uma função afim, a velocidade é constante."
+
+#. §0: `change Time.deriv (fun _ : Time => x₀) t = 0`
+#. §1: `exact Time.deriv_const x₀`
+#: Game/Levels/UniformMotion/L05_AtRest.lean:33
+msgid "After §0, use §1."
+msgstr "Após §0, use §1."
+
+#. §0: `rw [hvel, hvel]`
+#. §1: `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by`
+#. §2: `ring`
+#. §3: `rw [h]`
+#. §4: `exact mul_div_cancel_right₀ a hΔ`
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:31
+msgid "After §0, write §1 with an indented §2. Then use §3 and §4."
+msgstr "Depois de §0, escreva §1 e, abaixo, §2 com recuo. Em seguida, use §3 e §4."
+
+#. §0: $c=1$
+#. §1: $U_a=2$
+#. §2: $V_a=8$
+#. §3: $U_b=4$
+#. §4: $V_b$
+#. §5: $$
+#. U_a=2,\\quad V_a=8,\\quad U_b=4,\\quad S_a=S_b.
+#. $$
+#. §6: `(by norm_num)`
+#: Game/Levels/Thermodynamics/L08_Compression.lean:11
+msgid "An ideal gas undergoes an isentropic compression in the model with §0. The initial internal energy is §1 and volume is §2; the final internal energy is §3. All values use fixed consistent units. Determine the final volume §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Find an invariant from the preceding lessons that connects these states, then solve for the unknown volume. You already have the physical relation and arithmetic tools you need. Known positive numerical values can be certified with §6 when applying your earlier theorem.\n"
+"\n"
+"Equal entropy is an explicit assumption about this process. The endpoint numbers alone do not establish it, and an adiabatic process need not be isentropic if it is irreversible."
+msgstr "Um gás ideal sofre uma compressão isentrópica no modelo com §0. A energia interna inicial é §1 e o volume inicial é §2. A energia interna final é §3. Todos os valores usam unidades fixas e coerentes. Determine o volume final §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Encontre nas lições anteriores um invariante que relacione esses estados e isole o volume desconhecido. Você já dispõe da relação física e das ferramentas aritméticas necessárias. Ao aplicar o teorema anterior, você pode usar §6 para comprovar a positividade dos valores numéricos conhecidos.\n"
+"\n"
+"A igualdade das entropias é uma hipótese explícita sobre o processo. Os valores nos dois extremos, por si sós, não a demonstram. Um processo adiabático irreversível não é necessariamente isentrópico."
+
+#. §0: $$
+#. c\\ln\\!\\left(\\frac{U_a}{U_b}\\right)+\\ln\\!\\left(\\frac{V_a}{V_b}\\right)=0.
+#. $$
+#. §1: `adiabatic_relation_log`
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:10
+msgid "An isentropic process keeps entropy constant. A reversible adiabatic process is an important example. Adiabatic means no heat transfer; that condition alone does not ensure constant entropy for an irreversible process.\n"
+"\n"
+"§0\n"
+"\n"
+"The hypothesis hS says that the two states have equal entropy at the same N. Physlib's §1 turns it into c*log(Ua/Ub) + log(Va/Vb) = 0.\n"
+"\n"
+"All energy and volume values, the amount N, the reference energy and volume, and R carry explicit positivity hypotheses. Pass them to the theorem in their displayed order, then hS. The reference amount N₀ is unchanged on both sides; physical use also chooses it positive, though this library implication does not need that hypothesis.\n"
+"\n"
+"This level uses a provided thermodynamic theorem. You do not need to manipulate logarithms yourself."
+msgstr "Um processo isentrópico mantém a entropia constante. Um exemplo importante é o processo adiabático reversível. Adiabático significa que não há transferência de calor. Em um processo irreversível, essa condição por si só não garante entropia constante.\n"
+"\n"
+"§0\n"
+"\n"
+"A hipótese hS diz que os dois estados têm a mesma entropia para o mesmo N. Com §1 da Physlib, obtemos c*log(Ua/Ub) + log(Va/Vb) = 0.\n"
+"\n"
+"Há hipóteses explícitas de positividade para todos os valores de energia e volume, a quantidade N, a energia e o volume de referência e R. Passe essas hipóteses ao teorema na ordem indicada e, por último, passe hS. A quantidade de referência N₀ é a mesma nos dois lados. Na aplicação física ela também é positiva, embora essa implicação da biblioteca não exija tal hipótese.\n"
+"\n"
+"Neste nível, você usa um teorema de termodinâmica já fornecido. Não é preciso manipular os logaritmos por conta própria."
+
+#. §0: $$
+#. \\Delta T=350\\ \\mathrm{K}-300\\ \\mathrm{K}=50\\ \\mathrm{K}.
+#. $$
+#. §1: `(T : ℝ)`
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:10
+msgid "An object starts at 300 K and finishes at 350 K. Find the temperature rise by subtracting the initial reading from the final reading.\n"
+"\n"
+"§0\n"
+"\n"
+"Writing §1 views a Physlib temperature as an ordinary real number so we can subtract. Temperature rises can have either sign even though absolute temperature readings are nonnegative. Kelvin and Celsius temperature differences have the same numerical size.\n"
+"\n"
+"A rise of 50 K is not an amount of heat. Relating transferred energy to temperature change would also require a material model, such as a heat capacity."
+msgstr "Um objeto passa de 300 K para 350 K. Calcule a variação de temperatura subtraindo a leitura inicial da final.\n"
+"\n"
+"§0\n"
+"\n"
+"Ao escrever §1, você trata uma temperatura da Physlib como um número real comum para fazer a subtração. A variação pode ter qualquer sinal, embora as temperaturas absolutas sejam não negativas. As diferenças de temperatura têm o mesmo valor numérico em kelvin e em graus Celsius.\n"
+"\n"
+"Um aumento de 50 K não é uma quantidade de calor. Para relacionar a energia transferida à variação de temperatura, também seria necessário um modelo do material, por exemplo, sua capacidade térmica."
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:31
+msgid "Apply the library result with the eight positivity proofs, then the equal-entropy proof."
+msgstr "Aplique o teorema da biblioteca às oito provas de positividade e depois à de igualdade das entropias."
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:32
+msgid "Apply the library theorem to the trajectory, zero-acceleration hypothesis and smoothness hypothesis."
+msgstr "Aplique o teorema da biblioteca à trajetória e às hipóteses de aceleração nula e suavidade."
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:21
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:24
+msgid "At c = 1, equal entropy conserves U V."
+msgstr "Para c = 1, com entropia constante, conserva-se U V."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:8
+msgid "At every instant"
+msgstr "A cada instante"
+
+#. §0: $p=mv$
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:35
+msgid "At fixed mass, multiplying velocity by two multiplies momentum by two. This follows directly from §0."
+msgstr "Com massa fixa, multiplicar a velocidade por dois multiplica a quantidade de movimento por dois. Isso decorre diretamente de §0."
+
+#. §0: `exact theoremName arguments`
+#. §1: `q t = x₀ + v * t.val`
+#. §2: $$
+#. \\bar v=\\frac{x(t_2)-x(t_1)}{t_2-t_1}=v,\\qquad t_2\\ne t_1.
+#. $$
+#. §3: `apply`
+#. §4: `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`
+#. §5: `·`
+#. §6: `PhysicsGame.affine_displacement q x₀ v hpos t₁ t₂`
+#. §7: `mul_div_cancel_right₀`
+#. §8: `htime`
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:12
+msgid "Average signed velocity is displacement divided by elapsed time. §0 uses a theorem to finish a goal. The previous level proved the displacement formula for the motion law §1.\n"
+"\n"
+"§2\n"
+"\n"
+"We will prove this in two steps. The tactic §3 works backwards from a theorem to its assumptions. Use §4 to choose a middle expression. This creates two equality goals. Start each proof with an indented §5 bullet; Lean shows which goal you are working on.\n"
+"\n"
+"Reuse your result, §6, to replace the numerator. Then cancel the elapsed time using the inventory theorem §7.\n"
+"\n"
+"A forward physical interval has positive elapsed time. For this cancellation, the weaker assumption §8 that it is nonzero is enough. An interval of zero duration cannot determine an average velocity."
+msgstr "A velocidade média com sinal é o deslocamento dividido pelo tempo decorrido. Com §0, você usa um teorema para resolver uma meta. No nível anterior, você provou a fórmula do deslocamento para a lei do movimento §1.\n"
+"\n"
+"§2\n"
+"\n"
+"Vamos fazer a prova em duas etapas. A tática §3 raciocina de trás para a frente, da conclusão de um teorema até suas hipóteses. Use §4 para escolher uma expressão intermediária. Isso cria duas metas de igualdade. Comece cada prova com um recuo e o marcador §5. O Lean mostra em qual meta você está trabalhando.\n"
+"\n"
+"Reutilize seu resultado §6 para substituir o numerador. Depois, cancele o fator correspondente ao tempo decorrido com o teorema §7 do inventário.\n"
+"\n"
+"Quando percorremos um intervalo no sentido crescente do tempo, o tempo decorrido é positivo. Para esse cancelamento, basta a hipótese mais fraca §8 de que ele é diferente de zero. Um intervalo de duração nula não permite determinar uma velocidade média."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:10
+msgid "Boss: Newton's law gives uniform motion"
+msgstr "Desafio final: da lei de Newton ao movimento uniforme"
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:7
+msgid "Boss: compress an ideal gas"
+msgstr "Desafio final: comprima um gás ideal"
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:9
+msgid "Boss: energy from the equation of motion"
+msgstr "Desafio final: da equação de movimento à conservação da energia"
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:9
+msgid "Boss: every interval tells the same story"
+msgstr "Desafio final: todos os intervalos dão o mesmo resultado"
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:27
+msgid "Both states share their energy and amount terms. Expand the formulas and simplify log(1)."
+msgstr "Os termos de energia e quantidade de matéria coincidem nos dois estados. Expanda as fórmulas e simplifique log(1)."
+
+#: Game.lean:16
+msgid "Built with Lean4Game and [Physlib](https://github.com/leanprover-community/physlib).\n"
+"This project is independent of the sibling Quantum Computing Game."
+msgstr "Criado com Lean4Game e [Physlib](https://github.com/leanprover-community/physlib). Este projeto é independente do jogo relacionado Quantum Computing Game."
+
+#: Game.lean:27
+msgid "Calculus"
+msgstr "Cálculo diferencial"
+
+#. §0: $$
+#. a(t)=0\\quad\\Longrightarrow\\quad v(t)=v_0\\quad\\text{for smooth motion}.
+#. $$
+#. §1: `ContDiff ℝ 2 q`
+#. §2: `FreeParticle.velocity_const_of_zero_acc q hacc hcont`
+#. §3: `Time.deriv q`
+#. §4: `s.velocity q`
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:12
+msgid "Can we go the other way? Physlib proves that a sufficiently smooth trajectory with zero acceleration everywhere has constant velocity.\n"
+"\n"
+"§0\n"
+"\n"
+"The assumption §1 says that q has continuous derivatives through order two. This regularity matters: Lean's derivative operator is defined even for functions without a derivative. A bare equality involving that total operator cannot replace a smoothness assumption.\n"
+"\n"
+"Use Physlib's §2. Its statement uses §3 for velocity, which is exactly how §4 is defined. Lean recognises this equality of definitions.\n"
+"\n"
+"The conclusion says there exists a single real velocity v valid at every instant. It does not say that v is zero."
+msgstr "Podemos fazer o caminho inverso? A Physlib prova que uma trajetória suficientemente suave com aceleração sempre nula tem velocidade constante.\n"
+"\n"
+"§0\n"
+"\n"
+"A hipótese §1 diz que q tem derivadas contínuas até a segunda ordem. Essa regularidade importa porque o operador de derivação do Lean está definido até para funções sem derivada. Uma simples igualdade com esse operador total não substitui uma hipótese de suavidade.\n"
+"\n"
+"Use §2 da Physlib. Seu enunciado escreve a velocidade como §3, que é exatamente a definição de §4. O Lean reconhece essa igualdade por definição.\n"
+"\n"
+"A conclusão diz que existe um mesmo valor real de velocidade v que vale a cada instante. Não afirma que v é zero."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:34
+msgid "Changing the chosen position origin changes x₀ but not this displacement. The law gives displacement = v × elapsed time, for any two instants."
+msgstr "Mudar a origem das posições altera x₀, mas o deslocamento permanece o mesmo. Para dois instantes quaisquer, a lei fornece a relação deslocamento = v × tempo decorrido."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:29
+msgid "Choose mass times the constant velocity as your conserved value, then prove it works at an arbitrary instant."
+msgstr "Escolha como valor conservado o produto da massa pela velocidade constante e prove que ele vale em um instante arbitrário."
+
+#. §0: $$
+#. \\bar a=\\frac{v_2-v_1}{\\Delta t}=\\frac{4-10}{3}=-2\\ \\mathrm{m/s^2}.
+#. $$
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:12
+msgid "Choose seconds and metres as our consistent coordinate units. A particle's signed velocity is 10 m/s at t₁ and 4 m/s at t₂, three seconds later. Average acceleration is change in velocity divided by elapsed time, so its unit is m/s².\n"
+"\n"
+"§0\n"
+"\n"
+"Use the measurements to calculate the average acceleration. Both endpoint velocities are positive, and the final speed is smaller than the initial speed. The negative average acceleration records the net decrease in signed velocity. Negative instantaneous acceleration can instead increase speed when velocity is negative.\n"
+"\n"
+"As before, the coordinate API leaves units implicit. We assume measurements of an existing trajectory; we do not impose an equation of motion."
+msgstr "Vamos usar de forma consistente segundos e metros como unidades das coordenadas. Uma partícula tem velocidade com sinal de 10 m/s em t₁ e de 4 m/s em t₂, três segundos depois. A aceleração média é a variação da velocidade dividida pelo tempo decorrido, portanto sua unidade é m/s².\n"
+"\n"
+"§0\n"
+"\n"
+"Use as medidas para calcular a aceleração média. As velocidades nos dois extremos do intervalo são positivas e o módulo da velocidade final é menor que o da inicial. A aceleração média negativa registra a diminuição líquida da velocidade com sinal. Já quando a velocidade é negativa, uma aceleração instantânea negativa pode aumentar o módulo da velocidade.\n"
+"\n"
+"Como antes, a API de coordenadas deixa as unidades implícitas. Pressupomos medidas de uma trajetória dada, sem impor uma equação de movimento."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:32
+msgid "Choose the displayed middle quotient with Eq.trans. Solve the displacement rewrite and cancellation as two separate goals."
+msgstr "Escolha o quociente intermediário indicado com Eq.trans. Reescreva o deslocamento em uma meta e faça o cancelamento na outra."
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:28
+msgid "Choose zero as the witness, introduce the arbitrary time, and reuse your stationary-velocity theorem."
+msgstr "Escolha zero como testemunha, introduza um instante arbitrário e reutilize seu teorema sobre a velocidade em repouso."
+
+#. §0: $$
+#. \\Delta S=R\\ln 2.
+#. $$
+#. §1: $R\\ln 2$
+#. §2: `norm_num`
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:10
+msgid "Compare two ideal-gas equilibrium states with U = N = 1. Keep all reference values at 1 and double the volume from 1 to 2.\n"
+"\n"
+"§0\n"
+"\n"
+"Subtract the initial entropy from the final entropy. The result should be §1: only the volume term changes. Again use §2 with the entropy formula and log(1) rule.\n"
+"\n"
+"For the physical model R is positive, so this is a positive entropy change. This comparison alone does not specify a path, heat transfer or work. In the ideal-gas model a free expansion of an isolated gas can have this combination of fixed internal energy and increasing entropy; it is not an isentropic expansion."
+msgstr "Compare dois estados de equilíbrio de um gás ideal com U = N = 1. Mantenha todos os valores de referência em 1 e dobre o volume de 1 para 2.\n"
+"\n"
+"§0\n"
+"\n"
+"Subtraia a entropia inicial da final. O resultado deve ser §1, pois só muda o termo do volume. Use novamente §2 com a fórmula da entropia e a regra para log(1).\n"
+"\n"
+"No modelo físico, R é positiva, logo a entropia aumenta. Essa comparação por si só não determina o caminho do processo, a transferência de calor nem o trabalho. No modelo de gás ideal, a expansão livre de um gás isolado pode manter a energia interna constante e aumentar a entropia. Essa expansão não é isentrópica."
+
+#. §0: `hreverse`
+#. §1: $$
+#. v_2=-v_1\\quad\\Longrightarrow\\quad E_{k,2}=E_{k,1}.
+#. $$
+#. §2: `ring`
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:12
+msgid "Compare two possible trajectories for the same particle. At the chosen instant their velocities are opposites: §0 says the second velocity is minus the first.\n"
+"\n"
+"§1\n"
+"\n"
+"Their kinetic energies are equal because squaring removes the sign. This compares two states; it does not claim that reversing a moving particle requires no interaction.\n"
+"\n"
+"Rewrite both kinetic-energy expressions using the definition twice, then use the velocity relation. The tactic §2 checks the remaining algebra, including the square of a negative number."
+msgstr "Compare duas trajetórias possíveis para a mesma partícula. No instante escolhido, as velocidades são opostas. Segundo §0, a segunda velocidade é o negativo da primeira.\n"
+"\n"
+"§1\n"
+"\n"
+"As energias cinéticas são iguais porque elevar ao quadrado elimina o sinal. Essa comparação entre dois estados não afirma que uma partícula em movimento possa inverter o sentido sem interação alguma.\n"
+"\n"
+"Reescreva as duas expressões da energia cinética aplicando a definição duas vezes e depois use a relação entre as velocidades. A tática §2 verifica a álgebra restante, inclusive o quadrado de um número negativo."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:27
+msgid "Connect the equation of motion to zero acceleration, and zero acceleration to constant velocity."
+msgstr "Deduza da equação de movimento que a aceleração é nula e daí que a velocidade é constante."
+
+#. §0: $$
+#. v(t)=v_0\\quad\\Longrightarrow\\quad p(t)=mv_0.
+#. $$
+#. §1: `obtain ⟨v, hv⟩ := hvel`
+#. §2: `∃ p, ∀ t, s.linearMomentum q t = p`
+#. §3: `s.mass * v`
+#. §4: `use`
+#. §5: `intro t`
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:12
+msgid "Conservation means that one value works at every instant. Suppose there exists a velocity that is constant throughout the motion. Its value has not yet been named.\n"
+"\n"
+"§0\n"
+"\n"
+"Use §1 to open the existential hypothesis: v is the velocity it supplies, and hv proves that the velocity is v at every instant. This tactic lets you use a value whose existence has been proved without choosing its numerical value yourself.\n"
+"\n"
+"The goal §2 asks for a single conserved momentum. Supply §3 with §4, choose an arbitrary instant with §5, then rewrite the definition and hv. The same way of opening an existence result will help in the boss."
+msgstr "Conservação significa que um mesmo valor serve para todos os instantes. Suponha que exista uma velocidade constante durante todo o movimento. Ainda não demos um nome a seu valor.\n"
+"\n"
+"§0\n"
+"\n"
+"Use §1 para abrir a hipótese existencial. Ela fornece uma velocidade v e uma prova hv de que a velocidade é v a cada instante. A tática permite usar um valor cuja existência foi provada sem que você precise escolher seu valor numérico.\n"
+"\n"
+"A meta §2 pede um único valor conservado da quantidade de movimento. Forneça §3 por meio de §4, escolha um instante arbitrário com §5 e depois reescreva usando a definição e hv. Essa forma de abrir um resultado de existência também será útil no desafio final."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:26
+#: Game/Levels/UniformMotion/L05_AtRest.lean:29
+msgid "Constant position gives zero velocity."
+msgstr "Uma posição constante dá velocidade nula."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:22
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:25
+msgid "Constant velocity conserves momentum."
+msgstr "Com velocidade constante, a quantidade de movimento se conserva."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:8
+msgid "Constant velocity, conserved momentum"
+msgstr "Velocidade constante e conservação da quantidade de movimento"
+
+#. §0: `t : ℝ≥0`
+#: Game/Doc/Thermodynamics.lean:10
+msgid "Constructs an absolute temperature from §0."
+msgstr "Constrói uma temperatura absoluta a partir de §0."
+
+#. §0: `HasDerivAt`
+#. §1: `Time.deriv`
+#: Game/Doc/UniformMotion.lean:28
+msgid "Converts a real-coordinate §0 certificate into a §1 equality."
+msgstr "Converte uma prova de §0 em coordenadas reais em uma igualdade com §1."
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:9
+msgid "Differentiate velocity"
+msgstr "Calcule a derivada da velocidade"
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:8
+msgid "Double velocity, double momentum"
+msgstr "O dobro da velocidade, o dobro da quantidade de movimento"
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:8
+msgid "Double velocity, four times the energy"
+msgstr "O dobro da velocidade, o quádruplo da energia"
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:20
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:23
+msgid "Doubling normalised volume at fixed energy changes entropy by R log(2)."
+msgstr "Com energia fixa, dobrar o volume normalizado altera a entropia em R log(2)."
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:22
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:25
+msgid "Doubling velocity doubles momentum at fixed mass."
+msgstr "Com massa fixa, dobrar a velocidade dobra a quantidade de movimento."
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:35
+msgid "Doubling velocity doubles momentum but quadruples kinetic energy. The different dependence on velocity is a useful distinction between the two quantities."
+msgstr "Dobrar a velocidade dobra a quantidade de movimento e quadruplica a energia cinética. A diferença na dependência em relação à velocidade ajuda a distinguir as duas grandezas."
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:22
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:25
+msgid "Doubling velocity quadruples kinetic energy at fixed mass."
+msgstr "Com massa fixa, dobrar a velocidade quadruplica a energia cinética."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:8
+msgid "Energy of motion"
+msgstr "Energia do movimento"
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:6
+msgid "Entropy at a reference state"
+msgstr "Entropia em um estado de referência"
+
+#. §0: $R\\ln 2$
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:31
+msgid "Entropy changes by §0 in this comparison. Entropy and internal energy are distinct state quantities: one can change while the other stays fixed."
+msgstr "Nessa comparação, a variação de entropia é §0. A entropia e a energia interna são grandezas de estado distintas. Uma pode variar enquanto a outra permanece constante."
+
+#. §0: `c*Real.log(Ua/Ub) + Real.log(Va/Vb) = 0`
+#: Game/Doc/Thermodynamics.lean:33
+msgid "Equal entropy at fixed N gives §0.\n"
+"Pass positivity proofs for Ua, Ub, Va, Vb, N, U₀, V₀, R, then entropy equality hS."
+msgstr "Com N fixo, a igualdade das entropias implica §0. Forneça as provas de positividade de Ua, Ub, Va, Vb, N, U₀, V₀, R e depois a igualdade das entropias hS."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:20
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:23
+msgid "Equal entropy at fixed amount conserves U^c V."
+msgstr "Com quantidade de matéria e entropia constantes, conserva-se U^c V."
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:22
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:25
+msgid "Equal entropy at fixed amount gives the logarithmic relation."
+msgstr "Com quantidade de matéria fixa, a igualdade das entropias implica a relação logarítmica."
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:6
+msgid "Equal entropy constrains the states"
+msgstr "Entropias iguais restringem os estados possíveis"
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:35
+msgid "Equal entropy couples internal energy and volume. The equation is a relation between two states, with the amount of gas held fixed."
+msgstr "A igualdade das entropias vincula a energia interna ao volume. A equação relaciona dois estados com quantidade de gás fixa."
+
+#. §0: `Ua ^ c * Va = Ub ^ c * Vb`
+#: Game/Doc/Thermodynamics.lean:37
+msgid "Equal entropy gives §0; use the log relation’s positivity proofs and hS."
+msgstr "A igualdade das entropias implica §0. Use as provas de positividade da relação logarítmica e hS."
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:34
+msgid "Equality at every instant gives equality of the functions. You can now rewrite this velocity law even when the function appears inside a derivative."
+msgstr "A igualdade a cada instante implica a igualdade das funções. Agora você pode reescrever com essa lei da velocidade mesmo quando a função aparece dentro de uma derivada."
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:37
+msgid "Every affine position law has zero acceleration, regardless of its position origin or constant velocity. Acceleration measures change in velocity."
+msgstr "Toda função afim de posição dá aceleração zero, independentemente da origem das posições ou da velocidade constante. A aceleração mede a variação da velocidade."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:24
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:27
+msgid "Every nonzero interval has average velocity v."
+msgstr "Em todo intervalo de duração não nula, a velocidade média é v."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:44
+msgid "Every nonzero interval has the same average signed velocity v. Next we connect this interval calculation to instantaneous velocity."
+msgstr "Em todo intervalo de duração não nula, a velocidade média com sinal tem o mesmo valor v. Agora vamos relacionar esse cálculo em um intervalo à velocidade instantânea."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:30
+msgid "Expand each energy expression, substitute the opposite velocity, then check the polynomial identity."
+msgstr "Expanda as duas expressões da energia, substitua a velocidade oposta e verifique a identidade polinomial."
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:30
+msgid "Expand the two kinetic energies and substitute hdouble. The square is why the factor becomes four."
+msgstr "Expanda as duas energias cinéticas e substitua usando hdouble. O quadrado transforma o fator em quatro."
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:6
+msgid "Expansion at fixed internal energy"
+msgstr "Expansão com energia interna constante"
+
+#: Game.lean:20
+msgid "Explore physics formalised in Physlib, starting with uniform motion."
+msgstr "Explore a física formalizada na Physlib, começando pelo movimento uniforme."
+
+#: Game.lean:8
+msgid "Explore physics through the definitions and theorems of Physlib.\n"
+"Start with uniform motion: position, displacement and velocity on a straight track.\n"
+"Then explore acceleration, momentum and kinetic energy, or take the thermal branch.\n"
+"A separate thermal branch explores absolute temperature, ideal-gas entropy\n"
+"and isentropic compression.\n"
+"\n"
+"This game assumes you have completed the Natural Number Game. It introduces\n"
+"additional Lean tools as they become useful for physics."
+msgstr "Explore a física por meio das definições e dos teoremas da Physlib. Comece pelo movimento uniforme e estude a posição, o deslocamento e a velocidade em uma trajetória retilínea. Depois, passe à aceleração, à quantidade de movimento e à energia cinética ou siga o ramo da termodinâmica, que trata de temperatura absoluta, entropia de um gás ideal e compressão isentrópica.\n"
+"\n"
+"Este jogo pressupõe que você já concluiu o Natural Number Game. Você vai conhecer novas ferramentas do Lean à medida que elas forem úteis para a física."
+
+#: Game.lean:7
+#: Game.lean:19
+msgid "Exploring Physlib"
+msgstr "Explore a Physlib"
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:30
+msgid "Expose Time.deriv, apply the bridge theorem, then supply the real affine derivative at t.val."
+msgstr "Explicite Time.deriv, aplique o teorema que liga as derivadas e forneça a derivada da função afim real em t.val."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:29
+msgid "Expose the kinetic-energy formula, insert the mass and velocity, then calculate."
+msgstr "Expanda a fórmula da energia cinética, substitua a massa e a velocidade e faça o cálculo."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:29
+msgid "Expose the momentum formula, then replace mass and velocity with their measured values."
+msgstr "Expanda a fórmula da quantidade de movimento e substitua a massa e a velocidade pelos valores medidos."
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:27
+msgid "Find the theorem connecting the free-particle equation of motion to zero acceleration."
+msgstr "Encontre o teorema que liga a equação de movimento da partícula livre à aceleração nula."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:36
+msgid "First connect the original quotient to the middle expression by rewriting its displacement."
+msgstr "Primeiro reescreva o deslocamento no quociente original para obter a expressão intermediária."
+
+#: Game/Doc/UniformMotion.lean:37
+msgid "Fixed, strictly positive mass; kilograms in these lessons."
+msgstr "Massa fixa e estritamente positiva, aqui em quilogramas."
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:36
+msgid "For smooth motion, zero acceleration everywhere forces velocity to be constant. Together with the preceding level, this completes our opening study of uniform motion and acceleration. The boss will ask you to combine this result with the free-particle equation of motion."
+msgstr "Em um movimento suave, a aceleração sempre nula obriga a velocidade a ser constante. Este resultado e o do nível anterior concluem nossa introdução ao movimento uniforme e à aceleração. No desafio final, você vai combinar este resultado com a equação de movimento da partícula livre."
+
+#. §0: $UV$
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:36
+msgid "For this model parameter, the invariant is §0. Reusing the earlier theorem keeps its equal-entropy and positivity assumptions visible."
+msgstr "Para esse parâmetro do modelo, o invariante é §0. Reutilizar o teorema anterior mantém visíveis as hipóteses de igualdade das entropias e de positividade."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:43
+msgid "For uniform motion, every nonzero interval average agrees with instantaneous velocity. That agreement need not hold for a general trajectory.\n"
+"\n"
+"You evaluated a trajectory, proved a displacement law, checked instantaneous velocity and combined your earlier results. The next world can ask what happens when velocity changes: acceleration."
+msgstr "No movimento uniforme, a velocidade média em qualquer intervalo de duração não nula coincide com a velocidade instantânea. Essa igualdade não é garantida para uma trajetória qualquer.\n"
+"\n"
+"Você avaliou uma trajetória, provou uma lei para o deslocamento, verificou a velocidade instantânea e combinou seus resultados anteriores. No próximo mundo, vamos estudar o que acontece quando a velocidade muda. É aí que entra a aceleração."
+
+#: Game.lean:27
+msgid "Free particles"
+msgstr "Partículas livres"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:20
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:23
+msgid "Free particles have positive mass."
+msgstr "Partículas livres têm massa positiva."
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:8
+msgid "From values to a function"
+msgstr "Dos valores à função"
+
+#: Game/Levels/MomentumEnergy.lean:12
+msgid "How do mass and velocity determine momentum and kinetic energy? Calculate both, compare the effects of reversing or doubling velocity, then prove conservation statements.\n"
+"\n"
+"Continue here after Acceleration. We use Physlib's one-dimensional free-particle model, with kilograms, metres and seconds throughout. The final level explicitly assumes the free-particle equation of motion and the smoothness needed for its conservation theorem."
+msgstr "Como a massa e a velocidade determinam a quantidade de movimento e a energia cinética? Calcule ambas as grandezas, compare os efeitos de inverter o sentido ou dobrar a velocidade e depois prove resultados de conservação.\n"
+"\n"
+"Continue aqui depois de Aceleração. Usamos o modelo unidimensional de partícula livre da Physlib, sempre em quilogramas, metros e segundos. O último nível pressupõe explicitamente a equação de movimento da partícula livre e a suavidade necessária para o teorema de conservação."
+
+#. §0: $$
+#. p=2\\cdot(-3)=-6\\ \\mathrm{kg\\,m/s}.
+#. $$
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:12
+msgid "In one dimension, momentum is signed just like velocity. Since the particle's mass is positive, momentum points in the same direction as velocity.\n"
+"\n"
+"§0\n"
+"\n"
+"This time the mass is 2 kg and the velocity is -3 m/s. The minus sign means motion in the negative coordinate direction. Calculate the signed momentum using the same Physlib definition."
+msgstr "Em uma dimensão, a quantidade de movimento tem sinal, assim como a velocidade. Como a massa da partícula é positiva, a quantidade de movimento tem o mesmo sentido da velocidade.\n"
+"\n"
+"§0\n"
+"\n"
+"Desta vez, a massa é de 2 kg e a velocidade é de -3 m/s. O sinal de menos indica movimento no sentido negativo do eixo. Calcule a quantidade de movimento com sinal usando a mesma definição da Physlib."
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:26
+msgid "Insert the two absolute readings, then subtract."
+msgstr "Substitua as duas temperaturas absolutas e faça a subtração."
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:30
+msgid "Insert the two velocities and elapsed time, then calculate."
+msgstr "Substitua as duas velocidades e o tempo decorrido e faça o cálculo."
+
+#. §0: `Time.deriv (s.velocity q) t`
+#. §1: $$
+#. \\frac{d}{dt}(v_0+at)=a.
+#. $$
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:13
+msgid "Instantaneous acceleration is the time derivative of instantaneous velocity. In the FreeParticle API there is no separate acceleration definition: we write §0 directly.\n"
+"\n"
+"§1\n"
+"\n"
+"Use your previous result to replace the entire velocity function by its affine law. Then use the same derivative bridge and real affine certificate as in Uniform motion. This time their input is velocity, so the resulting slope a is acceleration.\n"
+"\n"
+"The hypothesis describes the velocity of an existing trajectory. This level proves a consequence of that hypothesis; constructing a quadratic position function is a later exercise."
+msgstr "A aceleração instantânea é a derivada da velocidade instantânea em relação ao tempo. A API de FreeParticle não tem uma definição separada de aceleração. Escrevemos diretamente §0.\n"
+"\n"
+"§1\n"
+"\n"
+"Use o resultado anterior para substituir a função velocidade inteira por sua expressão afim. Em seguida, aplique o mesmo teorema que liga as derivadas e a mesma prova da derivada de uma função afim real que usou em Movimento uniforme. Agora derivamos a velocidade, portanto a inclinação a é a aceleração.\n"
+"\n"
+"A hipótese descreve a velocidade em uma trajetória dada. Neste nível, você prova uma consequência dessa hipótese. A construção de uma função quadrática para a posição fica para um exercício posterior."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:8
+msgid "Instantaneous velocity at rest"
+msgstr "Velocidade instantânea em repouso"
+
+#. §0: $$
+#. x(t)=x_0\\quad\\Longrightarrow\\quad v(t)=0.
+#. $$
+#. §1: `s.velocity q t`
+#. §2: `s : FreeParticle`
+#. §3: `q`
+#. §4: `fun _ : Time => x₀`
+#. §5: `exact h`
+#. §6: `h`
+#. §7: `change`
+#. §8: `Time.deriv (fun _ : Time => x₀) t = 0`
+#: Game/Levels/UniformMotion/L05_AtRest.lean:12
+msgid "Instantaneous velocity is the rate of change of position at one instant: the derivative of the trajectory. For a graph, this is its slope at that instant. A horizontal position graph has slope zero.\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib writes instantaneous velocity as §1. Here §2 supplies the particle model, while §3 supplies the trajectory. Its mass does not enter this kinematic calculation. A trajectory alone does not assert an equation of motion.\n"
+"\n"
+"The expression §4 is a constant function: it returns x₀ for every time, ignoring its input.\n"
+"\n"
+"The tactic §5 finishes a goal when §6 proves it. You can also supply a library theorem and its arguments this way.\n"
+"\n"
+"Use §7 to display the goal as §8. Then use Physlib's derivative theorem for constant functions. Constant functions are differentiable, and this theorem supplies their derivative value."
+msgstr "A velocidade instantânea é a taxa de variação da posição em um dado instante, ou seja, a derivada da trajetória. No gráfico da posição em função do tempo, ela corresponde à inclinação naquele instante. Se o gráfico é horizontal, a inclinação é zero.\n"
+"\n"
+"§0\n"
+"\n"
+"Na Physlib, escrevemos a velocidade instantânea como §1. Aqui, §2 fornece o modelo da partícula e §3 fornece a trajetória. A massa não entra nesse cálculo de cinemática. Fornecer uma trajetória, por si só, não implica que ela satisfaça uma equação do movimento.\n"
+"\n"
+"A expressão §4 é uma função constante. Ela ignora a entrada e devolve x₀ para qualquer instante.\n"
+"\n"
+"A tática §5 resolve uma meta quando §6 é uma prova dela. Você também pode fornecer dessa forma um teorema da biblioteca e seus argumentos.\n"
+"\n"
+"Use §7 para exibir a meta na forma §8. Depois, aplique o teorema da Physlib sobre a derivada de funções constantes. Essas funções são deriváveis, e o teorema fornece o valor de sua derivada."
+
+#. §0: `t.val`
+#: Game/Doc/UniformMotion.lean:4
+msgid "Instants; §0 is the coordinate in a chosen origin and time unit."
+msgstr "Instantes. §0 é a coordenada para a origem e a unidade de tempo escolhidas."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:28
+msgid "Introduce an arbitrary time, then apply your single-instant result."
+msgstr "Introduza um instante arbitrário e aplique o resultado para um único instante."
+
+#. §0: `v₂ = 2 * v₁`
+#. §1: $$
+#. v_2=2v_1\\quad\\Longrightarrow\\quad p_2=2p_1.
+#. $$
+#. §2: `hdouble`
+#. §3: `ring`
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:12
+msgid "Keep the mass fixed and compare two trajectories whose velocities at an instant satisfy §0.\n"
+"\n"
+"§1\n"
+"\n"
+"Momentum is proportional to velocity. Prove that the second momentum is twice the first, for any values satisfying the hypothesis. This includes negative velocities and zero.\n"
+"\n"
+"Expand both momentum expressions, insert §2, and use §3 to rearrange the products. No numerical measurements are needed."
+msgstr "Mantenha a massa fixa e compare duas trajetórias cujas velocidades em determinado instante satisfazem §0.\n"
+"\n"
+"§1\n"
+"\n"
+"A quantidade de movimento é proporcional à velocidade. Prove que a segunda quantidade de movimento é o dobro da primeira para quaisquer valores que satisfaçam a hipótese. Isso inclui velocidades negativas e zero.\n"
+"\n"
+"Expanda as duas expressões da quantidade de movimento, insira §2 e use §3 para reorganizar os produtos. Não são necessárias medidas numéricas."
+
+#. §0: $E_k=\\frac12 mv^2$
+#. §1: $$
+#. E_k=\\frac12 mv^2,\\qquad E_k=\\frac12\\cdot2\\cdot3^2=9\\ \\mathrm{J}.
+#. $$
+#. §2: `s.kineticEnergy q t`
+#. §3: `FreeParticle.kineticEnergy`
+#. §4: `v^2`
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:12
+msgid "Kinetic energy is the energy associated with motion. For this classical particle, §0. The square makes velocity enter differently from the momentum formula.\n"
+"\n"
+"§1\n"
+"\n"
+"Physlib calls this quantity §2. With mass in kilograms and velocity in metres per second, energy is in joules, written J.\n"
+"\n"
+"Return to mass 2 kg and velocity 3 m/s. Rewrite with §3, insert the measurements, and check the arithmetic. In Lean, §4 means v squared."
+msgstr "A energia cinética é a energia associada ao movimento. Para esta partícula clássica, temos §0. Por causa do quadrado, a velocidade entra nessa fórmula de maneira diferente da que entra na fórmula da quantidade de movimento.\n"
+"\n"
+"§1\n"
+"\n"
+"A Physlib chama essa grandeza de §2. Com a massa em quilogramas e a velocidade em metros por segundo, a energia é dada em joules, cujo símbolo é J.\n"
+"\n"
+"Volte à massa de 2 kg e à velocidade de 3 m/s. Reescreva com §3, insira as medidas e confira o cálculo. No Lean, §4 significa v ao quadrado."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:8
+msgid "Mass times velocity"
+msgstr "Massa vezes velocidade"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:20
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:23
+msgid "Mass two at velocity minus three gives momentum minus six."
+msgstr "Com massa 2 e velocidade −3, a quantidade de movimento é −6."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:22
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:25
+msgid "Mass two at velocity three gives kinetic energy nine."
+msgstr "Com massa 2 e velocidade 3, a energia cinética é 9."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:22
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:25
+msgid "Mass two at velocity three gives momentum six."
+msgstr "Com massa 2 e velocidade 3, a quantidade de movimento é 6."
+
+#. §0: $x(t)=x_0+vt$
+#: Game/Levels/UniformMotion.lean:13
+msgid "Meet Physlib's free-particle model, then describe its motion along a straight line. The model stores a positive mass; its trajectory and equation of motion are supplied separately.\n"
+"\n"
+"For uniform motion, equal time intervals give equal displacements. In a chosen coordinate system the position law is §0. We use metres and seconds throughout. The final boss connects interval averages to instantaneous velocity.\n"
+"\n"
+"Start here after the Natural Number Game. We introduce the Lean tools you need, and supply the calculus fact for a straight line. Acceleration will later connect these motions to the zero-force equation of motion."
+msgstr "Conheça o modelo de partícula livre da Physlib e descreva o movimento dessa partícula ao longo de uma reta. O modelo armazena uma massa positiva. A trajetória e a equação do movimento são fornecidas separadamente.\n"
+"\n"
+"No movimento uniforme, intervalos de tempo iguais correspondem a deslocamentos iguais. No sistema de coordenadas escolhido, a função horária da posição é §0. Usaremos sempre metros e segundos. O desafio final relaciona as velocidades médias em intervalos de tempo à velocidade instantânea.\n"
+"\n"
+"Comece aqui depois de concluir o Natural Number Game. Vamos apresentar as ferramentas do Lean de que você precisa e fornecer o resultado de cálculo diferencial para uma reta. Mais adiante, no mundo “Aceleração”, vamos relacionar esses movimentos à equação do movimento para uma força resultante nula."
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:8
+msgid "Meet the free particle"
+msgstr "Conheça a partícula livre"
+
+#: Game.lean:27
+msgid "Momentum and energy"
+msgstr "Quantidade de movimento e energia"
+
+#: Game/Levels/MomentumEnergy.lean:11
+msgid "Momentum and kinetic energy"
+msgstr "Quantidade de movimento e energia cinética"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:8
+msgid "Momentum has a direction"
+msgstr "A quantidade de movimento tem direção e sentido"
+
+#: Game.lean:27
+msgid "Motion algebra"
+msgstr "Álgebra do movimento"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:29
+msgid "Name a function equality for the constant velocity, rewrite it, then differentiate the constant."
+msgstr "Dê um nome à igualdade entre a função velocidade e uma função constante, reescreva com ela e derive a constante."
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:30
+msgid "Name the preceding conserved-product result at c = 1, then simplify the powers in that fact."
+msgstr "Dê um nome ao resultado anterior de conservação do produto para c = 1 e simplifique as potências nessa igualdade."
+
+#: Game/Doc/Thermodynamics.lean:24
+msgid "Natural logarithm; physical inputs here are positive, dimensionless ratios."
+msgstr "Logaritmo natural. Aqui os argumentos físicos são razões positivas e adimensionais."
+
+#: Game/Doc/Thermodynamics.lean:4
+msgid "Nonnegative absolute temperature in chosen units; Celsius readings require an offset."
+msgstr "Temperatura absoluta não negativa nas unidades escolhidas. Leituras em graus Celsius exigem um ajuste do zero."
+
+#: Game/Doc/Thermodynamics.lean:7
+msgid "Nonnegative absolute-temperature coordinate."
+msgstr "Valor numérico não negativo da temperatura absoluta."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:40
+msgid "Now cancel the nonzero elapsed time in the middle expression."
+msgstr "Agora cancele o intervalo de tempo não nulo na expressão intermediária."
+
+#. §0: $U$
+#. §1: $V$
+#. §2: $N$
+#. §3: $N$
+#. §4: `entropy c R s₀ U₀ V₀ N₀ U V N`
+#. §5: $$
+#. \\begin{aligned}
+#. S(U,V,N)={}&Ns_0+NR\\Bigl[c\\ln(U/U_0)\\\\ %
+#. &\\qquad+\\ln(V/V_0)\\\\ %
+#. &\\qquad-(c+1)\\ln(N/N_0)\\Bigr].
+#. \\end{aligned}
+#. $$
+#. §6: `Real.log`
+#. §7: `Real.log_one`
+#. §8: $\\ln 1=0$
+#. §9: $U=V=N=1$
+#. §10: `norm_num [entropy, Real.log_one]`
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:10
+msgid "Now describe an ideal-gas state. The variables are macroscopic: §0 is internal energy, §1 is volume, and §2 is the amount of gas. Physical states and reference scales are positive. We will compare states at fixed §3, with equal entropy when a process is isentropic.\n"
+"\n"
+"Physlib represents this model through an entropy function, not an IdealGas structure. Its function is §4. R is the matching gas constant; c is a dimensionless model parameter. The reference constants U₀, V₀, N₀ and s₀ fix the entropy convention.\n"
+"\n"
+"§5\n"
+"\n"
+"This is the entropy formula represented by Physlib. You need not develop logarithms: §6 is the natural logarithm, and §7 says §8.\n"
+"\n"
+"Choose consistent units so the positive reference values U₀, V₀ and N₀ are all 1. At the reference state §9, every ratio is 1. Prove that the entropy is s₀. §10 opens the supplied formula and calculates."
+msgstr "Descreva agora um estado de gás ideal com variáveis macroscópicas. §0 é a energia interna, §1 é o volume e §2 é a quantidade de matéria do gás. Os valores das variáveis físicas e as escalas de referência são positivos. Vamos comparar estados com §3 fixo e com entropias iguais quando o processo for isentrópico.\n"
+"\n"
+"A Physlib representa esse modelo pela função de entropia §4, sem usar uma estrutura IdealGas. R é a constante dos gases correspondente e c é um parâmetro adimensional do modelo. As constantes de referência U₀, V₀, N₀ e s₀ fixam a convenção para a entropia.\n"
+"\n"
+"§5\n"
+"\n"
+"Essa é a fórmula da entropia na Physlib. Você não precisa desenvolver a teoria dos logaritmos. §6 é o logaritmo natural e §7 afirma que §8.\n"
+"\n"
+"Escolha unidades coerentes para que os valores de referência positivos U₀, V₀ e N₀ sejam todos iguais a 1. No estado de referência §9, cada razão vale 1. Prove que a entropia vale s₀. Use §10 para expandir a fórmula fornecida e fazer o cálculo."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:32
+msgid "Open the definition of velocity with change, then find the constant-function derivative theorem."
+msgstr "Expanda a definição de velocidade com change e procure o teorema da derivada de uma função constante."
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:31
+msgid "Open the entropy formula: all three logarithms are log(1)."
+msgstr "Expanda a fórmula da entropia. Os três logaritmos são log(1)."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:22
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:25
+msgid "Opposite velocities give equal kinetic energies."
+msgstr "Velocidades opostas dão a mesma energia cinética."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:35
+msgid "Opposite velocities have the same square and therefore the same kinetic energy. Momentum distinguishes these directions; kinetic energy does not."
+msgstr "Velocidades opostas têm o mesmo quadrado e, portanto, a mesma energia cinética. A quantidade de movimento distingue os sentidos, mas a energia cinética não."
+
+#. §0: $$
+#. U_a^c V_a=U_b^c V_b.
+#. $$
+#. §1: `Real.rpow`
+#. §2: `Ua ^ c`
+#. §3: `adiabatic_relation_Ua_mul_Va_eq_Ub_mul_Vb`
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:10
+msgid "Physlib also expresses the same equal-entropy relation without logarithms: Ua^c * Va = Ub^c * Vb.\n"
+"\n"
+"§0\n"
+"\n"
+"Here c is a real number. Lean writes the real power using §1; the notation §2 chooses it because c has type ℝ. Positive energies make these real powers suitable for the thermodynamic model.\n"
+"\n"
+"Use §3 with the same hypotheses as before. Its name is long, but the proof has the same structure: positive state data plus equal entropy imply a relation between the two states."
+msgstr "A Physlib também expressa a mesma relação de igualdade das entropias sem logaritmos, na forma Ua^c * Va = Ub^c * Vb.\n"
+"\n"
+"§0\n"
+"\n"
+"Aqui c é um número real. O Lean usa §1 para a potência real. A notação §2 seleciona essa operação porque c tem tipo ℝ. A positividade das energias torna essas potências reais adequadas ao modelo termodinâmico.\n"
+"\n"
+"Use §3 com as mesmas hipóteses de antes. O nome é longo, mas a estrutura da prova é a mesma. Os valores de estado positivos e as entropias iguais implicam uma relação entre os dois estados."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:38
+msgid "Physlib's instantaneous velocity agrees with the coefficient v. The supplied calculus fact certifies the derivative of a real straight line; the bridge connects that fact to the library's Time and velocity APIs."
+msgstr "A velocidade instantânea definida na Physlib coincide com o coeficiente v. O resultado de cálculo diferencial fornecido estabelece a derivada de uma função afim real. O teorema de ligação conecta esse fato às interfaces da biblioteca para Time e para a velocidade."
+
+#: Game/Levels/UniformMotion/L02_Position.lean:8
+msgid "Position is a function"
+msgstr "A posição como função"
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:31
+msgid "Positive mass lets Physlib deduce zero acceleration from the zero-force equation of motion. The equation is an assumption about the trajectory, while positive mass is stored in the particle."
+msgstr "A massa positiva permite à Physlib deduzir a aceleração nula da equação de movimento com força resultante nula. A equação é uma hipótese sobre a trajetória, enquanto a prova de que a massa é positiva fica armazenada na partícula."
+
+#: Game/Doc/UniformMotion.lean:13
+msgid "Positive mass; trajectories and equations of motion are supplied separately."
+msgstr "Massa positiva. Trajetórias e equações de movimento são fornecidas à parte."
+
+#: Game/Doc/Tactics.lean:15
+msgid "Proves equality by definitions; a preceding rewrite may already close the goal."
+msgstr "Prova uma igualdade por definição. Uma reescrita anterior pode já ter resolvido a meta."
+
+#: Game/Doc/Tactics.lean:9
+msgid "Proves numerical equalities and inequalities after measurements are substituted."
+msgstr "Prova igualdades e desigualdades numéricas após a substituição dos valores medidos."
+
+#: Game/Doc/Tactics.lean:18
+msgid "Proves polynomial identities; it does not cancel variable denominators."
+msgstr "Prova identidades polinomiais. Não cancela denominadores que contêm variáveis."
+
+#. §0: `U ^ c`
+#: Game/Doc/Thermodynamics.lean:30
+msgid "Real powers §0, used here with positive U."
+msgstr "Potências §0 de expoente real, aqui com U positivo."
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:30
+msgid "Replace both momenta by mass times velocity, then use the doubling hypothesis."
+msgstr "Substitua cada quantidade de movimento pelo produto da massa pela velocidade e use a hipótese de que a velocidade dobrou."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:29
+msgid "Replace both position values using hpos. The remaining goal is a polynomial identity."
+msgstr "Substitua as duas posições usando hpos. A meta restante é uma identidade polinomial."
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:22
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:25
+msgid "Rest is uniform motion with velocity zero."
+msgstr "O repouso é um movimento uniforme com velocidade zero."
+
+#. §0: $$
+#. v(t)=v\\quad\\Longrightarrow\\quad a(t)=0.
+#. $$
+#. §1: `have`
+#. §2: `funext`
+#. §3: `fun _ : Time => v`
+#. §4: `PhysicsGame.linear_velocity_at`
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:13
+msgid "Return to the position law x₀ + v * t.val. You already proved that its velocity is v at every instant. Show that its acceleration is zero.\n"
+"\n"
+"§0\n"
+"\n"
+"First use §1 and §2 to name an equality hv between the entire velocity function and the constant function §3. Prove its pointwise goal using §4 from Uniform motion.\n"
+"\n"
+"Rewrite with hv, then apply Physlib's constant derivative theorem. A nonzero constant velocity still gives zero acceleration: the particle need not be at rest."
+msgstr "Volte à lei de posição x₀ + v * t.val. Você já provou que a velocidade é v a cada instante. Mostre que a aceleração é zero.\n"
+"\n"
+"§0\n"
+"\n"
+"Primeiro use §1 e §2 para dar o nome hv a uma igualdade entre toda a função velocidade e a função constante §3. Prove a igualdade ponto a ponto com §4 de Movimento uniforme.\n"
+"\n"
+"Reescreva com hv e aplique o teorema da Physlib sobre a derivada de uma constante. Até uma velocidade constante não nula dá aceleração zero. A partícula não precisa estar em repouso."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:8
+msgid "Reverse direction, keep the energy"
+msgstr "Inverta o sentido sem mudar a energia"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:30
+msgid "Rewrite the velocity function using the previous exercise, then apply the derivative bridge."
+msgstr "Reescreva a função velocidade com o exercício anterior e aplique o teorema que liga as duas derivadas."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:30
+msgid "Rewrite the velocity law, use ring for the numerator, and cancel the nonzero elapsed time."
+msgstr "Reescreva com a lei da velocidade, use ring no numerador e cancele o intervalo de tempo não nulo."
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:23
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:26
+msgid "Smooth free-particle dynamics conserves kinetic energy."
+msgstr "O movimento suave de uma partícula livre conserva a energia cinética."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:20
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:23
+msgid "Smooth free-particle dynamics gives constant velocity."
+msgstr "A dinâmica de uma partícula livre com trajetória suave implica velocidade constante."
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:24
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:27
+msgid "Smooth zero-acceleration motion has constant velocity."
+msgstr "Um movimento suave com aceleração nula tem velocidade constante."
+
+#: Game/Doc/Tactics.lean:39
+msgid "Solves linear real/rational arithmetic from existing hypotheses; it does not supply physical laws."
+msgstr "Resolve problemas de aritmética linear com reais ou racionais a partir das hipóteses disponíveis. Não fornece leis físicas."
+
+#. §0: $c=1$
+#. §1: $U_aV_a=U_bV_b$
+#. §2: $$
+#. c=1\\quad\\Longrightarrow\\quad U_aV_a=U_bV_b.
+#. $$
+#. §3: `have h := ...`
+#. §4: `PhysicsGame.isentropic_energy_volume`
+#. §5: `norm_num at h`
+#. §6: `exact h`
+#. §7: $c=1$
+#. §8: `linarith`
+#. §9: `h : 2 * x = 10`
+#. §10: `x = 5`
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:11
+msgid "Specialise the previous result to the model parameter §0. The real first power simplifies, leaving §1.\n"
+"\n"
+"§2\n"
+"\n"
+"The tactic §3 names an intermediate result. Obtain h from your earned §4, passing 1 for c and then the remaining parameters and hypotheses. §5 simplifies its real first powers; §6 finishes.\n"
+"\n"
+"This §7 case is a deliberately simple parameter choice, not a universal value for every gas. For the numerical challenge next, §8 combines real arithmetic equalities and inequalities. For example, from a hypothesis §9 it can prove §10. It solves the arithmetic after the physical invariant has been supplied."
+msgstr "Especialize o resultado anterior para o parâmetro §0 do modelo. Ao simplificar as potências reais de expoente um, resta §1.\n"
+"\n"
+"§2\n"
+"\n"
+"A tática §3 nomeia um resultado intermediário. Obtenha h a partir do teorema §4 já demonstrado, passando 1 para c e depois os demais parâmetros e hipóteses. §5 simplifica as potências reais de expoente um e §6 conclui a prova.\n"
+"\n"
+"O caso §7 foi escolhido pela simplicidade. Esse valor não é universal para todos os gases. No próximo desafio numérico, §8 combina igualdades e desigualdades entre números reais. Por exemplo, a partir da hipótese §9, essa tática pode provar §10. Ela resolve a parte aritmética depois que você fornece o invariante físico."
+
+#. §0: `change Time.deriv (fun u : Time => x₀ + v * u.val) t = v`
+#. §1: `apply Time.deriv_eq_of_hasDerivAt`
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:31
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:30
+msgid "Start with §0, then §1."
+msgstr "Comece com §0 e depois use §1."
+
+#. §0: `apply PhysicsGame.zero_acceleration_constant_velocity s q`
+#. §1: `·`
+#. §2: `exact PhysicsGame.free_particle_zero_acceleration s q hLaw`
+#. §3: `exact hcont`
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:28
+msgid "Start with §0. In the first §1 goal use §2; in the second use §3."
+msgstr "Comece com §0. Na primeira meta marcada com §1 use §2 e na segunda use §3."
+
+#. §0: `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`
+#. §1: `·`
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:33
+msgid "Start with §0. Use a §1 bullet for each remaining goal."
+msgstr "Comece com §0. Use um marcador §1 para cada meta restante."
+
+#. §0: $$
+#. v(t)=v_0+at\\quad\\Longrightarrow\\quad \\bar a=a.
+#. $$
+#. §1: `have h : P := by`
+#. §2: `ring`
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:12
+msgid "Suppose the instantaneous velocity of a trajectory is v₀ + a * t.val at every instant. The coefficient a is the slope of its velocity graph.\n"
+"\n"
+"§0\n"
+"\n"
+"Prove that every interval with nonzero elapsed time has average acceleration a. First rewrite both velocities using hvel. Then establish the numerator identity with a local fact.\n"
+"\n"
+"The tactic §1 opens a proof of P, then makes the result available as h in the original goal. Indent its proof. Here §2 proves the change-in-velocity identity; the cancellation theorem finishes the quotient."
+msgstr "Suponha que a velocidade instantânea em uma trajetória seja v₀ + a * t.val a cada instante. O coeficiente a é a inclinação da reta no gráfico da velocidade.\n"
+"\n"
+"§0\n"
+"\n"
+"Prove que a aceleração média é a em todo intervalo de duração não nula. Primeiro reescreva as duas velocidades usando hvel. Depois demonstre a identidade do numerador como resultado auxiliar.\n"
+"\n"
+"A tática §1 inicia uma prova de P e depois disponibiliza o resultado com o nome h na meta original. Aumente o recuo para escrever a prova. Aqui §2 prova a identidade da variação da velocidade e o teorema de cancelamento resolve o quociente."
+
+#: Game/Levels/Thermodynamics.lean:11
+msgid "Temperature and an Ideal Gas"
+msgstr "Temperatura e gás ideal"
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:35
+msgid "The average acceleration is −2 m/s². Endpoint measurements alone do not say that acceleration was constant throughout the interval."
+msgstr "A aceleração média é −2 m/s². Só com as medidas nas extremidades não se pode afirmar que a aceleração foi constante durante todo o intervalo."
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:7
+msgid "The case c = 1"
+msgstr "O caso c = 1"
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:29
+msgid "The conserved-product theorem takes the same arguments as the logarithmic theorem."
+msgstr "O teorema de conservação do produto recebe os mesmos argumentos que o teorema logarítmico."
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:25
+msgid "The constructor and value theorem fit together directly."
+msgstr "O teorema sobre o valor se aplica diretamente ao construtor."
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:37
+msgid "The equation of motion and smoothness imply zero acceleration, then constant velocity, then conserved kinetic energy. You have connected a physical law to a conservation result, using Physlib's existing definitions and theorem. This completes the current mechanics branch."
+msgstr "Da equação de movimento e da suavidade deduzimos primeiro a aceleração nula, depois a velocidade constante e por fim a conservação da energia cinética. Você ligou uma lei física a um resultado de conservação usando as definições e o teorema da Physlib. Aqui termina o ramo atual de mecânica."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:34
+msgid "The first goal says the explicit function obeys its own formula at every instant."
+msgstr "A primeira meta afirma que a função explícita satisfaz sua própria fórmula a cada instante."
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:20
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:23
+msgid "The free-particle equation implies zero acceleration."
+msgstr "A equação de movimento da partícula livre implica aceleração nula."
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:8
+msgid "The free-particle equation of motion"
+msgstr "A equação de movimento da partícula livre"
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:20
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:23
+msgid "The given initial and final absolute temperatures differ by fifty."
+msgstr "As temperaturas absolutas inicial e final dadas diferem em 50."
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:21
+#: Game/Levels/Thermodynamics/L08_Compression.lean:24
+msgid "The given isentropic compression halves the volume."
+msgstr "A compressão isentrópica dada reduz o volume à metade."
+
+#. §0: `x₀ + v * t.val`
+#. §1: $$
+#. x(t)=x_0+vt\\quad\\Longrightarrow\\quad \\frac{dx}{dt}=v.
+#. $$
+#. §2: `PhysicsGame.Calculus.affine_hasDerivAt x₀ v τ`
+#. §3: `fun σ : ℝ => x₀ + v * σ`
+#. §4: `HasDerivAt f v τ`
+#. §5: `Time.deriv`
+#. §6: `change`
+#. §7: `Time.deriv_eq_of_hasDerivAt`
+#. §8: `apply`
+#. §9: `t.val`
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:12
+msgid "The graph of §0 is a straight line. Its slope is v, so we expect the instantaneous velocity to be v at any chosen instant.\n"
+"\n"
+"§1\n"
+"\n"
+"We supply one mathematical calculus fact: §2 proves that the real function §3 has derivative v at coordinate τ. The proposition §4 is a certificate that this derivative exists and equals v. You do not need to develop calculus from limits here.\n"
+"\n"
+"First expose §5 using §6, as in the previous level. Physlib's bridge §7 turns a real-coordinate derivative certificate into a time derivative.\n"
+"\n"
+"The tactic §8 works backwards: match the bridge's conclusion to the goal, then prove its remaining assumption. Finish by supplying the affine derivative certificate at §9."
+msgstr "O gráfico de §0 é uma reta. Sua inclinação é v, então esperamos que a velocidade instantânea seja v em qualquer instante escolhido.\n"
+"\n"
+"§1\n"
+"\n"
+"Fornecemos um resultado de cálculo diferencial. O teorema §2 prova que a função real §3 tem derivada v no ponto de coordenada τ. Uma prova de §4 certifica que essa derivada existe e é igual a v. Aqui você não precisa desenvolver o cálculo diferencial a partir de limites.\n"
+"\n"
+"Como no nível anterior, primeiro use §6 para tornar §5 visível. O teorema de ligação §7 da Physlib transforma uma prova sobre a derivada em relação à coordenada real em um resultado sobre a derivada em relação ao tempo.\n"
+"\n"
+"A tática §8 raciocina de trás para a frente. Ela faz a conclusão do teorema de ligação corresponder à meta. Depois disso, resta provar a hipótese do teorema. Para concluir, forneça a prova sobre a derivada da função afim em §9."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:34
+msgid "The kinetic energy is 9 J. This quantity is different from the momentum, which was 6 kg m/s for the same mass and velocity."
+msgstr "A energia cinética é de 9 J. A quantidade de movimento é outra grandeza e valia 6 kg m/s para a mesma massa e velocidade."
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:22
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:25
+msgid "The measured average acceleration is minus two."
+msgstr "A aceleração média medida é −2."
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:32
+msgid "The momentum is -6 kg m/s. Its magnitude is 6, and its sign records the direction of motion. A negative momentum does not mean a negative mass."
+msgstr "A quantidade de movimento é -6 kg m/s. Seu módulo é 6 e seu sinal indica o sentido do movimento. Uma quantidade de movimento negativa não implica massa negativa."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:34
+msgid "The momentum is 6 kg m/s in the positive direction. Mass and velocity both enter the momentum formula."
+msgstr "A quantidade de movimento é de 6 kg m/s no sentido positivo. Tanto a massa quanto a velocidade entram na fórmula."
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:26
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:29
+msgid "The normalised reference state has entropy s₀."
+msgstr "A entropia do estado de referência normalizado é s₀."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:8
+msgid "The origin cancels"
+msgstr "A posição inicial se cancela"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:25
+msgid "The particle stores both a mass and a proof that it is positive."
+msgstr "A partícula armazena a massa e uma prova de que ela é positiva."
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:29
+msgid "The positive-mass condition is built into the model, so every Physlib free particle supplies this proof. Next we describe a possible motion by giving its position as a function of time."
+msgstr "A condição de massa positiva faz parte do modelo. Por isso, toda partícula livre da Physlib fornece essa prova. A seguir, vamos descrever um movimento possível dando a posição em função do tempo."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:33
+msgid "The product U^c * V is the same at the two isentropic states. This is the actual invariant proved by the pinned Physlib model; it is not yet a statement about pressure or a complete heat-engine cycle."
+msgstr "O produto U^c * V tem o mesmo valor nos dois estados de igual entropia. Esse é o invariante demonstrado pela versão do modelo da Physlib usada aqui. Ainda não demonstramos nada sobre a pressão ou sobre um ciclo completo de uma máquina térmica."
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:35
+msgid "The reference value s₀ sets the entropy convention for this normalised amount of gas. The ratios inside the logarithms compare like quantities, so they are dimensionless."
+msgstr "O valor de referência s₀ fixa a convenção de entropia para essa quantidade normalizada de gás. As razões dentro dos logaritmos comparam grandezas de mesma natureza e, por isso, são adimensionais."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:39
+msgid "The remaining assumption is already one of your hypotheses."
+msgstr "A premissa restante já é uma de suas hipóteses."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:34
+msgid "The remaining goal is a HasDerivAt certificate about a real affine function."
+msgstr "Resta provar HasDerivAt para uma função afim real."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:8
+msgid "The same average on every interval"
+msgstr "A mesma velocidade média em qualquer intervalo"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:20
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:23
+msgid "The temperature constructor preserves its value."
+msgstr "O construtor de temperatura preserva o valor numérico."
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:31
+msgid "The temperature rise is 50 K. This calculation describes a change of state without asserting how much energy was transferred."
+msgstr "A temperatura aumenta 50 K. Esse cálculo descreve uma mudança de estado sem afirmar quanta energia foi transferida."
+
+#: Game/Levels/UniformMotion/L02_Position.lean:24
+#: Game/Levels/UniformMotion/L02_Position.lean:27
+msgid "The trajectory reaches position fourteen at time four."
+msgstr "A trajetória atinge a posição 14 no instante 4."
+
+#. §0: `rfl`
+#. §1: `rfl`
+#: Game/Levels/UniformMotion/L02_Position.lean:35
+msgid "The trajectory tells us where the object is, rather than only how far it travelled. The coefficient 3 suggests a constant rate of motion; later in this world we will verify it with Physlib's velocity definition.\n"
+"\n"
+"The familiar §0 tactic is also available in this world. A rewrite or calculation may finish a goal without a final §1."
+msgstr "A trajetória nos diz onde o objeto está e, portanto, dá mais informação do que a distância percorrida por si só. O coeficiente 3 sugere que a velocidade é constante. Mais adiante neste mundo, vamos verificar isso com a definição de velocidade da Physlib.\n"
+"\n"
+"Neste mundo você também pode usar a tática §0 que já conhece. Uma reescrita ou um cálculo pode resolver a meta sem a necessidade de um §1 no final."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:38
+msgid "The velocity intercept cancels. Average acceleration depends on the slope a, not the chosen initial velocity or time origin."
+msgstr "O termo constante da função velocidade se cancela. A aceleração média depende da inclinação a e independe da velocidade inicial e da origem dos tempos escolhidas."
+
+#. §0: $UV$
+#: Game/Levels/Thermodynamics/L08_Compression.lean:34
+msgid "The volume falls from 8 to 4 as internal energy doubles from 2 to 4, while §0 stays 16. You have now explored absolute temperature, entropy changes and a genuine thermodynamic invariant using Physlib."
+msgstr "O volume cai de 8 para 4 e a energia interna dobra de 2 para 4, enquanto §0 permanece igual a 16. Com a Physlib, você estudou a temperatura absoluta, as variações de entropia e um invariante termodinâmico."
+
+#: Game.lean:27
+msgid "Thermodynamics"
+msgstr "Termodinâmica"
+
+#. §0: `Temperature`
+#. §1: $$
+#. T=300\\ \\mathrm{K}.
+#. $$
+#. §2: `ℝ≥0`
+#. §3: `Temperature.ofNNReal`
+#. §4: `.val`
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:10
+msgid "Thermodynamics studies thermal states, energy and processes. Start with Physlib's §0, which wraps a nonnegative real number in a chosen absolute temperature scale.\n"
+"\n"
+"§1\n"
+"\n"
+"The notation §2 means nonnegative real numbers. §3 constructs a temperature from one; §4 reads its nonnegative value. Choose kelvin consistently here and check the value of 300 K using the library theorem.\n"
+"\n"
+"Zero represents absolute zero. This representation does not imply that any physical cooling process can reach it. Celsius readings need an offset before becoming absolute temperatures; −10 °C is not a negative absolute temperature."
+msgstr "A termodinâmica estuda os estados térmicos, a energia e os processos. Comece pelo tipo §0 da Physlib, que armazena um número real não negativo em uma escala de temperatura absoluta escolhida.\n"
+"\n"
+"§1\n"
+"\n"
+"A notação §2 indica os números reais não negativos. §3 constrói uma temperatura a partir de um desses números e §4 lê seu valor não negativo. Use sempre kelvin neste exercício e confira o valor de 300 K com o teorema da biblioteca.\n"
+"\n"
+"O zero representa o zero absoluto. Essa representação não implica que algum processo físico de resfriamento possa atingi-lo. É preciso somar uma constante à leitura em graus Celsius para obter a temperatura absoluta. −10 °C não é uma temperatura absoluta negativa."
+
+#. §0: $U$
+#. §1: $V$
+#. §2: $N$
+#. §3: $S(U,V,N)$
+#: Game/Levels/Thermodynamics.lean:12
+msgid "This branch introduces a different physical model: an ideal gas. It approximates a gas by neglecting the particles' own volume and their interactions apart from collisions. We study a macroscopic state, rather than tracking individual particle trajectories.\n"
+"\n"
+"Begin with absolute temperature, then describe a gas state using internal energy §0, volume §1 and amount of gas §2. The pinned Physlib module represents the ideal-gas model by an entropy function §3 and theorems about it; it does not package it in an IdealGas structure. The microscopic picture motivates the model but is not formalised by these exercises.\n"
+"\n"
+"The temperature type and entropy state coordinates are separate APIs. We use consistent units and positive physical state values. After exploring entropy, the boss asks you to determine the final volume of an isentropic compression, meaning a process with equal initial and final entropy. This branch follows Uniform Motion of a Free Particle; its proofs do not use calculus."
+msgstr "Este ramo introduz o modelo do gás ideal. Ele aproxima o comportamento de um gás desprezando o volume próprio das partículas e as interações entre elas, exceto as colisões. Estudamos o estado macroscópico sem acompanhar as trajetórias de cada partícula.\n"
+"\n"
+"Comece pela temperatura absoluta e descreva o estado do gás usando a energia interna §0, o volume §1 e a quantidade de matéria §2. A versão do módulo da Physlib usada aqui representa o gás ideal por meio de uma função de entropia §3 e de teoremas sobre ela. Não usa uma estrutura IdealGas. A descrição microscópica motiva o modelo, mas estes exercícios não a formalizam.\n"
+"\n"
+"O tipo das temperaturas e as coordenadas de estado da função de entropia têm interfaces distintas. Usamos unidades coerentes e valores positivos das variáveis físicas. Depois de estudar a entropia, você deve determinar no desafio final o volume ao fim de uma compressão isentrópica, com entropias inicial e final iguais. Este ramo vem depois de «Movimento uniforme de uma partícula livre». As demonstrações dispensam o cálculo diferencial e integral."
+
+#. §0: `t₂.val - t₁.val`
+#: Game/Doc/UniformMotion.lean:7
+msgid "Time coordinate; §0 is signed elapsed time."
+msgstr "Coordenada temporal. §0 é o intervalo de tempo com sinal."
+
+#: Game/Doc/UniformMotion.lean:19
+msgid "Time derivative. Lean defines it everywhere; physical use requires differentiability."
+msgstr "Derivada temporal. O Lean a define em todo ponto. O uso físico exige diferenciabilidade."
+
+#. §0: $$
+#. v(t)=v_0+at.
+#. $$
+#. §1: `funext u`
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:12
+msgid "To differentiate a velocity law, it helps to write equality of entire functions. The hypothesis gives equality at every instant; the goal equates the velocity function with the affine function itself.\n"
+"\n"
+"§0\n"
+"\n"
+"The tactic §1 proves two functions equal by choosing an arbitrary input u and asking you to prove their outputs equal. The remaining goal is exactly hvel at that instant.\n"
+"\n"
+"This step lets later rewrites replace a whole function inside Time.deriv."
+msgstr "Para derivar uma lei da velocidade, convém escrever uma igualdade entre as funções como um todo. A hipótese dá uma igualdade a cada instante. A meta iguala a função velocidade à própria função afim.\n"
+"\n"
+"§0\n"
+"\n"
+"Para provar que duas funções são iguais, a tática §1 escolhe uma entrada arbitrária u e pede que você prove que as saídas são iguais. A meta restante é exatamente hvel nesse instante.\n"
+"\n"
+"Essa etapa permite que, nas próximas reescritas, você substitua uma função inteira dentro de Time.deriv."
+
+#: Game.lean:27
+msgid "Trajectories"
+msgstr "Trajetórias"
+
+#. §0: `rw [hpos, htime]`
+#. §1: `norm_num`
+#: Game/Levels/UniformMotion/L02_Position.lean:31
+msgid "Try §0, then §1."
+msgstr "Tente §0 e depois §1."
+
+#: Game/Levels/UniformMotion.lean:12
+msgid "Uniform Motion of a Free Particle"
+msgstr "Movimento uniforme de uma partícula livre"
+
+#: Game.lean:27
+msgid "Uniform motion"
+msgstr "Movimento uniforme"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:9
+msgid "Uniform motion has zero acceleration"
+msgstr "No movimento uniforme, a aceleração é nula"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:23
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:26
+msgid "Uniform motion has zero acceleration."
+msgstr "No movimento uniforme, a aceleração é nula."
+
+#. §0: $$
+#. v(t)=v\\quad\\text{for every }t.
+#. $$
+#. §1: `∀ t : Time`
+#. §2: `intro t`
+#. §3: `PhysicsGame.linear_velocity_at`
+#: Game/Levels/UniformMotion/L07_Uniform.lean:12
+msgid "Uniform motion means that velocity is constant throughout the motion, not merely that one interval has a particular average.\n"
+"\n"
+"§0\n"
+"\n"
+"The goal now begins §1: the statement must hold at every instant. Use §2 to choose an arbitrary instant and leave the velocity equality as your goal. Then reuse your previous theorem §3 at that instant.\n"
+"\n"
+"Because t is arbitrary, this proves the statement for every instant; checking just a few numerical times would not suffice."
+msgstr "No movimento uniforme, a velocidade permanece constante durante todo o movimento. Não basta que um único intervalo tenha determinada velocidade média.\n"
+"\n"
+"§0\n"
+"\n"
+"Agora a meta começa com §1. A afirmação deve valer a cada instante. Use §2 para introduzir um instante arbitrário e deixar como meta a igualdade das velocidades. Em seguida, reutilize seu teorema anterior §3 nesse instante.\n"
+"\n"
+"Como t é arbitrário, isso prova a afirmação para todos os instantes. Verificar apenas alguns valores numéricos do tempo não seria suficiente."
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:29
+msgid "Use function extensionality, then specialise the velocity hypothesis."
+msgstr "Use a extensionalidade de funções e depois particularize a hipótese sobre a velocidade."
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:27
+msgid "Use p = m v again, keeping the minus sign in the velocity measurement."
+msgstr "Use novamente p = m v, mantendo o sinal de menos da velocidade medida."
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:29
+msgid "Use the c = 1 invariant to obtain a linear equation for Vb, then solve it."
+msgstr "Use o invariante para c = 1 para obter uma equação linear em Vb e resolva-a."
+
+#: Game/Levels/UniformMotion/L02_Position.lean:30
+msgid "Use the motion law at the instant in the goal, then insert the time coordinate."
+msgstr "Aplique a lei do movimento no instante da meta e substitua a coordenada temporal."
+
+#. §0: `v₂ = 2 * v₁`
+#. §1: $$
+#. v_2=2v_1\\quad\\Longrightarrow\\quad E_{k,2}=4E_{k,1}.
+#. $$
+#. §2: $E_k=\\frac12 mv^2$
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:12
+msgid "Use the same comparison, §0, but now consider kinetic energy.\n"
+"\n"
+"§1\n"
+"\n"
+"Velocity is squared in §2. Consequently the factor two is also squared, giving four times the energy at the same mass.\n"
+"\n"
+"Expand both energy expressions, substitute the velocity relation and prove the algebraic identity. As before, this compares possible states rather than describing the process of accelerating between them."
+msgstr "Use a mesma comparação, §0, mas considere agora a energia cinética.\n"
+"\n"
+"§1\n"
+"\n"
+"Em §2, a velocidade é elevada ao quadrado. Assim, o fator dois também é elevado ao quadrado e a energia passa a ser quatro vezes a original para a mesma massa.\n"
+"\n"
+"Expanda as duas expressões da energia, substitua a relação entre as velocidades e prove a identidade algébrica. Como antes, comparamos estados possíveis sem descrever o processo de aceleração entre eles."
+
+#. §0: `rw [hv₂, hv₁, hΔ]`
+#. §1: `norm_num`
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:31
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:27
+msgid "Use §0 followed by §1."
+msgstr "Use §0 e depois §1."
+
+#. §0: `rw [PhysicsGame.affine_velocity_function s q v₀ a hvel]`
+#. §1: `apply Time.deriv_eq_of_hasDerivAt`
+#. §2: `exact PhysicsGame.Calculus.affine_hasDerivAt v₀ a t.val`
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:31
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:31
+msgid "Use §0, then §1 and §2."
+msgstr "Use §0, depois §1 e §2."
+
+#. §0: `obtain ⟨v, hv⟩ := hvel`
+#. §1: `use s.mass * v`
+#. §2: `intro t`
+#. §3: `rw [FreeParticle.linearMomentum, hv]`
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:30
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:31
+msgid "Use §0, then §1, §2, and §3."
+msgstr "Use §0, depois §1, §2 e §3."
+
+#. §0: `rw [hpos, hpos]`
+#. §1: `ring`
+#: Game/Levels/UniformMotion/L03_Displacement.lean:30
+#: Game/Levels/UniformMotion/L07_Uniform.lean:29
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:35
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:30
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:30
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:28
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:30
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:31
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:31
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:31
+#: Game/Levels/Thermodynamics/L08_Compression.lean:30
+msgid "Use §0, then §1."
+msgstr "Use §0 e depois §1."
+
+#. §0: `use 0`
+#. §1: `intro t`
+#. §2: `exact PhysicsGame.stationary_velocity s x₀ t`
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:29
+msgid "Use §0, §1, then §2."
+msgstr "Use §0, §1 e depois §2."
+
+#. §0: `exact s.mass_pos`
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:26
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:37
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:41
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:35
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:40
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:28
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:33
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:26
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:32
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:28
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:32
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:30
+msgid "Use §0."
+msgstr "Utilize §0."
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:8
+msgid "Velocity changes"
+msgstr "A velocidade varia"
+
+#. §0: $p=mv$
+#. §1: $$
+#. p=mv,\\qquad p=2\\cdot3=6\\ \\mathrm{kg\\,m/s}.
+#. $$
+#. §2: `s.linearMomentum q t`
+#. §3: `s.mass`
+#. §4: `FreeParticle.linearMomentum`
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:12
+msgid "Velocity describes motion. Momentum also takes the particle's mass into account: §0. At a fixed velocity, momentum is proportional to mass.\n"
+"\n"
+"§1\n"
+"\n"
+"We continue in one dimension, using kilograms, metres and seconds. Physlib writes momentum as §2, where §3 is the particle's fixed positive mass. Its unit here is kg m/s. The definition can be evaluated on any trajectory; conservation will need extra assumptions later.\n"
+"\n"
+"A particle of mass 2 kg has velocity 3 m/s at the chosen instant. Find its momentum. Rewrite with §4, insert the two measurements, then calculate."
+msgstr "A velocidade descreve o movimento. A quantidade de movimento também leva em conta a massa da partícula, conforme §0. Com velocidade fixa, a quantidade de movimento é proporcional à massa.\n"
+"\n"
+"§1\n"
+"\n"
+"Continuamos em uma dimensão, usando quilogramas, metros e segundos. A Physlib escreve a quantidade de movimento como §2, em que §3 é a massa fixa e positiva da partícula. A unidade da quantidade de movimento aqui é kg m/s. Podemos calcular o valor definido em qualquer trajetória. Para provar a conservação, precisaremos de hipóteses adicionais mais adiante.\n"
+"\n"
+"Uma partícula de massa 2 kg tem velocidade de 3 m/s no instante escolhido. Encontre sua quantidade de movimento. Reescreva com §4, insira as duas medidas e faça o cálculo."
+
+#. §0: $$m a(t)=0.$$
+#. §1: `s.NewtonsSecondLaw q t`
+#. §2: `FreeParticle.accel_zero s q hLaw`
+#. §3: `Time.deriv (Time.deriv q)`
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:12
+msgid "We can evaluate velocity and acceleration for a trajectory without yet asserting a physical law. Now require the motion to obey Newton's second law with zero net force:\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib writes this condition as §1. The hypothesis hLaw says it holds at every instant. Since the particle's mass is positive, Physlib can cancel it and conclude that acceleration is zero everywhere.\n"
+"\n"
+"Use §2. Its conclusion uses §3, which agrees with the displayed acceleration by the definition of velocity. The next lesson will explain the smoothness assumption needed to go from zero acceleration to constant velocity."
+msgstr "Podemos calcular a velocidade e a aceleração em uma trajetória sem ainda pressupor uma lei física. Agora vamos exigir que o movimento obedeça à segunda lei de Newton com força resultante nula.\n"
+"\n"
+"§0\n"
+"\n"
+"A Physlib escreve essa condição como §1. A hipótese hLaw diz que ela vale a cada instante. Como a massa da partícula é positiva, a Physlib pode cancelá-la e concluir que a aceleração é sempre zero.\n"
+"\n"
+"Use §2. Sua conclusão emprega §3, que coincide com a aceleração exibida pela definição de velocidade. A próxima lição explicará a hipótese de suavidade necessária para passar de aceleração nula a velocidade constante."
+
+#. §0: `FreeParticle.Trajectory`
+#. §1: `Time → ℝ`
+#. §2: `q`
+#. §3: `q t`
+#. §4: `t`
+#. §5: $$
+#. x(t)=2+3t,\\qquad x(4)=14.
+#. $$
+#. §6: `t.val`
+#. §7: `hpos : ∀ u, q u = 2 + 3 * u.val`
+#. §8: `rw [hpos, htime]`
+#. §9: `norm_num`
+#: Game/Levels/UniformMotion/L02_Position.lean:12
+msgid "Welcome! We begin with an object moving along a straight track at a steady velocity. Describe its position at every instant using Physlib's §0, an abbreviation for §1. A function §2 assigns a position coordinate §3 to an instant §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Choose a time origin, a position origin, positive directions and consistent units: seconds and metres in this example. We use §6 as the time coordinate in those choices. This coordinate API leaves units implicit, so keep the same units throughout.\n"
+"\n"
+"The hypothesis §7 says that at every instant the position is 2 plus 3 times the time coordinate. Here 2 is the initial position in metres and 3 is the velocity coefficient in metres per second.\n"
+"\n"
+"Find the position when the time coordinate is 4. §8 replaces the position with the motion law and inserts the time. Then §9 checks the arithmetic. The inventory on the right explains each tactic."
+msgstr "Boas-vindas! Começamos com um objeto que se move em uma pista reta com velocidade constante. Descreva sua posição a cada instante usando §0 da Physlib, uma abreviação de §1. Uma função §2 associa a um instante §4 uma coordenada de posição §3.\n"
+"\n"
+"§5\n"
+"\n"
+"Escolha uma origem dos tempos, uma origem das posições, os sentidos positivos e unidades de medida coerentes entre si. Neste exemplo, usamos segundos e metros. Feitas essas escolhas, usamos §6 como coordenada de tempo. A interface de coordenadas deixa as unidades implícitas, então mantenha sempre as mesmas.\n"
+"\n"
+"A hipótese §7 diz que, a cada instante, a posição é igual a 2 mais 3 vezes a coordenada de tempo. Aqui, 2 é a posição inicial em metros e 3 é o coeficiente de velocidade em metros por segundo.\n"
+"\n"
+"Determine a posição quando a coordenada de tempo vale 4. A tática §8 substitui a posição pela expressão dada pela lei do movimento e insere o valor do tempo. Em seguida, §9 verifica o cálculo. O inventário explica cada tática."
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:30
+msgid "What constant quantity does the Acceleration boss supply, and what energy value would it determine?"
+msgstr "Que grandeza constante o desafio final de Aceleração fornece? Que valor de energia ela determina?"
+
+#. §0: `q t = x₀ + v * t.val`
+#. §1: `x₀`
+#. §2: `v`
+#. §3: $$
+#. \\Delta x=x(t_2)-x(t_1)=v(t_2-t_1).
+#. $$
+#. §4: `v`
+#. §5: `hpos`
+#. §6: `ring`
+#: Game/Levels/UniformMotion/L03_Displacement.lean:12
+msgid "Write the general straight-line motion law as §0. The real number §1 is the position at time coordinate zero; §2 may be positive, zero or negative.\n"
+"\n"
+"§3\n"
+"\n"
+"Subtract the positions at two instants. Show that the initial position cancels, leaving the coefficient §4 multiplied by the signed elapsed time.\n"
+"\n"
+"First use §5 to rewrite both positions. The new tactic §6 checks polynomial algebra over real numbers, including expanding brackets and cancelling matching terms. It is useful when the arithmetic contains variables rather than just numbers."
+msgstr "Escreva a lei geral do movimento retilíneo uniforme na forma §0. O número real §1 é a posição quando a coordenada de tempo vale zero. O coeficiente §2 pode ser positivo, nulo ou negativo.\n"
+"\n"
+"§3\n"
+"\n"
+"Calcule a diferença entre as posições em dois instantes. Mostre que a posição inicial se cancela e sobra o coeficiente §4 multiplicado pela diferença de tempos com seu sinal.\n"
+"\n"
+"Primeiro, use §5 para reescrever as duas posições. A nova tática §6 verifica os cálculos com polinômios sobre os números reais, inclusive o desenvolvimento de produtos e o cancelamento de termos opostos. Ela é útil quando os cálculos envolvem variáveis além de números."
+
+#. §0: `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by`
+#. §1: `funext u`
+#. §2: `exact PhysicsGame.linear_velocity_at s x₀ v u`
+#. §3: `rw [hv]`
+#. §4: `exact Time.deriv_const v`
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:30
+msgid "Write §0, followed by indented §1 and §2. Finish with §3 and §4."
+msgstr "Escreva §0 e depois §1 e §2 com recuo. Termine com §3 e §4."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:36
+msgid "You exhibited a single momentum value that works throughout the motion. The placement of the existential before the universal matters: the conserved value cannot depend on the instant."
+msgstr "Você encontrou um único valor da quantidade de movimento válido durante todo o movimento. O quantificador existencial vem antes do universal porque o valor conservado não pode depender do instante."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:33
+msgid "You have derived uniform motion from the free-particle equation of motion, keeping the positive-mass and smoothness conditions visible. Momentum and kinetic energy will use this result to establish conservation."
+msgstr "Você deduziu o movimento uniforme da equação de movimento da partícula livre, mantendo explícitas as condições de massa positiva e suavidade. Em Quantidade de movimento e energia cinética, você usará esse resultado para demonstrar leis de conservação."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:33
+msgid "You have proved constant velocity at every instant. Uniform motion can have positive, negative or zero velocity; “constant” does not mean “positive”."
+msgstr "Você provou que a velocidade é a mesma a cada instante. No movimento uniforme, a velocidade pode ser positiva, negativa ou nula. “Constante” não significa “positiva”."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:29
+msgid "Your interval and instantaneous results each identify a velocity. What common value connects them?"
+msgstr "Seus resultados para um intervalo e para um instante dão uma velocidade cada um. Que valor eles têm em comum?"
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:8
+msgid "Zero acceleration implies constant velocity"
+msgstr "Aceleração nula implica velocidade constante"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:8
+msgid "Zero is a constant velocity"
+msgstr "Zero também é uma velocidade constante"
+
+#. §0: `HasDerivAt f v τ`
+#: Game/Doc/UniformMotion.lean:22
+msgid "§0 certifies that f has derivative v at τ."
+msgstr "§0 certifica que a derivada de f em τ é v."
+
+#. §0: `intro t`
+#. §1: `∀ t, P t`
+#. §2: `P t`
+#: Game/Doc/Tactics.lean:24
+msgid "§0 chooses an arbitrary t when proving §1, leaving §2."
+msgstr "Ao provar §1, §0 escolhe um t arbitrário e deixa §2 como meta."
+
+#. §0: `exact h`
+#. §1: `exact theoremName arguments`
+#: Game/Doc/Tactics.lean:3
+msgid "§0 closes the goal with proof h; use §1 for a theorem."
+msgstr "§0 resolve a meta com a prova h. Para um teorema, use §1."
+
+#. §0: `apply Eq.trans (b := middle)`
+#. §1: `a = middle`
+#. §2: `middle = c`
+#. §3: `·`
+#: Game/Doc/UniformMotion.lean:43
+msgid "§0 creates goals §1 and §2. Use separate §3 bullets."
+msgstr "§0 cria as metas §1 e §2. Use um marcador §3 para cada uma."
+
+#. §0: `kineticEnergy_conserved s q hLaw hcont`
+#. §1: `ContDiff ℝ 2 q`
+#: Game/Doc/MomentumEnergy.lean:9
+msgid "§0 gives constant energy from the free-particle equation and §1."
+msgstr "§0 deduz a conservação da energia a partir da equação de movimento da partícula livre e de §1."
+
+#. §0: `velocity_const_of_zero_acc q hacc hcont`
+#. §1: `ContDiff ℝ 2 q`
+#: Game/Doc/Acceleration.lean:6
+msgid "§0 gives constant velocity from zero acceleration and §1."
+msgstr "§0 deduz que a velocidade é constante a partir da aceleração nula e de §1."
+
+#. §0: `accel_zero s q hLaw`
+#. §1: `∀ t, s.NewtonsSecondLaw q t`
+#: Game/Doc/Acceleration.lean:12
+msgid "§0 gives zero acceleration from §1, using positive mass."
+msgstr "§0 deduz de §1 que a aceleração é nula, usando o fato de que a massa é positiva."
+
+#. §0: `apply theoremName`
+#. §1: `·`
+#: Game/Doc/Tactics.lean:21
+msgid "§0 leaves the theorem’s assumptions as goals. Supply arguments as needed; use §1 for separate goals."
+msgstr "§0 deixa as hipóteses do teorema como metas. Forneça os argumentos necessários e separe as metas com §1."
+
+#. §0: `have h : P := by`
+#: Game/Doc/Tactics.lean:33
+msgid "§0 names an intermediate proof. Indent its proof, then return to the original indentation."
+msgstr "§0 dá um nome a uma prova intermediária. Aumente o recuo para escrever a prova e depois volte ao recuo original."
+
+#. §0: `obtain ⟨v, hv⟩ := h`
+#. §1: `h : ∃ v, P v`
+#: Game/Doc/Tactics.lean:30
+msgid "§0 opens §1, naming its witness v and proof hv."
+msgstr "§0 decompõe §1 na testemunha v e na prova hv."
+
+#. §0: `Time.deriv_const x₀`
+#: Game/Doc/UniformMotion.lean:25
+msgid "§0 proves that a constant position has derivative zero."
+msgstr "§0 prova que a derivada de uma posição constante é zero."
+
+#. §0: `mul_div_cancel_right₀ v hΔ`
+#. §1: `v * Δ / Δ = v`
+#. §2: `hΔ : Δ ≠ 0`
+#: Game/Doc/UniformMotion.lean:34
+msgid "§0 proves §1 for §2."
+msgstr "§0 prova §1 sob a hipótese §2."
+
+#. §0: `exact s.mass_pos`
+#. §1: `0 < s.mass`
+#: Game/Doc/UniformMotion.lean:40
+#: Game/Doc/Thermodynamics.lean:16
+msgid "§0 proves §1."
+msgstr "§0 prova §1."
+
+#. §0: `funext u`
+#. §1: `f = g`
+#. §2: `f u = g u`
+#: Game/Doc/Tactics.lean:36
+msgid "§0 reduces function equality §1 to §2 for arbitrary u."
+msgstr "§0 reduz a igualdade de funções §1 a §2 para um u arbitrário."
+
+#. §0: `change expression`
+#: Game/Doc/Tactics.lean:12
+msgid "§0 replaces the goal with a definitionally equal form."
+msgstr "§0 substitui a meta por uma forma igual por definição."
+
+#. §0: `rw [h₁, h₂]`
+#. §1: `rw [← h]`
+#: Game/Doc/Tactics.lean:6
+msgid "§0 rewrites using equalities in order; §1 rewrites backwards."
+msgstr "§0 reescreve usando as igualdades na ordem dada. §1 reescreve no sentido inverso."
+
+#. §0: `use value`
+#: Game/Doc/Tactics.lean:27
+msgid "§0 supplies an existential witness, leaving its property to prove."
+msgstr "§0 fornece uma testemunha para a afirmação de existência. Resta provar sua propriedade."
+
+#. §0: `Real.log 1 = 0`
+#: Game/Doc/Thermodynamics.lean:27
+msgid "§0."
+msgstr "§0."
+
+#. §0: `entropy c R s₀ U₀ V₀ N₀ U V N`
+#: Game/Doc/Thermodynamics.lean:19
+msgid "§0: ideal-gas entropy in fixed units.\n"
+"U, V, N are energy, volume and amount; c, R are model constants; subscript-zero values set references.\n"
+"Physical states and reference scales are positive. Equal entropy is a separate process assumption."
+msgstr "§0 dá a entropia de um gás ideal em unidades fixas. U, V e N são energia interna, volume e quantidade de matéria. c e R são constantes do modelo. O índice zero indica valores de referência. As variáveis de estado e as escalas de referência são positivas. A igualdade das entropias é uma hipótese separada sobre o processo."
+
+#. §0: `ℝ≥0`
+#: Game/Doc/Thermodynamics.lean:13
+msgid "§0: nonnegative real numbers."
+msgstr "§0 representa os números reais não negativos."
+
+#. §0: `Time → ℝ`
+#: Game/Doc/UniformMotion.lean:10
+msgid "§0: position over time; no equation of motion is assumed."
+msgstr "§0 dá a posição em função do tempo. Não se pressupõe nenhuma equação de movimento."
+
+#. §0: `ContDiff ℝ 2 q`
+#: Game/Doc/Acceleration.lean:3
+msgid "§0: q is twice continuously differentiable; this is not an equation of motion."
+msgstr "§0 indica que q tem duas derivadas contínuas. Não é uma equação de movimento."
+
+#. §0: `s.velocity q t = Time.deriv q t`
+#: Game/Doc/UniformMotion.lean:16
+msgid "§0: signed velocity; units are implicit."
+msgstr "§0 é a velocidade com sinal. As unidades ficam implícitas."
+
+#. §0: `affine_hasDerivAt x₀ v τ`
+#. §1: `x₀ + v * σ`
+#: Game/Doc/UniformMotion.lean:31
+msgid "§0: the real function §1 has derivative v."
+msgstr "§0 afirma que a função real §1 tem derivada v."
+
+#. §0: `s.mass * Time.deriv (s.velocity q) t = 0`
+#: Game/Doc/Acceleration.lean:9
+msgid "§0: the zero-force equation of motion, assumed separately."
+msgstr "§0 é a equação de movimento com força resultante nula, assumida à parte."
+
+#. §0: `s.kineticEnergy q t = (1 / 2) * s.mass * (s.velocity q t)^2`
+#: Game/Doc/MomentumEnergy.lean:6
+msgid "§0; nonnegative energy, in joules."
+msgstr "§0 dá a energia não negativa, em joules."
+
+#. §0: `s.linearMomentum q t = s.mass * s.velocity q t`
+#: Game/Doc/MomentumEnergy.lean:3
+msgid "§0; signed momentum, in kg m/s."
+msgstr "§0 dá a quantidade de movimento com sinal, em kg m/s."

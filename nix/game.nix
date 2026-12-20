@@ -24,7 +24,13 @@ stdenv.mkDerivation ({
     export HOME=$TMPDIR
     export GAME_REPOSITORY_ROOT="$PWD"
     cd ${lib.escapeShellArg (game.source_dir or ".")}
-    ${lake.setup game.packages}
+    ${lake.setup game.packages}${lib.concatStrings (lib.mapAttrsToList (name: patches: ''
+      pushd .lake/packages/${lib.escapeShellArg name}
+      ${lib.concatMapStrings (p: ''
+        patch -p1 < ${../content/patches + "/${game.repo}/${p}"}
+      '') patches}
+      popd
+    '') (game.package_patches or { }))}
     for d in ${mathlibCache}/*; do
       n=$(basename $d)
       if [ -d .lake/packages/$n ]; then

@@ -24,13 +24,13 @@ def errors(result):
             if d.get('severity') == 1]
 
 
-def replay(game, tree, lean):
+def replay(game, tree, lean, negative_every_level=False):
     directory = tree / game['dir']
     path = ':'.join(str(tree / p) for p in game['leanPath'])
     args = ['-D' + k + '=' + (str(v).lower() if isinstance(v, bool) else str(v))
             for k, v in game.get('options', {}).items()]
     session = SharedSession(directory, lean, path, str(directory), args)
-    results, worlds, first = [], set(), None
+    results, worlds, first, negative_levels = [], set(), None, 0
     try:
         for world, level in levels_of(directory):
             label = f'{world}/{level}'
@@ -41,7 +41,7 @@ def replay(game, tree, lean):
             if not proof:
                 raise ValueError(f'{label}: no authored reference found')
             inventory = level_inventory(meta)
-            if world not in worlds:
+            if negative_every_level or world not in worlds:
                 empty = session.check(world, level, [], inventory=inventory)
                 if empty.get('completed') or not any(s.get('goals') for s in empty.get('steps', [])):
                     raise ValueError(f'{label}: empty proof did not leave goals')
@@ -49,6 +49,7 @@ def replay(game, tree, lean):
                 if wrong.get('completed') or not errors(wrong):
                     raise ValueError(f'{label}: invalid proof was not rejected')
                 worlds.add(world)
+                negative_levels += 1
             result = session.check(world, level, proof, inventory=inventory, hovers=True)
             ok = result.get('completed') is True and not errors(result)
             results.append({'level': label, 'completed': ok,
@@ -66,6 +67,7 @@ def replay(game, tree, lean):
         session.close()
     return {'game': f"{game['owner']}/{game['repo']}", 'revision': game['revision'],
             'levels': results, 'world_negative_cases': len(worlds),
+            'level_negative_cases': negative_levels,
             'revisit_passed': bool(first), 'passed': all(r['completed'] for r in results)}
 
 
@@ -75,6 +77,8 @@ def main():
     parser.add_argument('--lean', required=True)
     parser.add_argument('--game', action='append', default=[])
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--negative-every-level', action='store_true',
+                        help='Check empty and invalid submissions at every level')
     args = parser.parse_args()
     catalog = json.loads((args.content / 'games.json').read_text())
     wanted = {g.lower() for g in args.game}
@@ -85,7 +89,7 @@ def main():
     failed = False
     for game in selected:
         try:
-            result = replay(game, args.content / 'tree', args.lean)
+            result = replay(game, args.content / 'tree', args.lean, args.negative_every_level)
         except Exception as error:
             result = {'game': f"{game['owner']}/{game['repo']}", 'passed': False, 'error': str(error)}
         report['games'].append(result)

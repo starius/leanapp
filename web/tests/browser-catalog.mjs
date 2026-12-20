@@ -67,7 +67,8 @@ try {
   }
   const images = await evaluate(`(async()=>{
     const games=await fetch('/api/games').then(r=>r.json());
-    return Promise.all(games.filter(g=>g.tile.image).map(async g=>{
+    for(const game of games)if(!game.tile?.image)throw Error('Missing game cover: '+game.repo);
+    return Promise.all(games.map(async g=>{
       const image=new Image();image.src='/api/data/'+g.owner+'/'+g.repo+'/'+g.tile.image;
       await image.decode();return {game:g.repo,width:image.naturalWidth};
     }));
@@ -103,6 +104,13 @@ try {
         assert.equal(result.solved.completed, true, game + ': ' + JSON.stringify(result.solved))
         console.log(`${game}: ${input.world}/${input.level} completed reference passed${negativeChecks ? '; goals and wrong proof checked' : ''}.`)
       }
+      const { game: _, ...first } = gameCases[0]
+      const revisited = await evaluate(`fetch('/api/lean/instances/'+${JSON.stringify(id)}+'/check',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(${JSON.stringify({ ...first, hovers: false })})
+      }).then(r=>r.json())`)
+      assert.equal(revisited.completed, true, game + ' first-level revisit')
+      console.log(`${game}: first-level revisit passed.`)
     } finally {
       await evaluate(`fetch('/api/lean/instances/'+${JSON.stringify(id)},{method:'DELETE'})`)
     }

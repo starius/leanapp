@@ -7,6 +7,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CatalogTest(unittest.TestCase):
+    def test_every_pinned_library_has_a_credit_or_build_only_notice(self):
+        pins = json.loads((ROOT / 'nix/sources.json').read_text())
+        credits = json.loads((ROOT / 'credits/components.json').read_text())
+        named = {item['lake'] for item in credits['components'] if 'lake' in item}
+        covered = named | set(credits['buildOnly'])
+        self.assertEqual({item['name'] for item in pins['lake'].values()} - covered, set())
+
     def test_each_game_has_one_group_and_a_matching_build_pin(self):
         catalog = json.loads((ROOT / 'content/games.json').read_text())
         pins = json.loads((ROOT / 'nix/sources.json').read_text())
@@ -23,6 +30,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(pin.get('source_dir', '.'), game.get('source_dir', '.'))
                 self.assertEqual(pin.get('validation_targets', []), game.get('validation_targets', []))
                 self.assertEqual(pin.get('patches', []), game.get('patches', []))
+                self.assertEqual(pin.get('package_patches', {}), game.get('package_patches', {}))
                 source = Path(game.get('source_dir', '.'))
                 self.assertFalse(source.is_absolute())
                 self.assertNotIn('..', source.parts)

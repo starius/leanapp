@@ -21,6 +21,7 @@ Each release is published with two companion files:
 | lean4game client | `assets/client` | GPL-3.0 |
 | npm packages bundled into the client | `assets/client` | their own, mostly MIT (in the source archive under `client/npm`) |
 | The Lean console's page | `assets/console` | MIT |
+| App-owned generated game covers (`content/covers`, prompts and provenance in its README) | game bundles | MIT |
 | @leanprover/unicode-input (vscode-lean4's Unicode abbreviations and their table), bundled into the console's page | `assets/console/console.js` | Apache-2.0 (`assets/console/LICENSE-unicode-input.txt`) |
 | Robo's illustrations by Dušan Pavlić ([hhu-adam/Robo-Images](https://github.com/hhu-adam/Robo-Images)), in the lean4game client and in Robo | `assets/client` (`RoboSurprised.png`, `logo192.png`, `logo512.png`), Robo's game bundle | CC BY 4.0 |
 | Fonts of the lean4game client: JuliaMono, Noto Color Emoji (subset) | `assets/client`; JuliaMono in `assets/docs/fonts` (the client loads that copy) | SIL Open Font License 1.1 |
@@ -30,6 +31,8 @@ Each release is published with two companion files:
 | GameServer (lean4game's Lean package) | compiled into every game's bundles | GPL-3.0 |
 | Set Theory Game (STG4) | its game bundle | GPL-3.0 |
 | Natural Number Game, Robo; Mathlib, Batteries, Aesop, Qq, ProofWidgets, Plausible, LeanSearchClient, importGraph, i18n, CSLib | bundles | Apache-2.0 |
+| Quantum Computing Game, QIGame, Exploring Physlib; Physlib and linglib | game and library bundles | Apache-2.0 |
+| Abstract Algebra Game, Three-Valued Semantics, Microeconomics Game | game bundles | MIT |
 | A Lean Intro to Logic, Reintroduction to Proofs, Knights and Knaves, Linear Algebra Game, Number Theory Game, Introduction to Program Verification, Hilbert Geometry Game, Vector Calculus in Lean (the app shows its cover's chart only: `cover_crop` in `content/games.json`) | bundles | MIT |
 | Translations of games made for this app (`content/i18n`, e.g. the Natural Number Game in Spanish, A Lean Intro to Logic in Russian) | the game's bundle | the license of the game they translate |
 | Lean 4 (engine and core library) | `lib/arm64-v8a/liblean*.so`, `libInit_shared.so`, bundles | Apache-2.0 |
@@ -59,6 +62,8 @@ Each release is published with two companion files:
   - `inventory-same-names.patch` shows items of the inventory that share their display name
     (e.g. Robo's `Set.subset_iff` and `Finset.subset_iff`, both "subset_iff") by their full
     names.
+  - `inventory-category-translations.patch` displays inventory-category labels in the game's
+    language, retaining the original category keys for filtering and selection.
   - `lean-errors.patch` shows the server's explanation of a failed request, starts a Lean
     instance that is gone again without showing an error, and adds a button to check again or
     to start Lean again.

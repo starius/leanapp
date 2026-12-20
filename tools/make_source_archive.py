@@ -122,7 +122,8 @@ def main():
                     continue
                 seen.add(key)
                 add_git(src / ".lake" / "packages" / p["name"], p["rev"], f"lake/{p['name']}-{p['rev'][:12]}",
-                        f"Lake package {p['name']}")
+                    f"Lake package {p['name']}" + (f" (patched at build time by app/content/patches/{g['repo']})"
+                                                  if p['name'] in g.get('package_patches', {}) else ""))
 
         # the offline documentation: doc-gen4 (its scripts and styles are in the APK) and the
         # packages it is built with, and MathJax

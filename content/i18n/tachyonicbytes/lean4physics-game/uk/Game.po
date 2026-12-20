@@ -1,0 +1,1834 @@
+msgid ""
+msgstr "Project-Id-Version: tachyonicbytes/lean4physics-game\n"
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Game-Revision: 1bae85e5a5c9dde1abef66971c931c597f9e8e4d\n"
+"Last-Translator: Astra 6.3 Ultra\n"
+"X-Review-Scope: Reviewed against Lean statements and course context. Native-speaker review pending."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:6
+msgid "A conserved energy-volume product"
+msgstr "Збереження добутку степеня енергії та об’єму"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:34
+msgid "A constant need not be specified in advance: an existential statement can assert that such a value exists. Here you supplied it explicitly. We will meet similar statements when Physlib derives constant velocity from zero acceleration."
+msgstr "Сталу не обов’язково задавати наперед. Можна стверджувати, що таке значення існує, за допомогою квантора існування. Тут ви вказали його явно. Подібні твердження трапляться, коли за допомогою Physlib ми виведемо сталість швидкості з нульового прискорення."
+
+#. §0: $$
+#. \\frac{x(t_2)-x(t_1)}{t_2-t_1}=v(t_1),\\qquad t_2\\ne t_1.
+#. $$
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:13
+msgid "A free particle follows a straight-line trajectory. Show that its average velocity over any nonzero time interval agrees with its instantaneous velocity at the start of that interval.\n"
+"\n"
+"§0\n"
+"\n"
+"This challenge brings together your displacement, average-velocity and instantaneous-velocity results. Decide which earlier results connect the two sides. All the tools you need are already in your inventory. Optional hints are available if you get stuck."
+msgstr "Вільна частинка рівномірно рухається вздовж прямої. Покажіть, що її середня швидкість на будь-якому ненульовому проміжку часу збігається з миттєвою швидкістю на початку цього проміжку.\n"
+"\n"
+"§0\n"
+"\n"
+"У цій задачі знадобляться результати про переміщення, середню й миттєву швидкість. Визначте, які з них пов’язують обидві частини рівності. Усі потрібні інструменти вже є в інвентарі. Якщо виникнуть труднощі, можна відкрити підказки."
+
+#. §0: `s : FreeParticle`
+#. §1: `s.mass`
+#. §2: `s.mass_pos`
+#. §3: $m>0$
+#. §4: `exact h`
+#. §5: `FreeParticle`
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:12
+msgid "A free particle is an idealised object with zero net force acting on it. Its mass is positive. We study its motion along a straight line, ignoring its size and internal structure.\n"
+"\n"
+"Physlib represents the particle with §0. This structure stores two fields: §1, a real number, and §2, a proof that the mass is positive. The physical condition is §3.\n"
+"\n"
+"Your first proof is to retrieve that condition. The tactic §4 finishes a goal when h already proves it. Here the proof is stored inside the particle itself.\n"
+"\n"
+"A particle is not its motion. Physlib supplies trajectories separately, and the zero-force equation of motion is a separate proposition. Merely choosing a §5 and a trajectory does not prove that the trajectory obeys that equation. We will first study straight-line motions, then connect them to Newton's law in Acceleration."
+msgstr "Вільна частинка — це ідеалізований об’єкт, для якого рівнодійна всіх сил дорівнює нулю. Маса частинки додатна. Ми вивчаємо її рух уздовж прямої, нехтуючи розмірами та внутрішньою будовою.\n"
+"\n"
+"У Physlib частинку подано як §0. Ця структура зберігає два поля. У §1 записано дійсне число, а в §2 — доведення додатності маси. Фізична умова має вигляд §3.\n"
+"\n"
+"У першому доведенні потрібно отримати цю умову. Тактика §4 закриває ціль, коли h уже є її доведенням. Тут доведення зберігається в самій структурі частинки.\n"
+"\n"
+"Частинка та її рух — різні об’єкти. У Physlib траєкторію задають окремо, а рівняння руху за нульової рівнодійної сил — окреме твердження. Сам вибір §5 і траєкторії ще не доводить, що траєкторія задовольняє це рівняння. Спочатку ми вивчимо прямолінійний рух, а у світі «Прискорення» пов’яжемо його із законом Ньютона."
+
+#. §0: $v_0$
+#. §1: $v(t)=v_0$
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:14
+msgid "A free particle obeys the zero-force equation of motion at every instant, and its trajectory is twice continuously differentiable. Prove that one velocity describes its entire motion.\n"
+"\n"
+"The conclusion is that some constant §0 satisfies §1 for every t. That constant need not be zero: a free particle can keep moving.\n"
+"\n"
+"Combine the two preceding results. The particle supplies positive mass, hLaw supplies the equation of motion, and hcont supplies smoothness. No additional physical assumption is needed."
+msgstr "Вільна частинка в кожний момент задовольняє рівняння руху за нульової рівнодійної сил, а її траєкторія двічі неперервно диференційовна. Доведіть, що весь рух описує одна швидкість.\n"
+"\n"
+"Треба показати, що існує така стала §0, що §1 для кожного t. Ця стала не обов’язково дорівнює нулю. Вільна частинка може далі рухатися.\n"
+"\n"
+"Поєднайте два попередні результати. Частинка дає додатність маси, hLaw — рівняння руху, а hcont — гладкість. Жодних додаткових фізичних припущень не потрібно."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:8
+msgid "A linear velocity law"
+msgstr "Лінійний закон зміни швидкості"
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:22
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:25
+msgid "A pointwise velocity law determines the velocity function."
+msgstr "Закон швидкості в кожний момент визначає функцію швидкості."
+
+#. §0: $$
+#. ma(t)=0\\quad\\Longrightarrow\\quad E_k(t)=\\frac12 mv_0^2\\quad\\text{for smooth motion}.
+#. $$
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:13
+msgid "A smooth free-particle trajectory obeys Newton's law at every instant. Prove that its kinetic energy has one value throughout the motion.\n"
+"\n"
+"§0\n"
+"\n"
+"The Acceleration boss already established what this equation of motion implies about velocity. Combine that result with the kinetic-energy definition and the existence-proof technique from the preceding level.\n"
+"\n"
+"The equation of motion and smoothness are explicit assumptions. An arbitrary trajectory does not come with a conservation law."
+msgstr "Гладка траєкторія вільної частинки в кожний момент задовольняє закон Ньютона. Доведіть, що кінетична енергія має те саме значення протягом усього руху.\n"
+"\n"
+"§0\n"
+"\n"
+"У фіналі розділу «Прискорення» ви вже встановили, що випливає із цього рівняння руху для швидкості. Поєднайте той результат з означенням кінетичної енергії та прийомом доведення існування з попереднього рівня.\n"
+"\n"
+"Рівняння руху й гладкість — явні припущення. Для довільної траєкторії закон збереження не гарантовано."
+
+#. §0: $$
+#. v(t)=0\\quad\\text{for every }t.
+#. $$
+#. §1: `∃ v`
+#. §2: `use 0`
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:12
+msgid "A stationary object is a special case of constant velocity: its velocity is always zero.\n"
+"\n"
+"§0\n"
+"\n"
+"The symbol §1 asks you to provide a velocity that makes the rest of the statement true. Use §2 to choose zero. The remaining goal is an equality at every time.\n"
+"\n"
+"Introduce an arbitrary time, then reuse the stationary-velocity result you proved earlier. This combines an existential witness (“there is a constant”) with a universal claim (“it works at every instant”)."
+msgstr "Спокій — окремий випадок руху зі сталою швидкістю. Швидкість нерухомого тіла завжди дорівнює нулю.\n"
+"\n"
+"§0\n"
+"\n"
+"Символ §1 вимагає вказати швидкість, за якої решта твердження істинна. Виберіть нуль за допомогою §2. Залишиться довести рівність у кожний момент часу.\n"
+"\n"
+"Введіть довільний момент і застосуйте раніше доведений результат про швидкість нерухомого тіла. Тут конкретне значення, що засвідчує існування («є стала»), поєднано із загальним твердженням («вона підходить для кожного моменту»)."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:37
+msgid "A stationary position curve has zero instantaneous velocity. This is a result about its motion, obtained from the derivative of its position."
+msgstr "За сталої координати миттєва швидкість дорівнює нулю. Цей висновок про рух випливає з похідної координати."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:8
+msgid "A straight line has constant slope"
+msgstr "Нахил прямої сталий"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:29
+msgid "A temperature reading depends on a chosen scale. This type uses absolute scales with zero at absolute zero; Celsius is not represented by simply storing its numerical reading."
+msgstr "Показ температури залежить від вибраної шкали. Цей тип використовує абсолютні шкали з початком відліку в абсолютному нулі. Для шкали Цельсія недостатньо просто зберегти числовий показ."
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:6
+msgid "A temperature rise"
+msgstr "Підвищення температури"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:6
+msgid "Absolute temperature"
+msgstr "Абсолютна температура"
+
+#: Game/Levels/Acceleration.lean:11
+msgid "Acceleration"
+msgstr "Прискорення"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:36
+msgid "Acceleration is a at every chosen instant. For a linear velocity law, average and instantaneous acceleration agree, just as they did for velocity in uniform motion."
+msgstr "У будь-який вибраний момент прискорення дорівнює a. За лінійної залежності швидкості від часу середнє й миттєве прискорення збігаються, як середня й миттєва швидкості за рівномірного руху."
+
+#. §0: $a(t)=dv/dt$
+#: Game/Levels/Acceleration.lean:12
+msgid "Acceleration measures change in velocity: §0. Continue studying the same free-particle model, without introducing a different kind of particle.\n"
+"\n"
+"Calculate interval averages, differentiate an affine velocity law and identify zero acceleration. Then introduce the free-particle equation of motion and the smoothness needed to deduce constant velocity. The boss combines these results to establish uniform motion from Newton's law."
+msgstr "Прискорення вимірює зміну швидкості згідно з §0. Далі вивчаємо ту саму модель вільної частинки, не вводячи іншого виду частинок.\n"
+"\n"
+"Обчисліть середні значення на інтервалах, продиференціюйте афінну функцію швидкості й визначте, коли прискорення дорівнює нулю. Потім уведіть рівняння руху вільної частинки й умову гладкості, потрібну для висновку про сталість швидкості. У фіналі поєднаєте ці результати й виведете рівномірний рух із закону Ньютона."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:21
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:24
+msgid "Affine average and instantaneous velocities agree on nonzero intervals."
+msgstr "За афінної залежності координати від часу середня швидкість на кожному ненульовому інтервалі збігається з миттєвою."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:22
+#: Game/Levels/UniformMotion/L03_Displacement.lean:25
+msgid "Affine displacement equals velocity times elapsed time."
+msgstr "За афінної залежності координати від часу переміщення дорівнює добутку швидкості на проміжок часу."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:24
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:27
+msgid "Affine velocity equals the slope."
+msgstr "За афінної залежності координати від часу швидкість дорівнює кутовому коефіцієнту прямої."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:22
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:25
+msgid "Affine velocity has average acceleration a."
+msgstr "За афінної залежності швидкості від часу середнє прискорення дорівнює a."
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:23
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:26
+msgid "Affine velocity has instantaneous acceleration a."
+msgstr "За афінної залежності швидкості від часу миттєве прискорення дорівнює a."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:22
+#: Game/Levels/UniformMotion/L07_Uniform.lean:25
+msgid "Affine velocity is constant."
+msgstr "За афінної залежності координати від часу швидкість стала."
+
+#. §0: `change Time.deriv (fun _ : Time => x₀) t = 0`
+#. §1: `exact Time.deriv_const x₀`
+#: Game/Levels/UniformMotion/L05_AtRest.lean:33
+msgid "After §0, use §1."
+msgstr "Після §0 застосуйте §1."
+
+#. §0: `rw [hvel, hvel]`
+#. §1: `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by`
+#. §2: `ring`
+#. §3: `rw [h]`
+#. §4: `exact mul_div_cancel_right₀ a hΔ`
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:31
+msgid "After §0, write §1 with an indented §2. Then use §3 and §4."
+msgstr "Після §0 напишіть §1, потім із відступом §2. Далі застосуйте §3 та §4."
+
+#. §0: $c=1$
+#. §1: $U_a=2$
+#. §2: $V_a=8$
+#. §3: $U_b=4$
+#. §4: $V_b$
+#. §5: $$
+#. U_a=2,\\quad V_a=8,\\quad U_b=4,\\quad S_a=S_b.
+#. $$
+#. §6: `(by norm_num)`
+#: Game/Levels/Thermodynamics/L08_Compression.lean:11
+msgid "An ideal gas undergoes an isentropic compression in the model with §0. The initial internal energy is §1 and volume is §2; the final internal energy is §3. All values use fixed consistent units. Determine the final volume §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Find an invariant from the preceding lessons that connects these states, then solve for the unknown volume. You already have the physical relation and arithmetic tools you need. Known positive numerical values can be certified with §6 when applying your earlier theorem.\n"
+"\n"
+"Equal entropy is an explicit assumption about this process. The endpoint numbers alone do not establish it, and an adiabatic process need not be isentropic if it is irreversible."
+msgstr "У моделі з §0 ідеальний газ зазнає ізоентропійного стиснення. Початкова внутрішня енергія дорівнює §1, початковий об’єм — §2, а кінцева внутрішня енергія — §3. Усі значення задано в одній узгодженій системі одиниць. Знайдіть кінцевий об’єм §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Знайдіть у попередніх уроках інваріант, що пов’язує ці стани, і виразіть невідомий об’єм. Ви вже маєте потрібне фізичне співвідношення й засоби для обчислень. Під час застосування попередньої теореми додатність відомих числових значень можна довести за допомогою §6.\n"
+"\n"
+"Рівність ентропій — явне припущення про цей процес. Із самих лише числових даних для початкового та кінцевого станів вона не випливає. Необоротний адіабатичний процес не обов’язково є ізоентропійним."
+
+#. §0: $$
+#. c\\ln\\!\\left(\\frac{U_a}{U_b}\\right)+\\ln\\!\\left(\\frac{V_a}{V_b}\\right)=0.
+#. $$
+#. §1: `adiabatic_relation_log`
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:10
+msgid "An isentropic process keeps entropy constant. A reversible adiabatic process is an important example. Adiabatic means no heat transfer; that condition alone does not ensure constant entropy for an irreversible process.\n"
+"\n"
+"§0\n"
+"\n"
+"The hypothesis hS says that the two states have equal entropy at the same N. Physlib's §1 turns it into c*log(Ua/Ub) + log(Va/Vb) = 0.\n"
+"\n"
+"All energy and volume values, the amount N, the reference energy and volume, and R carry explicit positivity hypotheses. Pass them to the theorem in their displayed order, then hS. The reference amount N₀ is unchanged on both sides; physical use also chooses it positive, though this library implication does not need that hypothesis.\n"
+"\n"
+"This level uses a provided thermodynamic theorem. You do not need to manipulate logarithms yourself."
+msgstr "Під час ізоентропійного процесу ентропія стала. Важливий приклад — оборотний адіабатичний процес. Адіабатичність означає відсутність теплообміну. Для необоротного процесу однієї цієї умови недостатньо, щоб ентропія була сталою.\n"
+"\n"
+"§0\n"
+"\n"
+"Гіпотеза hS стверджує, що ентропії двох станів рівні за однакового N. За допомогою §1 з Physlib з неї випливає c*log(Ua/Ub) + log(Va/Vb) = 0.\n"
+"\n"
+"Для всіх значень енергії й об’єму, кількості речовини N, опорних значень енергії й об’єму та сталої R явно задано гіпотези про додатність. Передайте їх теоремі у вказаному порядку, а потім передайте hS. Опорна кількість речовини N₀ однакова в обох частинах. У фізичній задачі її теж вибирають додатною, хоча для цього наслідку з бібліотеки така гіпотеза не потрібна.\n"
+"\n"
+"На цьому рівні ви використовуєте готову теорему термодинаміки. Самостійно перетворювати логарифми не потрібно."
+
+#. §0: $$
+#. \\Delta T=350\\ \\mathrm{K}-300\\ \\mathrm{K}=50\\ \\mathrm{K}.
+#. $$
+#. §1: `(T : ℝ)`
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:10
+msgid "An object starts at 300 K and finishes at 350 K. Find the temperature rise by subtracting the initial reading from the final reading.\n"
+"\n"
+"§0\n"
+"\n"
+"Writing §1 views a Physlib temperature as an ordinary real number so we can subtract. Temperature rises can have either sign even though absolute temperature readings are nonnegative. Kelvin and Celsius temperature differences have the same numerical size.\n"
+"\n"
+"A rise of 50 K is not an amount of heat. Relating transferred energy to temperature change would also require a material model, such as a heat capacity."
+msgstr "Початкова температура тіла становить 300 K, а кінцева — 350 K. Знайдіть приріст температури, віднявши початкове значення від кінцевого.\n"
+"\n"
+"§0\n"
+"\n"
+"Запис §1 дає змогу розглядати температуру з Physlib як звичайне дійсне число й виконувати віднімання. Приріст температури може мати будь-який знак, хоча абсолютні температури невід’ємні. Різниці температур у кельвінах і градусах Цельсія чисельно збігаються.\n"
+"\n"
+"Підвищення температури на 50 K не є кількістю теплоти. Щоб пов’язати передану енергію зі зміною температури, потрібна також модель властивостей матеріалу, наприклад його теплоємність."
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:31
+msgid "Apply the library result with the eight positivity proofs, then the equal-entropy proof."
+msgstr "Передайте бібліотечній теоремі вісім доведень додатності, потім доведення рівності ентропій."
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:32
+msgid "Apply the library theorem to the trajectory, zero-acceleration hypothesis and smoothness hypothesis."
+msgstr "Застосуйте бібліотечну теорему до траєкторії та гіпотез про нульове прискорення й гладкість."
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:21
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:24
+msgid "At c = 1, equal entropy conserves U V."
+msgstr "За c = 1 і рівних ентропій зберігається U V."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:8
+msgid "At every instant"
+msgstr "У кожну мить"
+
+#. §0: $p=mv$
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:35
+msgid "At fixed mass, multiplying velocity by two multiplies momentum by two. This follows directly from §0."
+msgstr "За сталої маси множення швидкості на два подвоює імпульс. Це безпосередньо випливає з §0."
+
+#. §0: `exact theoremName arguments`
+#. §1: `q t = x₀ + v * t.val`
+#. §2: $$
+#. \\bar v=\\frac{x(t_2)-x(t_1)}{t_2-t_1}=v,\\qquad t_2\\ne t_1.
+#. $$
+#. §3: `apply`
+#. §4: `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`
+#. §5: `·`
+#. §6: `PhysicsGame.affine_displacement q x₀ v hpos t₁ t₂`
+#. §7: `mul_div_cancel_right₀`
+#. §8: `htime`
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:12
+msgid "Average signed velocity is displacement divided by elapsed time. §0 uses a theorem to finish a goal. The previous level proved the displacement formula for the motion law §1.\n"
+"\n"
+"§2\n"
+"\n"
+"We will prove this in two steps. The tactic §3 works backwards from a theorem to its assumptions. Use §4 to choose a middle expression. This creates two equality goals. Start each proof with an indented §5 bullet; Lean shows which goal you are working on.\n"
+"\n"
+"Reuse your result, §6, to replace the numerator. Then cancel the elapsed time using the inventory theorem §7.\n"
+"\n"
+"A forward physical interval has positive elapsed time. For this cancellation, the weaker assumption §8 that it is nonzero is enough. An interval of zero duration cannot determine an average velocity."
+msgstr "Середня швидкість з урахуванням знака дорівнює переміщенню, поділеному на різницю значень часу. Команда §0 закриває ціль за допомогою теореми. На попередньому рівні ви довели формулу переміщення для закону руху §1.\n"
+"\n"
+"§2\n"
+"\n"
+"Доведемо результат у два кроки. Тактика §3 іде від висновку теореми до її передумов. Виберіть проміжний вираз за допомогою §4. Отримаєте дві цілі у вигляді рівностей. Почніть кожне доведення з відступу та маркера §5. Lean покаже, з якою ціллю ви працюєте.\n"
+"\n"
+"Скористайтеся вже доведеним результатом §6, щоб замінити чисельник. Потім скоротіть різницю значень часу за допомогою теореми §7 з інвентарю.\n"
+"\n"
+"Якщо відлічувати час уперед, тривалість інтервалу додатна. Для скорочення достатньо слабшого припущення §8, що різниця значень часу відмінна від нуля. За інтервалом нульової тривалості не можна визначити середню швидкість."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:10
+msgid "Boss: Newton's law gives uniform motion"
+msgstr "Фінал: від закону Ньютона до рівномірного руху"
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:7
+msgid "Boss: compress an ideal gas"
+msgstr "Фінал: стиснення ідеального газу"
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:9
+msgid "Boss: energy from the equation of motion"
+msgstr "Фінал: від рівняння руху до збереження енергії"
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:9
+msgid "Boss: every interval tells the same story"
+msgstr "Фінал: той самий результат на всіх інтервалах"
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:27
+msgid "Both states share their energy and amount terms. Expand the formulas and simplify log(1)."
+msgstr "Доданки з енергією й кількістю речовини однакові в обох станах. Розкрийте формули та спростіть log(1)."
+
+#: Game.lean:16
+msgid "Built with Lean4Game and [Physlib](https://github.com/leanprover-community/physlib).\n"
+"This project is independent of the sibling Quantum Computing Game."
+msgstr "Створено за допомогою Lean4Game і [Physlib](https://github.com/leanprover-community/physlib). Цей проєкт не залежить від спорідненої гри Quantum Computing Game."
+
+#: Game.lean:27
+msgid "Calculus"
+msgstr "Диференціальне числення"
+
+#. §0: $$
+#. a(t)=0\\quad\\Longrightarrow\\quad v(t)=v_0\\quad\\text{for smooth motion}.
+#. $$
+#. §1: `ContDiff ℝ 2 q`
+#. §2: `FreeParticle.velocity_const_of_zero_acc q hacc hcont`
+#. §3: `Time.deriv q`
+#. §4: `s.velocity q`
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:12
+msgid "Can we go the other way? Physlib proves that a sufficiently smooth trajectory with zero acceleration everywhere has constant velocity.\n"
+"\n"
+"§0\n"
+"\n"
+"The assumption §1 says that q has continuous derivatives through order two. This regularity matters: Lean's derivative operator is defined even for functions without a derivative. A bare equality involving that total operator cannot replace a smoothness assumption.\n"
+"\n"
+"Use Physlib's §2. Its statement uses §3 for velocity, which is exactly how §4 is defined. Lean recognises this equality of definitions.\n"
+"\n"
+"The conclusion says there exists a single real velocity v valid at every instant. It does not say that v is zero."
+msgstr "Чи можна піти у зворотному напрямку? Physlib доводить, що на достатньо гладкій траєкторії з усюди нульовим прискоренням швидкість стала.\n"
+"\n"
+"§0\n"
+"\n"
+"Умова §1 означає, що q має неперервні похідні до другого порядку включно. Це важливо, бо оператор похідної в Lean визначено навіть для недиференційовних функцій. Сама лише рівність із цим усюди визначеним оператором не може замінити умову гладкості.\n"
+"\n"
+"Скористайтеся §2 з Physlib. У формулюванні швидкість записано як §3, а саме так означено §4. Lean розпізнає цю рівність за означенням.\n"
+"\n"
+"Висновок стверджує, що є одне дійсне значення швидкості v, придатне для всіх моментів часу. Звідси не випливає, що v дорівнює нулю."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:34
+msgid "Changing the chosen position origin changes x₀ but not this displacement. The law gives displacement = v × elapsed time, for any two instants."
+msgstr "У разі зміни початку координат змінюється x₀, але це переміщення залишається тим самим. Для будь-яких двох моментів часу закон дає рівність «переміщення = v × різниця значень часу»."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:29
+msgid "Choose mass times the constant velocity as your conserved value, then prove it works at an arbitrary instant."
+msgstr "Візьміть добуток маси на сталу швидкість як значення, що зберігається, і перевірте його в довільний момент."
+
+#. §0: $$
+#. \\bar a=\\frac{v_2-v_1}{\\Delta t}=\\frac{4-10}{3}=-2\\ \\mathrm{m/s^2}.
+#. $$
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:12
+msgid "Choose seconds and metres as our consistent coordinate units. A particle's signed velocity is 10 m/s at t₁ and 4 m/s at t₂, three seconds later. Average acceleration is change in velocity divided by elapsed time, so its unit is m/s².\n"
+"\n"
+"§0\n"
+"\n"
+"Use the measurements to calculate the average acceleration. Both endpoint velocities are positive, and the final speed is smaller than the initial speed. The negative average acceleration records the net decrease in signed velocity. Negative instantaneous acceleration can instead increase speed when velocity is negative.\n"
+"\n"
+"As before, the coordinate API leaves units implicit. We assume measurements of an existing trajectory; we do not impose an equation of motion."
+msgstr "Послідовно використовуймо секунди й метри як одиниці координат. Швидкість частинки з урахуванням знака в момент t₁ дорівнює 10 m/s, а в момент t₂, через три секунди, становить 4 m/s. Середнє прискорення — це зміна швидкості, поділена на проміжок часу, тому його одиниця вимірювання — m/s².\n"
+"\n"
+"§0\n"
+"\n"
+"Обчисліть середнє прискорення за результатами вимірювань. На обох кінцях інтервалу швидкість додатна, а її кінцевий модуль менший за початковий. Від’ємне середнє прискорення відображає сумарне зменшення швидкості з урахуванням знака. Натомість за від’ємної швидкості від’ємне миттєве прискорення може збільшити її модуль.\n"
+"\n"
+"Як і раніше, інтерфейс координат не вказує одиниць явно. Ми припускаємо, що маємо результати вимірювань на заданій траєкторії, й не вимагаємо виконання певного рівняння руху."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:32
+msgid "Choose the displayed middle quotient with Eq.trans. Solve the displacement rewrite and cancellation as two separate goals."
+msgstr "За допомогою Eq.trans виберіть указаний проміжний дріб. У першій цілі перепишіть переміщення, у другій скоротіть дріб."
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:28
+msgid "Choose zero as the witness, introduce the arbitrary time, and reuse your stationary-velocity theorem."
+msgstr "Виберіть нуль як свідка, введіть довільний момент і застосуйте теорему про швидкість у стані спокою."
+
+#. §0: $$
+#. \\Delta S=R\\ln 2.
+#. $$
+#. §1: $R\\ln 2$
+#. §2: `norm_num`
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:10
+msgid "Compare two ideal-gas equilibrium states with U = N = 1. Keep all reference values at 1 and double the volume from 1 to 2.\n"
+"\n"
+"§0\n"
+"\n"
+"Subtract the initial entropy from the final entropy. The result should be §1: only the volume term changes. Again use §2 with the entropy formula and log(1) rule.\n"
+"\n"
+"For the physical model R is positive, so this is a positive entropy change. This comparison alone does not specify a path, heat transfer or work. In the ideal-gas model a free expansion of an isolated gas can have this combination of fixed internal energy and increasing entropy; it is not an isentropic expansion."
+msgstr "Порівняйте два рівноважні стани ідеального газу за U = N = 1. Залиште всі опорні значення рівними 1 і збільште об’єм удвічі, від 1 до 2.\n"
+"\n"
+"§0\n"
+"\n"
+"Відніміть початкову ентропію від кінцевої. Має вийти §1, оскільки змінюється лише доданок з об’ємом. Знову застосуйте §2 із формулою ентропії та правилом для log(1).\n"
+"\n"
+"У фізичній моделі R додатна, тому ентропія зростає. Саме порівняння не визначає шлях процесу, теплообмін чи роботу. У моделі ідеального газу під час вільного розширення ізольованого газу внутрішня енергія може бути сталою, а ентропія зростати. Таке розширення не є ізоентропійним."
+
+#. §0: `hreverse`
+#. §1: $$
+#. v_2=-v_1\\quad\\Longrightarrow\\quad E_{k,2}=E_{k,1}.
+#. $$
+#. §2: `ring`
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:12
+msgid "Compare two possible trajectories for the same particle. At the chosen instant their velocities are opposites: §0 says the second velocity is minus the first.\n"
+"\n"
+"§1\n"
+"\n"
+"Their kinetic energies are equal because squaring removes the sign. This compares two states; it does not claim that reversing a moving particle requires no interaction.\n"
+"\n"
+"Rewrite both kinetic-energy expressions using the definition twice, then use the velocity relation. The tactic §2 checks the remaining algebra, including the square of a negative number."
+msgstr "Порівняйте дві можливі траєкторії однієї частинки. У вибраний момент швидкості протилежні. Згідно з §0 друга швидкість дорівнює першій зі знаком мінус.\n"
+"\n"
+"§1\n"
+"\n"
+"Кінетичні енергії рівні, бо під час піднесення до квадрата знак зникає. Тут ми порівнюємо два стани й не стверджуємо, що рухома частинка може змінити напрямок на протилежний без взаємодії.\n"
+"\n"
+"Двічі застосуйте означення, щоб переписати обидва вирази для кінетичної енергії, потім використайте співвідношення між швидкостями. Тактика §2 перевірить решту алгебраїчних перетворень, зокрема квадрат від’ємного числа."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:27
+msgid "Connect the equation of motion to zero acceleration, and zero acceleration to constant velocity."
+msgstr "Виведіть із рівняння руху нульове прискорення, а з нього — сталість швидкості."
+
+#. §0: $$
+#. v(t)=v_0\\quad\\Longrightarrow\\quad p(t)=mv_0.
+#. $$
+#. §1: `obtain ⟨v, hv⟩ := hvel`
+#. §2: `∃ p, ∀ t, s.linearMomentum q t = p`
+#. §3: `s.mass * v`
+#. §4: `use`
+#. §5: `intro t`
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:12
+msgid "Conservation means that one value works at every instant. Suppose there exists a velocity that is constant throughout the motion. Its value has not yet been named.\n"
+"\n"
+"§0\n"
+"\n"
+"Use §1 to open the existential hypothesis: v is the velocity it supplies, and hv proves that the velocity is v at every instant. This tactic lets you use a value whose existence has been proved without choosing its numerical value yourself.\n"
+"\n"
+"The goal §2 asks for a single conserved momentum. Supply §3 with §4, choose an arbitrary instant with §5, then rewrite the definition and hv. The same way of opening an existence result will help in the boss."
+msgstr "Збереження означає, що те саме значення підходить для всіх моментів часу. Припустімо, що існує швидкість, стала протягом усього руху. Ми ще не дали її значенню імені.\n"
+"\n"
+"§0\n"
+"\n"
+"За допомогою §1 розберіть гіпотезу про існування. Вона дає швидкість v і доведення hv того, що швидкість у кожний момент дорівнює v. Ця тактика дає змогу використати величину, існування якої доведено, не вибираючи самостійно її числового значення.\n"
+"\n"
+"Ціль §2 вимагає вказати одне значення імпульсу, що зберігається. Укажіть §3 за допомогою §4, виберіть довільний момент за допомогою §5 і перепишіть ціль за означенням і hv. Такий самий розбір твердження про існування стане в пригоді у фіналі."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:26
+#: Game/Levels/UniformMotion/L05_AtRest.lean:29
+msgid "Constant position gives zero velocity."
+msgstr "За сталої координати швидкість дорівнює нулю."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:22
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:25
+msgid "Constant velocity conserves momentum."
+msgstr "За сталої швидкості імпульс зберігається."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:8
+msgid "Constant velocity, conserved momentum"
+msgstr "Стала швидкість і збереження імпульсу"
+
+#. §0: `t : ℝ≥0`
+#: Game/Doc/Thermodynamics.lean:10
+msgid "Constructs an absolute temperature from §0."
+msgstr "Будує абсолютну температуру за §0."
+
+#. §0: `HasDerivAt`
+#. §1: `Time.deriv`
+#: Game/Doc/UniformMotion.lean:28
+msgid "Converts a real-coordinate §0 certificate into a §1 equality."
+msgstr "Перетворює доведення §0 для дійсної координати на рівність із §1."
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:9
+msgid "Differentiate velocity"
+msgstr "Знаходимо похідну швидкості"
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:8
+msgid "Double velocity, double momentum"
+msgstr "Подвоєння швидкості подвоює імпульс"
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:8
+msgid "Double velocity, four times the energy"
+msgstr "За подвоєння швидкості енергія зростає вчетверо"
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:20
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:23
+msgid "Doubling normalised volume at fixed energy changes entropy by R log(2)."
+msgstr "За сталої енергії подвоєння нормованого об’єму змінює ентропію на R log(2)."
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:22
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:25
+msgid "Doubling velocity doubles momentum at fixed mass."
+msgstr "За сталої маси подвоєння швидкості подвоює імпульс."
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:35
+msgid "Doubling velocity doubles momentum but quadruples kinetic energy. The different dependence on velocity is a useful distinction between the two quantities."
+msgstr "Коли швидкість подвоюється, імпульс подвоюється, а кінетична енергія зростає вчетверо. Різна залежність від швидкості допомагає розрізняти ці величини."
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:22
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:25
+msgid "Doubling velocity quadruples kinetic energy at fixed mass."
+msgstr "За сталої маси подвоєння швидкості збільшує кінетичну енергію вчетверо."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:8
+msgid "Energy of motion"
+msgstr "Енергія руху"
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:6
+msgid "Entropy at a reference state"
+msgstr "Ентропія в опорному стані"
+
+#. §0: $R\\ln 2$
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:31
+msgid "Entropy changes by §0 in this comparison. Entropy and internal energy are distinct state quantities: one can change while the other stays fixed."
+msgstr "У цьому прикладі ентропія змінюється на §0. Ентропія та внутрішня енергія — різні функції стану. Одна може змінюватися, поки інша залишається сталою."
+
+#. §0: `c*Real.log(Ua/Ub) + Real.log(Va/Vb) = 0`
+#: Game/Doc/Thermodynamics.lean:33
+msgid "Equal entropy at fixed N gives §0.\n"
+"Pass positivity proofs for Ua, Ub, Va, Vb, N, U₀, V₀, R, then entropy equality hS."
+msgstr "За сталого N з рівності ентропій випливає §0. Передайте доведення додатності Ua, Ub, Va, Vb, N, U₀, V₀, R, потім рівність ентропій hS."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:20
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:23
+msgid "Equal entropy at fixed amount conserves U^c V."
+msgstr "За сталої кількості речовини й рівних ентропій зберігається U^c V."
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:22
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:25
+msgid "Equal entropy at fixed amount gives the logarithmic relation."
+msgstr "За сталої кількості речовини з рівності ентропій випливає логарифмічне співвідношення."
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:6
+msgid "Equal entropy constrains the states"
+msgstr "Рівність ентропій обмежує можливі стани"
+
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:35
+msgid "Equal entropy couples internal energy and volume. The equation is a relation between two states, with the amount of gas held fixed."
+msgstr "Рівність ентропій пов’язує внутрішню енергію та об’єм. Рівняння описує зв’язок двох станів за сталої кількості газу."
+
+#. §0: `Ua ^ c * Va = Ub ^ c * Vb`
+#: Game/Doc/Thermodynamics.lean:37
+msgid "Equal entropy gives §0; use the log relation’s positivity proofs and hS."
+msgstr "З рівності ентропій випливає §0. Використайте доведення додатності з логарифмічного співвідношення та hS."
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:34
+msgid "Equality at every instant gives equality of the functions. You can now rewrite this velocity law even when the function appears inside a derivative."
+msgstr "З рівності значень у кожний момент випливає рівність функцій. Тепер можна переписувати вирази за цим законом зміни швидкості, навіть якщо функція стоїть під знаком похідної."
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:37
+msgid "Every affine position law has zero acceleration, regardless of its position origin or constant velocity. Acceleration measures change in velocity."
+msgstr "За будь-якого афінного закону зміни координати прискорення нульове незалежно від початку відліку координати й значення сталої швидкості. Прискорення вимірює зміну швидкості."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:24
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:27
+msgid "Every nonzero interval has average velocity v."
+msgstr "На кожному ненульовому проміжку часу середня швидкість дорівнює v."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:44
+msgid "Every nonzero interval has the same average signed velocity v. Next we connect this interval calculation to instantaneous velocity."
+msgstr "На кожному ненульовому інтервалі середня швидкість з урахуванням знака однакова й дорівнює v. Тепер пов’яжемо це обчислення для інтервалу з миттєвою швидкістю."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:30
+msgid "Expand each energy expression, substitute the opposite velocity, then check the polynomial identity."
+msgstr "Розкрийте обидва вирази для енергії, підставте протилежну швидкість і перевірте поліноміальну тотожність."
+
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:30
+msgid "Expand the two kinetic energies and substitute hdouble. The square is why the factor becomes four."
+msgstr "Розкрийте обидві кінетичні енергії та підставте hdouble. Через піднесення до квадрата множник стане рівним чотирьом."
+
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:6
+msgid "Expansion at fixed internal energy"
+msgstr "Розширення за сталої внутрішньої енергії"
+
+#: Game.lean:20
+msgid "Explore physics formalised in Physlib, starting with uniform motion."
+msgstr "Вивчайте фізику, формалізовану в Physlib, починаючи з рівномірного руху."
+
+#: Game.lean:8
+msgid "Explore physics through the definitions and theorems of Physlib.\n"
+"Start with uniform motion: position, displacement and velocity on a straight track.\n"
+"Then explore acceleration, momentum and kinetic energy, or take the thermal branch.\n"
+"A separate thermal branch explores absolute temperature, ideal-gas entropy\n"
+"and isentropic compression.\n"
+"\n"
+"This game assumes you have completed the Natural Number Game. It introduces\n"
+"additional Lean tools as they become useful for physics."
+msgstr "Вивчайте фізику за допомогою означень і теорем Physlib. Почніть із рівномірного руху вздовж прямої та розгляньте координату, переміщення й швидкість. Потім перейдіть до прискорення, імпульсу й кінетичної енергії або виберіть гілку термодинаміки. У ній ви дослідите абсолютну температуру, ентропію ідеального газу та ізоентропійне стиснення.\n"
+"\n"
+"Гра передбачає, що ви вже пройшли Natural Number Game. З новими інструментами Lean ви знайомитиметеся в міру того, як вони знадобляться для фізичних задач."
+
+#: Game.lean:7
+#: Game.lean:19
+msgid "Exploring Physlib"
+msgstr "Знайомство з Physlib"
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:30
+msgid "Expose Time.deriv, apply the bridge theorem, then supply the real affine derivative at t.val."
+msgstr "Розкрийте Time.deriv, застосуйте сполучну теорему й укажіть похідну дійсної афінної функції в t.val."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:29
+msgid "Expose the kinetic-energy formula, insert the mass and velocity, then calculate."
+msgstr "Розкрийте формулу кінетичної енергії, підставте масу та швидкість і виконайте обчислення."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:29
+msgid "Expose the momentum formula, then replace mass and velocity with their measured values."
+msgstr "Розкрийте формулу імпульсу й підставте виміряні значення маси та швидкості."
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:27
+msgid "Find the theorem connecting the free-particle equation of motion to zero acceleration."
+msgstr "Знайдіть теорему, що пов’язує рівняння руху вільної частинки з нульовим прискоренням."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:36
+msgid "First connect the original quotient to the middle expression by rewriting its displacement."
+msgstr "Спочатку перепишіть переміщення в початковому дробі, щоб отримати проміжний вираз."
+
+#: Game/Doc/UniformMotion.lean:37
+msgid "Fixed, strictly positive mass; kilograms in these lessons."
+msgstr "Стала строго додатна маса, тут у кілограмах."
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:36
+msgid "For smooth motion, zero acceleration everywhere forces velocity to be constant. Together with the preceding level, this completes our opening study of uniform motion and acceleration. The boss will ask you to combine this result with the free-particle equation of motion."
+msgstr "За гладкого руху нульове в кожний момент прискорення означає, що швидкість стала. Цей результат разом із попереднім рівнем завершує наше знайомство з рівномірним рухом і прискоренням. У фіналі ви поєднаєте результат із рівнянням руху вільної частинки."
+
+#. §0: $UV$
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:36
+msgid "For this model parameter, the invariant is §0. Reusing the earlier theorem keeps its equal-entropy and positivity assumptions visible."
+msgstr "За такого параметра моделі інваріантом є §0. Повторне застосування попередньої теореми зберігає в явному вигляді припущення про рівність ентропій і додатність величин."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:43
+msgid "For uniform motion, every nonzero interval average agrees with instantaneous velocity. That agreement need not hold for a general trajectory.\n"
+"\n"
+"You evaluated a trajectory, proved a displacement law, checked instantaneous velocity and combined your earlier results. The next world can ask what happens when velocity changes: acceleration."
+msgstr "За рівномірного руху середня швидкість на будь-якому ненульовому інтервалі збігається з миттєвою. Для довільної траєкторії це не обов’язково так.\n"
+"\n"
+"Ви обчислили значення функції траєкторії, довели закон переміщення, перевірили миттєву швидкість і поєднали отримані результати. У наступному світі ви дізнаєтеся, що відбувається, коли швидкість змінюється, і вивчите прискорення."
+
+#: Game.lean:27
+msgid "Free particles"
+msgstr "Вільні частинки"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:20
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:23
+msgid "Free particles have positive mass."
+msgstr "Маса вільної частинки додатна."
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:8
+msgid "From values to a function"
+msgstr "Від значень до функції"
+
+#: Game/Levels/MomentumEnergy.lean:12
+msgid "How do mass and velocity determine momentum and kinetic energy? Calculate both, compare the effects of reversing or doubling velocity, then prove conservation statements.\n"
+"\n"
+"Continue here after Acceleration. We use Physlib's one-dimensional free-particle model, with kilograms, metres and seconds throughout. The final level explicitly assumes the free-particle equation of motion and the smoothness needed for its conservation theorem."
+msgstr "Як маса та швидкість визначають імпульс і кінетичну енергію? Обчисліть обидві величини, порівняйте наслідки зміни напрямку швидкості та її подвоєння, потім доведіть твердження про збереження.\n"
+"\n"
+"Переходьте сюди після розділу «Прискорення». Ми використовуємо одновимірну модель вільної частинки з Physlib і всюди працюємо в кілограмах, метрах і секундах. На останньому рівні явно припускаємо рівняння руху вільної частинки й гладкість, потрібну для теореми про збереження."
+
+#. §0: $$
+#. p=2\\cdot(-3)=-6\\ \\mathrm{kg\\,m/s}.
+#. $$
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:12
+msgid "In one dimension, momentum is signed just like velocity. Since the particle's mass is positive, momentum points in the same direction as velocity.\n"
+"\n"
+"§0\n"
+"\n"
+"This time the mass is 2 kg and the velocity is -3 m/s. The minus sign means motion in the negative coordinate direction. Calculate the signed momentum using the same Physlib definition."
+msgstr "В одному вимірі імпульс, як і швидкість, має знак. Оскільки маса частинки додатна, імпульс спрямований у той самий бік, що й швидкість.\n"
+"\n"
+"§0\n"
+"\n"
+"Цього разу маса дорівнює 2 kg, а швидкість становить -3 m/s. Знак мінус указує на рух у від’ємному напрямку координатної осі. Обчисліть імпульс з урахуванням знака за тим самим означенням Physlib."
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:26
+msgid "Insert the two absolute readings, then subtract."
+msgstr "Підставте обидві абсолютні температури й виконайте віднімання."
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:30
+msgid "Insert the two velocities and elapsed time, then calculate."
+msgstr "Підставте обидві швидкості й проміжок часу, потім обчисліть результат."
+
+#. §0: `Time.deriv (s.velocity q) t`
+#. §1: $$
+#. \\frac{d}{dt}(v_0+at)=a.
+#. $$
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:13
+msgid "Instantaneous acceleration is the time derivative of instantaneous velocity. In the FreeParticle API there is no separate acceleration definition: we write §0 directly.\n"
+"\n"
+"§1\n"
+"\n"
+"Use your previous result to replace the entire velocity function by its affine law. Then use the same derivative bridge and real affine certificate as in Uniform motion. This time their input is velocity, so the resulting slope a is acceleration.\n"
+"\n"
+"The hypothesis describes the velocity of an existing trajectory. This level proves a consequence of that hypothesis; constructing a quadratic position function is a later exercise."
+msgstr "Миттєве прискорення — похідна миттєвої швидкості за часом. В інтерфейсі FreeParticle немає окремого означення прискорення. Ми відразу пишемо §0.\n"
+"\n"
+"§1\n"
+"\n"
+"За попереднім результатом замініть усю функцію швидкості її афінним виразом. Потім, як у розділі «Рівномірний рух», застосуйте теорему, що пов’язує два означення похідної, і доведення для дійсної афінної функції. Цього разу диференціюємо швидкість, тому отриманий кутовий коефіцієнт a — це прискорення.\n"
+"\n"
+"Гіпотеза описує швидкість на заданій траєкторії. На цьому рівні доведемо наслідок із цієї гіпотези. Побудову квадратичної функції координати залишимо для наступної вправи."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:8
+msgid "Instantaneous velocity at rest"
+msgstr "Миттєва швидкість у стані спокою"
+
+#. §0: $$
+#. x(t)=x_0\\quad\\Longrightarrow\\quad v(t)=0.
+#. $$
+#. §1: `s.velocity q t`
+#. §2: `s : FreeParticle`
+#. §3: `q`
+#. §4: `fun _ : Time => x₀`
+#. §5: `exact h`
+#. §6: `h`
+#. §7: `change`
+#. §8: `Time.deriv (fun _ : Time => x₀) t = 0`
+#: Game/Levels/UniformMotion/L05_AtRest.lean:12
+msgid "Instantaneous velocity is the rate of change of position at one instant: the derivative of the trajectory. For a graph, this is its slope at that instant. A horizontal position graph has slope zero.\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib writes instantaneous velocity as §1. Here §2 supplies the particle model, while §3 supplies the trajectory. Its mass does not enter this kinematic calculation. A trajectory alone does not assert an equation of motion.\n"
+"\n"
+"The expression §4 is a constant function: it returns x₀ for every time, ignoring its input.\n"
+"\n"
+"The tactic §5 finishes a goal when §6 proves it. You can also supply a library theorem and its arguments this way.\n"
+"\n"
+"Use §7 to display the goal as §8. Then use Physlib's derivative theorem for constant functions. Constant functions are differentiable, and this theorem supplies their derivative value."
+msgstr "Миттєва швидкість показує, як швидко змінюється координата в певний момент. Це похідна траєкторії, а на графіку — нахил дотичної в цей момент. У горизонтального графіка координати нахил нульовий.\n"
+"\n"
+"§0\n"
+"\n"
+"У Physlib миттєву швидкість записують як §1. Тут §2 задає модель частинки, а §3 — траєкторію. Маса частинки не входить у цей кінематичний розрахунок. Сама траєкторія ще не означає, що виконується рівняння руху.\n"
+"\n"
+"Вираз §4 задає сталу функцію. Для кожного моменту часу вона повертає x₀, ігноруючи аргумент.\n"
+"\n"
+"Тактика §5 закриває ціль, коли §6 її доводить. Так само можна вказати теорему з бібліотеки та її аргументи.\n"
+"\n"
+"Скористайтеся §7, щоб подати ціль у вигляді §8. Далі застосуйте теорему Physlib про похідну сталої функції. Сталі функції диференційовні, і ця теорема дає значення їхньої похідної."
+
+#. §0: `t.val`
+#: Game/Doc/UniformMotion.lean:4
+msgid "Instants; §0 is the coordinate in a chosen origin and time unit."
+msgstr "Моменти часу. §0 — координата за вибраних початку відліку й одиниці часу."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:28
+msgid "Introduce an arbitrary time, then apply your single-instant result."
+msgstr "Введіть довільний момент часу й застосуйте результат для одного моменту."
+
+#. §0: `v₂ = 2 * v₁`
+#. §1: $$
+#. v_2=2v_1\\quad\\Longrightarrow\\quad p_2=2p_1.
+#. $$
+#. §2: `hdouble`
+#. §3: `ring`
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:12
+msgid "Keep the mass fixed and compare two trajectories whose velocities at an instant satisfy §0.\n"
+"\n"
+"§1\n"
+"\n"
+"Momentum is proportional to velocity. Prove that the second momentum is twice the first, for any values satisfying the hypothesis. This includes negative velocities and zero.\n"
+"\n"
+"Expand both momentum expressions, insert §2, and use §3 to rearrange the products. No numerical measurements are needed."
+msgstr "Зафіксуйте масу й порівняйте дві траєкторії, швидкості на яких у певний момент задовольняють умову §0.\n"
+"\n"
+"§1\n"
+"\n"
+"Імпульс пропорційний швидкості. Доведіть, що другий імпульс дорівнює першому, помноженому на два, для будь-яких значень, що задовольняють гіпотезу. Сюди входять від’ємні швидкості й нуль.\n"
+"\n"
+"Розкрийте обидва вирази для імпульсу, підставте §2 і за допомогою §3 перегрупуйте множники. Числові результати вимірювань не потрібні."
+
+#. §0: $E_k=\\frac12 mv^2$
+#. §1: $$
+#. E_k=\\frac12 mv^2,\\qquad E_k=\\frac12\\cdot2\\cdot3^2=9\\ \\mathrm{J}.
+#. $$
+#. §2: `s.kineticEnergy q t`
+#. §3: `FreeParticle.kineticEnergy`
+#. §4: `v^2`
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:12
+msgid "Kinetic energy is the energy associated with motion. For this classical particle, §0. The square makes velocity enter differently from the momentum formula.\n"
+"\n"
+"§1\n"
+"\n"
+"Physlib calls this quantity §2. With mass in kilograms and velocity in metres per second, energy is in joules, written J.\n"
+"\n"
+"Return to mass 2 kg and velocity 3 m/s. Rewrite with §3, insert the measurements, and check the arithmetic. In Lean, §4 means v squared."
+msgstr "Кінетична енергія — це енергія, пов’язана з рухом. Для цієї класичної частинки виконується §0. Через піднесення до квадрата швидкість входить до цієї формули інакше, ніж до формули імпульсу.\n"
+"\n"
+"§1\n"
+"\n"
+"У Physlib ця величина має назву §2. Якщо масу подати в кілограмах, а швидкість у метрах за секунду, то енергію вимірюють у джоулях, які позначають J.\n"
+"\n"
+"Знову візьмімо масу 2 kg і швидкість 3 m/s. Перепишіть вираз за допомогою §3, підставте результати вимірювань і перевірте обчислення. У Lean запис §4 означає квадрат v."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:8
+msgid "Mass times velocity"
+msgstr "Маса, помножена на швидкість"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:20
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:23
+msgid "Mass two at velocity minus three gives momentum minus six."
+msgstr "За маси 2 та швидкості −3 імпульс дорівнює −6."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:22
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:25
+msgid "Mass two at velocity three gives kinetic energy nine."
+msgstr "За маси 2 та швидкості 3 кінетична енергія дорівнює 9."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:22
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:25
+msgid "Mass two at velocity three gives momentum six."
+msgstr "За маси 2 та швидкості 3 імпульс дорівнює 6."
+
+#. §0: $x(t)=x_0+vt$
+#: Game/Levels/UniformMotion.lean:13
+msgid "Meet Physlib's free-particle model, then describe its motion along a straight line. The model stores a positive mass; its trajectory and equation of motion are supplied separately.\n"
+"\n"
+"For uniform motion, equal time intervals give equal displacements. In a chosen coordinate system the position law is §0. We use metres and seconds throughout. The final boss connects interval averages to instantaneous velocity.\n"
+"\n"
+"Start here after the Natural Number Game. We introduce the Lean tools you need, and supply the calculus fact for a straight line. Acceleration will later connect these motions to the zero-force equation of motion."
+msgstr "Познайомтеся з моделлю вільної частинки в Physlib, а тоді опишіть її рух уздовж прямої. Модель зберігає додатну масу. Траєкторію та рівняння руху задають окремо.\n"
+"\n"
+"За рівномірного руху за однакові проміжки часу тіло здійснює однакові переміщення. У вибраній системі координат закон руху має вигляд §0. Скрізь використовуємо метри й секунди. Фінальна задача пов’язує середню швидкість на інтервалі з миттєвою швидкістю.\n"
+"\n"
+"Після Natural Number Game почніть із цього світу. Ми ознайомимо вас із потрібними засобами Lean і дамо факт з аналізу про похідну для прямої. Згодом у світі «Прискорення» ми пов’яжемо цей рух із рівнянням руху за нульової рівнодійної сил."
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:8
+msgid "Meet the free particle"
+msgstr "Знайомство з вільною частинкою"
+
+#: Game.lean:27
+msgid "Momentum and energy"
+msgstr "Імпульс та енергія"
+
+#: Game/Levels/MomentumEnergy.lean:11
+msgid "Momentum and kinetic energy"
+msgstr "Імпульс і кінетична енергія"
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:8
+msgid "Momentum has a direction"
+msgstr "Імпульс має напрямок"
+
+#: Game.lean:27
+msgid "Motion algebra"
+msgstr "Алгебра руху"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:29
+msgid "Name a function equality for the constant velocity, rewrite it, then differentiate the constant."
+msgstr "Дайте ім’я рівності функції швидкості зі сталою функцією, перепишіть за нею й знайдіть похідну сталої."
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:30
+msgid "Name the preceding conserved-product result at c = 1, then simplify the powers in that fact."
+msgstr "Дайте ім’я попередньому результату про збереження добутку за c = 1 і спростіть у ньому степені."
+
+#: Game/Doc/Thermodynamics.lean:24
+msgid "Natural logarithm; physical inputs here are positive, dimensionless ratios."
+msgstr "Натуральний логарифм. Його аргументи тут — додатні безрозмірні відношення."
+
+#: Game/Doc/Thermodynamics.lean:4
+msgid "Nonnegative absolute temperature in chosen units; Celsius readings require an offset."
+msgstr "Невід’ємна абсолютна температура у вибраних одиницях. Для показів у градусах Цельсія потрібна поправка на зміщення нуля."
+
+#: Game/Doc/Thermodynamics.lean:7
+msgid "Nonnegative absolute-temperature coordinate."
+msgstr "Невід’ємне числове значення абсолютної температури."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:40
+msgid "Now cancel the nonzero elapsed time in the middle expression."
+msgstr "Тепер скоротіть ненульовий проміжок часу в проміжному виразі."
+
+#. §0: $U$
+#. §1: $V$
+#. §2: $N$
+#. §3: $N$
+#. §4: `entropy c R s₀ U₀ V₀ N₀ U V N`
+#. §5: $$
+#. \\begin{aligned}
+#. S(U,V,N)={}&Ns_0+NR\\Bigl[c\\ln(U/U_0)\\\\ %
+#. &\\qquad+\\ln(V/V_0)\\\\ %
+#. &\\qquad-(c+1)\\ln(N/N_0)\\Bigr].
+#. \\end{aligned}
+#. $$
+#. §6: `Real.log`
+#. §7: `Real.log_one`
+#. §8: $\\ln 1=0$
+#. §9: $U=V=N=1$
+#. §10: `norm_num [entropy, Real.log_one]`
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:10
+msgid "Now describe an ideal-gas state. The variables are macroscopic: §0 is internal energy, §1 is volume, and §2 is the amount of gas. Physical states and reference scales are positive. We will compare states at fixed §3, with equal entropy when a process is isentropic.\n"
+"\n"
+"Physlib represents this model through an entropy function, not an IdealGas structure. Its function is §4. R is the matching gas constant; c is a dimensionless model parameter. The reference constants U₀, V₀, N₀ and s₀ fix the entropy convention.\n"
+"\n"
+"§5\n"
+"\n"
+"This is the entropy formula represented by Physlib. You need not develop logarithms: §6 is the natural logarithm, and §7 says §8.\n"
+"\n"
+"Choose consistent units so the positive reference values U₀, V₀ and N₀ are all 1. At the reference state §9, every ratio is 1. Prove that the entropy is s₀. §10 opens the supplied formula and calculates."
+msgstr "Тепер опишіть стан ідеального газу за допомогою макроскопічних змінних. §0 — внутрішня енергія, §1 — об’єм, §2 — кількість речовини газу. Фізичні значення цих величин та опорні масштаби додатні. Порівняймо стани за фіксованого §3. Якщо процес ізоентропійний, ентропії цих станів рівні.\n"
+"\n"
+"У Physlib цю модель задає функція ентропії §4. Окремої структури IdealGas немає. R — відповідна газова стала, а c — безрозмірний параметр моделі. Опорні сталі U₀, V₀, N₀ і s₀ задають домовленість про відлік ентропії.\n"
+"\n"
+"§5\n"
+"\n"
+"Такий вигляд має формула ентропії в Physlib. Самостійно будувати теорію логарифмів не потрібно. §6 — натуральний логарифм, а §7 стверджує, що §8.\n"
+"\n"
+"Виберіть узгоджені одиниці, у яких додатні опорні значення U₀, V₀ і N₀ дорівнюють 1. В опорному стані §9 кожне відношення дорівнює 1. Доведіть, що ентропія дорівнює s₀. Команда §10 розкриває подану формулу й виконує обчислення."
+
+#: Game/Levels/UniformMotion/L05_AtRest.lean:32
+msgid "Open the definition of velocity with change, then find the constant-function derivative theorem."
+msgstr "Розкрийте означення швидкості за допомогою change та знайдіть теорему про похідну сталої функції."
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:31
+msgid "Open the entropy formula: all three logarithms are log(1)."
+msgstr "Розкрийте формулу ентропії. Усі три логарифми дорівнюють log(1)."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:22
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:25
+msgid "Opposite velocities give equal kinetic energies."
+msgstr "За протилежних швидкостей кінетичні енергії рівні."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:35
+msgid "Opposite velocities have the same square and therefore the same kinetic energy. Momentum distinguishes these directions; kinetic energy does not."
+msgstr "Квадрати протилежних швидкостей рівні, тому рівні й кінетичні енергії. Імпульс розрізняє ці напрямки, а кінетична енергія — ні."
+
+#. §0: $$
+#. U_a^c V_a=U_b^c V_b.
+#. $$
+#. §1: `Real.rpow`
+#. §2: `Ua ^ c`
+#. §3: `adiabatic_relation_Ua_mul_Va_eq_Ub_mul_Vb`
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:10
+msgid "Physlib also expresses the same equal-entropy relation without logarithms: Ua^c * Va = Ub^c * Vb.\n"
+"\n"
+"§0\n"
+"\n"
+"Here c is a real number. Lean writes the real power using §1; the notation §2 chooses it because c has type ℝ. Positive energies make these real powers suitable for the thermodynamic model.\n"
+"\n"
+"Use §3 with the same hypotheses as before. Its name is long, but the proof has the same structure: positive state data plus equal entropy imply a relation between the two states."
+msgstr "У Physlib той самий зв’язок за рівності ентропій виражено й без логарифмів у вигляді Ua^c * Va = Ub^c * Vb.\n"
+"\n"
+"§0\n"
+"\n"
+"Тут c — дійсне число. Для піднесення до дійсного степеня Lean використовує §1. Запис §2 вибирає цю операцію, бо c має тип ℝ. Додатність енергій дає змогу застосовувати такі степені в термодинамічній моделі.\n"
+"\n"
+"Застосуйте §3 з тими самими гіпотезами, що й раніше. Попри довгу назву, структура доведення та сама. З додатності величин стану та рівності ентропій випливає співвідношення між двома станами."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:38
+msgid "Physlib's instantaneous velocity agrees with the coefficient v. The supplied calculus fact certifies the derivative of a real straight line; the bridge connects that fact to the library's Time and velocity APIs."
+msgstr "Миттєва швидкість у Physlib збігається з коефіцієнтом v. Наданий факт з аналізу засвідчує значення похідної дійсної функції, графік якої є прямою. Теорема переходу пов’язує цей факт з інтерфейсами бібліотеки для Time і швидкості."
+
+#: Game/Levels/UniformMotion/L02_Position.lean:8
+msgid "Position is a function"
+msgstr "Координата як функція"
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:31
+msgid "Positive mass lets Physlib deduce zero acceleration from the zero-force equation of motion. The equation is an assumption about the trajectory, while positive mass is stored in the particle."
+msgstr "Додатність маси дає змогу Physlib вивести нульове прискорення з рівняння руху за нульової рівнодійної. Рівняння є гіпотезою про траєкторію, а доведення додатності маси зберігається в самій частинці."
+
+#: Game/Doc/UniformMotion.lean:13
+msgid "Positive mass; trajectories and equations of motion are supplied separately."
+msgstr "Додатна маса. Траєкторії та рівняння руху задають окремо."
+
+#: Game/Doc/Tactics.lean:15
+msgid "Proves equality by definitions; a preceding rewrite may already close the goal."
+msgstr "Доводить рівність за означенням. Попереднє переписування може вже закрити ціль."
+
+#: Game/Doc/Tactics.lean:9
+msgid "Proves numerical equalities and inequalities after measurements are substituted."
+msgstr "Доводить числові рівності й нерівності після підстановки результатів вимірювань."
+
+#: Game/Doc/Tactics.lean:18
+msgid "Proves polynomial identities; it does not cancel variable denominators."
+msgstr "Доводить поліноміальні тотожності. Не скорочує знаменників зі змінними."
+
+#. §0: `U ^ c`
+#: Game/Doc/Thermodynamics.lean:30
+msgid "Real powers §0, used here with positive U."
+msgstr "Степені §0 з дійсним показником. Тут U додатне."
+
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:30
+msgid "Replace both momenta by mass times velocity, then use the doubling hypothesis."
+msgstr "Замініть обидва імпульси добутками маси на швидкість і використайте гіпотезу про подвоєння швидкості."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:29
+msgid "Replace both position values using hpos. The remaining goal is a polynomial identity."
+msgstr "Замініть обидві координати за допомогою hpos. Залишиться довести поліноміальну тотожність."
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:22
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:25
+msgid "Rest is uniform motion with velocity zero."
+msgstr "Спокій — це рівномірний рух із нульовою швидкістю."
+
+#. §0: $$
+#. v(t)=v\\quad\\Longrightarrow\\quad a(t)=0.
+#. $$
+#. §1: `have`
+#. §2: `funext`
+#. §3: `fun _ : Time => v`
+#. §4: `PhysicsGame.linear_velocity_at`
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:13
+msgid "Return to the position law x₀ + v * t.val. You already proved that its velocity is v at every instant. Show that its acceleration is zero.\n"
+"\n"
+"§0\n"
+"\n"
+"First use §1 and §2 to name an equality hv between the entire velocity function and the constant function §3. Prove its pointwise goal using §4 from Uniform motion.\n"
+"\n"
+"Rewrite with hv, then apply Physlib's constant derivative theorem. A nonzero constant velocity still gives zero acceleration: the particle need not be at rest."
+msgstr "Повернімося до закону зміни координати x₀ + v * t.val. Ви вже довели, що в кожний момент швидкість дорівнює v. Покажіть, що прискорення дорівнює нулю.\n"
+"\n"
+"§0\n"
+"\n"
+"Спочатку за допомогою §1 та §2 дайте ім’я hv рівності всієї функції швидкості зі сталою функцією §3. Для доведення поточкової рівності використайте §4 із розділу «Рівномірний рух».\n"
+"\n"
+"Перепишіть ціль за допомогою hv і застосуйте теорему Physlib про похідну сталої функції. Навіть за ненульової сталої швидкості прискорення дорівнює нулю. Частинці не обов’язково бути в стані спокою."
+
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:8
+msgid "Reverse direction, keep the energy"
+msgstr "Змінюємо напрямок, зберігаючи енергію"
+
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:30
+msgid "Rewrite the velocity function using the previous exercise, then apply the derivative bridge."
+msgstr "Перепишіть функцію швидкості за результатом попередньої вправи й застосуйте теорему, що пов’язує два означення похідної."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:30
+msgid "Rewrite the velocity law, use ring for the numerator, and cancel the nonzero elapsed time."
+msgstr "Підставте закон зміни швидкості, застосуйте ring до чисельника й скоротіть ненульовий проміжок часу."
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:23
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:26
+msgid "Smooth free-particle dynamics conserves kinetic energy."
+msgstr "За гладкого руху вільної частинки кінетична енергія зберігається."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:20
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:23
+msgid "Smooth free-particle dynamics gives constant velocity."
+msgstr "З рівняння руху вільної частинки за гладкої траєкторії випливає сталість швидкості."
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:24
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:27
+msgid "Smooth zero-acceleration motion has constant velocity."
+msgstr "За гладкого руху з нульовим прискоренням швидкість стала."
+
+#: Game/Doc/Tactics.lean:39
+msgid "Solves linear real/rational arithmetic from existing hypotheses; it does not supply physical laws."
+msgstr "Розв’язує задачі лінійної арифметики над дійсними або раціональними числами за наявними гіпотезами. Фізичні закони треба задати окремо."
+
+#. §0: $c=1$
+#. §1: $U_aV_a=U_bV_b$
+#. §2: $$
+#. c=1\\quad\\Longrightarrow\\quad U_aV_a=U_bV_b.
+#. $$
+#. §3: `have h := ...`
+#. §4: `PhysicsGame.isentropic_energy_volume`
+#. §5: `norm_num at h`
+#. §6: `exact h`
+#. §7: $c=1$
+#. §8: `linarith`
+#. §9: `h : 2 * x = 10`
+#. §10: `x = 5`
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:11
+msgid "Specialise the previous result to the model parameter §0. The real first power simplifies, leaving §1.\n"
+"\n"
+"§2\n"
+"\n"
+"The tactic §3 names an intermediate result. Obtain h from your earned §4, passing 1 for c and then the remaining parameters and hypotheses. §5 simplifies its real first powers; §6 finishes.\n"
+"\n"
+"This §7 case is a deliberately simple parameter choice, not a universal value for every gas. For the numerical challenge next, §8 combines real arithmetic equalities and inequalities. For example, from a hypothesis §9 it can prove §10. It solves the arithmetic after the physical invariant has been supplied."
+msgstr "Застосуйте попередній результат до значення параметра моделі §0. Після спрощення дійсних степенів із показником один залишається §1.\n"
+"\n"
+"§2\n"
+"\n"
+"Тактика §3 дає ім’я проміжному результату. Отримайте h з уже доведеної теореми §4. Передайте 1 замість c, а тоді решту параметрів і гіпотез. Команда §5 спрощує дійсні степені з показником один, а §6 завершує доведення.\n"
+"\n"
+"Випадок §7 вибрано для простоти. Це значення не є універсальним для всіх газів. У наступній числовій задачі тактика §8 поєднує рівності й нерівності між дійсними числами. Наприклад, з гіпотези §9 вона може довести §10. Тактика виконує арифметичну частину розв’язання після того, як ви вкажете фізичний інваріант."
+
+#. §0: `change Time.deriv (fun u : Time => x₀ + v * u.val) t = v`
+#. §1: `apply Time.deriv_eq_of_hasDerivAt`
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:31
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:30
+msgid "Start with §0, then §1."
+msgstr "Почніть із §0, потім застосуйте §1."
+
+#. §0: `apply PhysicsGame.zero_acceleration_constant_velocity s q`
+#. §1: `·`
+#. §2: `exact PhysicsGame.free_particle_zero_acceleration s q hLaw`
+#. §3: `exact hcont`
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:28
+msgid "Start with §0. In the first §1 goal use §2; in the second use §3."
+msgstr "Почніть із §0. Для першої цілі з маркером §1 використайте §2, для другої — §3."
+
+#. §0: `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`
+#. §1: `·`
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:33
+msgid "Start with §0. Use a §1 bullet for each remaining goal."
+msgstr "Почніть із §0. Для кожної цілі, що залишилася, використайте маркер §1."
+
+#. §0: $$
+#. v(t)=v_0+at\\quad\\Longrightarrow\\quad \\bar a=a.
+#. $$
+#. §1: `have h : P := by`
+#. §2: `ring`
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:12
+msgid "Suppose the instantaneous velocity of a trajectory is v₀ + a * t.val at every instant. The coefficient a is the slope of its velocity graph.\n"
+"\n"
+"§0\n"
+"\n"
+"Prove that every interval with nonzero elapsed time has average acceleration a. First rewrite both velocities using hvel. Then establish the numerator identity with a local fact.\n"
+"\n"
+"The tactic §1 opens a proof of P, then makes the result available as h in the original goal. Indent its proof. Here §2 proves the change-in-velocity identity; the cancellation theorem finishes the quotient."
+msgstr "Нехай миттєва швидкість на траєкторії в кожний момент дорівнює v₀ + a * t.val. Коефіцієнт a — кутовий коефіцієнт прямої на графіку швидкості.\n"
+"\n"
+"§0\n"
+"\n"
+"Доведіть, що на кожному ненульовому проміжку часу середнє прискорення дорівнює a. Спочатку перепишіть обидві швидкості за допомогою hvel. Потім доведіть тотожність для чисельника як допоміжне твердження.\n"
+"\n"
+"Тактика §1 починає доведення P, а потім робить результат доступним у початковій цілі під іменем h. Запишіть доведення з відступом. Тут §2 доводить тотожність для зміни швидкості, а теорема про скорочення завершує обчислення частки."
+
+#: Game/Levels/Thermodynamics.lean:11
+msgid "Temperature and an Ideal Gas"
+msgstr "Температура та ідеальний газ"
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:35
+msgid "The average acceleration is −2 m/s². Endpoint measurements alone do not say that acceleration was constant throughout the interval."
+msgstr "Середнє прискорення дорівнює −2 m/s². Із самих лише вимірювань на кінцях інтервалу не випливає, що прискорення було сталим на всьому інтервалі."
+
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:7
+msgid "The case c = 1"
+msgstr "Випадок c = 1"
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:29
+msgid "The conserved-product theorem takes the same arguments as the logarithmic theorem."
+msgstr "Теорема про збереження добутку приймає ті самі аргументи, що й логарифмічна теорема."
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:25
+msgid "The constructor and value theorem fit together directly."
+msgstr "Теорему про значення можна застосувати безпосередньо до конструктора."
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:37
+msgid "The equation of motion and smoothness imply zero acceleration, then constant velocity, then conserved kinetic energy. You have connected a physical law to a conservation result, using Physlib's existing definitions and theorem. This completes the current mechanics branch."
+msgstr "З рівняння руху й гладкості спочатку випливає нульове прискорення, потім сталість швидкості й нарешті збереження кінетичної енергії. За допомогою означень і теореми Physlib ви вивели закон збереження з фізичного закону. На цьому поточна гілка механіки завершується."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:34
+msgid "The first goal says the explicit function obeys its own formula at every instant."
+msgstr "Перша ціль стверджує, що явно задана функція в кожний момент задовольняє власну формулу."
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:20
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:23
+msgid "The free-particle equation implies zero acceleration."
+msgstr "З рівняння руху вільної частинки випливає, що прискорення дорівнює нулю."
+
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:8
+msgid "The free-particle equation of motion"
+msgstr "Рівняння руху вільної частинки"
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:20
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:23
+msgid "The given initial and final absolute temperatures differ by fifty."
+msgstr "Задані початкова й кінцева абсолютні температури відрізняються на 50."
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:21
+#: Game/Levels/Thermodynamics/L08_Compression.lean:24
+msgid "The given isentropic compression halves the volume."
+msgstr "За заданого ізоентропійного стиснення об’єм зменшується вдвічі."
+
+#. §0: `x₀ + v * t.val`
+#. §1: $$
+#. x(t)=x_0+vt\\quad\\Longrightarrow\\quad \\frac{dx}{dt}=v.
+#. $$
+#. §2: `PhysicsGame.Calculus.affine_hasDerivAt x₀ v τ`
+#. §3: `fun σ : ℝ => x₀ + v * σ`
+#. §4: `HasDerivAt f v τ`
+#. §5: `Time.deriv`
+#. §6: `change`
+#. §7: `Time.deriv_eq_of_hasDerivAt`
+#. §8: `apply`
+#. §9: `t.val`
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:12
+msgid "The graph of §0 is a straight line. Its slope is v, so we expect the instantaneous velocity to be v at any chosen instant.\n"
+"\n"
+"§1\n"
+"\n"
+"We supply one mathematical calculus fact: §2 proves that the real function §3 has derivative v at coordinate τ. The proposition §4 is a certificate that this derivative exists and equals v. You do not need to develop calculus from limits here.\n"
+"\n"
+"First expose §5 using §6, as in the previous level. Physlib's bridge §7 turns a real-coordinate derivative certificate into a time derivative.\n"
+"\n"
+"The tactic §8 works backwards: match the bridge's conclusion to the goal, then prove its remaining assumption. Finish by supplying the affine derivative certificate at §9."
+msgstr "Графік §0 — пряма з кутовим коефіцієнтом v. Тому очікуємо, що в будь-який вибраний момент миттєва швидкість дорівнюватиме v.\n"
+"\n"
+"§1\n"
+"\n"
+"Вам надано один факт із математичного аналізу. Теорема §2 доводить, що дійсна функція §3 має похідну v у точці τ. Твердження §4 засвідчує, що похідна існує й дорівнює v. Будувати тут теорію похідних на основі границь не потрібно.\n"
+"\n"
+"Спершу, як на попередньому рівні, покажіть §5 у явному вигляді за допомогою §6. Теорема §7 з Physlib дає змогу перейти від доведення про похідну за дійсною координатою до похідної за часом.\n"
+"\n"
+"Тактика §8 іде від цілі до передумов. Зіставте висновок цієї теореми з ціллю, а потім доведіть передумову, що залишилася. Для завершення вкажіть доведення про похідну афінної функції в точці §9."
+
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:34
+msgid "The kinetic energy is 9 J. This quantity is different from the momentum, which was 6 kg m/s for the same mass and velocity."
+msgstr "Кінетична енергія дорівнює 9 J. Імпульс — інша величина. За тих самих маси й швидкості він дорівнював 6 kg m/s."
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:22
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:25
+msgid "The measured average acceleration is minus two."
+msgstr "Виміряне середнє прискорення дорівнює −2."
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:32
+msgid "The momentum is -6 kg m/s. Its magnitude is 6, and its sign records the direction of motion. A negative momentum does not mean a negative mass."
+msgstr "Імпульс дорівнює -6 kg m/s. Його модуль дорівнює 6, а знак указує напрямок руху. Від’ємний імпульс не означає від’ємної маси."
+
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:34
+msgid "The momentum is 6 kg m/s in the positive direction. Mass and velocity both enter the momentum formula."
+msgstr "Імпульс дорівнює 6 kg m/s і спрямований у додатному напрямку. До формули входять і маса, і швидкість."
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:26
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:29
+msgid "The normalised reference state has entropy s₀."
+msgstr "Ентропія нормованого опорного стану дорівнює s₀."
+
+#: Game/Levels/UniformMotion/L03_Displacement.lean:8
+msgid "The origin cancels"
+msgstr "Початкова координата скорочується"
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:25
+msgid "The particle stores both a mass and a proof that it is positive."
+msgstr "У частинці зберігаються маса й доведення її додатності."
+
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:29
+msgid "The positive-mass condition is built into the model, so every Physlib free particle supplies this proof. Next we describe a possible motion by giving its position as a function of time."
+msgstr "Умову додатності маси закладено в модель, тому для кожної вільної частинки в Physlib уже є це доведення. Тепер опишемо можливий рух, задавши координату як функцію часу."
+
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:33
+msgid "The product U^c * V is the same at the two isentropic states. This is the actual invariant proved by the pinned Physlib model; it is not yet a statement about pressure or a complete heat-engine cycle."
+msgstr "Добуток U^c * V однаковий в обох станах із рівною ентропією. Саме цей інваріант доведено у версії моделі Physlib, яку ми використовуємо. Тверджень про тиск або повний цикл теплової машини ми поки що не отримали."
+
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:35
+msgid "The reference value s₀ sets the entropy convention for this normalised amount of gas. The ratios inside the logarithms compare like quantities, so they are dimensionless."
+msgstr "Опорне значення s₀ задає відлік ентропії для цієї нормованої кількості газу. Під логарифмами стоять відношення однорідних величин, тож вони безрозмірні."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:39
+msgid "The remaining assumption is already one of your hypotheses."
+msgstr "Передумова, яку залишилося довести, уже є серед ваших гіпотез."
+
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:34
+msgid "The remaining goal is a HasDerivAt certificate about a real affine function."
+msgstr "Залишається довести HasDerivAt для дійсної афінної функції."
+
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:8
+msgid "The same average on every interval"
+msgstr "Однакова середня швидкість на всіх інтервалах"
+
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:20
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:23
+msgid "The temperature constructor preserves its value."
+msgstr "Конструктор температури зберігає числове значення."
+
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:31
+msgid "The temperature rise is 50 K. This calculation describes a change of state without asserting how much energy was transferred."
+msgstr "Температура підвищилася на 50 K. Цей розрахунок описує зміну стану, але не вказує, скільки енергії було передано."
+
+#: Game/Levels/UniformMotion/L02_Position.lean:24
+#: Game/Levels/UniformMotion/L02_Position.lean:27
+msgid "The trajectory reaches position fourteen at time four."
+msgstr "У момент часу 4 координата на траєкторії дорівнює 14."
+
+#. §0: `rfl`
+#. §1: `rfl`
+#: Game/Levels/UniformMotion/L02_Position.lean:35
+msgid "The trajectory tells us where the object is, rather than only how far it travelled. The coefficient 3 suggests a constant rate of motion; later in this world we will verify it with Physlib's velocity definition.\n"
+"\n"
+"The familiar §0 tactic is also available in this world. A rewrite or calculation may finish a goal without a final §1."
+msgstr "Траєкторія вказує положення тіла, а не лише пройдений шлях. Коефіцієнт 3 дає підстави припустити, що швидкість стала. Згодом у цьому світі ми перевіримо це за допомогою означення швидкості з Physlib.\n"
+"\n"
+"У цьому світі також доступна знайома тактика §0. Іноді переписування або обчислення закриває ціль без завершального §1."
+
+#: Game/Levels/Acceleration/L02_AverageAcceleration.lean:38
+msgid "The velocity intercept cancels. Average acceleration depends on the slope a, not the chosen initial velocity or time origin."
+msgstr "Початкове значення швидкості скорочується. Середнє прискорення залежить від нахилу a й не залежить від вибраної початкової швидкості чи початку відліку часу."
+
+#. §0: $UV$
+#: Game/Levels/Thermodynamics/L08_Compression.lean:34
+msgid "The volume falls from 8 to 4 as internal energy doubles from 2 to 4, while §0 stays 16. You have now explored absolute temperature, entropy changes and a genuine thermodynamic invariant using Physlib."
+msgstr "Об’єм зменшується з 8 до 4, внутрішня енергія подвоюється з 2 до 4, а §0 залишається рівним 16. За допомогою Physlib ви вивчили абсолютну температуру, зміни ентропії та термодинамічний інваріант."
+
+#: Game.lean:27
+msgid "Thermodynamics"
+msgstr "Термодинаміка"
+
+#. §0: `Temperature`
+#. §1: $$
+#. T=300\\ \\mathrm{K}.
+#. $$
+#. §2: `ℝ≥0`
+#. §3: `Temperature.ofNNReal`
+#. §4: `.val`
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:10
+msgid "Thermodynamics studies thermal states, energy and processes. Start with Physlib's §0, which wraps a nonnegative real number in a chosen absolute temperature scale.\n"
+"\n"
+"§1\n"
+"\n"
+"The notation §2 means nonnegative real numbers. §3 constructs a temperature from one; §4 reads its nonnegative value. Choose kelvin consistently here and check the value of 300 K using the library theorem.\n"
+"\n"
+"Zero represents absolute zero. This representation does not imply that any physical cooling process can reach it. Celsius readings need an offset before becoming absolute temperatures; −10 °C is not a negative absolute temperature."
+msgstr "Термодинаміка вивчає теплові стани, енергію та процеси. Почніть із типу §0 з Physlib. Він зберігає невід’ємне дійсне число у вибраній абсолютній температурній шкалі.\n"
+"\n"
+"§1\n"
+"\n"
+"Позначення §2 відповідає невід’ємним дійсним числам. За допомогою §3 з такого числа можна отримати температуру, а за допомогою §4 — прочитати її невід’ємне значення. Тут скрізь використовуйте кельвіни й перевірте значення 300 K за допомогою теореми з бібліотеки.\n"
+"\n"
+"Нуль відповідає абсолютному нулю. З такого подання не випливає, що абсолютного нуля можна досягти фізичним процесом охолодження. Щоб перейти від показів у градусах Цельсія до абсолютної температури, треба додати сталу величину. −10 °C не означає від’ємної абсолютної температури."
+
+#. §0: $U$
+#. §1: $V$
+#. §2: $N$
+#. §3: $S(U,V,N)$
+#: Game/Levels/Thermodynamics.lean:12
+msgid "This branch introduces a different physical model: an ideal gas. It approximates a gas by neglecting the particles' own volume and their interactions apart from collisions. We study a macroscopic state, rather than tracking individual particle trajectories.\n"
+"\n"
+"Begin with absolute temperature, then describe a gas state using internal energy §0, volume §1 and amount of gas §2. The pinned Physlib module represents the ideal-gas model by an entropy function §3 and theorems about it; it does not package it in an IdealGas structure. The microscopic picture motivates the model but is not formalised by these exercises.\n"
+"\n"
+"The temperature type and entropy state coordinates are separate APIs. We use consistent units and positive physical state values. After exploring entropy, the boss asks you to determine the final volume of an isentropic compression, meaning a process with equal initial and final entropy. This branch follows Uniform Motion of a Free Particle; its proofs do not use calculus."
+msgstr "У цій гілці розглянемо модель ідеального газу. Вона наближено описує газ, нехтуючи власним об’ємом частинок і їхньою взаємодією за винятком зіткнень. Ми вивчаємо макроскопічний стан, не простежуючи траєкторії окремих частинок.\n"
+"\n"
+"Почніть з абсолютної температури, а тоді опишіть стан газу за допомогою внутрішньої енергії §0, об’єму §1 і кількості речовини §2. У версії модуля Physlib, яку ми використовуємо, модель ідеального газу задають функція ентропії §3 і теореми про неї. Окремої структури IdealGas немає. Мікроскопічна картина пояснює вибір моделі, але в цих вправах її не формалізовано.\n"
+"\n"
+"Тип температури й координати стану для функції ентропії мають різні програмні інтерфейси. Ми використовуємо узгоджені одиниці та додатні значення фізичних величин стану. Після вивчення ентропії у фінальній задачі ви знайдете кінцевий об’єм за ізоентропійного стиснення, коли початкова й кінцева ентропії рівні. Ця гілка йде після розділу «Рівномірний рух вільної частинки». Доведення не потребують математичного аналізу."
+
+#. §0: `t₂.val - t₁.val`
+#: Game/Doc/UniformMotion.lean:7
+msgid "Time coordinate; §0 is signed elapsed time."
+msgstr "Координата часу. §0 — різниця моментів часу з урахуванням знака."
+
+#: Game/Doc/UniformMotion.lean:19
+msgid "Time derivative. Lean defines it everywhere; physical use requires differentiability."
+msgstr "Похідна за часом. У Lean її визначено всюди. Для фізичного застосування потрібна диференційовність."
+
+#. §0: $$
+#. v(t)=v_0+at.
+#. $$
+#. §1: `funext u`
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:12
+msgid "To differentiate a velocity law, it helps to write equality of entire functions. The hypothesis gives equality at every instant; the goal equates the velocity function with the affine function itself.\n"
+"\n"
+"§0\n"
+"\n"
+"The tactic §1 proves two functions equal by choosing an arbitrary input u and asking you to prove their outputs equal. The remaining goal is exactly hvel at that instant.\n"
+"\n"
+"This step lets later rewrites replace a whole function inside Time.deriv."
+msgstr "Щоб диференціювати закон зміни швидкості, зручно записати рівність функцій загалом. Гіпотеза дає рівність значень у кожний момент, а ціль прирівнює саму функцію швидкості до афінної функції.\n"
+"\n"
+"§0\n"
+"\n"
+"Щоб довести рівність двох функцій, тактика §1 вибирає довільний аргумент u і пропонує довести рівність значень. Залишиться саме твердження hvel для цього моменту.\n"
+"\n"
+"Завдяки цьому під час наступних переписувань можна буде замінити цілу функцію всередині Time.deriv."
+
+#: Game.lean:27
+msgid "Trajectories"
+msgstr "Траєкторії"
+
+#. §0: `rw [hpos, htime]`
+#. §1: `norm_num`
+#: Game/Levels/UniformMotion/L02_Position.lean:31
+msgid "Try §0, then §1."
+msgstr "Спробуйте §0, потім §1."
+
+#: Game/Levels/UniformMotion.lean:12
+msgid "Uniform Motion of a Free Particle"
+msgstr "Рівномірний рух вільної частинки"
+
+#: Game.lean:27
+msgid "Uniform motion"
+msgstr "Рівномірний рух"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:9
+msgid "Uniform motion has zero acceleration"
+msgstr "За рівномірного руху прискорення дорівнює нулю"
+
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:23
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:26
+msgid "Uniform motion has zero acceleration."
+msgstr "За рівномірного руху прискорення дорівнює нулю."
+
+#. §0: $$
+#. v(t)=v\\quad\\text{for every }t.
+#. $$
+#. §1: `∀ t : Time`
+#. §2: `intro t`
+#. §3: `PhysicsGame.linear_velocity_at`
+#: Game/Levels/UniformMotion/L07_Uniform.lean:12
+msgid "Uniform motion means that velocity is constant throughout the motion, not merely that one interval has a particular average.\n"
+"\n"
+"§0\n"
+"\n"
+"The goal now begins §1: the statement must hold at every instant. Use §2 to choose an arbitrary instant and leave the velocity equality as your goal. Then reuse your previous theorem §3 at that instant.\n"
+"\n"
+"Because t is arbitrary, this proves the statement for every instant; checking just a few numerical times would not suffice."
+msgstr "За рівномірного руху швидкість стала протягом усього руху. Знати її середнє значення на одному інтервалі недостатньо.\n"
+"\n"
+"§0\n"
+"\n"
+"Тепер ціль починається з §1. Твердження має виконуватися в кожний момент. За допомогою §2 введіть довільний момент часу, залишивши за ціль рівність швидкостей. Потім застосуйте в цей момент уже доведену теорему §3.\n"
+"\n"
+"Оскільки t довільний, твердження доведено для кожного моменту часу. Перевірки кількох числових значень часу було б недостатньо."
+
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:29
+msgid "Use function extensionality, then specialise the velocity hypothesis."
+msgstr "Скористайтеся екстенсіональністю функцій, потім застосуйте гіпотезу про швидкість до вибраного моменту."
+
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:27
+msgid "Use p = m v again, keeping the minus sign in the velocity measurement."
+msgstr "Знову використайте p = m v, зберігши знак мінус у виміряної швидкості."
+
+#: Game/Levels/Thermodynamics/L08_Compression.lean:29
+msgid "Use the c = 1 invariant to obtain a linear equation for Vb, then solve it."
+msgstr "За допомогою інваріанта за c = 1 отримайте лінійне рівняння для Vb та розв’яжіть його."
+
+#: Game/Levels/UniformMotion/L02_Position.lean:30
+msgid "Use the motion law at the instant in the goal, then insert the time coordinate."
+msgstr "Застосуйте закон руху в указаний у цілі момент, потім підставте координату часу."
+
+#. §0: `v₂ = 2 * v₁`
+#. §1: $$
+#. v_2=2v_1\\quad\\Longrightarrow\\quad E_{k,2}=4E_{k,1}.
+#. $$
+#. §2: $E_k=\\frac12 mv^2$
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:12
+msgid "Use the same comparison, §0, but now consider kinetic energy.\n"
+"\n"
+"§1\n"
+"\n"
+"Velocity is squared in §2. Consequently the factor two is also squared, giving four times the energy at the same mass.\n"
+"\n"
+"Expand both energy expressions, substitute the velocity relation and prove the algebraic identity. As before, this compares possible states rather than describing the process of accelerating between them."
+msgstr "Збережіть те саме співвідношення §0, але тепер розгляньте кінетичну енергію.\n"
+"\n"
+"§1\n"
+"\n"
+"У формулі §2 швидкість підносять до квадрата. Тому множник два також підносять до квадрата й за тієї самої маси енергія стає вчетверо більшою.\n"
+"\n"
+"Розкрийте обидва вирази для енергії, підставте співвідношення між швидкостями й доведіть алгебраїчну тотожність. Як і раніше, ми порівнюємо можливі стани, не описуючи процесу розгону під час переходу між ними."
+
+#. §0: `rw [hv₂, hv₁, hΔ]`
+#. §1: `norm_num`
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:31
+#: Game/Levels/Thermodynamics/L02_TemperatureChange.lean:27
+msgid "Use §0 followed by §1."
+msgstr "Застосуйте §0, потім §1."
+
+#. §0: `rw [PhysicsGame.affine_velocity_function s q v₀ a hvel]`
+#. §1: `apply Time.deriv_eq_of_hasDerivAt`
+#. §2: `exact PhysicsGame.Calculus.affine_hasDerivAt v₀ a t.val`
+#: Game/Levels/Acceleration/L04_ConstantAcceleration.lean:31
+#: Game/Levels/Thermodynamics/L07_SimpleModel.lean:31
+msgid "Use §0, then §1 and §2."
+msgstr "Застосуйте §0, потім §1 та §2."
+
+#. §0: `obtain ⟨v, hv⟩ := hvel`
+#. §1: `use s.mass * v`
+#. §2: `intro t`
+#. §3: `rw [FreeParticle.linearMomentum, hv]`
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:30
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:31
+msgid "Use §0, then §1, §2, and §3."
+msgstr "Застосуйте §0, потім §1, §2 та §3."
+
+#. §0: `rw [hpos, hpos]`
+#. §1: `ring`
+#: Game/Levels/UniformMotion/L03_Displacement.lean:30
+#: Game/Levels/UniformMotion/L07_Uniform.lean:29
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:35
+#: Game/Levels/Acceleration/L03_VelocityFunction.lean:30
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:30
+#: Game/Levels/MomentumEnergy/L02_NegativeMomentum.lean:28
+#: Game/Levels/MomentumEnergy/L03_KineticEnergy.lean:30
+#: Game/Levels/MomentumEnergy/L04_ReverseVelocity.lean:31
+#: Game/Levels/MomentumEnergy/L05_DoubleMomentum.lean:31
+#: Game/Levels/MomentumEnergy/L06_QuadrupleEnergy.lean:31
+#: Game/Levels/Thermodynamics/L08_Compression.lean:30
+msgid "Use §0, then §1."
+msgstr "Застосуйте §0, потім §1."
+
+#. §0: `use 0`
+#. §1: `intro t`
+#. §2: `exact PhysicsGame.stationary_velocity s x₀ t`
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:29
+msgid "Use §0, §1, then §2."
+msgstr "Застосуйте §0, §1, потім §2."
+
+#. §0: `exact s.mass_pos`
+#: Game/Levels/UniformMotion/L01_FreeParticle.lean:26
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:37
+#: Game/Levels/UniformMotion/L04_AverageVelocity.lean:41
+#: Game/Levels/UniformMotion/L06_LinearVelocity.lean:35
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:40
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:28
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:33
+#: Game/Levels/Thermodynamics/L01_AbsoluteTemperature.lean:26
+#: Game/Levels/Thermodynamics/L03_ReferenceEntropy.lean:32
+#: Game/Levels/Thermodynamics/L04_ExpansionEntropy.lean:28
+#: Game/Levels/Thermodynamics/L05_IsentropicRelation.lean:32
+#: Game/Levels/Thermodynamics/L06_ConservedProduct.lean:30
+msgid "Use §0."
+msgstr "Застосуйте §0."
+
+#: Game/Levels/Acceleration/L01_ChangingVelocity.lean:8
+msgid "Velocity changes"
+msgstr "Швидкість змінюється"
+
+#. §0: $p=mv$
+#. §1: $$
+#. p=mv,\\qquad p=2\\cdot3=6\\ \\mathrm{kg\\,m/s}.
+#. $$
+#. §2: `s.linearMomentum q t`
+#. §3: `s.mass`
+#. §4: `FreeParticle.linearMomentum`
+#: Game/Levels/MomentumEnergy/L01_Momentum.lean:12
+msgid "Velocity describes motion. Momentum also takes the particle's mass into account: §0. At a fixed velocity, momentum is proportional to mass.\n"
+"\n"
+"§1\n"
+"\n"
+"We continue in one dimension, using kilograms, metres and seconds. Physlib writes momentum as §2, where §3 is the particle's fixed positive mass. Its unit here is kg m/s. The definition can be evaluated on any trajectory; conservation will need extra assumptions later.\n"
+"\n"
+"A particle of mass 2 kg has velocity 3 m/s at the chosen instant. Find its momentum. Rewrite with §4, insert the two measurements, then calculate."
+msgstr "Швидкість описує рух. Імпульс також ураховує масу частинки згідно з §0. За фіксованої швидкості імпульс пропорційний масі.\n"
+"\n"
+"§1\n"
+"\n"
+"Далі працюємо в одному вимірі й використовуємо кілограми, метри та секунди. У Physlib імпульс записують як §2, де §3 — стала додатна маса частинки. Тут імпульс вимірюють у kg m/s. За означенням його можна обчислити на будь-якій траєкторії. Для доведення збереження згодом знадобляться додаткові умови.\n"
+"\n"
+"Частинка масою 2 kg у вибраний момент має швидкість 3 m/s. Знайдіть її імпульс. Перепишіть вираз за допомогою §4, підставте обидва результати вимірювань і виконайте обчислення."
+
+#. §0: $$m a(t)=0.$$
+#. §1: `s.NewtonsSecondLaw q t`
+#. §2: `FreeParticle.accel_zero s q hLaw`
+#. §3: `Time.deriv (Time.deriv q)`
+#: Game/Levels/Acceleration/L06_NewtonsLaw.lean:12
+msgid "We can evaluate velocity and acceleration for a trajectory without yet asserting a physical law. Now require the motion to obey Newton's second law with zero net force:\n"
+"\n"
+"§0\n"
+"\n"
+"Physlib writes this condition as §1. The hypothesis hLaw says it holds at every instant. Since the particle's mass is positive, Physlib can cancel it and conclude that acceleration is zero everywhere.\n"
+"\n"
+"Use §2. Its conclusion uses §3, which agrees with the displayed acceleration by the definition of velocity. The next lesson will explain the smoothness assumption needed to go from zero acceleration to constant velocity."
+msgstr "Для заданої траєкторії можна обчислювати швидкість і прискорення, ще не припускаючи жодного фізичного закону. Тепер вимагатимемо, щоб рух підпорядковувався другому закону Ньютона за нульової рівнодійної сил.\n"
+"\n"
+"§0\n"
+"\n"
+"У Physlib цю умову записують як §1. Гіпотеза hLaw стверджує, що вона виконується в кожний момент. Маса частинки додатна, тому Physlib може скоротити її й дійти висновку, що прискорення всюди дорівнює нулю.\n"
+"\n"
+"Скористайтеся §2. У висновку стоїть §3, що за означенням швидкості збігається з показаним прискоренням. У наступному уроці з’ясуємо, яка умова гладкості потрібна, щоб із нульового прискорення вивести сталість швидкості."
+
+#. §0: `FreeParticle.Trajectory`
+#. §1: `Time → ℝ`
+#. §2: `q`
+#. §3: `q t`
+#. §4: `t`
+#. §5: $$
+#. x(t)=2+3t,\\qquad x(4)=14.
+#. $$
+#. §6: `t.val`
+#. §7: `hpos : ∀ u, q u = 2 + 3 * u.val`
+#. §8: `rw [hpos, htime]`
+#. §9: `norm_num`
+#: Game/Levels/UniformMotion/L02_Position.lean:12
+msgid "Welcome! We begin with an object moving along a straight track at a steady velocity. Describe its position at every instant using Physlib's §0, an abbreviation for §1. A function §2 assigns a position coordinate §3 to an instant §4.\n"
+"\n"
+"§5\n"
+"\n"
+"Choose a time origin, a position origin, positive directions and consistent units: seconds and metres in this example. We use §6 as the time coordinate in those choices. This coordinate API leaves units implicit, so keep the same units throughout.\n"
+"\n"
+"The hypothesis §7 says that at every instant the position is 2 plus 3 times the time coordinate. Here 2 is the initial position in metres and 3 is the velocity coefficient in metres per second.\n"
+"\n"
+"Find the position when the time coordinate is 4. §8 replaces the position with the motion law and inserts the time. Then §9 checks the arithmetic. The inventory on the right explains each tactic."
+msgstr "Вітаємо! Почнімо з тіла, що рухається вздовж прямої зі сталою швидкістю. Опишіть його положення в кожний момент за допомогою §0 з Physlib. Це скорочення для §1. Функція §2 ставить у відповідність моменту часу §4 координату тіла §3.\n"
+"\n"
+"§5\n"
+"\n"
+"Виберіть початок відліку часу, початок координат, додатні напрями та узгоджені одиниці вимірювання. У цьому прикладі це секунди й метри. За такого вибору координата часу дорівнює §6. В інтерфейсі для роботи з координатами одиниці не вказано явно, тому скрізь дотримуйтеся тих самих одиниць.\n"
+"\n"
+"Гіпотеза §7 стверджує, що в кожний момент координата тіла дорівнює сумі числа 2 й координати часу, помноженої на 3. Тут 2 — початкова координата в метрах, а 3 — коефіцієнт швидкості в метрах за секунду.\n"
+"\n"
+"Знайдіть положення тіла, коли координата часу дорівнює 4. Команда §8 замінює координату тіла виразом із закону руху й підставляє час. Далі §9 перевіряє обчислення. В інвентарі пояснено кожну тактику."
+
+#: Game/Levels/MomentumEnergy/L08_EnergyConservation.lean:30
+msgid "What constant quantity does the Acceleration boss supply, and what energy value would it determine?"
+msgstr "Яку сталу величину дає фінал розділу «Прискорення»? Яке значення енергії вона визначає?"
+
+#. §0: `q t = x₀ + v * t.val`
+#. §1: `x₀`
+#. §2: `v`
+#. §3: $$
+#. \\Delta x=x(t_2)-x(t_1)=v(t_2-t_1).
+#. $$
+#. §4: `v`
+#. §5: `hpos`
+#. §6: `ring`
+#: Game/Levels/UniformMotion/L03_Displacement.lean:12
+msgid "Write the general straight-line motion law as §0. The real number §1 is the position at time coordinate zero; §2 may be positive, zero or negative.\n"
+"\n"
+"§3\n"
+"\n"
+"Subtract the positions at two instants. Show that the initial position cancels, leaving the coefficient §4 multiplied by the signed elapsed time.\n"
+"\n"
+"First use §5 to rewrite both positions. The new tactic §6 checks polynomial algebra over real numbers, including expanding brackets and cancelling matching terms. It is useful when the arithmetic contains variables rather than just numbers."
+msgstr "Запишіть загальний закон рівномірного прямолінійного руху у вигляді §0. Дійсне число §1 задає положення за нульової координати часу. Коефіцієнт §2 може бути додатним, нульовим або від’ємним.\n"
+"\n"
+"§3\n"
+"\n"
+"Знайдіть різницю координат тіла у два моменти часу. Покажіть, що початкова координата скорочується й залишається добуток коефіцієнта §4 на різницю значень часу з урахуванням знака.\n"
+"\n"
+"Спершу за допомогою §5 перепишіть обидві координати. Нова тактика §6 перевіряє перетворення многочленів над дійсними числами, зокрема розкриття дужок і скорочення однакових доданків. Вона стане в пригоді, коли вирази містять також змінні."
+
+#. §0: `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by`
+#. §1: `funext u`
+#. §2: `exact PhysicsGame.linear_velocity_at s x₀ v u`
+#. §3: `rw [hv]`
+#. §4: `exact Time.deriv_const v`
+#: Game/Levels/Acceleration/L05_UniformHasZero.lean:30
+msgid "Write §0, followed by indented §1 and §2. Finish with §3 and §4."
+msgstr "Напишіть §0, потім із відступом §1 та §2. Завершіть за допомогою §3 і §4."
+
+#: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:36
+msgid "You exhibited a single momentum value that works throughout the motion. The placement of the existential before the universal matters: the conserved value cannot depend on the instant."
+msgstr "Ви вказали одне значення імпульсу для всього руху. Квантор існування стоїть перед квантором загальності, бо збережене значення не може залежати від моменту часу."
+
+#: Game/Levels/Acceleration/L08_NewtonBoss.lean:33
+msgid "You have derived uniform motion from the free-particle equation of motion, keeping the positive-mass and smoothness conditions visible. Momentum and kinetic energy will use this result to establish conservation."
+msgstr "Ви вивели рівномірний рух із рівняння руху вільної частинки, явно зберігши умови додатності маси й гладкості. У розділі «Імпульс і кінетична енергія» цей результат допоможе довести закони збереження."
+
+#: Game/Levels/UniformMotion/L07_Uniform.lean:33
+msgid "You have proved constant velocity at every instant. Uniform motion can have positive, negative or zero velocity; “constant” does not mean “positive”."
+msgstr "Ви довели, що швидкість стала в усі моменти часу. За рівномірного руху швидкість може бути додатною, від’ємною або нульовою. Сталість не означає додатності."
+
+#: Game/Levels/UniformMotion/L09_AverageMeetsInstant.lean:29
+msgid "Your interval and instantaneous results each identify a velocity. What common value connects them?"
+msgstr "Результати для інтервалу й окремого моменту дають по одній швидкості. Яке значення в них спільне?"
+
+#: Game/Levels/Acceleration/L07_ZeroImpliesUniform.lean:8
+msgid "Zero acceleration implies constant velocity"
+msgstr "За нульового прискорення швидкість стала"
+
+#: Game/Levels/UniformMotion/L08_RestIsUniform.lean:8
+msgid "Zero is a constant velocity"
+msgstr "Нульова швидкість теж стала"
+
+#. §0: `HasDerivAt f v τ`
+#: Game/Doc/UniformMotion.lean:22
+msgid "§0 certifies that f has derivative v at τ."
+msgstr "§0 засвідчує, що похідна f у точці τ дорівнює v."
+
+#. §0: `intro t`
+#. §1: `∀ t, P t`
+#. §2: `P t`
+#: Game/Doc/Tactics.lean:24
+msgid "§0 chooses an arbitrary t when proving §1, leaving §2."
+msgstr "Під час доведення §1 тактика §0 бере довільне t. Залишається довести §2."
+
+#. §0: `exact h`
+#. §1: `exact theoremName arguments`
+#: Game/Doc/Tactics.lean:3
+msgid "§0 closes the goal with proof h; use §1 for a theorem."
+msgstr "§0 закриває ціль доведенням h. Для теореми використайте §1."
+
+#. §0: `apply Eq.trans (b := middle)`
+#. §1: `a = middle`
+#. §2: `middle = c`
+#. §3: `·`
+#: Game/Doc/UniformMotion.lean:43
+msgid "§0 creates goals §1 and §2. Use separate §3 bullets."
+msgstr "§0 створює цілі §1 та §2. Для кожної використайте окремий маркер §3."
+
+#. §0: `kineticEnergy_conserved s q hLaw hcont`
+#. §1: `ContDiff ℝ 2 q`
+#: Game/Doc/MomentumEnergy.lean:9
+msgid "§0 gives constant energy from the free-particle equation and §1."
+msgstr "§0 виводить збереження енергії з рівняння руху вільної частинки та §1."
+
+#. §0: `velocity_const_of_zero_acc q hacc hcont`
+#. §1: `ContDiff ℝ 2 q`
+#: Game/Doc/Acceleration.lean:6
+msgid "§0 gives constant velocity from zero acceleration and §1."
+msgstr "З нульового прискорення та §1 теорема §0 виводить сталість швидкості."
+
+#. §0: `accel_zero s q hLaw`
+#. §1: `∀ t, s.NewtonsSecondLaw q t`
+#: Game/Doc/Acceleration.lean:12
+msgid "§0 gives zero acceleration from §1, using positive mass."
+msgstr "Використовуючи додатність маси, §0 виводить із §1, що прискорення дорівнює нулю."
+
+#. §0: `apply theoremName`
+#. §1: `·`
+#: Game/Doc/Tactics.lean:21
+msgid "§0 leaves the theorem’s assumptions as goals. Supply arguments as needed; use §1 for separate goals."
+msgstr "§0 залишає передумови теореми як цілі. За потреби вкажіть аргументи й відокремте цілі за допомогою §1."
+
+#. §0: `have h : P := by`
+#: Game/Doc/Tactics.lean:33
+msgid "§0 names an intermediate proof. Indent its proof, then return to the original indentation."
+msgstr "§0 дає ім’я проміжному доведенню. Запишіть його з відступом, потім поверніться до початкового відступу."
+
+#. §0: `obtain ⟨v, hv⟩ := h`
+#. §1: `h : ∃ v, P v`
+#: Game/Doc/Tactics.lean:30
+msgid "§0 opens §1, naming its witness v and proof hv."
+msgstr "§0 розкладає §1 на свідка v і доведення hv."
+
+#. §0: `Time.deriv_const x₀`
+#: Game/Doc/UniformMotion.lean:25
+msgid "§0 proves that a constant position has derivative zero."
+msgstr "§0 доводить, що похідна сталої координати дорівнює нулю."
+
+#. §0: `mul_div_cancel_right₀ v hΔ`
+#. §1: `v * Δ / Δ = v`
+#. §2: `hΔ : Δ ≠ 0`
+#: Game/Doc/UniformMotion.lean:34
+msgid "§0 proves §1 for §2."
+msgstr "§0 доводить §1 за умови §2."
+
+#. §0: `exact s.mass_pos`
+#. §1: `0 < s.mass`
+#: Game/Doc/UniformMotion.lean:40
+#: Game/Doc/Thermodynamics.lean:16
+msgid "§0 proves §1."
+msgstr "§0 доводить §1."
+
+#. §0: `funext u`
+#. §1: `f = g`
+#. §2: `f u = g u`
+#: Game/Doc/Tactics.lean:36
+msgid "§0 reduces function equality §1 to §2 for arbitrary u."
+msgstr "§0 зводить рівність функцій §1 до рівності §2 для довільного u."
+
+#. §0: `change expression`
+#: Game/Doc/Tactics.lean:12
+msgid "§0 replaces the goal with a definitionally equal form."
+msgstr "§0 замінює ціль на рівну їй за означенням."
+
+#. §0: `rw [h₁, h₂]`
+#. §1: `rw [← h]`
+#: Game/Doc/Tactics.lean:6
+msgid "§0 rewrites using equalities in order; §1 rewrites backwards."
+msgstr "§0 послідовно переписує вираз за рівностями. §1 робить це у зворотному напрямку."
+
+#. §0: `use value`
+#: Game/Doc/Tactics.lean:27
+msgid "§0 supplies an existential witness, leaving its property to prove."
+msgstr "§0 вказує свідка для твердження про існування. Залишається довести його властивість."
+
+#. §0: `Real.log 1 = 0`
+#: Game/Doc/Thermodynamics.lean:27
+msgid "§0."
+msgstr "§0."
+
+#. §0: `entropy c R s₀ U₀ V₀ N₀ U V N`
+#: Game/Doc/Thermodynamics.lean:19
+msgid "§0: ideal-gas entropy in fixed units.\n"
+"U, V, N are energy, volume and amount; c, R are model constants; subscript-zero values set references.\n"
+"Physical states and reference scales are positive. Equal entropy is a separate process assumption."
+msgstr "§0 — ентропія ідеального газу у фіксованих одиницях. U, V, N — внутрішня енергія, об’єм і кількість речовини. c і R — сталі моделі. Нижній індекс нуль позначає опорні значення. Параметри стану й опорні масштаби додатні. Рівність ентропій — окрема умова на процес."
+
+#. §0: `ℝ≥0`
+#: Game/Doc/Thermodynamics.lean:13
+msgid "§0: nonnegative real numbers."
+msgstr "§0 — невід’ємні дійсні числа."
+
+#. §0: `Time → ℝ`
+#: Game/Doc/UniformMotion.lean:10
+msgid "§0: position over time; no equation of motion is assumed."
+msgstr "§0 — координата як функція часу. Рівняння руху не припускаємо."
+
+#. §0: `ContDiff ℝ 2 q`
+#: Game/Doc/Acceleration.lean:3
+msgid "§0: q is twice continuously differentiable; this is not an equation of motion."
+msgstr "§0 означає, що q двічі неперервно диференційовна. Це не рівняння руху."
+
+#. §0: `s.velocity q t = Time.deriv q t`
+#: Game/Doc/UniformMotion.lean:16
+msgid "§0: signed velocity; units are implicit."
+msgstr "§0 — швидкість з урахуванням знака. Одиниці неявні."
+
+#. §0: `affine_hasDerivAt x₀ v τ`
+#. §1: `x₀ + v * σ`
+#: Game/Doc/UniformMotion.lean:31
+msgid "§0: the real function §1 has derivative v."
+msgstr "§0 стверджує, що похідна дійсної функції §1 дорівнює v."
+
+#. §0: `s.mass * Time.deriv (s.velocity q) t = 0`
+#: Game/Doc/Acceleration.lean:9
+msgid "§0: the zero-force equation of motion, assumed separately."
+msgstr "§0 — рівняння руху за нульової рівнодійної сил. Його припускають окремо."
+
+#. §0: `s.kineticEnergy q t = (1 / 2) * s.mass * (s.velocity q t)^2`
+#: Game/Doc/MomentumEnergy.lean:6
+msgid "§0; nonnegative energy, in joules."
+msgstr "§0 — невід’ємна енергія в джоулях."
+
+#. §0: `s.linearMomentum q t = s.mass * s.velocity q t`
+#: Game/Doc/MomentumEnergy.lean:3
+msgid "§0; signed momentum, in kg m/s."
+msgstr "§0 — імпульс з урахуванням знака, у kg m/s."

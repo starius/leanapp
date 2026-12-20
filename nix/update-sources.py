@@ -14,7 +14,7 @@ are in nix/hashes.json (see BUILDING.md).
 
   nix/update-sources.py
 """
-import json, re, subprocess, sys, urllib.request
+import argparse, json, re, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,9 +76,66 @@ def lake_package(s, p, who):
     return key
 
 
-def main():
-    games_cfg = json.loads((ROOT / "content" / "games.json").read_text())["games"]
+def patched_manifest(raw, manifest_path, patches):
+    """Read the same manifest the game builders see after applying app patches."""
+    path = Path(manifest_path)
+    if path.is_absolute() or '..' in path.parts:
+        raise ValueError(f'Manifest must be within the source tree: {manifest_path}')
+    manifest_path = path.as_posix()
+    if not patches:
+        return json.loads(raw)
+    with tempfile.TemporaryDirectory() as tmp:
+        target = Path(tmp) / manifest_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+        for patch in patches:
+            subprocess.run(['git', 'apply', '--allow-empty', '--include=' + manifest_path,
+                            str(patch)], cwd=tmp, check=True)
+        return json.loads(target.read_bytes())
 
+
+def prune_lake(s):
+    """Keep the package closure of games and the retained documentation build."""
+    used = {key for game in s['games'] for key in game['packages']}
+    used.update(s.get('docgen', {}).get('doc-gen4', {}).get('packages', []))
+    s['lake'] = {key: value for key, value in s['lake'].items() if key in used}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--games-only', action='store_true',
+                        help='Retain existing engine/toolchain/docgen pins and refresh game sources')
+    args = parser.parse_args()
+    games_cfg = json.loads((ROOT / "content" / "games.json").read_text())["games"]
+    if args.games_only:
+        s = json.loads(OUT.read_text())
+        if s['lean']['version'] != LEAN_VERSION or s['lean4game']['rev'] != LEAN4GAME[2]:
+            parser.error('Existing engine pins differ; use a full source refresh')
+        s['games'] = []
+    else:
+        s = base_sources()
+    for g in games_cfg:
+        owner, repo = owner_repo(g["url"])
+        source_dir = g.get("source_dir", ".")
+        manifest_path = (Path(source_dir) / "lake-manifest.json").as_posix()
+        raw = get(f"https://raw.githubusercontent.com/{owner}/{repo}/{g['commit']}/{manifest_path}")
+        patches = [ROOT / 'content/patches' / repo / p for p in g.get('patches', [])]
+        manifest = patched_manifest(raw, manifest_path, patches)
+        pkgs = [lake_package(s, p, repo) for p in manifest["packages"]]
+        s["games"].append(github(owner, repo, g["commit"]) | {"id": f"{g['owner']}/{g['repo']}",
+            "packages": pkgs, "patches": g.get("patches", []),
+            **({"source_dir": source_dir} if source_dir != "." else {}),
+            **({"validation_targets": g["validation_targets"]} if g.get("validation_targets") else {}),
+            **({"package_patches": g["package_patches"]} if g.get("package_patches") else {})})
+        print(repo, file=sys.stderr)
+    if args.games_only:
+        prune_lake(s)
+    finish_sources(s, refresh_docs=not args.games_only)
+    OUT.write_text(json.dumps(s, indent=1) + "\n")
+    print(f"wrote {OUT}", file=sys.stderr)
+
+
+def base_sources():
     lean_rev = tag_rev("leanprover", "lean4", f"v{LEAN_VERSION}")
     cmake = get(f"https://raw.githubusercontent.com/leanprover/lean4/{lean_rev}/CMakeLists.txt").decode()
     cadical_tag = re.search(r"GIT_TAG\s+(rel-[0-9.]+)", cmake).group(1)
@@ -109,19 +166,10 @@ def main():
         "games": [],
         "lake": {},
     }
-    for g in games_cfg:
-        owner, repo = owner_repo(g["url"])
-        source_dir = g.get("source_dir", ".")
-        manifest_path = (Path(source_dir) / "lake-manifest.json").as_posix()
-        manifest = json.loads(get(f"https://raw.githubusercontent.com/{owner}/{repo}/{g['commit']}/{manifest_path}"))
-        pkgs = [lake_package(s, p, repo) for p in manifest["packages"]]
-        s["games"].append(github(owner, repo, g["commit"]) | {"id": f"{g['owner']}/{g['repo']}",
-                                                             "packages": pkgs,
-                                                             "patches": g.get("patches", []),
-                                                             **({"source_dir": source_dir} if source_dir != "." else {}),
-                                                             **({"validation_targets": g["validation_targets"]}
-                                                                if g.get("validation_targets") else {})})
-        print(repo, file=sys.stderr)
+    return s
+
+
+def finish_sources(s, refresh_docs=True):
     # the Mathlib cache workspace: Mathlib's own manifest, at the revision the games use
     for key in [k for k in s["lake"] if k.startswith("mathlib@")]:
         rev = s["lake"][key]["rev"]
@@ -134,6 +182,8 @@ def main():
             deps.append(k)
         s["lake"][key]["packages"] = deps
     # the offline documentation: doc-gen4 for the Lean version, with its packages, and MathJax
+    if not refresh_docs:
+        return
     dg_rev = tag_rev("leanprover", "doc-gen4", DOCGEN4_TAG)
     manifest = json.loads(get(f"https://raw.githubusercontent.com/leanprover/doc-gen4/{dg_rev}/lake-manifest.json"))
     mathjax_url = f"https://registry.npmjs.org/mathjax/-/mathjax-{MATHJAX}.tgz"
@@ -142,8 +192,6 @@ def main():
             "tag": DOCGEN4_TAG, "packages": [lake_package(s, p, "doc-gen4") for p in manifest["packages"]]},
         "mathjax": {"version": MATHJAX, "url": mathjax_url, "hash": nix_hash(mathjax_url, False)},
     }
-    OUT.write_text(json.dumps(s, indent=1) + "\n")
-    print(f"wrote {OUT}", file=sys.stderr)
 
 
 if __name__ == "__main__":

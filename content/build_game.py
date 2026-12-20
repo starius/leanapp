@@ -21,6 +21,47 @@ def run(cmd, cwd=None):
     subprocess.run(cmd, cwd=cwd, check=True)
 
 
+def apply_patch_stack(checkout, files):
+    """Resume a checkout with any prefix of its ordered patches already applied."""
+    files = list(files)
+    patches = [path.read_bytes() for path in files]
+    # Later patches may rewrite an earlier patch's output. Git reverses the
+    # whole sequence in memory when it receives one combined diff on stdin.
+    for count in range(len(patches), 0, -1):
+        check = subprocess.run(["git", "apply", "--check", "--reverse", "-"],
+                               input=b"".join(patches[:count]), cwd=checkout, capture_output=True)
+        if check.returncode == 0:
+            break
+    else:
+        count = 0
+    if count < len(patches):
+        # One invocation makes a conflicting edit fail before writing any files.
+        print("+ git apply", *files[count:], flush=True)
+        subprocess.run(["git", "apply", "-"], input=b"".join(patches[count:]),
+                       cwd=checkout, check=True)
+
+
+def patch_packages(workspace, game, manifest):
+    """Materialize patched dependencies before Lake reads their configurations."""
+    packages = {p['name']: p for p in manifest['packages']}
+    for name, patches in game.get('package_patches', {}).items():
+        if name not in packages or name in {'.', '..'} or Path(name).name != name:
+            raise ValueError(f'Unknown package patch target: {name}')
+        package = packages[name]
+        if package.get('type') != 'git':
+            raise ValueError(f'Package patch target must be pinned git: {name}')
+        checkout = workspace / '.lake/packages' / name
+        if not checkout.exists():
+            checkout.parent.mkdir(parents=True, exist_ok=True)
+            run(['git', 'clone', '--filter=blob:none', '--no-checkout', package['url'], str(checkout)])
+        if subprocess.run(['git', 'cat-file', '-e', package['rev'] + '^{commit}'],
+                          cwd=checkout, capture_output=True).returncode:
+            run(['git', 'fetch', 'origin', package['rev']], cwd=checkout)
+        run(['git', '-c', 'advice.detachedHead=false', 'checkout', '-q', package['rev']], cwd=checkout)
+        # Like Nix, resolve paths in the diff from the dependency checkout root.
+        apply_patch_stack(checkout, [HERE / 'patches' / game['repo'] / p for p in patches])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
@@ -43,13 +84,10 @@ def main():
         if not have and g.get("ref"):
             run(["git", "fetch", "-q", "origin", g["ref"]], cwd=d)
         run(["git", "-c", "advice.detachedHead=false", "checkout", "-q", g["commit"]], cwd=d)
-        for patch in g.get("patches", []):  # content/patches/REPO/, see games.json
-            f = HERE / "patches" / g["repo"] / patch
-            if subprocess.run(["git", "apply", "--check", "-R", str(f)], cwd=d,
-                              capture_output=True).returncode != 0:  # not applied yet
-                run(["git", "apply", str(f)], cwd=d)
+        apply_patch_stack(d, [HERE / "patches" / g["repo"] / p for p in g.get("patches", [])])
         workspace = d / g.get("source_dir", ".")
         manifest = json.loads((workspace / "lake-manifest.json").read_text())
+        patch_packages(workspace, g, manifest)
         if any(p["name"] == "mathlib" for p in manifest["packages"]):
             run(["lake", "exe", "cache", "get"], cwd=workspace)
         run(["lake", "build"], cwd=workspace)

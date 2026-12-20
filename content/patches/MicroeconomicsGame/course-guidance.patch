@@ -1,0 +1,984 @@
+diff --git a/Game/Levels/Choice/L01_MaximizerMem.lean b/Game/Levels/Choice/L01_MaximizerMem.lean
+--- a/Game/Levels/Choice/L01_MaximizerMem.lean
++++ b/Game/Levels/Choice/L01_MaximizerMem.lean
+@@ -9,18 +9,12 @@
+ World "Choice"
+ Level 1
+ 
+-Title "A Maximizer Lies In The Menu"
++Title "A Maximizer Lies in the Menu"
+ 
+ Introduction "
+-We now move from preferences to **choice from menus**. A finite menu is a set of
+-available alternatives, and a maximizer is an option in the menu that is not
+-strictly beaten by any other available option.
++A menu is a finite set of available options. A maximizer `x` belongs to the menu `S`, and no `y ∈ S` satisfies `y ≻ x`.
+ 
+-So the definition has two parts:
+-`x` must actually belong to the menu `S`, and no `y ∈ S` may satisfy `y ≻ x`.
+-
+-This first level is very simple on purpose: it asks you to read the definition
+-of maximizer and extract the membership part.
++Extract the membership proof from the first part of the definition.
+ "
+ 
+ open Finset
+@@ -38,11 +32,17 @@
+ Formally, it is the set `{x | isMaximizer p S x}`. -/
+ DefinitionDoc choiceSet as "choiceSet"
+ 
++/-- `Finset β` is the type of finite sets of options of type `β`. -/
++DefinitionDoc Finset as "Finset" in "Finset"
++
++/-- A maximizer belongs to the menu. -/
++TheoremDoc maximizer_mem as "maximizer_mem" in "Finset"
++
+ Statement maximizer_mem {S : Finset β} {x : β} (h : isMaximizer p S x) : x ∈ S := by
+   exact h.1
+ 
+ Conclusion "
+-The first part of the definition already tells us a maximizer is in the menu.
++A maximizer belongs to the menu.
+ "
+ 
+-NewDefinition isMaximizer choiceSet
++NewDefinition Finset isMaximizer choiceSet
+diff --git a/Game/Levels/Choice/L02_MaximizerWeaklyBest.lean b/Game/Levels/Choice/L02_MaximizerWeaklyBest.lean
+--- a/Game/Levels/Choice/L02_MaximizerWeaklyBest.lean
++++ b/Game/Levels/Choice/L02_MaximizerWeaklyBest.lean
+@@ -11,11 +11,13 @@
+ Title "A Maximizer Weakly Dominates"
+ 
+ Introduction "
+-If nothing in the menu is strictly better than `x`, then every menu element is
+-weakly below `x`.
++Assume weak preference is complete and `p` is its strict part. Show that a maximizer is at least as good as every option on the menu.
+ "
+ 
+ open Finset
++
++/-- With complete weak preference, a maximizer weakly dominates every available option. -/
++TheoremDoc maximizer_weakly_best as "maximizer_weakly_best" in "Finset"
+ 
+ Statement maximizer_weakly_best (hcomplete : complete w) (hp : p = strictPart w)
+     {S : Finset β} {x y : β} (hx : isMaximizer p S x) (hy : y ∈ S) :
+@@ -24,7 +26,7 @@
+   exact (not_strict_iff_weak (w := w) (p := p) hcomplete hp).mp (hx.2 y hy)
+ 
+ Conclusion "
+-Maximizers are weakly at least as good as every available alternative.
++With complete weak preference, a maximizer weakly dominates every available option.
+ "
+ 
+ NewTheorem maximizer_mem not_strict_iff_weak
+diff --git a/Game/Levels/Choice/L03_SingletonMaximizer.lean b/Game/Levels/Choice/L03_SingletonMaximizer.lean
+--- a/Game/Levels/Choice/L03_SingletonMaximizer.lean
++++ b/Game/Levels/Choice/L03_SingletonMaximizer.lean
+@@ -11,10 +11,16 @@
+ Title "Singleton Menus Have Maximizers"
+ 
+ Introduction "
+-A singleton menu has an obvious maximizer: its only element.
++When strict preference comes from a weak relation, the only option on a singleton menu must be a maximizer.
+ "
+ 
+ open Finset
++
++/-- `y ∈ ({x} : Finset β)` holds exactly when `y = x`. -/
++TheoremDoc Finset.mem_singleton as "Finset.mem_singleton" in "Finset"
++
++/-- For the strict part of any weak relation, the sole available option is a maximizer. -/
++TheoremDoc maximizer_singleton as "maximizer_singleton" in "Finset"
+ 
+ Statement maximizer_singleton (hp : p = strictPart w) (x : β) :
+     isMaximizer p ({x} : Finset β) x := by
+@@ -29,8 +35,8 @@
+     exact h.2 h.1
+ 
+ Conclusion "
+-The singleton case will be our base case for existence.
++For the strict part of any weak relation, the sole available option is a maximizer.
+ "
+ 
+ NewTactic subst simp
+-NewTheorem maximizer_weakly_best
++NewTheorem Finset.mem_singleton maximizer_weakly_best
+diff --git a/Game/Levels/Choice/L04_ExistsMaximizer.lean b/Game/Levels/Choice/L04_ExistsMaximizer.lean
+--- a/Game/Levels/Choice/L04_ExistsMaximizer.lean
++++ b/Game/Levels/Choice/L04_ExistsMaximizer.lean
+@@ -9,17 +9,34 @@
+ World "Choice"
+ Level 4
+ 
+-Title "Every Finite Menu Has A Maximizer"
++Title "Every Nonempty Finite Menu Has a Maximizer"
+ 
+ Introduction "
+-We now prove the key existence result by induction on the finite menu.
++Suppose weak preference is complete and transitive. Prove by induction that every nonempty finite menu has a maximizer.
++
++The assumption `hS` rules out the empty menu. When inserting an option into an empty set, use the singleton result.
+ "
+ 
+ open Finset
+ 
++/-- Prove the empty case, then show that inserting a new element preserves the property. -/
++TheoremDoc Finset.induction_on as "Finset.induction_on" in "Finset"
++
++/-- `y ∈ insert a S` means `y = a` or `y ∈ S`. -/
++TheoremDoc Finset.mem_insert as "Finset.mem_insert" in "Finset"
++
++/-- A finite set has no elements exactly when it equals `∅`. -/
++TheoremDoc Finset.not_nonempty_iff_eq_empty as "Finset.not_nonempty_iff_eq_empty" in "Finset"
++
++/-- `insert a S` adds `a` to the set `S`. -/
++DefinitionDoc Insert.insert as "Insert.insert" in "Finset"
++
++/-- For complete, transitive weak preferences, every nonempty finite menu has a maximizer. -/
++TheoremDoc exists_maximizer as "exists_maximizer" in "Finset"
++
+ Statement exists_maximizer (htrans : transitive w) (hcomplete : complete w) (hp : p = strictPart w)
+     (S : Finset β) (hS : S.Nonempty) : ∃ x, isMaximizer p S x := by
+-  Hint "Proceed by induction on the `Finset`. In the inductive step, compare the new element with the old maximizer."
++  Hint "Use `induction S using Finset.induction_on`. If the smaller menu is nonempty, compare the new option with its maximizer."
+   classical
+   induction S using Finset.induction_on with
+   | empty =>
+@@ -29,32 +46,27 @@
+       by_cases hT : T.Nonempty
+       · rcases ih hT with ⟨m, hm⟩
+         by_cases ham : a ≻ m
+-        · refine ⟨a, ?_⟩
+-          refine ⟨by simp, ?_⟩
++        · refine ⟨a, by simp, ?_⟩
+           intro y hy
+           rcases Finset.mem_insert.mp hy with rfl | hyT
+-          · intro haa
+-            rw [hp, strictPart] at haa
+-            exact haa.2 haa.1
+-          · intro hya
+-            have hamw : a ≽ m := by
+-              rw [hp, strictPart] at ham
+-              exact ham.1
+-            have hym : y ≻ m := (strict_then_weak (w := w) (p := p) htrans hp) hya hamw
+-            exact hm.2 y hyT hym
+-        · refine ⟨m, ?_⟩
+-          refine ⟨by simp [hm.1], ?_⟩
+-          intro y hy
+-          rcases Finset.mem_insert.mp hy with rfl | hyT
+-          · exact ham
+-          · exact hm.2 y hyT
+-      · have hT' : T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hT
+-        subst hT'
+-        exact ⟨a, maximizer_singleton (w := w) (p := p) hp a⟩
++          · exact strict_irrefl (w := w) (p := p) hp _
++          rw [hp, strictPart] at ham
++          intro hya
++          apply hm.2 y hyT
++          exact strict_then_weak (w := w) (p := p) htrans hp hya ham.1
++        refine ⟨m, by simp [hm.1], ?_⟩
++        intro y hy
++        rcases Finset.mem_insert.mp hy with rfl | hyT
++        · exact ham
++        exact hm.2 y hyT
++      rw [Finset.not_nonempty_iff_eq_empty.mp hT]
++      exact ⟨a, maximizer_singleton (w := w) (p := p) hp a⟩
+ 
+ Conclusion "
+-Finite complete preference menus always contain at least one maximizer.
++For complete, transitive weak preferences, every nonempty finite menu has a maximizer.
+ "
+ 
+ NewTactic classical induction refine
+-NewTheorem maximizer_singleton strict_then_weak
++NewTheorem Finset.induction_on Finset.mem_insert Finset.not_nonempty_iff_eq_empty maximizer_singleton strict_then_weak
++
++NewDefinition Insert.insert
+diff --git a/Game/Levels/Choice/L05_IndifferentCoMaximizer.lean b/Game/Levels/Choice/L05_IndifferentCoMaximizer.lean
+--- a/Game/Levels/Choice/L05_IndifferentCoMaximizer.lean
++++ b/Game/Levels/Choice/L05_IndifferentCoMaximizer.lean
+@@ -13,10 +13,13 @@
+ Title "Indifferent Elements Are Co-maximizers"
+ 
+ Introduction "
+-If `x` is a maximizer and `y` is indifferent to `x`, then `y` is also a maximizer.
++Assume weak preference is transitive. If `x` maximizes the menu and `y` is another available option indifferent to `x`, show that `y` also maximizes the menu.
+ "
+ 
+ open Finset
++
++/-- Under transitivity, indifferent options on the same menu share maximality. -/
++TheoremDoc indifferent_comaximizer as "indifferent_comaximizer" in "Finset"
+ 
+ Statement indifferent_comaximizer (htrans : transitive w) (hp : p = strictPart w)
+     {S : Finset β} {x y : β} (hx : isMaximizer p S x) (hy : y ∈ S)
+@@ -29,7 +32,7 @@
+     exact hx.2 z hz hzx
+ 
+ Conclusion "
+-Indifferent alternatives share maximality.
++Under transitivity, indifferent options on the same menu share maximality.
+ "
+ 
+ NewTheorem exists_maximizer
+diff --git a/Game/Levels/Choice/L06_KrepsNotCoherent.lean b/Game/Levels/Choice/L06_KrepsNotCoherent.lean
+--- a/Game/Levels/Choice/L06_KrepsNotCoherent.lean
++++ b/Game/Levels/Choice/L06_KrepsNotCoherent.lean
+@@ -49,29 +49,16 @@
+ Title "Kreps's Wine List Violates Coherence"
+ 
+ Introduction "
+-Kreps gives a concrete choice rule on wine lists that violates a natural
+-consistency condition. We formalize the rule and show that it is not choice
+-coherent. The French-majority menu has one red and one white bottle, so the
+-tie-break goes to white.
++If a menu chooses one bottle and rejects another, coherence requires the second bottle to stay rejected on every menu containing both.
+ 
+-To make the proof slightly easier to write we made the choice of bottles for you. These should be enough to prove the result.
+-It rests on you to group these bottles into menus to produce a counterexample.
++Kreps’s rule first keeps the region with more bottles, choosing France in a tie. Among those bottles, if reds outnumber whites, it picks the most expensive red. Otherwise it picks the cheapest white.
+ 
+-The four bottles are:
+-`Bottle.x`   : California red, price 20
+-`Bottle.x'`  : French white, price 20
+-`Bottle.x''` : California red, price 25
+-`Bottle.x'''`: French red, price 30
++- `Bottle.x` is a California red costing 20.
++- `Bottle.x'` is a French white costing 20.
++- `Bottle.x''` is a California red costing 25.
++- `Bottle.x'''` is a French red costing 30.
+ 
+-So when you want to refer to a bottle in Lean, write names like `Bottle.x''`
+-and `Bottle.x'`.
+-
+-Menus are finite sets of bottles. You can define one locally in the proof with
+-`let`, for example:
+-`let L1 : Finset Bottle := {Bottle.x, Bottle.x', Bottle.x''}`
+-
+-The braces `{...}` list the bottles that belong to the menu, separated by
+-commas.
++Find two menus that violate coherence. Use finite sets such as `let L1 : Finset Bottle := {Bottle.x, Bottle.x', Bottle.x''}`.
+ "
+ 
+ def choiceCoherent (c : Finset Bottle → Finset Bottle) : Prop :=
+@@ -115,8 +102,26 @@
+ /-- Kreps's wine-list choice procedure. -/
+ DefinitionDoc krepsAlgorithm as "krepsAlgorithm"
+ 
++/-- The four bottles available for the wine lists. -/
++DefinitionDoc Bottle as "Bottle" in "Bottle"
++
++/-- California red, price 20. -/
++DefinitionDoc Bottle.x as "Bottle.x" in "Bottle"
++
++/-- French white, price 20. -/
++DefinitionDoc Bottle.x' as "Bottle.x'" in "Bottle"
++
++/-- California red, price 25. -/
++DefinitionDoc Bottle.x'' as "Bottle.x''" in "Bottle"
++
++/-- French red, price 30. -/
++DefinitionDoc Bottle.x''' as "Bottle.x'''" in "Bottle"
++
++/-- Kreps’s rule rejects `Bottle.x'` on the first menu and chooses it on the second, even though both contain `Bottle.x''` as well. -/
++TheoremDoc kreps_not_choice_coherent as "kreps_not_choice_coherent" in "Finset"
++
+ Statement kreps_not_choice_coherent : ¬ choiceCoherent krepsAlgorithm := by
+-  Hint "Define the two menus with `let`, using the bottle names listed above. Then use `have` together with `decide` to compute what `krepsAlgorithm` returns on each menu."
++  Hint "Define two menus with `let`. Use `have` and `decide` to compute `krepsAlgorithm` on each one, then apply the assumed coherence rule."
+   intro hcoh
+   let L1 : Finset Bottle := {Bottle.x, Bottle.x', Bottle.x''}
+   let L2 : Finset Bottle := {Bottle.x', Bottle.x'', Bottle.x'''}
+@@ -140,10 +145,9 @@
+   simp at hycB
+ 
+ Conclusion "
+-The pair `x' , x''` appears in both menus. The algorithm rejects `x'` in `L1`
+-but chooses it in `L2`, so coherence fails.
++Kreps’s rule rejects `Bottle.x'` on the first menu and chooses it on the second, even though both contain `Bottle.x''` as well.
+ "
+ 
+ NewTactic «let» decide
+-NewDefinition choiceCoherent krepsAlgorithm
++NewDefinition Bottle Bottle.x Bottle.x' Bottle.x'' Bottle.x''' choiceCoherent krepsAlgorithm
+ NewTheorem indifferent_comaximizer
+diff --git a/Game/Levels/Choice.lean b/Game/Levels/Choice.lean
+--- a/Game/Levels/Choice.lean
++++ b/Game/Levels/Choice.lean
+@@ -6,10 +6,8 @@
+ import Game.Levels.Choice.L06_KrepsNotCoherent
+ 
+ World "Choice"
+-Title "Choice And Maximizers"
++Title "Choice and Maximizers"
+ 
+ Introduction "
+-Finite menus let us talk about chosen or maximal elements. In this world we
+-prove basic facts about maximizers, show they exist in finite menus, and end
+-with a concrete counterexample to choice coherence.
++Find maximizers on finite menus. Then use two wine lists to show how the same pair of options can lead to inconsistent choices.
+ "
+diff --git a/Game/Levels/PreferenceBasics/L01_IndifferentRefl.lean b/Game/Levels/PreferenceBasics/L01_IndifferentRefl.lean
+--- a/Game/Levels/PreferenceBasics/L01_IndifferentRefl.lean
++++ b/Game/Levels/PreferenceBasics/L01_IndifferentRefl.lean
+@@ -11,17 +11,10 @@
+ Title "Indifference Is Reflexive"
+ 
+ Introduction "
+-We begin with a weak preference relation `≽`. Economically, `x ≽ y` means that
+-`x` is at least as good as `y`.
++Weak preference `x ≽ y` means that `x` is at least as good as `y`.
++Indifference `x ∼ y` means that both `x ≽ y` and `y ≽ x` hold.
+ 
+-From weak preference we define **indifference**: two options are indifferent if
+-each is weakly preferred to the other. In symbols, `x ∼ y` means both `x ≽ y`
+-and `y ≽ x`.
+-
+-Our first goal is a warm-up. If weak preference is reflexive, then every option
+-must be indifferent to itself.
+-
+-Notice that we have different definitions like `reflexive` that hide the underlying meaning. A standard way to start most of these puzzles is to `unfold` these definitions. `rw` tactic would also work in this case.
++Assume that weak preference is reflexive. Prove that every option is indifferent to itself.
+ "
+ 
+ def reflexive (r : β → β → Prop) : Prop :=
+@@ -36,8 +29,11 @@
+ 
+ local infix:50 "∼" => indifferent w
+ 
++/-- If weak preference is reflexive, so is indifference. -/
++TheoremDoc indiff_refl as "indiff_refl" in "≽"
++
+ Statement indiff_refl (h : reflexive w) : ∀ x : β, x ∼ x := by
+-  Hint "Unfold the definition of `reflexive` with `unfold` or `rw`, introduce `x`, then unfold `indifferent` and use `constructor` for the two halves of the conjunction."
++  Hint "Use `rw [reflexive] at h` and `intro x`. Then unfold `indifferent` and use `constructor` to split the goal."
+   rw [reflexive] at h
+   intro x
+   rw [indifferent]
+@@ -46,7 +42,7 @@
+   · exact h x
+ 
+ Conclusion "
+-Reflexivity of `≽` immediately gives reflexivity of indifference.
++If weak preference is reflexive, so is indifference.
+ "
+ 
+ NewTactic rw rfl intro intros unfold constructor exact «have»
+diff --git a/Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean b/Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean
+--- a/Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean
++++ b/Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean
+@@ -12,13 +12,14 @@
+ Title "Indifference Is Symmetric"
+ 
+ Introduction "
+-We will now prove that the indifference relation is symmetric.
+-An indifference hypothesis is just a pair of weak preferences. To reverse it,
+-swap the two components.
++An indifference hypothesis gives two weak preferences. What happens if you swap them?
+ "
+ 
++/-- Indifference is symmetric for any weak preference relation. -/
++TheoremDoc indiff_symm as "indiff_symm" in "≽"
++
+ Statement indiff_symm {x y : β} (h : x ∼ y) : y ∼ x := by
+-  Hint "Unfold `indifferent`. Then use `cases h` to split the conjunction into its two parts, and finish with `constructor`. You can also use `cases with | intro hxy hyx` to give the two hypotheses more telling names."
++  Hint "Use `rw [indifferent] at h ⊢`, then `cases h with | intro hxy hyx =>`. Use `constructor` and supply the facts in reverse order."
+   rw [indifferent] at h ⊢
+   cases h with
+   | intro hxy hyx =>
+@@ -27,7 +28,7 @@
+     · exact hxy
+ 
+ Conclusion "
+-Indifference behaves symmetrically, exactly as we expect.
++Indifference is symmetric for any weak preference relation.
+ "
+ 
+ NewTactic cases
+diff --git a/Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean b/Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean
+--- a/Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean
++++ b/Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean
+@@ -12,8 +12,9 @@
+ Title "Indifference Is Transitive"
+ 
+ Introduction "
+-To prove transitivity of indifference, we now introduce transitivity of the weak
+-relation `≽`. A new tactic `apply` has been unlocked. Apply is a tool to use existing implications to prove things. For example, applying transitivity assumption on w to wxz, creates goals of the form wxy and wyz. Indeed if one can show the latter two, wxz follows by transitivity.
++Suppose `x ∼ y` and `y ∼ z`. Use transitivity of weak preference to prove `x ∼ z`.
++
++The tactic `apply` works backwards. To prove `w x z`, try `apply h x y z`. The new goal asks for both comparisons through `y`.
+ "
+ 
+ def transitive (r : β → β → Prop) : Prop :=
+@@ -21,14 +22,17 @@
+ /-- Defined as `∀ x y z, (r x y ∧ r y z) → r x z`. -/
+ DefinitionDoc transitive as "transitive"
+ 
++/-- If weak preference is transitive, so is indifference. -/
++TheoremDoc indiff_trans as "indiff_trans" in "≽"
++
+ Statement indiff_trans (h : transitive w) {x y z : β}
+     (hxy : x ∼ y) (hyz : y ∼ z) :
+     x ∼ z := by
+-  Hint "Rewrite all definitions first. Then use `constructor`, and prove each weak preference with transitivity. There is a faster way to unfold multiple occurrences at once: `unfold h at *`. This pattern also works with `rw [h] at *`."
++  Hint "Use `rw [transitive] at h` and `rw [indifferent] at hxy hyz ⊢`. Split the goal with `constructor`."
+   rw [transitive] at h
+   rw [indifferent] at hxy hyz ⊢
+   constructor
+-  Hint "Try to use apply h x y z"
++  Hint "Try `apply h x y z` for the first comparison. Reverse the order for the second."
+   · apply h x y z
+     constructor
+     · exact hxy.1
+@@ -39,7 +43,7 @@
+     · exact hxy.2
+ 
+ Conclusion "
+-Indifference becomes transitive as soon as the weak preference relation is.
++If weak preference is transitive, so is indifference.
+ "
+ 
+ NewTactic apply
+diff --git a/Game/Levels/PreferenceBasics/L04_StrictIrrefl.lean b/Game/Levels/PreferenceBasics/L04_StrictIrrefl.lean
+--- a/Game/Levels/PreferenceBasics/L04_StrictIrrefl.lean
++++ b/Game/Levels/PreferenceBasics/L04_StrictIrrefl.lean
+@@ -11,7 +11,7 @@
+ Title "Strict Preference Is Irreflexive"
+ 
+ Introduction "
+-We define strict preference as the strict part of a weak preference relation.
++Strict preference `x ≻ y` means that `x ≽ y` holds but `y ≽ x` does not. Can this happen when the options coincide?
+ "
+ 
+ def strictPart (r : β → β → Prop) : β → β → Prop :=
+@@ -25,21 +25,24 @@
+ /-- Defined as `∀ x, ¬ r x x`. -/
+ DefinitionDoc irreflexive as "irreflexive"
+ 
++/-- No option is strictly preferred to itself. -/
++TheoremDoc strict_irrefl as "strict_irrefl" in "≽"
++
+ Statement strict_irrefl (hp : p = strictPart w) : irreflexive p := by
+-  Hint "Rewrite `p` using `hp`, then unfold both definitions using `rw`."
++  Hint "Unfold `irreflexive`, introduce `x`, then use `rw [hp, strictPart]`."
+   rw [irreflexive]
+   intro x
+   rw [hp, strictPart]
+-  Hint "Now introduce the hypothesis and use `cases h with | intro hxx hnxx => ...` to split the conjunction. Then the context contains one statement and its negation, so `contradiction` closes the goal."
++  Hint "Introduce the conjunction, split it with `cases` and look for a contradiction."
+   intro h
+   cases h with
+   | intro hxx hnxx =>
+     contradiction
+ 
+ Conclusion "
+-Nothing can be strictly preferred to itself.
++No option is strictly preferred to itself.
+ "
+ 
+-NewTactic contradiction cases
++NewTactic contradiction
+ NewDefinition strictPart irreflexive
+ NewTheorem indiff_trans
+diff --git a/Game/Levels/PreferenceBasics/L05_StrictThenWeak.lean b/Game/Levels/PreferenceBasics/L05_StrictThenWeak.lean
+--- a/Game/Levels/PreferenceBasics/L05_StrictThenWeak.lean
++++ b/Game/Levels/PreferenceBasics/L05_StrictThenWeak.lean
+@@ -12,13 +12,15 @@
+ Title "Strict Then Weak"
+ 
+ Introduction "
+-Suppose `p` is the strict part of `w`. If `x ≻ y` and `y ≽ z`, then `x ≻ z`.
+-Transitivity of `≽` does the main work.
++Suppose weak preference is transitive and `p` is its strict part. Show that `x ≻ y` and `y ≽ z` imply `x ≻ z`.
+ "
++
++/-- Under transitivity, a strict comparison followed by a weak one gives a strict comparison. -/
++TheoremDoc strict_then_weak as "strict_then_weak" in "≽"
+ 
+ Statement strict_then_weak (h : transitive w) (hp : p = strictPart w) :
+     ∀ {x y z : β}, x ≻ y → y ≽ z → x ≻ z := by
+-  Hint "Rewrite Rewrite `p` using `hp`, rewrite `transitive`, introduce the variables, unfold `≻`, then use `constructor` for the two parts of strict preference. Try to close one of the subgoals on your own. The negation can again be converted to contradiction using intro. After this `have` is useful."
++  Hint "Unfold `transitive` in `h` and introduce the variables and hypotheses. Use `rw [hp, strictPart] at hxy ⊢`, then `constructor`."
+   rw [transitive] at h
+   intro x y z hxy hyz
+   rw [hp, strictPart] at hxy ⊢
+@@ -28,7 +30,7 @@
+     · exact hxy.1
+     · exact hyz
+   · intro hzx
+-    Hint "You can try to use `have` to show that `y ≽ x`"
++    Hint "If `z ≽ x`, use transitivity to derive `y ≽ x`. Why does that contradict `x ≻ y`?"
+     have hyx : y ≽ x := by
+       apply h y z x
+       constructor
+@@ -37,7 +39,7 @@
+     exact hxy.2 hyx
+ 
+ Conclusion "
+-Weak preference after a strict step still leaves the overall comparison strict.
++Under transitivity, a strict comparison followed by a weak one gives a strict comparison.
+ "
+ 
+ NewTheorem strict_irrefl
+diff --git a/Game/Levels/PreferenceBasics/L06_Asymmetry.lean b/Game/Levels/PreferenceBasics/L06_Asymmetry.lean
+--- a/Game/Levels/PreferenceBasics/L06_Asymmetry.lean
++++ b/Game/Levels/PreferenceBasics/L06_Asymmetry.lean
+@@ -19,6 +19,9 @@
+ /-- Defined as `∀ x y, r x y → ¬ r y x`. -/
+ DefinitionDoc asymmetric as "asymmetric"
+ 
++/-- If `x ≻ y`, then `y ≻ x` is impossible. -/
++TheoremDoc strict_asymm as "strict_asymm" in "≽"
++
+ Statement strict_asymm (hp : p = strictPart w) : asymmetric p := by
+   Hint "After rewriting, each strict preference contains a negation of the reverse relation."
+   rw [asymmetric]
+@@ -32,5 +35,4 @@
+ If `x ≻ y`, then `y ≻ x` is impossible.
+ "
+ 
+-NewTactic rw intro intros exact «have»
+ NewDefinition asymmetric
+diff --git a/Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean b/Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean
+--- a/Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean
++++ b/Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean
+@@ -12,7 +12,7 @@
+ Title "Not Weak Implies Strict"
+ 
+ Introduction "
+-Completeness says every pair is comparable by the weak relation `≽`.
++Completeness means that every pair is comparable. If one weak comparison fails, what must hold in the other direction?
+ "
+ 
+ def complete (r : β → β → Prop) : Prop :=
+@@ -20,22 +20,24 @@
+ /-- Defined as `∀ x y, r x y ∨ r y x`. -/
+ DefinitionDoc complete as "complete"
+ 
++/-- Under completeness, failure of `x ≽ y` forces `y ≻ x`. -/
++TheoremDoc not_weak_then_strict as "not_weak_then_strict" in "≽"
++
+ Statement not_weak_then_strict (h : complete w) (hp : p = strictPart w) :
+     ∀ {x y : β}, ¬ x ≽ y → y ≻ x := by
+-  Hint "Use completeness to get either `y ≽ x` or `x ≽ y`. In the first case, use `constructor`. For the other one use cases: note that the hypothesis holds for all (x y : β), so you can pass different variables, e.g. `cases h y x`. This will give you two goals as you don't know if x ≽ y or y ≽ x."
++  Hint "After `constructor`, split the first goal using `cases h y x`. One case gives the comparison you need. The other contradicts your hypothesis."
+   rw [complete] at h
+   intro x y hxy
+   rw [hp, strictPart]
+   constructor
+-  --rcases h y x with hyx | hxy'
+-  cases h y x
+-  exact h_1
+-  contradiction
+-  exact hxy
++  · cases h y x with
++    | inl hyx => exact hyx
++    | inr hxy' => contradiction
++  · exact hxy
+ 
+ Conclusion "
+-Under completeness, failure of `x ≽ y` forces the strict reverse comparison.
++Under completeness, failure of `x ≽ y` forces `y ≻ x`.
+ "
+ 
+-NewTactic rw intro intros rcases contradiction exact «have»
++NewTactic rcases
+ NewDefinition complete
+diff --git a/Game/Levels/PreferenceBasics/L08_Trichotomy.lean b/Game/Levels/PreferenceBasics/L08_Trichotomy.lean
+--- a/Game/Levels/PreferenceBasics/L08_Trichotomy.lean
++++ b/Game/Levels/PreferenceBasics/L08_Trichotomy.lean
+@@ -13,14 +13,15 @@
+ Title "Trichotomy"
+ 
+ Introduction "
+-In a complete preference relation, any two alternatives are either strictly
+-ordered one way, indifferent, or strictly ordered the other way.
+-You can use results that we have proven before -- they can be found under theorems and used directly in the proof.
++For a complete weak preference, show that any two options are strictly ordered in one direction or are indifferent.
+ "
++
++/-- Completeness gives the three possibilities `x ≻ y`, `x ∼ y` or `y ≻ x`. -/
++TheoremDoc trichotomy as "trichotomy" in "≽"
+ 
+ Statement trichotomy (h : complete w) (hp : p = strictPart w) :
+     ∀ x y : β, x ≻ y ∨ x ∼ y ∨ y ≻ x := by
+-  Hint "Use completeness on `x` and `y`, then split again on the reverse comparison. When you prove indifference or strict preference, use `constructor`."
++  Hint "Use completeness on `x` and `y`. Split on the reverse comparison with `by_cases` and use `not_weak_then_strict` when it fails."
+   rw [complete] at h
+   intro x y
+   cases h x y with
+@@ -47,7 +48,7 @@
+       exact (not_weak_then_strict (w := w) (p := p) h hp) hxy
+ 
+ Conclusion "
+-This is the standard trichotomy picture for complete preferences.
++Completeness gives the three possibilities `x ≻ y`, `x ∼ y` or `y ≻ x`.
+ "
+ 
+ NewTactic by_cases left right
+diff --git a/Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean b/Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean
+--- a/Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean
++++ b/Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean
+@@ -15,12 +15,15 @@
+ For complete preferences, failing to have `x ≻ y` is equivalent to having `y ≽ x`.
+ "
+ 
++/-- For a complete weak preference, `¬ x ≻ y` is equivalent to `y ≽ x`. -/
++TheoremDoc not_strict_iff_weak as "not_strict_iff_weak" in "≽"
++
+ Statement not_strict_iff_weak (h : complete w) (hp : p = strictPart w) :
+     ∀ {x y : β}, ¬ x ≻ y ↔ y ≽ x := by
+-  Hint "For the forward direction, use `trichotomy h hp x y`. The case `x ≻ y` contradicts the hypothesis, and the other two cases both give `y ≽ x`."
++  Hint "Use `trichotomy (w := w) (p := p) h hp x y`. The first case contradicts the hypothesis. Both remaining cases give `y ≽ x`."
+   intro x y
+   constructor
+-  Hint "Good, you have split the iff into neccessity and sufficiency."
++  Hint "For the reverse direction, unfold strict preference and use the negation in its second component."
+   · intro hxy
+     cases trichotomy (w := w) (p := p) h hp x y with
+     | inl hxy' =>
+@@ -40,7 +43,7 @@
+ 
+ 
+ Conclusion "
+-This equivalence is the bridge between weak and strict preference used later on.
++For a complete weak preference, `¬ x ≻ y` is equivalent to `y ≽ x`.
+ "
+ 
+ NewTheorem trichotomy
+diff --git a/Game/Levels/PreferenceBasics.lean b/Game/Levels/PreferenceBasics.lean
+--- a/Game/Levels/PreferenceBasics.lean
++++ b/Game/Levels/PreferenceBasics.lean
+@@ -12,6 +12,5 @@
+ Title "Preference Basics"
+ 
+ Introduction "
+-This world develops weak preference `≽`, strict preference `≻`, and indifference
+-from explicit relation assumptions. Definitions and tactics appear gradually.
++Compare options using weak preference `≽`, strict preference `≻` and indifference `∼`. Check which assumptions each proof needs.
+ "
+diff --git a/Game/Levels/Utility/L01_RepresentsRefl.lean b/Game/Levels/Utility/L01_RepresentsRefl.lean
+--- a/Game/Levels/Utility/L01_RepresentsRefl.lean
++++ b/Game/Levels/Utility/L01_RepresentsRefl.lean
+@@ -12,16 +12,9 @@
+ Title "Representation Implies Reflexivity"
+ 
+ Introduction "
+-A utility function `u` **represents** weak preference `≽` when comparing bundles
+-by preference is exactly the same as comparing their utility numbers:
+-`x ≽ y` iff `u x ≥ u y`.
++A real-valued utility function `u` represents weak preference when `x ≽ y` holds exactly when `u x ≥ u y`.
+ 
+-This world studies what properties of preference follow automatically from the
+-existence of such a representation.
+-
+-We start with reflexivity. Since every real number is at least as large as
+-itself, represented preference must also rank every option at least as good as
+-itself.
++Start with reflexivity. Every real number is at least as large as itself. Translate this fact into a comparison of options.
+ "
+ 
+ def Represents (r : β → β → Prop) (u : β → ℝ) : Prop :=
+@@ -32,14 +25,20 @@
+ 
+ theorem real_ge_self (a : ℝ) : a ≥ a := le_rfl
+ 
++/-- Every real number is at least as large as itself. -/
++TheoremDoc real_ge_self as "real_ge_self" in "ℝ"
++
++/-- A preference represented by a real-valued utility function is reflexive. -/
++TheoremDoc represents_refl as "represents_refl" in "ℝ"
++
+ Statement represents_refl (u : β → ℝ) (hrep : Represents w u) : reflexive w := by
+-  Hint "Rewrite `reflexive`, introduce `x`, and use the theorem `real_ge_self`, which says that every number is at least as large as itself. In the Utility world, `simp` is also available for quick basic facts about numbers, especially utilities."
++  Hint "Unfold `reflexive`, introduce `x` and use `(hrep x x).mpr` with `real_ge_self`. You can also simplify basic inequalities with `simp`."
+   rw [reflexive]
+   intro x
+   exact (hrep x x).mpr (real_ge_self (u x))
+ 
+ Conclusion "
+-A represented preference must be reflexive.
++A preference represented by a real-valued utility function is reflexive.
+ "
+ 
+ NewTactic simp
+diff --git a/Game/Levels/Utility/L02_RepresentsTrans.lean b/Game/Levels/Utility/L02_RepresentsTrans.lean
+--- a/Game/Levels/Utility/L02_RepresentsTrans.lean
++++ b/Game/Levels/Utility/L02_RepresentsTrans.lean
+@@ -14,6 +14,12 @@
+ Inequalities on real numbers are transitive, so represented preferences are too.
+ "
+ 
++/-- From `a ≤ b` and `b ≤ c` infer `a ≤ c`. -/
++TheoremDoc le_trans as "le_trans" in "ℝ"
++
++/-- A preference represented by a real-valued utility function is transitive. -/
++TheoremDoc represents_trans as "represents_trans" in "ℝ"
++
+ Statement represents_trans (u : β → ℝ) (hrep : Represents w u) : transitive w := by
+   Hint "Turn the two preference hypotheses into inequalities and chain them with the theorem `le_trans`."
+   rw [transitive]
+@@ -21,7 +27,7 @@
+   exact (hrep x z).mpr (le_trans ((hrep y z).mp h.2) ((hrep x y).mp h.1))
+ 
+ Conclusion "
+-Utility representations automatically preserve transitivity.
++A preference represented by a real-valued utility function is transitive.
+ "
+ 
+ NewTheorem represents_refl le_trans
+diff --git a/Game/Levels/Utility/L03_RepresentsComplete.lean b/Game/Levels/Utility/L03_RepresentsComplete.lean
+--- a/Game/Levels/Utility/L03_RepresentsComplete.lean
++++ b/Game/Levels/Utility/L03_RepresentsComplete.lean
+@@ -14,6 +14,18 @@
+ Real numbers are totally ordered, so represented preferences compare every pair.
+ "
+ 
++/-- For any two real numbers, `a ≤ b` or `b ≤ a`. -/
++TheoremDoc le_total as "le_total" in "ℝ"
++
++/-- Prove `P ∨ Q` from a proof of `P`. -/
++DefinitionDoc Or.inl as "Or.inl" in "∨"
++
++/-- Prove `P ∨ Q` from a proof of `Q`. -/
++DefinitionDoc Or.inr as "Or.inr" in "∨"
++
++/-- A preference represented by a real-valued utility function is complete. -/
++TheoremDoc represents_complete as "represents_complete" in "ℝ"
++
+ Statement represents_complete (u : β → ℝ) (hrep : Represents w u) : complete w := by
+   Hint "Use the theorem `le_total`, which says that any two real numbers are comparable."
+   rw [complete]
+@@ -23,7 +35,9 @@
+   · exact Or.inr ((hrep y x).mpr h)
+ 
+ Conclusion "
+-Representation by a real-valued utility gives completeness for free.
++A preference represented by a real-valued utility function is complete.
+ "
+ 
+ NewTheorem represents_trans le_total
++
++NewDefinition Or.inl Or.inr
+diff --git a/Game/Levels/Utility/L04_StrictIffUtilityGt.lean b/Game/Levels/Utility/L04_StrictIffUtilityGt.lean
+--- a/Game/Levels/Utility/L04_StrictIffUtilityGt.lean
++++ b/Game/Levels/Utility/L04_StrictIffUtilityGt.lean
+@@ -11,8 +11,20 @@
+ Title "Strict Preference Means Greater Utility"
+ 
+ Introduction "
+-Once `p` is the strict part of `w`, strict preference becomes strict inequality.
++Assume `u` represents `w` and `p` is its strict part. Relate strict preference to a strict inequality between utility values.
+ "
++
++/-- From `¬ a ≥ b` infer `a < b`. -/
++TheoremDoc lt_of_not_ge as "lt_of_not_ge" in "ℝ"
++
++/-- From `a < b` infer `a ≤ b`. -/
++TheoremDoc le_of_lt as "le_of_lt" in "ℝ"
++
++/-- From `a > b` infer `¬ a ≤ b`. -/
++TheoremDoc not_le_of_gt as "not_le_of_gt" in "ℝ"
++
++/-- Under a utility representation, `x ≻ y` holds exactly when `u x > u y`. -/
++TheoremDoc strict_iff_utility_gt as "strict_iff_utility_gt" in "ℝ"
+ 
+ Statement strict_iff_utility_gt (u : β → ℝ) (hrep : Represents w u) (hp : p = strictPart w) :
+     ∀ x y : β, x ≻ y ↔ u x > u y := by
+@@ -21,10 +33,10 @@
+   constructor
+   · intro hxy
+     rw [hp, strictPart] at hxy
+-    have hnot : ¬ u y ≥ u x := by
++    have hnot_ge : ¬ u y ≥ u x := by
+       intro hyx
+       exact hxy.2 ((hrep y x).mpr hyx)
+-    exact lt_of_not_ge hnot
++    exact lt_of_not_ge hnot_ge
+   · intro hxy
+     rw [hp, strictPart]
+     constructor
+@@ -33,7 +45,7 @@
+       exact not_le_of_gt hxy ((hrep y x).mp hyx)
+ 
+ Conclusion "
+-Utility strictly increases along strict preference.
++Under a utility representation, `x ≻ y` holds exactly when `u x > u y`.
+ "
+ 
+ NewTheorem represents_complete lt_of_not_ge le_of_lt not_le_of_gt
+diff --git a/Game/Levels/Utility/L05_IndifferentIffUtilityEq.lean b/Game/Levels/Utility/L05_IndifferentIffUtilityEq.lean
+--- a/Game/Levels/Utility/L05_IndifferentIffUtilityEq.lean
++++ b/Game/Levels/Utility/L05_IndifferentIffUtilityEq.lean
+@@ -15,6 +15,12 @@
+ Indifference is exactly equality of utility values under a representation.
+ "
+ 
++/-- From `a ≤ b` and `b ≤ a` infer `a = b`. -/
++TheoremDoc le_antisymm as "le_antisymm" in "ℝ"
++
++/-- Under a utility representation, `x ∼ y` holds exactly when `u x = u y`. -/
++TheoremDoc indifferent_iff_utility_eq as "indifferent_iff_utility_eq" in "ℝ"
++
+ Statement indifferent_iff_utility_eq (u : β → ℝ) (hrep : Represents w u) :
+     ∀ x y : β, x ∼ y ↔ u x = u y := by
+   Hint "Unfold `indifferent`. In one direction use the theorem `le_antisymm`; in the other use the equality to prove both weak preferences. The tactic `simpa` is a quick way to simplify with that equality."
+@@ -30,7 +36,7 @@
+     · exact (hrep y x).mpr (by simpa [hxy])
+ 
+ Conclusion "
+-Equal utility captures exactly the idea of indifference.
++Under a utility representation, `x ∼ y` holds exactly when `u x = u y`.
+ "
+ 
+ NewTactic simpa
+diff --git a/Game/Levels/Utility.lean b/Game/Levels/Utility.lean
+--- a/Game/Levels/Utility.lean
++++ b/Game/Levels/Utility.lean
+@@ -8,6 +8,5 @@
+ Title "Utility Representations"
+ 
+ Introduction "
+-A utility representation turns preference facts into inequalities of real
+-numbers. This world extracts structural properties of preferences from that idea.
++A utility function assigns a real number to each option. What follows if these numbers reproduce every preference comparison?
+ "
+diff --git a/Game/Metadata.lean b/Game/Metadata.lean
+--- a/Game/Metadata.lean
++++ b/Game/Metadata.lean
+@@ -1,40 +1,71 @@
+ import GameApi
+ import Game.Tactic.Have
+--- import Mathlib.Tactic.Common
+ 
+-/-! Use this file to add things that should be available in all levels.
++/-- `rw [h]` rewrites the goal using `h`. Add `at hx` to rewrite a hypothesis instead. -/
++TacticDoc rw
+ 
+-For example, this demo imports the mathlib tactics
++/-- `rfl` proves equality when both sides reduce to the same expression. -/
++TacticDoc rfl
+ 
+-*Note*: As long as `Game.lean` exists and ends with the `MakeGame` command,
+-you are completely free how you structure your lean project, this is merely
+-a suggestion.
++/-- `intro x` names the next variable or assumption. -/
++TacticDoc intro
+ 
+-*Bug*: However, things are bugged out if the levels of different worlds are imported
+-in a random order. Therefore, you should keep the structure of one file Lean file per world
+-which imports all its levels.
+--/
+-
+-/-- `intros` introduces one or more assumptions and variables at once. -/
++/-- `intros` introduces several variables or assumptions at once. -/
+ TacticDoc intros
+ 
+-/-- `constructor` splits goals built from constructors such as conjunctions into their component subgoals. -/
++/-- `unfold indifferent` replaces the name by its definition. -/
++TacticDoc unfold
++
++/-- Use `constructor` to prove both parts of a conjunction or both directions of an equivalence. -/
+ TacticDoc constructor
+ 
+-/-- `cases` breaks apart data built from constructors, such as conjunctions, into the pieces you can use separately. -/
++/-- `exact h` closes the goal when `h` proves it. -/
++TacticDoc exact
++
++/-- Use `have h : P := by` to prove an intermediate fact, then use `h` in the main proof. -/
++TacticDoc «have»
++
++/-- `cases h` splits a conjunction into two facts or a disjunction into two cases. -/
+ TacticDoc cases
+ 
+-/-- `contradiction` closes the goal when the context contains incompatible assumptions, such as `P` and `¬ P`. -/
++/-- `apply h` uses the conclusion of `h` to match the goal and asks you to prove its premises. -/
++TacticDoc apply
++
++/-- `contradiction` closes a goal from incompatible hypotheses such as `P` and `¬ P`. -/
+ TacticDoc contradiction
+ 
+-/-- `let` introduces a local abbreviation that you can reuse later in the proof. -/
++/-- `rcases h with hx | hy` names the two cases of a disjunction. -/
++TacticDoc rcases
++
++/-- `by_cases h : P` splits the proof into cases with `h : P` and `h : ¬ P`. -/
++TacticDoc by_cases
++
++/-- `left` selects the first alternative of a disjunction. -/
++TacticDoc left
++
++/-- `right` selects the second alternative of a disjunction. -/
++TacticDoc right
++
++/-- `subst h` uses an equality to eliminate a variable. -/
++TacticDoc subst
++
++/-- `simp` simplifies the goal using standard rules. -/
++TacticDoc simp
++
++/-- `classical` allows case splits on arbitrary propositions and equality tests on arbitrary types. -/
++TacticDoc classical
++
++/-- `induction` reduces a proof to base cases and inductive steps. -/
++TacticDoc induction
++
++/-- `refine ⟨x, ?_⟩` supplies a witness and leaves its required property as a goal. -/
++TacticDoc refine
++
++/-- `let` gives a local name to an expression. -/
+ TacticDoc «let»
+ 
+-/-- `decide` solves decidable goals by computation. -/
++/-- `decide` proves a decidable goal by computation. -/
+ TacticDoc decide
+ 
+-/-- `simp` uses basic simplification rules and standard facts to close routine goals quickly. -/
+-TacticDoc simp
+-
+-/-- `have` opens a new intermediate goal for a useful fact and then returns to the main proof with that fact available as a hypothesis. -/
+-TacticDoc «have»
++/-- `simpa [h]` simplifies using `h` and tries to close the goal. -/
++TacticDoc simpa
+diff --git a/Game.lean b/Game.lean
+--- a/Game.lean
++++ b/Game.lean
+@@ -2,28 +2,23 @@
+ import Game.Levels.Choice
+ import Game.Levels.Utility
+ 
+--- Here's what we'll put on the title screen
+ Title "Microeconomics Game"
+-Introduction
+-"
+-This game goes through basics of a microeconomics class, tasking you to solve standard textbook questions, but in a controlled environment of lean.
++
++Introduction "
++How can a shopper choose between two options, or decide that they are equally good?
++
++Start with **Preference Basics**. Then explore **Choice and Maximizers** or **Utility Representations** in either order.
+ "
+ 
+ Info "
+-Here you can put additional information about the game. It is accessible
+-from the starting through the drop-down menu.
++These 20 proofs cover preferences, choice from finite menus and real-valued utility.
++Basic Lean tactics, elementary logic and inequalities will help. No economics background is required.
+ 
+-For example: Game version, Credits, Link to Github and Zulip, etc.
+-
+-Use **markdown**.
++Progress is saved locally. Back it up before clearing app or browser data.
+ "
+ 
+-/-! Information to be displayed on the servers landing page. -/
+ Languages "en"
+-CaptionShort "Microeconomics"
+-CaptionLong "Microeconomics Game."
+--- Prerequisites "" -- add this if your game depends on other games
+--- CoverImage "images/cover.png"
++CaptionShort "Preferences, choice and utility"
++CaptionLong "How do preferences guide a choice? Find the best options on a finite menu and prove what utility numbers tell us about preferences."
+ 
+-/-! Build the game. Show's warnings if it found a problem with your game. -/
+ MakeGame

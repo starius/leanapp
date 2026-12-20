@@ -1,0 +1,1069 @@
+msgid ""
+msgstr "Project-Id-Version: linglib-community/heim-kratzer-lean4\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Game-Revision: fba6939fa52ce09d04e9abfaf05e204e76139b94\n"
+"Last-Translator: Astra 6.3 Ultra\n"
+"X-Review-Scope: Technical and linguistic review. Native-speaker review pending."
+
+#. §0: `¬`
+#. §1: `max a (-a) = 1`
+#. §2: `a`
+#. §3: `decide`
+#: Game/Levels/TruthTables/L05_ExcludedMiddle.lean:8
+msgid "*Either the king of France is bald or he is not.* Classically every instance of *p or not p* is\n"
+"true. Trivalently some instance is not, which is what the statement below says: it is not the\n"
+"case (§0) that §1 for every §2. §3 checks negated and quantified statements over\n"
+"finitely many values as well."
+msgstr "*法国国王要么是秃头，要么不是秃头。* 在经典逻辑中，*p 或非 p* 总为真。在三值逻辑中则有例外。下面的命题用否定（§0）表示，§1 并非对每个 §2 都成立。§3 也能检查带否定和有限域量词的命题。"
+
+#: Game/Levels/Laws/L04_DoubleNegation.lean:20
+msgid "*It is not the case that the king of France is not bald* has the value of *the king of France is\n"
+"bald*: double negation holds in Strong Kleene logic, and the presupposition survives two negations\n"
+"as it survives one."
+msgstr "*说法国国王不是秃头并不对* 和 *法国国王是秃头* 的真值相同。克莱尼强逻辑满足双重否定律。和一次否定一样，两次否定也保留原来的预设。"
+
+#. §0: `1`
+#. §1: `0`
+#. §2: `0`
+#. §3: `rfl`
+#. §4: `rfl`
+#: Game/Levels/TruthTables/L01_TrueAndUndefined.lean:8
+msgid "*Paris is in France and the king of France is bald.* The first conjunct is true and the second is\n"
+"undefined. In Strong Kleene logic the conjunction is undefined, since the minimum of §0 and §1\n"
+"is §2.\n"
+"\n"
+"The goal below is an equation that holds by computation: both sides evaluate to the same value.\n"
+"The tactic §3 closes such a goal. Enter §4 to prove the equation."
+msgstr "*巴黎在法国，而且法国国王是秃头。* 第一支为真，第二支未定义。按克莱尼强逻辑，合取未定义，因为 §0 和 §1 的最小值是 §2。\n"
+"\n"
+"下面的目标是一个等式，两边能算出相同的值。策略 §3 可以解决这样的目标。请输入 §4 来证明这个等式。"
+
+#. §0: `-1`
+#. §1: `-1`
+#: Game/Levels/TruthTables/L02_FalseAndUndefined.lean:8
+msgid "*Paris is in Spain and the king of France is bald.* Now the first conjunct is false, and Strong\n"
+"Kleene makes the conjunction false whatever the value of the second: the minimum of §0 and any\n"
+"value is §1."
+msgstr "*巴黎在西班牙，而且法国国王是秃头。* 现在第一支为假。按克莱尼强逻辑，无论第二支取什么值，合取都为假，因为 §0 与任意值的最小值都是 §1。"
+
+#: Game/Levels/TruthTables/L03_Negation.lean:8
+msgid "*The king of France is not bald.* Negating an undefined sentence leaves it undefined. This is the\n"
+"familiar observation that presuppositions survive negation."
+msgstr "*法国国王不是秃头。* 否定一个真值未定义的句子，所得真值仍未定义。这正是我们熟知的现象，即否定会保留原有的预设。"
+
+#. §0: `↔`
+#. §1: `∨`
+#: Game/Levels/TruthTables/L06_FalseConjunctions.lean:8
+msgid "A Strong Kleene conjunction is false exactly when one of its conjuncts is false. The statement\n"
+"uses §0 for *if and only if* and §1 for *or*."
+msgstr "克莱尼强合取为假，当且仅当至少有一支为假。这里 §0 表示*当且仅当*，§1 表示*或*。"
+
+#: Game/Levels/TruthTables/L06_FalseConjunctions.lean:13
+msgid "A conjunction is false iff one of its conjuncts is false."
+msgstr "合取为假，当且仅当至少有一支为假。"
+
+#: Game/Levels/OrderMatters/L06_ThreeConjunctions.lean:29
+msgid "A conjunction that is undefined more often projects more presuppositions. Read as theories of\n"
+"projection, Weak Kleene predicts that the presupposition of either conjunct always projects,\n"
+"Middle Kleene that the left conjunct can satisfy the presupposition of the right one, and Strong\n"
+"Kleene that either conjunct can satisfy the presupposition of the other.\n"
+"\n"
+"Theories of projection can be ordered in the same way, by how strong the presuppositions they\n"
+"predict are. The next world does this for the theories in the literature."
+msgstr "合取未定义的情形越多，投射出的预设就越多。克莱尼弱逻辑预测两支的预设总会投射。中间逻辑允许左支满足右支的预设。强逻辑则允许任何一支满足另一支的预设。\n"
+"\n"
+"同理，我们能按预测的预设强度给投射理论排序。下个世界将对已有文献中的理论进行这样的比较。"
+
+#: Game/Levels/OrderMatters/L03_Counterexample.lean:6
+msgid "A counterexample"
+msgstr "反例"
+
+#. §0: `¬ a.Stronger b`
+#. §1: `a`
+#. §2: `b`
+#. §3: `intro h`
+#. §4: `h : transparencySymmetric.Stronger transparencyIncremental`
+#: Game/Levels/Map/L03_ANewCut.lean:8
+msgid "A cut is a comparison that fails, §0: some context accepts a sentence by §1 and\n"
+"rejects it by §2. The library proves that incremental Transparency is stronger than Limited\n"
+"Symmetry, and that symmetric Transparency is not. From these, show that symmetric Transparency is\n"
+"not stronger than incremental Transparency.\n"
+"\n"
+"Begin with §3. If §4 held,\n"
+"chaining it with the edge would give a comparison that the cut rules out."
+msgstr "如果比较不成立，即 §0，我们就称之为切分。这表示存在一个语境，按照 §1 能接受某句话，按照 §2 却不能。库中已经证明，增量透明性理论至少和有限对称性理论一样强，而对称透明性理论却不满足这个条件。请据此证明，对称透明性理论与增量透明性理论之间的这个比较也不成立。\n"
+"\n"
+"从 §3 开始。若 §4 成立，将它与已知的边相连，就能推出已被切分排除的比较。"
+
+#: Game/Levels/Laws/L04_DoubleNegation.lean:13
+msgid "A doubly negated conjunction has the value of the conjunction in the other order."
+msgstr "对合取作两次否定，所得真值与交换两支顺序后的合取相同。"
+
+#: Game/Levels/OrderMatters/L01_FalsityFirst.lean:15
+msgid "A false conjunct followed by an undefined one gives a false conjunction."
+msgstr "左支为假、右支未定义时，合取为假。"
+
+#: Game/Levels/TruthTables/L02_FalseAndUndefined.lean:18
+msgid "A false conjunct settles a conjunction, so the failed presupposition of the other conjunct does not\n"
+"make it undefined. In Strong Kleene logic this holds with the false conjunct in either position."
+msgstr "只要一支为假，就能确定合取的真值。另一支的预设不成立也不会导致整个合取未定义。在克莱尼强逻辑中，无论假值在哪一支，这条规则都适用。"
+
+#. §0: `decide`
+#. §1: `intro h`
+#. §2: `h`
+#. §3: `False`
+#. §4: `specialize h (-1) 0`
+#. §5: `h`
+#. §6: `simp at h`
+#. §7: `h`
+#. §8: `-1 = 0`
+#: Game/Levels/OrderMatters/L03_Counterexample.lean:8
+msgid "A generalization is refuted by a counterexample, and the last two levels supply one: Middle Kleene\n"
+"conjunction is not commutative. This time prove it without §0, in three steps.\n"
+"\n"
+"1. §1 assumes the generalization, under the name §2. The goal becomes §3.\n"
+"2. §4 instantiates §5 at the counterexample.\n"
+"3. §6 computes both sides of §7, finds that it says §8, and closes the goal, since\n"
+"   a false assumption proves anything."
+msgstr "一个反例就能推翻全称断言。前两关给出了反例，表明克莱尼中间合取不满足交换律。这次不用 §0，分三步证明。\n"
+"\n"
+"1. §1 把全称断言作为假设，命名为 §2。目标变成 §3。\n"
+"2. §4 将反例的值代入 §5。\n"
+"3. §6 计算 §7 的两边，得到 §8。从假命题能推出任何结论，因此目标得到解决。"
+
+#. §0: `decide`
+#. §1: `min a b`
+#. §2: `min b a`
+#. §3: `rfl`
+#. §4: `a`
+#. §5: `b`
+#: Game/Levels/TruthTables/L04_EveryRow.lean:8
+msgid "A law of conjunction holds for every combination of values. With three values a law in two\n"
+"variables has nine rows in its truth table, few enough for Lean to check them all. The tactic\n"
+"§0 does this: it evaluates a statement about finitely many cases and closes the goal when\n"
+"every case comes out true.\n"
+"\n"
+"The law below is commutativity: §1 and §2 agree for every pair of values. §3 cannot\n"
+"prove it, since with §4 and §5 unknown there is nothing to compute."
+msgstr "合取的运算律必须对所有真值组合都成立。三个真值、两个变量只产生九行真值表。策略 §0 会逐一检查这些有限的情形。若每种情形都为真，就解决了目标。\n"
+"\n"
+"这里要验证交换律，即对任意一对真值，§1 和 §2 都相同。§3 无法证明这一点，因为 §4 和 §5 未知，无法直接计算。"
+
+#: Game/Levels/Map.lean:6
+msgid "A map of theories"
+msgstr "理论关系图"
+
+#: Game/Levels/Map/L03_ANewCut.lean:6
+msgid "A new cut"
+msgstr "新的切分"
+
+#: Game.lean:9
+msgid "A sentence whose presupposition fails, such as *the king of France is bald*, is neither true nor\n"
+"false in a trivalent semantics. This game introduces the proof assistant Lean through that idea.\n"
+"The first three worlds work with three truth values and the conjunctions that combine them; the\n"
+"last two compare theories of presupposition projection with each other and with an experiment.\n"
+"\n"
+"Every definition and theorem in the game comes from linglib, a Lean library of formal\n"
+"linguistics, so the objects you prove things about are the ones its analyses use.\n"
+"\n"
+"Start with Truth tables."
+msgstr "在三值语义学中，如果一句话的预设不成立，例如 *法国国王是秃头*，这句话就既不为真，也不为假。我们从这里开始学习证明助手 Lean。前三个世界介绍三个真值以及组合这些真值的合取运算。最后两个世界将不同的预设投射理论相互比较，再用实验结果检验它们。\n"
+"\n"
+"游戏中的定义和定理都来自 Lean 形式语言学库 linglib。你要证明的性质，涉及的正是该库在语言分析中使用的对象。\n"
+"\n"
+"从“真值表”世界开始吧。"
+
+#: Game/Levels/Data/L02_SymmetricInverse.lean:6
+msgid "A symmetric theory"
+msgstr "一种对称理论"
+
+#: Game/Levels/OrderMatters/L02_UndefinednessFirst.lean:16
+msgid "An undefined conjunct followed by a false one gives an undefined conjunction."
+msgstr "左支未定义、右支为假时，合取未定义。"
+
+#. §0: `meetWeak`
+#: Game/Levels/OrderMatters/L05_WeakKleene.lean:8
+msgid "Bochvar's internal logic, which is also Kleene's weak logic, treats the third value as infectious:\n"
+"a conjunction is undefined as soon as either conjunct is. Linglib defines this conjunction as\n"
+"§0. A false conjunct no longer rescues an undefined one in either position."
+msgstr "Bochvar 的内部逻辑也就是克莱尼弱逻辑。在这种逻辑中，第三个真值会“传染”。只要有一支未定义，整个合取就未定义。Linglib 将这种合取定义为 §0。无论假值放在哪一边，都无法消除另一支的未定义状态。"
+
+#: Game.lean:21
+msgid "Built on [linglib](https://github.com/linglib-community/linglib) with\n"
+"[lean4game](https://github.com/leanprover-community/lean4game).\n"
+"\n"
+"Sources: Kleene (1952), Bochvar (1938), Peters (1979), Heim (1983), Schlenker (2009), Chemla\n"
+"(2009), Chemla and Schlenker (2012), Kalomoiros (2023)."
+msgstr "本游戏以 [linglib](https://github.com/linglib-community/linglib) 为基础，使用 [lean4game](https://github.com/leanprover-community/lean4game) 制作。\n"
+"\n"
+"参考文献为 Kleene (1952), Bochvar (1938), Peters (1979), Heim (1983), Schlenker (2009), Chemla (2009), Chemla & Schlenker (2012), Kalomoiros (2023)."
+
+#. §0: `«{h}»`
+#. §1: `transparencyIncremental_stronger_limitedSymmetry`
+#: Game/Levels/Map/L03_ANewCut.lean:27
+msgid "Chain §0 with the edge §1."
+msgstr "把 §0 和边 §1 连接起来。"
+
+#. §0: `dynamic`
+#. §1: `decide`
+#: Game/Levels/Data/L03_PickATheory.lean:21
+msgid "Choose with the inverse-order cells in mind. If you choose an incremental account, such\n"
+"as §0, §1 will report that the claim is false."
+msgstr "选择时要考虑逆序条件。若选择增量理论，例如 §0，§1 会报告命题为假。"
+
+#: Game/Levels/Laws/L02_Propositions.lean:14
+msgid "Classical conjunction of propositions is commutative."
+msgstr "命题的经典合取满足交换律。"
+
+#: Game/Levels/Laws/L01_Commutativity.lean:6
+msgid "Commutativity"
+msgstr "交换律"
+
+#: Game.lean:36
+msgid "Data"
+msgstr "数据"
+
+#: Game/Levels/OrderMatters/L04_DefinedLeft.lean:6
+msgid "Defined left conjuncts"
+msgstr "左合取支有定义时"
+
+#: Game/Levels/Laws/L04_DoubleNegation.lean:6
+msgid "Double negation"
+msgstr "双重否定"
+
+#: Game/Levels/Data/L04_NoIncrementalTheory.lean:17
+msgid "Every incremental account is wrong on some cell of Experiment 1."
+msgstr "每一种增量理论在实验 1 中都至少有一个实验条件预测错误。"
+
+#: Game/Levels/TruthTables/L04_EveryRow.lean:6
+msgid "Every row"
+msgstr "真值表的每一行"
+
+#: Game/Levels/Data/L03_PickATheory.lean:27
+msgid "Every symmetric account survives Experiment 1, and so does Limited Symmetry, which checks the\n"
+"presupposition at the end of the sentence as well as after the trigger."
+msgstr "所有对称理论都通过了实验 1。有限对称性理论也通过了，它在触发语之后和句末各检查一次预设。"
+
+#: Game/Levels/TruthTables/L05_ExcludedMiddle.lean:6
+msgid "Excluded middle"
+msgstr "排中律"
+
+#: Game/Levels/TruthTables/L05_ExcludedMiddle.lean:15
+msgid "Excluded middle is not a law of Strong Kleene logic."
+msgstr "克莱尼强逻辑不满足排中律。"
+
+#: Game/Levels/Data/L05_Frontier.lean:25
+msgid "Extended to quantified sentences, Limited Symmetry is wrong on Chemla's (2009) Experiment 1\n"
+"with every presupposition accommodated in the context, and right with one-step accommodation."
+msgstr "在 Chemla（2009）的实验 1 中，扩展到量化句的有限对称性理论若将所有预设都调适进语境，就会预测错误。采用一步调适规则则预测正确。"
+
+#: Game/Levels/TruthTables/L02_FalseAndUndefined.lean:6
+msgid "False and undefined"
+msgstr "假与未定义"
+
+#: Game/Levels/TruthTables/L06_FalseConjunctions.lean:6
+msgid "False conjunctions"
+msgstr "为假的合取式"
+
+#: Game/Levels/OrderMatters/L01_FalsityFirst.lean:6
+msgid "Falsity first"
+msgstr "假在前"
+
+#: Game/Levels/Data/L01_FilteringInverse.lean:6
+msgid "Filtering in the inverse order"
+msgstr "逆序下的过滤"
+
+#: Game/Levels/Data/L01_FilteringInverse.lean:21
+msgid "Filtering predicts the unconditional inference here, and participants preferred the conditional\n"
+"one."
+msgstr "过滤理论在这里预测无条件推论，而受试者更倾向于有条件推论。"
+
+#. §0: `use`
+#. §1: `use kleeneSymmetric`
+#. §2: `∀`
+#. §3: `rw`
+#. §4: `simp only [verdict_experiment1]`
+#. §5: `decide`
+#: Game/Levels/Data/L03_PickATheory.lean:8
+msgid "Find a theory that is never wrong on Experiment 1. The statement is existential: §0 supplies\n"
+"the witness, any account you choose, such as §1.\n"
+"\n"
+"The verdict then sits under §2, where §3 cannot reach it. §4\n"
+"rewrites under binders, and §5 then checks every cell of the design."
+msgstr "找出一个在实验 1 中从不出错的理论。这是一个存在命题。用 §0 给出见证，也就是你选的理论，例如 §1。\n"
+"\n"
+"此时判定位于 §2 的作用域内，§3 无法直接改写。用 §4 在绑定符内部改写，再用 §5 检查全部实验条件。"
+
+#: Game/Levels/Map/L01_HeimAndPeters.lean:6
+msgid "Heim and Peters"
+msgstr "Heim 与 Peters"
+
+#: Game/Levels/Map/L01_HeimAndPeters.lean:16
+msgid "Heim's context change potentials and Peters's filtering connectives predict the same\n"
+"presuppositions."
+msgstr "Heim 的语境变更潜势理论和 Peters 的过滤联结词理论预测相同的预设。"
+
+#: Game/Doc/Theorems.lean:16
+msgid "Heim's context change potentials predict presuppositions at least as strong as Peters's\n"
+"filtering connectives."
+msgstr "Heim 的语境变更潜势理论预测的预设至少和 Peters 的过滤联结词理论预测的一样强。"
+
+#. §0: `constructor`
+#. §1: `exact`
+#: Game/Levels/Map/L01_HeimAndPeters.lean:8
+msgid "Heim's dynamic semantics and Peters's filtering connectives predict the same presuppositions: each\n"
+"is stronger than the other. The statement is a conjunction, so split it with §0, then\n"
+"close each goal with §1 and an edge from the inventory."
+msgstr "Heim 的动态语义学和 Peters 的过滤联结词理论预测相同的预设。两者都至少和对方一样强。目标是合取，先用 §0 拆分，再用 §1 和工具栏中的一条边分别解决每个目标。"
+
+#: Game/Levels/OrderMatters/L05_WeakKleene.lean:17
+msgid "In Weak Kleene logic, a false conjunct followed by an undefined one gives an undefined\n"
+"conjunction."
+msgstr "在克莱尼弱逻辑中，左支为假、右支未定义时，合取未定义。"
+
+#: Game/Doc/Theorems.lean:34
+msgid "Incremental Transparency predicts presuppositions at least as strong as Kalomoiros's Limited\n"
+"Symmetry."
+msgstr "增量透明性理论预测的预设至少和 Kalomoiros 的有限对称性理论预测的一样强。"
+
+#: Game/Levels/Map/L02_Transitivity.lean:17
+msgid "Incremental Transparency predicts presuppositions at least as strong as filtering."
+msgstr "增量透明性理论预测的预设至少和过滤理论预测的一样强。"
+
+#. §0: `experiment1`
+#. §1: `correct`
+#. §2: `wrong`
+#. §3: `silent`
+#: Game/Levels/Data.lean:10
+msgid "Incremental and symmetric theories part ways when a presupposition can be satisfied only by\n"
+"material after its trigger. Chemla and Schlenker (2012) tested this with *too*, in French. In the\n"
+"canonical order the clause that can satisfy the presupposition comes first:\n"
+"\n"
+"> If Anne decides to study abroad, her brother too will make a reasonable decision.\n"
+"\n"
+"In the inverse order, the contraposition, it comes last:\n"
+"\n"
+"> If Anne's brother too does not make a reasonable decision, Anne will not decide to study abroad.\n"
+"\n"
+"Participants rated two inferences, the unconditional *Anne will make a reasonable decision* and\n"
+"the conditional *studying abroad would be reasonable of Anne*. The incremental theories predict\n"
+"the conditional inference in the canonical order and the unconditional one in the inverse order;\n"
+"the symmetric theories predict the conditional inference in both. In Experiment 1 the conditional\n"
+"inference was rated higher for every tested sentence, in the inverse order too: for the\n"
+"*if*-sentences, mean ratings of 87 against 58 in the canonical order and 73 against 49 in the\n"
+"inverse order.\n"
+"\n"
+"Linglib scores each theory cell by cell (§0). A verdict is §1, §2, or\n"
+"§3, the last for the canonical *unless*-sentence, which was not tested."
+msgstr "如果只有触发语之后的成分才能满足预设，增量理论和对称理论就会给出不同的预测。Chemla 和 Schlenker（2012）用法语中相当于 *too*（“也”）的词做了实验。在常规语序中，能满足预设的分句在前。\n"
+"\n"
+"> If Anne decides to study abroad, her brother too will make a reasonable decision.\n"
+"\n"
+"逆序句是原句的逆否形式，这个分句位于句末。\n"
+"\n"
+"> If Anne's brother too does not make a reasonable decision, Anne will not decide to study abroad.\n"
+"\n"
+"受试者给两种推论评分。无条件推论是 *Anne 将做出一个明智的决定*，有条件推论是 *对 Anne 而言，选择出国留学会是明智之举*。增量理论预测，常规语序引出有条件推论，逆序引出无条件推论。对称理论预测两种语序都引出有条件推论。实验 1 的每个受测句子中，有条件推论的评分都更高。以 *if* 句为例，常规语序的平均分为 87 比 58，逆序则为 73 比 49。\n"
+"\n"
+"Linglib 按实验条件逐项评价各理论（§0）。判定分为正确（§1）、错误（§2）或不作判定（§3）。最后一种对应未经测试的常规语序 *unless* 句。"
+
+#: Game.lean:36
+msgid "Lattice"
+msgstr "格"
+
+#: Game/Levels/Laws.lean:7
+msgid "Laws, not tables"
+msgstr "从真值表到逻辑律"
+
+#. §0: `min 1 0`
+#. §1: `0`
+#: Game/Levels/TruthTables/L01_TrueAndUndefined.lean:21
+msgid "Lean evaluated §0, found §1, and accepted the proof."
+msgstr "Lean 计算了 §0，得到 §1，并接受了证明。"
+
+#: Game.lean:31
+msgid "Learn Lean through trivalent semantics, then compare theories of presupposition\n"
+"projection with each other and score them against experimental data."
+msgstr "通过三值语义学学习 Lean，进而比较不同的预设投射理论，并用实验数据为它们评分。"
+
+#. §0: `Lab`
+#. §1: `Lab.Colinguistics.verdict_chemla2009a`
+#: Game/Levels/Data/L05_Frontier.lean:8
+msgid "Limited Symmetry is stated for the propositional fragment, and its extension to quantified\n"
+"sentences is unpublished. Linglib keeps it in §0, where theories under development are scored\n"
+"by the same linking hypotheses as published ones.\n"
+"\n"
+"Chemla (2009) asked whether a sentence with a presupposition trigger in the scope of a quantifier\n"
+"over ten students suggests that every student satisfies the presupposition, and found that this\n"
+"universal inference was accepted at different rates for *each* and *no* than for the numerical\n"
+"quantifiers. Whether Limited Symmetry fits depends on where the presupposition is accommodated.\n"
+"With every presupposition accommodated in the context it predicts no difference between the\n"
+"quantifiers. With a rule that accommodates in the context only the presuppositions that\n"
+"Transparency derives in one step, it predicts the difference.\n"
+"§1 gives the verdict for each way of accommodating."
+msgstr "有限对称性理论原本针对命题片段，它在量化句上的扩展尚未发表。Linglib 把该扩展放在 §0 中。对于研究中的理论和已发表的理论，这里采用相同的假设，将理论预测与数据联系起来。\n"
+"\n"
+"Chemla（2009）考察的句子中，量词涉及十名学生，而预设触发语在量词的作用域内。这样的句子是否暗示每个学生都满足预设？实验发现，使用 *each* 和 *no* 时，受试者接受这一全称推论的比例与使用数量量词时不同。有限对称性理论能否解释这一差异，取决于预设在哪里得到调适。如果所有预设都调适进语境，理论预测各量词之间没有差异。如果只有透明性理论能一步推导出的预设才调适进语境，理论就能预测出差异。§1 给出两种规则各自的判定。"
+
+#. §0: `dynamic`
+#. §1: `filtering`
+#. §2: `a.Stronger b`
+#. §3: `a`
+#. §4: `b`
+#. §5: `a`
+#. §6: `b`
+#: Game/Levels/Map.lean:8
+msgid "Linglib registers eleven theories of presupposition projection over a shared propositional\n"
+"fragment: Heim's (1983) context change potentials (§0), Peters's (1979) Middle Kleene\n"
+"filtering (§1), Schlenker's (2009) Transparency and local satisfaction together with the\n"
+"Strong Kleene and supervaluationist theories he considers, each of these four checked\n"
+"incrementally or symmetrically, and Kalomoiros's (2023) Limited Symmetry. Each theory says when a context accepts a\n"
+"sentence.\n"
+"\n"
+"§2 says that account §3 predicts presuppositions at least as strong as account §4:\n"
+"every context that accepts a sentence by §5 also accepts it by §6. The library proves some of\n"
+"these comparisons from the theories' own definitions, and these proofs are in your inventory. Call\n"
+"a comparison that holds an *edge* and one that fails a *cut*."
+msgstr "Linglib 为同一个命题片段收录了十一种预设投射理论。其中有 Heim（1983）的语境变更潜势理论（§0）、Peters（1979）的克莱尼中间过滤理论（§1）和 Kalomoiros（2023）的有限对称性理论。另有 Schlenker（2009）讨论的四种理论，即透明性、局部满足、克莱尼强逻辑和超赋值理论，每种都有增量和对称两个版本。每个理论都规定了语境何时接受一句话。\n"
+"\n"
+"§2 表示 §3 预测的预设至少和 §4 预测的一样强。凡是按照 §5 可接受某句话的语境，按照 §6 也能接受它。库中从理论自身的定义出发证明了一些比较，证明可在工具栏中找到。成立的比较叫作*边*，不成立的比较叫作*切分*。"
+
+#: Game.lean:36
+msgid "Map"
+msgstr "关系图"
+
+#. §0: `inf_comm a b : a ⊓ b = b ⊓ a`
+#. §1: `SignType`
+#. §2: `min a b = min b a`
+#. §3: `exact`
+#. §4: `exact inf_comm a b`
+#: Game/Levels/Laws/L01_Commutativity.lean:8
+msgid "Mathlib proves §0 once, for every lattice; on §1 it says\n"
+"§2. The tactic §3 closes a goal with a proof of exactly that goal. Type\n"
+"§4."
+msgstr "Mathlib 一次就为所有格证明了 §0。在 §1 上，它表示 §2。若给出的证明恰好证明当前目标，策略 §3 就能解决目标。请输入 §4。"
+
+#. §0: `meetMiddle (-1) 0 = -1`
+#. §1: `meetMiddle 0 (-1) = 0`
+#: Game/Doc/Definitions.lean:10
+msgid "Middle Kleene conjunction (Peters 1979): an undefined left conjunct makes the conjunction\n"
+"undefined, and a defined one proceeds by Strong Kleene. So §0 but\n"
+"§1."
+msgstr "克莱尼中间合取（Peters，1979）的左合取支若未定义，整个合取就未定义。若左支有定义，则按克莱尼强逻辑计算。因此 §0，而 §1。"
+
+#: Game/Levels/OrderMatters/L03_Counterexample.lean:21
+msgid "Middle Kleene conjunction is not commutative."
+msgstr "克莱尼中间合取不满足交换律。"
+
+#: Game/Levels/TruthTables/L03_Negation.lean:6
+msgid "Negation"
+msgstr "否定"
+
+#: Game/Levels/Data/L04_NoIncrementalTheory.lean:6
+msgid "No incremental theory survives"
+msgstr "没有增量理论能通过检验"
+
+#. §0: `inf_comm`
+#: Game/Levels/Laws/L04_DoubleNegation.lean:17
+msgid "Now the goal is commutativity, an instance of §0."
+msgstr "现在要证明的是交换律，也就是 §0 的一个特例。"
+
+#. §0: `«{h}»`
+#. §1: `specialize «{h}» (-1) 0`
+#: Game/Levels/OrderMatters/L03_Counterexample.lean:24
+msgid "Now §0 says that every pair of values commutes. Instantiate it at the counterexample:\n"
+"§1."
+msgstr "现在 §0 断言任意一对真值都满足交换律。用 §1 代入反例。"
+
+#. §0: `≠`
+#. §1: `→`
+#: Game/Levels/OrderMatters/L04_DefinedLeft.lean:8
+msgid "Once the left conjunct is defined, Middle Kleene conjunction agrees with Strong Kleene. The\n"
+"statement uses §0 for *is not equal to* and §1 for *if ... then*."
+msgstr "左支有定义时，克莱尼中间合取与强合取一致。这里 §0 表示*不等于*，§1 表示*如果……那么*。"
+
+#: Game/Levels/OrderMatters.lean:9
+msgid "Order matters"
+msgstr "顺序很重要"
+
+#: Game/Doc/Theorems.lean:21
+msgid "Peters's filtering connectives predict presuppositions at least as strong as Heim's context\n"
+"change potentials."
+msgstr "Peters 的过滤联结词理论预测的预设至少和 Heim 的语境变更潜势理论预测的一样强。"
+
+#: Game/Levels/Data/L01_FilteringInverse.lean:16
+msgid "Peters's filtering is wrong on the inverse-order *if*-sentence."
+msgstr "Peters 的过滤理论对逆序 *if* 句的预测有误。"
+
+#: Game/Levels/Data/L03_PickATheory.lean:6
+msgid "Pick a theory"
+msgstr "选择一种理论"
+
+#: Game.lean:30
+msgid "Presupposition, truth values and proof"
+msgstr "预设、真值与证明"
+
+#: Game/Levels/Laws/L02_Propositions.lean:6
+msgid "Propositions"
+msgstr "命题"
+
+#. §0: `W`
+#. §1: `p ⊓ q`
+#. §2: `decide`
+#. §3: `W`
+#: Game/Levels/Laws/L02_Propositions.lean:8
+msgid "Propositions, as sets of worlds of some type §0, form a lattice too: §1 is the set of worlds\n"
+"where both are true. §2 cannot prove that this conjunction is commutative, since it does not\n"
+"know what §3 is, but the same theorem does."
+msgstr "把命题看成某个类型 §0 的世界所组成的集合，它们也构成格。§1 是两个命题同时为真的世界的集合。由于 §2 不知道 §3 是什么，无法证明这种合取满足交换律，但刚才的定理依然适用。"
+
+#. §0: `neg_neg`
+#. §1: `inf_comm`
+#: Game/Levels/Laws/L04_DoubleNegation.lean:15
+msgid "Rewrite with §0 first, then with §1."
+msgstr "先用 §0 改写，再用 §1 改写。"
+
+#: Game/Levels/Laws/L03_Rewriting.lean:6
+msgid "Rewriting"
+msgstr "重写"
+
+#: Game/Levels/Map/L02_Transitivity.lean:23
+msgid "Schlenker's incremental Transparency makes no use of context change potentials, and still predicts\n"
+"presuppositions at least as strong as Peters's filtering in this fragment."
+msgstr "Schlenker 的增量透明性理论没有使用语境变更潜势，却仍能在这个片段上预测出至少和 Peters 的过滤理论一样强的预设。"
+
+#: Game/Doc/Theorems.lean:29
+msgid "Schlenker's incremental Transparency predicts presuppositions at least as strong as Heim's\n"
+"context change potentials."
+msgstr "Schlenker 的增量透明性理论预测的预设至少和 Heim 的语境变更潜势理论预测的一样强。"
+
+#: Game/Levels/Data/L03_PickATheory.lean:19
+msgid "Some account is wrong on no cell of Experiment 1."
+msgstr "存在一个理论，在实验 1 的所有条件下都没有预测错误。"
+
+#: Game/Levels/Map/L03_ANewCut.lean:30
+msgid "Some sentence, in some context, is accepted by symmetric Transparency and rejected by incremental\n"
+"Transparency. The next world asks which of the two speakers side with."
+msgstr "存在某句话和某个语境，对称透明性理论接受它，增量透明性理论却拒绝它。下个世界将考察说话者的判断支持哪一种。"
+
+#: Game/Levels/Laws/L03_Rewriting.lean:16
+msgid "Strong Kleene conjunction is associative."
+msgstr "克莱尼强合取满足结合律。"
+
+#. §0: `meetMiddle`
+#: Game/Levels/OrderMatters.lean:11
+msgid "Strong Kleene conjunction is commutative, so a false conjunct rescues an undefined one in either\n"
+"position. Presuppositions are commonly taken to be filtered from left to right instead:\n"
+"*France has a king and the king of France is bald* presupposes nothing, while *the king of France\n"
+"is bald and France has a king* still seems to presuppose that France has a king.\n"
+"\n"
+"Peters (1979) gave a trivalent semantics for this asymmetry, the Middle Kleene connectives, which\n"
+"read their arguments from left to right. Linglib defines Middle Kleene conjunction as\n"
+"§0: an undefined left conjunct makes the conjunction undefined, and a defined one\n"
+"proceeds as in Strong Kleene."
+msgstr "克莱尼强合取满足交换律。如果一支为假，另一支未定义，无论顺序如何，结果都为假。预设过滤通常被认为是从左到右进行的。*法国有国王，而且法国国王是秃头* 无须预设法国有国王。但 *法国国王是秃头，而且法国有国王* 似乎仍然预设法国有国王。\n"
+"\n"
+"Peters（1979）用三值语义解释了这种不对称性。克莱尼中间逻辑的联结词从左到右读取参数。Linglib 把中间合取定义为 §0。若左支未定义，整个合取未定义，否则按克莱尼强逻辑计算。"
+
+#: Game/Levels/TruthTables/L04_EveryRow.lean:18
+#: Game/Levels/Laws/L01_Commutativity.lean:14
+msgid "Strong Kleene conjunction is commutative."
+msgstr "克莱尼强合取满足交换律。"
+
+#: Game/Levels/Map/L03_ANewCut.lean:20
+msgid "Symmetric Transparency does not predict presuppositions as strong as incremental\n"
+"Transparency."
+msgstr "对称透明性理论预测的预设有时达不到增量透明性理论预测的强度。"
+
+#: Game/Doc/Theorems.lean:39
+msgid "Symmetric Transparency is not stronger than Limited Symmetry: some context accepts a sentence\n"
+"by the first and rejects it by the second."
+msgstr "对称透明性理论并不满足相对于有限对称性理论的强度要求。存在某个语境，按前者能接受某句话，按后者却不能。"
+
+#: Game/Levels/OrderMatters/L04_DefinedLeft.lean:20
+msgid "The asymmetry lies entirely in the left conjunct. A false left conjunct rescues an undefined right\n"
+"one, but a false right conjunct does not rescue an undefined left one."
+msgstr "不对称性完全来自左支。左支为假时，即使右支未定义也能确定结果。右支为假时，若左支未定义，结果仍然未定义。"
+
+#: Game/Levels/Laws/L02_Propositions.lean:18
+msgid "The classical and the Strong Kleene conjunction are commutative for the same reason: each is a\n"
+"meet."
+msgstr "经典合取和克莱尼强合取满足交换律的原因相同。两者都是取下确界。"
+
+#: Game/Levels/TruthTables/L02_FalseAndUndefined.lean:14
+msgid "The conjunction of a false and an undefined sentence is false."
+msgstr "假命题与真值未定义的命题合取，结果为假。"
+
+#: Game/Levels/TruthTables/L01_TrueAndUndefined.lean:17
+msgid "The conjunction of a true and an undefined sentence is undefined."
+msgstr "真命题与真值未定义的命题合取，结果未定义。"
+
+#: Game/Levels/Map/L01_HeimAndPeters.lean:23
+msgid "The dynamic theory states acceptance with context change potentials, and the filtering theory with\n"
+"the Middle Kleene truth tables of the last world. The definitions look nothing alike, yet they\n"
+"accept the same contexts."
+msgstr "动态理论用语境变更潜势描述可接受性，过滤理论则用上个世界的克莱尼中间逻辑真值表。两种定义看似完全不同，但它们允许的语境恰好相同。"
+
+#. §0: `0`
+#. §1: `max 0 (-0) = max 0 0 = 0`
+#: Game/Levels/TruthTables/L05_ExcludedMiddle.lean:19
+msgid "The failing value is §0, since §1."
+msgstr "反例是 §0，因为 §1。"
+
+#: Game/Levels/Data/L05_Frontier.lean:6
+msgid "The frontier"
+msgstr "研究前沿"
+
+#. §0: `False`
+#. §1: `not_transparencySymmetric_stronger_limitedSymmetry`
+#. §2: `False`
+#. §3: `apply`
+#: Game/Levels/Map/L03_ANewCut.lean:24
+msgid "The goal is §0. The cut §1 proves\n"
+"§2 from a comparison: §3 it."
+msgstr "目标是 §0。切分 §1 能从一个比较推出 §2。用 §3 应用它。"
+
+#: Game/Levels/TruthTables/L03_Negation.lean:13
+msgid "The negation of an undefined sentence is undefined."
+msgstr "真值未定义的句子经否定后，真值仍未定义。"
+
+#: Game/Levels/OrderMatters/L03_Counterexample.lean:31
+msgid "The order of the conjuncts matters to Middle Kleene conjunction, as it matters to presupposition\n"
+"filtering."
+msgstr "进行克莱尼中间合取和过滤预设时，合取支的先后顺序都很重要。"
+
+#: Game/Levels/Map/L02_Transitivity.lean:20
+msgid "The remaining goal is an edge from the last level."
+msgstr "剩下的目标是上一关中的一条边。"
+
+#: Game/Doc/Definitions.lean:22
+msgid "The symmetric Strong Kleene account: a context accepts a sentence when the sentence has a\n"
+"Strong Kleene value at every world of the context, with no reference to the order of its\n"
+"parts."
+msgstr "在对称的克莱尼强逻辑理论中，只要一句话在语境中的每个可能世界里按强逻辑计算都有确定的真值，语境就接受它，无须考虑各部分的先后顺序。"
+
+#: Game/Levels/Data/L02_SymmetricInverse.lean:8
+msgid "The symmetric Strong Kleene theory checks definedness for the sentence as a whole, so material\n"
+"after the trigger can satisfy the presupposition."
+msgstr "对称的克莱尼强逻辑理论检查整个句子的真值是否有定义。因此，触发语之后的成分也可以满足预设。"
+
+#: Game/Levels/Data/L02_SymmetricInverse.lean:16
+msgid "The symmetric Strong Kleene theory is right on the inverse-order *if*-sentence."
+msgstr "对称的克莱尼强逻辑理论对逆序 *if* 句的预测正确。"
+
+#: Game/Levels/Data/L04_NoIncrementalTheory.lean:26
+msgid "The theories of the last world that coincide on this fragment, Heim's, Peters's, and incremental\n"
+"Transparency among them, fail together."
+msgstr "上个世界中，在这一语言片段上预测一致的理论也一起失败了，包括 Heim 和 Peters 的理论以及增量透明性理论。"
+
+#. §0: `∧`
+#. §1: `constructor`
+#: Game/Levels/OrderMatters/L06_ThreeConjunctions.lean:8
+msgid "The three conjunctions are ordered by how often they are defined. Wherever Weak Kleene conjunction\n"
+"is defined so is Middle Kleene conjunction, and wherever Middle Kleene conjunction is defined so is\n"
+"Strong Kleene conjunction.\n"
+"\n"
+"The statement is a conjunction §0 of these two facts. §1 splits it into two goals,\n"
+"which you then prove in turn."
+msgstr "可以按有定义的情形给三种合取排序。凡是克莱尼弱合取有定义的地方，中间合取也有定义。凡是中间合取有定义的地方，强合取也有定义。\n"
+"\n"
+"目标用合取 §0 连接这两个命题。用 §1 拆成两个目标，依次证明。"
+
+#. §0: `1`
+#. §1: `0`
+#. §2: `-1`
+#. §3: `-1 < 0 < 1`
+#. §4: `min`
+#. §5: `max`
+#. §6: `-`
+#. §7: `1`
+#. §8: `-1`
+#. §9: `0`
+#: Game/Doc/Definitions.lean:5
+msgid "The three truth values: §0 is true, §1 is undefined, §2 is false, ordered\n"
+"§3. Strong Kleene conjunction is the minimum §4, disjunction the maximum §5, and\n"
+"negation §6 exchanges §7 and §8 and fixes §9."
+msgstr "三个真值分别为真（§0）、未定义（§1）和假（§2），顺序为 §3。在克莱尼强逻辑中，合取取最小值 §4，析取取最大值 §5。否定 §6 交换 §7 和 §8，保持 §9 不变。"
+
+#. §0: `Linglib/Logic/Trivalent`
+#. §1: `Eval/Presupposition`
+#. §2: `Lab/Colinguistics`
+#: Game/Levels/Data/L05_Frontier.lean:35
+msgid "The two verdicts differ in the accommodation rule that links the theory to the data, not in the\n"
+"theory of projection. Which rule speakers follow is still open, and the scoring makes it explicit\n"
+"as a separate assumption.\n"
+"\n"
+"Everything in this game comes from linglib: the truth values and connectives from\n"
+"§0, the theories and their comparisons from §1, and the\n"
+"unpublished extension from §2."
+msgstr "两次判定用的是同一套投射理论。改变判定的是把理论与数据联系起来的调适规则。说话者实际遵循哪条规则仍是开放问题。评分时，这条规则被明确列为独立假设。\n"
+"\n"
+"游戏中的内容都来自 linglib。真值和联结词来自 §0，理论及其比较来自 §1，尚未发表的扩展来自 §2。"
+
+#: Game/Doc/Theorems.lean:44
+msgid "The verdict of an account on a cell of Chemla and Schlenker's Experiment 1: silent on the\n"
+"untested canonical *unless*-sentence, wrong for an incremental account on an inverse-order\n"
+"sentence, and correct otherwise."
+msgstr "Chemla 和 Schlenker 实验 1 中各实验条件的判定如下。常规语序的 *unless* 句未经测试，故不作判定。增量理论在逆序句上预测错误。其余情况预测正确。"
+
+#: Game/Doc/Theorems.lean:50
+msgid "The verdict on Limited Symmetry, extended to quantified sentences, in Chemla's (2009)\n"
+"Experiment 1: wrong when every presupposition is accommodated in the context, and correct\n"
+"otherwise."
+msgstr "在 Chemla（2009）的实验 1 中，扩展到量化句的有限对称性理论在所有预设都调适进语境时预测错误，在另一种调适规则下预测正确。"
+
+#: Game/Levels/Data.lean:8
+msgid "Theories meet data"
+msgstr "用数据检验理论"
+
+#: Game/Levels/OrderMatters/L06_ThreeConjunctions.lean:25
+msgid "This goal has finitely many cases."
+msgstr "这个目标只涉及有限多个情形。"
+
+#: Game/Levels/TruthTables/L06_FalseConjunctions.lean:17
+msgid "This is the falsity condition of Strong Kleene conjunction, and its truth condition is that both\n"
+"conjuncts are true. The other trivalent conjunctions you will meet keep these conditions wherever\n"
+"they are defined, and differ only in when they are undefined."
+msgstr "这就是克莱尼强合取为假的条件。合取为真则要求两支都为真。接下来要学习的其他三值合取，在有定义时也满足这些条件，区别只在于哪些情形未定义。"
+
+#. §0: `decide`
+#: Game/Levels/Laws/L01_Commutativity.lean:18
+msgid "This is the law that §0 checked in the previous world, now taken from the theory of lattices\n"
+"instead of a truth table."
+msgstr "上个世界用 §0 通过真值表验证了这条规律。现在我们从格论中得到同一个结论。"
+
+#: Game/Levels/OrderMatters/L06_ThreeConjunctions.lean:6
+msgid "Three conjunctions"
+msgstr "三种合取"
+
+#: Game.lean:7
+msgid "Three-Valued Semantics"
+msgstr "三值语义学"
+
+#: Game/Levels/Map/L02_Transitivity.lean:6
+msgid "Transitivity"
+msgstr "传递性"
+
+#: Game/Levels/TruthTables/L01_TrueAndUndefined.lean:6
+msgid "True and undefined"
+msgstr "真与未定义"
+
+#: Game/Levels/TruthTables.lean:9
+msgid "Truth tables"
+msgstr "真值表"
+
+#: Game/Levels/OrderMatters/L02_UndefinednessFirst.lean:6
+msgid "Undefinedness first"
+msgstr "未定义在前"
+
+#: Game/Levels/OrderMatters/L05_WeakKleene.lean:6
+msgid "Weak Kleene"
+msgstr "克莱尼弱逻辑"
+
+#: Game/Levels/OrderMatters/L06_ThreeConjunctions.lean:20
+msgid "Weak Kleene conjunction is defined less often than Middle Kleene conjunction, which is defined\n"
+"less often than Strong Kleene conjunction."
+msgstr "克莱尼弱合取有定义的情形比中间合取少，中间合取有定义的情形又比强合取少。"
+
+#: Game/Doc/Definitions.lean:15
+msgid "Weak Kleene conjunction: the conjunction is undefined as soon as either conjunct is."
+msgstr "在克莱尼弱合取中，只要有一支未定义，整个合取就未定义。"
+
+#. §0: `SignType`
+#. §1: `1`
+#. §2: `-1`
+#. §3: `0`
+#. §4: `-1 < 0 < 1`
+#. §5: `min a b`
+#. §6: `max a b`
+#. §7: `-`
+#. §8: `1`
+#. §9: `-1`
+#. §10: `0`
+#: Game/Levels/TruthTables.lean:11
+msgid "When a presupposition fails, as in *the king of France is bald*, a trivalent semantics gives the\n"
+"sentence a third value besides truth and falsity.\n"
+"\n"
+"Linglib represents the three values with §0, a type from Lean's mathematics library\n"
+"mathlib: §1 is true, §2 is false, and §3 is undefined. They are ordered §4, falsity\n"
+"below undefinedness below truth. In this order Kleene's strong conjunction is the minimum of its\n"
+"arguments, §5, and his strong disjunction is the maximum, §6. Negation, written §7,\n"
+"exchanges §8 and §9 and leaves §10 where it is."
+msgstr "若一句话的预设不成立，例如 *法国国王是秃头*，三值语义就赋予它真假之外的第三个值。\n"
+"\n"
+"Linglib 使用 Lean 数学库 mathlib 中的类型 §0。§1 表示真，§2 表示假，§3 表示未定义。按 §4 排序，未定义介于假和真之间。克莱尼强合取取两支的最小值 §5，强析取取最大值 §6。否定 §7 交换 §8 和 §9，保持 §10 不变。"
+
+#. §0: `inf_assoc a b c`
+#. §1: `SignType`
+#. §2: `min (min a b) c = min a (min b c)`
+#. §3: `rw [inf_assoc]`
+#. §4: `rw`
+#: Game/Levels/Laws/L03_Rewriting.lean:8
+msgid "When the goal is not literally an instance of a law, rewrite it. §0 states\n"
+"associativity, which on §1 reads §2.\n"
+"\n"
+"The tactic §3 finds an instance of the left-hand side in the goal and replaces it by\n"
+"the right-hand side. When the two sides of the goal become identical, §4 closes it."
+msgstr "若目标的形式与某条规律的特例不完全一致，就改写目标。§0 表示结合律，在 §1 上写作 §2。\n"
+"\n"
+"策略 §3 在目标中找到等式左边的一个实例，把它替换为右边。如果改写后目标的两边完全相同，§4 就会解决目标。"
+
+#. §0: `use .ifSentence, .inverse`
+#: Game/Levels/Data/L04_NoIncrementalTheory.lean:20
+msgid "Which cell refutes an incremental account? Supply its construction and order, as in\n"
+"§0."
+msgstr "哪个实验条件可以反驳增量理论？请给出句式和语序，例如 §0。"
+
+#: Game/Levels/OrderMatters/L04_DefinedLeft.lean:16
+msgid "With a defined left conjunct, Middle Kleene conjunction is Strong Kleene conjunction."
+msgstr "左合取支有定义时，克莱尼中间合取和强合取相同。"
+
+#: Game/Levels/OrderMatters/L01_FalsityFirst.lean:8
+msgid "With a false left conjunct, Middle Kleene conjunction is false, as Strong Kleene conjunction is."
+msgstr "左合取支为假时，克莱尼中间合取与强合取一样，结果为假。"
+
+#. §0: `min 0 (-1) = -1`
+#: Game/Levels/OrderMatters/L02_UndefinednessFirst.lean:8
+msgid "With an undefined left conjunct, Middle Kleene conjunction is undefined, even though the right\n"
+"conjunct is false. Strong Kleene conjunction gives §0 here."
+msgstr "在克莱尼中间合取中，若左支未定义，即使右支为假，整个合取仍未定义。用强合取则得到 §0。"
+
+#: GameServer/RpcHandlers.lean:54
+msgid "intermediate goal solved! 🎉"
+msgstr "已解决中间目标！🎉"
+
+#: GameServer/RpcHandlers.lean:41
+msgid "level completed with warnings… 🎭"
+msgstr "已完成关卡，但有警告… 🎭"
+
+#: GameServer/RpcHandlers.lean:33
+msgid "level completed! 🎉"
+msgstr "关卡已完成！🎉"
+
+#. §0: `Account.Stronger.trans`
+#. §1: `a.Stronger b`
+#. §2: `b.Stronger c`
+#. §3: `a.Stronger c`
+#. §4: `apply`
+#. §5: `apply Account.Stronger.trans transparencyIncremental_stronger_dynamic`
+#: Game/Levels/Map/L02_Transitivity.lean:8
+msgid "§0 chains two edges: from §1 and §2 it concludes\n"
+"§3. The tactic §4 works backwards. Here\n"
+"§5 supplies the first edge\n"
+"and leaves the second as the goal."
+msgstr "§0 把两条边接起来，由 §1 和 §2 推出 §3。策略 §4 反向推理。这里 §5 提供了第一条边，留下第二条边作为目标。"
+
+#. §0: `decide`
+#: Game/Levels/TruthTables/L04_EveryRow.lean:22
+msgid "§0 checked all nine rows."
+msgstr "§0 检查了全部九行。"
+
+#. §0: `decide`
+#. §1: `SignType`
+#. §2: `=`
+#. §3: `¬`
+#. §4: `∧`
+#. §5: `∨`
+#. §6: `↔`
+#. §7: `→`
+#: Game/Doc/Tactics.lean:6
+msgid "§0 closes a goal about finitely many cases by checking every case. It works for\n"
+"§1, which has three values, and for statements built from such values with §2, §3,\n"
+"§4, §5, §6, §7 and quantifiers over finite types. It fails when the statement mentions an\n"
+"object it cannot enumerate, such as a variable in the context or a set of worlds."
+msgstr "§0 逐一检查有限多个情形，若全部成立就解决目标。它适用于只有三个值的 §1，也适用于用 §2、§3、§4、§5、§6、§7 和有限类型上的量词构成的命题。若命题中有它无法枚举的对象，例如上下文中的变量或世界的集合，策略就会失败。"
+
+#. §0: `rfl`
+#. §1: `a = b`
+#: Game/Doc/Tactics.lean:3
+msgid "§0 closes a goal §1 when both sides compute to the same value."
+msgstr "若等式两边能算出相同的值，§0 就能解决目标 §1。"
+
+#. §0: `exact e`
+#. §1: `e`
+#. §2: `exact inf_comm a b`
+#. §3: `min a b = min b a`
+#: Game/Doc/Tactics.lean:12
+msgid "§0 closes the goal when §1 is a proof of exactly that goal. For example,\n"
+"§2 proves §3."
+msgstr "如果 §1 恰好是当前目标的证明，§0 就能解决目标。例如，§2 证明了 §3。"
+
+#. §0: `neg_neg a : -(-a) = a`
+#. §1: `SignType`
+#. §2: `rw [neg_neg, inf_comm]`
+#: Game/Levels/Laws/L04_DoubleNegation.lean:8
+msgid "§0 is double negation, which holds of §1 because its negation undoes\n"
+"itself. §2 rewrites with each law in turn."
+msgstr "§0 表示双重否定律。在 §1 上，两次否定会相互抵消，因此这条规律成立。§2 依次用两条规律改写。"
+
+#. §0: `incremental`
+#. §1: `a`
+#. §2: `ha`
+#. §3: `use`
+#. §4: `simp`
+#. §5: `simp [ha]`
+#: Game/Levels/Data/L04_NoIncrementalTheory.lean:8
+msgid "§0 lists the six incremental accounts. Show that each of them is wrong on some cell:\n"
+"introduce an account §1 and the hypothesis §2 that it is incremental, §3 the cell that\n"
+"refutes it, rewrite the verdict, and let §4 finish with §5."
+msgstr "§0 列出了六种增量理论。证明每种理论都在某个实验条件下出错。引入理论 §1 和它是增量理论的假设 §2，用 §3 指出反例对应的实验条件，改写判定，再用 §4 完成证明，具体写作 §5。"
+
+#. §0: `intro h`
+#. §1: `P → Q`
+#. §2: `h`
+#. §3: `Q`
+#. §4: `¬ P`
+#. §5: `P → False`
+#. §6: `intro h`
+#. §7: `P`
+#. §8: `False`
+#. §9: `∀ x, P x`
+#. §10: `intro x`
+#. §11: `x`
+#: Game/Doc/Tactics.lean:22
+msgid "§0 moves the hypothesis of a goal §1 into the context under the name §2, leaving\n"
+"§3. A negation §4 means §5, so §6 on it assumes §7 and leaves §8. On a\n"
+"goal §9, §10 introduces an arbitrary §11."
+msgstr "对目标 §1，§0 将前提作为名为 §2 的假设加入上下文，留下目标 §3。否定 §4 表示 §5，因此对它使用 §6 就是假设 §7，接着证明 §8。对目标 §9，§10 引入任意一个 §11。"
+
+#. §0: `«{h}»`
+#. §1: `meetMiddle (-1) 0 = meetMiddle 0 (-1)`
+#. §2: `simp at «{h}»`
+#: Game/Levels/OrderMatters/L03_Counterexample.lean:27
+msgid "§0 now claims §1. Compute both sides with\n"
+"§2."
+msgstr "现在 §0 断言 §1。用 §2 计算两边。"
+
+#. §0: `use x`
+#. §1: `∃ y, P y`
+#. §2: `x`
+#. §3: `P x`
+#. §4: `use x, y`
+#: Game/Doc/Tactics.lean:44
+msgid "§0 proves a goal §1 by supplying the witness §2, leaving §3. §4\n"
+"supplies two witnesses."
+msgstr "对存在性目标 §1，§0 给出见证 §2，接下来只需证明 §3。§4 一次给出两个见证。"
+
+#. §0: `apply e`
+#. §1: `e`
+#. §2: `apply e`
+#: Game/Doc/Tactics.lean:40
+msgid "§0 reasons backwards: when §1 proves the goal from some premises, §2 replaces\n"
+"the goal by those premises."
+msgstr "§0 从结论向前提倒推。若 §1 能从若干前提证明目标，§2 就把这些前提变成新的目标。"
+
+#. §0: `specialize h a b`
+#. §1: `h : ∀ x y, P x y`
+#. §2: `P a b`
+#: Game/Doc/Tactics.lean:27
+msgid "§0 replaces a hypothesis §1 by its instance §2."
+msgstr "§0 将假设 §1 替换成它的特例 §2。"
+
+#. §0: `rw [h]`
+#. §1: `h : x = y`
+#. §2: `x`
+#. §3: `y`
+#. §4: `rw [h₁, h₂]`
+#. §5: `rw [h] at h'`
+#. §6: `h'`
+#. §7: `rw`
+#. §8: `∀`
+#. §9: `simp only [h]`
+#: Game/Doc/Tactics.lean:16
+msgid "§0 rewrites the goal with an equation §1, replacing instances of §2 by §3,\n"
+"and closes the goal if the result is an identity. §4 rewrites with each in turn, and\n"
+"§5 rewrites the hypothesis §6. §7 cannot rewrite under a binder such as §8; use\n"
+"§9 there."
+msgstr "§0 用等式 §1 改写目标，把出现的 §2 换成 §3。若得到恒等式，就能解决目标。§4 依次使用各个等式，§5 则改写假设 §6。§7 无法在 §8 这样的绑定符内部改写，此时请用 §9。"
+
+#. §0: `verdict_experiment1`
+#. §1: `rw [verdict_experiment1]`
+#. §2: `decide`
+#: Game/Levels/Data/L01_FilteringInverse.lean:8
+msgid "§0 rewrites the verdict on a cell into a condition on the account and the cell.\n"
+"After §1 that condition can be checked with §2."
+msgstr "§0 把某个实验条件下的判定改写成关于该理论和该实验条件的命题。执行 §1 后就能用 §2 检查。"
+
+#. §0: `simp`
+#. §1: `True`
+#. §2: `simp at h`
+#. §3: `h`
+#. §4: `h`
+#. §5: `False`
+#. §6: `simp only [h₁, h₂]`
+#. §7: `rw`
+#: Game/Doc/Tactics.lean:30
+msgid "§0 simplifies the goal with the lemmas marked for simplification, and closes it if it\n"
+"reduces to §1. §2 simplifies the hypothesis §3, and closes the goal if §4 reduces to\n"
+"§5. §6 simplifies with the listed lemmas alone, and unlike §7 it rewrites\n"
+"under binders."
+msgstr "§0 用标记为化简规则的引理化简目标。若得到 §1，就解决了目标。§2 化简假设 §3。如果 §4 化简为 §5，目标也随之解决。§6 只使用列出的引理，而且能在绑定符内部改写，这一点与 §7 不同。"
+
+#. §0: `constructor`
+#. §1: `P ∧ Q`
+#. §2: `P`
+#. §3: `Q`
+#. §4: `·`
+#: Game/Doc/Tactics.lean:36
+msgid "§0 splits a goal §1 into the goals §2 and §3, which are then proved in\n"
+"turn. Write §4 before a tactic to focus on the first remaining goal."
+msgstr "§0 把目标 §1 分成 §2 和 §3 两个目标，依次证明即可。在策略前写 §4，可以专注于第一个尚未解决的目标。"
+
+#. §0: `decide`
+#. §1: `SignType`
+#. §2: `⊓`
+#. §3: `SignType`
+#. §4: `min`
+#. §5: `⊓`
+#: Game/Levels/Laws.lean:9
+msgid "§0 works because §1 has three elements. A classical proposition is a set of possible\n"
+"worlds, and nothing bounds how many worlds there are, so no truth table lists every proposition.\n"
+"Facts about propositions are proved from laws instead.\n"
+"\n"
+"The laws here are those of a lattice, whose meet mathlib writes §2. Strong Kleene conjunction is\n"
+"the meet of the order on §3, which Lean displays as §4 because that order is linear.\n"
+"The intersection of two propositions is the meet of the order on sets of worlds, displayed as §5.\n"
+"The same laws, with the same proofs, hold of both."
+msgstr "§0 之所以可行，是因为 §1 只有三个元素。经典命题是可能世界的集合，而世界的数目没有上限，无法用一张真值表列出所有命题。我们将借助一般规律证明命题的性质。\n"
+"\n"
+"这里用的是格的运算律。Mathlib 用 §2 表示下确界。克莱尼强合取在 §3 上取下确界。由于这是线性序，Lean 将它显示为 §4。两个命题的交集则是世界集合按包含关系排序时的下确界，写作 §5。两者满足相同的规律，连证明也一样。"
+
+#. §0: `inf_assoc a b c : a ⊓ b ⊓ c = a ⊓ (b ⊓ c)`
+#. §1: `a ⊓ b ⊓ c`
+#. §2: `(a ⊓ b) ⊓ c`
+#. §3: `SignType`
+#. §4: `min (min a b) c = min a (min b c)`
+#: Game/Doc/Theorems.lean:9
+msgid "§0, in every lattice, where §1 means\n"
+"§2. On §3 this reads §4."
+msgstr "每个格都满足 §0，其中 §1 表示 §2。在 §3 上，这个等式写作 §4。"
+
+#. §0: `inf_comm a b : a ⊓ b = b ⊓ a`
+#. §1: `SignType`
+#. §2: `a ⊓ b`
+#. §3: `min a b`
+#: Game/Doc/Theorems.lean:5
+msgid "§0, in every lattice. On a linear order such as §1, Lean\n"
+"displays §2 as §3."
+msgstr "每个格都满足 §0。在线性序（如 §1）中，Lean 将 §2 显示为 §3。"
+
+#. §0: `Account.Stronger.trans : a.Stronger b → b.Stronger c → a.Stronger c`
+#: Game/Doc/Theorems.lean:26
+msgid "§0."
+msgstr "§0."
+
+#. §0: `a.Stronger b`
+#. §1: `a`
+#. §2: `b`
+#. §3: `a`
+#. §4: `b`
+#: Game/Doc/Definitions.lean:18
+msgid "§0: account §1 predicts presuppositions at least as strong as account §2, that\n"
+"is, every context that accepts a sentence by §3 accepts it by §4."
+msgstr "§0 表示理论 §1 预测的预设至少和理论 §2 预测的一样强。凡是按照 §3 能接受某句话的语境，按照 §4 也能接受这句话。"
+
+#. §0: `neg_neg a : -(-a) = a`
+#: Game/Doc/Theorems.lean:13
+msgid "§0: double negation, for every involutive negation."
+msgstr "§0 是双重否定律，适用于所有具有对合性的否定运算。"
