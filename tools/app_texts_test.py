@@ -254,6 +254,15 @@ else:
     # a game's languages of the app's own translation share one line
     n = t.count("): machine translation by Claude and Codex")
     check("about: one line per game for the app's translations", 0 < n <= 11, f"{n} lines")
+    # the credits of Codex's and Astra's translations are names, so a game's languages share a line
+    # too, in the interface's language ("Codex and Astra 6.3 Ultra", not "Codex und …")
+    for credit, games in [("machine translation by Codex and Astra 6.3 Ultra, technical review by "
+                           "Codex and Astra 6.3 Ultra", 1),
+                          ("machine translation by Astra 6.3 Ultra, technical review by Codex and Astra 6.3 Ultra", 1),
+                          ("machine translation by Astra 6.3, technical review by Codex and Astra 6.3", 3)]:
+        check(f"about: one line per game for {credit[:40]}…", t.count(credit) == games,
+              f"{t.count(credit)} lines")
+    check("about: no credit in another language", "Prüfung" not in t and "техническая" not in t, t[:300])
     t = goto("/impressum", "en", "Packages of the web client", 60)
     check("the old impressum address opens About", "About Lean Offline" in t
           and "Impressum" not in t, t[:300])
@@ -545,9 +554,9 @@ if not BEFORE:
 
     # --- the app's Chinese and Korean translations: every game
     for lng, ours, logic, credit, browser, pvg, prefs, menu, info_title, n in [
-            ("zh", "Claude 和 Codex 机器翻译，Boris Nagaev 审校", "Lean 逻辑入门", "简体中文翻译", "浏览器",
+            ("zh", "Claude和Codex 机器翻译，Boris Nagaev 审校", "Lean 逻辑入门", "简体中文翻译", "浏览器",
              "程序验证入门", "偏好设置", "打开菜单", "游戏信息和致谢", 44),
-            ("ko", "Claude와 Codex의 기계 번역, Boris Nagaev 검토", "Lean으로 배우는 논리 입문", "한국어 번역", "브라우저",
+            ("ko", "Claude 및 Codex의 기계 번역, Boris Nagaev 검토", "Lean으로 배우는 논리 입문", "한국어 번역", "브라우저",
              "프로그램 검증 입문", "기본 설정", "메뉴 열기", "게임 정보 및 제작자 명단", 46)]:
         check(f"every game: {lng} among its languages",
               all(lng in langs for langs in games.values()),

@@ -65,15 +65,23 @@ def check_credits(g):
     if unknown := set(c) - {"license", "authors", "translations"}:
         sys.exit(f"games.json: {gid}: unknown credits fields {sorted(unknown)}")
     for lang, t in c.get("translations", {}).items():
-        # "app": the app's machine translation, who reviewed it, and whether it only fills the gaps
-        # of the game's own translation ("gaps": true)
+        # "app": the app's machine translation, who made it (default: Claude and Codex) and who
+        # reviewed it, as names (a name or a list of them: the client shows them in the language of
+        # the interface, joining a list as that language does), whether the review was a
+        # technical one ("review": "technical"), and whether it only fills the gaps of the game's
+        # own translation ("gaps": true)
         app = t.get("app", {})
+        names = lambda v: (isinstance(v, str) and v) or (
+            isinstance(v, list) and v and all(isinstance(n, str) and n for n in v))
         if (not (t.get("names") or app.get("reviewer")) or set(t) - {"names", "app"}
-                or set(app) - {"reviewer", "gaps", "translator"}
-                or ("translator" in app and not (isinstance(app["translator"], str) and app["translator"]))
-                or not isinstance(app.get("gaps", False), bool)):
+                or set(app) - {"reviewer", "gaps", "translator", "review"}
+                or ("app" in t and not names(app.get("reviewer")))
+                or ("translator" in app and not names(app["translator"]))
+                or app.get("review", "technical") != "technical"
+                or not isinstance(app.get("gaps", False), bool)
+                or (app.get("gaps") and "review" in app)):
             sys.exit(f"games.json: {gid}: credits of the translation into {lang}: names or "
-                     "app.reviewer (optional app.gaps and app.translator)")
+                     "app.reviewer (optional app.translator, app.review, app.gaps)")
     return c
 
 

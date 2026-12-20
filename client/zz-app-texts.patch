@@ -247,7 +247,7 @@ diff --git a/client/src/api.ts b/client/src/api.ts
 index 2e0ee3c..457f725 100644
 --- a/client/src/api.ts
 +++ b/client/src/api.ts
-@@ -148,8 +148,42 @@ export interface ApiGameSettings {
+@@ -148,8 +148,52 @@ export interface ApiGameSettings {
    printGoalText?: boolean
  }
  
@@ -259,12 +259,22 @@ index 2e0ee3c..457f725 100644
 +  license: string
 +  authors: string[]
 +  /**
-+   * by language: its translators, and the app's machine translation and who reviewed it (`gaps`:
-+   * of the texts the game's own translation lacks)
++   * by language: its translators, and the app's machine translation, who made and who reviewed
++   * it (names, shown in the interface's language: a list is joined as the language joins one;
++   * the default translators are Claude and Codex), whether the review was a technical one, and
++   * `gaps`: whether it is of the texts the game's own translation lacks
 +   */
 +  translations?: Record<
 +    string,
-+    { names?: string[]; app?: { reviewer: string; translator?: string; gaps?: boolean } }
++    {
++      names?: string[]
++      app?: {
++        reviewer: string | string[]
++        translator?: string | string[]
++        review?: 'technical'
++        gaps?: boolean
++      }
++    }
 +  >
 +}
 +
@@ -295,8 +305,8 @@ new file mode 100644
 index 0000000..b4d1c4a
 --- /dev/null
 +++ b/client/src/components/GameCredits.tsx
-@@ -0,0 +1,101 @@
-+import type { TFunction } from 'i18next'
+@@ -0,0 +1,121 @@
++import i18next, { type TFunction } from 'i18next'
 +import { useAtomValue } from 'jotai'
 +import { useTranslation } from 'react-i18next'
 +
@@ -313,15 +323,35 @@ index 0000000..b4d1c4a
 +
 +type Translators = NonNullable<ApiGameCredits['translations']>[string]
 +
++/** Names as the interface's language lists them: "Claude and Codex", "Claude und Codex", … */
++function nameList(names: string | string[]) {
++  const list = typeof names === 'string' ? [names] : names
++  try {
++    const lng = i18next.resolvedLanguage ?? i18next.language
++    return new Intl.ListFormat(lng, { type: 'conjunction' }).format(list)
++  } catch {
++    return list.join(', ')
++  }
++}
++
 +/** Who translated a game into a language: its translators, then the app's machine translation */
 +function translatorNames(tr: Translators, t: TFunction) {
++  const app = tr.app
 +  return [
 +    ...(tr.names ?? []),
-+    ...(tr.app
++    ...(app
 +      ? [
-+          t(tr.app.gaps ? 'credits.appGaps' : 'credits.appTranslation', {
-+            reviewer: tr.app.reviewer, translator: tr.app.translator ?? 'Claude and Codex',
-+          }),
++          t(
++            app.gaps
++              ? 'credits.appGaps'
++              : app.review === 'technical'
++                ? 'credits.appTechnical'
++                : 'credits.appTranslation',
++            {
++              reviewer: nameList(app.reviewer),
++              translator: nameList(app.translator ?? ['Claude', 'Codex']),
++            },
++          ),
 +        ]
 +      : []),
 +  ].join(', ')
@@ -634,7 +664,7 @@ index d2cff5d..25f3c14 100644
      subtitle:
        'Eine Sammlung von Lernspielen für den Beweisassistenten <leanLink>Lean</leanLink> <i>(Lean 4)</i> und dessen mathematische Bibliothek <mathlibLink>mathlib</mathlibLink>',
      games: {
-@@ -269,30 +271,42 @@ export const de: DeepPartialTranslation<typeof en> = {
+@@ -269,30 +271,44 @@ export const de: DeepPartialTranslation<typeof en> = {
            'Themen aus Universitätskursen.',
        },
      },
@@ -691,6 +721,8 @@ index d2cff5d..25f3c14 100644
 +    original: 'Originalspiel',
 +    license: 'Lizenz: {{license}}',
 +    translation: 'Übersetzung ({{language}}): {{names}}',
++    appTechnical:
++      'maschinelle Übersetzung von {{translator}}, technische Prüfung durch {{reviewer}}',
 +    appTranslation: 'maschinelle Übersetzung von {{translator}}, geprüft von {{reviewer}}',
 +    appGaps:
 +      'fehlende Texte: maschinelle Übersetzung von {{translator}}, geprüft von {{reviewer}}',
@@ -773,7 +805,7 @@ index accc016..70f7bb9 100644
      subtitle:
        'A repository of learning games for the proof assistant <leanLink>Lean</leanLink> <i>(Lean 4)</i> and its mathematical library <mathlibLink>mathlib</mathlibLink>',
      games: {
-@@ -265,30 +267,41 @@ export const en = {
+@@ -265,30 +267,42 @@ export const en = {
            'Topics from university courses.',
        },
      },
@@ -830,6 +862,7 @@ index accc016..70f7bb9 100644
 +    original: 'Original game',
 +    license: 'License: {{license}}',
 +    translation: 'Translation ({{language}}): {{names}}',
++    appTechnical: 'machine translation by {{translator}}, technical review by {{reviewer}}',
 +    appTranslation: 'machine translation by {{translator}}, reviewed by {{reviewer}}',
 +    appGaps: 'missing texts: machine translation by {{translator}}, reviewed by {{reviewer}}',
 +  },
@@ -940,7 +973,7 @@ index 9b68cb4..57bb9c9 100644
      subtitle:
        'Un repositorio de juegos educativos sobre el asistente de demostración <leanLink>Lean</leanLink> <i>(Lean 4)</i> y su librería matemática <mathlibLink>mathlib</mathlibLink>',
      games: {
-@@ -226,30 +257,42 @@ export const es: DeepPartialTranslation<typeof en> = {
+@@ -226,30 +257,43 @@ export const es: DeepPartialTranslation<typeof en> = {
            'Temas de cursos universitarios.',
        },
      },
@@ -997,6 +1030,7 @@ index 9b68cb4..57bb9c9 100644
 +    original: 'Juego original',
 +    license: 'Licencia: {{license}}',
 +    translation: 'Traducción ({{language}}): {{names}}',
++    appTechnical: 'traducción automática de {{translator}}, revisión técnica de {{reviewer}}',
 +    appTranslation: 'traducción automática de {{translator}}, revisada por {{reviewer}}',
 +    appGaps:
 +      'textos que faltaban: traducción automática de {{translator}}, revisada por {{reviewer}}',
@@ -1109,7 +1143,7 @@ index 18f7daa..a12c2fc 100644
      subtitle:
        "Un répertoire de jeux d'apprentissage pour l'assistant de preuve <leanLink>Lean</leanLink> <i>(Lean 4)</i> et sa bibliothèque mathématique <mathlibLink>mathlib</mathlibLink>",
      games: {
-@@ -229,30 +259,42 @@ export const fr: DeepPartialTranslation<typeof en> = {
+@@ -229,30 +259,43 @@ export const fr: DeepPartialTranslation<typeof en> = {
            'Des thèmes de cours universitaires.',
        },
      },
@@ -1166,6 +1200,7 @@ index 18f7daa..a12c2fc 100644
 +    original: 'Jeu original',
 +    license: 'Licence : {{license}}',
 +    translation: 'Traduction ({{language}}) : {{names}}',
++    appTechnical: 'traduction automatique par {{translator}}, révision technique par {{reviewer}}',
 +    appTranslation: 'traduction automatique par {{translator}}, relue par {{reviewer}}',
 +    appGaps:
 +      'textes manquants : traduction automatique par {{translator}}, relue par {{reviewer}}',
@@ -1277,7 +1312,7 @@ index b4bb244..4dceac7 100644
      subtitle:
        'Un repository di giochi didattici per il proof assistant <leanLink>Lean</leanLink> <i>(Lean 4)</i> e la sua libreria matematica <mathlibLink>mathlib</mathlibLink>',
      games: {
-@@ -227,30 +258,41 @@ export const it: DeepPartialTranslation<typeof en> = {
+@@ -227,30 +258,42 @@ export const it: DeepPartialTranslation<typeof en> = {
            'Argomenti di corsi universitari.',
        },
      },
@@ -1334,6 +1369,7 @@ index b4bb244..4dceac7 100644
 +    original: 'Gioco originale',
 +    license: 'Licenza: {{license}}',
 +    translation: 'Traduzione ({{language}}): {{names}}',
++    appTechnical: 'traduzione automatica di {{translator}}, revisione tecnica di {{reviewer}}',
 +    appTranslation: 'traduzione automatica di {{translator}}, rivista da {{reviewer}}',
 +    appGaps: 'testi mancanti: traduzione automatica di {{translator}}, rivista da {{reviewer}}',
 +  },
@@ -1442,7 +1478,7 @@ index 5e40221..761e8ee 100644
      subtitle:
        '<leanLink>린(Lean 4)</leanLink> 증명 보조기와 그 수학 라이브러리 <mathlibLink>매스리브(mathlib)</mathlibLink>를 학습하기 위한 게임들의 저장소',
      games: {
-@@ -224,30 +253,41 @@ export const ko: DeepPartialTranslation<typeof en> = {
+@@ -224,30 +253,42 @@ export const ko: DeepPartialTranslation<typeof en> = {
          description: '대학 과목에서 다루는 주제입니다.',
        },
      },
@@ -1499,6 +1535,7 @@ index 5e40221..761e8ee 100644
 +    original: '원본 게임',
 +    license: '라이선스: {{license}}',
 +    translation: '번역({{language}}): {{names}}',
++    appTechnical: '{{translator}}의 기계 번역, {{reviewer}} 기술 검토',
 +    appTranslation: '{{translator}}의 기계 번역, {{reviewer}} 검토',
 +    appGaps: '누락된 텍스트: {{translator}}의 기계 번역, {{reviewer}} 검토',
 +  },
@@ -1610,7 +1647,7 @@ index d1635f6..0f2144b 100644
      subtitle:
        'Um repositório de jogos de aprendizado para o assistente de provas <leanLink>Lean</leanLink> <i>(Lean 4)</i> e sua biblioteca matemática <mathlibLink>mathlib</mathlibLink>',
      games: {
-@@ -228,30 +258,42 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+@@ -228,30 +258,43 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
            'Temas de cursos universitários.',
        },
      },
@@ -1667,6 +1704,7 @@ index d1635f6..0f2144b 100644
 +    original: 'Jogo original',
 +    license: 'Licença: {{license}}',
 +    translation: 'Tradução ({{language}}): {{names}}',
++    appTechnical: 'tradução automática de {{translator}}, revisão técnica de {{reviewer}}',
 +    appTranslation: 'tradução automática de {{translator}}, revisada por {{reviewer}}',
 +    appGaps:
 +      'textos que faltavam: tradução automática de {{translator}}, revisada por {{reviewer}}',
@@ -1778,7 +1816,7 @@ index 1e51877..59caf3b 100644
      subtitle:
        'Репозиторий обучающих игр для системы интерактивного доказательства теорем <leanLink>Lean</leanLink> <i>(Lean 4)</i> и её математической библиотеки <mathlibLink>mathlib</mathlibLink>',
      games: {
-@@ -226,30 +257,41 @@ export const ru: DeepPartialTranslation<typeof en> = {
+@@ -226,30 +257,42 @@ export const ru: DeepPartialTranslation<typeof en> = {
          description: 'Темы университетских курсов.',
        },
      },
@@ -1835,6 +1873,7 @@ index 1e51877..59caf3b 100644
 +    original: 'Оригинальная игра',
 +    license: 'Лицензия: {{license}}',
 +    translation: 'Перевод ({{language}}): {{names}}',
++    appTechnical: 'машинный перевод {{translator}}, техническая проверка: {{reviewer}}',
 +    appTranslation: 'машинный перевод {{translator}}, проверка: {{reviewer}}',
 +    appGaps: 'недостающие тексты: машинный перевод {{translator}}, проверка: {{reviewer}}',
 +  },
@@ -1945,7 +1984,7 @@ index 6020494..8ccb8eb 100644
      subtitle:
        'Репозиторій навчальних ігор для помічника з доказів <leanLink>Lean</leanLink> <i>(Lean 4)</i> і його математичної бібліотеки <mathlibLink>mathlib</mathlibLink>',
      games: {
-@@ -226,30 +257,41 @@ export const uk: DeepPartialTranslation<typeof en> = {
+@@ -226,30 +257,42 @@ export const uk: DeepPartialTranslation<typeof en> = {
          description: 'Теми університетських курсів.',
        },
      },
@@ -2002,6 +2041,7 @@ index 6020494..8ccb8eb 100644
 +    original: 'Оригінальна гра',
 +    license: 'Ліцензія: {{license}}',
 +    translation: 'Переклад ({{language}}): {{names}}',
++    appTechnical: 'машинний переклад {{translator}}, технічна перевірка: {{reviewer}}',
 +    appTranslation: 'машинний переклад {{translator}}, перевірка: {{reviewer}}',
 +    appGaps: 'відсутні тексти: машинний переклад {{translator}}, перевірка: {{reviewer}}',
 +  },
@@ -2111,7 +2151,7 @@ index 96c84e5..cefdc19 100644
      subtitle:
        '这是一个为证明助手 <leanLink>Lean</leanLink> <i>(Lean 4)</i> 及其数学库 <mathlibLink>mathlib</mathlibLink> 设计的学习游戏库',
      games: {
-@@ -223,30 +250,41 @@ export const zh: DeepPartialTranslation<typeof en> = {
+@@ -223,30 +250,42 @@ export const zh: DeepPartialTranslation<typeof en> = {
          description: '大学课程中的主题。',
        },
      },
@@ -2168,6 +2208,7 @@ index 96c84e5..cefdc19 100644
 +    original: '原版游戏',
 +    license: '许可证：{{license}}',
 +    translation: '翻译（{{language}}）：{{names}}',
++    appTechnical: '{{translator}} 机器翻译，{{reviewer}} 技术审校',
 +    appTranslation: '{{translator}} 机器翻译，{{reviewer}} 审校',
 +    appGaps: '缺失的文本：{{translator}} 机器翻译，{{reviewer}} 审校',
 +  },
