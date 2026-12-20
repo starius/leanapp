@@ -33,6 +33,7 @@ Each release is published with two companion files:
 | Natural Number Game, Robo; Mathlib, Batteries, Aesop, Qq, ProofWidgets, Plausible, LeanSearchClient, importGraph, i18n, CSLib | bundles | Apache-2.0 |
 | Quantum Computing Game, QIGame, Exploring Physlib; Physlib and linglib | game and library bundles | Apache-2.0 |
 | Abstract Algebra Game, Three-Valued Semantics, Microeconomics Game | game bundles | MIT |
+| Authored Game Theory and Bitcoin Consensus courses | game bundles | Original course code/text under MIT; selected reused protocol/mathematical modules under Apache-2.0, with upstream notices and MIT fixture notices retained |
 | A Lean Intro to Logic, Reintroduction to Proofs, Knights and Knaves, Linear Algebra Game, Number Theory Game, Introduction to Program Verification, Hilbert Geometry Game, Vector Calculus in Lean (the app shows its cover's chart only: `cover_crop` in `content/games.json`) | bundles | MIT |
 | Translations of games made for this app (`content/i18n`, e.g. the Natural Number Game in Spanish, A Lean Intro to Logic in Russian) | the game's bundle | the license of the game they translate |
 | Lean 4 (engine and core library) | `lib/arm64-v8a/liblean*.so`, `libInit_shared.so`, bundles | Apache-2.0 |

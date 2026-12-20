@@ -8,12 +8,12 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.8.0. The app has the games and a Lean console. Offline books and importing Lean
+Version 0.9.0. The app has the games and a Lean console. Offline books and importing Lean
 projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
 
-Seventeen games, 1,189 levels. The app lists them in three groups, easiest first
+Nineteen games, 1,354 levels. The app lists them in three groups, easiest first
 ([why](IMPLEMENTATION.md#the-order-of-the-games-v044)):
 
 | Group | Game | Levels | Translated by the game |
@@ -30,7 +30,9 @@ Seventeen games, 1,189 levels. The app lists them in three groups, easiest first
 |  | [Linear Algebra Game](https://github.com/ZRTMRH/LinearAlgebraGame) | 43 | en |
 |  | [The Abstract Algebra Game](https://github.com/PeterQJD/AbstractAlgebraGame) | 46 | en |
 |  | [Microeconomics Game](https://github.com/artdol/MicroeconomicsGame) | 20 | en |
+|  | [Game Theory](courses/game-theory.md) | 83 | en |
 |  | [Introduction to Program Verification](https://github.com/GitHubAvailable/ProgramVerificationGame) | 48 | en, zh |
+|  | [Bitcoin Consensus](courses/bitcoin-consensus.md) | 82 | en |
 |  | [Vector Calculus in Lean](https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game) | 96 | en |
 |  | [Exploring Physlib](https://github.com/tachyonicbytes/lean4physics-game) | 33 | en |
 |  | [The Quantum Computing Game](https://github.com/tachyonicbytes/lean4quantum-game) | 74 | en |
@@ -45,6 +47,8 @@ The review is partial; native-speaker and full mathematical-language review are 
 Physics, Three-Valued Semantics and Microeconomics use context-based translations by
 Astra 6.3, with Lean identifier and markup checks and technical review with Codex.
 Native-speaker review of these translations is still pending.
+The authored Game Theory and Bitcoin Consensus courses use contextual translations
+by Codex and Astra 6.3, with technical review; native-speaker review remains pending.
 The app's own texts are in the same ten languages.
 
 This is a curated catalog. More current-engine courses, older ports and translation variants
@@ -56,6 +60,14 @@ and assigns its group once for both Android and web.
 The 0.8.0 [integration review](research/physics-semantics-microeconomics-2026-12-20.md)
 records the three course ports, contextual translations, browser-compatible induction proof,
 resource observations and validation limits.
+
+The [authored courses](courses/README.md) teach subject knowledge through concrete
+examples, not the APIs of their supporting libraries. Game Theory runs from payoff
+tables to strategic interaction and two determinacy bridge worlds. Bitcoin follows
+bytes through selected mainnet rules using Core v28.0 as a reference. It does not
+claim exhaustive consensus coverage or equivalence with a Bitcoin Core node.
+The [0.9.0 implementation report](research/game-theory-bitcoin-implementation-2026-12-20.md)
+records the course coverage, proof checks, translations and release artifacts.
 
 ## Lean console
 
@@ -126,7 +138,7 @@ An experimental browser-only port is in [`web/`](web/README.md). It builds the d
 lean4game interface with a matching WebAssembly Lean engine and local game libraries.
 The output is static files for localhost or, after validation, static hosting. See
 its README for build instructions and the current verification requirements.
-`nix build .#web` includes all 17 games; `nix run .#web` serves them locally.
+`nix build .#web` includes all 19 games; `nix run .#web` serves them locally.
 `nix build .#web-nng4` builds a smaller Natural Number Game bundle.
 Libraries use a browser disk cache to reduce RAM use; the engine runs entirely
 inside the browser and needs no external proof-checking backend.

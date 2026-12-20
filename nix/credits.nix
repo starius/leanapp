@@ -3,7 +3,7 @@
 # was built with, the Lake packages of the content, the NDK's notice for its C++ runtime.
 { lib, runCommand, fetchFromGitHub, fetchurl, python3, sources, lake, client, content, ndk, appCredits }:
 let
-  gh = s: fetchFromGitHub { inherit (s) owner repo rev hash; };
+  gh = import ./source.nix { inherit lib fetchFromGitHub; };
   link = dest: src: "ln -s ${src} $out/${dest}\n";
   layout = runCommand "lean-offline-credits-sources" { } (''
     mkdir -p $out/client $out/engine $out/games $out/lake $out/docgen

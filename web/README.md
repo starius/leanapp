@@ -4,16 +4,30 @@ This is a browser-only port. A static HTTP server serves files; Lean runs in a W
 Worker on the user's computer. There is no Lean process, Node API, Android bridge,
 CDN or remote proof-checking service at runtime.
 
-This port is experimental. The default `web` target includes all 17 games from the
-existing catalog. The smaller `web-nng4` target contains the Natural Number Game.
+This port is experimental. The default `web` target includes **19 games and
+1,354 levels**. The smaller `web-nng4` target contains the Natural Number Game.
+
+The two courses authored for Lean Offline share their lessons and proof goals
+across Android and the web.
+
+- [Game Theory](../courses/game-theory.md) has 83 levels in 19 worlds. Start
+  with two firms deciding whether to cooperate, then explore mixed strategies,
+  bargaining, private information and auctions. The capstone shows how a fixed
+  point yields equilibrium in a two-action game. Two bonus worlds examine
+  winning strategies in finite and infinite games.
+- [Bitcoin Consensus](../courses/bitcoin-consensus.md) has 82 levels in 16 worlds.
+  Follow a payment from bytes and Script to selected mainnet rules for blocks
+  and competing chains. The examples use Bitcoin Core v28.0 as a reference.
+  They state which checks and inputs are supplied and cannot validate real
+  payments or establish full agreement with Bitcoin Core.
 
 ## Verification status
 
-Tested with desktop Chromium 159 on a plain static server, including earlier
-nested-URL checks and the 0.8.0 course checks at the root URL:
+Desktop Chromium 159 tests used a plain static server. They include earlier
+nested-URL checks and course checks at the root URL.
 
 - Desktop catalog, cover images, game page, hash navigation and shared-memory isolation.
-- All 17 catalog tiles and covers, group placement and desktop two-column layout.
+- All 19 catalog tiles and covers, group placement and desktop two-column layout.
   The original eleven games have earlier one-level proof smoke tests. For the algebra
   and two quantum courses, first/last-level checks passed 46 references across 23 worlds, with
   empty/invalid proofs checked in each world and only local network requests.
@@ -25,6 +39,15 @@ nested-URL checks and the 0.8.0 course checks at the root URL:
   can still reach that limit. All 27 additional language dictionaries and translated
   inventory category selections were checked. See the
   [0.8.0 validation record](../research/physics-semantics-microeconomics-validation-2026-12-20.json).
+- Game Theory and Bitcoin Consensus add 165 levels across 35 worlds. All 165
+  reference proofs pass native and browser checks. Browser tests check empty
+  and invalid proofs at every world start and revisit the first exercise; native
+  tests check those negative cases at every level. The Bitcoin 175-byte message
+  reference uses symbolic field lengths to stay within the browser call stack.
+  A manually entered byte-by-byte `rfl` can still reach that limit. See the
+  [0.9.0 implementation report](../research/game-theory-bitcoin-implementation-2026-12-20.md).
+- Inventory categories fall back to an available category when switching games.
+  The shared-client regression covers the Game Theory-to-Bitcoin transition.
 - Real Lean 4.36: initial goals, rejection of a wrong proof, and completed proofs in
   NNG Tutorial levels 1 and 2, using `Game.checkProof` and the same packed libraries
   as Android. Native Lean also completes Tutorial/1 with these libraries.
@@ -36,7 +59,7 @@ nested-URL checks and the 0.8.0 course checks at the root URL:
 - Unit tests cover UTF-8 transport, thread rings, API paths, result normalization,
   packing, engine/library compatibility and saved-console replay.
 
-Full parity across all 1,189 levels and other browsers has not been verified.
+Full parity across all 1,354 levels and other browsers has not been verified.
 
 ### Memory and library storage
 
@@ -308,4 +331,4 @@ the console's `#eval`, `#check`, definitions across commands, Undo, Stop, saved
 session Continue and file export. Test again from a nested URL on a plain static
 server with no configured isolation headers, and with external requests blocked.
 Compare proof results against `tools/check_level.py` / `tools/run_gates.py`; the
-small transport tests do not establish proof-checking parity for all 1,189 levels.
+small transport tests do not establish proof-checking parity for all 1,354 levels.

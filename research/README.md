@@ -63,3 +63,7 @@ Bitcoin consensus, plus a separate advanced determinacy/choice/analysis course.
 Its [35-candidate source ledger](domain-course-candidates-2026-12-20.json) records
 exact source pins, versions, licenses, useful modules and important gaps. These
 are planning/source-inspection results, not new builds or implemented games.
+
+The subsequent [Game Theory and Bitcoin Consensus implementation report](game-theory-bitcoin-implementation-2026-12-20.md)
+describes the 165 exercises across 35 worlds, the scope of the proofs,
+shared local source builds, translations and validation results.

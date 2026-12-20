@@ -1,0 +1,15 @@
+--- a/client/src/Inventory/inventory-atoms.ts
++++ b/client/src/Inventory/inventory-atoms.ts
+@@ -175,7 +175,11 @@
+     const subtab = get(inventorySubtabAtoms[tab])
+     const data = get(inventoryDataAtom)
+     const theoremTab = tab === InventoryTab.theorem ? data?.theoremTab : null
+-    return subtab ?? theoremTab ?? options[0]
++    // A remembered category can belong to another game or level. A tab with
++    // just one category has no picker, so it must work without a new click.
++    if (subtab !== null && options.includes(subtab)) return subtab
++    if (theoremTab != null && options.includes(theoremTab)) return theoremTab
++    return options[0]
+   },
+   (get, set, val: string) => {
+     const tab = get(inventoryTabAtom)

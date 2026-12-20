@@ -1,0 +1,751 @@
+{
+  "id": "LeanOffline/BitcoinGame",
+  "language": "en",
+  "network": "Bitcoin mainnet",
+  "reference": "Bitcoin Core v28.0",
+  "referenceUrl": "https://github.com/bitcoin/bitcoin/tree/v28.0",
+  "scope": "Selected rules and verification interfaces for education. No exhaustive consensus or implementation equivalence claim.",
+  "worlds": [
+    {
+      "id": "Bytes",
+      "chapter": 1,
+      "concept": "Bytes",
+      "implementation": "Game/Wire.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/serialize.h",
+      "BIPs": [],
+      "era": "All eras",
+      "covered": "Fixed-width low-byte-first words and suffix preservation.",
+      "limits": "Integer fields only. No complete message decoder.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Low byte first",
+          "statement": ": little 2 500 = [244, 1]",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A byte left over",
+          "statement": ": readLE 2 [1, 2, 99] = some (513, [99])",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Truncated field",
+          "statement": ": readLE 4 [1, 0, 0] = none",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Fixed width",
+          "statement": "(amount : BitVec 64) : (little 8 amount).length = 8",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Read after write",
+          "statement": "(seqNo : BitVec 32) (rest : Bytes) : readLE 4 (little 4 seqNo ++ rest) = some (seqNo, rest)",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Lengths",
+      "chapter": 2,
+      "concept": "CompactSize",
+      "implementation": "Game/Wire.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/serialize.h",
+      "BIPs": [],
+      "era": "All eras",
+      "covered": "Canonical UInt64 CompactSize and a whole-field parser.",
+      "limits": "Independent of context-specific maximum lengths. All course lists have counts fitting UInt64.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "The last single byte",
+          "statement": ": ∃ n : UInt64, compact n = [252]",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "The first marker",
+          "statement": ": compact 253 = [253, 253, 0]",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Too many bytes",
+          "statement": ": readCount [253, 252, 0] = none",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Prefix or complete message?",
+          "statement": ": readCount [2, 99] = some (2, [99]) ∧ wholeCount [2, 99] = none",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Recover the bytes",
+          "statement": "(bs tail : Bytes) (n : UInt64) (h : readCount bs = some (n, tail)) : bs = compact n ++ tail",
+          "status": "authored"
+        },
+        {
+          "level": 6,
+          "title": "A unique count",
+          "statement": "(a b : UInt64) (tail : Bytes) (same : compact a = compact b) : a = b",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Transfers",
+      "chapter": 3,
+      "concept": "Transactions",
+      "implementation": "Game/Transactions.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/consensus/tx_check.cpp",
+      "BIPs": [],
+      "era": "All eras",
+      "covered": "Nonempty input and output lists, distinct outpoints, output total and amount inequalities.",
+      "limits": "No full transaction validity predicate. The amount representation uses unsigned wire words and a natural-number sum.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Which output?",
+          "statement": ": ∃ k : UInt32, prevouts payment = [⟨42, k⟩]",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Readable but invalid",
+          "statement": ": stripped emptyTx = [1,0,0,0,0,0,0,0,0,0] ∧ basicChecks emptyTx = false",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "One coin counted twice",
+          "statement": ": basicChecks doubled = false",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Every output counts",
+          "statement": ": ∃ a b : Nat, a ≤ maxMoney ∧ b ≤ maxMoney ∧ maxMoney < a + b",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Bound a single output",
+          "statement": "(a b : Nat) (h : a + b ≤ maxMoney) : b ≤ maxMoney",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Encoding",
+      "chapter": 4,
+      "concept": "Transaction bytes",
+      "implementation": "Game/Transactions.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/primitives/transaction.h",
+      "BIPs": [
+        141,
+        144
+      ],
+      "era": "Legacy and SegWit",
+      "covered": "Input, output and witness serialization, txid and wtxid projections.",
+      "limits": "Witness shapes in the layout examples need not be valid spends. Hash256 is supplied. No hash injectivity assumption.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "A length before a script",
+          "statement": ": field [0x52, 0x53] = [2, 82, 83]",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Count the items",
+          "statement": ": witnessBytes [[]] = [1, 0] ∧ witnessBytes [] = [0]",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Find the marker",
+          "statement": ": (wire (withStack [[7]])).take 6 = [2,0,0,0,0,1]",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "One ID or two?",
+          "statement": "(hash : Hash256) : wtxid hash payment = txid hash payment",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Change only the witness",
+          "statement": "(hash : Hash256) (a b : List Bytes) : txid hash (withStack a) = txid hash (withStack b)",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Coins",
+      "chapter": 5,
+      "concept": "Unspent outputs",
+      "implementation": "Game/Transactions.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/consensus/tx_verify.cpp",
+      "BIPs": [],
+      "era": "Post-genesis",
+      "covered": "One input and one spendable output, coinbase maturity, fees and checked UTXO lookup.",
+      "limits": "Invented outpoint IDs. Freshness, authorization, known input value and other transaction checks are prerequisites. No general UTXO database.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "The hundredth block",
+          "statement": ": mature original 199 = false ∧ mature original 200 = true",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Where are the fees?",
+          "statement": ": ∃ f, fee original.value (outputTotal payment) = f ∧ f = 300",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Conservation",
+          "statement": "(available sent : Nat) (cover : sent ≤ available) : sent + fee available sent = available",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "A failed authorization",
+          "statement": ": move before 200 old fresh paying false = none",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Consume exactly once",
+          "statement": ": (after.bind fun v => v old) = none ∧ (after.bind fun v => (v fresh).map Coin.value) = some 4700",
+          "status": "authored"
+        },
+        {
+          "level": 6,
+          "title": "Try the same input again",
+          "statement": ": (after.bind fun v => move v 201 old ⟨108, 0⟩ paying true) = none",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Tokens",
+      "chapter": 6,
+      "concept": "Script bytes",
+      "implementation": "Game/Script.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/script/script.h",
+      "BIPs": [],
+      "era": "All eras",
+      "covered": "Raw bytes, pushes, parsing progress, negative zero.",
+      "limits": "Individual tokens. A successful read says nothing about the spend.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Data or instruction?",
+          "statement": ": readToken 2 [0x52, 0x53, 0x93] = some (⟨2, [82, 83]⟩, [147])",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A truncated push",
+          "statement": ": readToken 0x4c [3, 10, 11] = none",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Every step consumes bytes",
+          "statement": "(op : UInt8) (bs rest : Bytes) (token : Instruction) (h : readToken op bs = some (token, rest)) : rest.length < (op :: bs).length",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Negative zero",
+          "statement": ": scriptInt [128] = 0 ∧ truth [128] = false",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Machine",
+      "chapter": 7,
+      "concept": "Executing Script",
+      "implementation": "Game/Script.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/script/interpreter.cpp",
+      "BIPs": [
+        147
+      ],
+      "era": "Legacy under modern flags",
+      "covered": "Small interpreter traces, arithmetic, stack errors, conditionals and NULLDUMMY.",
+      "limits": "Signature-free traces only. No theorem comparing all opcode behavior with Core.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Push two numbers",
+          "statement": ": ∃ a b : UInt8, execute [82,83] [] = .ok [[a],[b]]",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Addition",
+          "statement": ": ∃ n : UInt8, execute [147] [[3],[2],[9]] = .ok [[n],[9]]",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Stack underflow",
+          "statement": ": execute [147,85] [[3]] = .error .invalidStackOperation",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Choose a branch",
+          "statement": ": ∃ n : UInt8, execute [99,82,103,83,104] [[]] = .ok [[n]]",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "False without an error",
+          "statement": ": execute [135] [[2],[3]] = .ok [[]] ∧ topTrue (.ok [[]]) = false",
+          "status": "authored"
+        },
+        {
+          "level": 6,
+          "title": "An extra argument",
+          "statement": ": execute [174] [[],[],[1]] = .error .sigNullDummy",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Spending",
+      "chapter": 8,
+      "concept": "How an input spends a coin",
+      "implementation": "Game/Script.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/script/interpreter.cpp",
+      "BIPs": [
+        16,
+        141,
+        341,
+        342
+      ],
+      "era": "Activated P2SH, witness v0 and Taproot",
+      "covered": "Legacy execution, P2SH gates, dispatch by version and length, Taproot paths and tapscript MINIMALIF.",
+      "limits": "Assume the program is recognized, the annex removed and the redeem hash and inner spend checked externally where applicable. No full witness verifier.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Finish our payment",
+          "statement": ": legacyPair sourceInput.scriptSig original.lockedBy = true",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A script inside a script",
+          "statement": ": scriptHashGates true true false = false",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Two version-zero programs",
+          "statement": ": route true false 0 20 = .keyHash ∧ route true false 0 32 = .scriptHash ∧ route true false 0 21 = .invalidV0",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "A native version-one output",
+          "statement": ": route true false 1 32 = .taproot ∧ route true true 1 32 = .future",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Key or script?",
+          "statement": "(sig code control : Bytes) : tapPath [sig] = .key ∧ tapPath [code,control] = .script",
+          "status": "authored"
+        },
+        {
+          "level": 6,
+          "title": "A stricter conditional",
+          "statement": ": execute [99,82,103,83,104] [[2]] = .ok [[2]] ∧ tapIf [2] = .error .tapscriptMinimalIf",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Signatures",
+      "chapter": 9,
+      "concept": "What a signature covers",
+      "implementation": "Game/Script.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/script/interpreter.cpp",
+      "BIPs": [
+        66,
+        143,
+        340,
+        341,
+        342
+      ],
+      "era": "Legacy, witness v0 and Taproot",
+      "covered": "Encoding rejection, P2PKH checker implication and selected message layout fixtures.",
+      "limits": "Assume valid script code, aggregate hashes and verification interfaces. Witness v0 SIGHASH_ALL only, Taproot default key path without annex. No signing or full signature validation.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Encoding before verification",
+          "statement": ": strictEncoding [48, 1, 0] = false",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A matching public key",
+          "statement": "(auth : Auth) (expected : BitVec 160) (msg : Digest) (sig key : Bytes) (ok : keySpend auth expected msg sig key = true) : auth.verify msg sig key = true",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "The spent amount",
+          "statement": ": ((witnessMessage (v0Example 5000)).drop 106).take 8 = [136,19,0,0,0,0,0,0]",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "The Taproot message",
+          "statement": ": (tapMessage ⟨2,0,1,2,3,4,5,0⟩).length = 175",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Clocks",
+      "chapter": 10,
+      "concept": "When can a coin be spent?",
+      "implementation": "Game/Blocks.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/consensus/tx_verify.cpp",
+      "BIPs": [
+        65,
+        68,
+        112,
+        113
+      ],
+      "era": "Mainnet post-CSV examples",
+      "covered": "Height and median-time finality, sequence override, 512-second units, CLTV and CSV comparisons.",
+      "limits": "One relative-lock input. Prior medians are supplied. The script comparison operands are already parsed.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Strictly past the height",
+          "statement": ": finalAt 200 0 200 [1] = false ∧ finalAt 201 0 200 [1] = true",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "The parent clock",
+          "statement": ": finalAt 700000 600000000 600000000 [1] = false ∧ finalAt 700000 600000000 600000000 [0xffffffff] = true",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "A relative delay",
+          "statement": ": ∃ h, oldEnough true 2 3 200 0 h 0 = true ∧ oldEnough true 2 3 200 0 (h-1) 0 = false",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Units of 512 seconds",
+          "statement": ": oldEnough true 2 0x400002 200 1000 250 2023 = false ∧ oldEnough true 2 0x400002 200 1000 250 2024 = true",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Two script requirements",
+          "statement": ": checkLock 200 600000000 1 = false ∧ checkSequence 3 2 0x400003 = false",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Commitments",
+      "chapter": 11,
+      "concept": "Inside a block",
+      "implementation": "Game/Blocks.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/validation.cpp",
+      "BIPs": [
+        34,
+        141
+      ],
+      "era": "Mainnet with BIP34 and SegWit profiles",
+      "covered": "Coinbase position and height push, 80-byte headers, odd-leaf Merkle pairing and conditional witness requirements.",
+      "limits": "Pair hash and correctly selected commitment comparison supplied. No proof of general Merkle inclusion, mutation checks or output selection.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Eighty bytes",
+          "statement": "(h : Header) : (headerBytes h).length = 80",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Coinbase first",
+          "statement": ": positioned [rewardTx, payment] = true ∧ positioned [rewardTx, rewardTx] = false",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Record the height",
+          "statement": ": heightPrefix 227931 = [3, 91, 122, 3]",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "An odd number of leaves",
+          "statement": "(pair : Digest → Digest → Digest) (a b c : Digest) : ∃ x, rootOfThree pair a b c = pair (pair a b) (pair c x)",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "A separate witness root",
+          "statement": ": witnessGate true true (some true) [] = false ∧ witnessGate true true none [] = false",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Connection",
+      "chapter": 12,
+      "concept": "Connect a block",
+      "implementation": "Game/Blocks.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/validation.cpp",
+      "BIPs": [
+        141
+      ],
+      "era": "Mainnet accounting",
+      "covered": "Ordered non-coinbase fold, halving boundary, fee inequality, weight and signature-operation cost.",
+      "limits": "One input and spendable output per example transaction. Costs and sizes supplied. No total issuance theorem.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Order changes availability",
+          "statement": ": feesOf [firstSpend, secondSpend] = some 400 ∧ feesOf [secondSpend, firstSpend] = none",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A failing suffix",
+          "statement": ": feesOf [firstSpend, firstSpend] = none",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Subsidy at a boundary",
+          "statement": ": subsidy 839999 = 625000000 ∧ subsidy 840000 = 312500000",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Fees move value",
+          "statement": "(claim fees h : Nat) (cap : claim ≤ subsidy h + fees) : claim - fees ≤ subsidy h",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Two resource limits",
+          "statement": ": weight 900000 1300000 = 4000000 ∧ 80000 < sigCost 19000 1000 1",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Headers",
+      "chapter": 13,
+      "concept": "Headers and targets",
+      "implementation": "Game/Chain.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/pow.cpp",
+      "BIPs": [],
+      "era": "Mainnet retarget rules",
+      "covered": "Compact target validity, supplied digest comparison, expected bits and pre-rounding mainnet retarget.",
+      "limits": "Parent ID, expected bits and interval endpoints supplied. Omits compact re-encoding and other networks including testnet exceptions.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Decode the mainnet starting target",
+          "statement": ": target 0x1d00ffff = some (65535 * 2^208)",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Invalid targets",
+          "statement": ": target 0 = none ∧ target 0x03810000 = none ∧ target 0x1e00ffff = none",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "The boundary counts",
+          "statement": ": meetsTarget 0x03010000 65536 = true ∧ meetsTarget 0x03010000 65537 = false",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "The expected field",
+          "statement": "(h : Header) (expected : UInt32) (different : h.bits ≠ expected) : extendsTip h.parent expected h = false",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "A bounded adjustment",
+          "statement": ": retarget 400 1 = 100 ∧ retarget 400 9000000 = 1600",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Histories",
+      "chapter": 14,
+      "concept": "Competing histories",
+      "implementation": "Game/Chain.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/validation.cpp",
+      "BIPs": [],
+      "era": "Mainnet from genesis",
+      "covered": "Empty initial coin view, explicit node clock, one work increment and pairwise valid-candidate preference.",
+      "limits": "Work totals and validation status supplied. Unbounded arithmetic. No network convergence, database rollback or local tie break.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "The initial view",
+          "statement": "(p : Outpoint) : genesisCoins p = none",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A clock can catch up",
+          "statement": ": timeOK 900 1000 8201 = false ∧ timeOK 900 1001 8201 = true",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Credit for a header",
+          "statement": ": blockWork 65535 = 2^240",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Shorter can win",
+          "statement": ": preferred ⟨2,201,true⟩ ⟨3,200,true⟩",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Work cannot excuse invalidity",
+          "statement": ": preferred ⟨2,201,true⟩ ⟨4,500,false⟩",
+          "status": "authored"
+        },
+        {
+          "level": 6,
+          "title": "Equal work leaves a choice",
+          "statement": "(a b : Candidate) (h : preferred a b) (k : preferred b a) : a.work = b.work",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "History",
+      "chapter": 15,
+      "concept": "Rules through time",
+      "implementation": "Game/Chain.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/kernel/chainparams.cpp",
+      "BIPs": [
+        16,
+        30,
+        34,
+        65,
+        66,
+        68,
+        112,
+        113,
+        141,
+        147,
+        341,
+        342
+      ],
+      "era": "Historical mainnet and Core v28.0 retrospective replay",
+      "covered": "BIP30 exception identities, BIP34 ancestry condition, time source, buried deployments, Taproot activation versus replay.",
+      "limits": "Assume known ancestry and hash. Dates are historical facts. No reconstruction of miner signaling, other networks or prospective deployments.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "An exception has an identity",
+          "statement": ": enforce30 91842 repeatA false = false ∧ enforce30 91842 repeatB false = true",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "An ancestry condition",
+          "statement": ": enforce30 1983701 0 true = false ∧ enforce30 1983702 0 true = true",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Switch the time source",
+          "statement": "(t median : Nat) : clockAt 419327 t median = t ∧ clockAt 419328 t median = median",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Buried deployments",
+          "statement": ": (replayFlags 481823 0).checkSequenceVerify = true ∧ (replayFlags 481823 0).nullDummy = false ∧ (replayFlags 481824 0).nullDummy = true",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Activation and replay",
+          "statement": ": deploymentHeight 692261 = false ∧ (replayFlags 692261 0).taproot = true ∧ (replayFlags 692261 tapException).taproot = false",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Evidence",
+      "chapter": 16,
+      "concept": "What has been proved?",
+      "implementation": "Game/Chain.lean",
+      "source": "https://github.com/bitcoin/bitcoin/blob/v28.0/src/test/data/script_tests.json",
+      "BIPs": [
+        141
+      ],
+      "era": "Core v28.0 examples",
+      "covered": "Two reference Script verdicts and a universal equivalence proof for four budget checks.",
+      "limits": "Correct measured sizes, costs and fees assumed. Proves the stated predicate only. No full Core conformance claim.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Two reference cases",
+          "statement": ": legacyPair [81] [118,99,104] = true ∧ legacyPair [0] [118,99,104] = false",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A block on the boundary",
+          "statement": ": checkBudget edge = true ∧ checkBudget { edge with claim := 312500401 } = false",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Read the specification",
+          "statement": "(b : Budget) (ok : Within b) : b.claim - b.fees ≤ subsidy b.height",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "All budgets, both directions",
+          "statement": "(b : Budget) : checkBudget b = true ↔ Within b",
+          "status": "authored"
+        }
+      ]
+    }
+  ]
+}

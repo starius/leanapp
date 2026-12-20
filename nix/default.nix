@@ -162,7 +162,9 @@ in
     testSources = lib.fileset.toSource {
       root = ../.;
       fileset = lib.fileset.unions [ ../tools/catalog_test.py ../tools/source_pins_test.py
-        ../tools/build_game_test.py ../content/build_game.py
+        ../tools/build_game_test.py ../tools/local_source_test.py
+        ../tools/make_source_archive.py ../credits/licenses.py
+        ../content/build_game.py ../content/local_source.py ../courses
         ../content/games.json ../credits/components.json ./sources.json ./update-sources.py ];
     };
   in pkgs.runCommand "lean-offline-catalog-tests" { nativeBuildInputs = [ pkgs.python3 pkgs.git ]; } ''

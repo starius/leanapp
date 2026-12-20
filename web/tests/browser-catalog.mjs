@@ -18,8 +18,19 @@ const socket = new WebSocket(target.webSocketDebuggerUrl)
 await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject })
 let nextId = 0
 const pending = new Map(), requests = []
+let connectionFailure
+function failPending(error) {
+  connectionFailure = error
+  for (const p of pending.values()) { clearTimeout(p.timer); p.reject(error) }
+  pending.clear()
+}
+socket.onclose = () => failPending(Error('Browser debugging connection closed'))
+socket.onerror = () => failPending(Error('Browser debugging connection failed'))
 socket.onmessage = ({ data }) => {
   const m = JSON.parse(data)
+  if (m.method === 'Inspector.targetCrashed' || m.method === 'Inspector.detached') {
+    failPending(Error(`${m.method}: ${JSON.stringify(m.params)}`))
+  }
   if (m.method === 'Network.requestWillBeSent') requests.push(m.params.request.url)
   if (m.id && pending.has(m.id)) {
     const p = pending.get(m.id); pending.delete(m.id); clearTimeout(p.timer)
@@ -27,6 +38,7 @@ socket.onmessage = ({ data }) => {
   }
 }
 function call(method, params = {}) {
+  if (connectionFailure) return Promise.reject(connectionFailure)
   const id = ++nextId
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => { pending.delete(id); reject(Error(`Timed out: ${method}`)) }, 600000)
@@ -39,6 +51,7 @@ async function evaluate(expression) {
   return result.result.value
 }
 try {
+  await call('Inspector.enable')
   await call('Network.enable')
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
   for (let i = 0; i < 120; i++) {

@@ -10,8 +10,9 @@ pack_game.py into OUT_DIR. Requires git, elan and zstd.
 
   build_game.py --src SRC_DIR --out OUT_DIR [--game REPO ...]
 """
-import argparse, json, subprocess, sys
+import argparse, json, shutil, subprocess, sys
 from pathlib import Path
+from local_source import source_directory, source_pin
 
 HERE = Path(__file__).resolve().parent
 
@@ -62,6 +63,50 @@ def patch_packages(workspace, game, manifest):
         apply_patch_stack(checkout, [HERE / 'patches' / game['repo'] / p for p in patches])
 
 
+def prepare_local_game(original, destination, expected):
+    """Copy a verified source tree; reject edits to a reused generated workspace."""
+    original, destination = Path(original), Path(destination)
+    if destination.is_symlink() or (destination / '.lake').is_symlink():
+        raise ValueError('Local build workspace and its .lake directory must not be symlinks')
+    pin = source_pin(original)
+    if pin['rev'] != expected:
+        raise ValueError('Local source changed; refresh its source pin')
+    if destination.exists() and any(destination.iterdir()) and source_pin(destination) != pin:
+        raise ValueError(f'Local build workspace differs from its pin; use a fresh --src: {destination}')
+    for relative in pin['source_files']:
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(original / relative, target)
+    # Rebuild course outputs, while retaining downloaded dependency caches.
+    # Otherwise Lake can skip MakeGame and leave stale generated metadata behind.
+    for generated in [destination / '.lake/build', destination / '.lake/gamedata']:
+        if generated.is_symlink():
+            generated.unlink()
+        elif generated.exists():
+            shutil.rmtree(generated)
+    for generated in (destination / '.i18n').iterdir() if (destination / '.i18n').exists() else []:
+        if generated.name == 'config.json':
+            continue
+        if generated.is_symlink() or generated.is_file():
+            generated.unlink()
+        else:
+            shutil.rmtree(generated)
+
+
+def clear_local_package(output, owner, repo):
+    """Replace this course's prior package, never its peers or shared libraries."""
+    for component in (owner, repo):
+        if not component or component in {'.', '..'} or Path(component).name != component:
+            raise ValueError(f'Invalid game identity: {owner}/{repo}')
+    output, owner, repo = Path(output), owner.lower(), repo.lower()
+    for target in [output / 'tree/games' / owner / repo,
+                   output / 'templates' / owner / repo]:
+        if target.is_symlink():
+            target.unlink()
+        elif target.exists():
+            shutil.rmtree(target)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
@@ -77,13 +122,17 @@ def main():
     src.mkdir(parents=True, exist_ok=True)
     for g in games:
         d = src / f"{g['repo']}-{g['commit'][:12]}"
-        if not d.exists():
-            run(["git", "clone", "--filter=blob:none", "--no-checkout", g["url"], str(d)])
-        have = subprocess.run(["git", "cat-file", "-e", g["commit"] + "^{commit}"], cwd=d,
-                              capture_output=True).returncode == 0
-        if not have and g.get("ref"):
-            run(["git", "fetch", "-q", "origin", g["ref"]], cwd=d)
-        run(["git", "-c", "advice.detachedHead=false", "checkout", "-q", g["commit"]], cwd=d)
+        if g.get('local_source'):
+            original = source_directory(HERE.parent, g['local_source'])
+            prepare_local_game(original, d, g['commit'])
+        else:
+            if not d.exists():
+                run(["git", "clone", "--filter=blob:none", "--no-checkout", g["url"], str(d)])
+            have = subprocess.run(["git", "cat-file", "-e", g["commit"] + "^{commit}"], cwd=d,
+                                  capture_output=True).returncode == 0
+            if not have and g.get("ref"):
+                run(["git", "fetch", "-q", "origin", g["ref"]], cwd=d)
+            run(["git", "-c", "advice.detachedHead=false", "checkout", "-q", g["commit"]], cwd=d)
         apply_patch_stack(d, [HERE / "patches" / g["repo"] / p for p in g.get("patches", [])])
         workspace = d / g.get("source_dir", ".")
         manifest = json.loads((workspace / "lake-manifest.json").read_text())
@@ -93,9 +142,11 @@ def main():
         run(["lake", "build"], cwd=workspace)
         if g.get("validation_targets"):
             run(["lake", "build", *g["validation_targets"]], cwd=workspace)
+        if g.get('local_source'):
+            clear_local_package(a.out, g['owner'], g['repo'])
         run([sys.executable, str(HERE / "pack_game.py"), "--game", str(workspace),
              "--repository-root", str(d), "--owner", g["owner"],
-             "--repo", g["repo"], "--out", a.out])
+             "--repo", g["repo"], "--revision", g['commit'], "--out", a.out])
     # the app's translations and text overrides (content/i18n)
     run([sys.executable, str(HERE / "finalize_content.py"), a.out])
 

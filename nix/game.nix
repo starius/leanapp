@@ -8,7 +8,7 @@
 stdenv.mkDerivation ({
   pname = "game-${lib.toLower game.repo}";
   version = lib.substring 0 12 game.rev;
-  src = fetchFromGitHub { inherit (game) owner repo rev hash; };
+  src = (import ./source.nix { inherit lib fetchFromGitHub; }) game;
   # content/games.json's "patches" of the game
   patches = map (p: ../content/patches + "/${game.repo}/${p}") game.patches;
   nativeBuildInputs = [ lake.lean git python3 ];
@@ -44,6 +44,10 @@ stdenv.mkDerivation ({
     python3 ${contentScripts}/pack_game.py --game . --repository-root "$GAME_REPOSITORY_ROOT" \
       --owner ${lib.head (lib.splitString "/" game.id)} \
       --repo ${lib.last (lib.splitString "/" game.id)} --revision ${game.rev} --out $out
+  '';
+} // lib.optionalAttrs (game ? local_source) {
+  postUnpack = ''
+    python3 ${../content/local_source.py} "$sourceRoot" --expect ${game.rev}
   '';
 } // lib.optionalAttrs ((game.validation_targets or [ ]) != [ ]) {
   doCheck = true;

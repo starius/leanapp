@@ -4,6 +4,12 @@ Planning date: 2026-12-20. Prepared by Codex with three Astra 6.3 Ultra research
 
 The [candidate ledger](domain-course-candidates-2026-12-20.json) records source revisions, toolchains, licenses, intended reuse and unresolved gates. A matching Lean version is useful evidence, not evidence that a library works in our Android/browser interpreter.
 
+Implementation follow-up: the [0.9.0 report](game-theory-bitcoin-implementation-2026-12-20.md)
+records the authored Game Theory and selected Bitcoin consensus courses,
+including two determinacy bridge worlds. The advanced foundations course and
+the other subject courses remain proposals. The original planning text below
+is retained as the record of the research and its boundaries.
+
 ## Recommendation
 
 Create **four distinct courses**, with an eventual fifth advanced foundations course. Reuse mathematical libraries and selected existing lessons, then write our own progression, hints, exercises and small examples. No discovered ready-made game covers an entire requested curriculum.

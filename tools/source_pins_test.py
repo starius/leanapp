@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('update_sources', ROOT / 'nix/update-sources.py')
@@ -13,6 +14,54 @@ spec.loader.exec_module(update)
 
 
 class SourcePinsTest(unittest.TestCase):
+    def test_local_refresh_is_offline_and_preserves_remote_pins(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            course = root / 'courses' / 'Example'
+            course.mkdir(parents=True)
+            (course / 'lake-manifest.json').write_text('{"packages":[]}\n')
+            (course / 'Game.lean').write_text('import GameServer\n')
+            (root / 'content').mkdir()
+            (root / 'nix').mkdir()
+            remote = {'id': 'Upstream/Remote', 'owner': 'Upstream', 'repo': 'Remote',
+                      'rev': 'a' * 40, 'hash': 'unchanged', 'packages': [], 'patches': []}
+            pins = {'lean': {'version': update.LEAN_VERSION},
+                    'lean4game': {'rev': update.LEAN4GAME[2]},
+                    'games': [remote], 'lake': {}, 'docgen': {}}
+            catalog = {'games': [
+                {'owner': 'Upstream', 'repo': 'Remote', 'commit': 'a' * 40,
+                 'url': 'https://github.com/Upstream/Remote'},
+                {'owner': 'Local', 'repo': 'Example', 'commit': 'stale',
+                 'url': 'https://github.com/example/app/tree/main/courses/Example',
+                 'local_source': 'courses/Example'}]}
+            config = root / 'content/games.json'
+            config.write_text(json.dumps(catalog))
+            output = root / 'nix/sources.json'
+            output.write_text(json.dumps(pins))
+            with patch.object(update, 'ROOT', root), patch.object(update, 'OUT', output), \
+                    patch('sys.argv', ['update-sources.py', '--local-games-only']), \
+                    patch.object(update, 'get', side_effect=AssertionError('network')), \
+                    patch.object(update, 'github', side_effect=AssertionError('fetch')):
+                update.main()
+            actual = json.loads(output.read_text())
+            saved = json.loads(config.read_text())
+            self.assertEqual(actual['games'][0], remote)
+            self.assertEqual(actual['games'][1]['rev'], saved['games'][1]['commit'])
+            self.assertEqual(actual['games'][1]['rev'], update.source_pin(course)['rev'])
+            self.assertEqual(actual['games'][1]['source_files'], ['Game.lean', 'lake-manifest.json'])
+            before_output, before_config = output.read_bytes(), config.read_bytes()
+            (course / 'lake-manifest.json').write_text(json.dumps({'packages': [
+                {'name': 'newmathlib', 'rev': 'b' * 40, 'type': 'git',
+                 'url': 'https://github.com/example/newmathlib'}]}))
+            with patch.object(update, 'ROOT', root), patch.object(update, 'OUT', output), \
+                    patch('sys.argv', ['update-sources.py', '--local-games-only']), \
+                    patch.object(update, 'get', side_effect=AssertionError('network')), \
+                    patch.object(update, 'github', side_effect=AssertionError('fetch')), \
+                    self.assertRaises(SystemExit):
+                update.main()
+            self.assertEqual(output.read_bytes(), before_output)
+            self.assertEqual(config.read_bytes(), before_config)
+
     def test_game_refresh_drops_obsolete_libraries_and_retains_docgen_pins(self):
         pins = {'games': [{'packages': ['mathlib@new', 'shared']}],
                 'docgen': {'doc-gen4': {'packages': ['doc-helper', 'shared']}},

@@ -18,6 +18,9 @@ import argparse, json, re, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'content'))
+from local_source import source_directory, source_pin  # noqa: E402
+
 OUT = ROOT / "nix" / "sources.json"
 
 LEAN_VERSION = "4.36.0"
@@ -103,34 +106,71 @@ def prune_lake(s):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--games-only', action='store_true',
-                        help='Retain existing engine/toolchain/docgen pins and refresh game sources')
+    refresh = parser.add_mutually_exclusive_group()
+    refresh.add_argument('--games-only', action='store_true',
+                         help='Retain engine/toolchain/docgen pins and refresh game sources')
+    refresh.add_argument('--local-games-only', action='store_true',
+                         help='Refresh authored courses; require remote-game pins to be unchanged')
     args = parser.parse_args()
-    games_cfg = json.loads((ROOT / "content" / "games.json").read_text())["games"]
-    if args.games_only:
+    catalog_path = ROOT / 'content/games.json'
+    catalog = json.loads(catalog_path.read_text())
+    games_cfg = catalog['games']
+    if args.games_only or args.local_games_only:
         s = json.loads(OUT.read_text())
         if s['lean']['version'] != LEAN_VERSION or s['lean4game']['rev'] != LEAN4GAME[2]:
             parser.error('Existing engine pins differ; use a full source refresh')
+        existing_games = {g['id']: g for g in s['games']}
         s['games'] = []
     else:
         s = base_sources()
+    catalog_changed = False
     for g in games_cfg:
-        owner, repo = owner_repo(g["url"])
+        gid = f"{g['owner']}/{g['repo']}"
+        if args.local_games_only and not g.get('local_source'):
+            pin = existing_games.get(gid)
+            if pin is None or pin['rev'] != g['commit'] or any(
+                    pin.get(k, default) != g.get(k, default) for k, default in
+                    [('patches', []), ('source_dir', '.'), ('package_patches', {}),
+                     ('validation_targets', [])]):
+                parser.error(f'{gid}: remote source changed; use --games-only')
+            if owner_repo(g['url']) != (pin['owner'], pin['repo']):
+                parser.error(f'{gid}: remote repository changed; use --games-only')
+            s['games'].append(pin)
+            continue
         source_dir = g.get("source_dir", ".")
         manifest_path = (Path(source_dir) / "lake-manifest.json").as_posix()
-        raw = get(f"https://raw.githubusercontent.com/{owner}/{repo}/{g['commit']}/{manifest_path}")
-        patches = [ROOT / 'content/patches' / repo / p for p in g.get('patches', [])]
+        if g.get('local_source'):
+            directory = source_directory(ROOT, g['local_source'])
+            pin = source_pin(directory)
+            if g.get('commit') != pin['rev']:
+                g['commit'] = pin['rev']
+                catalog_changed = True
+            raw = (directory / manifest_path).read_bytes()
+            source = {'owner': g['owner'], 'repo': g['repo'], 'local_source': g['local_source'], **pin}
+        else:
+            owner, repo = owner_repo(g["url"])
+            raw = get(f"https://raw.githubusercontent.com/{owner}/{repo}/{g['commit']}/{manifest_path}")
+            source = github(owner, repo, g['commit'])
+        patches = [ROOT / 'content/patches' / g['repo'] / p for p in g.get('patches', [])]
         manifest = patched_manifest(raw, manifest_path, patches)
-        pkgs = [lake_package(s, p, repo) for p in manifest["packages"]]
-        s["games"].append(github(owner, repo, g["commit"]) | {"id": f"{g['owner']}/{g['repo']}",
+        if args.local_games_only:
+            unknown = [p['name'] for p in manifest['packages']
+                       if f"{p['name']}@{p['rev'][:12]}" not in s['lake']]
+            if unknown:
+                parser.error(f'{gid}: new dependency pins {unknown}; use --games-only')
+        pkgs = [lake_package(s, p, g['repo']) for p in manifest["packages"]]
+        s["games"].append(source | {"id": gid,
             "packages": pkgs, "patches": g.get("patches", []),
             **({"source_dir": source_dir} if source_dir != "." else {}),
             **({"validation_targets": g["validation_targets"]} if g.get("validation_targets") else {}),
             **({"package_patches": g["package_patches"]} if g.get("package_patches") else {})})
-        print(repo, file=sys.stderr)
-    if args.games_only:
+        print(g['repo'], file=sys.stderr)
+    if args.games_only or args.local_games_only:
         prune_lake(s)
-    finish_sources(s, refresh_docs=not args.games_only)
+    if not args.local_games_only:
+        finish_sources(s, refresh_docs=not args.games_only)
+    if catalog_changed:
+        catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + '\n')
     OUT.write_text(json.dumps(s, indent=1) + "\n")
     print(f"wrote {OUT}", file=sys.stderr)
 

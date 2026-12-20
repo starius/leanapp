@@ -117,6 +117,12 @@ takes an hour.
   `content/patches/REPO`, applied after dependency checkout and before Lake loads it.
   Three-Valued Semantics uses this for its original linglib dependency; its port
   preserves the imported course API on Lean 4.36.
+  `local_source` selects an authored course under `courses/`. For these entries,
+  `commit` is a SHA-256 identity of the authored files, not a remote Git revision.
+  `nix/update-sources.py --local-games-only` refreshes these course identities and
+  file lists while requiring remote-game pins to remain unchanged. Nix verifies
+  the identity before building, and the manual builder copies the same files.
+  Generated Lake/template outputs are excluded; `.i18n/config.json` is retained.
 - `nix/hashes.json`: hashes known only from a build: the Mathlib cache and the client's npm
   packages. To update one, set it to `""` and build: Nix reports the new hash.
 - `nix/gradle-deps.json`: the Gradle and Maven artifacts (nixpkgs' Gradle support). To update
@@ -201,7 +207,8 @@ The Lean console's page is bundled with esbuild and @leanprover/unicode-input fr
     content/build_game.py --src build/src --out build/content
 
 For every game of `content/games.json`, this:
-1. clones the game at its pinned commit into `build/src`;
+1. clones a remote game at its pinned commit into `build/src`, or copies and
+   verifies an authored course against its local source digest;
 2. fetches Mathlib's prebuilt files where the game uses Mathlib (`lake exe cache get`);
 3. builds its Lake workspace with the versions in its `lake-manifest.json`, including any
    `validation_targets`;

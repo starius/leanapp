@@ -4,7 +4,7 @@
 , client, clientPatches, sources, webSources, emscripten, lake, appSources
 , games ? sources.games }:
 let
-  gh = s: fetchFromGitHub { inherit (s) owner repo rev hash; };
+  gh = import ./source.nix { inherit lib fetchFromGitHub; };
   layout = runCommand "lean-offline-web-notices-sources" { } (''
     mkdir -p $out/engine/stage/libuv/src $out/games
     ln -s ${gh sources.lean.src} $out/engine/lean4

@@ -1,0 +1,638 @@
+{
+  "id": "LeanOffline/GameTheoryGame",
+  "language": "en",
+  "worlds": [
+    {
+      "id": "Profiles",
+      "concept": "Reading a game",
+      "summary": "A strategy specifies what a player will do. In a simultaneous game with one decision each, a strategy is just an action. A profile gives one action for every player. The table assigns each profile a pair of payoffs, with the row player first.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Who gets the five?",
+          "statement": ": ∃ pay : ℕ × ℕ, dilemma true false = pay ∧ pay.1 > pay.2",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "One action per player",
+          "statement": "(r c : Bool) : profile r c false = r ∧ profile r c true = c",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "A unilateral change",
+          "statement": "(r c a : Bool) : replaceRow r c a false = a ∧ replaceRow r c a true = c",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Incentive versus total payoff",
+          "statement": ": ∃ a, (dilemma a false).1 > (dilemma false false).1 ∧\n    (dilemma a false).1 + (dilemma a false).2 < (dilemma false false).1 + (dilemma false false).2",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Dominance",
+      "concept": "Dominance and elimination",
+      "summary": "An action strictly dominates another if it pays more against every opponent action. We use weak dominance for at least as much everywhere. Some texts also require a strict gain somewhere. The tie example below meets both weak conventions.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Defect against either action",
+          "statement": ": ∀ c, (dilemma false c).1 < (dilemma true c).1",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Check the other incentive",
+          "statement": ": ∀ r, (dilemma r false).2 < (dilemma r true).2",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "A tie matters",
+          "statement": ": (∀ d, weakChoice false d ≤ weakChoice true d) ∧\n    weakChoice false true < weakChoice true true ∧ weakChoice false false = weakChoice true false",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Delete a row first",
+          "statement": ": (∀ c, (eliminate true c).1 < (eliminate false c).1) ∧\n    (eliminate true false).2 < (eliminate true true).2 ∧\n    (eliminate false true).2 < (eliminate false false).2",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "A second deletion",
+          "statement": "(r : Bool) (survives : r = false) : (eliminate r true).2 < (eliminate r false).2",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "PureNash",
+      "concept": "Mutual best responses",
+      "summary": "A best response maximizes a player’s own payoff given the other actions. A pure Nash equilibrium is a profile where each player is best responding. Ties are allowed. Look for profitable unilateral deviations to rule a profile out.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Both defect",
+          "statement": ": pureNash dilemma true true",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Equilibrium in the full game",
+          "statement": ": IsNashEquilibrium (strategic dilemma) (profile true true)",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "A Pareto improvement",
+          "statement": ": ∃ r c, (dilemma true true).1 < (dilemma r c).1 ∧\n    (dilemma true true).2 < (dilemma r c).2",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Stag hunt",
+          "statement": "(r c : Bool) : pureNash assurance r c ↔ r = c",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Which meeting place?",
+          "statement": ": pureNash venues false false ∧ pureNash venues true true ∧\n    (venues false false).1 > (venues true true).1 ∧ (venues false false).2 < (venues true true).2",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Lotteries",
+      "concept": "Lotteries and expected utility",
+      "summary": "A lottery assigns nonnegative weights totaling one. We now assume payoffs measure utility for lotteries, so the average is meaningful. A ranking of sure outcomes alone cannot justify this step. We use exact fractions rather than rounded decimals.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "The other outcome",
+          "statement": "(p : ℚ) (h : prob p) : prob (1 - p) ∧ p + (1 - p) = 1",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A risky ticket",
+          "statement": ": ∃ v : ℚ, lottery (1/3) 9 0 = v ∧ 2 < v",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Why the scale matters",
+          "statement": ": lottery (1/3) 9 0 = 3 ∧ lottery (1/3) (9^2) 0 > (3:ℚ)^2",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Independent draws",
+          "statement": "(p q : ℚ) : p*q + p*(1-q) + (1-p)*q + (1-p)*(1-q) = 1",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Same marginals, different law",
+          "statement": ": (1/2 : ℚ) ≠ (1/2) * (1/2)",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Mixing",
+      "concept": "Mixed strategies",
+      "summary": "In matching pennies each player secretly shows heads or tails. The row player receives one for a match and loses one for a mismatch. The column player gets the opposite payoff. Let `p` and `q` denote independent probabilities of heads.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "No safe pure pair",
+          "statement": "(r c : Bool) : (∃ a, a = c ∧ r ≠ c) ∨ (∃ b, r ≠ b ∧ r = c)",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Make the opponent indifferent",
+          "statement": ": pennies 1 (1/2) = 0 ∧ pennies 0 (1/2) = 0",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "All mixtures, including the edges",
+          "statement": "(p x y v : ℚ) (hp : prob p) (hx : x ≤ v) (hy : y ≤ v) : lottery p x y ≤ v",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "The fair pair is Nash",
+          "statement": "(p q : ℚ) : pennies p (1/2) ≤ pennies (1/2) (1/2) ∧\n    pennies (1/2) (1/2) ≤ pennies (1/2) q",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Three hands instead of two",
+          "statement": "(a : Hand) : handScore a .rock + handScore a .paper + handScore a .scissors = 0",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Minimax",
+      "concept": "Security and minimax",
+      "summary": "A security guarantee holds against every response. The row player seeks a lower bound and the column player an upper bound. If they can secure the same number, that number is the value. We prove it directly for matching pennies.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "No pure guarantee of zero",
+          "statement": "(r : Bool) : ∃ c : Bool, (if r = c then (1:ℤ) else -1) < 0",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A guaranteed floor",
+          "statement": ": ∃ p, prob p ∧ ∀ q, prob q → 0 ≤ pennies p q",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "A finite minimax certificate",
+          "statement": ": ∃ p q, fairSaddle p q 0",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Why the value is unique",
+          "statement": "(p q r s v w : ℚ) (h : fairSaddle p q v) (k : fairSaddle r s w) : v = w",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Trees",
+      "concept": "Moving second",
+      "summary": "In a game tree each decision follows a history. With perfect information, the mover observes the history before choosing. A strategy specifies an action at each of that player’s decision points, including those never reached in play.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "See the coin first",
+          "statement": ": ∃ plan : Bool → Bool, ∀ r, r ≠ plan r",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Commitment removes the advantage",
+          "statement": ": ¬ ∃ c : Bool, ∀ r : Bool, r ≠ c",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Start at the last decision",
+          "statement": ": ∃ fight, colBest entry true fight",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Work back to the root",
+          "statement": ": rowBest entry true false",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "An empty threat",
+          "statement": ": pureNash entry false true ∧ (entry true true).2 < (entry true false).2",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Bargaining",
+      "concept": "Credibility and bargaining",
+      "summary": "A subgame-perfect equilibrium must be Nash in every subgame. Test plans after histories that equilibrium play avoids. In a bargaining game the responder’s plan for each offer determines what the proposer can secure.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Reject the threat",
+          "statement": ": ¬ entrySPE false true",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "The credible outcome",
+          "statement": "(e f : Bool) : entrySPE e f ↔ e = true ∧ f = false",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Accept either offer?",
+          "statement": ": ∀ o, (splitPie o false).2 < (splitPie o true).2",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Solve the bargaining tree",
+          "statement": ": ∃ offer plan, bargaining offer plan",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Information",
+      "concept": "Chance and hidden histories",
+      "summary": "Chance chooses a state according to known probabilities. An information set groups histories a player cannot distinguish. A plan must prescribe the same action throughout that set. A player with perfect recall remembers earlier information and personal choices.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Read a chance node",
+          "statement": ": ∃ v : ℚ, lottery (3/4) 8 (-4) = v ∧ 4 < v",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A hidden state",
+          "statement": "(plan : Bool → Bool) (same : blind plan) : ¬ ∀ state, plan state = state",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "The value of a signal",
+          "statement": "(guess : Bool) : lottery (1/2) (if guess then 1 else 0) (if guess then 0 else 1) < 1",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "When memory fails",
+          "statement": "(p : ℚ) (hp : prob p) : lottery p 0 0 = 0 ∧ lottery (1/2) (1/2) (1/2) > lottery p 0 0",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Repetition",
+      "concept": "The shadow of the future",
+      "summary": "Revisit the prisoner’s dilemma. A round pays each cooperator `3` if both cooperate, a lone defector `5`, the exploited player `0` and each mutual defector `1`. A repeated strategy specifies what to do after every observed history.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "The last round",
+          "statement": "(b : Bool) : stageScore false b < stageScore true b",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "One step earlier",
+          "statement": "(b : Bool) (future : ℕ) : stageScore false b + future < stageScore true b + future",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "How patient must firms be?",
+          "statement": "(d : ℚ) (lo : 0 ≤ d) (hi : d < 1) : grimOK d ↔ 1/2 ≤ d",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Is punishment credible?",
+          "statement": "(d : ℚ) (lo : 0 ≤ d) (hi : d < 1) : (1-d)*0 + d*1 < 1",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Bayesian",
+      "concept": "Private types and Bayesian games",
+      "summary": "A buyer privately knows whether demand is high or low, each with probability one half. The buyer chooses whether to purchase while a seller simultaneously sets a premium or standard price. An independent fair draw determines product performance. We multiply all expectations by two to keep the comparisons integral.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Condition on your own type",
+          "statement": ": interim true false < interim true true ∧ interim false true < interim false false",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Choose a contingent strategy",
+          "statement": ": ∃ plan, informedBest plan",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "The uninformed seller",
+          "statement": "(alternative : Bool) : sellerProfit alternative (fun t => t) ≤ sellerProfit true (fun t => t)",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "A Bayesian Nash equilibrium",
+          "statement": ": bayesNash (fun high => high) true",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Signaling",
+      "concept": "Signaling and beliefs",
+      "summary": "A worker privately observes productivity, then decides whether to earn a degree. An employer sees the degree choice and decides whether to hire. Both types have positive prior probability. We test a separating assessment in which each observed signal identifies one type with certainty.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Who wants the credential?",
+          "statement": ": signalPay true false false < signalPay true true true ∧\n    signalPay false true true < signalPay false false false",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Beliefs after a degree",
+          "statement": "(p : ℚ) (lo : 0 < p) (hi : p < 1) : p / (p + (1-p)*0) = 1",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Hire after which signal?",
+          "statement": ": ∃ hire, receiverIC (fun degree => degree) hire",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Put the assessment together",
+          "statement": ": ∃ send hire belief : Bool → Bool, senderIC send hire ∧ receiverIC belief hire ∧\n    ∀ t, belief (send t) = t",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Auctions",
+      "concept": "Second-price auctions",
+      "summary": "A bidder privately values one item at `v`. Winning pays value minus the highest rival bid. Losing pays zero. The bidder considered here wins ties. Bids and values are integers, and there are no budget constraints or externalities. Hold the rival bid fixed throughout.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Your bid is not the price",
+          "statement": ": bidGain 9 6 6 = bidGain 9 12 6 ∧ 0 < bidGain 9 6 6",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "When the rival bid is affordable",
+          "statement": "(v b r : ℤ) (affordable : r ≤ v) (lose : b < r) : bidGain v b r ≤ bidGain v v r",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "The cost of overbidding",
+          "statement": "(v b r : ℤ) (dear : v < r) (win : r ≤ b) : bidGain v b r < bidGain v v r",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Truthful bidding is weakly dominant",
+          "statement": "(v b r : ℤ) : bidGain v b r ≤ bidGain v v r",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Correlation",
+      "concept": "Private recommendations",
+      "summary": "A mediator flips a fair coin and privately recommends the same meeting place to both players. Meeting pays each player one and missing pays zero. A correlated equilibrium is a joint law under which no player benefits by disobeying a recommendation, given what that player learns from it.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "A joint law",
+          "statement": ": (∀ r c, 0 ≤ device r c) ∧\n    device false false + device false true + device true false + device true true = 1",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Correlation is visible",
+          "statement": ": device false false ≠ (device false false + device false true) *\n    (device false false + device true false)",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Listen to the recommendation",
+          "statement": ": obey device",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Both players must obey",
+          "statement": ": obey device ∧ obey (fun c r => device r c)",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "An unhelpful mediator",
+          "statement": ": ¬ obey (fun r c => if r = c then 0 else 1/2)",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Coalitions",
+      "concept": "Cooperation and matching",
+      "summary": "Two partners can earn `2` and `4` alone or `10` together. With transferable utility they may divide the total freely. An allocation is in the core if it distributes the entire value and no coalition can secure more on its own.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Which splits survive?",
+          "statement": "(x : ℚ) : corePair x (10-x) ↔ 2 ≤ x ∧ x ≤ 6",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Average marginal contributions",
+          "statement": ": ∃ x y : ℚ, x = (2 + (10-4))/2 ∧ y = (4 + (10-2))/2 ∧ corePair x y",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Find a blocking pair",
+          "statement": ": ∃ w f, blocking (fun i => !i) w f",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "A stable matching",
+          "statement": ": ∀ w f, ¬ blocking (fun i => i) w f",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Potential",
+      "concept": "Congestion and evolution",
+      "summary": "Two drivers each choose one of two roads. The cost is the number of drivers on the chosen road. A potential is a single number that tracks unilateral incentives. Here players minimize costs, so a strictly improving move must lower the potential.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "An exact potential",
+          "statement": "(a b alternative : Bool) : congestion alternative b + cost a b = congestion a b + cost alternative b",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Improvement forces descent",
+          "statement": "(old new phi psi : ℕ) (better : new < old) (tracks : psi + old = phi + new) : psi < phi",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Why the process stops",
+          "statement": "(a b : Bool) (apart : a ≠ b) : (∀ s, cost a b ≤ cost s b) ∧ (∀ t, cost b a ≤ cost t a)",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "A neutral mutant",
+          "statement": "(u : ℚ) : (∀ a, neutralGame u a false ≤ neutralGame u false false) ∧\n    ¬ resistsPure (neutralGame u) false",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "Existence",
+      "concept": "From a fixed point to Nash",
+      "summary": "For a finite game with nonempty action sets, each mixed strategy lies in a probability simplex. With two actions the simplex is an interval. Nash’s adjustment adds profitable gains and normalizes. Brouwer’s theorem supplies a fixed point for a continuous self-map of the product of simplices. Here we prove the incentive argument for two actions, conditional on a fixed point. We do not prove Brouwer’s theorem.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "The weighted gains cancel",
+          "statement": "(p x y : ℝ) : p * (x - blend p x y) + (1-p) * (y - blend p x y) = 0",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A safe denominator",
+          "statement": "(p x y : ℝ) : 0 < 1 + gain p x y + gain (1-p) y x",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "The update stays in the interval",
+          "statement": "(p a b : ℝ) (lo : 0 ≤ p) (hi : p ≤ 1) (ha : 0 ≤ a) (hb : 0 ≤ b) :\n    0 ≤ (p+a)/(1+a+b) ∧ (p+a)/(1+a+b) ≤ 1",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "A mixed deviation cannot help",
+          "statement": "(a x y v : ℝ) (ha : 0 ≤ a ∧ a ≤ 1) (hx : x ≤ v) (hy : y ≤ v) : blend a x y ≤ v",
+          "status": "authored"
+        },
+        {
+          "level": 5,
+          "title": "Two players at a fixed point",
+          "statement": "(p q x y z w : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1)\n    (row : adjust p x y = p) (col : adjust q z w = q) :\n    (∀ a, 0 ≤ a ∧ a ≤ 1 → blend a x y ≤ blend p x y) ∧\n    (∀ b, 0 ≤ b ∧ b ≤ 1 → blend b z w ≤ blend q z w)",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "FiniteGames",
+      "concept": "Bonus · Who can force a win?",
+      "summary": "Two players take turns choosing a bit. The second sees the first move. The table `win a b` is true exactly when the first player wins. Determinacy asks whether someone has a strategy that wins against every reply. Nash equilibrium instead asks whether anyone can gain by deviating from a specified profile.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "Incompatible winning plans",
+          "statement": "(win : Bool → Bool → Bool) (first : firstCan win) : ¬ secondCan win",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "Find a losing reply",
+          "statement": "(row : Bool → Bool) (h : ¬ ∀ b, row b = true) : ∃ b, row b = false",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "Assemble a counterstrategy",
+          "statement": "(win : Bool → Bool → Bool) (h : ∀ a, ∃ b, win a b = false) : secondCan win",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Every two-move table is determined",
+          "statement": "(win : Bool → Bool → Bool) : firstCan win ∨ secondCan win",
+          "status": "authored"
+        }
+      ]
+    },
+    {
+      "id": "InfiniteGames",
+      "concept": "Bonus · Infinite play",
+      "summary": "Players now alternate natural numbers forever. Player I moves at even positions starting at zero, player II at odd positions. A payoff set contains the runs won by I. A strategy can depend only on the finite history before its move. A winning strategy must work along every run that follows it.",
+      "goals": [
+        {
+          "level": 1,
+          "title": "A first-move win",
+          "statement": ": ∃ plan, ∀ x, follows false plan x → x 0 = 7",
+          "status": "authored"
+        },
+        {
+          "level": 2,
+          "title": "A counterstrategy for II",
+          "statement": ": ∃ plan, ∀ x, follows true plan x → x 1 ≠ 0",
+          "status": "authored"
+        },
+        {
+          "level": 3,
+          "title": "One digit decides",
+          "statement": ": openPayoff (fun x => x 0 = 7)",
+          "status": "authored"
+        },
+        {
+          "level": 4,
+          "title": "Eventual success",
+          "statement": ": openPayoff (fun x => ∃ n, x n = 7)",
+          "status": "authored"
+        }
+      ]
+    }
+  ],
+  "levelCount": 83
+}

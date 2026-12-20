@@ -18,12 +18,14 @@ doc-gen4 checkout docgen/build-docs.sh built (with its packages in .lake/package
 and checked against GMP's published SHA-256, the integrity hashes of package-lock.json and the
 hash in nix/sources.json.
 """
-import argparse, base64, hashlib, json, subprocess, sys, tempfile, urllib.request
+import argparse, base64, hashlib, json, shutil, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "credits"))
 from licenses import license_files, npm_packages  # noqa: E402
+sys.path.insert(0, str(HERE.parent / 'content'))
+from local_source import source_directory, source_pin  # noqa: E402
 
 GMP = ("6.3.0", "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898")
 
@@ -40,6 +42,19 @@ def check_integrity(data, integrity):
     algo, _, digest = integrity.split()[0].partition("-")
     if base64.b64encode(hashlib.new(algo, data).digest()).decode() != digest:
         sys.exit(f"integrity mismatch: {integrity}")
+
+
+def copy_local_course(app, stage, game):
+    original = source_directory(app, game['local_source'])
+    pin = source_pin(original)
+    if pin['rev'] != game['commit']:
+        raise ValueError(f"Local course source does not match its release pin: {game['repo']}")
+    destination = stage / 'games' / f"{game['owner']}__{game['repo']}"
+    for relative in pin['source_files']:
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(original / relative, target)
+    return original, destination
 
 
 def main():
@@ -109,14 +124,21 @@ def main():
         rows.append(("GMP (statically linked into the engine)", f"engine/gmp-{ver}.tar.xz", url, f"sha256 {sha}",
                      "COPYING, COPYING.LESSERv3, COPYINGv2, COPYINGv3 (in the tarball)"))
 
-        games = json.loads((HERE.parent / "content" / "games.json").read_text())["games"]
+        games = json.loads((app / "content" / "games.json").read_text())["games"]
         seen = set()
         for g in games:
             src = Path(a.games_src) / f"{g['repo']}-{g['commit'][:12]}"
             patched = f" (patched at build time by app/content/patches/{g['repo']})" if g.get("patches") else ""
-            add_git(src, g["commit"], f"games/{g['owner']}__{g['repo']}", f"game {g['owner']}/{g['repo']}{patched}")
+            if g.get('local_source'):
+                original, archived = copy_local_course(app, stage, g)
+                rows.append((f"game {g['owner']}/{g['repo']}", archived.relative_to(stage).as_posix(),
+                             g['url'], 'sha256:' + g['commit'],
+                             ', '.join(f.name for f in license_files(original))))
+            else:
+                add_git(src, g["commit"], f"games/{g['owner']}__{g['repo']}", f"game {g['owner']}/{g['repo']}{patched}")
             src = src / g.get("source_dir", ".")
-            for p in json.loads((src / "lake-manifest.json").read_text())["packages"]:
+            manifest_root = original / g.get('source_dir', '.') if g.get('local_source') else src
+            for p in json.loads((manifest_root / "lake-manifest.json").read_text())["packages"]:
                 key = (p["name"], p["rev"])
                 if key in seen:
                     continue

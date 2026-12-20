@@ -50,7 +50,9 @@ try {
   assert.ok(await evaluate('crossOriginIsolated'))
   assert.ok(await evaluate('[...document.images].some(image => image.complete && image.naturalWidth > 0)'))
   const gameHref = await evaluate('[...document.querySelectorAll("a")].find(a => a.textContent === "Natural Number Game").href')
-  assert.ok(gameHref.startsWith(new URL(url).origin + new URL(url).pathname + '#/g/'), gameHref)
+  assert.equal(new URL(gameHref).origin, new URL(url).origin)
+  assert.equal(new URL(gameHref).pathname, new URL(url).pathname)
+  assert.ok(new URL(gameHref).hash.startsWith('#/g/'), gameHref)
   await evaluate(`[...document.links].find(a => a.href === ${JSON.stringify(gameHref)}).click()`)
   for (let i = 0; i < 60; i++) {
     if (await evaluate('document.body.innerText.includes("Tutorial")')) break

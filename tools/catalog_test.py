@@ -2,8 +2,11 @@
 import json
 from pathlib import Path
 import unittest
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'content'))
+from local_source import source_directory, source_pin  # noqa: E402
 
 
 class CatalogTest(unittest.TestCase):
@@ -31,6 +34,11 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(pin.get('validation_targets', []), game.get('validation_targets', []))
                 self.assertEqual(pin.get('patches', []), game.get('patches', []))
                 self.assertEqual(pin.get('package_patches', {}), game.get('package_patches', {}))
+                self.assertEqual(pin.get('local_source'), game.get('local_source'))
+                if game.get('local_source'):
+                    local = source_pin(source_directory(ROOT, game['local_source']))
+                    self.assertEqual(pin['rev'], local['rev'])
+                    self.assertEqual(pin['source_files'], local['source_files'])
                 source = Path(game.get('source_dir', '.'))
                 self.assertFalse(source.is_absolute())
                 self.assertNotIn('..', source.parts)

@@ -39,3 +39,19 @@ Use case: stylized-concept. Asset type: cover illustration for the Abstract Alge
 ```text
 Use case: stylized-concept. Asset type: cover illustration for the Quantum Computing Game in a mathematics learning app. Generate original polished wide landscape cover art, approximately 2.5:1, readable as a 500 by 200 pixel banner. Evocative quantum-optics scene: two graceful luminous wave paths split around a small faceted glass beam splitter and recombine into beautiful interference bands, with a subtle pair of glowing geometric nodes suggesting linked qubits. Elegant layered forms and tactile paper-sculpture depth, like a contemporary science puzzle-book illustration. Crisp flowing geometry and soft luminous edges on a deep blue backdrop. Keep important forms within the central horizontal band for cropping. This is conceptual cover art, not a literal apparatus diagram. No letters, numbers, words, equations, arrows, logos, borders or watermark. Opaque background.
 ```
+
+### Game Theory
+
+Saved as `game-theory.png`, generated with the built-in image_gen tool on 2026-12-20; source PNG unchanged.
+
+```text
+Use case: stylized-concept. Asset type: original cover illustration for a university Game Theory course in Lean Offline. Create polished wide landscape cover art approximately 2.5:1, readable as a 500 by 200 pixel banner, matching a contemporary academic puzzle-book collection. Two contrasting teal and warm coral geometric player tokens stand at branching paths between small shared platforms, with an elegant central balanced arrangement suggesting competing choices and mutually dependent outcomes. A few translucent tiles form an unlabeled payoff-grid-like arrangement, with tactile paper-sculpture and ceramic depth. Warm cream and deep indigo setting with soft golden light. Important forms lie in the central horizontal band. This is conceptual art, not a mathematically labeled diagram. No chess pieces, casino or gambling imagery, money, letters, numerals, equations, logos, borders or watermark. Opaque background.
+```
+
+### Bitcoin Consensus
+
+Saved as `bitcoin.png`, generated with the built-in image_gen tool on 2026-12-20; source PNG unchanged.
+
+```text
+Use case: stylized-concept. Asset type: original cover illustration for a Bitcoin Consensus learning game in Lean Offline. Create polished wide landscape cover art approximately 2.5:1, readable as a 500 by 200 pixel banner, matching a contemporary academic puzzle-book collection. A beautifully crafted sequence of translucent amber and warm orange rectangular blocks linked by fine luminous connections, with small orderly input and output tiles flowing through a sculptural stack-shaped gateway toward the linked blocks. A subtle fork in the sequence resolves into one softly illuminated path. Convey transaction structure, script evaluation and agreement on an ordered history. Elegant tactile paper-sculpture, glass and ceramic depth on deep teal and warm cream, softly lit. Keep important forms in the central horizontal band. Conceptual art, not a labeled protocol diagram. No physical coin, speculative price chart, investment imagery, Bitcoin logo, letters, numerals, equations, borders or watermark. Opaque background.
+```
