@@ -10,6 +10,11 @@ spec.loader.exec_module(survey)
 
 
 class SearchTest(unittest.TestCase):
+    def test_original_courses_and_forks_are_queried_separately(self):
+        for query in survey.COURSE_CODE_QUERIES:
+            self.assertIn(query, survey.CODE_QUERIES)
+            self.assertIn(query + ' fork:true', survey.CODE_QUERIES)
+
     def run_search(self, pages, kind='repositories', limit=10):
         calls, saved = [], []
 

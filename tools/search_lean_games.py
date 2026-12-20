@@ -31,15 +31,21 @@ REPOSITORY_QUERIES = [
 # qualifier, not a supported legacy code qualifier; it silently returned zero
 # even for MakeGame. Export filtering below still excludes private matches.
 CODE_SEARCH_CONTROL = 'MakeGame filename:Game.lean repo:leanprover-community/NNG4'
-CODE_QUERIES = [
-    'GameServer filename:lakefile.lean fork:true',
-    'GameServer filename:lakefile.toml fork:true',
-    'MakeGame filename:Game.lean fork:true',
-    'World Nash language:Lean fork:true',
-    'World DNA language:Lean fork:true',
-    'World bioinformatics language:Lean fork:true',
-    'World cryptography language:Lean fork:true',
+# Search without a fork qualifier as well. In the second real export every
+# global fork:true match was a fork; that run did not cover original courses.
+# Keep separate fork queries for course entry/configuration files, where forks
+# can contain useful translations or extra lessons.
+COURSE_CODE_QUERIES = [
+    'GameServer filename:lakefile.lean',
+    'GameServer filename:lakefile.toml',
+    'MakeGame filename:Game.lean',
 ]
+CODE_QUERIES = COURSE_CODE_QUERIES + [
+    'World Nash language:Lean',
+    'World DNA language:Lean',
+    'World bioinformatics language:Lean',
+    'World cryptography language:Lean',
+] + [query + ' fork:true' for query in COURSE_CODE_QUERIES]
 REPOSITORY_FIELDS = (
     'full_name', 'html_url', 'description', 'default_branch', 'fork', 'archived',
     'pushed_at', 'stargazers_count', 'language',

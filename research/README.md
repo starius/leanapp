@@ -1,0 +1,39 @@
+# Lean game discovery
+
+The current ranked inventory is **lean-game-integration-2026-12-20-v2.md** (also
+CSV and detailed JSON). It contains 137 entries: 67 course candidates, five
+special formats, eight small prototypes, and 57 variants/translation reuse
+opportunities. These are estimated integration efforts, not build certifications.
+
+- `github-searches/lean-game-search.json`: original public repository search,
+  preserved byte-for-byte. Its old code queries were unverified and returned zero.
+- `github-searches/lean-game-search2.json`: verified code-search export, preserved
+  byte-for-byte. Seven queries succeeded; the broad cryptography query failed
+  after four pages and retains partial results. Every global match in this export
+  is marked as a fork; this does not establish original-course coverage.
+- `lean-game-projects-2026-12-20.json`: all **818 unique repository matches**, with
+  query/file evidence, classifications and links to the integration assessment.
+  A separate canonical-parent follow-up records `kbuzzard/FilterGame`.
+- `lean-game-integration-2026-12-20-v2.json`: full version/language/license/source
+  notes, 46 additional source inspections, reviewed commits and archive hashes.
+  The original FilterGame has 22 reachable levels; IainMcWhinnie's fork adds four
+  FunctionWorld lessons. German catalogs require a coverage review.
+- `lean-game-integration-2026-12-20.{csv,json}` and
+  `lean-games-2026-12-20.json`: earlier dated assessments, retained as snapshots.
+
+`tools/merge_game_searches.py` can reproduce the raw merged metadata from the two
+exports; the saved classifications and canonical-parent follow-up are later
+review annotations. `tools/search_lean_games.py` now queries original courses and
+forks separately, since the real second export exposed a fork-coverage gap.
+An authenticated rerun is optional; no credentials are stored in these files.
+
+Source inspection does not certify compilation, complete reference proofs,
+localization coverage, redistribution rights for every asset, or Android/browser
+compatibility. Translation catalogs may be partial or stale. The cryptography
+assessment covers metadata and correctness/security-proof teaching material only.
+No ready bioinformatics or dedicated Nash-equilibrium GameServer course was
+identified in these exports; keyword matches alone do not establish a course.
+
+The three selected integrations are pinned once in `content/games.json`, with
+build inputs generated in `nix/sources.json`; APK and web consume the same finalized
+content. Their eventual validation evidence is recorded in `IMPLEMENTATION.md`.
