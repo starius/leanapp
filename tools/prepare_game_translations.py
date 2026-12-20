@@ -4,7 +4,8 @@
   prepare_game_translations.py --content CONTENT --drafts DRAFTS --game OWNER/REPO ...
                               [--output content/i18n] [--report REPORT.json]
 
-Requires complete drafts/sentence caches for the built translation templates.
+Requires drafts/sentence caches for the built translation templates. Detected
+corruption falls back to English; reports distinguish translated and fallback entries.
 Applies reviewed titles and terminology, preserves code/math/interpolations,
 and writes a report of missing/invalid texts and nonzero-language checks.
 Language fluency and mathematical meaning still need review; these are machine
@@ -22,15 +23,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'content'))
 import i18n_po
 from i18n_tool import check_entry
-from translate_catalog import IMMUTABLE, RAW_NOTATION, parts, protected, restored
+from translate_catalog import IMMUTABLE, RAW_NOTATION, BARE_IDENTIFIERS, parts, protected, restored
 
 LANGUAGES = ['de', 'es', 'fr', 'it', 'ko', 'pt-BR', 'ru', 'uk', 'zh']
 REVIEWERS = dict(zip(LANGUAGES, [
-    'Codex (Struktur und Fachbegriffe)', 'Codex (estructura y terminología)',
-    'Codex (structure et terminologie)', 'Codex (struttura e terminologia)',
-    'Codex (구조 및 용어)', 'Codex (estrutura e terminologia)',
-    'Codex (структура и терминология)', 'Codex (структура й термінологія)',
-    'Codex（结构与术语）']))
+    'Codex und Astra 6.3 (teilweise technische Prüfung)', 'Codex y Astra 6.3 (revisión técnica parcial)',
+    'Codex et Astra 6.3 (révision technique partielle)', 'Codex e Astra 6.3 (revisione tecnica parziale)',
+    'Codex 및 Astra 6.3 (부분 기술 검토)', 'Codex e Astra 6.3 (revisão técnica parcial)',
+    'Codex и Astra 6.3 (выборочная техническая проверка)', 'Codex і Astra 6.3 (вибіркова технічна перевірка)',
+    'Codex 与 Astra 6.3（部分技术审查）']))
 NONZERO = dict(zip(LANGUAGES, [
     r'nicht.?null|nicht.?nullem|ungleich\s+null|von\s+null\s+verschieden|nicht\w*\s+verschwind',
     r'no\s+nul|distint\w*\s+de\s+cero|diferent\w*\s+de\s+cero',
@@ -43,8 +44,95 @@ NONZERO = dict(zip(LANGUAGES, [
     r'非零|不[为為等于於]+[零0]|不[是为為][零0]',
 ]))
 
+def translation_quality_issues(source, text):
+    """Conservative checks for damaged glyphs and bare teaching-code identifiers."""
+    issues = []
+    if any(mark in text and mark not in source for mark in ('⁇', '\ufffd')):
+        issues.append('unrecognized replacement glyph')
+    for identifier, count in Counter(BARE_IDENTIFIERS.findall(source)).items():
+        pattern = r'(?<![A-Za-z0-9_])' + re.escape(identifier) + r'(?![A-Za-z0-9_])'
+        if len(re.findall(pattern, text)) != count:
+            issues.append('bare Lean identifier differs: ' + identifier)
+    for symbol in ('⊗', '†'):
+        if source.count(symbol) != text.count(symbol):
+            issues.append('mathematical symbol differs: ' + symbol)
+    return issues
+
+
+def mathematical_products(source, text, lang):
+    """Product terminology for these mathematics courses, including noun agreement."""
+    if lang not in ('ru', 'uk') or not re.search(r'\bproducts?\b', source, re.I):
+        return text
+
+    def substitute(mapping):
+        nonlocal text
+        for old in sorted(mapping, key=len, reverse=True):
+            text = re.sub(r'\b' + re.escape(old) + r'\b',
+                          lambda m: mapping[old].capitalize() if m[0][0].isupper() else mapping[old],
+                          text, flags=re.I)
+
+    if lang == 'ru':
+        substitute({
+            'состояние продукта': 'состояние-произведение',
+            'состояния продукта': 'состояния-произведения',
+            'состояний продукта': 'состояний-произведений',
+            'состоянии продукта': 'состоянии-произведении',
+            'состоянием продукта': 'состоянием-произведением',
+            'продуктовое состояние': 'состояние-произведение',
+            'продуктовые состояния': 'состояния-произведения',
+            'кросс-продукты': 'перекрёстные произведения',
+            'внутренний продукт': 'скалярное произведение',
+            'внутреннего продукта': 'скалярного произведения',
+            'внутренним продуктом': 'скалярным произведением',
+            'внутреннем продукте': 'скалярном произведении',
+            'внутренние продукты': 'скалярные произведения',
+        })
+        agreement = {
+            'тензорный': 'тензорное', 'матричный': 'матричное',
+            'скалярный': 'скалярное', 'заказанный': 'упорядоченное',
+            'упорядоченный': 'упорядоченное', 'смешанный': 'смешанное',
+            'нулевой': 'нулевое', 'данный': 'данное', 'такой': 'такое',
+            'этот': 'это', 'любой': 'любое', 'один': 'одно', 'каждый': 'каждое',
+            'пустой': 'пустое', 'внешний': 'внешнее', 'новый': 'новое',
+            'первый': 'первое', 'второй': 'второе', 'последний': 'последнее',
+        }
+        adjectives = '|'.join(agreement)
+        text = re.sub(r'\b(' + adjectives + r')(?=\s+(?:(?:' + adjectives + r')\s+)*продукт\b)',
+                      lambda m: agreement[m[0].lower()].capitalize() if m[0][0].isupper()
+                      else agreement[m[0].lower()], text, flags=re.I)
+        substitute({'продукт': 'произведение', 'продукта': 'произведения',
+                    'продукту': 'произведению', 'продуктом': 'произведением',
+                    'продукте': 'произведении', 'продукты': 'произведения',
+                    'продуктов': 'произведений', 'продуктам': 'произведениям',
+                    'продуктами': 'произведениями', 'продуктах': 'произведениях',
+                    'заказанных произведений': 'упорядоченных произведений',
+                    'заказанного произведения': 'упорядоченного произведения'})
+        text = re.sub(r'(произведение(?: §\d+)?) равен\b', r'\1 равно', text, flags=re.I)
+        text = re.sub(r'(произведение), который\b', r'\1, которое', text, flags=re.I)
+    else:
+        substitute({
+            'стан продукту': 'добутковий стан', 'стану продукту': 'добуткового стану',
+            'стані продукту': 'добутковому стані', 'станів продукту': 'добуткових станів',
+            'продуктова держава': 'добутковий стан',
+            'продуктовому статусі': 'добутковому стані',
+            'внутрішній продукт': 'скалярний добуток',
+            'внутрішнього продукту': 'скалярного добутку',
+            'внутрішнім продуктом': 'скалярним добутком',
+            'внутрішні продукти': 'скалярні добутки',
+            'продуктовий': 'добутковий', 'продуктового': 'добуткового',
+            'продуктовому': 'добутковому', 'продуктових': 'добуткових',
+            'продуктова': 'добуткова', 'продуктний': 'добутковий',
+            'продуктні': 'добуткові', 'продукт': 'добуток', 'продукту': 'добутку',
+            'продукта': 'добутку', 'продукті': 'добутку', 'продуктом': 'добутком',
+            'продукти': 'добутки', 'продуктів': 'добутків', 'продуктам': 'добуткам',
+            'продуктами': 'добутками', 'продуктах': 'добутках',
+            'перекресні добутки': 'перехресні добутки',
+        })
+    return text
+
 
 def polish(source, text, lang, drafts, titles):
+    text = mathematical_products(source, text, lang)
     for english in sorted(titles, key=len, reverse=True):
         correct = titles[english][lang]
         if source == english:
@@ -180,7 +268,8 @@ def neutral_progress(template, translations):
     overrides = {}
     for entry in template:
         source = entry.msgid
-        texts = {'en': source, **{lang: entries[source] for lang, entries in translations.items()}}
+        texts = {'en': source, **{lang: entries[source] for lang, entries in translations.items()
+                                 if entries.get(source)}}
         if '## Progress saving' in source:
             sections = re.split(r'(?m)(?=^## )', source)
             index = next(i for i, s in enumerate(sections) if s.startswith('## Progress saving'))
@@ -228,7 +317,7 @@ def main():
             sentence_file = args.drafts / f'sentences-{lang}.json'
             drafts = json.loads(draft_file.read_text()) if draft_file.exists() else {}
             sentences = json.loads(sentence_file.read_text()) if sentence_file.exists() else {}
-            entries, failures, reviews, warnings = [], [], [], []
+            entries, failures, reviews, warnings, fallbacks = [], [], [], [], []
             for entry in template:
                 translated = drafts.get(entry.msgid)
                 if translated is None:
@@ -240,6 +329,13 @@ def main():
                 translated = reviewed_sentences(entry.msgid, translated, lang, sentences,
                                                 terminology.get('sentences', {}))
                 translated = polish(entry.msgid, translated, lang, drafts, titles)
+                translated = terminology.get('entries', {}).get(entry.msgid, {}).get(lang, translated)
+                quality = translation_quality_issues(entry.msgid, translated)
+                if quality:
+                    fallbacks.append({'source': entry.msgid, 'issues': quality})
+                    entries.append(replace(entry, msgstr='', flags=[f for f in entry.flags
+                                                                  if f not in ('lean-empty', 'fuzzy')]))
+                    continue
                 errors, notes = check_entry(entry, translated)
                 notation = Counter(re.findall(RAW_NOTATION, entry.msgid))
                 def occurrences(token):
@@ -254,8 +350,9 @@ def main():
                 if re.search(r'\bnon[- ]?zero\b', entry.msgid, re.I) and not re.search(NONZERO[lang], translated, re.I):
                     reviews.append({'source': entry.msgid, 'translation': translated, 'issue': 'Review nonzero meaning'})
                 entries.append(replace(entry, msgstr=translated, flags=[f for f in entry.flags if f != 'fuzzy']))
-            row = {'game': gid, 'language': lang, 'translated': len(entries), 'total': len(template),
-                   'errors': failures, 'review': reviews, 'warnings': warnings}
+            row = {'game': gid, 'language': lang, 'translated': sum(bool(e.msgstr) for e in entries),
+                   'total': len(template), 'errors': failures, 'review': reviews, 'warnings': warnings,
+                   'english_fallbacks': fallbacks}
             reports.append(row)
             if failures:
                 print(f'{gid} {lang}: {len(failures)} errors; not written', flush=True)
@@ -265,15 +362,16 @@ def main():
             header = '\n'.join([
                 f'Project-Id-Version: {gid}', f'Language: {lang}',
                 'Content-Type: text/plain; charset=UTF-8', f'X-Game-Revision: {game["commit"]}',
-                'Last-Translator: NLLB-200; technical checks and terminology by Codex',
+                'Last-Translator: NLLB-200; selected corrections by Codex and Astra 6.3',
                 'X-Machine-Translation: JustFrederik/nllb-200-distilled-600M-ct2-int8@302d78f00e6fdb50a1064059df7c392b735e9d05',
-                'X-Review-Scope: Code/math/markup preservation and terminology; native-speaker review pending',
+                'X-Review-Scope: Partial technical review; English fallback for detected corruption; native-speaker review pending',
             ])
             (directory / 'Game.po').write_text(i18n_po.format_po(header, entries))
             completed_translations[lang] = {e.msgid: e.msgstr for e in entries}
             game['credits']['translations'][lang] = {
                 'app': {'translator': 'NLLB-200', 'reviewer': REVIEWERS[lang]}}
-            print(f'{directory / "Game.po"}: {len(entries)}/{len(template)} texts, {len(reviews)} meaning checks', flush=True)
+            print(f'{directory / "Game.po"}: {row["translated"]}/{len(template)} texts, '
+                  f'{len(fallbacks)} English fallbacks, {len(reviews)} meaning checks', flush=True)
         if len(completed_translations) == len(LANGUAGES):
             overrides = neutral_progress(template, completed_translations)
             if overrides:

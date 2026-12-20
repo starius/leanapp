@@ -44,7 +44,7 @@ def main():
                 continue
             with tarfile.open(fileobj=io.BytesIO(apk.read('assets/content/' + bundle['file'])), mode='r:xz') as archive:
                 for member in archive:
-                    if not member.isfile() or Path(member.name).suffix not in ('.json', '.lean'):
+                    if not member.isfile() or Path(member.name).suffix.lower() not in ('.json', '.lean', '.png', '.jpg', '.webp', '.svg'):
                         continue
                     relative = Path(member.name)
                     assert not relative.is_absolute() and '..' not in relative.parts, 'Unsafe bundle member'
@@ -54,7 +54,7 @@ def main():
             found.add(unit.removeprefix('games/'))
         assert found == wanted, f'Missing game bundles: {wanted - found}'
     print(f'{len(web["games"])} catalog entries match in order, groups, pins, options, libraries and credits; '
-          f'{compared} JSON/source files match across {len(found)} games.')
+          f'{compared} JSON/source/image files match across {len(found)} games.')
 
 
 if __name__ == '__main__':

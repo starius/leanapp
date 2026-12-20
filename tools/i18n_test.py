@@ -154,13 +154,35 @@ class Finalize(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def run_finalize(self):
+    def run_finalize(self, *extra):
         r = subprocess.run([sys.executable, str(ROOT / "content" / "finalize_content.py"), str(self.content),
-                            "--i18n", str(self.i18n), "--games", str(self.games)], capture_output=True, text=True)
+                            "--i18n", str(self.i18n), "--games", str(self.games), *extra], capture_output=True, text=True)
         return r.returncode, r.stdout + r.stderr
 
     def texts(self, lang):
         return json.loads((self.game / ".i18n" / lang / "Game.json").read_text())
+
+    def test_shared_cover_is_copied_without_changing_lean_content(self):
+        covers = Path(self.tmp.name) / 'covers'
+        covers.mkdir()
+        image = b'\x89PNG\r\n\x1a\nexample'
+        (covers / 'cover.png').write_bytes(image)
+        self.cfg['games'][0]['cover_image'] = 'cover.png'
+        self.games.write_text(json.dumps(self.cfg))
+        before = (self.game / '.lake/gamedata/level.olean').read_bytes()
+        rc, output = self.run_finalize('--covers', str(covers))
+        self.assertEqual(rc, 0, output)
+        data = json.loads((self.game / '.lake/gamedata/game.json').read_text())
+        self.assertEqual(data['tile']['image'], 'images/lean-offline-cover.png')
+        self.assertEqual((self.game / '.lake/gamedata/images/lean-offline-cover.png').read_bytes(), image)
+        self.assertEqual((self.game / '.lake/gamedata/level.olean').read_bytes(), before)
+
+    def test_cover_cannot_escape_asset_directory(self):
+        self.cfg['games'][0]['cover_image'] = '../private.png'
+        self.games.write_text(json.dumps(self.cfg))
+        rc, output = self.run_finalize()
+        self.assertNotEqual(rc, 0)
+        self.assertIn('within --covers', output)
 
     def test_catalog_and_overrides(self):
         olean = (self.game / ".lake" / "gamedata" / "level.olean").read_bytes()

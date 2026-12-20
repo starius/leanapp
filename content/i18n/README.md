@@ -36,3 +36,12 @@ built templates, with display titles from `tools/translation_terms.json`. These
 are development tools. Model weights and translation libraries are not included
 in the APK or browser bundle, and normal Nix builds only consume the committed
 static catalogs. No translation service is contacted at runtime.
+
+In 0.7.1 an independent Astra 6.3 Ultra review found semantic errors missed by
+structural checks. Selected titles, definitions and instructions are corrected in
+`tools/translation_terms.json`; mathematical products use Russian «произведение»
+and Ukrainian «добуток». The three courses' translations remain drafts.
+Entries with introduced replacement glyphs or missing protected Lean identifiers
+use the client's English fallback (an empty PO value is omitted from Game.json).
+Coverage reports count those fallbacks separately. All other prose still needs
+subject-aware native-speaker review; passing a structure check does not certify it.

@@ -10,6 +10,8 @@ The selected Abstract Algebra Game, Quantum Computing Game and QIGame are integr
 
 Game-theory material includes nine finite-strategy lessons in Lean Odyssey and preferences/choice/utility in MicroeconomicsGame. No dedicated Nash-equilibrium or ready bioinformatics GameServer course was identified in these incomplete exports. The two cryptography entries below are metadata/correctness-security-proof candidates, not attack-content assessments.
 
+See also the [independent Astra 6.3 Ultra review](new-games-astra-review-2026-12-20.md) for educational-value priorities, duplicate-content checks and translation findings. Its candidate order considers subject coverage as well as porting cost.
+
 ## Current engine, English, conventional game interface
 
 | Rank | Project | Levels | Lean | Languages | Required work |

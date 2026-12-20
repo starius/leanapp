@@ -43,3 +43,10 @@ artifact hashes and limits; `IMPLEMENTATION.md` explains the integration. Androi
 device testing and native-speaker translation review remain pending. The two
 `abstract-algebra-browser-memory*-2026-12-20.json` files preserve fresh-process
 cold/cached memory and first-proof timings.
+
+The independent **Astra 6.3 Ultra review** is in
+`new-games-astra-review-2026-12-20.md`. It compares the two quantum curricula,
+reviews the three courses and baseline translation failures, and ranks future
+additions by educational value as well as engineering cost. The 0.7.1 update
+corrects selected strings and mathematical-product terminology and uses English
+fallback for detected damaged entries. This does not certify the remaining prose.

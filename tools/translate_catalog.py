@@ -25,10 +25,14 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'content'))
 import i18n_po
 
-RAW_NOTATION = r'\|[^\s|⟩]{1,32}⟩|⟨[^\s|⟨]{1,32}\||\b(?:ket[01]|bra[01]|JointProb|afterRecord|totalWeight|[A-Z][₀-₉]+|[A-Za-z]+=[01]|[a-z0-9]+/[a-z0-9]+)\b|[ℂℝℚℤℕ]'
+RAW_NOTATION = r'\|[^|⟩\n]{1,32}⟩|⟨[^|⟨\n]{1,32}\||\b(?:ket[01]|bra[01]|JointProb|afterRecord|totalWeight|[A-Z][₀-₉]+|[A-Za-z]+=[01]|[a-z0-9]+/[a-z0-9]+)\b|[ℂℝℚℤℕ⊗†]'
+BARE_IDENTIFIERS = re.compile(
+    r'(?<![A-Za-z0-9_])(?:[a-z][A-Za-z0-9]*_[A-Za-z0-9_]+|[a-z]+[A-Z][A-Za-z0-9]*'
+    r'|bell|decode|ket0|ket1|bra0|bra1|rcases|simp|rfl|norm_num|H|X|Y|Z)(?![A-Za-z0-9_])')
 IMMUTABLE = re.compile(
     r'§\d+|«\{[^}]*\}»|(?<![\\{])\{[A-Za-z_][A-Za-z0-9_\']*\}'
-    r'|\[[^\]\n]*\]\([^\s)]+\)|https?://[^\s)]+|</?[A-Za-z][^>]*>|' + RAW_NOTATION)
+    r'|\[[^\]\n]*\]\([^\s)]+\)|https?://[^\s)]+|</?[A-Za-z][^>]*>|' + RAW_NOTATION
+    + '|' + BARE_IDENTIFIERS.pattern)
 SENTENCE = re.compile(r'(?<=[.!?])\s+(?=[A-Z«§])')
 PREFIX = re.compile(r'^(\s*(?:#{1,6}\s+|(?:[*+-]|\d+\.)\s+|>\s+))')
 

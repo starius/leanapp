@@ -105,6 +105,8 @@ takes an hour.
   `nix/update-sources.py` regenerates it from `content/games.json` and the games' and
   doc-gen4's `lake-manifest.json`.
 - `content/games.json` is shared by APK and web, including groups, credits and translations.
+  `cover_image` selects app-owned artwork from `content/covers`; the finalize step copies
+  it and updates tile metadata before either platform packs its content.
   `source_dir` selects a nested Lake workspace (default `.`); root notices remain included.
   `validation_targets` builds extra correctness models, such as QIGame's `Model`, before
   packing. Only the `Game` import closure is distributed, so a validation-only model does

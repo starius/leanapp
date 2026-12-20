@@ -28,13 +28,16 @@ app show that part of the cover: e.g. only the picture of a cover whose other pa
 game's title, which the tile already shows above it. The root element's viewBox, width and
 height are replaced; nothing else of the image changes.
 
-Only `.i18n/LANG/Game.json`, the languages in `.lake/gamedata/game.json` and cropped covers
-change; every other file of the content is checked to stay byte-identical.
+Optional `cover_image` filenames in GAMES_JSON select app-owned art from `--covers`
+(default: content/covers). Images and tile references are shared by APK and web.
+Only translations, game metadata and configured covers change; every other file
+is checked to stay byte-identical.
 """
 import argparse
 import hashlib
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -57,6 +60,7 @@ def main():
     ap.add_argument("content")
     ap.add_argument("--i18n", default=str(HERE / "i18n"))
     ap.add_argument("--games", default=str(HERE / "games.json"))
+    ap.add_argument("--covers", default=str(HERE / "covers"))
     a = ap.parse_args()
     content, i18n = Path(a.content), Path(a.i18n)
     tree = content / "tree"
@@ -150,6 +154,33 @@ def main():
             gd.setdefault("tile", {})["languages"] = langs
             gd_file.write_text(json.dumps(gd, ensure_ascii=False))
             allowed.add(str(gd_file.relative_to(tree)))
+
+    # App-owned cover art is applied once, before both platform packagers run.
+    for g in games:
+        filename = g.get("cover_image")
+        if not filename:
+            continue
+        gid = f"{g['owner']}/{g['repo']}".lower()
+        gd_dir = tree / "games" / gid / ".lake" / "gamedata"
+        if not gd_dir.is_dir():
+            continue
+        asset = Path(filename)
+        if asset.name != filename or asset.suffix.lower() not in (".png", ".jpg", ".webp"):
+            fail(f"{gid}: cover_image must be an image filename within --covers")
+        source = Path(a.covers) / asset
+        if not source.is_file():
+            fail(f"{gid}: missing cover_image {source}")
+        image = "images/lean-offline-cover" + asset.suffix.lower()
+        target = gd_dir / image
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        allowed.add(str(target.relative_to(tree)))
+        gd_file = gd_dir / "game.json"
+        gd = json.loads(gd_file.read_text())
+        gd.setdefault("tile", {})["image"] = image
+        gd_file.write_text(json.dumps(gd, ensure_ascii=False))
+        allowed.add(str(gd_file.relative_to(tree)))
+        print(f"{gid}: app cover {filename} installed")
 
     # covers shown in part
     for g in games:

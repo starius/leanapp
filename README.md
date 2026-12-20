@@ -8,7 +8,7 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.7.0. The app has the games and a Lean console. Offline books and importing Lean
+Version 0.7.1. The app has the games and a Lean console. Offline books and importing Lean
 projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
@@ -36,8 +36,9 @@ Fourteen games, 1,112 levels. The app lists them in three groups, easiest first
 Every game is in ten languages: de, en, es, fr, it, ko, pt-BR, ru, uk and zh. Where a game
 had no translation into a language, or only part of one, the app adds its own. The original
 eleven games use translations by Claude and Codex, reviewed by Boris Nagaev. The three new
-courses use local NLLB-200 drafts with code/markup checks and terminology edits by Codex;
-native-speaker review is pending. A game's Info page names its translators and reviewers.
+courses use local NLLB-200 drafts with code/markup checks and selected corrections by
+Codex and Astra 6.3. Detected damaged symbols or missing Lean names fall back to English.
+The review is partial; native-speaker and full mathematical-language review are pending. A game's Info page names its translators and reviewers.
 The app's own texts are in the same ten languages.
 
 This is a curated catalog. More current-engine courses, older ports and translation variants

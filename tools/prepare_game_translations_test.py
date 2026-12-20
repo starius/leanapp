@@ -1,10 +1,27 @@
 """Shared progress wording must remain true for both native and browser storage."""
 import unittest
 
-from prepare_game_translations import i18n_po, neutral_progress, polish, reviewed_sentences, NONZERO
+from prepare_game_translations import (i18n_po, neutral_progress, polish, reviewed_sentences,
+                                       NONZERO, mathematical_products, translation_quality_issues)
 
 
 class SharedWordingTest(unittest.TestCase):
+    def test_corrupted_symbols_and_missing_unquoted_code_are_reported(self):
+        self.assertTrue(translation_quality_issues('Unfold bases_unbiased.', 'Раскройте основы.'))
+        self.assertTrue(translation_quality_issues('photon ⊗ chip', '光子 ⁇ 芯片'))
+        self.assertEqual(translation_quality_issues('Unfold pairKet.', 'Раскройте pairKet.'), [])
+
+    def test_mathematical_product_agrees_in_russian_and_uses_ukrainian_noun(self):
+        self.assertEqual(mathematical_products('The tensor product §0.', 'Этот тензорный продукт §0.', 'ru'),
+                         'Это тензорное произведение §0.')
+        self.assertEqual(mathematical_products('The tensor product §0.', 'Тензорний продукт §0.', 'uk'),
+                         'Тензорний добуток §0.')
+
+    def test_inner_product_and_product_state_have_domain_terms(self):
+        self.assertEqual(mathematical_products('Inner product.', 'Внутренний продукт.', 'ru'),
+                         'Скалярное произведение.')
+        self.assertEqual(mathematical_products('Product state §0.', 'Стан продукту §0.', 'uk'),
+                         'Добутковий стан §0.')
     def test_emphasis_cleanup_keeps_markdown_list_separators(self):
         source = '* **Tutorial** introduces tactics.\n* **Credits:** authors.\n* §17 splits an *or*.'
         self.assertEqual(polish(source, source, 'de', {}, {}), source)

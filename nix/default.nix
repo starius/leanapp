@@ -63,7 +63,7 @@ let
   contentFinalize = lib.fileset.toSource {
     root = ../content;
     fileset = lib.fileset.unions [ ../content/finalize_content.py ../content/i18n_po.py
-                                   ../content/games.json ../content/i18n ];
+                                   ../content/games.json ../content/i18n ../content/covers ];
   };
   contentMerged = pkgs.runCommand "lean-offline-content-merged" { nativeBuildInputs = [ pkgs.python3 ]; } ''
     python3 ${./merge-content.py} $out ${lib.concatStringsSep " " games}
