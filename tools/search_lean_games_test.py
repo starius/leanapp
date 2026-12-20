@@ -1,0 +1,77 @@
+"""Check export coverage and privacy without GitHub credentials or network calls."""
+import importlib.util
+import json
+from pathlib import Path
+import unittest
+
+spec = importlib.util.spec_from_file_location('search_lean_games', Path(__file__).with_name('search_lean_games.py'))
+survey = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(survey)
+
+
+class SearchTest(unittest.TestCase):
+    def run_search(self, pages, kind='repositories', limit=10):
+        calls, saved = [], []
+
+        class API:
+            def search(self, kind, query, page):
+                calls.append(page)
+                value = pages[page - 1]
+                if isinstance(value, Exception):
+                    raise value
+                return value
+
+        record = None
+
+        def save(value=None):
+            nonlocal record
+            if value is not None:
+                record = value
+            saved.append(json.loads(json.dumps(record)))
+
+        result = survey.collect_search(API(), kind, 'example is:public', limit, save)
+        return result, calls, saved
+
+    def test_pagination_does_not_stop_when_private_results_are_filtered(self):
+        public = {'full_name': 'owner/game', 'private': False, 'description': 'public game'}
+        private = {'full_name': 'secret/private-repo', 'private': True}
+        unknown = {'full_name': 'secret/missing-visibility'}
+        pages = [
+            {'total_count': 101, 'items': [public] * 98 + [private, unknown]},
+            {'total_count': 101, 'items': [public]},
+        ]
+        result, calls, saved = self.run_search(pages)
+        self.assertEqual(calls, [1, 2])
+        self.assertEqual(len(result['items']), 99)
+        self.assertFalse(result['capped'])
+        self.assertNotIn('secret/', json.dumps(saved))
+
+    def test_limits_and_server_incompleteness_are_visible(self):
+        page = {'total_count': 1001, 'incomplete_results': True, 'items': [
+            {'full_name': 'owner/game', 'private': False}] * 100}
+        result, calls, saved = self.run_search([page], limit=1)
+        self.assertEqual(calls, [1])
+        self.assertTrue(result['capped'])
+        self.assertTrue(result['incomplete_results'])
+        self.assertTrue(saved[-1]['capped'])
+
+    def test_later_failure_preserves_partial_results_and_records_the_failure(self):
+        page = {'total_count': 101, 'items': [{'full_name': 'owner/game', 'private': False}] * 100}
+        result, _, saved = self.run_search([page, RuntimeError('gh api failed (HTTP 403)')])
+        self.assertEqual(len(result['items']), 100)
+        self.assertIn('HTTP 403', result['error'])
+        self.assertEqual(saved[-1], result)
+
+    def test_code_export_keeps_paths_and_filters_source_bodies_and_private_matches(self):
+        public = {'repository': {'full_name': 'owner/game', 'private': False},
+                  'path': 'game/Game.lean', 'html_url': 'https://github.com/owner/game/blob/main/game/Game.lean',
+                  'sha': 'file-sha', 'text_matches': [{'fragment': 'source not needed'}]}
+        private = {**public, 'repository': {'full_name': 'secret/repo', 'private': True}}
+        result, _, _ = self.run_search([{'total_count': 2, 'items': [public, private]}], kind='code')
+        self.assertEqual(len(result['items']), 1)
+        self.assertEqual(result['items'][0]['path'], 'game/Game.lean')
+        self.assertNotIn('fragment', json.dumps(result))
+
+
+if __name__ == '__main__':
+    unittest.main()
