@@ -2,18 +2,22 @@
 
 137 ranked course, format, prototype and reuse entries. 818 unique repository matches preserved in lean-game-projects-2026-12-20.json.
 
-Target: Lean 4.36.0, Android and desktop WebAssembly. Counts are source levels, not certified working levels. Ranking estimates engineering effort. Every new course needs translation/review to retain the app’s ten-language coverage.
+Target: Lean 4.36.0, Android and desktop WebAssembly. Counts are source levels. The three selected integrations now have separate build/runtime validation; other counts are not certified working levels. Ranking estimates engineering effort. Every new course needs translation/review to retain the app’s ten-language coverage.
 
 The second export passed its control, but its cryptography query failed after four pages. Global matches were all forks. No claim of exhaustive GitHub coverage is made.
+
+The selected Abstract Algebra Game, Quantum Computing Game and QIGame are integrated in **University courses** in both builds. All 233 references passed native replay; the browser checks the first and last level of each of their 23 worlds (46 references). All three have static translations into the existing nine additional languages; native-speaker review and Android device testing remain pending. See [the validation record](game-integration-validation-2026-12-20.json).
+
+Game-theory material includes nine finite-strategy lessons in Lean Odyssey and preferences/choice/utility in MicroeconomicsGame. No dedicated Nash-equilibrium or ready bioinformatics GameServer course was identified in these incomplete exports. The two cryptography entries below are metadata/correctness-security-proof candidates, not attack-content assessments.
 
 ## Current engine, English, conventional game interface
 
 | Rank | Project | Levels | Lean | Languages | Required work |
 |---:|---|---:|---|---|---|
-| 1 | [PeterQJD/AbstractAlgebraGame](https://github.com/PeterQJD/AbstractAlgebraGame) | 46 | v4.36.0 | English | Current Lean/GameServer; ordinary packaging. Review its abstract arithmetic assumptions and run all completion gates. MIT notice located; asset/dependency audit remains |
-| 2 | [tachyonicbytes/lean4quantum-game](https://github.com/tachyonicbytes/lean4quantum-game) | 74 | v4.36.0 | English | Current Lean; no Mathlib. Add canonical game/ package/source-directory support and validate the idealized quantum models. Apache-2.0 notice located; asset/dependency audit remains |
+| 1 | [PeterQJD/AbstractAlgebraGame](https://github.com/PeterQJD/AbstractAlgebraGame) | 46 | v4.36.0 | English | Integrated in the shared university group with ten languages. Native references and browser world boundaries pass; Android device testing and native-speaker translation review remain. MIT notice located; asset/dependency audit remains |
+| 2 | [tachyonicbytes/lean4quantum-game](https://github.com/tachyonicbytes/lean4quantum-game) | 74 | v4.36.0 | English | Integrated in the shared university group with ten languages. Native references and browser world boundaries pass; Android device testing and native-speaker translation review remain. Apache-2.0 notice located; asset/dependency audit remains |
 | 3 | [emilyriehl/VerboseReintroductionToProofs](https://github.com/emilyriehl/VerboseReintroductionToProofs) | 158 | v4.36.0 | English | Current Lean/Mathlib; add verbose dependency. Controlled-English proof syntax and authoring helpers need regression checks; overlaps our Riehl course. MIT notice located; asset/dependency audit remains |
-| 4 | [etjoa002/QIGame](https://github.com/etjoa002/QIGame) | 113 | v4.36.0 | English | Current Lean; 113 actual levels. Review abstract rules and run its separate concrete-model validation target; Mathlib is used. Apache-2.0 notice located; asset/dependency audit remains |
+| 4 | [etjoa002/QIGame](https://github.com/etjoa002/QIGame) | 113 | v4.36.0 | English | Integrated in the shared university group with ten languages. Native references and browser world boundaries pass; Android device testing and native-speaker translation review remain. Apache-2.0 notice located; asset/dependency audit remains |
 | 5 | [tachyonicbytes/lean4physics-game](https://github.com/tachyonicbytes/lean4physics-game) | 33 | v4.36.0 | English | Current Lean; add pinned Physlib. Measure new library size and RAM before bundling. Apache-2.0 notice located; asset/dependency audit remains |
 ## Smaller or nearby-version ports
 

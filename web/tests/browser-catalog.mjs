@@ -2,10 +2,15 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 const [url, casesPath] = process.argv.slice(2)
-if (!casesPath) throw Error('usage: node web/tests/browser-catalog.mjs BUNDLE_URL CASES.json [--game=OWNER/REPO]')
+if (!casesPath) throw Error('usage: node web/tests/browser-catalog.mjs BUNDLE_URL CASES.json [--game=OWNER/REPO] [--world-ends]')
 const cases = JSON.parse(await readFile(casesPath, 'utf8'))
-const gameFilter = process.argv.find(arg => arg.startsWith('--game='))?.slice(7)
-const selected = gameFilter ? cases.filter(c => c.game === gameFilter) : cases
+const gameFilter = process.argv.find(arg => arg.startsWith('--game='))?.slice(7).toLowerCase()
+let selected = gameFilter ? cases.filter(c => c.game.toLowerCase() === gameFilter) : cases
+if (process.argv.includes('--world-ends')) {
+  const worlds = Map.groupBy(selected, c => `${c.game}/${c.world}`)
+  const ends = new Set([...worlds.values()].flatMap(levels => [levels[0], levels.at(-1)]))
+  selected = selected.filter(c => ends.has(c))
+}
 assert.ok(selected.length, 'No reference case for ' + gameFilter)
 const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
 const target = await fetch(`${devtools}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' }).then(r => r.json())

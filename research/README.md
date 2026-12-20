@@ -36,4 +36,10 @@ identified in these exports; keyword matches alone do not establish a course.
 
 The three selected integrations are pinned once in `content/games.json`, with
 build inputs generated in `nix/sources.json`; APK and web consume the same finalized
-content. Their eventual validation evidence is recorded in `IMPLEMENTATION.md`.
+content. All 233 new native references passed, as did 46 browser boundary references across
+23 worlds. Actual APK/web catalog and new-game text/source parity also passed.
+`game-integration-validation-2026-12-20.json` preserves the per-level evidence,
+artifact hashes and limits; `IMPLEMENTATION.md` explains the integration. Android
+device testing and native-speaker translation review remain pending. The two
+`abstract-algebra-browser-memory*-2026-12-20.json` files preserve fresh-process
+cold/cached memory and first-proof timings.

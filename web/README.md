@@ -12,8 +12,11 @@ existing catalog. The smaller `web-nng4` target contains the Natural Number Game
 Tested with desktop Chromium 159 on a plain static server at a nested URL:
 
 - Desktop catalog, cover images, game page, hash navigation and shared-memory isolation.
-- All 11 catalog tiles and covers, with initial goals, rejection of a wrong proof
-  and completion of a reference proof in one level per game, on a plain static server.
+- All 14 catalog tiles, available covers, group placement and desktop two-column layout.
+  The original eleven games have earlier one-level proof smoke tests. For the three
+  new games, first/last-level checks passed all 46 references across 23 worlds, with
+  empty/invalid proofs checked in each world and only local network requests.
+  Native Lean separately passed every one of their 233 references.
 - Real Lean 4.36: initial goals, rejection of a wrong proof, and completed proofs in
   NNG Tutorial levels 1 and 2, using `Game.checkProof` and the same packed libraries
   as Android. Native Lean also completes Tutorial/1 with these libraries.
@@ -28,6 +31,14 @@ Tested with desktop Chromium 159 on a plain static server at a nested URL:
 Full parity across all 1,112 levels and other browsers has not been verified.
 
 ### Memory and library storage
+
+The new Abstract Algebra course was also measured in fresh Chromium 159 processes:
+TutorialWorld/1's first completed proof took **42.8 s with empty caches** and **18.9 s
+with populated caches**. Sampled renderer RSS was **3.06 / 3.32 GiB** respectively.
+Separate QIGame validation continued during these runs, so timings are observations,
+not isolated benchmark guarantees; RSS samples are not captured allocation peaks.
+The raw reports are in `research/abstract-algebra-browser-memory*-2026-12-20.json`.
+Caching helps startup, while course imports still require substantial RAM.
 
 Library files are read from a content-addressed browser disk cache (OPFS). Only
 packs actually read by Lean are fetched, checked and streamed to disk. The virtual
@@ -241,6 +252,20 @@ node web/tests/browser-catalog.mjs http://localhost:8000/ build/web-catalog-case
 
 Use `--game=hhu-adam/robo` for a targeted Mathlib check after a runtime change;
 the catalog/cover checks still cover all bundled games.
+
+Generate every level of a course with `catalog-cases.py --all-levels-game OWNER/REPO`
+(repeat the option for multiple courses). The browser harness then checks every
+generated reference, plus empty/invalid proofs at each world's first checked level.
+For a smaller boundary sample, add `--world-ends` to the harness: it retains the
+first and last generated level of each world. Catalog membership, grouping and
+the desktop two-column layout are checked even with a game filter. Different
+import headers restart Lean, so a full replay can take substantially longer than
+native validation with `tools/replay_catalog.py`.
+
+`tools/check_package_parity.py APK WEB_DIRECTORY` compares the actual APK/web
+catalogs and byte-compares their game JSON, translations and Lean sources.
+Optional repeated `--game OWNER/REPO` arguments restrict those file comparisons;
+catalog order, groups, revisions, options, libraries and credits always cover all games.
 
 For a repeatable memory measurement, use a dedicated Chromium instance and close
 other tabs in that instance. The benchmark creates and closes its own proof tab:

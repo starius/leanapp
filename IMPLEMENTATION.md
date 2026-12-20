@@ -32,8 +32,24 @@ inputs only, and are absent from normal builds and delivered bundles.
 and the real GameServer API. All 233 new levels passed, along with empty/invalid
 proofs in each of their 23 worlds and returning to each game's first level.
 The browser catalog harness can replay all levels of selected games while reusing
-one engine instance per game. Android device validation requires an actual device;
+one engine instance per game. Its first/last-level sample passed all 46 references
+across the 23 new worlds, including empty/invalid proofs in every world, with only
+local network requests. All fourteen catalog tiles had the correct desktop layout
+and group placement. Actual APK/web metadata matched for all fourteen games; the
+1,108 JSON/source files of the three new games were byte-identical. Russian titles,
+prose and NLLB-200/Codex credits were also checked in each new game. See
+[the validation record](research/game-integration-validation-2026-12-20.json).
+Android device validation requires an actual device;
 native replay and the APK build do not establish device runtime equivalence.
+
+Fresh-process Abstract Algebra TutorialWorld/1 measurements on Chromium 159 took
+42.8 seconds with empty browser/library caches and 18.9 seconds with populated
+caches. Sampled renderer RSS was 3.06 and 3.32 GiB respectively. These observations
+were taken while separate browser validation continued; they are not isolated
+performance guarantees or captured allocation peaks. The raw cold/cached reports
+are saved under `research/abstract-algebra-browser-memory*-2026-12-20.json`.
+Caching improves startup time; it does not remove Lean's import cost or make all
+courses small in RAM.
 
 The dated research inventory preserves both search exports, all 818 unique search
 matches and a separately followed canonical parent. Its 137 ranked entries
