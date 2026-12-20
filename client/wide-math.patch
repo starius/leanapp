@@ -2,12 +2,18 @@ diff --git a/client/src/components/Markdown.tsx b/client/src/components/Markdown
 index c2f55bfe..76f3bd63 100644
 --- a/client/src/components/Markdown.tsx
 +++ b/client/src/components/Markdown.tsx
-@@ -28,6 +28,8 @@ export function Markdown({
+@@ -28,6 +28,14 @@ export function Markdown({
          '[&_pre]:overflow-auto [&_pre]:rounded-sm [&_pre]:bg-slate-200 [&_pre]:py-2.5',
          '[&_pre]:pl-1 [&_pre]:leading-normal [&_pre]:text-slate-800',
          'dark:[&_pre]:bg-slate-800 dark:[&_pre]:text-slate-200 [&_pre_code]:p-0',
 +        // display math wider than the text (a truth table on a phone) scrolls sideways too
 +        '[&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden',
++        // translated table headings must also fit a narrow lesson pane
++        '[&_table]:w-full [&_table]:border-collapse [&_table]:text-sm',
++        '[&_table_th]:border [&_table_td]:border [&_table_th]:border-slate-300 [&_table_td]:border-slate-300',
++        'dark:[&_table_th]:border-slate-600 dark:[&_table_td]:border-slate-600',
++        '[&_table_th]:px-1 [&_table_td]:px-1 [&_table_th]:py-0.5 [&_table_td]:py-0.5',
++        '[&_table_th]:[overflow-wrap:anywhere] [&_table_td]:[overflow-wrap:anywhere]',
          // headings, only moderately larger than the text (overrides the global `h1`)
          '[&_h1]:mt-4 [&_h1]:mb-2 [&_h1]:text-[1.4em] [&_h1]:leading-tight',
          '[&_h2]:mt-3 [&_h2]:mb-2 [&_h2]:text-[1.25em] [&_h2]:leading-tight',

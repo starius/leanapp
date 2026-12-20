@@ -42,7 +42,10 @@ test('engine bounds diagnostics and ignores messages from a terminated transport
     constructor() {
       this.port = { postMessage() {}, close() { this.closed = true } }
     }
-    postMessage() { queueMicrotask(() => this.onmessage({ data: { type: 'ready', port: this.port } })) }
+    postMessage({ type }) {
+      const data = type === 'start' ? { type: 'ready', port: this.port } : { type: 'stopped' }
+      queueMicrotask(() => this.onmessage({ data }))
+    }
     terminate() { this.terminated = true }
   }
   globalThis.Worker = Worker
@@ -58,11 +61,79 @@ test('engine bounds diagnostics and ignores messages from a terminated transport
       }) } })
     }
     assert.deepEqual([...engine.diagnostics.keys()], [99, 100])
-    engine.stop()
-    assert.equal(previousPort.closed, true); assert.equal(previousWorker.terminated, true)
+    const lateMessage = previousPort.onmessage
+    const stopped = engine.stop()
+    assert.equal(previousPort.closed, true)
+    assert.equal(previousPort.onmessage, null)
+    await stopped
+    assert.equal(previousWorker.terminated, true)
     await engine.open(game, 'file:///test.lean')
     const current = engine.worker
-    previousPort.onmessage({ data: { type: 'error', error: 'Late message from an old engine' } })
+    lateMessage({ data: { type: 'error', error: 'Late message from an old engine' } })
     assert.equal(engine.worker, current)
-  } finally { engine.stop(); globalThis.Worker = originalWorker }
+  } finally { await engine.stop(); globalThis.Worker = originalWorker }
+})
+
+// Load both classic scripts in one worker scope. Stand in for lean.js and the
+// two module workers so we can interrupt startup at the library index fetch.
+async function startOwner(fetchIndex) {
+  const owner = await readFile(new URL('../runtime/lean-worker.js', import.meta.url), 'utf8')
+  const libraries = await readFile(new URL('../runtime/library-fs.js', import.meta.url), 'utf8')
+  const events = [], children = []
+  const context = vm.createContext({
+    URL, TextDecoder, name: '', addEventListener() {},
+    postMessage: ({ type }) => events.push(type), close: () => events.push('closed'),
+    fetch: fetchIndex,
+    MessageChannel: class { port1 = {}; port2 = {} },
+    Worker: class {
+      constructor(url) {
+        this.name = url.pathname.split('/').at(-1)
+        children.push(this)
+      }
+      postMessage(data) {
+        if (data.type === 'init') queueMicrotask(() => this.onmessage({ data: { type: 'ready' } }))
+      }
+      terminate() { events.push('terminated ' + this.name) }
+    },
+    PThread: { terminateAllThreads() { events.push('pthread'); throw new Error('partially initialized') } },
+    importScripts(url) {
+      if (url.endsWith('/library-fs.js')) return vm.runInContext(libraries, context)
+      assert.ok(url.endsWith('/lean.js'))
+      Object.assign(context.Module, {
+        FS: { mkdirTree() {}, chdir() {} }, HEAPU8: new Uint8Array(), _lean_web_ring: n => n,
+        addRunDependency() {}, removeRunDependency() { context.Module.onRuntimeInitialized() },
+        callMain() { events.push('main') },
+      })
+      context.Module.preRun[0]()
+    },
+  })
+  context.self = context
+  vm.runInContext(owner, context)
+  await context.onmessage({ data: { type: 'start', base: 'http://localhost/',
+    game: { dir: 'test', leanPath: [] }, packs: [], libraryIndex: 'index.json' } })
+  await new Promise(resolve => setImmediate(resolve))
+  return { context, events, children, stop: () => context.onmessage({ data: { type: 'stop' } }) }
+}
+
+const emptyIndex = { ok: true, json: async () => ({ version: 1, packs: {}, files: {} }) }
+
+test('owner terminates both children before acknowledging even if pthread cleanup throws', async () => {
+  const { context, events, children, stop } = await startOwner(async () => emptyIndex)
+  assert.deepEqual(children.map(c => c.name), ['library-worker.mjs', 'transport-worker.mjs'])
+  const lateReady = children[1].onmessage
+  stop(); stop()
+  lateReady({ data: { type: 'ready' } })
+  context.Module.onRuntimeInitialized()
+  assert.equal(children.length, 2)
+  assert.deepEqual(events, ['pthread', 'terminated library-worker.mjs', 'terminated transport-worker.mjs', 'stopped', 'closed'])
+})
+
+test('a library fetch resolving after shutdown cannot launch a child', async () => {
+  const index = Promise.withResolvers()
+  const { events, children, stop } = await startOwner(() => index.promise)
+  stop()
+  index.resolve(emptyIndex)
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(children.length, 0)
+  assert.deepEqual(events, ['pthread', 'stopped', 'closed'])
 })

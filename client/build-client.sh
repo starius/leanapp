@@ -10,7 +10,8 @@
 # written to DIR/client/dist (CLIENT_DIST of scripts/build-apk.sh).
 #
 # wide-math.patch: display math wider than the text, like Knights and Knaves' truth tables on
-# a phone, scrolls sideways as code blocks do, instead of being cut off.
+# a phone, scrolls sideways as code blocks do, instead of being cut off. Long table
+# headings wrap inside their cells so translated payoff and byte tables fit.
 # world-layout-dagre.patch: the world map is laid out by dagre (MIT) instead of klay, whose
 # klayjs is under EPL-1.0, a license not compatible with the client's GPL-3.0.
 # goal-tabs-input.patch: the command input is disabled while another goal than the first is

@@ -1,6 +1,6 @@
 // Read-only library files. A separate worker handles asynchronous fetch/storage
 // while an Emscripten filesystem call waits synchronously for a bounded byte buffer.
-async function leanInstallLibraries(FS, base, packs, indexPath) {
+async function leanInstallLibraries(FS, base, packs, indexPath, childWorker) {
   const response = await fetch(new URL(indexPath, base), { cache: 'no-store' })
   if (!response.ok) throw new Error('The library index is missing.')
   const index = await response.json()
@@ -9,7 +9,7 @@ async function leanInstallLibraries(FS, base, packs, indexPath) {
   const buffer = new SharedArrayBuffer(16 + 1024 * 1024)
   const control = new Int32Array(buffer, 0, 4)
   const bytes = new Uint8Array(buffer, 16)
-  const io = new Worker(new URL('runtime/library-worker.mjs', base), { type: 'module' })
+  const io = childWorker(new URL('runtime/library-worker.mjs', base), { type: 'module' })
   await new Promise((resolve, reject) => {
     io.onerror = event => reject(new Error(event.message))
     io.onmessage = ({ data }) => {

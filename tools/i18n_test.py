@@ -84,6 +84,26 @@ class Checks(unittest.TestCase):
     def test_good_translation(self):
         self.assertEqual(i18n_tool.check_entry(self.entry(1), 'Usa §0 para probar §1.\nLuego "sigue".'), ([], []))
 
+    def test_teaching_table_keeps_its_structure_and_numeric_data(self):
+        source = '| Sent | Weight | Byte |\n|---|---|---|\n| First | 1 | 244 |\n| Second | 256 | 1 |'
+        translated = '| Enviado | Peso | Byte |\n|---|---|---|\n| Primero | 1 | 244 |\n| Segundo | 256 | 1 |'
+        entry = i18n_po.Entry(source)
+        self.assertEqual(i18n_tool.check_entry(entry, translated), ([], []))
+        self.assertIn('integer data in table cells differ',
+                      i18n_tool.check_entry(entry, translated.replace('244', '245'))[0])
+        self.assertIn('table rows or columns differ',
+                      i18n_tool.check_entry(entry, translated.replace('| 256 | 1 |', '| 256 |'))[0])
+        self.assertIn('table rows or columns differ',
+                      i18n_tool.check_entry(entry, translated.replace('|---|---|---|', ''))[0])
+
+    def test_teaching_table_handles_escaped_pipes_and_hex_values(self):
+        source = '| Case | Data |\n|---|---|\n| a \\| b | 0xF4 |'
+        translated = '| Caso | Datos |\n|---|---|\n| a \\| b | 0xF4 |'
+        # lean-i18n doubles prose backslashes in the source template.
+        entry = i18n_po.Entry(source.replace('\\', '\\\\'))
+        errors, _ = i18n_tool.check_entry(entry, translated)
+        self.assertEqual(errors, [])
+
     def test_errors(self):
         e = self.entry(1)
         self.assertIn("placeholders §n differ", i18n_tool.check_entry(e, "Usa §0.\nLuego.")[0])

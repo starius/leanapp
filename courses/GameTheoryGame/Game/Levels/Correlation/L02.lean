@@ -6,9 +6,15 @@ World "Correlation"
 Level 2
 Title "Correlation is visible"
 
-Introduction "The first row and first column each have marginal probability one half. Prove that their joint probability differs from the product of those marginals."
+Introduction "A marginal probability ignores one person’s message. To find the probability that the row friend hears park, add the two entries in the park row. For the other friend, add the park column.
+
+Independence would mean that the probability of both hearing park equals the product of those two marginal probabilities. The left side is one cell, `device false false`. The two parentheses on the right are the row and column sums.
+
+Prove they disagree. This shows why two fair recommendations can carry different information from two independent coin flips."
 
 Statement : device false false ≠ (device false false + device false true) *
     (device false false + device true false) := by
-  Hint "Compute both marginal sums before multiplying them."
+  Hint "What is the chance of two park messages under one shared coin? What would it be under independent coins?"
+  Hint (hidden := true) "Each marginal is `1/2`, so the product is `1/4`. The joint event has probability `1/2`. Expand the table to verify the inequality."
+  Hint (hidden := true) "Try `norm_num [device]`."
   norm_num [device]

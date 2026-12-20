@@ -5,4 +5,6 @@ import Game.Levels.Coalitions.L04
 
 World "Coalitions"
 Title "Cooperation and matching"
-Introduction "Two partners can earn `2` and `4` alone or `10` together. With transferable utility they may divide the total freely. An allocation is in the core if it distributes the entire value and no coalition can secure more on its own."
+Introduction "So far we asked what one player could gain by changing a strategy. Now ask what a group of players, called a coalition, could achieve together. When value can be transferred between partners they can negotiate how to divide their total earnings.
+
+We will compare two questions about a proposed division. Can any group improve by leaving? How much does each partner contribute? We then study matching, where a worker and a firm can leave their assigned partners to form a new pair if both would benefit."

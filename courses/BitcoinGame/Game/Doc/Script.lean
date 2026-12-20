@@ -1,29 +1,59 @@
 import Game.Script
 import Game.Doc.Transactions
 
-/-- Read one opcode and any attached bytes. Failure means the encoded push is incomplete. -/
+/-- `readToken op bs` reads the instruction starting with opcode `op` and any data it requires from `bs`. A successful result is `some (token, rest)`. A truncated push gives `none`. -/
 DefinitionDoc Bitcoin.readToken as "readToken"
 
-/-- A stack item is false for zero, including negative zero. Any other number is true. -/
+/-- `truth bs` tests a stack item as a Boolean. Empty bytes, all zero bytes and negative zero are false. For example, `truth [128] = false` even though one bit is set. -/
 DefinitionDoc Bitcoin.truth as "truth"
 
-/-- Run one ordinary legacy script on a stack, top first. In these examples the checker rejects all signatures and time requests. -/
+/-- `execute code stack` runs one legacy script with the stack top on the left. A successful trace yields `.ok stack`. An error yields `.error reason`. The supplied checker rejects all signature and lock requests in these examples. -/
 DefinitionDoc Bitcoin.execute as "execute"
 
-/-- Run the unlocking script, pass its main stack to the ordinary locking script and require a true top item. -/
+/-- `legacyPair unlock lock` passes the first program’s stack to the second, then checks for a true top item. This example only handles ordinary legacy outputs without P2SH or witness processing. -/
 DefinitionDoc Bitcoin.legacyPair as "legacyPair"
 
-/-- Classify a recognized witness program by deployment, nesting, version and byte length. -/
+/-- `route active nested version size` selects rules for a recognized witness program. The Booleans say whether Taproot is active and whether P2SH wraps the program. The size is in bytes. A route only selects the next checks. -/
 DefinitionDoc Bitcoin.route as "route"
 
-/-- For this public-key-hash template, require both a matching key hash and an accepted signature. -/
+/-- `keySpend auth expected msg sig key` tests that the key hashes to `expected` and the supplied verifier accepts `sig` for `msg` and `key`. The caller handles parsing, signature encoding and message construction. -/
 DefinitionDoc Bitcoin.keySpend as "keySpend"
 
-/-- Build the BIP143 message for all outputs and inputs, using supplied aggregate digests and script code. -/
+/-- `witnessMessage c` serializes the selected BIP143 fields for witness version 0 in the mode covering all outputs, with the usual aggregate input digests. The caller supplies those digests and the appropriate script code. -/
 DefinitionDoc Bitcoin.witnessMessage as "witnessMessage"
 
-/-- Construct the BIP341 default key-path message including its epoch, without an annex. -/
+/-- `tapMessage c` serializes the 175-byte input to the tagged hash for the default Taproot key path without an annex. It includes the epoch byte, mode, transaction fields, five digests, spend type and input index. -/
 DefinitionDoc Bitcoin.tapMessage as "tapMessage"
 
-/-- A successful token read consumes at least the opcode byte. -/
+/-- Given a successful token read `h`, the proof `fewer h` says that the remaining list is shorter than the opcode and its original suffix together. This gives progress even for a token with no data. -/
 TheoremDoc Bitcoin.fewer as "fewer" in "Rules"
+
+/-- The token `⟨op, data⟩` stores the opcode and the bytes it takes as data. The next unread instruction belongs in the remaining list. -/
+DefinitionDoc Bitcoin.Instruction as "Instruction"
+
+/-- A supplied pair of functions. `keyHash` maps a public key to a 160-bit digest. `verify` checks a message digest, signature and public key in that order. -/
+DefinitionDoc Bitcoin.Auth as "Auth"
+
+/-- `scriptInt bs` reads a Script number from little-endian bytes with the sign in the highest bit of the last byte. For example, `[129]` represents −1. -/
+DefinitionDoc Bitcoin.scriptInt as "scriptInt"
+
+/-- `topTrue result` requires a successful execution with at least one stack item whose top value passes `truth`. It does not require exactly one item. -/
+DefinitionDoc Bitcoin.topTrue as "topTrue"
+
+/-- Our payment input references `old`. Its unlocking bytes `[82, 83]` push 2 and 3. The sequence is final and its witness list is empty. -/
+DefinitionDoc Bitcoin.sourceInput as "sourceInput"
+
+/-- `scriptHashGates pushOnly hashMatches innerAccepted` combines three required P2SH verdicts supplied by the surrounding checks. All three must be true. -/
+DefinitionDoc Bitcoin.scriptHashGates as "scriptHashGates"
+
+/-- `tapPath items` classifies the remaining Taproot witness after annex removal. Zero items are missing evidence, one selects the key path and two or more select the script path. -/
+DefinitionDoc Bitcoin.tapPath as "tapPath"
+
+/-- `tapIf item` tests one conditional under Tapscript. Only the empty item and `[1]` are valid conditions. The example assumes Tapscript has already been selected. -/
+DefinitionDoc Bitcoin.tapIf as "tapIf"
+
+/-- `strictEncoding bytes` tests a legacy signature including its mode byte against the strict DER layout. This answers only the format question. -/
+DefinitionDoc Bitcoin.strictEncoding as "strictEncoding"
+
+/-- `v0Example value` builds a sample BIP143 context for the outpoint `old` with the given amount and one byte of script code. Its digest fields are placeholders. -/
+DefinitionDoc Bitcoin.v0Example as "v0Example"

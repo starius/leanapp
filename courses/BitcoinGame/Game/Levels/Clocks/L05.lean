@@ -5,12 +5,29 @@ Level 5
 
 Title "Two script requirements"
 
-Introduction "CLTV checks a transaction lock. CSV checks a sequence delay. Verify that a height requirement cannot be met with a time lock or a time-based sequence."
+Introduction "Two Script instructions let the old output constrain the spending transaction. Both compare like units, after a nonnegative script number has been read.
+
+- **CHECKLOCKTIMEVERIFY** (CLTV, BIP65) uses `checkLock required lock sequence`. It requires the same kind of absolute lock, a high enough value and a nonfinal input.
+- **CHECKSEQUENCEVERIFY** (CSV, BIP112) uses `checkSequence required version sequence`. For an enabled delay it checks the version, disable bit, units and size of the relative lock.
+
+Here the script asks for height 200 or a delay of three blocks, respectively. The transaction offers timestamp 600,000,000 or `0x400003`. Explain why both fail despite the large numbers."
 
 open Bitcoin
 
 Statement : checkLock 200 600000000 1 = false ∧ checkSequence 3 2 0x400003 = false := by
-  Hint "Compare the units before the magnitudes."
+  Hint (strict := true) "Before comparing magnitudes, decide what each number measures."
+  Hint (strict := true) (hidden := true) "Separate the absolute comparison from the relative one."
+  Hint (strict := true) (hidden := true) "Enter `constructor`."
+  constructor
+  Hint (strict := true) "The requirement 200 denotes a height. The proposed transaction lock denotes a time."
+  Hint (strict := true) (hidden := true) "Check the CLTV model with these mismatched kinds."
+  Hint (strict := true) (hidden := true) "Enter `decide`."
   decide
+  Hint (strict := true) "The low bits say three, but bit 22 switches from blocks to time units."
+  Hint (strict := true) (hidden := true) "Check that the CSV model rejects the mismatched units."
+  Hint (strict := true) (hidden := true) "Enter `decide`."
+  decide
+
+Conclusion "A script can require that the transaction carry a suitable lock. Whether a particular block is late enough still depends on its height and the appropriate clock."
 
 NewDefinition Bitcoin.checkLock Bitcoin.checkSequence

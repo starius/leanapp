@@ -4,7 +4,27 @@ if (self.name.startsWith('em-pthread')) {
   importScripts(new URL('../engine/lean.js', self.location.href).href)
 } else self.onmessage = async ({ data }) => {
   if (data.type !== 'start') return
-  self.onmessage = null
+  const children = []
+  let stopping = false
+  function childWorker(...args) {
+    if (stopping) throw new Error('Lean worker stopped')
+    const child = new Worker(...args)
+    children.push(child)
+    return child
+  }
+  self.onmessage = ({ data }) => {
+    if (data.type !== 'stop' || stopping) return
+    stopping = true
+    // The Emscripten pool can be only partly initialized on cancellation.
+    // Always release the transport and library workers as well.
+    try { if (typeof PThread !== 'undefined') PThread.terminateAllThreads() } catch {}
+    for (const child of children) {
+      try { child.terminate() } catch {}
+    }
+    children.length = 0
+    try { self.postMessage({ type: 'stopped' }) }
+    finally { self.close() }
+  }
   self.addEventListener('unhandledrejection', event => {
     self.postMessage({ type: 'error', error: String(event.reason?.stack || event.reason) })
     event.preventDefault()
@@ -22,14 +42,15 @@ if (self.name.startsWith('em-pthread')) {
       onAbort: reason => self.postMessage({ type: 'error', error: String(reason) }),
       preRun: [function () {
         Module.addRunDependency('content')
-        install().then(() => Module.removeRunDependency('content')).catch(fail)
+        install().then(() => { if (!stopping) Module.removeRunDependency('content') }).catch(fail)
       }],
       onRuntimeInitialized() {
+        if (stopping) return
         const channel = new MessageChannel()
-        const transport = new Worker(new URL('runtime/transport-worker.mjs', base), { type: 'module' })
+        const transport = childWorker(new URL('runtime/transport-worker.mjs', base), { type: 'module' })
         transport.onerror = event => fail(new Error(event.message))
         transport.onmessage = ({ data }) => {
-          if (data.type !== 'ready') return
+          if (stopping || data.type !== 'ready') return
           self.postMessage({ type: 'ready', port: channel.port1 }, [channel.port1])
           const options = Object.entries(game.options || {}).map(([k, v]) => `-D${k}=${v}`)
           try { Module.callMain(['--worker', '-j2', ...options, uri]) }
@@ -39,12 +60,12 @@ if (self.name.startsWith('em-pthread')) {
           rings: [0, 1, 2].map(n => Number(Module._lean_web_ring(n))), port: channel.port2 }, [channel.port2])
       },
     }
-    function fail(error) { self.postMessage({ type: 'error', error: String(error?.stack || error) }) }
+    function fail(error) { if (!stopping) self.postMessage({ type: 'error', error: String(error?.stack || error) }) }
     async function install() {
       const FS = Module.FS
       if (libraryIndex) {
         importScripts(new URL('runtime/library-fs.js', base).href)
-        await leanInstallLibraries(FS, base, packs, libraryIndex)
+        await leanInstallLibraries(FS, base, packs, libraryIndex, childWorker)
       }
       const decoder = new TextDecoder()
       let count = 0

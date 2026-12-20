@@ -6,4 +6,6 @@ import Game.Levels.Lotteries.L05
 
 World "Lotteries"
 Title "Lotteries and expected utility"
-Introduction "A lottery assigns nonnegative weights totaling one. We now assume payoffs measure utility for lotteries, so the average is meaningful. A ranking of sure outcomes alone cannot justify this step. We use exact fractions rather than rounded decimals."
+Introduction "If a player can draw a ticket or take a sure prize, how should the two be compared? A lottery assigns a probability to each possible outcome. Each probability is nonnegative and together they sum to one. An outcome with probability zero never occurs, while one with probability one is certain.
+
+We will assign utility numbers to outcomes and evaluate a lottery by its probability-weighted average, called expected utility. This adds a modeling assumption. Merely knowing which sure prize someone likes more does not tell us how they trade risk against reward. We use rational numbers, written `ℚ`, so fractions are exact."

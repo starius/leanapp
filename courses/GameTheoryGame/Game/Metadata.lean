@@ -1,63 +1,63 @@
 import GameApi
 import Game.Model
 
-/-- `rfl` checks an equality by evaluating both sides. -/
+/-- Use `rfl` for an equality whose two sides compute to the same thing. For example, `(3, 2).1 = 3` holds because taking the first entry returns `3`. -/
 TacticDoc rfl
-/-- `decide` checks a closed claim by finite computation. -/
+/-- Use `decide` when Lean can compute whether the claim is true, for example `5 > 0`. For an unknown Boolean, first consider its two values separately. -/
 TacticDoc decide
-/-- `intro x` fixes an arbitrary choice or assumes the next premise. -/
+/-- For `∀ x, P x`, `intro a` fixes an arbitrary input named `a`. For `P → Q`, `intro h` assumes `P` under the name `h` and leaves `Q` to prove. -/
 TacticDoc intro
-/-- `cases a` separates the possible values of an action or a piece of evidence. -/
+/-- If `c : Bool`, `cases c` gives one goal with `false` and one with `true`. The expression `cases c <;> decide` tries `decide` on each resulting goal. -/
 TacticDoc cases
-/-- `constructor` separates the two parts of a conjunction or equivalence. -/
+/-- For `P ∧ Q`, enter `constructor` to make two goals. Prove `P` first, then `Q`. For `P ↔ Q` it creates the two directions of implication. -/
 TacticDoc constructor
-/-- `exact h` supplies evidence that proves the goal. -/
+/-- Use `exact h` when the type of `h` is the goal. A function can supply evidence too. For example, if `h` proves a claim for every action, `exact h true` proves it for the second action. -/
 TacticDoc exact
-/-- `apply h` reduces the goal to the hypotheses needed by a rule. -/
+/-- If `h` proves `P → Q` and your goal is `Q`, then `apply h` leaves `P` to prove. A rule with several premises may produce several goals. -/
 TacticDoc apply
-/-- `unfold f` replaces a name by its definition. -/
+/-- Use `unfold f` to replace a defined name by its formula. Add `at h` to do this in hypothesis `h`, or `at *` to do it throughout the proof state. -/
 TacticDoc unfold
-/-- `rw [h]` substitutes using an equality or equivalence. -/
+/-- If `h : a = b`, then `rw [h]` replaces `a` by `b` in the goal. Use `rw [← h]` for the other direction. A logical equivalence `P ↔ Q` can rewrite a proposition too. -/
 TacticDoc rw
-/-- `simp [f]` evaluates a definition and simplifies the result. -/
+/-- Use `simp [f]` to expand `f` and simplify expressions such as a conditional with a known test. Include a fact in the brackets to use it during simplification. -/
 TacticDoc simp
-/-- `refine ⟨a, ?_⟩` chooses a witness and leaves its property to prove. -/
+/-- To prove `∃ x, P x`, exhibit a value and prove it works. In `refine ⟨3, ?_⟩` the value is `3` and the placeholder `?_` leaves `P 3` as the next goal. The outer angle brackets build evidence. A pair of numbers uses ordinary parentheses. -/
 TacticDoc refine
-/-- `have h := ...` names an intermediate conclusion. -/
+/-- Use `have h := evidence` to keep an intermediate result named `h` alongside the current goal. For a short proof with a stated type, write `have h : P := by …`. -/
 TacticDoc «have»
-/-- `specialize h x` applies a general claim to one particular choice. -/
+/-- Given a universal hypothesis `h`, `specialize h x` replaces it by its consequence at `x`. To keep the general fact too, write `have hx := h x`. -/
 TacticDoc specialize
-/-- `by_cases h : P` treats the cases where a condition holds and where it fails. -/
+/-- Use `by_cases h : P` to consider two possibilities. The first goal assumes `h : P`. The second assumes `h : ¬P`. -/
 TacticDoc by_cases
-/-- `omega` solves linear arithmetic over integers or natural numbers. -/
+/-- Use `omega` to combine bounds on integers or natural numbers, including strict inequalities and addition. First reduce any game-specific definitions to arithmetic. -/
 TacticDoc omega
-/-- `norm_num` checks numerical operations, including rational fractions. -/
+/-- Use `norm_num` to evaluate numerical expressions such as `(1/3 : ℚ) * 9`. Put definitions in brackets, as in `norm_num [lottery]`, to expose the arithmetic. -/
 TacticDoc norm_num
-/-- `ring` verifies a polynomial identity by expanding both sides. -/
+/-- Use `ring` to prove a polynomial equality by expanding products and collecting terms. The letters may stand for unknown numbers. -/
 TacticDoc ring
-/-- `linarith` combines linear comparisons to prove an inequality. -/
+/-- Use `linarith` to combine linear equalities and inequalities from the goal and hypotheses. You can supply more facts explicitly with `linarith [h₁, h₂]`. -/
 TacticDoc linarith
-/-- `nlinarith` also uses polynomial identities and products. -/
+/-- Use `nlinarith` for arithmetic comparisons that also need facts about products or squares. Supply relevant bounds as hypotheses. -/
 TacticDoc nlinarith
-/-- `rcases h with ⟨x, hx⟩` unpacks a witness and its evidence. -/
+/-- For `h : ∃ x, P x`, `rcases h with ⟨x, hx⟩` gives the witness `x` and a proof `hx` that it works. The same pattern separates the parts of a conjunction. -/
 TacticDoc rcases
-/-- `mul_nonneg h k` shows that a product of nonnegative factors is nonnegative. -/
+/-- If `h : 0 ≤ x` and `k : 0 ≤ y`, then `mul_nonneg h k` proves `0 ≤ x * y`. -/
 TheoremDoc mul_nonneg as "mul_nonneg" in "≤"
-/-- A nonnegative difference follows from the corresponding comparison. -/
+/-- The statement `0 ≤ x - y` is equivalent to `y ≤ x`. Given `h : y ≤ x`, the reverse implication `sub_nonneg.mpr h` proves the difference is nonnegative. -/
 TheoremDoc sub_nonneg as "sub_nonneg" in "≤"
-/-- A strict inequality rules out the reverse weak inequality. -/
+/-- If `h : y < x`, then `not_le_of_gt h` proves `¬ x ≤ y`. This can rule out a branch of a payment formula. -/
 TheoremDoc not_le_of_gt as "not_le_of_gt" in "≤"
-/-- A maximum is at least its second argument. -/
+/-- The second input is no larger than the maximum. For example, `le_max_right x 0` proves `0 ≤ max x 0`. -/
 TheoremDoc le_max_right as "le_max_right" in "≤"
-/-- A maximum equals its right argument when the left one is no larger. -/
+/-- For `h : x ≤ y`, `max_eq_right h` rewrites `max x y` to `y`. -/
 TheoremDoc max_eq_right as "max_eq_right" in "≤"
-/-- A maximum equals its left argument when the right one is no larger. -/
+/-- For `h : y ≤ x`, `max_eq_left h` rewrites `max x y` to `x`. -/
 TheoremDoc max_eq_left as "max_eq_left" in "≤"
-/-- A quotient with nonnegative numerator and denominator is nonnegative. -/
+/-- To prove `0 ≤ a / b`, `apply div_nonneg` asks for `0 ≤ a` and `0 ≤ b`. In probability calculations we also check separately that the denominator is positive. -/
 TheoremDoc div_nonneg as "div_nonneg" in "≤"
-/-- Division by a positive denominator gives at most one when the numerator is at most the denominator. -/
+/-- If `h : 0 < b`, then `(div_le_one h).mpr` turns a proof of `a ≤ b` into a proof of `a / b ≤ 1`. -/
 TheoremDoc div_le_one as "div_le_one" in "≤"
-/-- The two best-response tests are equivalent to checking each unilateral deviation in the full strategic game. -/
+/-- For a two-player table, `strategic_iff` converts the indexed Nash condition to `pureNash`. Every unilateral change affects exactly one row choice or one column choice. -/
 TheoremDoc GT.strategic_iff as "strategic_iff" in "Nash"
 /-- At a fixed point of the adjustment rule, neither pure action improves on the current mixture. The proof uses the identity that probability-weighted gains before clipping sum to zero. -/
 TheoremDoc GT.fixedBest as "fixedBest" in "Nash"

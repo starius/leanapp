@@ -15,13 +15,40 @@ export function levelImports(source) {
   return null
 }
 
+// Give the owner a chance to terminate its pthreads and I/O workers first.
+// A blocked or crashed owner may never service the stop message.
+function shutdownWorker(worker) {
+  return new Promise(resolve => {
+    let finished = false
+    const finish = () => {
+      if (finished) return
+      finished = true
+      clearTimeout(timer)
+      worker.onmessage = null; worker.onerror = null
+      worker.terminate()
+      resolve()
+    }
+    const timer = setTimeout(finish, 2000)
+    worker.onerror = finish
+    worker.onmessage = ({ data }) => { if (data.type === 'stopped') finish() }
+    try { worker.postMessage({ type: 'stop' }) }
+    catch { finish() }
+  })
+}
+
 export class BrowserEngine {
+  stopping = Promise.resolve()
   constructor(base, manifest) { this.base = base; this.manifest = manifest; this.tail = Promise.resolve(); this.epoch = 0; this.documentUris = new Map() }
   async open(game, uri) {
-    if (this.uri === uri && this.game === game) return
+    if (this.uri === uri && this.game === game && this.lsp) return
     this.stop(new Error('Switching Lean document'), false)
-    this.game = game; this.uri = uri; this.version = 0
+    // The console can stop or replace a pending open even during teardown.
+    const token = this.opening = Symbol()
+    await this.stopping
+    if (this.opening !== token) throw new Error('Lean startup was superseded')
+    this.opening = null
     const worker = this.worker = new Worker(new URL('runtime/lean-worker.js', this.base))
+    this.game = game; this.uri = uri; this.version = 0
     await new Promise((resolve, reject) => {
       const timer = setTimeout(() => { reject(new Error('Lean engine startup timed out')); this.stop() }, 600000)
       this.rejectStart = error => { clearTimeout(timer); reject(error) }
@@ -31,7 +58,6 @@ export class BrowserEngine {
         if (data.type === 'error') this.fail(new Error(data.error))
         else if (data.type === 'log') console.debug('[Lean]', data.text)
         else if (data.type === 'ready') {
-          clearTimeout(timer); this.rejectStart = null
           const port = this.port = data.port
           const decoder = new TextDecoder()
           this.diagnostics = new Map()
@@ -53,38 +79,47 @@ export class BrowserEngine {
           }
           // File workers consume initialize without responding to it.
           const initialize = frame({ jsonrpc: '2.0', id: 0, method: 'initialize', params: { processId: null, rootUri: null, capabilities: {} } })
-          port.postMessage(initialize, [initialize.buffer])
+          try { port.postMessage(initialize, [initialize.buffer]) }
+          catch (error) { this.fail(error); return }
+          clearTimeout(timer); this.rejectStart = null
           resolve()
         }
       }
       const packs = [...new Set(game.packs)]
-      worker.postMessage({ type: 'start', base: this.base.href, game, uri, packs, libraryIndex: this.manifest.libraryIndex, enginePath: this.manifest.enginePath })
+      try {
+        worker.postMessage({ type: 'start', base: this.base.href, game, uri, packs, libraryIndex: this.manifest.libraryIndex, enginePath: this.manifest.enginePath })
+      } catch (error) { this.fail(error) }
     })
   }
   fail(error) { this.stop(error) }
   stop(error = new Error('Lean stopped'), cancelQueued = true) {
     if (cancelQueued) this.epoch++
+    this.opening = null
     this.rejectStart?.(error); this.rejectStart = null
-    this.port?.close(); this.port = null
-    this.worker?.terminate(); this.worker = null
+    if (this.port) { this.port.onmessage = null; this.port.close(); this.port = null }
+    const worker = this.worker; this.worker = null
+    if (worker) this.stopping = shutdownWorker(worker)
     this.lsp?.close(error); this.lsp = null
     this.uri = null; this.game = null; this.diagnostics = null
+    return this.stopping
   }
   check(game, input, readJSON, readText) {
     const epoch = this.epoch
-    const task = this.tail.catch(() => {}).then(() => {
-      if (epoch !== this.epoch) throw new Error('Proof check was superseded')
-      return this.checkNow(game, input, readJSON, readText)
-    })
+    const task = this.tail.catch(() => {}).then(() => this.checkNow(game, input, readJSON, readText, epoch))
     this.tail = task
     return task
   }
-  async checkNow(game, input, readJSON, readText) {
+  async checkNow(game, input, readJSON, readText, epoch) {
+    const checkCurrent = () => {
+      if (epoch !== this.epoch) throw new Error('Proof check was superseded')
+    }
+    checkCurrent()
     const { world, level, difficulty = 2, inventory = [], tactics = [] } = input
     const levelData = await readJSON(`${game.dir}/.lake/gamedata/level__${world}__${level}.json`)
     const gameData = await readJSON(`${game.dir}/.lake/gamedata/game.json`)
     const module = levelData.module.replaceAll('.', '/') + '.lean'
     const source = await readText(`${game.dir}/${module}`)
+    checkCurrent()
     const sourceUri = `file:///content/${game.dir}/${module}`
     const imports = levelImports(source)
     const key = JSON.stringify([game.dir, imports === null ? module : imports])
@@ -94,23 +129,33 @@ export class BrowserEngine {
     const header = `import GameServer\n${source}\n\nRunner ${JSON.stringify(gameData.name)} ${JSON.stringify(world)} ${level} (difficulty := ${difficulty}) (inventory := ${JSON.stringify(inventory)}) := by\n`
     const text = header + steps.flat().map(line => '  ' + line).join('\n') + '\n'
     await this.open(game, uri)
+    checkCurrent()
+    const lsp = this.lsp
     const version = ++this.version
-    if (version === 1) this.lsp.notify('textDocument/didOpen', {
-      textDocument: { uri, languageId: 'lean4', version, text }, dependencyBuildMode: 'never',
-    })
-    else this.lsp.notify('textDocument/didChange', { textDocument: { uri, version }, contentChanges: [{ text }] })
     try {
-      await this.lsp.request('textDocument/waitForDiagnostics', { uri, version })
-      const { sessionId } = await this.lsp.request('$/lean/rpc/connect', { uri })
+      if (version === 1) lsp.notify('textDocument/didOpen', {
+        textDocument: { uri, languageId: 'lean4', version, text }, dependencyBuildMode: 'never',
+      })
+      else lsp.notify('textDocument/didChange', { textDocument: { uri, version }, contentChanges: [{ text }] })
+      await lsp.request('textDocument/waitForDiagnostics', { uri, version })
+      checkCurrent()
+      const { sessionId } = await lsp.request('$/lean/rpc/connect', { uri })
+      checkCurrent()
       const proofStartLine = header.split('\n').length - 1
-      const result = await this.lsp.request('$/lean/rpc/call', {
+      const result = await lsp.request('$/lean/rpc/call', {
         textDocument: { uri }, position: { line: proofStartLine, character: 0 }, sessionId,
         method: 'Game.checkProof', params: {
           gameId: gameData.name, worldId: world, levelId: level, proofStartLine,
           stepLines: steps.map(s => s.length), hovers: input.hovers || false,
         },
       })
+      checkCurrent()
       return normalizeResult(result, tactics)
-    } catch (error) { this.stop(error); throw error }
+    } catch (error) {
+      // Closing an old LSP rejects its pending requests. A new check may
+      // already be queued in the next epoch when this handler runs.
+      if (this.lsp === lsp) this.stop(error)
+      throw error
+    }
   }
 }

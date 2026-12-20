@@ -17,9 +17,11 @@ import Game.Levels.Evidence
 
 Title "Bitcoin Consensus"
 
-Introduction "Start with a pair of bytes. Follow one payment through a node’s checks, then decide which history the node can follow. Along the way you will distinguish a readable message, an authorized spend and a valid block.
+Introduction "How does a Bitcoin node decide whether to accept a payment? A **node** is a computer running the rules. It reads a message, checks that the sender may spend particular earlier payments, then checks the block that contains the new payment. Nodes that independently enforce the same rules can agree on a history. This is **consensus**.
 
-Basic Lean experience with equations and lists will help. No Bitcoin, wallet or network access is needed. Start with Bytes."
+Follow a fictional payment of 4,700 satoshis, the smallest units recorded by Bitcoin. You will start by reading two bytes and end by proving what a small validator checks. We supply the data. No wallet, network connection or previous Bitcoin course is needed.
+
+In each level, read the example, predict the result and prove the goal shown after `⊢`. Enter tactics one step at a time. Open another hint when you need a nudge. The last hint for a step gives a command you can try. Basic Lean is enough. Start with **Bytes**."
 
 Info "These exercises cover selected Bitcoin mainnet rules, using Bitcoin Core v28.0 as a reference. Small fixtures and explicit assumptions keep the proofs readable. The models are educational and cannot validate real funds.
 

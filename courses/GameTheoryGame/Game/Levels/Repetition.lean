@@ -5,4 +5,6 @@ import Game.Levels.Repetition.L04
 
 World "Repetition"
 Title "The shadow of the future"
-Introduction "Revisit the prisoner’s dilemma. A round pays each cooperator `3` if both cooperate, a lone defector `5`, the exploited player `0` and each mutual defector `1`. A repeated strategy specifies what to do after every observed history."
+Introduction "Would the two firms still defect if they expected to meet again? In a repeated game the players face the same one-round game many times. Suppose they observe both actions at the end of each round. A strategy specifies what to do after every history, so today’s choice may affect tomorrow’s response.
+
+First consider a known final round and work backward. Then remove the fixed ending. We will ask how much a player must care about future payoffs for the threat of a lasting punishment to discourage a one-time deviation."

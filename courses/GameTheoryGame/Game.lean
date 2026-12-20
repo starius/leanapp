@@ -20,9 +20,9 @@ import Game.Levels.InfiniteGames
 
 Title "Game Theory"
 
-Introduction "Two firms could both benefit by cooperating. Why would each still choose to defect? Start with a payoff table and find out what changes when players can observe, randomize or repeat their choices."
+Introduction "Two firms can both earn more by cooperating. Why might each still walk away from the deal? Game theory studies choices whose consequences depend on what others do. Start by reading a table, then ask how the incentives change when players can observe, randomize or repeat their choices."
 
-Info "An introductory university course. You will need elementary inequalities, fractions and basic Lean proofs with functions, cases and quantifiers. Microeconomics is useful preparation. Each game states its own rules. The equilibrium capstone proves what a fixed point implies for two actions and explains where an existence theorem is needed."
+Info "No prior game theory is needed. Bring basic Lean and arithmetic. We review the proof moves as we go. Open a name in the inventory to read its meaning, and request another hint for a more concrete step. Start with Reading a game. After bargaining, the bonus branch explores winning strategies. The main path ends with the link from a fixed point to equilibrium."
 
 Languages "en"
 CaptionShort "Strategies, incentives and equilibrium"

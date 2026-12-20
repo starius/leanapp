@@ -6,9 +6,24 @@ World "Minimax"
 Level 1
 Title "No pure guarantee of zero"
 
-Introduction "Every pure row choice has a reply that makes it lose. Exhibit one against each of the two rows."
+Introduction "The row player earns `1` for matching the column face and `-1` otherwise. The type `ℤ` includes negative integers. The expression `if r = c then (1:ℤ) else -1` is the payoff from two pure choices.
+
+Fix a row face `r`. Exhibit a column choice `c` that makes the row payoff strictly negative. This tests each fixed row against a possible reply. Neither player needs to see the other’s coin in an actual simultaneous play."
 
 Statement (r : Bool) : ∃ c : Bool, (if r = c then (1:ℤ) else -1) < 0 := by
-  Hint "Choose the opposite action with `refine ⟨!r, ?_⟩` and split on `r`."
+  Hint "Which relation between the two faces makes the row player lose?"
+  Hint (hidden := true) "Flip the given Boolean with `!`. A witness may depend on an input already fixed."
+  Hint (hidden := true) "Try `refine ⟨!r, ?_⟩`."
   refine ⟨!r, ?_⟩
-  cases r <;> decide
+  Hint "The payoff formula now compares a face with its opposite."
+  Hint (hidden := true) "Split on the given face."
+  Hint (hidden := true) "Try `cases r`."
+  cases r
+  Hint "Heads against tails is a mismatch."
+  Hint (hidden := true) "The payoff is `-1`."
+  Hint (hidden := true) "Try `decide`."
+  decide
+  Hint "Tails against heads is also a mismatch."
+  Hint (hidden := true) "Check the same strict comparison in the other case."
+  Hint (hidden := true) "Try `decide`."
+  decide

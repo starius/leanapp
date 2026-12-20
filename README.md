@@ -8,7 +8,7 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.9.0. The app has the games and a Lean console. Offline books and importing Lean
+Version 0.9.1. The app has the games and a Lean console. Offline books and importing Lean
 projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
@@ -68,6 +68,15 @@ bytes through selected mainnet rules using Core v28.0 as a reference. It does no
 claim exhaustive consensus coverage or equivalence with a Bitcoin Core node.
 The [0.9.0 implementation report](research/game-theory-bitcoin-implementation-2026-12-20.md)
 records the course coverage, proof checks, translations and release artifacts.
+
+The teaching revision introduces each new concept and notation before its
+exercise, with worked payoff and byte tables and brief Lean reminders. Each
+authored proof checkpoint has conceptual guidance and two optional, increasingly
+specific hints. These hints follow intermediate goals and student-chosen names.
+The [teaching review](research/course-teaching-review-2026-12-20.md) records the
+checks and remaining review limits.
+The [0.9.1 release record](research/course-teaching-release-2026-12-20.md)
+includes the signed packages, browser checks and substantial remaining RAM use.
 
 ## Lean console
 

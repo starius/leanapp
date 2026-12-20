@@ -1,37 +1,37 @@
 import GameApi
 
-/-- Use `rfl` when both sides of an equality reduce to the same value. -/
+/-- `rfl` closes an equality when its two sides compute to the same expression. For example, `rfl` proves `1 + 2 = 3`. First predict the result. If the two sides differ, calculation cannot make the claim true. -/
 TacticDoc rfl
 
-/-- Use `decide` to check a concrete proposition, such as an inequality between two known amounts. -/
+/-- `decide` checks a proposition with a computable decision procedure, such as `3 < 5`. It can check several concrete comparisons joined by `∧`. For larger Script traces, `decide +kernel` asks Lean’s kernel to perform the reduction. With unknown quantities, look for a general proof instead. -/
 TacticDoc decide
 
-/-- Use `exact h` to give a proof of the goal. A pair such as `⟨3, rfl⟩` supplies a witness and a proof about it. -/
+/-- `exact h` finishes a goal when `h` proves it. A rule can take arguments, as in `exact little_size 2 x`. To show that something exists, supply a value and its proof. For `∃ n : Nat, n + 1 = 4`, use `exact ⟨3, rfl⟩`. -/
 TacticDoc exact
 
-/-- Use `rw [h]` to replace the left side of an equality by its right side. Use `rw [← h]` to go backwards. -/
+/-- Given `h : a = b`, use `rw [h]` to replace `a` by `b` in the goal, or `rw [← h]` for the reverse. With `rw [h] at k`, only the fact named `k` changes. Rules in a list apply in order. -/
 TacticDoc rw
 
-/-- Use `have h := rule x` to record an intermediate result for the value `x`. -/
+/-- `have h := rule x` adds a fact named `h` while keeping the current goal. For instance, `have h := read_compact 7 []` records what happens when the encoded 7 is read back. -/
 TacticDoc «have»
 
-/-- Use `cases h` on an equality between matching constructors to identify their arguments. -/
+/-- `cases h` reasons by the ways a fact could be built. For an equality like `some (a, tail) = some (b, tail)`, both sides must have equal contents. Splitting this equality identifies the two numbers. -/
 TacticDoc cases
 
-/-- For a conjunction, `constructor` opens one goal for each part. -/
+/-- For a goal `P ∧ Q`, meaning that both claims hold, `constructor` creates two goals. Prove the first, then the second. The same tactic splits `P ↔ Q` into the two implications. -/
 TacticDoc constructor
 
-/-- Use `omega` to combine linear equations and inequalities on natural numbers or integers. -/
+/-- `omega` proves linear arithmetic on natural numbers and integers from the available hypotheses. For example, `a + b ≤ m` with natural numbers implies `b ≤ m`. Unfold any unfamiliar arithmetic definitions first. -/
 TacticDoc omega
 
-/-- Use `unfold fee` to expose the calculation behind a definition. -/
+/-- `unfold fee` replaces each occurrence of `fee a b` in the goal by its definition `a - b`. You can then use arithmetic reasoning on the result. -/
 TacticDoc unfold
 
-/-- Use `intro h` to assume the premise of an implication or introduce an arbitrary input. -/
+/-- For a goal `P → Q`, `intro h` puts the assumption `h : P` in the context and leaves `Q` to prove. For a universal claim it introduces an arbitrary input. -/
 TacticDoc intro
 
-/-- Use `simp [rule]` to simplify with a definition or equation. Add `at h` to work in a hypothesis. -/
+/-- `simp [f, rule]` opens the definition `f` and simplifies using the named rule and Lean’s standard simplifications. Write `simp [f] at h` to simplify the hypothesis `h` instead of the goal. -/
 TacticDoc simp
 
-/-- Use `apply rule` to replace the target by the premises of a matching rule. -/
+/-- `apply rule` matches the conclusion of a rule to the current goal. Its remaining assumptions become new goals. Use `exact` when you already have a complete proof. -/
 TacticDoc apply

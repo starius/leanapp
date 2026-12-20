@@ -6,27 +6,53 @@ World "Potential"
 Level 4
 Title "A neutral mutant"
 
-Introduction "A resident action can be a best response to itself without being evolutionarily stable. Suppose resident and mutant tie against residents. An evolutionary stability test then requires the resident to beat the mutant against mutants. Refute that extra test when every encounter pays the same."
+Introduction "In a symmetric population game, `u a b` is the payoff to action `a` against action `b`. Most individuals use a resident action `r`. A few newcomers use a distinct mutant action `m`. Higher payoffs are better again.
+
+A best reply to the resident may merely tie it. The stronger test `resistsPure u r` asks, for every distinct pure mutant, whether one of two things happens.
+
+* Against residents the resident earns strictly more than the mutant.
+* They tie against residents, but against mutants the resident earns strictly more than the mutant.
+
+In `neutralGame u` every encounter pays the same number `u`. Prove that `false` is a best response to itself but fails this resistance test. A tie in every encounter is exactly what makes the second part fail."
 
 def GT.resistsPure (u : Bool → Bool → ℚ) (r : Bool) : Prop :=
   ∀ m, m ≠ r → u m r < u r r ∨ (u m r = u r r ∧ u m m < u r m)
 
 def GT.neutralGame (u : ℚ) (_ _ : Bool) : ℚ := u
 
-/-- A resident must beat each distinct pure mutant against residents or, after a tie against residents, earn more than the mutant against mutants. -/
+/-- For each `m ≠ r`, compare payoffs against residents. Require `u m r < u r r`, or a tie and then `u m m < u r m` against mutants. This test considers pure mutant actions. -/
 DefinitionDoc GT.resistsPure as "resistsPure" insert "resistsPure"
 
-/-- In this symmetric game all encounters pay the same amount to each player, regardless of their actions. -/
+/-- In `neutralGame u a b`, every action `a` against every opponent `b` yields the same rational payoff `u`. -/
 DefinitionDoc GT.neutralGame as "neutralGame" insert "neutralGame"
 
 Statement (u : ℚ) : (∀ a, neutralGame u a false ≤ neutralGame u false false) ∧
     ¬ resistsPure (neutralGame u) false := by
-  Hint "Check the Nash inequality for each action. Then assume resistance and test the distinct mutant `true`. Simplify its strict comparisons with `simp [neutralGame]`."
+  Hint "Do the best-response and resistance tests treat ties alike?"
+  Hint (hidden := true) "Split the weak Nash comparison from the failure of resistance."
+  Hint (hidden := true) "Try `constructor`."
   constructor
-  · intro a
-    simp [neutralGame]
-  · intro h
-    have bad := h true (by decide)
-    simp [neutralGame] at bad
+  Hint "What could a different action earn against a resident in a neutral game?"
+  Hint (hidden := true) "Name any alternative to the resident action."
+  Hint (hidden := true) "Try `intro a`."
+  intro a
+  Hint "Both actions earn the constant payoff."
+  Hint (hidden := true) "Expand the neutral payoff and check the weak comparison."
+  Hint (hidden := true) "Try `simp [neutralGame]`."
+  simp [neutralGame]
+  Hint "To refute resistance, imagine it holds and test a distinct mutant."
+  Hint (hidden := true) "Introduce the proposed evidence of resistance."
+  Hint (hidden := true) "Try `intro h`."
+  intro h
+  Hint (strict := true) "Which action differs from the resident `false`?"
+  Hint (strict := true) (hidden := true) "Apply `{h}` to `true`. The short proof `by decide` confirms that the two actions differ."
+  Hint (strict := true) (hidden := true) "Try `have bad := {h} true (by decide)`."
+  have bad := h true (by decide)
+  Hint "Neither strict advantage is possible when every payoff is `u`."
+  Hint (hidden := true) "Simplify both branches of the resistance claim in `{bad}` to obtain a contradiction."
+  Hint (hidden := true) "Try `simp [neutralGame] at {bad}`."
+  simp [neutralGame] at bad
+
+Conclusion "The resident action is a Nash best response to itself. A distinct mutant can nevertheless tie the resident against both kinds of opponent, so this population fails even the test against pure mutants."
 
 NewDefinition GT.resistsPure GT.neutralGame

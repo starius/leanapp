@@ -6,4 +6,8 @@ import Game.Levels.Signatures.L04
 World "Signatures"
 Title "What a signature covers"
 
-Introduction "A verifier checks a signature against a public key and a message derived from the spend. Here the cryptographic checks and aggregate digests are supplied. We study the information they must receive."
+Introduction "A **signature** is evidence for a particular message under a public key. A node reconstructs the message from the spend and checks the signature against it. The message format matters. A field left out of the message cannot be checked by comparing that message alone.
+
+We separate three jobs. Read the signature’s format. Check that the supplied public key is the intended one. Assemble exactly the bytes the verifier needs.
+
+The examples take digests and the cryptographic checker as inputs. You will prove which checks a successful result entails and which fields occupy particular byte positions. You do not need keys or a live transaction."

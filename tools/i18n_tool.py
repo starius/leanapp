@@ -138,6 +138,40 @@ HEADING = re.compile(r"^(#{1,6})\s", re.M)
 LIST_ITEM = re.compile(r"^\s*(?:[*+-]|\d+\.)\s", re.M)
 
 
+def markdown_tables(text):
+    """Table shapes and integer cells, excluding protected code/math blocks."""
+    def cells(line):
+        parts = re.split(r"(?<!\\)\|", line.strip())
+        if len(parts) < 2:
+            return None
+        if not parts[0].strip():
+            parts.pop(0)
+        if parts and not parts[-1].strip():
+            parts.pop()
+        return [part.strip() for part in parts]
+
+    lines, tables, index = text.splitlines(), [], 1
+    while index < len(lines):
+        separator = cells(lines[index])
+        header = cells(lines[index - 1])
+        if not (header and separator and len(separator) >= 2
+                and all(re.fullmatch(r":?-{3,}:?", cell) for cell in separator)):
+            index += 1
+            continue
+        rows = [header, separator]
+        index += 1
+        while index < len(lines):
+            row = cells(lines[index])
+            if row is None:
+                break
+            rows.append(row)
+            index += 1
+        numbers = {(r, c): cell for r, row in enumerate(rows) for c, cell in enumerate(row)
+                   if re.fullmatch(r"[+-]?(?:[0-9]+|0x[0-9a-fA-F]+)", cell)}
+        tables.append(([len(row) for row in rows], numbers))
+    return tables
+
+
 def check_entry(e, s):
     """(errors, warnings) of a translation `s` of the template entry `e`"""
     errors, warnings = [], []
@@ -156,6 +190,12 @@ def check_entry(e, s):
         errors.append("HTML tags differ")
     if HEADING.findall(i18n_po.CODE_BLOCK.sub("", es_)) != HEADING.findall(i18n_po.CODE_BLOCK.sub("", em)):
         errors.append("headings differ")
+    source_tables, translated_tables = markdown_tables(m), markdown_tables(s)
+    if [shape for shape, _ in source_tables] != [shape for shape, _ in translated_tables]:
+        errors.append("table rows or columns differ")
+    elif any(numbers != translated[1] for (_, numbers), translated
+             in zip(source_tables, translated_tables)):
+        errors.append("integer data in table cells differ")
     # lean-i18n doubles the backslashes outside code in the template's texts (the client
     # doubles them to look a text up), but a translation is shown as it is: a backslash copied
     # from the template shows up as one, e.g. before a quote or a hard line break. A single

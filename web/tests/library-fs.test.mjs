@@ -34,7 +34,7 @@ test('library filesystem keeps no file bodies and bounds read-ahead across seeks
     fetch: async () => ({ ok: true, json: async () => ({ version: 1, packs: { p: {} }, files: { 'lib/世界.olean': ['p', 47, body.length], 'other/game.olean': ['unused', 0, 100] } }) }), self: {},
   })
   vm.runInContext(await readFile(new URL('../runtime/library-fs.js', import.meta.url), 'utf8'), context)
-  await context.leanInstallLibraries(FS, 'http://localhost/', ['p'], 'index.json')
+  await context.leanInstallLibraries(FS, 'http://localhost/', ['p'], 'index.json', (...args) => new Worker(...args))
   assert.equal(nodes.size, 1)
   assert.equal(requests.length, 0, 'mounting must not fetch library packs')
   const node = nodes.get('/content/lib/世界.olean'), target = new Uint8Array(body.length + 10)

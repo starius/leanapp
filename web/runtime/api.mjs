@@ -48,6 +48,7 @@ export function installApi(base, manifest) {
         if (!instance) return json({ error: 'Instance not found' }, 404)
         if (p[4] === 'check' && request.method === 'POST') {
           const input = await request.json()
+          if (instances.get(instance.id) !== instance) return json({ error: 'Instance not found' }, 404)
           instance.phase = engine.worker ? 'checking' : 'loading'
           try { return json(await engine.check(instance.game, input, readJSON, readText)) }
           finally { instance.phase = 'idle' }

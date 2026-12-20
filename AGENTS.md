@@ -12,6 +12,20 @@ instruction takes precedence. Apply them to both existing work and new courses.
 - Organize subject courses into a coherent progression with stated prerequisites,
   small exercises, useful hints and capstones. Distinguish a complete curriculum
   from a pilot or a narrower subset. Do not advertise missing material as taught.
+- Assume students are new to the subject and have only basic Lean knowledge.
+  Explain a new concept, function, its arguments and notation before asking the
+  student to use it. Give a concrete worked example, table or diagram when it
+  makes the representation clearer; students must not have to guess an API.
+- Lessons may rely on earlier worlds and levels of the same game. Do not assume
+  another game was played or remembered. Include brief Lean reminders in early
+  worlds and reminders of subject prerequisites when they first become useful.
+- Provide enough hints to solve every task. Begin with the idea, then offer
+  optional hints that move toward the next tactic. Avoid revealing a complete
+  answer immediately. Attach guidance to actual intermediate proof states and
+  branches; use matched variable names when suggesting tactics.
+- Check hint matching and progressive reveal through the real proof API and UI,
+  including partial proofs. Counting hints or successfully replaying the final
+  reference alone does not establish that a lesson is learnable.
 - Reuse existing games and proved mathematics where suitable, but review the exact
   definitions and assumptions. Preserve the intended mathematics rather than
   weakening a statement to make a port or reference proof pass.

@@ -7,4 +7,8 @@ import Game.Levels.Encoding.L05
 World "Encoding"
 Title "Transaction bytes"
 
-Introduction "The order is version, counted inputs, counted outputs and locktime. A transaction with witness data also carries a marker and flag after the version, then one witness stack per input before locktime."
+Introduction "Two nodes must agree on which bytes describe the same payment. **Serialization** puts the fields of a transaction into a specified order. Counts tell the reader how many entries come next.
+
+The basic layout is `version → input count → inputs → output count → outputs → locktime`. Each input names an outpoint, carries a short program and has a sequence number. Each output holds an eight-byte amount and a spending program.
+
+The newer witness layout can carry additional evidence for each input. You will compare both layouts and see which bytes determine the identifier used by the next payment. All list lengths in these exercises fit an unsigned 64-bit count."

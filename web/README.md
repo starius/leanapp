@@ -21,6 +21,13 @@ across Android and the web.
   They state which checks and inputs are supplied and cannot validate real
   payments or establish full agreement with Bitcoin Core.
 
+Both courses assume basic Lean and no previous study of the subject. Lessons
+introduce new notation and functions with examples; the opening worlds include
+worked payoff and little-endian byte tables. Conceptual hints appear at each
+authored proof checkpoint. Further hints reveal a method and then a concrete
+next command, with the student's variable names. The sources and translations
+are shared with Android.
+
 ## Verification status
 
 Desktop Chromium 159 tests used a plain static server. They include earlier
@@ -46,6 +53,13 @@ nested-URL checks and course checks at the root URL.
   reference uses symbolic field lengths to stay within the browser call stack.
   A manually entered byte-by-byte `rfl` can still reach that limit. See the
   [0.9.0 implementation report](../research/game-theory-bitcoin-implementation-2026-12-20.md).
+- The 0.9.1 teaching revision checks all 535 authored hint checkpoints and 4,878
+  localized variants, including renamed binders. Both full game replays pass.
+  Actual English, Russian and Ukrainian UI tests pass 84 individual hint reveals,
+  failed-command recovery, saved help and translated table layout. The shared
+  table styling also fits the signed APK's mobile client in Chromium. See the
+  [teaching release record](../research/course-teaching-release-2026-12-20.md)
+  for the package comparison, limits and remaining high memory consumption.
 - Inventory categories fall back to an available category when switching games.
   The shared-client regression covers the Game Theory-to-Bitcoin transition.
 - Real Lean 4.36: initial goals, rejection of a wrong proof, and completed proofs in
@@ -88,8 +102,10 @@ The generated loader also avoids duplicate aliases for Lean exports and unused
 dynamic-linking globals, caches symbol indices, creates threads on demand and
 retains at most one idle thread. Function-table ordering is preserved for native
 symbol lookup across threads. Old diagnostic versions are discarded. A transport
-worker owns the shared engine buffer; the page holds a message port, so stopping
-or switching engines releases the old heap without waiting for page garbage collection.
+worker owns the shared engine buffer; the page holds a message port. On stop,
+the engine owner requests termination of its pthreads and I/O workers before a
+replacement starts, with a two-second fallback. An acknowledgment confirms those
+requests were issued; it does not guarantee prompt reclamation of process RSS.
 
 In the same Chromium 159 setup, the Nix NNG sample's Tutorial/1 with `rfl` reduced
 settled renderer RSS from **5.89 GiB to about 2.9 GiB** (about 50%). This is a Linux

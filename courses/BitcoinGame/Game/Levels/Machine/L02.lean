@@ -5,10 +5,14 @@ Level 2
 
 Title "Addition"
 
-Introduction "Opcode 147 is `OP_ADD`. It consumes two numbers and pushes their sum. Predict the new top while preserving the deeper item."
+Introduction "The opcode 147, written `OP_ADD`, removes two items, reads each as a Script number, and pushes their sum. Deeper items stay where they were. For example, adding on `[[4], [1], [8]]` leaves `[[5], [8]]`.
+
+In the goal the code is `[147]` and the starting stack is `[[3], [2], [9]]`. Supply the byte `n` for the result of the addition. The lower item 9 lets you check whether the operation consumed exactly two items."
 
 open Bitcoin
 
 Statement : ∃ n : UInt8, execute [147] [[3],[2],[9]] = .ok [[n],[9]] := by
-  Hint "The item 9 does not take part in the addition."
+  Hint "Which two numbers can the instruction reach from the top before it pushes anything?"
+  Hint (hidden := true) "Add 3 and 2. Give that byte as your single witness and check the stack equality with `by decide +kernel`."
+  Hint (hidden := true) "Enter `exact ⟨5, by decide +kernel⟩`."
   exact ⟨5, by decide +kernel⟩

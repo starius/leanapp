@@ -5,7 +5,7 @@
     {
       "id": "Profiles",
       "concept": "Reading a game",
-      "summary": "A strategy specifies what a player will do. In a simultaneous game with one decision each, a strategy is just an action. A profile gives one action for every player. The table assigns each profile a pair of payoffs, with the row player first.",
+      "summary": "A game describes who makes decisions, what choices they have and how each combination of choices affects each player. A player can be a person or a firm. A payoff is a number that ranks outcomes for that player. A higher number is better.\n\nOur two firms choose at the same time, so neither sees the other’s choice first. Each possible choice is an action. A strategy is a plan for how to act. With just one decision and no observation, a plan can simply name one action. A profile lists one choice per player.\n\nYou will read a payoff table, describe a change by just one firm and see why private gain can reduce their combined earnings. In Lean the goal after `⊢` is what remains to prove. Enter one tactic at a time. The hints change as the goal changes.",
       "goals": [
         {
           "level": 1,
@@ -36,7 +36,7 @@
     {
       "id": "Dominance",
       "concept": "Dominance and elimination",
-      "summary": "An action strictly dominates another if it pays more against every opponent action. We use weak dominance for at least as much everywhere. Some texts also require a strict gain somewhere. The tie example below meets both weak conventions.",
+      "summary": "Can a player choose well without guessing what the other will do? Hold the opponent’s action fixed and compare your own payoffs. Repeat for every possible opponent action. If one action always pays strictly more than another, it strictly dominates that alternative.\n\nWe say one action weakly dominates another when it pays at least as much in every case. Some books also require a strict gain somewhere. Our investment example satisfies both conventions. A strictly dominated action can be deleted from consideration. That may change the choices left for the other player.",
       "goals": [
         {
           "level": 1,
@@ -73,7 +73,7 @@
     {
       "id": "PureNash",
       "concept": "Mutual best responses",
-      "summary": "A best response maximizes a player’s own payoff given the other actions. A pure Nash equilibrium is a profile where each player is best responding. Ties are allowed. Look for profitable unilateral deviations to rule a profile out.",
+      "summary": "A best response is an action giving the largest payoff against the other players’ specified choices. Several actions can tie for best. To test a response, keep everyone else fixed and check that no replacement earns more.\n\nA pure strategy here chooses one action with certainty. A pure Nash equilibrium is a profile in which everyone is already playing a best response. A player could change, but no one can gain by changing alone. Unlike a dominance test, an equilibrium test holds the other players at the particular choices in the profile.",
       "goals": [
         {
           "level": 1,
@@ -110,7 +110,7 @@
     {
       "id": "Lotteries",
       "concept": "Lotteries and expected utility",
-      "summary": "A lottery assigns nonnegative weights totaling one. We now assume payoffs measure utility for lotteries, so the average is meaningful. A ranking of sure outcomes alone cannot justify this step. We use exact fractions rather than rounded decimals.",
+      "summary": "If a player can draw a ticket or take a sure prize, how should the two be compared? A lottery assigns a probability to each possible outcome. Each probability is nonnegative and together they sum to one. An outcome with probability zero never occurs, while one with probability one is certain.\n\nWe will assign utility numbers to outcomes and evaluate a lottery by its probability-weighted average, called expected utility. This adds a modeling assumption. Merely knowing which sure prize someone likes more does not tell us how they trade risk against reward. We use rational numbers, written `ℚ`, so fractions are exact.",
       "goals": [
         {
           "level": 1,
@@ -147,7 +147,7 @@
     {
       "id": "Mixing",
       "concept": "Mixed strategies",
-      "summary": "In matching pennies each player secretly shows heads or tails. The row player receives one for a match and loses one for a mismatch. The column player gets the opposite payoff. Let `p` and `q` denote independent probabilities of heads.",
+      "summary": "What if every predictable choice can be exploited? In matching pennies each player secretly chooses which side of a coin to show. The row player wins one unit if the sides match and loses one if they differ. The column player gets the opposite amount. Their payoffs sum to zero, so this is a zero-sum game.\n\nA pure strategy picks one side for certain. A mixed strategy specifies probabilities for the two sides. We will first rule out a stable pair of pure choices, then let the players randomize independently and look for a pair of mixtures neither player can improve on.",
       "goals": [
         {
           "level": 1,
@@ -184,7 +184,7 @@
     {
       "id": "Minimax",
       "concept": "Security and minimax",
-      "summary": "A security guarantee holds against every response. The row player seeks a lower bound and the column player an upper bound. If they can secure the same number, that number is the value. We prove it directly for matching pennies.",
+      "summary": "In a zero-sum game, what can you guarantee without relying on your opponent to play a particular way? The row player wants a high payoff, so looks for a floor that holds against every column choice. The column player wants that same payoff low, so looks for a ceiling that holds against every row choice.\n\nThe best floor is the maximin. The lowest ceiling is the minimax. If a pair of strategies secures the same number from below and above, that number is the value of the game. We will verify both guarantees directly for matching pennies.",
       "goals": [
         {
           "level": 1,
@@ -215,7 +215,7 @@
     {
       "id": "Trees",
       "concept": "Moving second",
-      "summary": "In a game tree each decision follows a history. With perfect information, the mover observes the history before choosing. A strategy specifies an action at each of that player’s decision points, including those never reached in play.",
+      "summary": "Timing changes what a plan can accomplish. A game tree begins at a starting point called the root. Each decision leads along a branch. The sequence of moves so far is the history. Under perfect information the player about to move observes that entire history.\n\nA strategy gives a choice at each of a player’s decision points, even ones that may never be reached. To solve a finite tree by backward induction, work out the best choices at the last decisions, then use their consequences at earlier decisions.",
       "goals": [
         {
           "level": 1,
@@ -252,7 +252,7 @@
     {
       "id": "Bargaining",
       "concept": "Credibility and bargaining",
-      "summary": "A subgame-perfect equilibrium must be Nash in every subgame. Test plans after histories that equilibrium play avoids. In a bargaining game the responder’s plan for each offer determines what the proposer can secure.",
+      "summary": "Imagine hearing a threat you suspect the other player would never carry out. How can we test it? A subgame is the part of a game starting at a decision where the history is known, including every continuation from there. In our trees each decision starts such a subgame.\n\nA subgame-perfect equilibrium is a profile that is Nash in every subgame. This includes decisions that equilibrium play never reaches. We will use this requirement first to test an entry threat and then to solve a bargaining problem by working back from the responder’s decisions.",
       "goals": [
         {
           "level": 1,
@@ -283,7 +283,7 @@
     {
       "id": "Information",
       "concept": "Chance and hidden histories",
-      "summary": "Chance chooses a state according to known probabilities. An information set groups histories a player cannot distinguish. A plan must prescribe the same action throughout that set. A player with perfect recall remembers earlier information and personal choices.",
+      "summary": "A decision can depend on what a player knows. A chance node selects a state using stated probabilities. An information set groups decision points that a player cannot tell apart. At all points in one information set a pure strategy must prescribe the same action.\n\nWe will compare guessing before and after learning a state. We will also ask what happens if a player forgets an earlier visit to the same decision. A player with perfect recall remembers their earlier information and actions.",
       "goals": [
         {
           "level": 1,
@@ -314,7 +314,7 @@
     {
       "id": "Repetition",
       "concept": "The shadow of the future",
-      "summary": "Revisit the prisoner’s dilemma. A round pays each cooperator `3` if both cooperate, a lone defector `5`, the exploited player `0` and each mutual defector `1`. A repeated strategy specifies what to do after every observed history.",
+      "summary": "Would the two firms still defect if they expected to meet again? In a repeated game the players face the same one-round game many times. Suppose they observe both actions at the end of each round. A strategy specifies what to do after every history, so today’s choice may affect tomorrow’s response.\n\nFirst consider a known final round and work backward. Then remove the fixed ending. We will ask how much a player must care about future payoffs for the threat of a lasting punishment to discourage a one-time deviation.",
       "goals": [
         {
           "level": 1,
@@ -345,7 +345,7 @@
     {
       "id": "Bayesian",
       "concept": "Private types and Bayesian games",
-      "summary": "A buyer privately knows whether demand is high or low, each with probability one half. The buyer chooses whether to purchase while a seller simultaneously sets a premium or standard price. An independent fair draw determines product performance. We multiply all expectations by two to keep the comparisons integral.",
+      "summary": "A buyer privately knows whether demand is high or low. This private information is the buyer’s type. The seller knows that the two types are equally likely but cannot see which one arrived. Such games, in which players have beliefs about private types, are called Bayesian games.\n\nThe buyer decides whether to purchase at the same time as the seller chooses a premium or standard price. Neither sees the other’s decision first. The product then succeeds or fails with equal probability, independently of demand. The buyer averages over product performance while knowing their own type. The seller averages over the two hidden types.\n\nAn average of two equally likely numbers is their sum divided by two. We double expected payoffs so that we can compare integer sums without changing anyone’s preference.",
       "goals": [
         {
           "level": 1,
@@ -376,7 +376,7 @@
     {
       "id": "Signaling",
       "concept": "Signaling and beliefs",
-      "summary": "A worker privately observes productivity, then decides whether to earn a degree. An employer sees the degree choice and decides whether to hire. Both types have positive prior probability. We test a separating assessment in which each observed signal identifies one type with certainty.",
+      "summary": "Can a degree reveal something the employer cannot observe? A worker knows whether their productivity is high or low. The worker sends a signal by choosing whether to obtain a degree. The employer observes that choice, forms a belief about productivity and decides whether to hire.\n\nEducation is cheaper for the high type. If the two types choose different messages, the employer can infer the type from the message. This is called separation. We must check that workers want to send those messages, that employers want to act on them, and that the beliefs agree with what the workers actually do.",
       "goals": [
         {
           "level": 1,
@@ -407,7 +407,7 @@
     {
       "id": "Auctions",
       "concept": "Second-price auctions",
-      "summary": "A bidder privately values one item at `v`. Winning pays value minus the highest rival bid. Losing pays zero. The bidder considered here wins ties. Bids and values are integers, and there are no budget constraints or externalities. Hold the rival bid fixed throughout.",
+      "summary": "In a sealed-bid auction each bidder submits a bid without seeing the others’ bids. The highest bid wins. Under the second-price rule, the winner pays the highest bid among the other bidders. This creates a gap between the bid that decides who wins and the price the winner pays.\n\nStudy one bidder with a private value for the item. Assume this bidder wins ties, losing costs nothing, and there are no budgets or effects from which rival wins. We use integer values and bids. By holding the highest rival bid fixed at an arbitrary number, we can compare strategies without guessing its probability distribution.",
       "goals": [
         {
           "level": 1,
@@ -438,7 +438,7 @@
     {
       "id": "Correlation",
       "concept": "Private recommendations",
-      "summary": "A mediator flips a fair coin and privately recommends the same meeting place to both players. Meeting pays each player one and missing pays zero. A correlated equilibrium is a joint law under which no player benefits by disobeying a recommendation, given what that player learns from it.",
+      "summary": "Two friends want to meet. Each chooses the park (`false`) or the café (`true`) and earns one if they meet, zero if they miss. A mediator flips one fair coin and privately recommends the same place to both friends. Each friend sees only their own recommendation and knows how the mediator works.\n\nA joint distribution gives the probability of each pair of recommendations. The recommendations can be correlated, so hearing your own may tell you something about the other person’s. A correlated equilibrium is a joint distribution with the following property. If everyone else obeys, no player can gain by changing their action in response to a recommendation.",
       "goals": [
         {
           "level": 1,
@@ -475,7 +475,7 @@
     {
       "id": "Coalitions",
       "concept": "Cooperation and matching",
-      "summary": "Two partners can earn `2` and `4` alone or `10` together. With transferable utility they may divide the total freely. An allocation is in the core if it distributes the entire value and no coalition can secure more on its own.",
+      "summary": "So far we asked what one player could gain by changing a strategy. Now ask what a group of players, called a coalition, could achieve together. When value can be transferred between partners they can negotiate how to divide their total earnings.\n\nWe will compare two questions about a proposed division. Can any group improve by leaving? How much does each partner contribute? We then study matching, where a worker and a firm can leave their assigned partners to form a new pair if both would benefit.",
       "goals": [
         {
           "level": 1,
@@ -506,7 +506,7 @@
     {
       "id": "Potential",
       "concept": "Congestion and evolution",
-      "summary": "Two drivers each choose one of two roads. The cost is the number of drivers on the chosen road. A potential is a single number that tracks unilateral incentives. Here players minimize costs, so a strictly improving move must lower the potential.",
+      "summary": "Suppose drivers keep switching roads whenever they can shorten their own travel time. Could the process circle back to an earlier traffic pattern? A useful way to rule out cycles is to find a number, called a potential, that falls every time a driver improves.\n\nHere two drivers choose between two roads. Each driver wants to minimize cost, so a smaller number is better. We will find a potential that changes by exactly the same amount as the switching driver’s cost. Then we will examine a different kind of stability, asking how a population fares against newcomers.",
       "goals": [
         {
           "level": 1,
@@ -537,7 +537,7 @@
     {
       "id": "Existence",
       "concept": "From a fixed point to Nash",
-      "summary": "For a finite game with nonempty action sets, each mixed strategy lies in a probability simplex. With two actions the simplex is an interval. Nash’s adjustment adds profitable gains and normalizes. Brouwer’s theorem supplies a fixed point for a continuous self-map of the product of simplices. Here we prove the incentive argument for two actions, conditional on a fixed point. We do not prove Brouwer’s theorem.",
+      "summary": "Why should a finite game have a mixed Nash equilibrium at all? A standard proof constructs a rule that nudges a strategy toward actions with higher payoffs. A fixed point of a rule is an input the rule leaves unchanged. The proof has to explain both why such a point exists and why it is an equilibrium.\n\nA mixed strategy is a vector of nonnegative probabilities adding to one, called a point of the probability simplex. For two actions it is enough to specify one probability `p` in the interval from zero to one. The other probability is `1 - p`. With two such players the pair of probabilities lies in a square.\n\nBrouwer’s fixed-point theorem ensures a continuous map from that square to itself has a fixed point. Continuity means that small changes in inputs cause only small changes in outputs. We will study the adjustment formula and prove the incentive conclusion given a fixed point. We do not prove Brouwer’s theorem or construct the point here.",
       "goals": [
         {
           "level": 1,
@@ -574,7 +574,7 @@
     {
       "id": "FiniteGames",
       "concept": "Bonus · Who can force a win?",
-      "summary": "Two players take turns choosing a bit. The second sees the first move. The table `win a b` is true exactly when the first player wins. Determinacy asks whether someone has a strategy that wins against every reply. Nash equilibrium instead asks whether anyone can gain by deviating from a specified profile.",
+      "summary": "In this branch exactly one player wins, and both players see every move already made. Player I chooses a bit `a`. Player II observes it and answers with a bit `b`. A bit is one of the two values `false` and `true`. The table entry `win a b` is `true` when I wins and `false` when II wins.\n\nFor example, suppose I wins when the bits differ. Neither opening always wins, but II can copy whichever bit I plays. Copying is a strategy because it specifies a response to every possible opening.\n\nA winning strategy guarantees victory against every legal reply. A game is determined if one player has such a strategy. Nash equilibrium asks a different question about a specified profile of strategies. Could either player do better by changing their own strategy alone?",
       "goals": [
         {
           "level": 1,
@@ -605,7 +605,7 @@
     {
       "id": "InfiniteGames",
       "concept": "Bonus · Infinite play",
-      "summary": "Players now alternate natural numbers forever. Player I moves at even positions starting at zero, player II at odd positions. A payoff set contains the runs won by I. A strategy can depend only on the finite history before its move. A winning strategy must work along every run that follows it.",
+      "summary": "Players I and II now take turns choosing natural numbers forever, with every earlier move visible. A completed play, or run, is an infinite sequence. A payoff set specifies exactly the runs won by I. All remaining runs are wins for II.\n\nFor instance, a rule might award I the win if the very first number is seven, or if seven occurs at any point. For each rule we can ask two different questions. Can someone force a win? Can we certify that I has won using just a finite beginning of a run?\n\nWe will prove specific examples and then see why asking for determinacy of every possible payoff set leads to a question about the foundations of mathematics.",
       "goals": [
         {
           "level": 1,

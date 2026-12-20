@@ -10,6 +10,13 @@ Basic functions, cases, quantifiers and inequalities are useful prerequisites.
 Probability and expected utility are introduced before mixed strategies.
 Microeconomics is optional preparation, not a requirement to learn an API.
 
+No prior game theory or other game is assumed. The opening payoff table explains
+who chooses a row or column and whose payoff appears first. Later lessons
+introduce each new representation and its arguments before using it. Brief Lean
+reminders accompany early proof moves. At each authored proof checkpoint, an
+initial conceptual hint is followed by two optional hints that move from a
+method to a concrete next command, using the student's own binder names.
+
 | World | Subject |
 |---|---|
 | Reading a game | Actions, profiles, payoffs and unilateral changes |

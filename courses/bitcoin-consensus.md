@@ -9,6 +9,13 @@ The reference is **Bitcoin mainnet and Bitcoin Core v28.0**. Small fixtures make
 the steps readable; each world states its interfaces, assumptions and limits.
 Basic lists, equality, cases and arithmetic are useful prerequisites.
 
+No prior Bitcoin knowledge or other game is assumed. The first exercise explains
+both arguments of the byte encoder, derives `500 = 244 + 1 * 256`, and shows the
+two emitted bytes and their weights in a table. New representations, rule inputs
+and notation are explained before later exercises use them. Each authored proof
+checkpoint starts with conceptual guidance and offers two optional hints toward
+the next command, including names chosen by the student.
+
 | World | Subject |
 |---|---|
 | Bytes | Low-byte-first words, field widths and preserved suffixes |

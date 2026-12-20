@@ -7,4 +7,8 @@ import Game.Levels.Commitments.L05
 World "Commitments"
 Title "Inside a block"
 
-Introduction "A serialized block begins with a fixed header and a CompactSize transaction count. The first transaction is a coinbase. The header commits to the ordered transaction IDs, while a separate coinbase output can commit to witness data."
+Introduction "A block starts with a short **header**, then a CompactSize transaction count and the ordered transactions. The first transaction is the coinbase. How can a short header refer to an entire list?
+
+A **commitment** records a digest computed from data so that a node can later recompute it and check for a match. Bitcoin groups transaction IDs in a tree. Each parent is a digest of two child digests. The last remaining digest is the **Merkle root** stored in the header.
+
+The basic IDs leave witness data out. An additional commitment in the coinbase can cover the witnesses. In these exercises the relevant hash functions and comparisons are supplied."
