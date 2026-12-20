@@ -1,0 +1,2187 @@
+msgid ""
+msgstr "Project-Id-Version: PeterQJD/AbstractAlgebraGame\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Game-Revision: 00482712ccb03f639ffe8193fd21fc464b91aa41\n"
+"Last-Translator: NLLB-200; technical checks and terminology by Codex\n"
+"X-Machine-Translation: JustFrederik/nllb-200-distilled-600M-ct2-int8@302d78f00e6fdb50a1064059df7c392b735e9d05\n"
+"X-Review-Scope: Code/math/markup preservation and terminology; native-speaker review pending"
+
+#: Game.lean:24
+msgid "*Game version 0.3 (December 2026)*\n"
+"\n"
+"## About this game\n"
+"\n"
+"The game has five worlds:\n"
+"\n"
+"* **Tutorial World** introduces the Lean tactics used throughout the game.\n"
+"* **Semigroup World**, **Monoid World**, **Inverse Semigroup World** and **Group World**\n"
+"  build up the basic theory of each structure from its axioms.\n"
+"\n"
+"After Tutorial World, the worlds unlock as you complete the ones they build on.\n"
+"\n"
+"## What's new in version 0.3\n"
+"\n"
+"* Inverse Semigroup World now includes the axiom that inverses are unique, and five new levels\n"
+"  building up to the theorem that idempotents commute. Its levels have been reordered, so the\n"
+"  levels marked as completed in that world may not match the ones you played.\n"
+"* A new final level in Group World: every group is an inverse semigroup.\n"
+"* Group World now opens as soon as you complete Monoid World.\n"
+"\n"
+"## Progress saving\n"
+"\n"
+"The game stores your progress in your local browser storage.\n"
+"If you delete it, your progress will be lost!\n"
+"\n"
+"Warning: In most browsers, deleting cookies will also clear the local storage\n"
+"(or \"local site data\"). Make sure to download your game progress first!\n"
+"\n"
+"## Credits\n"
+"\n"
+"* **Creators:** Peter Davidson, Alexander Brown, Adam Kennedy (University of Strathclyde)\n"
+"* **Game Engine:** Alexander Bentkamp, Jon Eugster, Patrick Massot\n"
+"\n"
+"## Problems?\n"
+"\n"
+"If you experience issues or bugs, please open a GitHub issue:\n"
+"\n"
+"* For issues with the game engine, please open an\n"
+"[issue at the lean4game](https://github.com/leanprover-community/lean4game/issues) repo.\n"
+"* For issues about the game's content, please open an\n"
+"[issue at the Abstract Algebra Game](https://github.com/PeterQJD/AbstractAlgebraGame/issues) repo."
+msgstr "*游戏版本0.3 (2026年12月) *\n"
+"\n"
+"## 关于这场比赛\n"
+"\n"
+"游戏有五个世界:\n"
+"\n"
+"* 在游戏中使用的精益策略.\n"
+"* 半群世界,单极世界,逆半群世界和群世界\n"
+"建立每个结构的基本理论,\n"
+"\n"
+"在教程世界之后,当你完成他们建立的世界时,\n"
+"\n"
+"## 什么是新版本0.3\n"
+"\n"
+"* 逆半群世界现在加入了逆元唯一性公理，以及五个新关卡，\n"
+"逐步证明幂等元之间可交换的定理。 它的水平已经被重新排序,\n"
+"在那个世界中标记为完成的水平可能与你玩的水平不匹配.\n"
+"* 在群世界中,一个新的最终水平:每个组都是反向半组.\n"
+"* 团队世界将在你完成 Monoid 世界后开放.\n"
+"\n"
+"## 进步储蓄\n"
+"\n"
+"游戏将您的进展存储在本地浏览器存储中. 如果你删除它,你的进步将会丢失!\n"
+"\n"
+"注意:在大多数浏览器中,删除cookies也会清除本地存储 (或\"本地网站数据\"). 首先要下载你的游戏进展!\n"
+"\n"
+"## 资金\n"
+"\n"
+"* **创作者:**彼得·戴维森,亚历山大·布朗,亚当·肯尼迪 (斯特拉特克莱德大学)\n"
+"* 游戏引擎:** 亚历山大·宾坎普,乔恩·尤格斯特,帕特里克·马苏特\n"
+"\n"
+"## 有什么问题?\n"
+"\n"
+"如果您遇到问题或错误,请打开GitHub问题:\n"
+"\n"
+"* 对于游戏引擎的问题,请打开一个\n"
+"[issue at the lean4game](https://github.com/leanprover-community/lean4game/issues) 收费.\n"
+"* 对于游戏内容的问题,请打开一个\n"
+"[issue at the Abstract Algebra Game](https://github.com/PeterQJD/AbstractAlgebraGame/issues) 收费."
+
+#. §0: $G$
+#. §1: $a, b ∈ G$
+#. §2: $a * b = b * a$
+#: Game/Doc/Definitions.lean:54
+msgid "A **commutative group** is a group §0 that has a commutative binary operation: for all elements §1, §2."
+msgstr "一个*交换组*是一个 §0 组,具有交换式二进制运算:对于所有元素 §1, §2."
+
+#. §0: $M$
+#. §1: $a, b ∈ M$
+#. §2: $a * b = b * a$
+#: Game/Doc/Definitions.lean:41
+msgid "A **commutative monoid** is a monoid §0 that has a commutative binary operation: for all elements §1, §2."
+msgstr "一个**交换单元**是一个单元 §0 具有交换二进制操作的单元:对于所有元素 §1, §2."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b = b * a$
+#: Game/Doc/Definitions.lean:20
+msgid "A **commutative semigroup** is a semigroup §0 that has a commutative binary operation: for all elements §1, §2."
+msgstr "交换性半组是一个交换式二进制操作的半组 §0:对于所有元素 §1, §2."
+
+#. §0: $G$
+#. §1: $a ∈ G$
+#. §2: $a * a⁻¹ = e$
+#. §3: $a⁻¹ * a = e$
+#: Game/Doc/Definitions.lean:48
+msgid "A **group** §0 is a monoid in which every element has a unique inverse: for all §1, §2 and §3."
+msgstr "一个**组** §0 是一个单形,其中每个元素都有独特的逆向:对于所有 §1, §2 和 §3."
+
+#. §0: $M$
+#. §1: $e ∈ M$
+#. §2: $a ∈ M$
+#. §3: $e * a = a$
+#. §4: $a * e = a$
+#: Game/Doc/Definitions.lean:36
+msgid "A **monoid** §0 is a semigroup with the additional property of having an **identity element**. An identity element §1 is such that for all §2, §3 and §4."
+msgstr "一个**幺半群** §0是一个半组,具有具有**身份元素**的额外属性. 一个身份元素 §1 是这样的,对于所有 §2, §3 和 §4."
+
+#. §0: $S$
+#. §1: $*$
+#. §2: $a, b, c ∈ S$
+#. §3: $(a * b) * c = a * (b * c)$
+#: Game/Doc/Definitions.lean:10
+msgid "A **semigroup** is a set §0 equipped with an associative binary operation. The binary operation is denoted by §1 and the associativity axiom states that for all elements §2, §3."
+msgstr "一个半组是一个集合. §0 配合二进制操作. 二进制运算由 §1 标示,关联性定理指出,对于所有元素 §2, §3."
+
+#: Game/Levels/MonoidWorld/L02_id_id.lean:8
+msgid "A Simple Identity"
+msgstr "一个简单的身份"
+
+#: Game/Levels/GroupWorld/L02_trick.lean:7
+msgid "A Useful Trick"
+msgstr "一个有用的技巧"
+
+#. §0: $a, b, c$
+#. §1: $(a * b) * c = a * (b * c)$
+#. §2: $(a * b) * c$
+#. §3: $a * b * c$
+#. §4: `rewrite [mul_assoc]`
+#. §5: `rfl`
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:13
+msgid "A binary operation is **associative** if for all §0, we have §1.\n"
+"\n"
+"Note that Lean will display §2 as §3 (this means that Lean automatically\n"
+"associates * on the left.)\n"
+"\n"
+"A **semigroup** is a set together with an associative multiplication.\n"
+"\n"
+"Check that the associative rule holds by writing §4 followed by §5."
+msgstr "如果对所有 §0 则我们有 §1.\n"
+"\n"
+"请注意,Lean将 §2 显示为 §3 (这意味着左边的 Lean 自动连接*).\n"
+"\n"
+"一个半组是一个集合与协同乘法相结合.\n"
+"\n"
+"检查关联规则是否适用,写下 §4 后面是 §5."
+
+#: Game.lean:70
+msgid "A game for students new to abstract algebra."
+msgstr "这是一款对抽象代数的新生游戏."
+
+#. §0: $x * a = b$
+#. §1: $x = b * a⁻¹$
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:9
+msgid "A group provides enough structure for us to solve simple equations of the form §0.\n"
+"\n"
+"You'll use all the group axioms to show that §1."
+msgstr "一组为我们提供了足够的结构来解决表格 §0 的简单方程.\n"
+"\n"
+"你将使用所有集团定理来证明 §1."
+
+#. §0: `exact`
+#. §1: `exact h`
+#. §2: `h`
+#. §3: `rewrite`
+#. §4: `exact`
+#. §5: `x=z`
+#. §6: `x=y`
+#. §7: `y=z`
+#: Game/Levels/TutorialWorld/L04_exact.lean:8
+msgid "A hypothesis can be used to rewrite a goal. It can also be used to close a goal if the current goal state matches the hypothesis exactly.\n"
+"\n"
+"The §0 tactic does precisely this job. The syntax is §1, where §2 is the hypothesis that matches the goal.\n"
+"\n"
+"Use a single §3 and §4 to prove that §5 whenever §6 and §7."
+msgstr "假设可以用来重写目标. 如果当前的目标状态与假设完全匹配,它也可以用于关闭目标.\n"
+"\n"
+"其他 §0 战术就能做到这一点. 语法是 §1,其中 §2 是与目标相匹配的假设.\n"
+"\n"
+"使用单一的 §3 和 §4 证明 §5 每当 §6 和 §7."
+
+#. §0: `rewrite [← ]`
+#. §1: `mul_id`
+#. §2: `mul_inv`
+#. §3: $e$
+#. §4: $e$
+#. §5: $a * a⁻¹$
+#. §6: $a⁻¹ * a$
+#. §7: $a$
+#. §8: `rewrite [← mul_id]`
+#. §9: `rewrite [← mul_inv]`
+#. §10: `nth_rewrite`
+#: Game/Levels/GroupWorld/L02_trick.lean:9
+msgid "A simple, yet useful trick, is to use §0 with §1 and §2 (or their companion axioms) to introduce the identity element §3 and to replace §4 with the product §5 or §6 for some group element §7.\n"
+"\n"
+"Try both approaches to close the goal of this level. Remember that you will need to specify the variable on which you wish to apply §8 or §9.\n"
+"\n"
+"You can also use this trick with §10."
+msgstr "一个简单,但有用的技巧是使用 §0 与 §1 和 §2 (或它们的伴随式定理) 引入身份元素 §3 和替换 §4 与某些组元素 §7 的产品 §5 或 §6.\n"
+"\n"
+"试用两种方法来完成这个水平的目标. 请记住,您需要指定您希望应用 §8 或 §9 的变量.\n"
+"\n"
+"你也可以用这个技巧在 §10 上."
+
+#: Game/Levels/TutorialWorld/L09_specialize.lean:28
+msgid "Almost there."
+msgstr "几乎到了."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a⁻¹ ∈ S$
+#. §3: $a * a⁻¹ * a = a$
+#. §4: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §5: `mul_inv_mul`
+#. §6: `inv_mul_inv`
+#. §7: `inv_unique`
+#: Game/Doc/Definitions.lean:27
+msgid "An **inverse semigroup** is a semigroup §0 in which every element has a unique inverse: for all §1 there is exactly one §2 such that §3 and §4.\n"
+"\n"
+"In this game, the axioms are §5, §6 and the uniqueness axiom §7."
+msgstr "一个反向半组是每一个元素具有独特的反向的半组 §0:对于所有 §1 有完全一个 §2 这样的 §3 和 §4.\n"
+"\n"
+"在这个游戏中,定理是 §5, §6 和独一无二的定理 §7."
+
+#. §0: $S$
+#. §1: $a$
+#. §2: $a⁻¹$
+#. §3: $a * a⁻¹ * a = a$
+#. §4: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §5: $a ∈ G$
+#. §6: $a * a⁻¹ * a = a$
+#. §7: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §8: $b ∈ G$
+#. §9: $a * b * a = a$
+#. §10: $b * a * b = b$
+#. §11: $b = a⁻¹$
+#. §12: `constructor`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:9
+msgid "An **inverse semigroup** is a semigroup §0 in which every element §1 has exactly one inverse §2: an element with §3 and §4. (You can explore inverse semigroups in Inverse Semigroup World.)\n"
+"\n"
+"In this, the final level of Group World, you'll prove that every group is an inverse semigroup, with the same inverse. That is, for all §5:\n"
+"\n"
+"1. §6,\n"
+"2. §7, and\n"
+"3. if §8 satisfies §9 and §10, then §11.\n"
+"\n"
+"Use §12 to split the goal."
+msgstr "一个反向半组是一个半组 §0 在其中,每个元素 §1 只有一个反向 §2: 一个元素 §3 和 §4(你可以在逆半群世界中探索反向半群)\n"
+"\n"
+"在这个群世界的最后级别中,你将证明每个集团都是一个反向半组, 这就是为所有 §5:\n"
+"\n"
+"1. §6,\n"
+"2. §7,以及\n"
+"3. 如果 §8 满足 §9 和 §10 的要求,则 §11.\n"
+"\n"
+"使用 §12 为了分开进球."
+
+#. §0: $a$
+#. §1: $S$
+#. §2: $a * a = a$
+#. §3: `rfl`
+#. §4: `Idempotent (a)`
+#. §5: `a * a = a`
+#: Game/Levels/SemigroupWorld/L03_idempotent.lean:9
+msgid "An element §0 of a semigroup §1 is called an idempotent if and only if §2.\n"
+"\n"
+"The current goal can be closed with the §3 tactic, showing that the statement §4 is *definitionally* equal to the statement §5."
+msgstr "半组 §1 的元素 §0 被称作无权者,如果和只有 §2.\n"
+"\n"
+"现在的目标可以用 §3 战术来关闭,表明 §4 的声明是*最终*等于 §5 的声明."
+
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:11
+msgid "Associativity"
+msgstr "结合律"
+
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:54
+msgid "Brilliant! This is one of the most important facts about inverse semigroups. In fact, a semigroup in which every element has *some* inverse is an inverse semigroup *exactly* when its idempotents commute."
+msgstr "这很棒! 这是关于反向半组的最重要的事实之一. 实际上,一个半组中每个元素都有*某种*反向的半组是正确的*反向半组"
+
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:7
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:7
+#: Game/Levels/GroupWorld/L11_comm.lean:7
+msgid "Commutativity"
+msgstr "交换性"
+
+#: Game/Levels/GroupWorld/L04_left_identity.lean:34
+msgid "Excellent work!"
+msgstr "非常好的工作!"
+
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:60
+msgid "Excellent work! That was the trickiest rearrangement in this world.\n"
+"\n"
+"Next, you'll use this result to show that a product of idempotents is an idempotent."
+msgstr "非常好的工作! 这是世界上最棘手的重组.\n"
+"\n"
+"接下来,你将使用这个结果来证明一个无能体的产物是无能体."
+
+#: Game/Levels/TutorialWorld/L12_induction.lean:32
+msgid "Excellent work! You have now completed **Tutorial World**.\n"
+"\n"
+"Let's move on to our first algebraic structure in **Semigroup World**."
+msgstr "非常好的工作! 你已经完成了\"教学世界\".\n"
+"\n"
+"让我们继续进入\"半群世界\"中的第一个代数结构."
+
+#. §0: `h2`
+#. §1: $a * b * a = a$
+#. §2: $b = a⁻¹$
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:48
+msgid "Excellent work! You've completed Group World.\n"
+"\n"
+"Notice that you never used §0: in a group, §1 on its own already forces §2.\n"
+"\n"
+"The converse is false: an inverse semigroup with an identity element (an **inverse monoid**) need not be a group. An inverse monoid is a group exactly when its only idempotent is the identity."
+msgstr "非常好的工作! 你已经完成了群世界.\n"
+"\n"
+"请注意,您从来没有使用 §0:在一组中, §1本身已经强制了 §2.\n"
+"\n"
+"反之则是错误的:一个具有身份元素 (**反 monoid**) 的反半组不一定是集团. 反向幺半群是一个群体,当其唯一无能的就是身份时."
+
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:73
+msgid "Excellent work! You've completed Inverse Semigroup World.\n"
+"\n"
+"Every group is an inverse semigroup, with the same inverse. You can prove this in the last level of Group World.\n"
+"\n"
+"An inverse semigroup with an identity element is called an **inverse monoid**. Not every inverse monoid is a group: for example, the partial bijections of a set form an inverse monoid with many idempotents. An inverse monoid is a group exactly when its only idempotent is the identity."
+msgstr "非常好的工作! 你已经完成了逆半群世界.\n"
+"\n"
+"每个组都是一个反向半组, 你可以在群世界的最后一个层面证明这一点.\n"
+"\n"
+"一个具有身份元素的反向半组称为反向幺半群. 不是每一个反向单极体都是一个组:例如,集合的部分 bijections形成一个反向的单极体具有许多 idempotents. 反向幺半群是一个群体,当其唯一无能的就是身份时."
+
+#. §0: `exact add_zero`
+#. §1: `intro`
+#. §2: `intro _`
+#: Game/Levels/TutorialWorld/L07_intro.lean:28
+msgid "Excellent!\n"
+"\n"
+"We could have written §0 to immediately close the goal, but our slightly contrived approach was designed to highlight how the §1 tactic works.\n"
+"\n"
+"Whenever you're faced with a for all statement and you don't know what to do, §2 will always make progress."
+msgstr "非常好!\n"
+"\n"
+"我们可以写下 §0 为了立即完成目标,但我们的略有巧妙的方法旨在强调 §1 战术有效.\n"
+"\n"
+"每当你面临一个全方位的声明,你不知道该怎么做, §2 总会取得进展."
+
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:47
+msgid "Excellent! Rewriting with a theorem that has hypotheses leaves those hypotheses as new goals, which is what happened here."
+msgstr "非常好! 通过一个有假设的定理重新写作,将这些假设作为新的目标."
+
+#. §0: `a * b`
+#. §1: `nth_rewrite 1 [← inv_of_idempotent (a * b)]`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:26
+msgid "First replace the §0 on the left with its inverse: §1."
+msgstr "首先将左边的 §0 用其反向: §1."
+
+#. §0: `m`
+#. §1: `m + 0 = m`
+#: Game/Levels/TutorialWorld/L05_theorems.lean:24
+msgid "For a given natural number §0, we have §1."
+msgstr "对于给定的自然数 §0,我们有 §1."
+
+#. §0: $a$
+#. §1: $0 + a = a$
+#: Game/Levels/TutorialWorld/L12_induction.lean:19
+msgid "For a natural number §0, §1."
+msgstr "对于自然数为 §0, §1."
+
+#. §0: $a$
+#. §1: $G$
+#. §2: $a * a⁻¹ = e$
+#. §3: $e$
+#: Game/Doc/Theorems.lean:117
+#: Game/Doc/Theorems.lean:122
+msgid "For all elements §0 in a group §1, §2, where §3 is the identity element."
+msgstr "对于组中的所有元素 §0 §1, §2,其中 §3 是身份元素."
+
+#. §0: $a$
+#. §1: $G$
+#. §2: $(a⁻¹)⁻¹ = a$
+#: Game/Doc/Theorems.lean:129
+msgid "For all elements §0 in a group §1, §2."
+msgstr "对于所有组中的元素 §0 §1, §2."
+
+#. §0: $a$
+#. §1: $M$
+#. §2: $e * a = a$
+#. §3: $e$
+#: Game/Doc/Theorems.lean:95
+#: Game/Doc/Theorems.lean:100
+msgid "For all elements §0 in a monoid §1, §2, where §3 is the **identity element**."
+msgstr "对于幺半群中的所有元素 §0 §1, §2,其中 §3 是**身份元素**."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a + \\text{succ}(b) = \\text{succ}(a + b)$
+#. §3: $\\text{succ}$
+#. §4: $b = 3$
+#. §5: $\\text{succ}(3) = 4$
+#: Game/Doc/Theorems.lean:10
+msgid "For all natural numbers §0 and §1, §2.\n"
+"\n"
+"Here, §3 denotes the successor function. For example, if §4, then §5."
+msgstr "对于所有自然数 §0 和 §1, §2.\n"
+"\n"
+"在此,§3表示继任函数. 例如,如果 §4,则 §5."
+
+#. §0: `m`
+#. §1: `m + 0 = m`
+#: Game/Levels/TutorialWorld/L07_intro.lean:20
+msgid "For all natural numbers §0, we have §1."
+msgstr "对于所有自然数 §0，我们有 §1。"
+
+#. §0: $a$
+#. §1: $a + 0 = a$
+#: Game/Doc/Theorems.lean:5
+msgid "For all natural numbers §0, §1."
+msgstr "对所有自然数 §0，§1。"
+
+#. §0: $a$
+#. §1: $S$
+#. §2: $a * a⁻¹ * a = a$
+#: Game/Doc/Theorems.lean:36
+#: Game/Doc/Theorems.lean:41
+#: Game/Doc/Theorems.lean:53
+msgid "For all §0 in an inverse semigroup §1, §2."
+msgstr "对于反向半组中的所有 §0 §1, §2."
+
+#. §0: $a, b ∈ M$
+#. §1: $e * a * b * e = a * b$
+#: Game/Levels/MonoidWorld/L02_id_id.lean:18
+msgid "For all §0, §1."
+msgstr "对于所有 §0, §1."
+
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:35
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:34
+msgid "Good job!"
+msgstr "一个好工作!"
+
+#. §0: `inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:42
+msgid "Good job!\n"
+"\n"
+"Without §0, the first two axioms describe a *regular* semigroup in which each element comes with a chosen inverse. Regular semigroups can have elements with many inverses, and then several of the results in this world are false."
+msgstr "一个好工作!\n"
+"\n"
+"没有 §0,第一两个定理描述了一个*常规*半组,其中每个元素都具有所选的反向. 常规半组可以具有许多逆向的元素,然后在这个世界中的几个结果是错误的."
+
+#: Game/Levels/TutorialWorld/L04_exact.lean:23
+#: Game/Levels/TutorialWorld/L08_apply.lean:24
+#: Game/Levels/TutorialWorld/L09_specialize.lean:31
+#: Game/Levels/TutorialWorld/L10_constructor.lean:24
+#: Game/Levels/TutorialWorld/L11_rcases.lean:24
+#: Game/Levels/GroupWorld/L01_inverses.lean:44
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:31
+msgid "Good work!"
+msgstr "一个好工作!"
+
+#. §0: `h2`
+#. §1: $f$
+#. §2: $f * a = a$
+#. §3: $a$
+#. §4: $e$
+#. §5: `h2`
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:27
+msgid "Good work!\n"
+"\n"
+"Notice that you didn't need §0: an element §1 with §2 for all §3 is already equal to §4. Can you prove the same using only §5?"
+msgstr "一个好工作!\n"
+"\n"
+"请注意,你不需要 §0: 一个元素 §1 与 §2 为所有 §3 已经等于 §4. 你能证明同样吗? §5?"
+
+#. §0: `rfl`
+#. §1: `rewrite`
+#. §2: `exact`
+#. §3: `symm`
+#: Game/Levels/TutorialWorld/L05_theorems.lean:29
+msgid "Good work!\n"
+"\n"
+"The §0, §1 and §2 tactics will be the main workhorses for all future worlds, but occasionally we will require some different tactics.\n"
+"\n"
+"These will be introduced over the next few levels of Tutorial World, starting with §3."
+msgstr "一个好工作!\n"
+"\n"
+"其他 §0, §1 和 §2 战术将是所有未来世界的主要工作马,\n"
+"\n"
+"这些将在接下来的几个教程世界级别中引入, §3."
+
+#. §0: `mul_comm`
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:32
+msgid "Good work. We can now use the §0 rule to rewrite expressions in a commutative monoid."
+msgstr "工作很好. 现在我们可以使用 §0 规则重新写出一个变量单形的表达式."
+
+#. §0: `id_mul`
+#. §1: `mul_id`
+#. §2: `id`
+#. §3: `id_mul`
+#. §4: `mul_id`
+#. §5: `e`
+#: Game/Levels/MonoidWorld/L01_identities.lean:36
+msgid "Great, we now have access to §0 and §1 in your inventory.\n"
+"\n"
+"You may have already picked up on this, but notice that where §2 appears in the name of the theorems §3 and §4 matches where the identity element §5 appears in the corresponding statements."
+msgstr "很棒,我们现在可以访问 §0 和 §1 在你的库存中.\n"
+"\n"
+"你可能已经注意到了这一点,但请注意, §2在定理名称中出现的地方 §3 和 §4 在相应的声明中出现的身份元素 §5 匹配."
+
+#: Game/Levels/GroupWorld/L01_inverses.lean:11
+msgid "Group Inverses"
+msgstr "集团逆转"
+
+#: Game/Levels/GroupWorld.lean:17
+msgid "Group World"
+msgstr "群世界"
+
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:7
+msgid "Groups Are Inverse Semigroups"
+msgstr "群体是反向的半群体"
+
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:8
+msgid "Idempotent Inverse"
+msgstr "无力逆转"
+
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:7
+msgid "Idempotent Products"
+msgstr "无效产品"
+
+#: Game/Levels/SemigroupWorld/L03_idempotent.lean:7
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:8
+msgid "Idempotents"
+msgstr "无能者"
+
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:7
+msgid "Idempotents Are Their Own Inverses"
+msgstr "无能者是自己的逆转"
+
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:7
+msgid "Idempotents Commute"
+msgstr "无能者通勤"
+
+#. §0: $a * a⁻¹$
+#. §1: $a⁻¹ * a$
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:10
+msgid "Idempotents are particularly important in the theory of inverse semigroups.\n"
+"\n"
+"In this level you'll prove that both §0 and §1 are idempotent elements."
+msgstr "在反向半组理论中,无能体特别重要.\n"
+"\n"
+"在这个水平上,你将证明 §0 和 §1 都是无权的元素."
+
+#. §0: `h`
+#. §1: `h`
+#. §2: `exact h`
+#: Game/Doc/Tactics.lean:22
+msgid "If the current goal is §0, where §1 is a hypothesis, then §2 will close the goal."
+msgstr "如果目前的目标是 §0,其中 §1 是假设,则 §2 将关闭目标."
+
+#. §0: `∀ (n : ℕ) p(n)`
+#. §1: `intro n`
+#. §2: `n`
+#. §3: `p(n)`
+#: Game/Doc/Tactics.lean:34
+msgid "If the goal is a for all statement, e.g., §0 then §1 will introduce a new variable §2 and the goal becomes §3."
+msgstr "如果目标是所有语句的 a,例如 §0,则 §1 将引入新的变量 §2 目标成为 §3."
+
+#. §0: `a = b`
+#. §1: `a ~ b`
+#. §2: `~`
+#. §3: `symm`
+#. §4: `b = a`
+#. §5: `symm at h`
+#. §6: `h`
+#: Game/Doc/Tactics.lean:27
+msgid "If the goal is of the form §0 (or §1 for another symmetric relation §2), then §3 changes it to §4.\n"
+"\n"
+"§5 does the same to a hypothesis §6."
+msgstr "如果目标是§0形式 (或对其他对称关系 §2 的 §1),则 §3 将其更改为 §4.\n"
+"\n"
+"§5对假设 §6也同样."
+
+#. §0: `rewrite [h2]`
+#. §1: `z + z = z + z`
+#. §2: `z`
+#. §3: `y`
+#. §4: `y + y = y + y`
+#. §5: `rewrite [← h2]`
+#. §6: `backslash l`
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:21
+msgid "If we next use §0 then the goal will be updated to §1. Alternatively, we can replace §2 with §3 to reach the state §4. This is achieved by entering §5.\n"
+"\n"
+"Note that the syntax for the arrow is §6.\n"
+"\n"
+"Choose either approach and continue with the proof. Note that you can click *Retry* to fix a mistake or try an alternative approach."
+msgstr "如果我们下次使用 §0,那么目标将会被更新到 §1. 另外,我们可以取代 §2 与 §3 要到达国家 §4. 通过输入 §5.\n"
+"\n"
+"注意箭头的语法为 §6.\n"
+"\n"
+"选择任何一种方法,然后继续进行证明. 请注意,您可以点击*退出*来修复错误或尝试其他方法."
+
+#. §0: $m$
+#. §1: $n$
+#. §2: $m = n$
+#. §3: $n = 1$
+#. §4: $n = m$
+#. §5: $n = 1$
+#: Game/Levels/TutorialWorld/L10_constructor.lean:16
+msgid "If §0 and §1 are natural numbers, and §2 and §3, then §4 and §5."
+msgstr "如果 §0 和 §1 是自然数, §2 和 §3然后, §4 和 §5."
+
+#. §0: $m$
+#. §1: $n$
+#. §2: $m = n$
+#. §3: $n = 1$
+#. §4: $m = 1$
+#: Game/Levels/TutorialWorld/L11_rcases.lean:18
+msgid "If §0 and §1 are natural numbers, and §2 and §3, then §4."
+msgstr "如果 §0 和 §1 是自然数,而 §2 和 §3,则 §4."
+
+#. §0: $n$
+#. §1: $m$
+#. §2: $n = m$
+#. §3: $m = n$
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:17
+#: Game/Levels/TutorialWorld/L08_apply.lean:18
+#: Game/Levels/TutorialWorld/L09_specialize.lean:22
+msgid "If §0 and §1 are natural numbers, and §2, then §3."
+msgstr "如果 §0 和 §1 是自然数，并且 §2，那么 §3。"
+
+#. §0: $x$
+#. §1: $x = x$
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:24
+msgid "If §0 is a natural number, then §1."
+msgstr "如果 §0 是自然数,则 §1."
+
+#. §0: `h`
+#. §1: `p → q`
+#. §2: `apply h`
+#. §3: `q`
+#. §4: `p`
+#: Game/Doc/Tactics.lean:39
+msgid "If §0 is the hypothesis §1 then §2 will transform the goal from §3 to §4."
+msgstr "如果 §0 是假设 §1 那么 §2 将把目标从 §3 转化为 §4."
+
+#. §0: $x = (a * b)⁻¹$
+#. §1: $b * x * a$
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:10
+msgid "If §0 then §1 is an idempotent.\n"
+"\n"
+"A theorem introduced in Semigroup World can be used to shorten your proof."
+msgstr "如果 §0 那么 §1 是无权的.\n"
+"\n"
+"在半群世界中引入的定理可以用来缩短你的证据."
+
+#. §0: $x$
+#. §1: $y$
+#. §2: $z$
+#. §3: $x = y$
+#. §4: $y = z$
+#. §5: $x + x = y + z$
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:18
+#: Game/Levels/TutorialWorld/L04_exact.lean:18
+msgid "If §0, §1, and §2 are natural numbers, and §3 and §4, then §5."
+msgstr "如果 §0, §1 和 §2 是自然数,而 §3 和 §4,则 §5."
+
+#. §0: $x$
+#. §1: $y$
+#. §2: $z$
+#. §3: $x = z$
+#. §4: $x + x + y = x + z + y$
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:18
+msgid "If §0, §1, and §2 are natural numbers, and §3, then §4."
+msgstr "如果 §0, §1 和 §2 是自然数,而 §3,则 §4."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $x = (a * b)⁻¹$
+#. §3: $a * b = ((a * b)⁻¹)⁻¹$
+#. §4: $(a * b)⁻¹ = b * x * a$
+#. §5: $b * x * a$
+#. §6: $a * b = b * x * a$
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:9
+msgid "In Semigroup World you proved that a product of idempotents is an idempotent in a *commutative* semigroup. In an inverse semigroup it's true without assuming commutativity!\n"
+"\n"
+"Here's the idea. Let §0 and §1 be idempotents and let §2. Then:\n"
+"\n"
+"* §3, by Level 2;\n"
+"* §4, by Level 6;\n"
+"* §5 is an idempotent, by Level 5, so it is its own inverse, by Level 4.\n"
+"\n"
+"Putting these together, §6, which is an idempotent."
+msgstr "在半群世界中,你证明了一个无能体的产物在一个*交换性*半组中是无能体. 在反向半组中,这是真的,而不是假设是转移性!\n"
+"\n"
+"这就是这个想法. 让 §0 和 §1 变得无权,让 §2. 然后:\n"
+"\n"
+"* §3通过2级;\n"
+"* §4在6级;\n"
+"* §5 在5级,它是无能的,所以在4级,它本身是逆的.\n"
+"\n"
+"把这些放在一起, §6这是一个无权者."
+
+#. §0: $M$
+#. §1: $∀ a, b ∈ M$
+#. §2: $a * b = b * a$
+#: Game/Doc/Theorems.lean:105
+msgid "In a commutative monoid §0, multiplication is **commutative**: §1, we have §2."
+msgstr "在交换式幺半群中 §0,乘法是交换式: §1,我们有 §2."
+
+#. §0: $S$
+#. §1: $∀ a, b ∈ S$
+#. §2: $a * b = b * a$
+#: Game/Doc/Theorems.lean:24
+msgid "In a commutative semigroup §0, multiplication is **commutative**: §1, we have §2."
+msgstr "在交换性半组中 §0,乘法是交换式: §1,我们有 §2."
+
+#. §0: $M$
+#. §1: $e$
+#: Game/Doc/Theorems.lean:90
+msgid "In a monoid §0, §1 denotes the identity element."
+msgstr "在单形的 §0, §1 表示身份元素."
+
+#. §0: $M$
+#. §1: $∀ a ∈ M, e * a = a * e$
+#: Game/Levels/MonoidWorld/L01_identities.lean:28
+msgid "In a monoid §0, §1."
+msgstr "在一个单形的 §0, §1."
+
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:19
+msgid "In a monoid, the identity element is unique."
+msgstr "在幺半群中,身份元素是独特的."
+
+#. §0: $S$
+#. §1: $∀ a, b, c ∈ S$
+#. §2: $(a * b) * c = a * (b * c)$
+#: Game/Doc/Theorems.lean:19
+msgid "In a semigroup §0, multiplication is **associative**: §1, we have §2."
+msgstr "在半组 §0 中,乘法是 **关键**: §1,我们有 §2."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a⁻¹ ∈ S$
+#. §3: $a * a⁻¹ * a = a$
+#. §4: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §5: `mul_inv_mul`
+#. §6: `inv_mul_inv`
+#. §7: `inv_unique`
+#. §8: $a⁻¹$
+#. §9: $b ∈ S$
+#. §10: $a * b * a = a$
+#. §11: $b * a * b = b$
+#. §12: $b = a⁻¹$
+#. §13: `mul_assoc`
+#. §14: `inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:14
+msgid "In an inverse semigroup §0 every element has a unique inverse. This means that for all §1 there exists §2 such that §3 and §4.\n"
+"\n"
+"The first of these identities is called §5 and the second is called §6.\n"
+"\n"
+"The third axiom, §7, says that §8 is the *only* element with this property: if §9 satisfies §10 and §11, then §12. Together with §13, these are the axioms of an inverse semigroup.\n"
+"\n"
+"Try out the first two axioms! You'll need §14 in the next level."
+msgstr "在反向半组 §0 中,每个元素都有独特的反向. 这意味着,对于所有 §1 都存在 §2 之类的 §3 和 §4.\n"
+"\n"
+"其中第一个名字叫\"§5\",第二个名字叫 \"§6\".\n"
+"\n"
+"第3定理, §7,说 §8 是具有这个属性的 *唯一*元素:如果 §9 满足 §10 和 §11,则 §12. 与 §13 一起,这些是反向半组的定理.\n"
+"\n"
+"试试前两种定理! 你会需要 §14 在下一个层面."
+
+#. §0: $a, b ∈ S$
+#. §1: $a * b = b * a$
+#: Game/Doc/Theorems.lean:78
+msgid "In an inverse semigroup, idempotents commute: if §0 are idempotents, then §1."
+msgstr "在反向半组中,无能者移动:如果 §0 是无能者,则 §1."
+
+#. §0: `m ∈ ℕ`
+#. §1: `m + 0 = m`
+#. §2: `∀ m ∈ ℕ, m + 0 = m`
+#. §3: $m ∈ ℕ$
+#. §4: `intro m`
+#: Game/Levels/TutorialWorld/L07_intro.lean:8
+msgid "In level 5 we proved that for a given §0, §1. In this level we will prove the more general statement §2.\n"
+"\n"
+"In a *pen & paper* proof, the first thing we'd write would be: Let §3 ... . The corresponding tactic in Lean is §4.\n"
+"\n"
+"Try it now."
+msgstr "在第5级,我们证明了给定的 §0, §1. 在这个水平上,我们将证明更一般的陈述 §2.\n"
+"\n"
+"在 ⁇ 笔和纸质证明中,我们会写的第一件事是: §3 ... . 在利恩中,相应的策略是 §4.\n"
+"\n"
+"现在试试吧."
+
+#. §0: `intro`
+#. §1: `h`
+#. §2: `∀ a, m + a = n + a`
+#. §3: `m + a = n + a`
+#. §4: `a = 0`
+#. §5: `specialize h 0`
+#: Game/Levels/TutorialWorld/L09_specialize.lean:8
+msgid "In level 7 we learned how to prove a for all statement using the §0 tactic (checkout the **Tactics** tab for a reminder).\n"
+"\n"
+"In this level we will learn how to *use* a for all statement.\n"
+"\n"
+"Hypothesis §1 states that §2. In particular, §3 holds for the specific case §4.\n"
+"\n"
+"In Lean, we express this as §5. Give it a go."
+msgstr "在第7级,我们学会了如何使用 §0 策略来证明 a 对所有语句 (查看 **策略** 标签以提醒).\n"
+"\n"
+"在这个级别上,我们将学习如何为所有语句使用a.\n"
+"\n"
+"假设 §1 表示: §2. 特别是: §3 适用于具体情况 §4.\n"
+"\n"
+"在利恩中,我们将此表达为 §5. 试一试."
+
+#. §0: $b * x * a$
+#. §1: $x = (a * b)⁻¹$
+#. §2: $a$
+#. §3: $b$
+#. §4: $b * x * a$
+#. §5: $a * b$
+#. §6: $b * x * a = (a * b)⁻¹$
+#. §7: `apply inv_unique`
+#. §8: $b * x * a$
+#. §9: $a * b$
+#. §10: `mul_assoc`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:10
+msgid "In the previous level you proved that §0 is an idempotent if §1.\n"
+"\n"
+"Here, you will show that if §2 and §3 are both idempotents, then §4 is the inverse of §5: that is, §6.\n"
+"\n"
+"Use §7 to get the two equations that say §8 is an inverse of §9. Proving them is a fairly tricky exercise in rearranging brackets with §10."
+msgstr "在前一级,你证明 §0 是无权的,如果 §1.\n"
+"\n"
+"在这里,你会证明如果 §2 和 §3 如果两者都无力, §4 是相反的 §5也就是说, §6.\n"
+"\n"
+"使用 §7 来得到说 §8是 §9 的逆方程的两个方程 证明它们是一个相当棘手的练习. §10."
+
+#: Game.lean:71
+msgid "In this game you will prove basic propositions in different algebraic structures. You will also learn a little bit about the interactive proof assistant Lean."
+msgstr "在这个游戏中,你将在不同的代数结构中证明基本命题. 你还会了解一些关于互动证明助理Lean的信息."
+
+#. §0: $a * b = b$
+#. §1: $a = e$
+#: Game/Levels/GroupWorld/L04_left_identity.lean:9
+msgid "In this level you will prove that if §0 then §1.\n"
+"\n"
+"In other words, if an element acts as a left identity, then it is the unique identity element."
+msgstr "在这个水平上,你将证明如果 §0 那么 §1.\n"
+"\n"
+"换句话说,如果一个元素作为左边的身份,那么它是唯一的身份元素."
+
+#. §0: $a * b = e$
+#. §1: $a = b⁻¹$
+#. §2: $a$
+#. §3: $b$
+#. §4: $a$
+#. §5: $b$
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:9
+msgid "In this level you will prove that if §0 then §1.\n"
+"\n"
+"In other words, if §2 acts as a left inverse of the element §3, then §4 is the unique inverse of §5."
+msgstr "在这个水平上,你将证明如果 §0 那么 §1.\n"
+"\n"
+"换句话说,如果 §2 作为元素 §3 的左反向,则 §4 是 §5 的唯一逆向."
+
+#. §0: $x ∈ G$
+#. §1: $x * x = e$
+#. §2: $G$
+#: Game/Levels/GroupWorld/L11_comm.lean:9
+msgid "In this level you will prove that if, for all §0, §1 then §2 is a commutative group."
+msgstr "在这个水平上,你将证明,如果所有 §0, §1 则 §2 是一个交换式组."
+
+#: Game/Levels/GroupWorld/L08_product_inv.lean:9
+msgid "In this level you will prove that the inverse of a product of two group elements is the reverse product of their inverses.\n"
+"\n"
+"You will be familiar with this result in the context of matrix multiplication and composition of functions.\n"
+"\n"
+"Some of the theorems proved in the previous levels will help you to close the goal."
+msgstr "在这个水平上,你将证明两个组元素的产量反值是它们的逆数.\n"
+"\n"
+"在矩阵乘法和函数组合的背景下,你会熟悉这个结果.\n"
+"\n"
+"在前几层面证明的理论将帮助你完成目标."
+
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:9
+msgid "In this level you will show that commutativity follows from an associativity like property."
+msgstr "在这个层面上,你会表明,"
+
+#. §0: $a * b = a * c$
+#. §1: $a, b, c$
+#. §2: $a$
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:9
+msgid "In this level you will show that if §0 for group elements §1 then we can cancel §2 from both sides of the equation."
+msgstr "在这个层面上,你会显示,如果组元素的 §0 §1 那么我们可以取消 §2 从方程的两侧."
+
+#. §0: $x = b * a⁻¹$
+#. §1: $x * a = b$
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:9
+msgid "In this level you will show that §0 is a solution of the equation §1. Together with Level 5, this shows that it is the *unique* solution.\n"
+"\n"
+"There is an obvious route to closing the goal, but an alternative approach is to use the theorem introduced in the previous level."
+msgstr "在这个水平上,你将显示 §0 是方程 §1 的解决方案. 结合5级,这表明它是唯一的解决方案.\n"
+"\n"
+"关闭目标有一个明显的路径,但另一个方法是使用上一级引入的定理."
+
+#. §0: $(a⁻¹)⁻¹ = a$
+#. §1: `inv_unique`
+#. §2: `inv_unique`
+#. §3: `b = a⁻¹`
+#. §4: `b = a⁻¹`
+#. §5: $a * b * a = a$
+#. §6: $b * a * b = b$
+#. §7: `apply`
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:9
+msgid "In this level you'll prove that §0, using the uniqueness axiom §1.\n"
+"\n"
+"§2 concludes §3, so it can prove a goal of the form §4 once you have shown that §5 and §6. That is a job for the §7 tactic."
+msgstr "在这个层面上,你将证明 §0,使用独一无二的定理 §1.\n"
+"\n"
+"§2 结论 §3,所以当你证明了 §5 和 §6 后,它可以证明是表格 §4 的目标. 这是一个工作. §7 战术."
+
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:8
+msgid "In this level you'll prove the *right* version of the result introduced in the previous level."
+msgstr "在这个水平上,你将证明前一个级别中引入的结果的正确版本."
+
+#. §0: $e$
+#. §1: $e⁻¹ = e$
+#. §2: $e$
+#. §3: $e$
+#. §4: `inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:9
+msgid "In this level you'll show that if §0 is an idempotent, then §1.\n"
+"\n"
+"As in Level 2, the idea is to show that §2 satisfies the two equations that characterise the inverse of §3, and then use §4."
+msgstr "在这个水平上,你会显示如果 §0 是一个无权者,则 §1.\n"
+"\n"
+"如在2级,目的是证明 §2 满足了特征为 §3 的逆方程的两个方程,然后使用 §4."
+
+#. §0: `induction`
+#. §1: `0 + a = a`
+#. §2: `a`
+#. §3: `add_zero`
+#. §4: `induction a`
+#: Game/Levels/TutorialWorld/L12_induction.lean:8
+msgid "In this level, we will use the §0 tactic to prove that §1 for any natural number §2. Note that we can't simply use our theorem §3 because we don't have a theorem that says that addition of natural numbers is commutative.\n"
+"\n"
+"To start the induction, we enter §4. Try it now."
+msgstr "在这个水平上,我们将使用 §0 策略来证明 §1 对任何自然数 §2. 请注意,我们不能仅仅使用我们的定理 §3 因为我们没有一个说自然数的加算是交换式的定理.\n"
+"\n"
+"为了启动引入,我们输入 §4. 现在试试吧."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a * b * a = a$
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:9
+msgid "In this level, you'll prove that a product of two elements §0 and §1 is an idempotent if §2."
+msgstr "在这个水平上,你将证明一个由两个元素的产量 §0 和 §1 是一个 idempotent 如果 §2."
+
+#. §0: $(a * b)⁻¹ = b⁻¹ * a⁻¹$
+#. §1: $$a * b * (b⁻¹ * a⁻¹) * (a * b) = a * (b * b⁻¹) * (a⁻¹ * a) * b,$$
+#. §2: $b * b⁻¹$
+#. §3: $a⁻¹ * a$
+#. §4: `idempotent_comm`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:9
+msgid "In this, the final level of Inverse Semigroup World, you'll prove that §0, just like in a group.\n"
+"\n"
+"The proof needs the theorem from the previous level. For example,\n"
+"§1\n"
+"and §2 and §3 are idempotents, so you can swap them with §4."
+msgstr "在这个逆半群世界的最后级别中,你将证明 §0就像一个小组一样.\n"
+"\n"
+"证据需要从前级的定理. 例如, §1 和 §2 和 §3 是无权的,所以你可以用 §4 取代它们."
+
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:9
+msgid "In this, the final level of Semigroup World, you'll prove that in a commutative semigroup the product of two idempotents is an idempotent."
+msgstr "在这个半群世界的最后级别中,你将证明在交换性半组中,两个无能体的产量是无能体."
+
+#. §0: `b`
+#. §1: `intro b h1 h2`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:40
+msgid "Introduce §0 and the two hypotheses with §1."
+msgstr "介绍 §0 和两个假设 §1."
+
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:8
+msgid "Inverse Product Idempotent"
+msgstr "逆产品无力"
+
+#: Game/Levels/InverseSemigroupWorld.lean:13
+msgid "Inverse Semigroup World"
+msgstr "逆半群世界"
+
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:12
+msgid "Inverses"
+msgstr "逆转"
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b * a = a$
+#. §3: $b * a * b = b$
+#. §4: $b = a⁻¹$
+#. §5: `apply inv_unique`
+#. §6: `b = a⁻¹`
+#: Game/Doc/Theorems.lean:46
+msgid "Inverses in an inverse semigroup §0 are unique: if §1 satisfy §2 and §3, then §4.\n"
+"\n"
+"§5 proves a goal of the form §6 and leaves the two equations as new goals."
+msgstr "逆半组 §0 的反向是独一无二的:如果 §1 满足 §2 和 §3,则 §4.\n"
+"\n"
+"§5证明了表格 §6 的目标,并将两个方程作为新的目标."
+
+#. §0: `mul_assoc`
+#. §1: `mul_id`
+#. §2: `id_mul`
+#. §3: `mul_inv`
+#. §4: `inv_mul`
+#. §5: $a ∈ G$
+#. §6: $a * a⁻¹ = e$
+#. §7: $a⁻¹ * a = e$
+#. §8: $e$
+#: Game/Levels/GroupWorld/L01_inverses.lean:13
+msgid "It's more common to think of a group as building on a monoid structure and that's the approach we'll take in this level.\n"
+"\n"
+"This means that we already have the §0, §1 and §2 axioms.\n"
+"\n"
+"The axioms for inverses are §3 and §4. They state that, for all §5, §6 and §7, where §8 is the (unique) identity element.\n"
+"\n"
+"The goal of this level is to use these axioms to prove a simple identity and to add them to your inventory."
+msgstr "我们将在这个层面采取这样的方法.\n"
+"\n"
+"这意味着我们已经有了 §0, §1 和 §2 的定理.\n"
+"\n"
+"逆数的定理是 §3 和 §4. 它们指出,对于所有 §5, §6 和 §7 ,其中 §8 是 (独特) 身份元素.\n"
+"\n"
+"这个水平的目标是利用这些定理来证明一个简单的身份,"
+
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:7
+msgid "Left Cancellation"
+msgstr "左边取消"
+
+#: Game/Levels/GroupWorld/L04_left_identity.lean:7
+msgid "Left Identity"
+msgstr "左身分"
+
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:7
+msgid "Left Inverse"
+msgstr "左侧反向"
+
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:7
+msgid "Left and Right Inverses Agree"
+msgstr "左和右相反一致"
+
+#. §0: $M$
+#. §1: $*$
+#. §2: $\\forall a, b \\in M,  a * b = b * a$
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:25
+msgid "Let §0 be a commutative monoid. Then §1 is commutative: §2."
+msgstr "让 §0 成为一个交换单元. 然后 §1是调换式: §2."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a$
+#. §3: $b$
+#. §4: $a * b$
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:18
+msgid "Let §0 be a commutative semigroup and let §1. If §2 and §3 are idempotents then so is §4."
+msgstr "让 §0 成为一个交换性半组,让 §1. 如果 §2 和 §3 是无能者,那么也是. §4."
+
+#. §0: $S$
+#. §1: $a, b, c ∈ S$
+#. §2: $a * (b * c) = c * b * a$
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:17
+msgid "Let §0 be a commutative semigroup. Then for all §1, §2."
+msgstr "让 §0 成为一个交换性半组. 然后对所有 §1, §2."
+
+#. §0: $S$
+#. §1: $*$
+#. §2: $\\forall a, b \\in S,  a * b = b * a$
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:24
+msgid "Let §0 be a commutative semigroup. Then §1 is commutative: §2."
+msgstr "让 §0 成为一个交换性半组. 然后 §1是调换式: §2."
+
+#. §0: $G$
+#. §1: $a, b ∈ G$
+#. §2: $a * b = b$
+#. §3: $a = e$
+#: Game/Doc/Theorems.lean:134
+#: Game/Doc/Theorems.lean:139
+#: Game/Doc/Theorems.lean:144
+#: Game/Doc/Theorems.lean:149
+#: Game/Doc/Theorems.lean:159
+#: Game/Doc/Theorems.lean:164
+#: Game/Levels/GroupWorld/L04_left_identity.lean:23
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:23
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:23
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:20
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:21
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:23
+msgid "Let §0 be a group and let §1. If §2 then §3."
+msgstr "让 §0 成为一个群体,让 §1. 如果 §2 那么 §3."
+
+#. §0: $G$
+#. §1: $a, b ∈ G$
+#. §2: $(a * b)⁻¹ = b⁻¹ * a⁻¹$
+#: Game/Doc/Theorems.lean:154
+#: Game/Levels/GroupWorld/L02_trick.lean:23
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:25
+#: Game/Levels/GroupWorld/L08_product_inv.lean:25
+msgid "Let §0 be a group and let §1. Then §2."
+msgstr "让 §0 成为一个群体,让 §1. 然后 §2."
+
+#. §0: $G$
+#. §1: $x ∈ G$
+#. §2: $x * x = e$
+#. §3: $G$
+#: Game/Doc/Theorems.lean:169
+#: Game/Levels/GroupWorld/L11_comm.lean:23
+msgid "Let §0 be a group. If, for all §1, §2 then §3 is a commutative group."
+msgstr "让 §0 成为一个团队. 如果,对于所有 §1, §2 那么 §3 是一个交换式组."
+
+#. §0: $G$
+#. §1: $G$
+#. §2: $a ∈ G$
+#. §3: $a * a⁻¹ * a = a$
+#. §4: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §5: $a⁻¹$
+#. §6: $b ∈ G$
+#. §7: $a * b * a = a$
+#. §8: $b * a * b = b$
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:27
+msgid "Let §0 be a group. Then §1 is an inverse semigroup: for all §2, §3, §4, and §5 is the only element §6 with §7 and §8."
+msgstr "让 §0 成为一个团队. 然后 §1 是一个反向半组:对于所有 §2, §3, §4,和 §5 都是 §6 与 §7 和 §8 的唯一元素."
+
+#. §0: $G$
+#. §1: $a ∈ G$
+#. §2: $a * a * a⁻¹ = a⁻¹ * a * a$
+#: Game/Levels/GroupWorld/L01_inverses.lean:33
+msgid "Let §0 be a group. Then, for all §1, §2."
+msgstr "让 §0 成为一个团队. 然后,对于所有 §1, §2."
+
+#. §0: $M$
+#. §1: $a, b ∈ M$
+#. §2: $\\forall x, y, z ∈ M$
+#. §3: $x * (y * z) = (x * z) * y$
+#. §4: $a * b = b * a$
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:17
+msgid "Let §0 be a monoid and let §1. If, §2, §3 then §4."
+msgstr "让 §0 成为单形,让 §1. 如果, §2, §3 那么 §4."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b * a = a$
+#. §3: $a * b$
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:16
+msgid "Let §0 be a semigroup and let §1. If §2, then §3 is an idempotent."
+msgstr "让 §0 成为半组,让 §1. 如果 §2,则 §3 是无权的."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a$
+#. §3: $a * a = a$
+#: Game/Doc/Definitions.lean:15
+msgid "Let §0 be a semigroup and let §1. Then §2 is an **idempotent** if §3."
+msgstr "让 §0 成为半组,让 §1. 如果 §3 则 §2 是一个*idempotent*"
+
+#. §0: $S$
+#. §1: $a, b, c ∈ S$
+#. §2: $(a * b * c) * (a * b * c) = a * (b * c * a * b) * c$
+#: Game/Doc/Theorems.lean:29
+msgid "Let §0 be a semigroup. For all §1, §2."
+msgstr "让 §0 成为一个半组. 对于所有 §1, §2."
+
+#. §0: $S$
+#. §1: $a, b, c∈ S$
+#. §2: $(a * b * c) * (a * b * c) = a * (b * c * a * b) * c$
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:20
+msgid "Let §0 be a semigroup. Then for all §1, §2."
+msgstr "让 §0 成为一个半组. 然后对所有 §1, §2."
+
+#. §0: $S$
+#. §1: $*$
+#. §2: $∀ a, b, c \\in S, (a * b) * c = a * (b * c)$
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:31
+msgid "Let §0 be a semigroup. Then §1 is associative: §2."
+msgstr "让 §0 成为一个半组. 然后 §1 是关联的: §2."
+
+#. §0: $a$
+#. §1: $M$
+#. §2: $b, c ∈ M$
+#. §3: $a * b = e$
+#. §4: $c * a = e$
+#. §5: $b = c$
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:18
+msgid "Let §0 be an element of a monoid §1. If there exist elements §2 such that §3 and §4 then §5."
+msgstr "让 §0 成为幺半群 §1 的元素. 如果存在 §2 的元素,即 §3 和 §4 那么 §5."
+
+#. §0: $S$
+#. §1: $e ∈ S$
+#. §2: $e⁻¹ = e$
+#: Game/Doc/Theorems.lean:58
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:22
+msgid "Let §0 be an inverse semigroup and let §1 be an idempotent. Then §2."
+msgstr "让 §0 成为反向半组,让 §1 成为无力. 然后 §2."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $x = (a * b)⁻¹$
+#. §3: $b * x * a = (a * b)⁻¹$
+#: Game/Doc/Theorems.lean:68
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:25
+msgid "Let §0 be an inverse semigroup and let §1 be idempotents. Let §2. Then §3."
+msgstr "让 §0 成为反向半组,让 §1 成为无力. 让我们 §2. 然后 §3."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b$
+#: Game/Doc/Theorems.lean:73
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:28
+msgid "Let §0 be an inverse semigroup and let §1 be idempotents. Then §2 is an idempotent."
+msgstr "让 §0 成为反向半组,让 §1 成为无力. 然后 §2 是一个无力的人."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b = b * a$
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:22
+msgid "Let §0 be an inverse semigroup and let §1 be idempotents. Then §2."
+msgstr "让 §0 成为反向半组,让 §1 成为无力. 然后 §2."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $x = (a * b)⁻¹$
+#. §3: $b * x * a$
+#: Game/Doc/Theorems.lean:63
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:23
+msgid "Let §0 be an inverse semigroup and let §1. Let §2. Then §3 is an idempotent."
+msgstr "让 §0 成为反向半组,让 §1. 让我们 §2. 然后 §3 是一个无力的人."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $(a * b)⁻¹ = b⁻¹ * a⁻¹$
+#: Game/Doc/Theorems.lean:83
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:21
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:24
+msgid "Let §0 be an inverse semigroup and let §1. Then §2."
+msgstr "让 §0 成为反向半组,让 §1. 然后 §2."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a * a⁻¹$
+#. §3: $a⁻¹ * a$
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:21
+msgid "Let §0 be an inverse semigroup. Then for all §1, §2 and §3 are idempotent."
+msgstr "让 §0 成为反向半组. 那么所有 §1, §2 和 §3 都是无权的."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a * a⁻¹ * a = a$
+#. §3: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:32
+msgid "Let §0 be an inverse semigroup. Then for all §1, §2 and §3."
+msgstr "让 §0 成为反向半组. 然后对所有 §1, §2 和 §3"
+
+#. §0: `b = a⁻¹`
+#. §1: `apply inv_eq_of_mul_eq_id`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:42
+msgid "Level 7 proves goals of the form §0: §1."
+msgstr "第7级证实表格的目标: §0: §1."
+
+#: Game/Levels/MonoidWorld.lean:10
+msgid "Monoid World"
+msgstr "幺半群世界"
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a * b = b * a$
+#. §3: `rewrite [mul_comm]`
+#. §4: `rfl`
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:9
+msgid "Multiplication is commutative if for all §0 and §1 we have §2.\n"
+"\n"
+"A **commutative monoid** is a monoid that also satisfies the commutativity axiom.\n"
+"\n"
+"Check that the commutative rule holds by writing §3 followed by §4."
+msgstr "如果我们对所有 §0 和 §1 都有 §2.\n"
+"\n"
+"一个可转换的幺半群是一个也满足了可转换性定理的幺半群.\n"
+"\n"
+"检查交换式规则是否适用,通过写 §3 后面是 §4."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a * b = b * a$
+#. §3: `rewrite [mul_comm]`
+#. §4: `rfl`
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:9
+msgid "Multiplication is commutative if for all §0 and §1 we have §2.\n"
+"\n"
+"A **commutative semigroup** is a semigroup that also satisfies the commutativity axiom.\n"
+"\n"
+"Check that the commutative rule holds by writing §3 followed by §4."
+msgstr "如果我们对所有 §0 和 §1 都有 §2.\n"
+"\n"
+"交换性半组是满足交换性定理的半组.\n"
+"\n"
+"检查交换式规则是否适用,通过写 §3 后面是 §4."
+
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:26
+msgid "Nice work!"
+msgstr "很棒的工作!"
+
+#: Game/Levels/MonoidWorld/L02_id_id.lean:24
+msgid "Nice!"
+msgstr "这很好!"
+
+#. §0: $(a * a⁻¹)⁻¹ = a * a⁻¹$
+#. §1: $a ∈ S$
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:38
+msgid "Nice! Combined with Level 3, this shows that §0 for every §1."
+msgstr "这很好! 结合3级,这表明 §0 对于每一个 §1."
+
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:38
+msgid "Nice! We now have access to the associative rule."
+msgstr "这很好! 我们现在可以使用协会规则."
+
+#. §0: `n`
+#. §1: `n_ih`
+#. §2: `add_succ`
+#: Game/Levels/TutorialWorld/L12_induction.lean:25
+msgid "Notice that we have a new number §0 and a new assumption: §1. This is the inductive hypothesis. Use the theorem §2 to rewrite the left-hand side of the goal so that we can use the inductive hypothesis."
+msgstr "我们有一个新的数字 §0 和一个新的假设: §1. 这就是诱导假设. 用定理 §2 重写目标的左边,以便我们可以使用诱导假设."
+
+#. §0: `b = 0`
+#. §1: `h1`
+#: Game/Levels/TutorialWorld/L08_apply.lean:21
+msgid "Notice we now have to prove that §0. Perhaps §1 will help..."
+msgstr "现在我们必须证明 §0. 也许 §1 这会帮助..."
+
+#. §0: `(a * b)⁻¹`
+#. §1: `rewrite [← idempotent_inv a b (a * b)⁻¹]`
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:34
+msgid "Now replace the inner §0 using the theorem from Level 6: §1. Lean will ask you to prove its hypotheses afterwards."
+msgstr "现在更换内部 §0 使用6级定理: §1. 莱恩会要求你证明他的假设."
+
+#. §0: `(a * b)⁻¹ = b * a`
+#. §1: `symm`
+#. §2: `apply inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:28
+msgid "Now the goal has the form §0. After §1, you can §2."
+msgstr "现在目标的形式是 §0. 之后 §1,你可以 §2."
+
+#: Game/Levels/TutorialWorld/L12_induction.lean:28
+msgid "Now use the inductive hypothesis."
+msgstr "现在使用诱导假设."
+
+#. §0: $e$
+#. §1: $f ∈ M$
+#. §2: $a ∈ M$
+#. §3: $f * a = a$
+#. §4: $a * f = a$
+#. §5: $f = e$
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:9
+msgid "Now you are going to prove that the identity element §0 is unique. In other words, if there exists an element §1 satisfying, for all §2, §3 and §4, then §5."
+msgstr "现在你要证明身份元素 §0 是唯一的. 换句话说,如果存在满足 §1 的元素,则对所有 §2, §3 和 §4,则 §5."
+
+#. §0: `apply inv_unique`
+#. §1: `a`
+#. §2: `a⁻¹`
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:27
+msgid "Now §0 turns the goal into the two equations that say §1 is an inverse of §2."
+msgstr "现在 §0 将目标变成两个方程, §1 是相反的 §2."
+
+#: Game/Levels/GroupWorld/L08_product_inv.lean:7
+msgid "Product Inverse"
+msgstr "产品逆向"
+
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:7
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:7
+msgid "Products of Idempotents"
+msgstr "无能产品"
+
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:7
+msgid "Proving Commutativity"
+msgstr "证明共变性"
+
+#. §0: `(b * b⁻¹) * (a⁻¹ * a)`
+#. §1: `rewrite [idempotent_comm (b * b⁻¹) (a⁻¹ * a)]`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:30
+msgid "Rearrange the brackets until you can see §0, then swap them with §1."
+msgstr "修改括号,直到你能看到 §0,然后将它们换成 §1."
+
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:6
+msgid "Right Inverse"
+msgstr "右侧反向"
+
+#: Game/Levels/SemigroupWorld.lean:11
+msgid "Semigroup World"
+msgstr "半群世界"
+
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:7
+msgid "Solving Equations 1"
+msgstr "解决方程 1"
+
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:7
+msgid "Solving Equations 2"
+msgstr "解决方程 2"
+
+#. §0: `a * b`
+#. §1: `((a * b)⁻¹)⁻¹`
+#. §2: `rewrite [← inv_inv (a * b)]`
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:32
+msgid "Start by writing §0 as §1: §2."
+msgstr "开始写 §0 作为 §1: §2."
+
+#. §0: `rewrite [← mul_assoc (b * x * a) a b]`
+#. §1: `a * a`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:44
+msgid "Start with §0 to bring §1 together. The theorem from the previous level will help at the end."
+msgstr "首先, §0 带来 §1 我们在一起. 之前的定理将在最后帮助."
+
+#. §0: `q`
+#. §1: `h`
+#. §2: `p → q`
+#. §3: `p`
+#. §4: `q`
+#. §5: `p`
+#. §6: `q`
+#. §7: `apply`
+#. §8: `apply h`
+#. §9: `q`
+#. §10: `p`
+#: Game/Levels/TutorialWorld/L08_apply.lean:8
+msgid "Suppose we want to prove the proposition §0. If we have a hypothesis §1 that says §2 (i.e., §3 implies §4) then it's sufficient to give a proof of the proposition §5 because we can then use modus ponens to deduce §6.\n"
+"\n"
+"In Lean, the corresponding tactic is §7: §8 will transform the goal from §9 to §10.\n"
+"\n"
+"Try it now for the current goal."
+msgstr "假设我们想证明这个命题 §0. 如果我们有假设 §1 这就是说 §2 (即, §3 暗示 §4) 那就足以证明这个命题. §5 因为我们可以使用modus ponens来推断 §6.\n"
+"\n"
+"在 Lean 中,相应的策略是 §7: §8 将将目标从 §9 转化为 §10.\n"
+"\n"
+"现在试试."
+
+#: Game.lean:12
+msgid "The Abstract Algebra Game"
+msgstr "抽象代数游戏"
+
+#: Game/Levels/MonoidWorld/L01_identities.lean:11
+msgid "The Identity Element"
+msgstr "认同元素"
+
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:7
+msgid "The Identity Element is Unique"
+msgstr "身份元素是独特的"
+
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:7
+msgid "The Inverse of a Product"
+msgstr "一种产品的反面"
+
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:7
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:7
+msgid "The Inverse of an Inverse"
+msgstr "逆向的反向"
+
+#: Game/Levels/TutorialWorld/L08_apply.lean:6
+msgid "The apply tactic"
+msgstr "应用策略"
+
+#: Game/Levels/TutorialWorld/L10_constructor.lean:6
+msgid "The constructor tactic"
+msgstr "constructor 策略"
+
+#. §0: `rewrite [inv_of_idempotent]`
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:36
+msgid "The element inside the inverse is an idempotent, so it is its own inverse: §0. Again, you'll need to prove the hypothesis afterwards."
+msgstr "逆向中的元素是无力,所以它是自己的逆向: §0. 再一次,你需要证明后的假设."
+
+#: Game/Levels/TutorialWorld/L04_exact.lean:6
+msgid "The exact tactic"
+msgstr "exact 策略"
+
+#. §0: `a⁻¹⁻¹ = a`
+#. §1: `inv_unique`
+#. §2: `b = a⁻¹`
+#. §3: `symm`
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:25
+msgid "The goal has the form §0, but §1 proves goals of the form §2. Try §3 first."
+msgstr "目标的形式是 §0,但 §1 证明形式的目标 §2. 试着 §3 首先."
+
+#. §0: `h`
+#. §1: `exact`
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:25
+msgid "The goal now matches the hypothesis §0 exactly, so the §1 tactic will help."
+msgstr "现在的目标符合这个假设. §0 因此, §1 战术可以帮助."
+
+#. §0: $a ∈ G$
+#. §1: $G$
+#. §2: $(a⁻¹)⁻¹ = a$
+#. §3: $⁻¹$
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:9
+msgid "The goal of this level is to prove that for all §0 in a group §1, §2.\n"
+"\n"
+"Remember that to input §3 you type backslash followed by -1.\n"
+"\n"
+"The tricks introduced in the previous level will help!"
+msgstr "这个级别的目标是证明,在组中的所有 §0 §1, §2.\n"
+"\n"
+"请记住,输入 §3 时输入反向字符,然后输入 -1.\n"
+"\n"
+"在前一级中引入的技巧将有助!"
+
+#. §0: `a * b`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:39
+msgid "The goal says that §0 is an idempotent, up to brackets. Level 7 helps."
+msgstr "目标是: §0 是一个无能者,直到括号. 第7级有帮助."
+
+#: Game/Doc/Theorems.lean:110
+msgid "The identity element of a monoid is unique."
+msgstr "一个幺半群的身份元素是独特的."
+
+#: Game/Levels/TutorialWorld.lean:17
+msgid "The individual syntax that we're going to learn in this tutorial are all examples of what are called **tactics** in Lean.\n"
+"\n"
+"Tactics are used to write proofs of theorems. You can think of the finished proof as a programme. If Lean accepts the programme without any errors, then we can be very sure that our proof of the theorem is correct. This, in short, is what formalising mathematics is all about.\n"
+"\n"
+"Many of the tactics used in Lean are based on very familiar mathematical concepts (like induction) while others have been introduced to simplify and speed up the writing process in Lean.\n"
+"\n"
+"Let's dive in!"
+msgstr "我们将在本教程中学习的单个语法都是称为\" ⁇ 术\"的例子.\n"
+"\n"
+"用策略来写出定理的证明. 您可以把完成的证据视为一个程序. 如果利恩没有任何错误地接受这个程序, 简而言之,这就是正式化数学的目的.\n"
+"\n"
+"在 Lean 中使用的许多策略都基于非常熟悉的数学概念 (如诱导),而其他策略已被引入以简化和加快 Lean 的写作过程.\n"
+"\n"
+"让我们潜入!"
+
+#: Game/Levels/TutorialWorld/L12_induction.lean:6
+msgid "The induction tactic"
+msgstr "诱导策略"
+
+#: Game/Levels/TutorialWorld/L07_intro.lean:6
+msgid "The intro tactic"
+msgstr "引入策略"
+
+#. §0: `x=x`
+#. §1: `rfl`
+#. §2: `rfl`
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:13
+msgid "The most basic propositions we need to be able to prove are those of the form §0.\n"
+"\n"
+"The §1 tactic proves such propositions.\n"
+"\n"
+"Try it out by typing §2 in the dialogue box and clicking **Execute** (or hitting enter on your keyboard)."
+msgstr "我们需要能够证明的最基本的命题是 §0.\n"
+"\n"
+"其他 §1 战术证明了这样的命题.\n"
+"\n"
+"在对话框中输入 §2 并点击 **执行** (或按键盘上输入)."
+
+#: Game/Doc/Definitions.lean:3
+msgid "The natural numbers. These are used in Tutorial World to demonstrate certain tactics."
+msgstr "它们是自然数. 在教程世界中,它们用于展示某些战术."
+
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:6
+msgid "The nth_rewrite tactic"
+msgstr "第一个重写策略"
+
+#. §0: `id_mul`
+#. §1: `mul_id`
+#: Game/Levels/MonoidWorld/L02_id_id.lean:10
+msgid "The order in which you use §0 and §1 shouldn't matter."
+msgstr "您使用的顺序 §0 和 §1 这并不重要."
+
+#: Game/Levels/TutorialWorld/L11_rcases.lean:6
+msgid "The rcases tactic"
+msgstr "⁇ 们的战术"
+
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:6
+msgid "The rewrite tactic"
+msgstr "改写策略"
+
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:11
+msgid "The rfl tactic"
+msgstr "rfl 策略"
+
+#: Game/Levels/TutorialWorld/L09_specialize.lean:6
+msgid "The specialize tactic"
+msgstr "专业化的战术"
+
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:6
+msgid "The symm tactic"
+msgstr "⁇ 们的战术"
+
+#. §0: `id_mul`
+#. §1: `mul_id`
+#. §2: $∀ a ∈ M, e * a = a$
+#. §3: $∀ a ∈ M, a * e = a$
+#. §4: `id_mul`
+#. §5: `mul_id`
+#: Game/Levels/MonoidWorld/L01_identities.lean:13
+msgid "The theorems §0 and §1 state that §2 and §3. We\n"
+"need both because we can't assume that the binary operation is commutative.\n"
+"\n"
+"Use §4 and §5 to close the goal."
+msgstr "这些定理 §0 和 §1 声明 §2 和 §3. 我们需要两个,因为我们不能假设二进制操作是交换性的.\n"
+"\n"
+"使用 §4 和 §5 为了关闭目标."
+
+#. §0: `rewrite`
+#. §1: `nth_rewrite`
+#. §2: `mul_assoc`
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:9
+msgid "The training wheels are now off; this is the first proper test.\n"
+"\n"
+"Use §0 and §1 with §2 to close the goal."
+msgstr "训练轮子已经停下来,这是第一个正确的测试.\n"
+"\n"
+"使用 §0 和 §1 与 §2 关闭目标."
+
+#. §0: `rewrite`
+#. §1: `x=y`
+#. §2: `rewrite [h1]`
+#. §3: `h1`
+#. §4: `x=y`
+#. §5: `x`
+#. §6: `y`
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:8
+msgid "The §0 tactic allows us to use a basic hypothesis like §1 in our proof.\n"
+"\n"
+"If we enter §2, where §3 is the hypothesis §4, then Lean will look for all occurrences of §5 in the current goal and it will replace them with §6.\n"
+"\n"
+"Try this out now."
+msgstr "其他 §0 战术允许我们使用这样的基本假设 §1 在我们的证据中.\n"
+"\n"
+"如果我们输入 §2,其中 §3 是假设 §4,那么莱恩将在当前目标中查找 §5 的所有事件,并将以 §6 取代它们.\n"
+"\n"
+"现在试试一下."
+
+#. §0: `induction`
+#: Game/Doc/Tactics.lean:61
+msgid "The §0 tactic allows you to perform induction on a variable.\n"
+"\n"
+"The tactic will introduce two new goals and a new (inductive) hypothesis."
+msgstr "根据 §0 策略,可以在变量上进行引入.\n"
+"\n"
+"这种策略将引入两个新的目标和一个新的 (诱导性) 假设."
+
+#. §0: `nth_rewrite`
+#. §1: `x`
+#. §2: `y`
+#. §3: `nth_rewrite 2 [h]`
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:8
+msgid "The §0 tactic allows you to rewrite one particular occurrence of a term.\n"
+"\n"
+"For example, in the current goal we can replace the second occurrence of §1 with §2 by entering §3.\n"
+"\n"
+"Try it out and then complete the proof."
+msgstr "根据 §0 策略,你可以重写一个特定的术语.\n"
+"\n"
+"例如,在当前目标中,我们可以取代第二次发生 §1 与 §2 通过进入 §3.\n"
+"\n"
+"试试,然后完成证据."
+
+#. §0: `specialize`
+#. §1: `h`
+#. §2: `∀ x, p(x)`
+#. §3: `specialize h a`
+#. §4: `h`
+#. §5: `p(a)`
+#: Game/Doc/Tactics.lean:44
+msgid "The §0 tactic allows you to use a particular instance of a for all statement.\n"
+"\n"
+"If §1 is the hypothesis §2 then §3 will transform §4 to §5."
+msgstr "根据 §0 策略,你可以使用一个特定的 a 为所有语句.\n"
+"\n"
+"如果 §1 是假设 §2,则 §3 将转化为 §4 到 §5."
+
+#. §0: `rfl`
+#. §1: `x = x`
+#: Game/Doc/Tactics.lean:3
+msgid "The §0 tactic closes goals of the form §1."
+msgstr "根据 §0 策略, 形式 §1 的目标被关闭."
+
+#. §0: `rcases`
+#. §1: `h`
+#. §2: `p ∧ q`
+#. §3: `p`
+#. §4: `q`
+#. §5: `rcases h`
+#: Game/Levels/TutorialWorld/L11_rcases.lean:8
+msgid "The §0 tactic is similar to constructor but it is applied to a hypothesis instead of a goal.\n"
+"\n"
+"We can use it to split a hypothesis §1 of the form §2 into two new hypotheses: one for §3, labelled **left**, and one for §4, labelled **right**.\n"
+"\n"
+"The syntax is §5."
+msgstr "§0策略类似于构建器,但它适用于假设而不是目标.\n"
+"\n"
+"我们可以用它将形式 §2 的假设 §1 分成两个新假设:一个为 §3,标记为**左**,另一个为 §4,标记为 **右**.\n"
+"\n"
+"语法是 §5."
+
+#. §0: `symm`
+#: Game/Levels/TutorialWorld/L10_constructor.lean:19
+msgid "The §0 tactic will help here."
+msgstr "这里将有助于 §0 战术."
+
+#. §0: `symm`
+#. §1: `m = n`
+#. §2: `n = m`
+#. §3: `h`
+#. §4: `symm at h`
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:8
+msgid "The §0 tactic will rewrite the current goal from §1 to §2.\n"
+"\n"
+"We can also apply this to the hypothesis §3 by writing §4.\n"
+"\n"
+"Try either approach to close the current goal."
+msgstr "其他 §0 战术将重写当前的目标 §1 在 §2.\n"
+"\n"
+"我们也可以将这一点应用于假设 §3 通过书面 §4.\n"
+"\n"
+"试着任何一种方法来关闭当前的目标."
+
+#. §0: `constructor`
+#. §1: `p ∧ q`
+#. §2: `p`
+#. §3: `q`
+#. §4: `p`
+#. §5: `q`
+#. §6: `p`
+#. §7: `q`
+#: Game/Levels/TutorialWorld/L10_constructor.lean:8
+msgid "The §0 tactic will split a goal of the form §1, i.e., §2 **and** §3, into two new goals: one for §4 and one for §5.\n"
+"\n"
+"You'll have to prove the intermediate goal §6 before moving onto §7."
+msgstr "其他 §0 战术将分裂一个形式的目标 §1也就是说, §2 \"和\" §3两个新的目标:一个为 §4 一个为 §5.\n"
+"\n"
+"你必须证明中间目标 §6 在移动之前 §7."
+
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:29
+msgid "This is one of the axioms."
+msgstr "这就是一个定理."
+
+#. §0: `inv_of_idempotent`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:51
+msgid "This is the hypothesis of §0: Level 7 proves it."
+msgstr "这个假设是 §0第7级证明了这一点."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a * b$
+#. §3: $b * a$
+#. §4: $a * b$
+#. §5: `inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:9
+msgid "This is the key theorem about inverse semigroups: any two idempotents commute.\n"
+"\n"
+"Let §0 and §1 be idempotents. By the previous level, §2 is an idempotent, so by Level 4 it is its own inverse. So it's enough to show that §3 is *also* an inverse of §4, and then §5 does the rest."
+msgstr "这就是反向半组的关键定理:任何两个无能者都在通勤.\n"
+"\n"
+"让我们 §0 和 §1 他们是无力的人. 在前面的水平下, §2 是一个无力,所以在4级上它是它的反向. 所以我们可以证明 §3 是 §4 的逆数,然后 §5 则是其余的."
+
+#. §0: `apply inv_prod_idempotent`
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:38
+msgid "This is the theorem from Level 5: §0."
+msgstr "这是从5级的定理. §0."
+
+#. §0: `rfl`
+#: Game/Levels/SemigroupWorld/L03_idempotent.lean:21
+msgid "This result is true by definition, so §0 should work."
+msgstr "这种结果的定义是正确的,所以 §0 应该是有效的."
+
+#. §0: `add_zero`
+#. §1: `∀ a ∈ ℕ, a + 0 = a`
+#. §2: `m`
+#. §3: `m+0=m`
+#. §4: `rewrite [add_zero]`
+#: Game/Levels/TutorialWorld/L05_theorems.lean:8
+msgid "To help us prove our theorems, we can use theorems that have already been proved.\n"
+"\n"
+"For example, §0 is a proof of §1.\n"
+"\n"
+"We can use this proof to show that for a given natural number §2, §3.\n"
+"\n"
+"This is done via §4. Give it a go."
+msgstr "为了帮助我们证明我们的定理,我们可以使用已经被证明的定理.\n"
+"\n"
+"例如, §0 是 §1 的证据.\n"
+"\n"
+"我们可以用这个证明来证明给定的自然数为 §2, §3.\n"
+"\n"
+"通过 §4. 试一试."
+
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:20
+msgid "Try 'rewrite [Idempotent]' to use the definition of an element being an idempotent."
+msgstr "试图\"重写[Idempotent]\"以使用一个元素是无能的定义."
+
+#. §0: `rewrite [add_succ]`
+#: Game/Levels/TutorialWorld/L12_induction.lean:26
+msgid "Try §0"
+msgstr "试试 §0"
+
+#: Game/Levels/TutorialWorld.lean:15
+msgid "Tutorial World"
+msgstr "教程世界"
+
+#. §0: `mul_comm`
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:9
+msgid "Use §0 and other tactics to close the goal."
+msgstr "使用 §0 和其他策略来关闭目标."
+
+#. §0: `ha`
+#. §1: `hb`
+#. §2: `a`
+#. §3: `b`
+#. §4: `h`
+#. §5: `mul_inv_mul`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:30
+msgid "Use §0 and §1 to remove the repeated §2 and §3, then §4 and §5."
+msgstr "使用 §0 和 §1 删除重复的 §2 和 §3,然后 §4 和 §5."
+
+#. §0: `h`
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:30
+msgid "Use §0 twice."
+msgstr "使用 §0 两次."
+
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:7
+msgid "Using Associativity"
+msgstr "使用协同"
+
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:7
+msgid "Using Commutativity"
+msgstr "使用调节性"
+
+#: Game/Levels/TutorialWorld/L05_theorems.lean:6
+msgid "Using theorems"
+msgstr "使用定理"
+
+#: Game/Levels/GroupWorld/L02_trick.lean:32
+msgid "Very good! These tricks will come in handy in the next level."
+msgstr "非常好! 这些技巧在下一个阶段会有助于你."
+
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:26
+msgid "Very good! You've completed Monoid World.\n"
+"\n"
+"The focus of the next world is on groups. We obtain a group from a monoid by adding inverse elements."
+msgstr "非常好! 你已经完成了幺半群世界.\n"
+"\n"
+"接下来的世界将集中在群体上. 我们通过添加反向元素来从幺半群中获得一个组."
+
+#: Game/Levels/TutorialWorld/L07_intro.lean:23
+msgid "We can now use a theorem introduced in level 5. Click the **Theorems** tab for a reminder or the **Show more help!** button for a hint."
+msgstr "我们现在可以使用第5级引入的定理. 为了提醒您,请点击**理论**标签或**显示更多帮助!**按 ⁇ ."
+
+#. §0: `h`
+#: Game/Levels/TutorialWorld/L09_specialize.lean:25
+msgid "We can rewrite §0 to transform it into the goal."
+msgstr "我们可以重新写 §0 让它成为目标."
+
+#. §0: `add_zero`
+#: Game/Levels/TutorialWorld/L12_induction.lean:22
+msgid "We now have two goals: one for the zero case and one for the inductive step. The active goal is the zero case, and here we *can* use the theorem §0 to close it."
+msgstr "我们现在有两个目标:一个是零案例,另一个是诱导步骤. 实际目标是零案例,我们可以使用定理 §0来关闭它."
+
+#. §0: $M$
+#. §1: $e$
+#. §2: $∀ a ∈ M,
+#. e * a = a = a * e$
+#. §3: `mul_assoc`
+#: Game/Levels/MonoidWorld.lean:12
+msgid "Welcome to **Monoid World**!\n"
+"\n"
+"A monoid §0 is a semigroup with a distinguished element §1 that has the property that §2. We call this element an **identity element**.\n"
+"\n"
+"Since all monoids are semigroups we know that the binary operation is associative and so we can use\n"
+"§3 whenever we wish."
+msgstr "欢迎来到Monoid世界!\n"
+"\n"
+"一个单形 §0 是一个具有分别元素 §1 的半组,具有 §2 的属性. 我们称这个元素为**身份元素**.\n"
+"\n"
+"由于所有单极是半组,我们知道二进制操作是关联的,所以我们可以随时使用 §3."
+
+#. §0: $*$
+#. §1: $a * b$
+#. §2: $a$
+#. §3: $b$
+#. §4: `rewrite`
+#. §5: `rfl`
+#: Game/Levels/SemigroupWorld.lean:13
+msgid "Welcome to **Semigroup World**!\n"
+"\n"
+"A semigroup is an example of an algebraic structure, meaning that we have a set together with some way of multiplying elements of the set together.\n"
+"\n"
+"Different algebraic structures satisfy different axioms. In the case of a semigroup, the multiplication is associative.\n"
+"In this world, we will introduce you to the idea of associativity and more.\n"
+"\n"
+"The more formal way to refer to the multiplication is as a **binary operation**. We will use the terms *binary operation* and *multiplication* interchangeably throughout this game, and both will be denoted by §0. So, §1 is the result of multiplying §2 and §3.\n"
+"\n"
+"Most of the levels in this world can be completed with the §4 and §5 tactics.\n"
+"\n"
+"You can check the **Theorems**, **Tactics** and **Definitions** tabs at any time for a reminder of everything that has been introduced so far.\n"
+"\n"
+"New items will be added as you complete levels."
+msgstr "欢迎来到半群世界!\n"
+"\n"
+"半群是一种代数结构：它由一个集合以及一种将集合中的元素相乘的运算组成。\n"
+"\n"
+"不同的代数结构满足不同的定理. 在半群中，乘法满足结合律。 在这个世界上,我们将向你介绍协同的概念.\n"
+"\n"
+"更正式的方法是把乘法称为二进制运算. 我们将在整个游戏中互换使用\"二进制操作\"和\"乘法\". §0. 因此, §1 是乘以 §2 和 §3 的结果.\n"
+"\n"
+"在这个世界上,大多数水平可以通过 §4 和 §5 战术.\n"
+"\n"
+"您可以随时查看**理论**, **策略**和 **定义**页面,以提醒我们目前所介绍的一切.\n"
+"\n"
+"随着您完成的层次,将添加新的项目."
+
+#: Game.lean:13
+msgid "Welcome to **The Abstract Algebra Game**!\n"
+"\n"
+"This is a game about proving basic propositions in different algebraic structures. Its primary aim is to get students who are unfamiliar with this type of mathematics comfortable in using the basic techniques of the subject.\n"
+"\n"
+"The game also provides a gentle introduction to the world of mathematical formalisation and, in particular, the interactive proof assistant Lean.\n"
+"\n"
+"Lean is a programming language and in order to play the game, we will need to learn some of its basic syntax. This syntax is introduced in **Tutorial World**, so let's start there by clicking on the title of the world."
+msgstr "欢迎来到抽象代数游戏!\n"
+"\n"
+"这是一个关于在不同的代数结构中证明基本命题的游戏. 它的主要目的是让那些不熟悉这种类型的数学的学生使用该科目的基本技术感到舒适.\n"
+"\n"
+"游戏还提供了对数学形式化世界的温柔介绍,特别是互动证明助理Lean.\n"
+"\n"
+"为了玩游戏,我们需要学习一些基本语法. 这种语法是在**教程世界**中引入的,所以让我们点击世界标题来开始."
+
+#. §0: `rewrite`
+#: Game/Levels/GroupWorld.lean:19
+msgid "Welcome to Group World!\n"
+"\n"
+"A group is a monoid in which every element has an inverse. In the final level of this world, you'll see that every group is also an inverse semigroup.\n"
+"\n"
+"Over the course of the levels in this world, we'll build up a library of basic theorems about groups and just like in the previous worlds the main tactic that we'll use is §0.\n"
+"\n"
+"Let's get started!"
+msgstr "欢迎来到群世界!\n"
+"\n"
+"一个组是一个单质,其中每个元素都有反向. 在这个世界的最后层面,你会看到每个组也是反向半组.\n"
+"\n"
+"随着这个世界的水平的推移,我们将建立一个关于群体的基本定理库. 正如以前的世界一样,我们将使用的主要策略是 §0.\n"
+"\n"
+"让我们开始!"
+
+#. §0: $S$
+#. §1: `mul_inv_mul`
+#. §2: `inv_mul_inv`
+#. §3: `inv_unique`
+#. §4: `mul_assoc`
+#: Game/Levels/InverseSemigroupWorld.lean:15
+msgid "Welcome to Inverse Semigroup World!\n"
+"\n"
+"An inverse semigroup is a semigroup §0 in which every element has a unique inverse. Since inverse semigroups don't have a distinguished identity element, we have to be careful about what we mean by this.\n"
+"\n"
+"The first level of this world introduces the three axioms: §1, §2 and the uniqueness axiom §3. After that, we'll prove some basic facts about inverse semigroups, building up to one of the most important: any two idempotents commute.\n"
+"\n"
+"Don't forget §4! Inverse semigroups are semigroups after all, and so associativity still holds."
+msgstr "欢迎来到逆半群世界!\n"
+"\n"
+"反向半组是一个半组 §0 每个元素都有一个独特的反向. 由于反向半组没有独特的身份元素,我们必须小心意义上.\n"
+"\n"
+"这世界的第一层次引入了三个定理: §1, §2 和独特性定理 §3. 在此之后,我们将证明一些关于反向半组的基本事实, 建立在最重要的一个:任何两个无能者通勤.\n"
+"\n"
+"不要忘记. §4! 反向半组毕竟是半组,所以协同性仍然存在."
+
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:35
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:31
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:25
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:29
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:33
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:34
+#: Game/Levels/GroupWorld/L08_product_inv.lean:35
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:34
+msgid "Well done!"
+msgstr "非常好!"
+
+#. §0: `←`
+#. §1: `nth_rewrite`
+#. §2: `nth_rewrite 2 [← h]`
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:28
+msgid "Well done!\n"
+"\n"
+"As you may have guessed, we can use the §0 notation inside an §1. E.g., §2."
+msgstr "非常好!\n"
+"\n"
+"我们可以在 §1 中使用 §0 符号. 例如, §2."
+
+#. §0: `x : ℕ`
+#. §1: `x`
+#. §2: `:`
+#. §3: `∈`
+#. §4: `rfl`
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:28
+msgid "Well done!\n"
+"\n"
+"Before we move on to the next level, let's take a moment to understand what we've just done, as all future levels will look similar to this one.\n"
+"\n"
+"Under **Objects**, we see §0. This means that §1 is a natural number. The fact that §2 is used instead of the set membership relation §3 hints that the mathematical foundations upon which Lean is built is not axiomatic set theory, but this isn't something that you need to worry about for now.\n"
+"\n"
+"The **Goal** is the current state of our proof. In this case, we immediately *closed the goal* by using the §4 tactic, but in general we will update the goal using local assumptions or known theorems before closing it and thus completing the proof."
+msgstr "非常好!\n"
+"\n"
+"在我们进入下一个层次之前,让我们花一分钟来了解我们刚刚做的事情,\n"
+"\n"
+"在\"物体\"下,我们看到 §0. 这意味着 §1 是一个自然数. 实际上,使用 §2 而不是集合会员关系 §3 暗示了 Lean 建立在的数学基础并非定理集合理论,但这不是你现在需要担心的事情.\n"
+"\n"
+"我们的证据是目前的状态. 在这种情况下,我们立即*关闭目标*使用 §4 战术,但一般我们将在关闭目标之前使用本地假设或已知定理更新目标,从而完成证明."
+
+#. §0: `at`
+#. §1: `rewrite`
+#. §2: `rewrite g at h`
+#. §3: `h`
+#. §4: `g`
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:28
+msgid "Well done!\n"
+"\n"
+"The §0 syntax also works for the §1 tactic: §2 will rewrite §3 using §4."
+msgstr "非常好!\n"
+"\n"
+"§0语法也适用于 §1策略: §2将使用 §4 重写 §3."
+
+#. §0: $a$
+#. §1: $a⁻¹$
+#. §2: $a⁻¹$
+#. §3: $a$
+#. §4: $a⁻¹$
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:35
+msgid "Well done! In other words, §0 is the inverse of §1: the two axioms for §2 are exactly the two equations that say §3 is an inverse of §4."
+msgstr "非常好! 换句话说, §0 是 §1 的逆向: §2 的两个定理正是说 §3 是 §4 的逆向."
+
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:34
+msgid "Well done! Now let's see what we can prove with our new result."
+msgstr "非常好! 现在让我们看看我们可以用我们的新结果证明什么."
+
+#. §0: $G$
+#: Game/Levels/GroupWorld/L11_comm.lean:41
+msgid "Well done! Such a group §0 is therefore a **commutative group**."
+msgstr "非常好! 因此,此类组 §0 是一个**交换式组**."
+
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:30
+msgid "Well done! You've conquered Semigroup World.\n"
+"\n"
+"Semigroups can be given additional structure in one of two ways: by adding an identity element, which gives us a monoid, or by introducing inverses, which leads to inverse semigroups.\n"
+"\n"
+"We recommend that you move on to Monoid World next and then try the levels of Inverse Semigroup World."
+msgstr "非常好! 你征服了半群世界.\n"
+"\n"
+"半组可以以两种方式提供额外的结构:通过添加一个身份元素,从而给我们一个幺半群,或者通过引入反向,从而导致反向半组.\n"
+"\n"
+"我们建议你继续进入幺半群世界,然后尝试逆半群世界的水平."
+
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:36
+msgid "Well done, you have proved your first theorem in group world!"
+msgstr "你已经证明了你的团队世界第一定理!"
+
+#. §0: `rewrite [h]`
+#. §1: `nth_rewrite`
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:22
+msgid "Well spotted: §0 also works here, but knowledge of §1 will be helpful in later levels."
+msgstr "在此, §0 也适用,但对 §1 的知识在后期水平上将是有用的."
+
+#. §0: `mul_comm`
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:31
+msgid "You can now use the §0 rule to rewrite expressions in a commutative semigroup."
+msgstr "现在可以使用 §0 规则在调动性半组中重写表达式."
+
+#. §0: `rewrite [Idempotent]`
+#. §1: `Idempotent (a)`
+#. §2: `a * a = a`
+#: Game/Levels/SemigroupWorld/L03_idempotent.lean:24
+msgid "You can now use §0 to transform §1 to §2 whenever you see it in a goal."
+msgstr "你现在可以使用 §0 转化 §1 在 §2 每当你在进球中看到它."
+
+#. §0: `a * a⁻¹`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:43
+msgid "You proved that §0 is an idempotent in Level 3: repeat that proof."
+msgstr "你证明了 §0 是3级无权者,重复证明."
+
+#. §0: `mul_assoc`
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:9
+msgid "You will need to use §0 at least once in your proof."
+msgstr "你需要使用 §0 在你的证据中至少有一次."
+
+#. §0: `a * b`
+#. §1: `a`
+#. §2: `h1`
+#. §3: `apply mul_left_eq_self`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:44
+msgid "§0 acts as a left identity on §1, by §2. Level 4 says what that means: §3."
+msgstr "§0 作为一个左边身份 §1通过 §2. 第4级说,这意味着: §3."
+
+#. §0: `rewrite [Idempotent] at ha hb`
+#. §1: `ha`
+#. §2: `hb`
+#. §3: `a * a`
+#. §4: `b * b`
+#. §5: `mul_assoc`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:31
+msgid "§0 lets you use §1 and §2 to remove §3 and §4. Rearrange the brackets with §5 until they appear."
+msgstr "§0允许您使用 §1 和 §2 删除 §3 和 §4. 调整括号 §5 直到他们出现."
+
+#. §0: `nth_rewrite n [h]`
+#. §1: `n`
+#. §2: `h`
+#. §3: `h : x = y`
+#. §4: `nth_rewrite 2 [h]`
+#. §5: `x`
+#. §6: `y`
+#: Game/Doc/Tactics.lean:15
+msgid "§0 rewrites only the §1th occurrence of the left-hand side of §2 in the goal.\n"
+"\n"
+"For example, if §3 then §4 replaces the second §5 with §6."
+msgstr "§0 只有重写 §1发生左侧 §2 在进球中.\n"
+"\n"
+"例如,如果 §3 然后 §4 取代第二个 §5 与 §6."
+
+#. §0: `rewrite [h]`
+#. §1: `h`
+#. §2: `rewrite [h] at g`
+#. §3: `g`
+#. §4: `h`
+#. §5: `rewrite [← h]`
+#: Game/Doc/Tactics.lean:8
+msgid "§0 rewrites the current goal using §1, which can be a hypothesis or a theorem.\n"
+"\n"
+"Variants of this are §2, which rewrite hypothesis §3 using §4, and §5, which performs a *right to left* rewrite instead of a *left to right* one."
+msgstr "§0使用 §1 重写当前目标,这可能是假设或定理.\n"
+"\n"
+"这种方式是 §2,使用 §4 重写假设 §3 和 §5,而不是 *左到右* 重写."
+
+#. §0: `constructor`
+#. §1: `p ∧ q`
+#. §2: `p`
+#. §3: `q`
+#: Game/Doc/Tactics.lean:51
+msgid "§0 splits a goal of the form §1 into two new goals, one for §2 and one for §3."
+msgstr "§0 分开形式的目标 §1 两个新的目标,一个为 §2 一个为 §3."
+
+#. §0: `rcases h`
+#. §1: `h: p ∧ q`
+#. §2: `p`
+#. §3: `q`
+#: Game/Doc/Tactics.lean:56
+msgid "§0 splits a hypothesis §1 into two new hypotheses, one for §2, labelled **left**, and one for §3, labelled **right**."
+msgstr "§0将假设 §1 分成两个新假设,一个为 §2,标记为**左**,另一个为 §3,标记为 **右**."
+
+#. §0: `rewrite [Idempotent] at h`
+#. §1: `h`
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:26
+msgid "§0 turns §1 into an equation you can rewrite with."
+msgstr "§0将 §1 转化为一个可以重写的方程."
+
+#. §0: `rewrite [add_zero]`
+#: Game/Levels/TutorialWorld/L07_intro.lean:24
+msgid "§0 will make progress."
+msgstr "§0 我们将取得进展."
+
+#. §0: `rfl`
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:28
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:32
+msgid "§0 will now close the goal."
+msgstr "§0 现在将关闭目标."

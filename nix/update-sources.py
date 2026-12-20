@@ -111,11 +111,16 @@ def main():
     }
     for g in games_cfg:
         owner, repo = owner_repo(g["url"])
-        manifest = json.loads(get(f"https://raw.githubusercontent.com/{owner}/{repo}/{g['commit']}/lake-manifest.json"))
+        source_dir = g.get("source_dir", ".")
+        manifest_path = (Path(source_dir) / "lake-manifest.json").as_posix()
+        manifest = json.loads(get(f"https://raw.githubusercontent.com/{owner}/{repo}/{g['commit']}/{manifest_path}"))
         pkgs = [lake_package(s, p, repo) for p in manifest["packages"]]
         s["games"].append(github(owner, repo, g["commit"]) | {"id": f"{g['owner']}/{g['repo']}",
                                                              "packages": pkgs,
-                                                             "patches": g.get("patches", [])})
+                                                             "patches": g.get("patches", []),
+                                                             **({"source_dir": source_dir} if source_dir != "." else {}),
+                                                             **({"validation_targets": g["validation_targets"]}
+                                                                if g.get("validation_targets") else {})})
         print(repo, file=sys.stderr)
     # the Mathlib cache workspace: Mathlib's own manifest, at the revision the games use
     for key in [k for k in s["lake"] if k.startswith("mathlib@")]:

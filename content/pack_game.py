@@ -65,12 +65,14 @@ def apply_short_names(gamedata, names):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--game", required=True)
+    ap.add_argument("--repository-root", help="checkout root for notices of a nested Lake package")
     ap.add_argument("--owner", required=True)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--revision", help="the game's commit (default: git rev-parse HEAD in DIR)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     game = Path(a.game).resolve()
+    repository = Path(a.repository_root).resolve() if a.repository_root else game
     out = Path(a.out).resolve()
     tree = out / "tree"
     owner, repo = a.owner.lower(), a.repo.lower()
@@ -164,8 +166,9 @@ def main():
             t.write_text("".join(l for l in pot.read_text().splitlines(keepends=True)
                                  if not l.startswith('"POT-Creation-Date:')))
     for lic in ["LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING", "README.md"]:
-        if (game / lic).exists():
-            shutil.copyfile(game / lic, gdir / lic)
+        notice = game / lic if (game / lic).exists() else repository / lic
+        if notice.exists():
+            shutil.copyfile(notice, gdir / lic)
 
     # 4. options Lake would hand to the server for a level file
     gd = json.loads((game / ".lake" / "gamedata" / "game.json").read_text())

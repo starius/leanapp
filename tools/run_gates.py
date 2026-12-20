@@ -133,6 +133,7 @@ def main():
             shutil.rmtree(out, ignore_errors=True)
         else:
             src = Path(a.src) / f"{p['repo']}-{p['commit'][:12]}"
+            src = src / p.get("source_dir", ".")
             stock = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=src, check=True,
                                    capture_output=True, text=True).stdout.strip()
             ref = ("stock", stock)

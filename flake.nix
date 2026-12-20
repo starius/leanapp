@@ -36,7 +36,7 @@
         };
       });
       checks = forAll (pkgs: {
-        inherit (import ./nix { inherit pkgs; }) toolchain-test web-tests;
+        inherit (import ./nix { inherit pkgs; }) toolchain-test web-tests catalog-tests;
       });
     };
 }

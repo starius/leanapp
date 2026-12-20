@@ -5,7 +5,7 @@
 # (writable copies: Lake may rewrite files there).
 { lib, stdenv, fetchFromGitHub, git, python3, tzdata, lake, mathlibCache, contentScripts, game
 , after ? null }:
-stdenv.mkDerivation {
+stdenv.mkDerivation ({
   pname = "game-${lib.toLower game.repo}";
   version = lib.substring 0 12 game.rev;
   src = fetchFromGitHub { inherit (game) owner repo rev hash; };
@@ -22,6 +22,8 @@ stdenv.mkDerivation {
   env.BUILD_AFTER = lib.optionalString (after != null) "${after}";
   buildPhase = ''
     export HOME=$TMPDIR
+    export GAME_REPOSITORY_ROOT="$PWD"
+    cd ${lib.escapeShellArg (game.source_dir or ".")}
     ${lake.setup game.packages}
     for d in ${mathlibCache}/*; do
       n=$(basename $d)
@@ -33,7 +35,13 @@ stdenv.mkDerivation {
     lake build
   '';
   installPhase = ''
-    python3 ${contentScripts}/pack_game.py --game . --owner ${lib.head (lib.splitString "/" game.id)} \
+    python3 ${contentScripts}/pack_game.py --game . --repository-root "$GAME_REPOSITORY_ROOT" \
+      --owner ${lib.head (lib.splitString "/" game.id)} \
       --repo ${lib.last (lib.splitString "/" game.id)} --revision ${game.rev} --out $out
   '';
-}
+} // lib.optionalAttrs ((game.validation_targets or [ ]) != [ ]) {
+  doCheck = true;
+  checkPhase = ''
+    lake build ${lib.escapeShellArgs game.validation_targets}
+  '';
+})

@@ -69,9 +69,11 @@ def check_credits(g):
         # of the game's own translation ("gaps": true)
         app = t.get("app", {})
         if (not (t.get("names") or app.get("reviewer")) or set(t) - {"names", "app"}
-                or set(app) - {"reviewer", "gaps"} or not isinstance(app.get("gaps", False), bool)):
+                or set(app) - {"reviewer", "gaps", "translator"}
+                or ("translator" in app and not (isinstance(app["translator"], str) and app["translator"]))
+                or not isinstance(app.get("gaps", False), bool)):
             sys.exit(f"games.json: {gid}: credits of the translation into {lang}: names or "
-                     "app.reviewer (and app.gaps)")
+                     "app.reviewer (optional app.gaps and app.translator)")
     return c
 
 

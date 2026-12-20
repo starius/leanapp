@@ -13,9 +13,10 @@ let
   '' + lib.concatMapStrings (g: ''
     cp -r ${gh g} $out/games/${g.owner}__${g.repo}
     chmod u+w $out/games/${g.owner}__${g.repo}
-    mkdir -p $out/games/${g.owner}__${g.repo}/.lake/packages
+    chmod u+w $out/games/${g.owner}__${g.repo}/${g.source_dir or "."}
+    mkdir -p $out/games/${g.owner}__${g.repo}/${g.source_dir or "."}/.lake/packages
   '' + lib.concatMapStrings (key: let p = sources.lake.${key}; in ''
-    ln -s ${lake.src key} $out/games/${g.owner}__${g.repo}/.lake/packages/${p.name}
+    ln -s ${lake.src key} $out/games/${g.owner}__${g.repo}/${g.source_dir or "."}/.lake/packages/${p.name}
   '') g.packages) games);
 in
 buildNpmPackage {

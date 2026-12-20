@@ -1,0 +1,2187 @@
+msgid ""
+msgstr "Project-Id-Version: PeterQJD/AbstractAlgebraGame\n"
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Game-Revision: 00482712ccb03f639ffe8193fd21fc464b91aa41\n"
+"Last-Translator: NLLB-200; technical checks and terminology by Codex\n"
+"X-Machine-Translation: JustFrederik/nllb-200-distilled-600M-ct2-int8@302d78f00e6fdb50a1064059df7c392b735e9d05\n"
+"X-Review-Scope: Code/math/markup preservation and terminology; native-speaker review pending"
+
+#: Game.lean:24
+msgid "*Game version 0.3 (December 2026)*\n"
+"\n"
+"## About this game\n"
+"\n"
+"The game has five worlds:\n"
+"\n"
+"* **Tutorial World** introduces the Lean tactics used throughout the game.\n"
+"* **Semigroup World**, **Monoid World**, **Inverse Semigroup World** and **Group World**\n"
+"  build up the basic theory of each structure from its axioms.\n"
+"\n"
+"After Tutorial World, the worlds unlock as you complete the ones they build on.\n"
+"\n"
+"## What's new in version 0.3\n"
+"\n"
+"* Inverse Semigroup World now includes the axiom that inverses are unique, and five new levels\n"
+"  building up to the theorem that idempotents commute. Its levels have been reordered, so the\n"
+"  levels marked as completed in that world may not match the ones you played.\n"
+"* A new final level in Group World: every group is an inverse semigroup.\n"
+"* Group World now opens as soon as you complete Monoid World.\n"
+"\n"
+"## Progress saving\n"
+"\n"
+"The game stores your progress in your local browser storage.\n"
+"If you delete it, your progress will be lost!\n"
+"\n"
+"Warning: In most browsers, deleting cookies will also clear the local storage\n"
+"(or \"local site data\"). Make sure to download your game progress first!\n"
+"\n"
+"## Credits\n"
+"\n"
+"* **Creators:** Peter Davidson, Alexander Brown, Adam Kennedy (University of Strathclyde)\n"
+"* **Game Engine:** Alexander Bentkamp, Jon Eugster, Patrick Massot\n"
+"\n"
+"## Problems?\n"
+"\n"
+"If you experience issues or bugs, please open a GitHub issue:\n"
+"\n"
+"* For issues with the game engine, please open an\n"
+"[issue at the lean4game](https://github.com/leanprover-community/lean4game/issues) repo.\n"
+"* For issues about the game's content, please open an\n"
+"[issue at the Abstract Algebra Game](https://github.com/PeterQJD/AbstractAlgebraGame/issues) repo."
+msgstr "*Версія гри 0.3 (декабрь 2026) *\n"
+"\n"
+"## Про цю гру\n"
+"\n"
+"У грі є п'ять світів:\n"
+"\n"
+"* **Навчальний світ** вводить тактику Lean, що використовується протягом всієї гри.\n"
+"* **Світ напівгруп****, **Світ моноїдів**, **Світ інверсних напівгруп*** і **Світ груп**\n"
+"побудувати основну теорію кожної структури з її аксіомів.\n"
+"\n"
+"Після Навчальний світ, світи розблокуються, коли ви завершуєте ті, на яких вони будують.\n"
+"\n"
+"## Що нового у версії 0.3\n"
+"\n"
+"* До Світу обернених напівгруп додано аксіому єдиності обернених елементів і п’ять нових рівнів,\n"
+"що ведуть до теореми про комутативність ідемпотентів. Його рівні були перепорядковані, так що\n"
+"рівні, які були завершені в цьому світі, можуть не відповідати тим, що ви грали.\n"
+"* Новий кінцевий рівень у світі груп: кожна група - це зворотна півгрупа.\n"
+"* Груповий світ відкривається, як тільки ви закінчите моноїдний світ.\n"
+"\n"
+"## Збереження прогресу\n"
+"\n"
+"Гра зберігає ваш прогрес у локальному браузері. Якщо ви видалите його, ваш прогрес буде втрачений!\n"
+"\n"
+"Попередження: У більшості браузерів видалення файлів cookie також видалить локальне зберігання (або \"дані локального сайту\"). Переконайтеся, що спочатку завантажите свій прогрес гри!\n"
+"\n"
+"## Кредити\n"
+"\n"
+"* **Творці:** Пітер Девідсон, Александр Браун, Адам Кеннеді (Университет Стратклид)\n"
+"* **Гейм-мотор:** Александр Бенткамп, Джон Еугстер, Патрик Масо\n"
+"\n"
+"## Проблеми?\n"
+"\n"
+"Якщо ви відчуваєте проблеми або помилки, будь ласка, відкрийте проблему GitHub:\n"
+"\n"
+"* Для проблем з ігровим двигуном, будь ласка, відкрийте\n"
+"[issue at the lean4game](https://github.com/leanprover-community/lean4game/issues) репо.\n"
+"* Для питань про зміст гри, будь ласка, відкрийте\n"
+"[issue at the Abstract Algebra Game](https://github.com/PeterQJD/AbstractAlgebraGame/issues) репо."
+
+#. §0: $G$
+#. §1: $a, b ∈ G$
+#. §2: $a * b = b * a$
+#: Game/Doc/Definitions.lean:54
+msgid "A **commutative group** is a group §0 that has a commutative binary operation: for all elements §1, §2."
+msgstr "**Коммутативна група** - група §0, яка має комутативну двоєвину операцію: для всіх елементів §1, §2."
+
+#. §0: $M$
+#. §1: $a, b ∈ M$
+#. §2: $a * b = b * a$
+#: Game/Doc/Definitions.lean:41
+msgid "A **commutative monoid** is a monoid §0 that has a commutative binary operation: for all elements §1, §2."
+msgstr "**Коммутативний моноїд** є моноїдом §0, який має коммутативну двоічну операцію: для всіх елементів §1, §2."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b = b * a$
+#: Game/Doc/Definitions.lean:20
+msgid "A **commutative semigroup** is a semigroup §0 that has a commutative binary operation: for all elements §1, §2."
+msgstr "**Коммутативна семігрупа** є семігрупою §0, яка має коммутативну бінарну операцію: для всіх елементів §1, §2."
+
+#. §0: $G$
+#. §1: $a ∈ G$
+#. §2: $a * a⁻¹ = e$
+#. §3: $a⁻¹ * a = e$
+#: Game/Doc/Definitions.lean:48
+msgid "A **group** §0 is a monoid in which every element has a unique inverse: for all §1, §2 and §3."
+msgstr "А **група** §0 - моноїд, в якому кожен елемент має унікальний інверс: для всіх §1, §2 і §3."
+
+#. §0: $M$
+#. §1: $e ∈ M$
+#. §2: $a ∈ M$
+#. §3: $e * a = a$
+#. §4: $a * e = a$
+#: Game/Doc/Definitions.lean:36
+msgid "A **monoid** §0 is a semigroup with the additional property of having an **identity element**. An identity element §1 is such that for all §2, §3 and §4."
+msgstr "А **моноїд** §0 - полугрупа з додатковою властивістю мати **індентичний елемент**. Елемент ідентичності §1 такий, що для всіх §2, §3 і §4."
+
+#. §0: $S$
+#. §1: $*$
+#. §2: $a, b, c ∈ S$
+#. §3: $(a * b) * c = a * (b * c)$
+#: Game/Doc/Definitions.lean:10
+msgid "A **semigroup** is a set §0 equipped with an associative binary operation. The binary operation is denoted by §1 and the associativity axiom states that for all elements §2, §3."
+msgstr "А **semigroup** - це набір §0 з об'єктом асоціативної бінарної операції. Бінарна операція позначена §1 і аксіома асоціативності стверджує, що для всіх елементів §2, §3."
+
+#: Game/Levels/MonoidWorld/L02_id_id.lean:8
+msgid "A Simple Identity"
+msgstr "Просте ідентичність"
+
+#: Game/Levels/GroupWorld/L02_trick.lean:7
+msgid "A Useful Trick"
+msgstr "Додатний трюк"
+
+#. §0: $a, b, c$
+#. §1: $(a * b) * c = a * (b * c)$
+#. §2: $(a * b) * c$
+#. §3: $a * b * c$
+#. §4: `rewrite [mul_assoc]`
+#. §5: `rfl`
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:13
+msgid "A binary operation is **associative** if for all §0, we have §1.\n"
+"\n"
+"Note that Lean will display §2 as §3 (this means that Lean automatically\n"
+"associates * on the left.)\n"
+"\n"
+"A **semigroup** is a set together with an associative multiplication.\n"
+"\n"
+"Check that the associative rule holds by writing §4 followed by §5."
+msgstr "Бінарна операція є асоціативною, якщо для всіх §0, ми маємо §1.\n"
+"\n"
+"Зверніть увагу, що в Lean буде відображатися §2 як §3 (це означає, що Lean автоматично асоціює * зліва.)\n"
+"\n"
+"**Семігрупа** - це набір разом з асоціативним множенням.\n"
+"\n"
+"Перевірте, чи діє асоціативне правило, написавши §4 і §5."
+
+#: Game.lean:70
+msgid "A game for students new to abstract algebra."
+msgstr "Ігра для студентів, які знаходять абстрактну алгебру."
+
+#. §0: $x * a = b$
+#. §1: $x = b * a⁻¹$
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:9
+msgid "A group provides enough structure for us to solve simple equations of the form §0.\n"
+"\n"
+"You'll use all the group axioms to show that §1."
+msgstr "Група забезпечує достатню структуру для вирішення простих рівнянь форми §0.\n"
+"\n"
+"Ви будете використовувати всі групи аксиома, щоб показати, що §1."
+
+#. §0: `exact`
+#. §1: `exact h`
+#. §2: `h`
+#. §3: `rewrite`
+#. §4: `exact`
+#. §5: `x=z`
+#. §6: `x=y`
+#. §7: `y=z`
+#: Game/Levels/TutorialWorld/L04_exact.lean:8
+msgid "A hypothesis can be used to rewrite a goal. It can also be used to close a goal if the current goal state matches the hypothesis exactly.\n"
+"\n"
+"The §0 tactic does precisely this job. The syntax is §1, where §2 is the hypothesis that matches the goal.\n"
+"\n"
+"Use a single §3 and §4 to prove that §5 whenever §6 and §7."
+msgstr "Гіпотеза може бути використана для переписання мети. Він також може бути використаний для закриття мети, якщо поточний стан мети точно відповідає гіпотезі.\n"
+"\n"
+"Тактика §0 виконує саме цю роботу. Синтаксис - §1, де §2 є гіпотезою, яка відповідає меті.\n"
+"\n"
+"Використовуйте єдиний §3 і §4 для підтвердження цього §5 в будь-який час, коли §6 і §7."
+
+#. §0: `rewrite [← ]`
+#. §1: `mul_id`
+#. §2: `mul_inv`
+#. §3: $e$
+#. §4: $e$
+#. §5: $a * a⁻¹$
+#. §6: $a⁻¹ * a$
+#. §7: $a$
+#. §8: `rewrite [← mul_id]`
+#. §9: `rewrite [← mul_inv]`
+#. §10: `nth_rewrite`
+#: Game/Levels/GroupWorld/L02_trick.lean:9
+msgid "A simple, yet useful trick, is to use §0 with §1 and §2 (or their companion axioms) to introduce the identity element §3 and to replace §4 with the product §5 or §6 for some group element §7.\n"
+"\n"
+"Try both approaches to close the goal of this level. Remember that you will need to specify the variable on which you wish to apply §8 or §9.\n"
+"\n"
+"You can also use this trick with §10."
+msgstr "Простий, але корисний трюк полягає в тому, щоб використовувати §0 з §1 і §2 (або їх супроводжувальні аксіоми) для введення ідентичного елементу §3 і замінити §4 продуктом §5 або §6 для якогось групи елемента §7.\n"
+"\n"
+"Спробуйте обидва підходи, щоб закрити мету цього рівня. Пам'ятайте, що вам потрібно уточнити змінну, на яку ви хочете застосувати §8 або §9.\n"
+"\n"
+"Ви також можете використовувати цей трюк з §10."
+
+#: Game/Levels/TutorialWorld/L09_specialize.lean:28
+msgid "Almost there."
+msgstr "Майже там."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a⁻¹ ∈ S$
+#. §3: $a * a⁻¹ * a = a$
+#. §4: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §5: `mul_inv_mul`
+#. §6: `inv_mul_inv`
+#. §7: `inv_unique`
+#: Game/Doc/Definitions.lean:27
+msgid "An **inverse semigroup** is a semigroup §0 in which every element has a unique inverse: for all §1 there is exactly one §2 such that §3 and §4.\n"
+"\n"
+"In this game, the axioms are §5, §6 and the uniqueness axiom §7."
+msgstr "**Інверсна семігрупа** є семігрупою §0, в якій кожен елемент має унікальну інверсу: для всіх §1 існує саме один §2 такий, що §3 і §4.\n"
+"\n"
+"У цій грі аксіома є §5, §6 і аксиома унікальності §7."
+
+#. §0: $S$
+#. §1: $a$
+#. §2: $a⁻¹$
+#. §3: $a * a⁻¹ * a = a$
+#. §4: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §5: $a ∈ G$
+#. §6: $a * a⁻¹ * a = a$
+#. §7: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §8: $b ∈ G$
+#. §9: $a * b * a = a$
+#. §10: $b * a * b = b$
+#. §11: $b = a⁻¹$
+#. §12: `constructor`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:9
+msgid "An **inverse semigroup** is a semigroup §0 in which every element §1 has exactly one inverse §2: an element with §3 and §4. (You can explore inverse semigroups in Inverse Semigroup World.)\n"
+"\n"
+"In this, the final level of Group World, you'll prove that every group is an inverse semigroup, with the same inverse. That is, for all §5:\n"
+"\n"
+"1. §6,\n"
+"2. §7, and\n"
+"3. if §8 satisfies §9 and §10, then §11.\n"
+"\n"
+"Use §12 to split the goal."
+msgstr "**Інверсна семігрупа** є семігрупою §0 в якій кожен елемент §1 має саме один інверсний §2: елемент з §3 і §4. (Ви можете вивчити інверсні семігрупи в Світ інверсних напівгруп.)\n"
+"\n"
+"У цьому, останньому рівні Группового світу, ви докажете, що кожна група є зворотною полугрупою з однаковою зворотністю. Це означає, що для всіх §5:\n"
+"\n"
+"1. §6,\n"
+"2. §7, а також\n"
+"3. якщо §8 відповідає §9 і §10, то §11.\n"
+"\n"
+"Використовуйте §12 для розділення голу."
+
+#. §0: $a$
+#. §1: $S$
+#. §2: $a * a = a$
+#. §3: `rfl`
+#. §4: `Idempotent (a)`
+#. §5: `a * a = a`
+#: Game/Levels/SemigroupWorld/L03_idempotent.lean:9
+msgid "An element §0 of a semigroup §1 is called an idempotent if and only if §2.\n"
+"\n"
+"The current goal can be closed with the §3 tactic, showing that the statement §4 is *definitionally* equal to the statement §5."
+msgstr "Елемент §0 семігрупи §1 називається ідемпотентом, якщо і тільки якщо §2.\n"
+"\n"
+"Текучу мету можна закрити тактикою §3, що показує, що твердження §4 *определено* дорівнює твердження §5."
+
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:11
+msgid "Associativity"
+msgstr "Асоціативність"
+
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:54
+msgid "Brilliant! This is one of the most important facts about inverse semigroups. In fact, a semigroup in which every element has *some* inverse is an inverse semigroup *exactly* when its idempotents commute."
+msgstr "Геніальне! Це один з найважливіших фактів про зворотні півгрупи. Насправді, полугрупа, в якій кожен елемент має *дещо* інверсне, є інверсним полугрупом *то саме* коли його ідемпотенти переїжджають."
+
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:7
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:7
+#: Game/Levels/GroupWorld/L11_comm.lean:7
+msgid "Commutativity"
+msgstr "Коммутативність"
+
+#: Game/Levels/GroupWorld/L04_left_identity.lean:34
+msgid "Excellent work!"
+msgstr "Чудова робота!"
+
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:60
+msgid "Excellent work! That was the trickiest rearrangement in this world.\n"
+"\n"
+"Next, you'll use this result to show that a product of idempotents is an idempotent."
+msgstr "Чудова робота! Це було найскладніше перепорядкування в цьому світі.\n"
+"\n"
+"Потім ви використовуєте цей результат, щоб показати, що продукт ідемопотентів є ідемоспотентом."
+
+#: Game/Levels/TutorialWorld/L12_induction.lean:32
+msgid "Excellent work! You have now completed **Tutorial World**.\n"
+"\n"
+"Let's move on to our first algebraic structure in **Semigroup World**."
+msgstr "Чудова робота! Ви вже завершили \"Туторний світ\".\n"
+"\n"
+"Давайте перейдемо до нашої першої алгебраїчної структури в \"Семгрупі світу\"."
+
+#. §0: `h2`
+#. §1: $a * b * a = a$
+#. §2: $b = a⁻¹$
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:48
+msgid "Excellent work! You've completed Group World.\n"
+"\n"
+"Notice that you never used §0: in a group, §1 on its own already forces §2.\n"
+"\n"
+"The converse is false: an inverse semigroup with an identity element (an **inverse monoid**) need not be a group. An inverse monoid is a group exactly when its only idempotent is the identity."
+msgstr "Чудова робота! Ви завершили груповий світ.\n"
+"\n"
+"Зверніть увагу, що ви ніколи не використовували §0: у групі, §1 сам по собі вже діє §2.\n"
+"\n"
+"Навпаки, це не так: навпакова полугрупа з елементом ідентичності (впакова моноїда**) не повинна бути групою. Інверсна моноїда - це група, коли її єдиним ідемопотентом є ідентичність."
+
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:73
+msgid "Excellent work! You've completed Inverse Semigroup World.\n"
+"\n"
+"Every group is an inverse semigroup, with the same inverse. You can prove this in the last level of Group World.\n"
+"\n"
+"An inverse semigroup with an identity element is called an **inverse monoid**. Not every inverse monoid is a group: for example, the partial bijections of a set form an inverse monoid with many idempotents. An inverse monoid is a group exactly when its only idempotent is the identity."
+msgstr "Чудова робота! Ви завершили інвертний світ.\n"
+"\n"
+"Кожна група - це зворотна півгрупа, з однаковою зворотністю. Ви можете довести це на останньому рівні Світ груп.\n"
+"\n"
+"Інверсна полугрупа з елементом ідентичності називається **інверсна моноїда**. Не кожен зворотний моноїд є групою: наприклад, часткові бієкції набору утворюють зворотну моноїд з багатьма ідемпотентами. Інверсна моноїда - це група, коли її єдиним ідемопотентом є ідентичність."
+
+#. §0: `exact add_zero`
+#. §1: `intro`
+#. §2: `intro _`
+#: Game/Levels/TutorialWorld/L07_intro.lean:28
+msgid "Excellent!\n"
+"\n"
+"We could have written §0 to immediately close the goal, but our slightly contrived approach was designed to highlight how the §1 tactic works.\n"
+"\n"
+"Whenever you're faced with a for all statement and you don't know what to do, §2 will always make progress."
+msgstr "Це відмінно!\n"
+"\n"
+"Ми могли б написати §0 для того, щоб відразу закрити мету, але наш трохи видумний підхід був призначений для того, аби підкреслити, як працює тактика §1.\n"
+"\n"
+"Коли ви зіткнетеся з заявою \"за все\" і не знаєте, що робити, §2 завжди зробить прогрес."
+
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:47
+msgid "Excellent! Rewriting with a theorem that has hypotheses leaves those hypotheses as new goals, which is what happened here."
+msgstr "Це відмінно! Переписати теорему з гіпотезами залишає ці гіпотези як нові цілі, що сталося тут."
+
+#. §0: `a * b`
+#. §1: `nth_rewrite 1 [← inv_of_idempotent (a * b)]`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:26
+msgid "First replace the §0 on the left with its inverse: §1."
+msgstr "Спочатку заміньте §0 зліва на його протилежне: §1."
+
+#. §0: `m`
+#. §1: `m + 0 = m`
+#: Game/Levels/TutorialWorld/L05_theorems.lean:24
+msgid "For a given natural number §0, we have §1."
+msgstr "Для даного натурального числа §0, ми маємо §1."
+
+#. §0: $a$
+#. §1: $0 + a = a$
+#: Game/Levels/TutorialWorld/L12_induction.lean:19
+msgid "For a natural number §0, §1."
+msgstr "Для натурального числа §0, §1."
+
+#. §0: $a$
+#. §1: $G$
+#. §2: $a * a⁻¹ = e$
+#. §3: $e$
+#: Game/Doc/Theorems.lean:117
+#: Game/Doc/Theorems.lean:122
+msgid "For all elements §0 in a group §1, §2, where §3 is the identity element."
+msgstr "Для всіх елементів §0 у групі §1, §2, де §3 є ідентичним елементом."
+
+#. §0: $a$
+#. §1: $G$
+#. §2: $(a⁻¹)⁻¹ = a$
+#: Game/Doc/Theorems.lean:129
+msgid "For all elements §0 in a group §1, §2."
+msgstr "Для всіх елементів §0 у групі §1, §2."
+
+#. §0: $a$
+#. §1: $M$
+#. §2: $e * a = a$
+#. §3: $e$
+#: Game/Doc/Theorems.lean:95
+#: Game/Doc/Theorems.lean:100
+msgid "For all elements §0 in a monoid §1, §2, where §3 is the **identity element**."
+msgstr "Для всіх елементів §0 в моноїдній системі §1, §2, де §3 є елементом ідентичності**."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a + \\text{succ}(b) = \\text{succ}(a + b)$
+#. §3: $\\text{succ}$
+#. §4: $b = 3$
+#. §5: $\\text{succ}(3) = 4$
+#: Game/Doc/Theorems.lean:10
+msgid "For all natural numbers §0 and §1, §2.\n"
+"\n"
+"Here, §3 denotes the successor function. For example, if §4, then §5."
+msgstr "Для всіх натуральних чисел §0 і §1, §2.\n"
+"\n"
+"Тут §3 означає функцію наступника. Наприклад, якщо §4, то §5."
+
+#. §0: `m`
+#. §1: `m + 0 = m`
+#: Game/Levels/TutorialWorld/L07_intro.lean:20
+msgid "For all natural numbers §0, we have §1."
+msgstr "Для всіх натуральних чисел §0 маємо §1."
+
+#. §0: $a$
+#. §1: $a + 0 = a$
+#: Game/Doc/Theorems.lean:5
+msgid "For all natural numbers §0, §1."
+msgstr "Для всіх натуральних чисел §0 виконується §1."
+
+#. §0: $a$
+#. §1: $S$
+#. §2: $a * a⁻¹ * a = a$
+#: Game/Doc/Theorems.lean:36
+#: Game/Doc/Theorems.lean:41
+#: Game/Doc/Theorems.lean:53
+msgid "For all §0 in an inverse semigroup §1, §2."
+msgstr "Для всіх §0 в інверсному полугрупі §1, §2."
+
+#. §0: $a, b ∈ M$
+#. §1: $e * a * b * e = a * b$
+#: Game/Levels/MonoidWorld/L02_id_id.lean:18
+msgid "For all §0, §1."
+msgstr "Для всіх §0, §1."
+
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:35
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:34
+msgid "Good job!"
+msgstr "Добра робота!"
+
+#. §0: `inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:42
+msgid "Good job!\n"
+"\n"
+"Without §0, the first two axioms describe a *regular* semigroup in which each element comes with a chosen inverse. Regular semigroups can have elements with many inverses, and then several of the results in this world are false."
+msgstr "Добра робота!\n"
+"\n"
+"Без §0, перші два аксіома описують *регулярну* полугрупу, в якій кожен елемент приходить з обраним інверсом. Регулярні півгрупи можуть мати елементи з багатьма інверсами, а потім кілька результатів у цьому світі є помилковими."
+
+#: Game/Levels/TutorialWorld/L04_exact.lean:23
+#: Game/Levels/TutorialWorld/L08_apply.lean:24
+#: Game/Levels/TutorialWorld/L09_specialize.lean:31
+#: Game/Levels/TutorialWorld/L10_constructor.lean:24
+#: Game/Levels/TutorialWorld/L11_rcases.lean:24
+#: Game/Levels/GroupWorld/L01_inverses.lean:44
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:31
+msgid "Good work!"
+msgstr "Добра робота!"
+
+#. §0: `h2`
+#. §1: $f$
+#. §2: $f * a = a$
+#. §3: $a$
+#. §4: $e$
+#. §5: `h2`
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:27
+msgid "Good work!\n"
+"\n"
+"Notice that you didn't need §0: an element §1 with §2 for all §3 is already equal to §4. Can you prove the same using only §5?"
+msgstr "Добра робота!\n"
+"\n"
+"Зверніть увагу, що вам не потрібен §0: елемент §1 з §2 для всіх §3 вже дорівнює §4. Ви можете довести те ж саме, використовуючи лише §5?"
+
+#. §0: `rfl`
+#. §1: `rewrite`
+#. §2: `exact`
+#. §3: `symm`
+#: Game/Levels/TutorialWorld/L05_theorems.lean:29
+msgid "Good work!\n"
+"\n"
+"The §0, §1 and §2 tactics will be the main workhorses for all future worlds, but occasionally we will require some different tactics.\n"
+"\n"
+"These will be introduced over the next few levels of Tutorial World, starting with §3."
+msgstr "Добра робота!\n"
+"\n"
+"Тактики §0, §1 і §2 будуть основними робочими конями для всіх майбутніх світів, але іноді нам знадобиться інша тактика.\n"
+"\n"
+"Вони будуть представлені на наступних кількох рівнях Навчальний світ, починаючи з §3."
+
+#. §0: `mul_comm`
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:32
+msgid "Good work. We can now use the §0 rule to rewrite expressions in a commutative monoid."
+msgstr "Добра робота. Тепер ми можемо використовувати правило §0 для переписання виразів в комутативному моноїді."
+
+#. §0: `id_mul`
+#. §1: `mul_id`
+#. §2: `id`
+#. §3: `id_mul`
+#. §4: `mul_id`
+#. §5: `e`
+#: Game/Levels/MonoidWorld/L01_identities.lean:36
+msgid "Great, we now have access to §0 and §1 in your inventory.\n"
+"\n"
+"You may have already picked up on this, but notice that where §2 appears in the name of the theorems §3 and §4 matches where the identity element §5 appears in the corresponding statements."
+msgstr "Гаразд, ми тепер маємо доступ до §0 і §1 у вашій інвентарі.\n"
+"\n"
+"Ви, можливо, вже зрозуміли це, але зверніть увагу на те, що де §2 з'являється у назві теоремів §3 і §4 відповідає тому, де ідентичний елемент §5 з'являються в відповідних заявах."
+
+#: Game/Levels/GroupWorld/L01_inverses.lean:11
+msgid "Group Inverses"
+msgstr "Группові перебіги"
+
+#: Game/Levels/GroupWorld.lean:17
+msgid "Group World"
+msgstr "Світ груп"
+
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:7
+msgid "Groups Are Inverse Semigroups"
+msgstr "Групи - це протилежні півгрупи"
+
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:8
+msgid "Idempotent Inverse"
+msgstr "Ідемопотентна інверса"
+
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:7
+msgid "Idempotent Products"
+msgstr "Продукти без потенції"
+
+#: Game/Levels/SemigroupWorld/L03_idempotent.lean:7
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:8
+msgid "Idempotents"
+msgstr "Безсильні"
+
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:7
+msgid "Idempotents Are Their Own Inverses"
+msgstr "Ідемопотенти - це їх власні зворотні дії"
+
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:7
+msgid "Idempotents Commute"
+msgstr "Ідепотенти переїжджають"
+
+#. §0: $a * a⁻¹$
+#. §1: $a⁻¹ * a$
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:10
+msgid "Idempotents are particularly important in the theory of inverse semigroups.\n"
+"\n"
+"In this level you'll prove that both §0 and §1 are idempotent elements."
+msgstr "Ідемопотенти особливо важливі в теорії зворотних полугруп.\n"
+"\n"
+"На цьому рівні ви докажете, що і §0 і §1 є безсильними елементами."
+
+#. §0: `h`
+#. §1: `h`
+#. §2: `exact h`
+#: Game/Doc/Tactics.lean:22
+msgid "If the current goal is §0, where §1 is a hypothesis, then §2 will close the goal."
+msgstr "Якщо поточна мета є §0, де §1 є гіпотезою, то §2 закриє мету."
+
+#. §0: `∀ (n : ℕ) p(n)`
+#. §1: `intro n`
+#. §2: `n`
+#. §3: `p(n)`
+#: Game/Doc/Tactics.lean:34
+msgid "If the goal is a for all statement, e.g., §0 then §1 will introduce a new variable §2 and the goal becomes §3."
+msgstr "Якщо мета є для всіх заявок, наприклад, §0, то §1 введе нову змінну §2 і мета стане §3."
+
+#. §0: `a = b`
+#. §1: `a ~ b`
+#. §2: `~`
+#. §3: `symm`
+#. §4: `b = a`
+#. §5: `symm at h`
+#. §6: `h`
+#: Game/Doc/Tactics.lean:27
+msgid "If the goal is of the form §0 (or §1 for another symmetric relation §2), then §3 changes it to §4.\n"
+"\n"
+"§5 does the same to a hypothesis §6."
+msgstr "Якщо мета має форму §0 (або §1 для іншого симетричного відношення §2), то §3 змінює її на §4.\n"
+"\n"
+"§5 робить те ж саме з гіпотезою §6."
+
+#. §0: `rewrite [h2]`
+#. §1: `z + z = z + z`
+#. §2: `z`
+#. §3: `y`
+#. §4: `y + y = y + y`
+#. §5: `rewrite [← h2]`
+#. §6: `backslash l`
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:21
+msgid "If we next use §0 then the goal will be updated to §1. Alternatively, we can replace §2 with §3 to reach the state §4. This is achieved by entering §5.\n"
+"\n"
+"Note that the syntax for the arrow is §6.\n"
+"\n"
+"Choose either approach and continue with the proof. Note that you can click *Retry* to fix a mistake or try an alternative approach."
+msgstr "Якщо ми наступного разу використовуємо §0, то мета буде оновлена до §1. Альтернативно, ми можемо замінити §2 за §3 для досягнення стану §4. Це досягається шляхом введення §5.\n"
+"\n"
+"Зверніть увагу, що синтаксис для стрілки є §6.\n"
+"\n"
+"Виберіть один з методів і продовжуйте доказ. Зверніть увагу, що ви можете натиснути на кнопку *Retry* для виправлення помилки або спробувати альтернативний підхід."
+
+#. §0: $m$
+#. §1: $n$
+#. §2: $m = n$
+#. §3: $n = 1$
+#. §4: $n = m$
+#. §5: $n = 1$
+#: Game/Levels/TutorialWorld/L10_constructor.lean:16
+msgid "If §0 and §1 are natural numbers, and §2 and §3, then §4 and §5."
+msgstr "Якщо §0 і §1 є натуральними числами, а §2 і §3, то §4 і §5."
+
+#. §0: $m$
+#. §1: $n$
+#. §2: $m = n$
+#. §3: $n = 1$
+#. §4: $m = 1$
+#: Game/Levels/TutorialWorld/L11_rcases.lean:18
+msgid "If §0 and §1 are natural numbers, and §2 and §3, then §4."
+msgstr "Якщо §0 і §1 є натуральними числами, а §2 і §3, то §4."
+
+#. §0: $n$
+#. §1: $m$
+#. §2: $n = m$
+#. §3: $m = n$
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:17
+#: Game/Levels/TutorialWorld/L08_apply.lean:18
+#: Game/Levels/TutorialWorld/L09_specialize.lean:22
+msgid "If §0 and §1 are natural numbers, and §2, then §3."
+msgstr "Якщо §0 і §1 це натуральні числа, а §2, тоді §3."
+
+#. §0: $x$
+#. §1: $x = x$
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:24
+msgid "If §0 is a natural number, then §1."
+msgstr "Якщо §0 є натуральним числом, то §1."
+
+#. §0: `h`
+#. §1: `p → q`
+#. §2: `apply h`
+#. §3: `q`
+#. §4: `p`
+#: Game/Doc/Tactics.lean:39
+msgid "If §0 is the hypothesis §1 then §2 will transform the goal from §3 to §4."
+msgstr "Якщо §0 є гіпотезою §1, то §2 перетворить мету з §3 до §4."
+
+#. §0: $x = (a * b)⁻¹$
+#. §1: $b * x * a$
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:10
+msgid "If §0 then §1 is an idempotent.\n"
+"\n"
+"A theorem introduced in Semigroup World can be used to shorten your proof."
+msgstr "Якщо §0 то §1 є безсильним.\n"
+"\n"
+"Теорема, представлена в Семігрупі World може бути використана для скорочення вашого доказу."
+
+#. §0: $x$
+#. §1: $y$
+#. §2: $z$
+#. §3: $x = y$
+#. §4: $y = z$
+#. §5: $x + x = y + z$
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:18
+#: Game/Levels/TutorialWorld/L04_exact.lean:18
+msgid "If §0, §1, and §2 are natural numbers, and §3 and §4, then §5."
+msgstr "Якщо §0, §1, і §2 є натуральними числами, а §3 і §4, то §5."
+
+#. §0: $x$
+#. §1: $y$
+#. §2: $z$
+#. §3: $x = z$
+#. §4: $x + x + y = x + z + y$
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:18
+msgid "If §0, §1, and §2 are natural numbers, and §3, then §4."
+msgstr "Якщо §0, §1, і §2 є натуральними числами, а §3, то §4."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $x = (a * b)⁻¹$
+#. §3: $a * b = ((a * b)⁻¹)⁻¹$
+#. §4: $(a * b)⁻¹ = b * x * a$
+#. §5: $b * x * a$
+#. §6: $a * b = b * x * a$
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:9
+msgid "In Semigroup World you proved that a product of idempotents is an idempotent in a *commutative* semigroup. In an inverse semigroup it's true without assuming commutativity!\n"
+"\n"
+"Here's the idea. Let §0 and §1 be idempotents and let §2. Then:\n"
+"\n"
+"* §3, by Level 2;\n"
+"* §4, by Level 6;\n"
+"* §5 is an idempotent, by Level 5, so it is its own inverse, by Level 4.\n"
+"\n"
+"Putting these together, §6, which is an idempotent."
+msgstr "У Світ напівгруп ви довели, що продукт ідемопотентів є ідемопоцентом у *коммутативному* полугрупі. У зворотній полугрупі це правда без припущення комутативності!\n"
+"\n"
+"Ось ідея. Нехай §0 і §1 будуть безсильними і нехай §2. Тоді:\n"
+"\n"
+"* §3, за рівнем 2;\n"
+"* §4, за рівнем 6;\n"
+"* §5 є ідемопотентом, на рівні 5, так що це його власний зворотний, на рівні 4.\n"
+"\n"
+"Звертаючи їх разом, §6, що є безсильним."
+
+#. §0: $M$
+#. §1: $∀ a, b ∈ M$
+#. §2: $a * b = b * a$
+#: Game/Doc/Theorems.lean:105
+msgid "In a commutative monoid §0, multiplication is **commutative**: §1, we have §2."
+msgstr "У коммутативному моноїду §0, множення є **коммутативним**: §1, ми маємо §2."
+
+#. §0: $S$
+#. §1: $∀ a, b ∈ S$
+#. §2: $a * b = b * a$
+#: Game/Doc/Theorems.lean:24
+msgid "In a commutative semigroup §0, multiplication is **commutative**: §1, we have §2."
+msgstr "У коммутативному семігрупі §0, множення є **коммутативним**: §1, ми маємо §2."
+
+#. §0: $M$
+#. §1: $e$
+#: Game/Doc/Theorems.lean:90
+msgid "In a monoid §0, §1 denotes the identity element."
+msgstr "У моноїді §0, §1 означає елемент ідентичності."
+
+#. §0: $M$
+#. §1: $∀ a ∈ M, e * a = a * e$
+#: Game/Levels/MonoidWorld/L01_identities.lean:28
+msgid "In a monoid §0, §1."
+msgstr "У моноїді §0, §1."
+
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:19
+msgid "In a monoid, the identity element is unique."
+msgstr "У моноїді елемент ідентичності є унікальним."
+
+#. §0: $S$
+#. §1: $∀ a, b, c ∈ S$
+#. §2: $(a * b) * c = a * (b * c)$
+#: Game/Doc/Theorems.lean:19
+msgid "In a semigroup §0, multiplication is **associative**: §1, we have §2."
+msgstr "У полугрупі §0, множення є **асоціативно**: §1, ми маємо §2."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a⁻¹ ∈ S$
+#. §3: $a * a⁻¹ * a = a$
+#. §4: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §5: `mul_inv_mul`
+#. §6: `inv_mul_inv`
+#. §7: `inv_unique`
+#. §8: $a⁻¹$
+#. §9: $b ∈ S$
+#. §10: $a * b * a = a$
+#. §11: $b * a * b = b$
+#. §12: $b = a⁻¹$
+#. §13: `mul_assoc`
+#. §14: `inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:14
+msgid "In an inverse semigroup §0 every element has a unique inverse. This means that for all §1 there exists §2 such that §3 and §4.\n"
+"\n"
+"The first of these identities is called §5 and the second is called §6.\n"
+"\n"
+"The third axiom, §7, says that §8 is the *only* element with this property: if §9 satisfies §10 and §11, then §12. Together with §13, these are the axioms of an inverse semigroup.\n"
+"\n"
+"Try out the first two axioms! You'll need §14 in the next level."
+msgstr "У зворотній полугрупі §0 кожен елемент має унікальний зворотний. Це означає, що для всіх §1 існує §2 такий, що §3 і §4.\n"
+"\n"
+"Перший з цих ідентичностей називається §5 і другий - §6.\n"
+"\n"
+"Третя аксіома, §7, каже, що §8 є * єдиним* елементом з цією властивістю: якщо §9 задовольняє §10 і §11, то §12. Разом з §13, це аксіоми зворотної півгрупи.\n"
+"\n"
+"Спробуйте перші два аксіома! Вам знадобиться §14 на наступному рівні."
+
+#. §0: $a, b ∈ S$
+#. §1: $a * b = b * a$
+#: Game/Doc/Theorems.lean:78
+msgid "In an inverse semigroup, idempotents commute: if §0 are idempotents, then §1."
+msgstr "У зворотній полугрупі ідемпотенти переїжджають: якщо §0 є ідемпоцентами, то §1."
+
+#. §0: `m ∈ ℕ`
+#. §1: `m + 0 = m`
+#. §2: `∀ m ∈ ℕ, m + 0 = m`
+#. §3: $m ∈ ℕ$
+#. §4: `intro m`
+#: Game/Levels/TutorialWorld/L07_intro.lean:8
+msgid "In level 5 we proved that for a given §0, §1. In this level we will prove the more general statement §2.\n"
+"\n"
+"In a *pen & paper* proof, the first thing we'd write would be: Let §3 ... . The corresponding tactic in Lean is §4.\n"
+"\n"
+"Try it now."
+msgstr "На рівні 5 ми довели, що для даного §0, §1. На цьому рівні ми доведемо більш загальне твердження §2.\n"
+"\n"
+"У документі, що підтверджує це, перше, що ми напишемо, буде: \"Нехай §3... Відповідна тактика в Lean є §4.\n"
+"\n"
+"Попробуй зараз."
+
+#. §0: `intro`
+#. §1: `h`
+#. §2: `∀ a, m + a = n + a`
+#. §3: `m + a = n + a`
+#. §4: `a = 0`
+#. §5: `specialize h 0`
+#: Game/Levels/TutorialWorld/L09_specialize.lean:8
+msgid "In level 7 we learned how to prove a for all statement using the §0 tactic (checkout the **Tactics** tab for a reminder).\n"
+"\n"
+"In this level we will learn how to *use* a for all statement.\n"
+"\n"
+"Hypothesis §1 states that §2. In particular, §3 holds for the specific case §4.\n"
+"\n"
+"In Lean, we express this as §5. Give it a go."
+msgstr "На рівні 7 ми дізналися, як довести a для всіх заявок за допомогою тактики §0 (визнайце вкладку **Тактики** для нагадування).\n"
+"\n"
+"На цьому рівні ми дізнаємося, як використовувати *a для всіх заявок.\n"
+"\n"
+"Іпотеза §1 стверджує, що §2. Зокрема, §3 застосовується до конкретного випадку §4.\n"
+"\n"
+"У Lean ми виражаємо це як §5. Попробуй."
+
+#. §0: $b * x * a$
+#. §1: $x = (a * b)⁻¹$
+#. §2: $a$
+#. §3: $b$
+#. §4: $b * x * a$
+#. §5: $a * b$
+#. §6: $b * x * a = (a * b)⁻¹$
+#. §7: `apply inv_unique`
+#. §8: $b * x * a$
+#. §9: $a * b$
+#. §10: `mul_assoc`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:10
+msgid "In the previous level you proved that §0 is an idempotent if §1.\n"
+"\n"
+"Here, you will show that if §2 and §3 are both idempotents, then §4 is the inverse of §5: that is, §6.\n"
+"\n"
+"Use §7 to get the two equations that say §8 is an inverse of §9. Proving them is a fairly tricky exercise in rearranging brackets with §10."
+msgstr "На попередньому рівні ви довели, що §0 є безмознім, якщо §1.\n"
+"\n"
+"Тут ви покажете, що якщо §2 і §3 є ідемопотентними, то §4 - це протилежність §5: тобто §6.\n"
+"\n"
+"Використовуйте §7 для отримання двох рівнянь, які кажуть, що §8 є протилежним від §9. Доказати їх є досить складним навчанням у перепорядоченні підвісок з §10."
+
+#: Game.lean:71
+msgid "In this game you will prove basic propositions in different algebraic structures. You will also learn a little bit about the interactive proof assistant Lean."
+msgstr "У цій грі ви продемонструєте основні пропозиції в різних алгебрічних структурах. Ви також дізнаєтеся трохи про інтерактивний асистент-доказу Lean."
+
+#. §0: $a * b = b$
+#. §1: $a = e$
+#: Game/Levels/GroupWorld/L04_left_identity.lean:9
+msgid "In this level you will prove that if §0 then §1.\n"
+"\n"
+"In other words, if an element acts as a left identity, then it is the unique identity element."
+msgstr "На цьому рівні ви докажете, що якщо §0 то §1.\n"
+"\n"
+"Іншими словами, якщо елемент діє як ліва ідентичність, то це є унікальним елементом ідентичності."
+
+#. §0: $a * b = e$
+#. §1: $a = b⁻¹$
+#. §2: $a$
+#. §3: $b$
+#. §4: $a$
+#. §5: $b$
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:9
+msgid "In this level you will prove that if §0 then §1.\n"
+"\n"
+"In other words, if §2 acts as a left inverse of the element §3, then §4 is the unique inverse of §5."
+msgstr "На цьому рівні ви докажете, що якщо §0 то §1.\n"
+"\n"
+"Іншими словами, якщо §2 діє як ліва інверса елементу §3, то §4 є унікальним інверсом §5."
+
+#. §0: $x ∈ G$
+#. §1: $x * x = e$
+#. §2: $G$
+#: Game/Levels/GroupWorld/L11_comm.lean:9
+msgid "In this level you will prove that if, for all §0, §1 then §2 is a commutative group."
+msgstr "На цьому рівні ви докажете, що якщо для всіх §0, §1 тоді §2 є комутативною групою."
+
+#: Game/Levels/GroupWorld/L08_product_inv.lean:9
+msgid "In this level you will prove that the inverse of a product of two group elements is the reverse product of their inverses.\n"
+"\n"
+"You will be familiar with this result in the context of matrix multiplication and composition of functions.\n"
+"\n"
+"Some of the theorems proved in the previous levels will help you to close the goal."
+msgstr "На цьому рівні ви докажете, що зворотність продукту двох елементів групи є зворотним продуктом їх інвертів.\n"
+"\n"
+"Ви будете знайомі з цим результатом в контексті множення матриці та складу функцій.\n"
+"\n"
+"Деякі теореми, доказані в попередніх рівнях допоможуть вам закрити мету."
+
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:9
+msgid "In this level you will show that commutativity follows from an associativity like property."
+msgstr "На цьому рівні ви покажете, що комутативність випливає з асоціативності, як і власність."
+
+#. §0: $a * b = a * c$
+#. §1: $a, b, c$
+#. §2: $a$
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:9
+msgid "In this level you will show that if §0 for group elements §1 then we can cancel §2 from both sides of the equation."
+msgstr "На цьому рівні ви покажете, що якщо §0 для елементів групи §1 то ми можемо скасувати §2 з обох сторін рівняння."
+
+#. §0: $x = b * a⁻¹$
+#. §1: $x * a = b$
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:9
+msgid "In this level you will show that §0 is a solution of the equation §1. Together with Level 5, this shows that it is the *unique* solution.\n"
+"\n"
+"There is an obvious route to closing the goal, but an alternative approach is to use the theorem introduced in the previous level."
+msgstr "На цьому рівні ви покажете, що §0 є рішенням рівняння §1. Разом з рівнем 5, це показує, що це є *унікальним* рішенням.\n"
+"\n"
+"Існує очевидний шлях до закриття мети, але альтернативний підхід - використовувати теорему, введену на попередньому рівні."
+
+#. §0: $(a⁻¹)⁻¹ = a$
+#. §1: `inv_unique`
+#. §2: `inv_unique`
+#. §3: `b = a⁻¹`
+#. §4: `b = a⁻¹`
+#. §5: $a * b * a = a$
+#. §6: $b * a * b = b$
+#. §7: `apply`
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:9
+msgid "In this level you'll prove that §0, using the uniqueness axiom §1.\n"
+"\n"
+"§2 concludes §3, so it can prove a goal of the form §4 once you have shown that §5 and §6. That is a job for the §7 tactic."
+msgstr "На цьому рівні ви докажете, що §0, використовуючи аксіому унікальності §1.\n"
+"\n"
+"§2 завершує §3, тому може довести мету форми §4 після того, як ви продемонструєте, що §5 і §6. Це робота для тактики §7."
+
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:8
+msgid "In this level you'll prove the *right* version of the result introduced in the previous level."
+msgstr "На цьому рівні ви докажете *правильну* версію результату, введеного на попередньому рівні."
+
+#. §0: $e$
+#. §1: $e⁻¹ = e$
+#. §2: $e$
+#. §3: $e$
+#. §4: `inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:9
+msgid "In this level you'll show that if §0 is an idempotent, then §1.\n"
+"\n"
+"As in Level 2, the idea is to show that §2 satisfies the two equations that characterise the inverse of §3, and then use §4."
+msgstr "На цьому рівні ви покажете, що якщо §0 є ідемопотентом, то §1.\n"
+"\n"
+"Як і на рівні 2, ідея полягає в тому, щоб показати, що §2 задовольняє два рівняння, які характеризують зворотність §3, а потім використовувати §4."
+
+#. §0: `induction`
+#. §1: `0 + a = a`
+#. §2: `a`
+#. §3: `add_zero`
+#. §4: `induction a`
+#: Game/Levels/TutorialWorld/L12_induction.lean:8
+msgid "In this level, we will use the §0 tactic to prove that §1 for any natural number §2. Note that we can't simply use our theorem §3 because we don't have a theorem that says that addition of natural numbers is commutative.\n"
+"\n"
+"To start the induction, we enter §4. Try it now."
+msgstr "На цьому рівні ми будемо використовувати тактику §0 для доказування того, що §1 для будь-якого натурального числа §2. Зверніть увагу, що ми не можемо просто використовувати нашу теорему §3 тому, що у нас немає теореми, яка говорить, що додавання природних чисел є комутативним.\n"
+"\n"
+"Щоб почати індукцію, ми вводимо §4. Попробуй зараз."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a * b * a = a$
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:9
+msgid "In this level, you'll prove that a product of two elements §0 and §1 is an idempotent if §2."
+msgstr "На цьому рівні ви докажете, що продукт з двох елементів §0 і §1 є ідемопотентом, якщо §2."
+
+#. §0: $(a * b)⁻¹ = b⁻¹ * a⁻¹$
+#. §1: $$a * b * (b⁻¹ * a⁻¹) * (a * b) = a * (b * b⁻¹) * (a⁻¹ * a) * b,$$
+#. §2: $b * b⁻¹$
+#. §3: $a⁻¹ * a$
+#. §4: `idempotent_comm`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:9
+msgid "In this, the final level of Inverse Semigroup World, you'll prove that §0, just like in a group.\n"
+"\n"
+"The proof needs the theorem from the previous level. For example,\n"
+"§1\n"
+"and §2 and §3 are idempotents, so you can swap them with §4."
+msgstr "У цьому, останньому рівні Світ інверсних напівгруп, ви доведете, що §0, так само, як у групі.\n"
+"\n"
+"Доказу потрібна теорема з попереднього рівня. Наприклад, §1 і §2 і §3 є ідемопотентними, тому ви можете замінити їх на §4."
+
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:9
+msgid "In this, the final level of Semigroup World, you'll prove that in a commutative semigroup the product of two idempotents is an idempotent."
+msgstr "У цьому, на кінцевому рівні світу семігрупи, ви докажете, що в коммутативному семігрупі продукт двох ідемопотентів є ідемопоцентом."
+
+#. §0: `b`
+#. §1: `intro b h1 h2`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:40
+msgid "Introduce §0 and the two hypotheses with §1."
+msgstr "Введіть §0 і дві гіпотези з §1."
+
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:8
+msgid "Inverse Product Idempotent"
+msgstr "Продукт, який не має потенції"
+
+#: Game/Levels/InverseSemigroupWorld.lean:13
+msgid "Inverse Semigroup World"
+msgstr "Світ інверсних напівгруп"
+
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:12
+msgid "Inverses"
+msgstr "Перевернення"
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b * a = a$
+#. §3: $b * a * b = b$
+#. §4: $b = a⁻¹$
+#. §5: `apply inv_unique`
+#. §6: `b = a⁻¹`
+#: Game/Doc/Theorems.lean:46
+msgid "Inverses in an inverse semigroup §0 are unique: if §1 satisfy §2 and §3, then §4.\n"
+"\n"
+"§5 proves a goal of the form §6 and leaves the two equations as new goals."
+msgstr "Інверси в зворотній семігрупі §0 є унікальними: якщо §1 задовольняє §2 і §3, то §4.\n"
+"\n"
+"§5 доводить мету форми §6 і залишає обидва рівняння як нові цілі."
+
+#. §0: `mul_assoc`
+#. §1: `mul_id`
+#. §2: `id_mul`
+#. §3: `mul_inv`
+#. §4: `inv_mul`
+#. §5: $a ∈ G$
+#. §6: $a * a⁻¹ = e$
+#. §7: $a⁻¹ * a = e$
+#. §8: $e$
+#: Game/Levels/GroupWorld/L01_inverses.lean:13
+msgid "It's more common to think of a group as building on a monoid structure and that's the approach we'll take in this level.\n"
+"\n"
+"This means that we already have the §0, §1 and §2 axioms.\n"
+"\n"
+"The axioms for inverses are §3 and §4. They state that, for all §5, §6 and §7, where §8 is the (unique) identity element.\n"
+"\n"
+"The goal of this level is to use these axioms to prove a simple identity and to add them to your inventory."
+msgstr "Частіше можна думати про групу як про моноїдну структуру, і це підхід, який ми будемо приймати на цьому рівні.\n"
+"\n"
+"Це означає, що ми вже маємо аксиоми §0, §1 і §2.\n"
+"\n"
+"Аксіома для інвертів є §3 і §4. Вони стверджують, що для всіх §5, §6 і §7, де §8 є (унікальним) елементом ідентичності.\n"
+"\n"
+"Метою цього рівня є використання цих аксіомів, щоб довести просту ідентичність і додати їх до вашого запасу."
+
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:7
+msgid "Left Cancellation"
+msgstr "Лівова скасування"
+
+#: Game/Levels/GroupWorld/L04_left_identity.lean:7
+msgid "Left Identity"
+msgstr "Лівий ідентичність"
+
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:7
+msgid "Left Inverse"
+msgstr "Лівий інверс"
+
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:7
+msgid "Left and Right Inverses Agree"
+msgstr "Ліво і право перевернуться"
+
+#. §0: $M$
+#. §1: $*$
+#. §2: $\\forall a, b \\in M,  a * b = b * a$
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:25
+msgid "Let §0 be a commutative monoid. Then §1 is commutative: §2."
+msgstr "Нехай §0 буде комутативним моноїдом. Тоді §1 є комутативним: §2."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a$
+#. §3: $b$
+#. §4: $a * b$
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:18
+msgid "Let §0 be a commutative semigroup and let §1. If §2 and §3 are idempotents then so is §4."
+msgstr "Нехай §0 буде комутативною півгрупою і нехай §1. Якщо §2 і §3 є безсильними, то і §4."
+
+#. §0: $S$
+#. §1: $a, b, c ∈ S$
+#. §2: $a * (b * c) = c * b * a$
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:17
+msgid "Let §0 be a commutative semigroup. Then for all §1, §2."
+msgstr "Нехай §0 буде комутативною півгрупою. Тоді для всіх §1, §2."
+
+#. §0: $S$
+#. §1: $*$
+#. §2: $\\forall a, b \\in S,  a * b = b * a$
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:24
+msgid "Let §0 be a commutative semigroup. Then §1 is commutative: §2."
+msgstr "Нехай §0 буде комутативною півгрупою. Тоді §1 є комутативним: §2."
+
+#. §0: $G$
+#. §1: $a, b ∈ G$
+#. §2: $a * b = b$
+#. §3: $a = e$
+#: Game/Doc/Theorems.lean:134
+#: Game/Doc/Theorems.lean:139
+#: Game/Doc/Theorems.lean:144
+#: Game/Doc/Theorems.lean:149
+#: Game/Doc/Theorems.lean:159
+#: Game/Doc/Theorems.lean:164
+#: Game/Levels/GroupWorld/L04_left_identity.lean:23
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:23
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:23
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:20
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:21
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:23
+msgid "Let §0 be a group and let §1. If §2 then §3."
+msgstr "Нехай §0 буде групою і нехай §1. Якщо §2, то §3."
+
+#. §0: $G$
+#. §1: $a, b ∈ G$
+#. §2: $(a * b)⁻¹ = b⁻¹ * a⁻¹$
+#: Game/Doc/Theorems.lean:154
+#: Game/Levels/GroupWorld/L02_trick.lean:23
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:25
+#: Game/Levels/GroupWorld/L08_product_inv.lean:25
+msgid "Let §0 be a group and let §1. Then §2."
+msgstr "Нехай §0 буде групою і нехай §1. Тоді §2."
+
+#. §0: $G$
+#. §1: $x ∈ G$
+#. §2: $x * x = e$
+#. §3: $G$
+#: Game/Doc/Theorems.lean:169
+#: Game/Levels/GroupWorld/L11_comm.lean:23
+msgid "Let §0 be a group. If, for all §1, §2 then §3 is a commutative group."
+msgstr "Нехай §0 буде групою. Якщо для всіх §1, §2 то §3 є комутативною групою."
+
+#. §0: $G$
+#. §1: $G$
+#. §2: $a ∈ G$
+#. §3: $a * a⁻¹ * a = a$
+#. §4: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#. §5: $a⁻¹$
+#. §6: $b ∈ G$
+#. §7: $a * b * a = a$
+#. §8: $b * a * b = b$
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:27
+msgid "Let §0 be a group. Then §1 is an inverse semigroup: for all §2, §3, §4, and §5 is the only element §6 with §7 and §8."
+msgstr "Нехай §0 буде групою. Тоді §1 є зворотним полугрупою: для всіх §2, §3, §4, і §5 є єдиним елементом §6 з §7 і §8."
+
+#. §0: $G$
+#. §1: $a ∈ G$
+#. §2: $a * a * a⁻¹ = a⁻¹ * a * a$
+#: Game/Levels/GroupWorld/L01_inverses.lean:33
+msgid "Let §0 be a group. Then, for all §1, §2."
+msgstr "Нехай §0 буде групою. Тоді, для всіх §1, §2."
+
+#. §0: $M$
+#. §1: $a, b ∈ M$
+#. §2: $\\forall x, y, z ∈ M$
+#. §3: $x * (y * z) = (x * z) * y$
+#. §4: $a * b = b * a$
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:17
+msgid "Let §0 be a monoid and let §1. If, §2, §3 then §4."
+msgstr "Нехай §0 буде моноїдом і нехай §1. Якщо, §2, §3, то §4."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b * a = a$
+#. §3: $a * b$
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:16
+msgid "Let §0 be a semigroup and let §1. If §2, then §3 is an idempotent."
+msgstr "Нехай §0 буде півгрупою і нехай §1. Якщо §2, то §3 є безсильним."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a$
+#. §3: $a * a = a$
+#: Game/Doc/Definitions.lean:15
+msgid "Let §0 be a semigroup and let §1. Then §2 is an **idempotent** if §3."
+msgstr "Нехай §0 буде півгрупою і нехай §1. Тоді §2 є ідемопотентом, якщо §3."
+
+#. §0: $S$
+#. §1: $a, b, c ∈ S$
+#. §2: $(a * b * c) * (a * b * c) = a * (b * c * a * b) * c$
+#: Game/Doc/Theorems.lean:29
+msgid "Let §0 be a semigroup. For all §1, §2."
+msgstr "Нехай §0 буде півгрупою. Для всіх §1, §2."
+
+#. §0: $S$
+#. §1: $a, b, c∈ S$
+#. §2: $(a * b * c) * (a * b * c) = a * (b * c * a * b) * c$
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:20
+msgid "Let §0 be a semigroup. Then for all §1, §2."
+msgstr "Нехай §0 буде півгрупою. Тоді для всіх §1, §2."
+
+#. §0: $S$
+#. §1: $*$
+#. §2: $∀ a, b, c \\in S, (a * b) * c = a * (b * c)$
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:31
+msgid "Let §0 be a semigroup. Then §1 is associative: §2."
+msgstr "Нехай §0 буде півгрупою. Тоді §1 є асоціативним: §2."
+
+#. §0: $a$
+#. §1: $M$
+#. §2: $b, c ∈ M$
+#. §3: $a * b = e$
+#. §4: $c * a = e$
+#. §5: $b = c$
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:18
+msgid "Let §0 be an element of a monoid §1. If there exist elements §2 such that §3 and §4 then §5."
+msgstr "Нехай §0 є елементом моноїдного §1. Якщо існують елементи §2 такі, що §3 і §4, то §5."
+
+#. §0: $S$
+#. §1: $e ∈ S$
+#. §2: $e⁻¹ = e$
+#: Game/Doc/Theorems.lean:58
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:22
+msgid "Let §0 be an inverse semigroup and let §1 be an idempotent. Then §2."
+msgstr "Нехай §0 буде зворотним полугрупою і нехай §1 буде ідемопотентом. Тоді §2."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $x = (a * b)⁻¹$
+#. §3: $b * x * a = (a * b)⁻¹$
+#: Game/Doc/Theorems.lean:68
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:25
+msgid "Let §0 be an inverse semigroup and let §1 be idempotents. Let §2. Then §3."
+msgstr "Нехай §0 буде зворотним полугрупою і нехай §1 буде безсильним. Нехай §2. Тоді §3."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b$
+#: Game/Doc/Theorems.lean:73
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:28
+msgid "Let §0 be an inverse semigroup and let §1 be idempotents. Then §2 is an idempotent."
+msgstr "Нехай §0 буде зворотним полугрупою і нехай §1 буде безсильним. Тоді §2 є ідемопотентом."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $a * b = b * a$
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:22
+msgid "Let §0 be an inverse semigroup and let §1 be idempotents. Then §2."
+msgstr "Нехай §0 буде зворотним полугрупою і нехай §1 буде безсильним. Тоді §2."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $x = (a * b)⁻¹$
+#. §3: $b * x * a$
+#: Game/Doc/Theorems.lean:63
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:23
+msgid "Let §0 be an inverse semigroup and let §1. Let §2. Then §3 is an idempotent."
+msgstr "Нехай §0 буде зворотним полугрупою і нехай §1. Нехай §2. Тоді §3 є ідемопотентом."
+
+#. §0: $S$
+#. §1: $a, b ∈ S$
+#. §2: $(a * b)⁻¹ = b⁻¹ * a⁻¹$
+#: Game/Doc/Theorems.lean:83
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:21
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:24
+msgid "Let §0 be an inverse semigroup and let §1. Then §2."
+msgstr "Нехай §0 буде зворотним полугрупою і нехай §1. Тоді §2."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a * a⁻¹$
+#. §3: $a⁻¹ * a$
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:21
+msgid "Let §0 be an inverse semigroup. Then for all §1, §2 and §3 are idempotent."
+msgstr "Нехай §0 буде зворотним полугрупою. Тоді для всіх §1, §2 і §3 є незаможними."
+
+#. §0: $S$
+#. §1: $a ∈ S$
+#. §2: $a * a⁻¹ * a = a$
+#. §3: $a⁻¹ * a * a⁻¹ = a⁻¹$
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:32
+msgid "Let §0 be an inverse semigroup. Then for all §1, §2 and §3."
+msgstr "Нехай §0 буде зворотним полугрупою. Тоді для всіх §1, §2 і §3."
+
+#. §0: `b = a⁻¹`
+#. §1: `apply inv_eq_of_mul_eq_id`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:42
+msgid "Level 7 proves goals of the form §0: §1."
+msgstr "Рівень 7 підтверджує цілі форми §0: §1."
+
+#: Game/Levels/MonoidWorld.lean:10
+msgid "Monoid World"
+msgstr "Світ моноїдів"
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a * b = b * a$
+#. §3: `rewrite [mul_comm]`
+#. §4: `rfl`
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:9
+msgid "Multiplication is commutative if for all §0 and §1 we have §2.\n"
+"\n"
+"A **commutative monoid** is a monoid that also satisfies the commutativity axiom.\n"
+"\n"
+"Check that the commutative rule holds by writing §3 followed by §4."
+msgstr "Умноження є комутативним, якщо для всіх §0 і §1 ми маємо §2.\n"
+"\n"
+"**Коммутативна моноїда** - моноїда, яка також задовольняє аксиому комутативності.\n"
+"\n"
+"Перевірте, чи діє комутативне правило, написав §3 і за ним §4."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a * b = b * a$
+#. §3: `rewrite [mul_comm]`
+#. §4: `rfl`
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:9
+msgid "Multiplication is commutative if for all §0 and §1 we have §2.\n"
+"\n"
+"A **commutative semigroup** is a semigroup that also satisfies the commutativity axiom.\n"
+"\n"
+"Check that the commutative rule holds by writing §3 followed by §4."
+msgstr "Умноження є комутативним, якщо для всіх §0 і §1 ми маємо §2.\n"
+"\n"
+"**Коммутативна семігрупа** є семігрупою, яка також задовольняє аксиому коммутативності.\n"
+"\n"
+"Перевірте, чи діє комутативне правило, написав §3 і за ним §4."
+
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:26
+msgid "Nice work!"
+msgstr "Добра робота!"
+
+#: Game/Levels/MonoidWorld/L02_id_id.lean:24
+msgid "Nice!"
+msgstr "Це добре!"
+
+#. §0: $(a * a⁻¹)⁻¹ = a * a⁻¹$
+#. §1: $a ∈ S$
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:38
+msgid "Nice! Combined with Level 3, this shows that §0 for every §1."
+msgstr "Це добре! У поєднанні з рівнем 3, це показує, що §0 для кожного §1."
+
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:38
+msgid "Nice! We now have access to the associative rule."
+msgstr "Це добре! Тепер ми маємо доступ до асоціативного правила."
+
+#. §0: `n`
+#. §1: `n_ih`
+#. §2: `add_succ`
+#: Game/Levels/TutorialWorld/L12_induction.lean:25
+msgid "Notice that we have a new number §0 and a new assumption: §1. This is the inductive hypothesis. Use the theorem §2 to rewrite the left-hand side of the goal so that we can use the inductive hypothesis."
+msgstr "Зверніть увагу, що у нас новий номер. §0 і нова припущення: §1. Це індуктивна гіпотеза. Використовуйте теорему §2 для переписання лівої сторони мети, щоб ми могли використовувати індуктивну гіпотезу."
+
+#. §0: `b = 0`
+#. §1: `h1`
+#: Game/Levels/TutorialWorld/L08_apply.lean:21
+msgid "Notice we now have to prove that §0. Perhaps §1 will help..."
+msgstr "Зверніть увагу, що ми тепер повинні довести, що §0. Можливо, §1 допоможе..."
+
+#. §0: `(a * b)⁻¹`
+#. §1: `rewrite [← idempotent_inv a b (a * b)⁻¹]`
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:34
+msgid "Now replace the inner §0 using the theorem from Level 6: §1. Lean will ask you to prove its hypotheses afterwards."
+msgstr "Тепер замінити внутрішній §0 використовуючи теорему з рівня 6: §1. Лін попросить вас довести свої гіпотези пізніше."
+
+#. §0: `(a * b)⁻¹ = b * a`
+#. §1: `symm`
+#. §2: `apply inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:28
+msgid "Now the goal has the form §0. After §1, you can §2."
+msgstr "Тепер мета має форму §0. Після §1, ви можете §2."
+
+#: Game/Levels/TutorialWorld/L12_induction.lean:28
+msgid "Now use the inductive hypothesis."
+msgstr "Тепер використовуйте індуктивну гіпотезу."
+
+#. §0: $e$
+#. §1: $f ∈ M$
+#. §2: $a ∈ M$
+#. §3: $f * a = a$
+#. §4: $a * f = a$
+#. §5: $f = e$
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:9
+msgid "Now you are going to prove that the identity element §0 is unique. In other words, if there exists an element §1 satisfying, for all §2, §3 and §4, then §5."
+msgstr "Тепер ви будете довести, що ідентичний елемент §0 є унікальним. Іншими словами, якщо існує елемент §1, що задовольняє всі §2, §3 і §4, то §5."
+
+#. §0: `apply inv_unique`
+#. §1: `a`
+#. §2: `a⁻¹`
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:27
+msgid "Now §0 turns the goal into the two equations that say §1 is an inverse of §2."
+msgstr "Тепер §0 перетворює мету на дві рівняння, які говорять, що §1 є протилежним §2."
+
+#: Game/Levels/GroupWorld/L08_product_inv.lean:7
+msgid "Product Inverse"
+msgstr "Продукт інвертний"
+
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:7
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:7
+msgid "Products of Idempotents"
+msgstr "Продукти Idempotents"
+
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:7
+msgid "Proving Commutativity"
+msgstr "Доказуючи комутативність"
+
+#. §0: `(b * b⁻¹) * (a⁻¹ * a)`
+#. §1: `rewrite [idempotent_comm (b * b⁻¹) (a⁻¹ * a)]`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:30
+msgid "Rearrange the brackets until you can see §0, then swap them with §1."
+msgstr "Перезарегулюйте підведення, поки не побачите §0, а потім заміньте їх на §1."
+
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:6
+msgid "Right Inverse"
+msgstr "Права інверса"
+
+#: Game/Levels/SemigroupWorld.lean:11
+msgid "Semigroup World"
+msgstr "Світ напівгруп"
+
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:7
+msgid "Solving Equations 1"
+msgstr "Розв'язання рівнянь 1"
+
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:7
+msgid "Solving Equations 2"
+msgstr "Розв'язання рівнянь 2"
+
+#. §0: `a * b`
+#. §1: `((a * b)⁻¹)⁻¹`
+#. §2: `rewrite [← inv_inv (a * b)]`
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:32
+msgid "Start by writing §0 as §1: §2."
+msgstr "Почніть з написання §0 як §1: §2."
+
+#. §0: `rewrite [← mul_assoc (b * x * a) a b]`
+#. §1: `a * a`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:44
+msgid "Start with §0 to bring §1 together. The theorem from the previous level will help at the end."
+msgstr "Почніть з §0, щоб зібрати §1. Теорема з попереднього рівня допоможе в кінці."
+
+#. §0: `q`
+#. §1: `h`
+#. §2: `p → q`
+#. §3: `p`
+#. §4: `q`
+#. §5: `p`
+#. §6: `q`
+#. §7: `apply`
+#. §8: `apply h`
+#. §9: `q`
+#. §10: `p`
+#: Game/Levels/TutorialWorld/L08_apply.lean:8
+msgid "Suppose we want to prove the proposition §0. If we have a hypothesis §1 that says §2 (i.e., §3 implies §4) then it's sufficient to give a proof of the proposition §5 because we can then use modus ponens to deduce §6.\n"
+"\n"
+"In Lean, the corresponding tactic is §7: §8 will transform the goal from §9 to §10.\n"
+"\n"
+"Try it now for the current goal."
+msgstr "Припустимо, ми хочемо довести пропозицію §0. Якщо у нас є гіпотеза §1 що каже §2 (т. е. §3 передбачає §4), то достатньо дати доказ пропозиції §5, тому що ми можемо тоді використовувати modus ponens для виведення §6.\n"
+"\n"
+"У Lean відповідна тактика є §7: §8 перетворює мету з §9 до §10.\n"
+"\n"
+"Спробуйте зараз для поточної мети."
+
+#: Game.lean:12
+msgid "The Abstract Algebra Game"
+msgstr "Гра з абстрактної алгебри"
+
+#: Game/Levels/MonoidWorld/L01_identities.lean:11
+msgid "The Identity Element"
+msgstr "Елемент ідентичності"
+
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:7
+msgid "The Identity Element is Unique"
+msgstr "Елемент ідентичності є унікальним"
+
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:7
+msgid "The Inverse of a Product"
+msgstr "Інверсивність продукту"
+
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:7
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:7
+msgid "The Inverse of an Inverse"
+msgstr "Інверсія інверсії"
+
+#: Game/Levels/TutorialWorld/L08_apply.lean:6
+msgid "The apply tactic"
+msgstr "Метод застосування"
+
+#: Game/Levels/TutorialWorld/L10_constructor.lean:6
+msgid "The constructor tactic"
+msgstr "Тактика constructor"
+
+#. §0: `rewrite [inv_of_idempotent]`
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:36
+msgid "The element inside the inverse is an idempotent, so it is its own inverse: §0. Again, you'll need to prove the hypothesis afterwards."
+msgstr "Елемент в інверсі є ідемопотентом, тому він є власним інверсом: §0. Знову ж, вам доведеться довести цю гіпотезу пізніше."
+
+#: Game/Levels/TutorialWorld/L04_exact.lean:6
+msgid "The exact tactic"
+msgstr "Тактика exact"
+
+#. §0: `a⁻¹⁻¹ = a`
+#. §1: `inv_unique`
+#. §2: `b = a⁻¹`
+#. §3: `symm`
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:25
+msgid "The goal has the form §0, but §1 proves goals of the form §2. Try §3 first."
+msgstr "Мета має форму §0, але §1 доводить цілі форми §2. Спершу спробуйте §3."
+
+#. §0: `h`
+#. §1: `exact`
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:25
+msgid "The goal now matches the hypothesis §0 exactly, so the §1 tactic will help."
+msgstr "Мета тепер точно відповідає гіпотезі §0, тому тактика §1 допоможе."
+
+#. §0: $a ∈ G$
+#. §1: $G$
+#. §2: $(a⁻¹)⁻¹ = a$
+#. §3: $⁻¹$
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:9
+msgid "The goal of this level is to prove that for all §0 in a group §1, §2.\n"
+"\n"
+"Remember that to input §3 you type backslash followed by -1.\n"
+"\n"
+"The tricks introduced in the previous level will help!"
+msgstr "Мета цього рівня полягає в тому, щоб довести, що для всіх §0 у групі §1, §2.\n"
+"\n"
+"Пам'ятайте, що для введення §3 ви вписуєте backslash і за ним -1.\n"
+"\n"
+"Трюки, введені на попередньому рівні, допоможуть!"
+
+#. §0: `a * b`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:39
+msgid "The goal says that §0 is an idempotent, up to brackets. Level 7 helps."
+msgstr "Мета говорить, що §0 є ідемопотентом, аж до підведення. Рівень 7 допомагає."
+
+#: Game/Doc/Theorems.lean:110
+msgid "The identity element of a monoid is unique."
+msgstr "Елемент ідентичності моноїда є унікальним."
+
+#: Game/Levels/TutorialWorld.lean:17
+msgid "The individual syntax that we're going to learn in this tutorial are all examples of what are called **tactics** in Lean.\n"
+"\n"
+"Tactics are used to write proofs of theorems. You can think of the finished proof as a programme. If Lean accepts the programme without any errors, then we can be very sure that our proof of the theorem is correct. This, in short, is what formalising mathematics is all about.\n"
+"\n"
+"Many of the tactics used in Lean are based on very familiar mathematical concepts (like induction) while others have been introduced to simplify and speed up the writing process in Lean.\n"
+"\n"
+"Let's dive in!"
+msgstr "Індивідуальний синтаксис, який ми вивчаємо в цьому навчальному документі, є прикладом тактики в Lean.\n"
+"\n"
+"Тактики використовуються для написання доказів теоремів. Ви можете думати про закінчений доказ як про програму. Якщо Лін приймає програму без будь-яких помилок, то ми можемо бути дуже впевнені в тому, що наш доказ теореми є правильним. Коротко кажучи, саме про це йдеться у формалізації математики.\n"
+"\n"
+"Багато тактики, що використовуються в Lean, ґрунтуються на дуже знайомих математичних концепціях (наприклад, індукції), тоді як інші були введені для спрощення і прискорення процесу написання в Lean.\n"
+"\n"
+"Покинумося!"
+
+#: Game/Levels/TutorialWorld/L12_induction.lean:6
+msgid "The induction tactic"
+msgstr "Тактика індукції"
+
+#: Game/Levels/TutorialWorld/L07_intro.lean:6
+msgid "The intro tactic"
+msgstr "Тактика введення"
+
+#. §0: `x=x`
+#. §1: `rfl`
+#. §2: `rfl`
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:13
+msgid "The most basic propositions we need to be able to prove are those of the form §0.\n"
+"\n"
+"The §1 tactic proves such propositions.\n"
+"\n"
+"Try it out by typing §2 in the dialogue box and clicking **Execute** (or hitting enter on your keyboard)."
+msgstr "Найосновніші пропозиції, які ми повинні бути в змозі довести, є ті з форми §0.\n"
+"\n"
+"Тактика §1 підтверджує такі пропозиції.\n"
+"\n"
+"Попробуйте, вписавши §2 у діалоговому ящику і натиснувши **Виконання** (або натискаючи введіти на клавіатурі)."
+
+#: Game/Doc/Definitions.lean:3
+msgid "The natural numbers. These are used in Tutorial World to demonstrate certain tactics."
+msgstr "Природні числа. Вони використовуються в Навчальний світ для демонстрації певної тактики."
+
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:6
+msgid "The nth_rewrite tactic"
+msgstr "Тактика nth_rewrite"
+
+#. §0: `id_mul`
+#. §1: `mul_id`
+#: Game/Levels/MonoidWorld/L02_id_id.lean:10
+msgid "The order in which you use §0 and §1 shouldn't matter."
+msgstr "Порівняння, в якому ви використовуєте §0 і §1 не має значення."
+
+#: Game/Levels/TutorialWorld/L11_rcases.lean:6
+msgid "The rcases tactic"
+msgstr "Тактика ркасе"
+
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:6
+msgid "The rewrite tactic"
+msgstr "Тактика переписання"
+
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:11
+msgid "The rfl tactic"
+msgstr "Тактика rfl"
+
+#: Game/Levels/TutorialWorld/L09_specialize.lean:6
+msgid "The specialize tactic"
+msgstr "Спеціалізована тактика"
+
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:6
+msgid "The symm tactic"
+msgstr "Тактика Сім"
+
+#. §0: `id_mul`
+#. §1: `mul_id`
+#. §2: $∀ a ∈ M, e * a = a$
+#. §3: $∀ a ∈ M, a * e = a$
+#. §4: `id_mul`
+#. §5: `mul_id`
+#: Game/Levels/MonoidWorld/L01_identities.lean:13
+msgid "The theorems §0 and §1 state that §2 and §3. We\n"
+"need both because we can't assume that the binary operation is commutative.\n"
+"\n"
+"Use §4 and §5 to close the goal."
+msgstr "Теореми §0 і §1 стверджують, що §2 і §3. Нам потрібні обидві, тому що ми не можемо припустити, що дворічна операція є комутативною.\n"
+"\n"
+"Використовуйте §4 і §5 для закриття мети."
+
+#. §0: `rewrite`
+#. §1: `nth_rewrite`
+#. §2: `mul_assoc`
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:9
+msgid "The training wheels are now off; this is the first proper test.\n"
+"\n"
+"Use §0 and §1 with §2 to close the goal."
+msgstr "Тренерські колеса вже відключені, це перший правильний тест.\n"
+"\n"
+"Використовуйте §0 і §1 з §2 для закриття мети."
+
+#. §0: `rewrite`
+#. §1: `x=y`
+#. §2: `rewrite [h1]`
+#. §3: `h1`
+#. §4: `x=y`
+#. §5: `x`
+#. §6: `y`
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:8
+msgid "The §0 tactic allows us to use a basic hypothesis like §1 in our proof.\n"
+"\n"
+"If we enter §2, where §3 is the hypothesis §4, then Lean will look for all occurrences of §5 in the current goal and it will replace them with §6.\n"
+"\n"
+"Try this out now."
+msgstr "Тактика §0 дозволяє нам використовувати базову гіпотезу, подібну до §1 у нашому доказі.\n"
+"\n"
+"Якщо ми введемо §2, де §3 є гіпотезою §4, то Lean буде шукати всі випадки §5 в поточній меті і замінить їх §6.\n"
+"\n"
+"Спробуй це зараз."
+
+#. §0: `induction`
+#: Game/Doc/Tactics.lean:61
+msgid "The §0 tactic allows you to perform induction on a variable.\n"
+"\n"
+"The tactic will introduce two new goals and a new (inductive) hypothesis."
+msgstr "Тактика §0 дозволяє виконувати індукцію на змінні.\n"
+"\n"
+"Тактика введе дві нові цілі та нову (індуктивну) гіпотезу."
+
+#. §0: `nth_rewrite`
+#. §1: `x`
+#. §2: `y`
+#. §3: `nth_rewrite 2 [h]`
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:8
+msgid "The §0 tactic allows you to rewrite one particular occurrence of a term.\n"
+"\n"
+"For example, in the current goal we can replace the second occurrence of §1 with §2 by entering §3.\n"
+"\n"
+"Try it out and then complete the proof."
+msgstr "Тактика §0 дозволяє переписати один конкретний випадок терміну.\n"
+"\n"
+"Наприклад, в поточній меті ми можемо замінити друге подій §1 за §2 шляхом введення §3.\n"
+"\n"
+"Спробуй і заверши доказ."
+
+#. §0: `specialize`
+#. §1: `h`
+#. §2: `∀ x, p(x)`
+#. §3: `specialize h a`
+#. §4: `h`
+#. §5: `p(a)`
+#: Game/Doc/Tactics.lean:44
+msgid "The §0 tactic allows you to use a particular instance of a for all statement.\n"
+"\n"
+"If §1 is the hypothesis §2 then §3 will transform §4 to §5."
+msgstr "Тактика §0 дозволяє використовувати певний приклад a для всіх заявок.\n"
+"\n"
+"Якщо §1 є гіпотезою §2, то §3 перетворює §4 в §5."
+
+#. §0: `rfl`
+#. §1: `x = x`
+#: Game/Doc/Tactics.lean:3
+msgid "The §0 tactic closes goals of the form §1."
+msgstr "Тактика §0 закриває цілі форми §1."
+
+#. §0: `rcases`
+#. §1: `h`
+#. §2: `p ∧ q`
+#. §3: `p`
+#. §4: `q`
+#. §5: `rcases h`
+#: Game/Levels/TutorialWorld/L11_rcases.lean:8
+msgid "The §0 tactic is similar to constructor but it is applied to a hypothesis instead of a goal.\n"
+"\n"
+"We can use it to split a hypothesis §1 of the form §2 into two new hypotheses: one for §3, labelled **left**, and one for §4, labelled **right**.\n"
+"\n"
+"The syntax is §5."
+msgstr "Тактика §0 схожа на конструктор, але застосовується до гіпотези замість мети.\n"
+"\n"
+"Ми можемо використовувати його, щоб розділити гіпотезу §1 форму §2 на дві нові гіпотези: одна для §3, позначена **ліво**, і одна для §4, позначена **право**.\n"
+"\n"
+"Синтаксис - §5."
+
+#. §0: `symm`
+#: Game/Levels/TutorialWorld/L10_constructor.lean:19
+msgid "The §0 tactic will help here."
+msgstr "Тактика §0 допоможе."
+
+#. §0: `symm`
+#. §1: `m = n`
+#. §2: `n = m`
+#. §3: `h`
+#. §4: `symm at h`
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:8
+msgid "The §0 tactic will rewrite the current goal from §1 to §2.\n"
+"\n"
+"We can also apply this to the hypothesis §3 by writing §4.\n"
+"\n"
+"Try either approach to close the current goal."
+msgstr "Тактика §0 перепише поточну мету з §1 до §2.\n"
+"\n"
+"Ми також можемо застосувати це до гіпотези §3 шляхом написання §4.\n"
+"\n"
+"Спробуйте будь-який з цих методів, щоб закрити поточну мету."
+
+#. §0: `constructor`
+#. §1: `p ∧ q`
+#. §2: `p`
+#. §3: `q`
+#. §4: `p`
+#. §5: `q`
+#. §6: `p`
+#. §7: `q`
+#: Game/Levels/TutorialWorld/L10_constructor.lean:8
+msgid "The §0 tactic will split a goal of the form §1, i.e., §2 **and** §3, into two new goals: one for §4 and one for §5.\n"
+"\n"
+"You'll have to prove the intermediate goal §6 before moving onto §7."
+msgstr "Тактика §0 розділить мету форми §1, тобто §2 **і** §3, на дві нові цілі: одна для §4 та інша для §5.\n"
+"\n"
+"Ви повинні довести проміжну мету §6 перед переходом на §7."
+
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:29
+msgid "This is one of the axioms."
+msgstr "Це одна з аксіомів."
+
+#. §0: `inv_of_idempotent`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:51
+msgid "This is the hypothesis of §0: Level 7 proves it."
+msgstr "Це гіпотеза §0: рівень 7 це доказує."
+
+#. §0: $a$
+#. §1: $b$
+#. §2: $a * b$
+#. §3: $b * a$
+#. §4: $a * b$
+#. §5: `inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:9
+msgid "This is the key theorem about inverse semigroups: any two idempotents commute.\n"
+"\n"
+"Let §0 and §1 be idempotents. By the previous level, §2 is an idempotent, so by Level 4 it is its own inverse. So it's enough to show that §3 is *also* an inverse of §4, and then §5 does the rest."
+msgstr "Це ключова теорема про зворотні півгрупи: будь-які два ідемопотенти переїжджають.\n"
+"\n"
+"Нехай §0 і §1 будуть безсильними. На попередньому рівні, §2 є ідемопотентом, тому на рівні 4 він є власним інверсом. Отже, достатньо показати, що §3 - це * також* зворотність §4, а потім §5 робить решту."
+
+#. §0: `apply inv_prod_idempotent`
+#: Game/Levels/InverseSemigroupWorld/L07_idempotent_product.lean:38
+msgid "This is the theorem from Level 5: §0."
+msgstr "Це теорема з рівня 5: §0."
+
+#. §0: `rfl`
+#: Game/Levels/SemigroupWorld/L03_idempotent.lean:21
+msgid "This result is true by definition, so §0 should work."
+msgstr "Цей результат є вірним по визначенням, тому §0 має працювати."
+
+#. §0: `add_zero`
+#. §1: `∀ a ∈ ℕ, a + 0 = a`
+#. §2: `m`
+#. §3: `m+0=m`
+#. §4: `rewrite [add_zero]`
+#: Game/Levels/TutorialWorld/L05_theorems.lean:8
+msgid "To help us prove our theorems, we can use theorems that have already been proved.\n"
+"\n"
+"For example, §0 is a proof of §1.\n"
+"\n"
+"We can use this proof to show that for a given natural number §2, §3.\n"
+"\n"
+"This is done via §4. Give it a go."
+msgstr "Щоб допомогти нам довести свої теореми, ми можемо використовувати теорем, які вже доведені.\n"
+"\n"
+"Наприклад, §0 є доказом §1.\n"
+"\n"
+"Ми можемо використовувати цей доказ, щоб показати, що для даного натурального числа §2, §3.\n"
+"\n"
+"Це робиться через §4. Попробуй."
+
+#: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:20
+msgid "Try 'rewrite [Idempotent]' to use the definition of an element being an idempotent."
+msgstr "Спробуйте переписати [Idempotent] для використання визначення того, що елемент є idempotent."
+
+#. §0: `rewrite [add_succ]`
+#: Game/Levels/TutorialWorld/L12_induction.lean:26
+msgid "Try §0"
+msgstr "Спробуйте §0"
+
+#: Game/Levels/TutorialWorld.lean:15
+msgid "Tutorial World"
+msgstr "Навчальний світ"
+
+#. §0: `mul_comm`
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:9
+msgid "Use §0 and other tactics to close the goal."
+msgstr "Використовуйте §0 та інші тактики, щоб закрити мету."
+
+#. §0: `ha`
+#. §1: `hb`
+#. §2: `a`
+#. §3: `b`
+#. §4: `h`
+#. §5: `mul_inv_mul`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:30
+msgid "Use §0 and §1 to remove the repeated §2 and §3, then §4 and §5."
+msgstr "Використовуйте §0 і §1 для видалення повторених §2 та §3, а потім §4 та §5."
+
+#. §0: `h`
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:30
+msgid "Use §0 twice."
+msgstr "Використовуйте §0 двічі."
+
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:7
+msgid "Using Associativity"
+msgstr "Використовуючи асоціативність"
+
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:7
+msgid "Using Commutativity"
+msgstr "Використовуючи комутативність"
+
+#: Game/Levels/TutorialWorld/L05_theorems.lean:6
+msgid "Using theorems"
+msgstr "Використовуючи теореми"
+
+#: Game/Levels/GroupWorld/L02_trick.lean:32
+msgid "Very good! These tricks will come in handy in the next level."
+msgstr "Дуже добре! Ці трюки будуть корисні на наступному рівні."
+
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:26
+msgid "Very good! You've completed Monoid World.\n"
+"\n"
+"The focus of the next world is on groups. We obtain a group from a monoid by adding inverse elements."
+msgstr "Дуже добре! Ви завершили Світ моноїдів.\n"
+"\n"
+"Фокус наступного світу - на групах. Ми отримуємо групу з моноїду шляхом додавання інверсних елементів."
+
+#: Game/Levels/TutorialWorld/L07_intro.lean:23
+msgid "We can now use a theorem introduced in level 5. Click the **Theorems** tab for a reminder or the **Show more help!** button for a hint."
+msgstr "Тепер ми можемо використовувати теорему, введену на рівні 5. Націсніть на вкладку **Теореми** для нагадування або кнопку **Покажіть більше допомоги!** для вказівки."
+
+#. §0: `h`
+#: Game/Levels/TutorialWorld/L09_specialize.lean:25
+msgid "We can rewrite §0 to transform it into the goal."
+msgstr "Ми можемо переписати §0 щоб перетворити його на мету."
+
+#. §0: `add_zero`
+#: Game/Levels/TutorialWorld/L12_induction.lean:22
+msgid "We now have two goals: one for the zero case and one for the inductive step. The active goal is the zero case, and here we *can* use the theorem §0 to close it."
+msgstr "Тепер у нас є дві цілі: одна для нульового випадку і інша для індуктивного кроку. Активна мета - нульовий випадок, і тут ми можемо використовувати теорему §0 для її закриття."
+
+#. §0: $M$
+#. §1: $e$
+#. §2: $∀ a ∈ M,
+#. e * a = a = a * e$
+#. §3: `mul_assoc`
+#: Game/Levels/MonoidWorld.lean:12
+msgid "Welcome to **Monoid World**!\n"
+"\n"
+"A monoid §0 is a semigroup with a distinguished element §1 that has the property that §2. We call this element an **identity element**.\n"
+"\n"
+"Since all monoids are semigroups we know that the binary operation is associative and so we can use\n"
+"§3 whenever we wish."
+msgstr "Вітаємо в світі моноїдів!\n"
+"\n"
+"Моноїд §0 - це полугрупа з виділеным елементом §1, який має властивість, що §2. Ми називаємо цей елемент елементом ідентичності.\n"
+"\n"
+"Оскільки всі моноїди є півгрупами, ми знаємо, що дворічна операція є асоціативною і тому ми можемо використовувати §3 коли хочемо."
+
+#. §0: $*$
+#. §1: $a * b$
+#. §2: $a$
+#. §3: $b$
+#. §4: `rewrite`
+#. §5: `rfl`
+#: Game/Levels/SemigroupWorld.lean:13
+msgid "Welcome to **Semigroup World**!\n"
+"\n"
+"A semigroup is an example of an algebraic structure, meaning that we have a set together with some way of multiplying elements of the set together.\n"
+"\n"
+"Different algebraic structures satisfy different axioms. In the case of a semigroup, the multiplication is associative.\n"
+"In this world, we will introduce you to the idea of associativity and more.\n"
+"\n"
+"The more formal way to refer to the multiplication is as a **binary operation**. We will use the terms *binary operation* and *multiplication* interchangeably throughout this game, and both will be denoted by §0. So, §1 is the result of multiplying §2 and §3.\n"
+"\n"
+"Most of the levels in this world can be completed with the §4 and §5 tactics.\n"
+"\n"
+"You can check the **Theorems**, **Tactics** and **Definitions** tabs at any time for a reminder of everything that has been introduced so far.\n"
+"\n"
+"New items will be added as you complete levels."
+msgstr "Вітаємо в \"Семгрупному світі\"!\n"
+"\n"
+"Напівгрупа — приклад алгебраїчної структури: ми маємо множину й операцію множення її елементів.\n"
+"\n"
+"Різні алгебрічні структури задовольняють різні аксіоми. У напівгрупі множення асоціативне. У цьому світі ми познайомимо вас з ідеєю асоціативності і багато іншого.\n"
+"\n"
+"Формальніший спосіб згадати множення є як двоічна операція. Ми будемо використовувати терміни *бінарна операція* і *множення* взаємозамінно протягом всієї цієї гри, і обидва будуть позначені §0. Отже, §1 є результатом помноження §2 і §3.\n"
+"\n"
+"Більшість рівнів у цьому світі можна завершити тактикою §4 і §5.\n"
+"\n"
+"Ви можете перевірити вкладки \"Теореми\", \"Тактика\" і \"Дефінінції\" в будь-який час, щоб нагадати про все, що було введено.\n"
+"\n"
+"Нові елементи будуть додаватися, коли ви завершите рівні."
+
+#: Game.lean:13
+msgid "Welcome to **The Abstract Algebra Game**!\n"
+"\n"
+"This is a game about proving basic propositions in different algebraic structures. Its primary aim is to get students who are unfamiliar with this type of mathematics comfortable in using the basic techniques of the subject.\n"
+"\n"
+"The game also provides a gentle introduction to the world of mathematical formalisation and, in particular, the interactive proof assistant Lean.\n"
+"\n"
+"Lean is a programming language and in order to play the game, we will need to learn some of its basic syntax. This syntax is introduced in **Tutorial World**, so let's start there by clicking on the title of the world."
+msgstr "Вітаємо в \"Абстрактну алгебру\"\n"
+"\n"
+"Це гра про доказ основних пропозицій у різних алгебраїчних структурах. Його головна мета - зробити студентів, які не знайомі з цим типом математики комфортно в використанні основних методів предмету.\n"
+"\n"
+"Гра також надає нежну вступ у світ математичної формалізації і, зокрема, інтерактивний асистент-доказу Lean.\n"
+"\n"
+"Lean - це мова програмування і для того, щоб грати в цю гру, нам потрібно навчитися деяких її основних синтаксисів. Цей синтаксис введено в **Навчальний світ**, так що давайте почнемо там, натискаючи на назву світу."
+
+#. §0: `rewrite`
+#: Game/Levels/GroupWorld.lean:19
+msgid "Welcome to Group World!\n"
+"\n"
+"A group is a monoid in which every element has an inverse. In the final level of this world, you'll see that every group is also an inverse semigroup.\n"
+"\n"
+"Over the course of the levels in this world, we'll build up a library of basic theorems about groups and just like in the previous worlds the main tactic that we'll use is §0.\n"
+"\n"
+"Let's get started!"
+msgstr "Вітаємо у груповому світі!\n"
+"\n"
+"Група - це моноїд, в якому кожен елемент має зворотний. На кінцевому рівні цього світу ви побачите, що кожна група також є зворотною полугрупою.\n"
+"\n"
+"У ході рівня в цьому світі ми побудуємо бібліотеку основних теоремів про групи і як і в попередніх світах основна тактика, яку ми будемо використовувати, є §0.\n"
+"\n"
+"Почнімо!"
+
+#. §0: $S$
+#. §1: `mul_inv_mul`
+#. §2: `inv_mul_inv`
+#. §3: `inv_unique`
+#. §4: `mul_assoc`
+#: Game/Levels/InverseSemigroupWorld.lean:15
+msgid "Welcome to Inverse Semigroup World!\n"
+"\n"
+"An inverse semigroup is a semigroup §0 in which every element has a unique inverse. Since inverse semigroups don't have a distinguished identity element, we have to be careful about what we mean by this.\n"
+"\n"
+"The first level of this world introduces the three axioms: §1, §2 and the uniqueness axiom §3. After that, we'll prove some basic facts about inverse semigroups, building up to one of the most important: any two idempotents commute.\n"
+"\n"
+"Don't forget §4! Inverse semigroups are semigroups after all, and so associativity still holds."
+msgstr "Вітаємо вас у інвертний світ семігрупи!\n"
+"\n"
+"Інверсна полугрупа - це полугрупа §0, в якій кожен елемент має унікальну інверсу. Оскільки взворотні півгрупи не мають виділеного елементу ідентичності, ми повинні бути обережними щодо того, що ми маємо на увазі з цим.\n"
+"\n"
+"Перший рівень цього світу вводить три аксіоми: §1, §2 і аксиома унікальності §3. Після цього ми доведемо деякі основні факти про зворотні півгрупи, побудуючи до однієї з найважливіших: будь-які два ідемопотенти переїжджають.\n"
+"\n"
+"Не забувай про §4! Врешті-решт, інверсні півгрупи - це півгрупи, і тому асоціативність все ще існує."
+
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:35
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:31
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:25
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:29
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:33
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:34
+#: Game/Levels/GroupWorld/L08_product_inv.lean:35
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:34
+msgid "Well done!"
+msgstr "Добра робота!"
+
+#. §0: `←`
+#. §1: `nth_rewrite`
+#. §2: `nth_rewrite 2 [← h]`
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:28
+msgid "Well done!\n"
+"\n"
+"As you may have guessed, we can use the §0 notation inside an §1. E.g., §2."
+msgstr "Добра робота!\n"
+"\n"
+"Як ви, мабуть, здогадалися, ми можемо використовувати нотацію §0 в межах §1. Наприклад, §2."
+
+#. §0: `x : ℕ`
+#. §1: `x`
+#. §2: `:`
+#. §3: `∈`
+#. §4: `rfl`
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:28
+msgid "Well done!\n"
+"\n"
+"Before we move on to the next level, let's take a moment to understand what we've just done, as all future levels will look similar to this one.\n"
+"\n"
+"Under **Objects**, we see §0. This means that §1 is a natural number. The fact that §2 is used instead of the set membership relation §3 hints that the mathematical foundations upon which Lean is built is not axiomatic set theory, but this isn't something that you need to worry about for now.\n"
+"\n"
+"The **Goal** is the current state of our proof. In this case, we immediately *closed the goal* by using the §4 tactic, but in general we will update the goal using local assumptions or known theorems before closing it and thus completing the proof."
+msgstr "Добра робота!\n"
+"\n"
+"Перед тим, як перейти на наступний рівень, давайте трохи зрозуміти, що ми зробили, оскільки всі майбутні рівні будуть схожі на цей.\n"
+"\n"
+"Під \"Об'єкти\" ми бачимо §0. Це означає, що §1 є натуральним числом. Той факт, що §2 використовується замість статтю членства відношення §3 вказує на те, що математичні основи, на яких побудовано Lean не є аксиоматична теорія наборів, але це не те, про що вам потрібно турбуватися зараз.\n"
+"\n"
+"**Цель** - це поточний стан нашого доказу. У цьому випадку ми відразу ж *зачинили мету* за допомогою тактики §4, але, як правило, ми оновляємо мету за допомогою місцевих припущення або відомих теоремів перед його закриттям і тим самим завершенням доказу."
+
+#. §0: `at`
+#. §1: `rewrite`
+#. §2: `rewrite g at h`
+#. §3: `h`
+#. §4: `g`
+#: Game/Levels/TutorialWorld/L06_symmetry.lean:28
+msgid "Well done!\n"
+"\n"
+"The §0 syntax also works for the §1 tactic: §2 will rewrite §3 using §4."
+msgstr "Добра робота!\n"
+"\n"
+"Синтаксис §0 також працює для тактики §1: §2 перепише §3 за допомогою §4."
+
+#. §0: $a$
+#. §1: $a⁻¹$
+#. §2: $a⁻¹$
+#. §3: $a$
+#. §4: $a⁻¹$
+#: Game/Levels/InverseSemigroupWorld/L02_inv_inv.lean:35
+msgid "Well done! In other words, §0 is the inverse of §1: the two axioms for §2 are exactly the two equations that say §3 is an inverse of §4."
+msgstr "Добра робота! Іншими словами, §0 є протилежним від §1: дві аксіоми для §2 є саме двома рівняннями, які говорять, що §3 є протилежністю від §4."
+
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:34
+msgid "Well done! Now let's see what we can prove with our new result."
+msgstr "Добра робота! Тепер подивимося, що ми можемо довести нашим новим результатом."
+
+#. §0: $G$
+#: Game/Levels/GroupWorld/L11_comm.lean:41
+msgid "Well done! Such a group §0 is therefore a **commutative group**."
+msgstr "Добра робота! Таким чином, така група §0 є **комутативною групою**."
+
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:30
+msgid "Well done! You've conquered Semigroup World.\n"
+"\n"
+"Semigroups can be given additional structure in one of two ways: by adding an identity element, which gives us a monoid, or by introducing inverses, which leads to inverse semigroups.\n"
+"\n"
+"We recommend that you move on to Monoid World next and then try the levels of Inverse Semigroup World."
+msgstr "Добра робота! Ви завоювали світ Семігрупу.\n"
+"\n"
+"Напівгрупи можуть бути надані додаткову структуру одним з двох способів: шляхом додавання елементу ідентичності, який дає нам моноїд, або шляхом введення інвертів, які призводять до інверсних півгруп.\n"
+"\n"
+"Рекомендуємо перейти в Світ моноїдів і спробувати рівні Світ інверсних напівгруп."
+
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:36
+msgid "Well done, you have proved your first theorem in group world!"
+msgstr "Доволі добре, ви довели свою першу теорему у груповому світі!"
+
+#. §0: `rewrite [h]`
+#. §1: `nth_rewrite`
+#: Game/Levels/TutorialWorld/L03_nth_rewrite.lean:22
+msgid "Well spotted: §0 also works here, but knowledge of §1 will be helpful in later levels."
+msgstr "Добре помічено: §0 також працює тут, але знання §1 будуть корисними на подальших рівнях."
+
+#. §0: `mul_comm`
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:31
+msgid "You can now use the §0 rule to rewrite expressions in a commutative semigroup."
+msgstr "Тепер ви можете використовувати правило §0 для переписання виразів в комутативному полугрупі."
+
+#. §0: `rewrite [Idempotent]`
+#. §1: `Idempotent (a)`
+#. §2: `a * a = a`
+#: Game/Levels/SemigroupWorld/L03_idempotent.lean:24
+msgid "You can now use §0 to transform §1 to §2 whenever you see it in a goal."
+msgstr "Тепер ви можете використовувати §0 для перетворення §1 до §2 коли ви бачите його в меті."
+
+#. §0: `a * a⁻¹`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:43
+msgid "You proved that §0 is an idempotent in Level 3: repeat that proof."
+msgstr "Ви довели, що §0 є безсильним на 3-му рівні. Повторіть цей доказ."
+
+#. §0: `mul_assoc`
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:9
+msgid "You will need to use §0 at least once in your proof."
+msgstr "Ви повинні використовувати §0 принаймні один раз у доказі."
+
+#. §0: `a * b`
+#. §1: `a`
+#. §2: `h1`
+#. §3: `apply mul_left_eq_self`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:44
+msgid "§0 acts as a left identity on §1, by §2. Level 4 says what that means: §3."
+msgstr "§0 діє як ліва ідентичність на §1, по §2. Рівень 4 говорить, що це означає: §3."
+
+#. §0: `rewrite [Idempotent] at ha hb`
+#. §1: `ha`
+#. §2: `hb`
+#. §3: `a * a`
+#. §4: `b * b`
+#. §5: `mul_assoc`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:31
+msgid "§0 lets you use §1 and §2 to remove §3 and §4. Rearrange the brackets with §5 until they appear."
+msgstr "§0 дозволяє використовувати §1 і §2 для видалення §3 і §4. Перепорядуйте підвіски з §5 до моменту їх появи."
+
+#. §0: `nth_rewrite n [h]`
+#. §1: `n`
+#. §2: `h`
+#. §3: `h : x = y`
+#. §4: `nth_rewrite 2 [h]`
+#. §5: `x`
+#. §6: `y`
+#: Game/Doc/Tactics.lean:15
+msgid "§0 rewrites only the §1th occurrence of the left-hand side of §2 in the goal.\n"
+"\n"
+"For example, if §3 then §4 replaces the second §5 with §6."
+msgstr "§0 переписує лише §1 подій лівої сторони §2 у меті.\n"
+"\n"
+"Наприклад, якщо §3 тоді §4 замінює другий §5 §6."
+
+#. §0: `rewrite [h]`
+#. §1: `h`
+#. §2: `rewrite [h] at g`
+#. §3: `g`
+#. §4: `h`
+#. §5: `rewrite [← h]`
+#: Game/Doc/Tactics.lean:8
+msgid "§0 rewrites the current goal using §1, which can be a hypothesis or a theorem.\n"
+"\n"
+"Variants of this are §2, which rewrite hypothesis §3 using §4, and §5, which performs a *right to left* rewrite instead of a *left to right* one."
+msgstr "§0 переписує поточну мету за допомогою §1, яка може бути гіпотезою або теоремою.\n"
+"\n"
+"Вариантами цього є §2, що перепишує гіпотезу §3 за допомогою §4, і §5, яка виконує *право-ліво* переписку замість *лево-ліво*."
+
+#. §0: `constructor`
+#. §1: `p ∧ q`
+#. §2: `p`
+#. §3: `q`
+#: Game/Doc/Tactics.lean:51
+msgid "§0 splits a goal of the form §1 into two new goals, one for §2 and one for §3."
+msgstr "§0 розділяє ціль форми §1 на дві нові цілі, одна для §2 і інша для §3."
+
+#. §0: `rcases h`
+#. §1: `h: p ∧ q`
+#. §2: `p`
+#. §3: `q`
+#: Game/Doc/Tactics.lean:56
+msgid "§0 splits a hypothesis §1 into two new hypotheses, one for §2, labelled **left**, and one for §3, labelled **right**."
+msgstr "§0 розділяє гіпотезу §1 на дві нові гіпотези, одна для §2, позначена **ліво**, і друга для §3, позначена **справа**."
+
+#. §0: `rewrite [Idempotent] at h`
+#. §1: `h`
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:26
+msgid "§0 turns §1 into an equation you can rewrite with."
+msgstr "§0 перетворює §1 у рівняння, з яким можна переписати."
+
+#. §0: `rewrite [add_zero]`
+#: Game/Levels/TutorialWorld/L07_intro.lean:24
+msgid "§0 will make progress."
+msgstr "§0 зробить прогрес."
+
+#. §0: `rfl`
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:28
+#: Game/Levels/TutorialWorld/L02_rewrite.lean:32
+msgid "§0 will now close the goal."
+msgstr "§0 тепер закриє гол."

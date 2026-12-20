@@ -99,7 +99,8 @@ let
   };
   webNoticeSources = lib.fileset.toSource {
     root = ../.;
-    fileset = lib.fileset.unions [ ../LICENSE ../credits/licenses.py ../web/make-notices.py ];
+    fileset = lib.fileset.unions [ ../LICENSE ../credits/licenses.py ../web/make-notices.py
+                                  ../content/games.json ];
   };
   webEngineScripts = lib.fileset.toSource {
     root = ../engine;
@@ -157,6 +158,15 @@ in
   inherit ndk aapt2 androidSdk mathlibCache engine client console contentMerged content docs credits apk;
   inherit web;
   web-nng4 = webNNG;
+  catalog-tests = let
+    testSources = lib.fileset.toSource {
+      root = ../.;
+      fileset = lib.fileset.unions [ ../tools/catalog_test.py ../content/games.json ./sources.json ];
+    };
+  in pkgs.runCommand "lean-offline-catalog-tests" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+    python3 ${testSources}/tools/catalog_test.py
+    touch $out
+  '';
   web-with-docs = web.override { inherit docs; };
   web-engine = webEngine;
   web-client = webClient;

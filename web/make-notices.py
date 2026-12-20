@@ -11,6 +11,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--client', type=Path, required=True)
 parser.add_argument('--engine-build', type=Path, required=True)
 parser.add_argument('--games-src', type=Path, required=True)
+parser.add_argument('--games-config', type=Path,
+                    default=Path(__file__).resolve().parents[1] / 'content/games.json')
 parser.add_argument('--emscripten', type=Path, required=True, help='Emscripten source/SDK directory containing LICENSE')
 parser.add_argument('--out', type=Path, required=True)
 a = parser.parse_args()
@@ -35,10 +37,16 @@ for f in sorted((a.emscripten / 'system/lib').rglob('*')):
         notices.add('Emscripten runtime: ' + str(f.relative_to(a.emscripten)), f.read_text(errors='replace'))
 for directory in sorted((a.engine_build / 'stage').glob('**/libuv/src/libuv')):
     tree('libuv', directory, 'https://github.com/libuv/libuv', 'MIT')
-for directory in sorted(a.games_src.iterdir()):
-    if not (directory / 'lake-manifest.json').is_file(): continue
-    tree(directory.name, directory)
-    for dependency in sorted((directory / '.lake/packages').iterdir()):
+for game in json.loads(a.games_config.read_text())['games']:
+    candidates = [a.games_src / f"{game['owner']}__{game['repo']}",
+                  a.games_src / f"{game['repo']}-{game['commit'][:12]}"]
+    directory = next((p for p in candidates if p.is_dir()), None)
+    if directory is None: continue  # e.g. the deliberately smaller web-nng4 build
+    workspace = directory / game.get('source_dir', '.')
+    if not (workspace / 'lake-manifest.json').is_file():
+        parser.error(f'Missing game manifest: {workspace}')
+    tree(f"{game['owner']}/{game['repo']}", directory, game['url'], game['credits']['license'])
+    for dependency in sorted((workspace / '.lake/packages').iterdir()):
         if dependency.is_dir() and license_files(dependency): tree(dependency.name, dependency)
 for name, version, _, _ in npm_packages(a.client / 'package-lock.json'):
     directory = a.client / 'node_modules' / name

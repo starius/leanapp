@@ -45,9 +45,21 @@ try {
     if (i === 119) throw Error('Catalog did not load')
   }
   const games = await evaluate('fetch("/api/games").then(r=>r.json()).then(gs=>gs.map(g=>g.owner+"/"+g.repo))')
-  assert.deepEqual([...games].sort(), cases.map(c => c.game).sort())
+  assert.deepEqual([...games].sort(), [...new Set(cases.map(c => c.game))].sort())
   const hashes = await evaluate('[...document.links].map(a=>new URL(a.href).hash.toLowerCase())')
   for (const game of games) assert.ok(hashes.includes('#/g/' + game.toLowerCase()), 'Missing catalog tile: ' + game)
+  const placement = await evaluate(`fetch('/api/games').then(r=>r.json()).then(games=>games.map(g=>{
+    const hash='#/g/'+(g.owner+'/'+g.repo).toLowerCase();
+    const tile=[...document.links].find(a=>new URL(a.href).hash.toLowerCase()===hash);
+    const panel=tile?.closest('[data-group]');
+    const grid=tile?.closest('article')?.parentElement;
+    return {game:g.repo,expected:g.group,actual:panel?.dataset.group,
+      columns:grid && getComputedStyle(grid).gridTemplateColumns.split(' ').length};
+  }))`)
+  for (const game of placement) {
+    assert.equal(game.actual, game.expected, 'Catalog group: ' + game.game)
+    assert.equal(game.columns, 2, 'Desktop columns: ' + game.game)
+  }
   const images = await evaluate(`(async()=>{
     const games=await fetch('/api/games').then(r=>r.json());
     return Promise.all(games.filter(g=>g.tile.image).map(async g=>{
@@ -56,27 +68,42 @@ try {
     }));
   })()`)
   assert.ok(images.every(i => i.width > 0))
-  for (const { game, ...input } of selected) {
-    const result = await evaluate(`(async()=>{
-      const start=await fetch('/api/lean/start/'+${JSON.stringify(game)},{method:'POST'}).then(r=>r.json());
-      const check=async input=>{
-        const r=await fetch('/api/lean/instances/'+start.id+'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
-        const body=await r.json();if(!r.ok)throw Error(body.error);return body;
-      };
-      try {
-        const input=${JSON.stringify(input)};
-        return {empty:await check({...input,tactics:[]}),wrong:await check({...input,tactics:['exact browser_missing_name']}),solved:await check(input)};
-      } finally {await fetch('/api/lean/instances/'+start.id,{method:'DELETE'})}
-    })()`)
-    assert.equal(result.empty.completed, false, game + ' empty')
-    assert.ok(result.empty.steps.some(s => s.goals?.length), game + ' goals')
-    assert.equal(result.wrong.completed, false, game + ' wrong')
-    assert.ok(result.wrong.steps.some(s => s.diagnostics.some(d => d.severity === 1)), game + ' error')
-    assert.equal(result.solved.completed, true, game + ': ' + JSON.stringify(result.solved))
-    console.log(`${game}: ${input.world}/${input.level} goals, wrong proof, completed reference passed.`)
+  // Keep one instance while replaying a game's levels, as the real UI does.
+  // This also exercises document reuse without paying engine startup per case.
+  const grouped = Map.groupBy(selected, c => c.game)
+  for (const [game, gameCases] of grouped) {
+    const id = await evaluate(`fetch('/api/lean/start/'+${JSON.stringify(game)},{method:'POST'}).then(r=>r.json()).then(r=>r.id)`)
+    const worlds = new Set()
+    try {
+      for (const { game: _, ...input } of gameCases) {
+        const negativeChecks = !worlds.has(input.world)
+        // References cover every level. Exercise invalid proofs at each world's
+        // boundary; repeated hover payloads needlessly dominate a full replay.
+        input.hovers = worlds.size === 0
+        worlds.add(input.world)
+        const result = await evaluate(`(async()=>{
+          const check=async input=>{
+            const r=await fetch('/api/lean/instances/'+${JSON.stringify(id)}+'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
+            const body=await r.json();if(!r.ok)throw Error(body.error);return body;
+          };
+          const input=${JSON.stringify(input)};
+          return {${negativeChecks ? "empty:await check({...input,hovers:false,tactics:[]}),wrong:await check({...input,hovers:false,tactics:['exact browser_missing_name']})," : ''}solved:await check(input)};
+        })()`)
+        if (negativeChecks) {
+          assert.equal(result.empty.completed, false, game + ' empty')
+          assert.ok(result.empty.steps.some(s => s.goals?.length), game + ' goals')
+          assert.equal(result.wrong.completed, false, game + ' wrong')
+          assert.ok(result.wrong.steps.some(s => s.diagnostics.some(d => d.severity === 1)), game + ' error')
+        }
+        assert.equal(result.solved.completed, true, game + ': ' + JSON.stringify(result.solved))
+        console.log(`${game}: ${input.world}/${input.level} completed reference passed${negativeChecks ? '; goals and wrong proof checked' : ''}.`)
+      }
+    } finally {
+      await evaluate(`fetch('/api/lean/instances/'+${JSON.stringify(id)},{method:'DELETE'})`)
+    }
   }
   assert.deepEqual(requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin), [])
-  console.log(`All ${selected.length} selected games passed with local files only.`)
+  console.log(`All ${selected.length} reference cases across ${grouped.size} selected games passed with local files only.`)
 } finally {
   socket.close()
   for (const p of pending.values()) { clearTimeout(p.timer); p.reject(Error('Test ended')) }

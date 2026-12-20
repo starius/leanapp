@@ -1,0 +1,4078 @@
+msgid ""
+msgstr "Project-Id-Version: tachyonicbytes/lean4quantum-game\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Game-Revision: 7e648596343bfc9b10601d627aa4920a4815c14f\n"
+"Last-Translator: NLLB-200; technical checks and terminology by Codex\n"
+"X-Machine-Translation: JustFrederik/nllb-200-distilled-600M-ct2-int8@302d78f00e6fdb50a1064059df7c392b735e9d05\n"
+"X-Review-Scope: Code/math/markup preservation and terminology; native-speaker review pending"
+
+#. §0: `c`
+#. §1: `|c|² = 1`
+#. §2: `1`
+#. §3: `−1`
+#. §4: `i`
+#. §5: `−i`
+#. §6: `phases_normSq`
+#. §7: `Z`
+#. §8: `hc : normSq c = 1`
+#. §9: `normSq_mul : normSq (c * z) = normSq c * normSq z`
+#: Game/Levels/Superposition/L15_GlobalPhase.lean:9
+msgid "**Boss, part 1.** Multiplying *both* amplitudes by a phase §0 with §1\n"
+"(one of §2, §3, §4, §5, see §6) can change the vector. In this\n"
+"exercise we prove that it leaves the §7-basis measurement weights unchanged.\n"
+"\n"
+"We have the hypothesis §8 and the theorem\n"
+"§9."
+msgstr "**主,第1部分**乘以一个阶段的 *两个*振幅 §0 与 §1 (其中一个 §2, §3, §4, §5查看 §6) 可以改变向量. 在这个练习中,我们证明它离开了 §7- 基本测量重量不变.\n"
+"\n"
+"我们有假设 §8 和定理 §9."
+
+#. §0: `1/√2`
+#. §1: `H (H q) = 2 · q`
+#. §2: `q`
+#. §3: `q`
+#. §4: `ext`
+#. §5: `α`
+#. §6: `β`
+#. §7: `<;>`
+#: Game/Levels/Superposition/L16_HH.lean:9
+msgid "**Boss, part 2.** Our Hadamard gate omits the usual factor of §0. Applying it\n"
+"twice therefore gives §1 for **every** qubit §2.\n"
+"With both normalisation factors included, the result is exactly §3: the normalised\n"
+"Hadamard is its own inverse.\n"
+"\n"
+"§4 works for qubits too: it produces one goal per component, the real and\n"
+"imaginary parts of §5 and §6, so four goals. §7 lets us apply the same tactics to all four goals."
+msgstr "我们的哈达马德门忽略了常见的因素: §0. 因此,将它应用两次就会为**每**量子比特提供 §1 §2. 如果包括了两种标准化因素,结果就完全是 §3:标准化的哈达马德是其自身的逆向.\n"
+"\n"
+"§4也适用于量子位:它每组件产生一个目标, §5和 §6的真实和想象中的部分,所以有四个目标. §7 让我们对四个目标都应用相同的策略."
+
+#. §0: `u`
+#. §1: `v`
+#. §2: `D0 − D1 = 4 · Re⟨u|v⟩`
+#. §3: `D0 + D1 = 2 · (‖u‖² + ‖v‖²)`
+#. §4: `normSq`
+#. §5: `simp`
+#. §6: `grind`
+#: Game/Levels/Interferometer/L16_Visibility.lean:9
+msgid "**Boss.** For *any* chip states §0 and §1:\n"
+"\n"
+"* §2: the interference signal is exactly the overlap of the two\n"
+"  records,\n"
+"* §3: the total does not depend on the overlap at all.\n"
+"\n"
+"The more information the record gives us about the path (the smaller the overlap),\n"
+"the less interference we observe.\n"
+"\n"
+"Recipe: unfold *everything* down to §4, §5, then split and §6."
+msgstr "对于任何芯片状态 §0 和 §1:\n"
+"\n"
+"* §2:干扰信号是两者的重叠\n"
+"记录,\n"
+"* §3:总数完全不取决于重叠.\n"
+"\n"
+"记录给我们关于路径的更多信息 (重叠越小,干扰就越少.\n"
+"\n"
+"配方:把一切 ⁇ 开 §4, §5然后分开, §6."
+
+#. §0: `s = |⟨0|+⟩|² = 1/2`
+#. §1: `P* = ½(1 + √(1 − s)) ≈ 85.36%`
+#. §2: `m = (a, b)`
+#. §3: `P`
+#. §4: `(2P − 1)² ≤ 1/2`
+#. §5: `(a² − 2ab − b²)² ≤ 2(a² + b²)²`
+#. §6: `x = a² − b²`
+#. §7: `y = 2ab`
+#. §8: `(a² + b²)² = x² + y²`
+#. §9: `2(x² + y²) − (x − y)²`
+#. §10: `(x + y)²`
+#. §11: `(a² + 2ab − b²)²`
+#. §12: `grind`
+#: Game/Levels/BB84/L04_Helstrom.lean:9
+msgid "**Boss.** For two equally likely states with overlap §0, *no*\n"
+"measurement succeeds with probability more than §1.\n"
+"\n"
+"For a real basis §2 the success probability §3 satisfies\n"
+"§4. Cleared of denominators, this becomes\n"
+"\n"
+"§5.\n"
+"\n"
+"Hint: with §6 and §7 we have §8, and the\n"
+"difference §9 equals §10, a square. So we only need\n"
+"that §11 is nonnegative, and §12 does the algebra."
+msgstr "**Boss.** 对两种相似可能状态的重叠 §0, *没有*测量成功的概率超过 §1.\n"
+"\n"
+"在真正的基础上 §2 成功概率 §3 满足 §4. 清除了指标,\n"
+"\n"
+"§5.\n"
+"\n"
+"提示:与 §6 和 §7 我们有 §8,和差别 §9等于 §10,一个平方. 所以我们只需要 §11 是非负的,并且 §12 在数学上."
+
+#. §0: `Z`
+#. §1: `p`
+#. §2: `X`
+#. §3: `1 − p`
+#. §4: `X`
+#. §5: `Z`
+#. §6: `p · errorGiven plus minus zBasis`
+#. §7: `Z`
+#. §8: `X`
+#. §9: `(1 − p) · errorGiven ket0 ket1 xBasis`
+#. §10: `Z`
+#. §11: `X`
+#. §12: `½`
+#. §13: `¼`
+#. §14: `p = p.num / p.den`
+#. §15: `1 − p`
+#. §16: `⟨p.den - p.num, p.den⟩`
+#. §17: `eve_basis_errors .x false`
+#. §18: `eve_basis_errors .z false`
+#: Game/Levels/BB84/L10_AnyMix.lean:9
+msgid "**Boss.** Maybe Eve does better by measuring in §0 with some probability §1 and in\n"
+"§2 with probability §3?\n"
+"\n"
+"* On §4-basis rounds she causes an error only when she measures in §5: error\n"
+"  §6.\n"
+"* On §7-basis rounds she causes an error only when she measures in §8: error\n"
+"  §9.\n"
+"\n"
+"Alice's basis is §10 or §11 with probability §12 each. Show that the error rate is\n"
+"§13 **for every** §14. Here §15 is written §16.\n"
+"\n"
+"Use the wrong-basis halves of §17 and\n"
+"§18. After expanding Frac.Eqv, their equalities show the\n"
+"weighted error is 1/4 without recomputing the Born probabilities.\n"
+"For a physical mixing probability, take p.den > 0 and 0 ≤ p.num ≤ p.den;\n"
+"the cross-multiplied identity below is algebraically valid even without those restrictions."
+msgstr "\"\"老板\"\"也许夏娃通过测量更好 §0 有可能的 §1 在 §2 与概率 §3?\n"
+"\n"
+"* 在 §4她只会在测量中造成错误. §5错误:\n"
+"§6.\n"
+"* 在 §7她只会在测量中造成错误. §8错误:\n"
+"§9.\n"
+"\n"
+"爱丽丝的基础是 §10 或 §11 与概率 §12 每一个. 显示错误率为 §13 **每一个** §14. 在这里. §15 是写的 §16.\n"
+"\n"
+"用错误基础的半个 §17 和 §18. 在扩大Frac.Eqv后,它们的等式显示重量错误是 1/4而不重新计算Born概率. 对于物理混合概率,取 p.den > 0 和 0 ≤ p.num ≤ p.den;下面的交叉乘法身份即使没有这些限制也是代数有效的."
+
+#. §0: `|c·z|² = |c|²·|z|²`
+#. §1: `c`
+#. §2: `z`
+#. §3: `c.re, c.im, z.re, z.im`
+#. §4: `grind`
+#: Game/Levels/Amplitudes/L10_NormSqMul.lean:9
+msgid "**Boss.** §0 for all amplitudes §1 and §2.\n"
+"\n"
+"After unfolding and simplifying, the goal is a polynomial identity in four integers\n"
+"§3. Expanding it by hand is tedious; that is what §4 is for."
+msgstr "\"老板\" §0 对于所有幅度 §1 和 §2.\n"
+"\n"
+"在展开和简化后,目标是四个整数的多项标识 §3. 通过手动扩展它是无聊的; §4 是为了."
+
+#. §0: `(α, β)`
+#. §1: `Z`
+#. §2: `0`
+#. §3: `|α|²`
+#. §4: `1`
+#. §5: `|β|²`
+#. §6: `normSq z = z.re * z.re + z.im * z.im`
+#. §7: `|z|²`
+#. §8: `w0 q = normSq q.α`
+#. §9: `0`
+#. §10: `w1 q = normSq q.β`
+#. §11: `1`
+#. §12: `|+⟩`
+#. §13: `Z`
+#: Game/Levels/Superposition/L03_FiftyFifty.lean:9
+msgid "**Measurement.** Measuring a qubit §0 in the computational (§1) basis gives\n"
+"outcome §2 with weight §3 and outcome §4 with weight §5 (the *Born rule*).\n"
+"Divide by the total weight to get probabilities.\n"
+"\n"
+"In Lean:\n"
+"\n"
+"* §6 is §7,\n"
+"* §8 is the weight of outcome §9,\n"
+"* §10 is the weight of outcome §11.\n"
+"\n"
+"Show that §12 looks like a fair coin in the §13 basis: both outcomes have equal weight."
+msgstr "**测量.**在计算 (§1) 基础上测量一个量子位 §0 结果是 §2 与重量 §3 的结果和 §4 与重量§5 的结果 ( *Born 规则*). 分为总重量,得到概率.\n"
+"\n"
+"在 ⁇ 文中:\n"
+"\n"
+"* §6是 §7,\n"
+"* §8是结果的重量 §9,\n"
+"* §10是结果的重量 §11.\n"
+"\n"
+"给我看. §12 看起来像一个公平的硬币 §13 基本:两种结果的重量均等."
+
+#. §0: `α|0⟩ + β|1⟩`
+#. §1: `(α, β)`
+#. §2: `Qubit`
+#. §3: `ket0 = (1, 0)`
+#. §4: `|0⟩`
+#. §5: `ket1 = (0, 1)`
+#. §6: `|1⟩`
+#. §7: `plus = (1, 1)`
+#. §8: `|+⟩ ∝ |0⟩ + |1⟩`
+#. §9: `minus = (1, -1)`
+#. §10: `|−⟩ ∝ |0⟩ − |1⟩`
+#. §11: `H (α, β) = (α + β, α − β)`
+#. §12: `1/√2`
+#. §13: `|0⟩`
+#. §14: `|+⟩`
+#. §15: `H ket0 = (1 + 0, 1 − 0) = (1, 1)`
+#: Game/Levels/Superposition/L01_HKet0.lean:9
+msgid "**Qubits.** A qubit §0 is stored as the pair of amplitudes §1, of type\n"
+"§2. We work with **unnormalised representatives**: we omit common normalisation\n"
+"factors when storing states and recover measurement probabilities by dividing the\n"
+"outcome weights by their total. In particular,\n"
+"\n"
+"* §3 is §4,\n"
+"* §5 is §6,\n"
+"* §7 is §8,\n"
+"* §9 is §10.\n"
+"\n"
+"Our unnormalised Hadamard gate is §11. The usual normalised\n"
+"Hadamard includes a factor of §12.\n"
+"\n"
+"Show that the Hadamard turns §13 into §14: §15."
+msgstr "**量子位.** 一个量子位 §0 被存储为类型 §2 的幅度对 §1. 在存储状态时,我们忽略了常见的正常化因素,并通过将结果权重分为总数来恢复测量概率. 特别是:\n"
+"\n"
+"* §3是 §4,\n"
+"* §5是 §6,\n"
+"* §7是 §8,\n"
+"* §9 是 §10.\n"
+"\n"
+"我们不正常的哈达马德门是 §11. 通常的标准化哈达马德包括一个因素: §12.\n"
+"\n"
+"证明哈达马德转身 §13 在 §14: §15."
+
+#: Game/Levels/BB84/L01_ZStrategy.lean:33
+msgid "75%. Can Bob do better by measuring in a different basis?"
+msgstr "75%. 通过测量以不同的基础做得更好?"
+
+#. §0: `coin = [ket0, ket1]`
+#. §1: `mixW1X coin`
+#. §2: `−`
+#. §3: `X`
+#. §4: `−`
+#. §5: `|+⟩`
+#. §6: `X`
+#. §7: `+`
+#. §8: `−`
+#. §9: `|+⟩`
+#. §10: `plus_X_certain : w1X plus = 0 ∧ w0X plus ≠ 0`
+#. §11: `h : P ∧ Q`
+#. §12: `h.1 : P`
+#. §13: `h.2 : Q`
+#: Game/Levels/Superposition/L09_NotACoin.lean:9
+msgid "A *mixture* is a list of states, one of which was secretly prepared; its weight for an\n"
+"outcome is the sum over the list. The hidden coin is §0, and\n"
+"§1 is its total weight for outcome §2 in the §3 basis.\n"
+"\n"
+"Prove that the coin gives §4 sometimes, while §5 never does. Their different\n"
+"§6-basis statistics distinguish the two preparations. A single outcome §7 is\n"
+"compatible with either preparation; an outcome §8 rules out §9.\n"
+"\n"
+"For the second half, remember §10.\n"
+"If §11, then §12 and §13."
+msgstr "混合物是一个国家列表,其中一个国家是秘密编制的;其结果重量是列表上的总和. 隐藏的硬币是 §0并且 §1 是其结果总重量 §2 在 §3 的基础.\n"
+"\n"
+"证明硬币给了 §4 有时, §5 永远不会. 他们的不同 §6-基本统计数据区分了两种制剂. 一个单一的结果 §7 与任何一种准备都兼容;一个结果 §8 排除了 §9.\n"
+"\n"
+"在下半场,记住 §10. 如果 §11,则 §12 和 §13."
+
+#. §0: `a + b𝑖`
+#. §1: `a`
+#. §2: `b`
+#. §3: `re`
+#. §4: `im`
+#. §5: `𝑖`
+#. §6: `\\\\Mii`
+#. §7: `ext`
+#: Game/Doc/Definitions.lean:7
+msgid "A Gaussian integer §0, with real part §1 and imaginary part §2 integers\n"
+"(fields §3 and §4). Type §5 as §6. These are the amplitudes of the game. Two\n"
+"Gaussian integers are equal when both their components are equal (that is what the\n"
+"§7 tactic uses)."
+msgstr "一个高斯整数 §0,现实部分 §1 和想象的部分 §2 的整数 (领域 §3 和 §4). 类型 §5 作为 §6. 这就是游戏的放大度. 当两个组成部分均等时,两个高斯整数是相同的 (这就是 §7 战术所使用的)."
+
+#. §0: `H`
+#: Game/Doc/Definitions.lean:112
+msgid "A beam splitter (§0) acting on the photon only."
+msgstr "一个光束分离器 (§0) 仅作用于光子."
+
+#. §0: `X`
+#: Game/Doc/Definitions.lean:118
+msgid "A bit flip §0 on the chip only."
+msgstr "一点翻转. §0 只有在芯片上."
+
+#: Game/Doc/Definitions.lean:88
+msgid "A classical \"hidden coin\": an equal-weight list of states, one of which was\n"
+"secretly prepared. Its weight for an outcome is the sum over the branches."
+msgstr "一个古典的\"隐藏硬币\":一个国家,其中一个国家被秘密编制. 结果的重量是树枝的总和."
+
+#: Game/Doc/Definitions.lean:237
+msgid "A classical bit: false or true. The operation ! flips it."
+msgstr "一个经典的部分:虚假或真实的. 这次行动,就会扭转."
+
+#. §0: `ψ ⊗ |0⟩`
+#. §1: `ψ ⊗ ψ`
+#. §2: `|0⟩|0⟩ ↦ |0⟩|0⟩`
+#. §3: `|1⟩|0⟩ ↦ |1⟩|1⟩`
+#. §4: `α|0⟩ + β|1⟩`
+#. §5: `α|00⟩ + β|11⟩`
+#. §6: `cloneLinear`
+#. §7: `|+⟩`
+#. §8: `|00⟩ + |11⟩`
+#. §9: `afterRecord`
+#. §10: `perfectCopy plus = tensor plus plus`
+#. §11: `tensor_detZero`
+#. §12: `afterRecord_entangled`
+#. §13: `intro h`
+#. §14: `unfold perfectCopy at h`
+#. §15: `detZero (tensor plus plus)`
+#. §16: `have`
+#. §17: `cloneLinear plus = afterRecord`
+#. §18: `rfl`
+#: Game/Levels/BB84/L05_NoCloning.lean:9
+msgid "A cloner would turn §0 into §1. Suppose it works on the basis:\n"
+"§2 and §3. Quantum mechanics is linear, so on\n"
+"§4 it *must* output §5. That is §6.\n"
+"\n"
+"For §7 this is §8, which is the entangled state §9 from the\n"
+"interferometer! But a true copy §10 is a product\n"
+"state. Prove they differ, using §11 and §12.\n"
+"\n"
+"Plan: §13, §14, get §15 with\n"
+"§16, note that §17 holds by §18, rewrite, conclude."
+msgstr "一个克隆器会变成 §0 在 §1. 假设它基于: §2 和 §3. 量子力学是线性的,所以在 §4 上它必须输出 §5. 这就是 §6.\n"
+"\n"
+"对于§7来说,这是§8,这是干扰仪的纠 ⁇ 状态§9! 但真正的副本 §10 是产品状态. 证明它们不同,使用 §11 和 §12.\n"
+"\n"
+"计划: §13, §14,得到 §15 和 §16,注意 §17 持有 §18,重写,结论."
+
+#. §0: `0`
+#. §1: `1`
+#: Game/Levels/Superposition/L05_Interference.lean:43
+msgid "A coin that is *secretly* §0 or §1 could never do this, as we will prove next."
+msgstr "一个*秘密* §0或 §1 的硬币永远不会做到这一点,"
+
+#. §0: `≠`
+#: Game/Levels/Superposition/L09_NotACoin.lean:28
+msgid "A concrete §0."
+msgstr "一个混凝土 §0."
+
+#: Game/Levels/Superposition/L03_FiftyFifty.lean:5
+msgid "A fair coin?"
+msgstr "一个公平的硬币?"
+
+#. §0: `|−z|² = |z|²`
+#. §1: `unfold normSq`
+#. §2: `(-z).re`
+#. §3: `(-z).im`
+#. §4: `simp`
+#. §5: `-z.re`
+#. §6: `-z.im`
+#. §7: `-a * -a`
+#. §8: `simp`
+#. §9: `simp [Int.neg_mul_neg]`
+#. §10: `Int.neg_mul_neg : -a * -b = a * b`
+#: Game/Levels/Amplitudes/L07_NormSqNeg.lean:9
+msgid "A first fact about weights: §0.\n"
+"\n"
+"After §1 the goal mentions §2 and §3. §4 turns these into\n"
+"§5 and §6, but then gets stuck at §7. We can give §8 extra rules in\n"
+"brackets: §9 also uses §10."
+msgstr "关于体重的第一件事: §0.\n"
+"\n"
+"之后 §1 目标提到 §2 和 §3. §4将这些转化为 §5 和 §6,但然后卡在 §7. 我们可以在括号中给出 §8 额外的规则: §9 也使用 §10."
+
+#. §0: `num/den`
+#: Game/Doc/Definitions.lean:176
+msgid "A fraction §0 (denominators are always positive in this game)."
+msgstr "一个分数 §0 (在这个游戏中,代号符总是正数)."
+
+#. §0: `ψ`
+#. §1: `φ`
+#. §2: `⟨φ|ψ⟩ = conj(φ.α)·ψ.α + conj(φ.β)·ψ.β`
+#. §3: `conj`
+#. §4: `bracket φ ψ`
+#. §5: `P(φ | ψ) = |⟨φ|ψ⟩|² / (‖φ‖² · ‖ψ‖²)`
+#. §6: `born φ ψ = normSq (bracket φ ψ)`
+#. §7: `Prob φ ψ num den`
+#. §8: `P(φ | ψ) = num/den`
+#. §9: `den * born φ ψ = num * (normSqV φ * normSqV ψ)`
+#. §10: `⟨1|+⟩`
+#. §11: `1`
+#. §12: `1/√2`
+#. §13: `1/2`
+#: Game/Levels/Measurement/L01_Bracket.lean:9
+msgid "A general measurement asks a state §0 the question *are you §1?*. The answer is\n"
+"governed by the **bracket**\n"
+"\n"
+"§2,\n"
+"\n"
+"where §3 is complex conjugation (§4 in Lean). The probability of\n"
+"the answer *yes* is the Born rule\n"
+"\n"
+"§5.\n"
+"\n"
+"The numerator is §6. To stay in the integers,\n"
+"§7 states §8 cross-multiplied:\n"
+"§9.\n"
+"\n"
+"Show that §10 is §11 (really §12 before we dropped the normalisation), and that\n"
+"the probability is §13. Note that the amplitude is not the probability!"
+msgstr "一个一般的测量问一个国家 §0 问题 *你是 §1?*. 答案由\" ⁇ \"来决定.\n"
+"\n"
+"§2,\n"
+"\n"
+"在哪里 §3 是复杂的结合 (§4 在\" ⁇ \"中. 答案的概率是\"出生规则\".\n"
+"\n"
+"§5.\n"
+"\n"
+"计算器是 §6. 为了保持整数, §7 表示 §8 交叉乘法: §9.\n"
+"\n"
+"证明 §10是 §11 (实际上在我们放弃规范之前的 §12),并且概率是 §13. 请注意,宽度不是概率!"
+
+#. §0: `0 ≤ x * x`
+#. §1: `x`
+#. §2: `grind`
+#. §3: `0 ≤ x`
+#. §4: `x ≤ 0`
+#. §5: `Int.le_total 0 x : 0 ≤ x ∨ x ≤ 0`
+#. §6: `rcases`
+#. §7: `rcases Int.le_total 0 x with h | h`
+#. §8: `Int.mul_nonneg : 0 ≤ a → 0 ≤ b → 0 ≤ a * b`
+#. §9: `Int.mul_nonneg_of_nonpos_of_nonpos : a ≤ 0 → b ≤ 0 → 0 ≤ a * b`
+#: Game/Levels/BB84/L03_SqNonneg.lean:9
+msgid "A lemma first: §0 for every integer §1. Surprisingly, §2 cannot do this\n"
+"by itself.\n"
+"\n"
+"Split into the cases §3 and §4:\n"
+"§5. We can §6 a theorem directly, not only a\n"
+"hypothesis: §7.\n"
+"\n"
+"Then use §8 and\n"
+"§9. A theorem with\n"
+"hypotheses is a function: give it the proofs of the hypotheses as arguments."
+msgstr "首先,一个词语: §0 对于每一个整数 §1. 令人惊 ⁇ 的是, §2 无法单独做到这一点.\n"
+"\n"
+"分成各案例 §3 和 §4: §5. 我们可以. §6 一个直接的定理,而不仅仅是一个假设: §7.\n"
+"\n"
+"然后使用 §8 和 §9. 一个假设的定理是一个函数:把假设的证明作为参数."
+
+#: Game/Levels/Superposition/L04_PlusNeKet0.lean:5
+msgid "A new state"
+msgstr "一个新的国家"
+
+#. §0: `Z`
+#: Game/Doc/Definitions.lean:121
+msgid "A phase flip §0 on the chip only."
+msgstr "一个阶段翻转 §0 只有在芯片上."
+
+#: Game/Levels/Interferometer/L12_OceanZ.lean:5
+msgid "A phase kick in the ocean"
+msgstr "在海洋中发生了一场阶段的 ⁇"
+
+#. §0: `D0`
+#. §1: `D1`
+#. §2: `|0⟩`
+#. §3: `|1⟩`
+#. §4: `mzi q = H (H q)`
+#. §5: `H_H : H (H q) = scale 2 q`
+#. §6: `mzi`
+#. §7: `H_H q`
+#: Game/Levels/Interferometer/L01_MziEq.lean:9
+msgid "A photon enters a **Mach–Zehnder interferometer**: a 50/50 beam splitter, two paths,\n"
+"a second 50/50 beam splitter, and two detectors §0 and §1.\n"
+"\n"
+"We call the upper path §2 and the lower path §3. Each beam splitter acts as a\n"
+"Hadamard, so the whole interferometer is §4.\n"
+"\n"
+"We proved §5 at the end of the last world. After unfolding\n"
+"§6, the goal is *exactly* an instance of it: §7 proves it."
+msgstr "一个光子进入一个**Mach ⁇ Zehnder干扰仪**:a 50/50 半径分离器,两个路径,一秒钟 50/50 半径分离器和两个探测器 §0 和 §1.\n"
+"\n"
+"我们称之为上路. §2 和下面的道路. §3. 每个光束分离器都作为一个哈达马德,所以整个干扰仪是 §4.\n"
+"\n"
+"我们证明了 §5 在最后的世界末日. 在展开后 §6,目标是它的一个实例: §7 证明了这一点."
+
+#: Game/Levels/Measurement/L11_ReverseUnbiased.lean:21
+msgid "A previous general theorem saved four new calculations. Both directions of mutual unbiasedness are now available for Eve’s attack."
+msgstr "之前的一般定理保存了四个新的计算. 两方面的相互公正现在可用于Eve ⁇ 的攻击."
+
+#. §0: `¬ P`
+#. §1: `P → False`
+#: Game/Levels/Interferometer/L10_NotProduct.lean:38
+msgid "A proof by contradiction, without ever saying the word. §0 is just §1."
+msgstr "一个矛盾的证据, §0 只是 §1."
+
+#: Game/Levels/Superposition/L13_ZPlus.lean:30
+msgid "A pure relative-phase change turned one state into a perfectly distinguishable one."
+msgstr "一个纯相对阶段的变化使一个状态成为一个完全可分辨的状态."
+
+#. §0: `α|0⟩ + β|1⟩`
+#. §1: `(α, β)`
+#. §2: `ext`
+#: Game/Doc/Definitions.lean:38
+msgid "A qubit §0, stored as the pair of amplitudes §1.\n"
+"Two qubits are equal when both amplitudes are equal (that is what §2 uses)."
+msgstr "一个量子位 §0,存储为 2 个幅度 §1. 两位量子比特在两个放宽度均等时等等 (这就是 §2 所使用的)."
+
+#. §0: `u`
+#. §1: `v`
+#. §2: `|0⟩⊗(u + v) + |1⟩⊗(u − v)`
+#. §3: `sD0 u v = ‖u + v‖²`
+#. §4: `D0`
+#. §5: `sD1 u v = ‖u − v‖²`
+#. §6: `D1`
+#. §7: `normSqV u = w0 u + w1 u`
+#. §8: `vadd`
+#. §9: `vsub`
+#. §10: `overlapRe u v`
+#. §11: `⟨u|v⟩`
+#. §12: `u = v`
+#. §13: `D1`
+#: Game/Levels/Interferometer/L14_SloppyExtremes.lean:9
+msgid "A real detector may be *sloppy*: the upper path writes some chip state §0, the lower\n"
+"path writes §1, and they need not be orthogonal. After recombining, the state is\n"
+"§2, so\n"
+"\n"
+"* §3 is the §4 weight,\n"
+"* §5 is the §6 weight,\n"
+"\n"
+"where §7 is the squared length, built from §8 and §9.\n"
+"§10 is the real part of the inner product §11.\n"
+"\n"
+"Check the two extremes: no record at all (§12) keeps §13 dark; a perfect record\n"
+"(orthogonal chip states) gives 50/50."
+msgstr "一个真正的探测器可能是 * sloppy *:上方路径写一些芯片状态 §0,下方路径说 §1,它们不需要直角. 在重新组合后, §2所以,\n"
+"\n"
+"* §3是 §4 的重量,\n"
+"* §5是 §6 的重量,\n"
+"\n"
+"在 §7 是从 §8 和 §9 构建的平方长度. §10是内部产品的真实部分 §11.\n"
+"\n"
+"检查两个极端:没有任何记录 (§12) 将 §13 保持黑暗;完美的记录 (正方形芯片状态) 给出 50/50."
+
+#. §0: `have`
+#. §1: `rw ... at`
+#: Game/Levels/Interferometer.lean:21
+msgid "A single photon, two paths, two beam splitters. With nothing in the way, one detector\n"
+"stays dark. Put a which-path detector in and the interference disappears, even if\n"
+"nobody ever reads it.\n"
+"\n"
+"In this world we study entanglement and combine theorems with §0 and\n"
+"§1."
+msgstr "一个光子,两个路径,两个光束分离器. 没有什么阻碍, 一个探测器保持黑暗. 设置哪个路径探测器, 干扰会消失, 即使没有人读到它.\n"
+"\n"
+"在这个世界上,我们研究纠 ⁇ ,并将定理与§0和§1结合在一起."
+
+#: Game/Levels/Entanglement/L04_Entangled.lean:19
+msgid "A theorem earned for an experiment now applies to a communication protocol."
+msgstr "一个为实验获得的定理现在适用于通信协议."
+
+#: Game/Levels/BB84/L02_Tilted.lean:5
+msgid "A tilted measurement"
+msgstr "一个倾斜的测量"
+
+#. §0: `aXY`
+#. §1: `|X⟩`
+#. §2: `|Y⟩`
+#: Game/Doc/Definitions.lean:105
+msgid "A two-qubit state (photon ⊗ detector chip). The amplitude §0 belongs to\n"
+"photon in §1 and chip in §2."
+msgstr "两量子位状态 (光子 ⁇ 探测器芯片). 宽度 §0 属于光子中 §1 和 ⁇ 入 §2."
+
+#. §0: `(a + b𝑖) + (c + d𝑖) = (a + c) + (b + d)𝑖`
+#. §1: `unfold GInt.add`
+#. §2: `z + w`
+#: Game/Doc/Definitions.lean:20
+msgid "Addition of Gaussian integers, §0.\n"
+"§1 writes out every sum §2 in the goal this way."
+msgstr "加加高斯整数, §0. §1 写出每一个金额 §2 在这个方向进球."
+
+#. §0: `simp [Frac.Eqv, half, basisVectors, otherBasis, basisState] at *`
+#. §1: `grind`
+#: Game/Levels/BB84/L10_AnyMix.lean:37
+msgid "After saving the two results, use §0, then §1. This expands the fraction operations in both the hypotheses and the goal. The same recipe works if we saved the whole conjunctions."
+msgstr "保存后,使用 §0然后, §1. 这扩大了假设和目标中的分数操作. 如果我们保存了整个连接,那么这个配方就会有效."
+
+#. §0: `|0⟩ + |1⟩`
+#. §1: `|0⟩`
+#. §2: `(H ket0).β`
+#. §3: `D1`
+#. §4: `|1⟩`
+#. §5: `(H ket1).β`
+#. §6: `D1`
+#. §7: `H ket0`
+#. §8: `H ket1`
+#: Game/Levels/Interferometer/L03_PathsCancel.lean:9
+msgid "After the first beam splitter the photon is in §0. At the second beam\n"
+"splitter, the upper path §1 sends amplitude §2 towards §3, and the lower\n"
+"path §4 sends amplitude §5. By linearity, the total amplitude at §6 is\n"
+"their sum.\n"
+"\n"
+"Show that this sum is zero. We know what §7 and §8 are."
+msgstr "在第一个光束分断后,光子在 §0 中. 在第二个光束分离器时,上方路径 §1 发放幅度 §2 转向 §3,下方路径§4 发送幅度 §5. 通过线性,在 §6 的总幅是它们的总数.\n"
+"\n"
+"证明这个数值是零. 我们知道 §7 和 §8 是的."
+
+#. §0: `unfold Prob at *`
+#. §1: ```
+#. cases basis <;> cases bit <;>
+#. simp [Frac.Eqv, errorGiven, basisVectors, otherBasis, basisState,
+#. zBasis, xBasis, fsum, pr, half, normSqV, w0, w1, normSq,
+#. ket0, ket1, plus, minus] at * <;> grind
+#. ```
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:43
+msgid "After §0, the bookkeeping is:\n"
+"§1"
+msgstr "之后 §0, 会计是: §1"
+
+#: Game/Levels/Entanglement/L06_AlicePhase.lean:16
+msgid "Again, use the earned amplitude theorem before computing the local gate."
+msgstr "再次,在计算本地门之前使用 ⁇ 取幅度定理."
+
+#: Game/Levels/Entanglement/L05_AliceFlip.lean:9
+msgid "Alice acts on her half only. X₁ exchanges her 0 and 1 amplitudes, turning |00⟩ + |11⟩ into |10⟩ + |01⟩. This will encode the flip bit of a two-bit message."
+msgstr "爱丽丝只表现出自己的半身. X₁ 交换了其 0 和 1 幅度,将 |00⟩ + |11⟩ 转化为 |10⟩ + |01⟩. 这将编码一个两位消息的翻点."
+
+#: Game/Levels/Entanglement/L03_Correlations.lean:9
+msgid "Alice and Bob each see a random bit, but their results agree. JointProb divides an outcome weight by the total weight, expressed by cross multiplication. Prove that 00 and 11 each have probability 1/2, while 01 and 10 are impossible. Use our Bell-amplitude theorem instead of expanding how the state was prepared."
+msgstr "爱丽丝和 ⁇ 勃都看到了一些随机的东西, JointProb 分出结果重量为总重量,以交叉乘法表达. 证明00和11都有概率 1/2,而01和10是不可能的. 我们使用贝尔幅度定理,而不是扩大状态的准备方式."
+
+#: Game/Levels/BB84/L07_NoEve.lean:9
+msgid "Alice and Bob keep rounds where their bases match. Measurement already proved certainty in that situation. The wrong outcome is the negated classical bit, !bit. Reuse the zero-error half of matching_basis; do not calculate the four states again."
+msgstr "爱丽丝和 ⁇ 勃在他们的基地相匹配的地方进行轮流. 在这种情况下,测量已经证明了确定性. 错误的结果是否定的经典比特,比特. 再用匹配_基础的零错误半个;不要再计算四个状态."
+
+#. §0: `3/4`
+#. §1: `n`
+#. §2: `survive n = (3/4)ⁿ`
+#: Game/Levels/BB84/L11_CatchingEve.lean:9
+msgid "Alice and Bob sacrifice some sifted bits and compare them publicly. Each checked bit\n"
+"is correct with probability §0, independently, so Eve survives §1 checks with\n"
+"probability §2.\n"
+"\n"
+"How many checks push Eve's chances below one in a million? Show that 48 are not\n"
+"quite enough, but 49 are."
+msgstr "爱丽丝和 ⁇ 勃牺牲了一些 ⁇ 选的部分并公开比较它们. 每个检查的比特都是正确的 §0,独立,所以夏娃活着. §1 与概率的检查 §2.\n"
+"\n"
+"有多少支票会让伊娃的机会低于百万分之一? 证明48个不够,但49个是."
+
+#: Game/Levels/Entanglement/L08_DenseCoding.lean:9
+msgid "Alice and Bob share one Bell pair in advance. Alice applies X for flipBit, then Z for phaseBit, and transmits her single qubit. Prove that Bob’s decoder produces the computational pair carrying both bits, up to the harmless common factor 2. Use our earlier gate and decoder results. The resources are a pre-shared Bell pair plus one transmitted qubit; at most two qubits are involved."
+msgstr "爱丽丝和 ⁇ 勃提前分享一对贝尔. 艾丽丝将X用于FlipBit,然后为Z用于PhaseBit,并发送她的单个量子位. 证明Bob ⁇ 的解码器产生了携带两个位的计算对,高达无害的共同因子2. 用我们之前的门和解码结果. 资源是预先共享的贝尔对加上一个传输的量子位;最多涉及两个量子位."
+
+#: Game/Levels/Entanglement/L06_AlicePhase.lean:5
+msgid "Alice changes a sign"
+msgstr "爱丽丝改变了一个标志"
+
+#: Game/Levels/Entanglement/L06_AlicePhase.lean:11
+#: Game/Levels/Entanglement/L06_AlicePhase.lean:14
+msgid "Alice changes a sign."
+msgstr "爱丽丝改变了一个标志."
+
+#: Game/Levels/Entanglement/L05_AliceFlip.lean:5
+msgid "Alice flips her qubit"
+msgstr "爱丽丝翻了她的 ⁇ 子"
+
+#: Game/Levels/Entanglement/L05_AliceFlip.lean:11
+#: Game/Levels/Entanglement/L05_AliceFlip.lean:14
+msgid "Alice flips her qubit."
+msgstr "爱丽丝翻了她的 ⁇ 子."
+
+#: Game/Levels/Entanglement/L07_Decode.lean:9
+msgid "Alice sends her one qubit to Bob. He now has both and applies CNOT followed by Hadamard on the first. Our existing record gate is CNOT, so decode reuses it. The unnormalised Hadamard leaves an overall factor 2. That factor changes total weight, but not the definite measurement outcome 00."
+msgstr "爱丽丝把一个量子比特送给 ⁇ 勃. 他现在拥有两者,并使用CNOT,然后是哈达马德. 我们现有的记录门是CNOT,所以解码重新使用它. 不正常化的哈达马德遗留了总体因子2. 这种因素改变了总重量,但不是确定的测量结果00"
+
+#. §0: `|0⟩`
+#. §1: `|+⟩`
+#. §2: `1/2`
+#. §3: `Z`
+#. §4: `1`
+#. §5: `|+⟩`
+#. §6: `|0⟩`
+#. §7: `1`
+#. §8: `0`
+#. §9: `|0⟩`
+#. §10: `zStrategy = ½·P(0 | 0) + ½·P(1 | +)`
+#. §11: `⟨num, den⟩`
+#. §12: `Frac`
+#. §13: `Frac.Eqv p q`
+#. §14: `|+⟩`
+#. §15: `3/4`
+#: Game/Levels/BB84/L01_ZStrategy.lean:9
+msgid "Alice sends §0 or §1, each with probability §2. They are *not* orthogonal,\n"
+"so Bob cannot always tell which. How well can he do?\n"
+"\n"
+"Strategy: measure in §3. On outcome §4 guess §5 (never wrong, since §6 never\n"
+"gives §7). On outcome §8 guess §9. Its success probability is\n"
+"\n"
+"§10.\n"
+"\n"
+"Fractions are pairs §11 of type §12, and §13 says they are\n"
+"equal as rational numbers. Show that the guess §14 is never wrong and that the success\n"
+"probability is §15."
+msgstr "爱丽丝发送了 §0 或 §1每个都有概率 §2. 它们是不 ⁇ 的,所以 ⁇ 勃总是不能说哪个. 他能做得多好?\n"
+"\n"
+"战略:采取措施 §3. 结果 §4 猜一下 §5 (从来没有错过, §6 永远不会给出 §7). 结果 §8 猜一下 §9. 它的成功概率是\n"
+"\n"
+"§10.\n"
+"\n"
+"分子是类型 §12 的 §11 对, §13 说它们是等于理数. 证明猜测 §14 永远是错误的,成功概率是 §15."
+
+#. §0: `decide`
+#: Game/Levels/Entanglement/L03_Correlations.lean:21
+msgid "All four probabilities now compute: §0."
+msgstr "所有四种概率现在计算: §0."
+
+#: Game/Levels/Amplitudes.lean:13
+msgid "Amplitudes"
+msgstr "振幅"
+
+#. §0: `c`
+#. §1: `|c|² = 1`
+#. §2: `1`
+#. §3: `−1`
+#. §4: `i`
+#. §5: `−i`
+#. §6: `∀ c ∈ [1, -1, I, -I], normSq c = 1`
+#. §7: `c`
+#. §8: `[1, -1, I, -I]`
+#. §9: `decide`
+#: Game/Levels/Amplitudes/L05_Phases.lean:9
+msgid "An amplitude §0 with §1 is called a **phase**. Multiplying by a phase\n"
+"changes an amplitude but not its weight. The four phases among the Gaussian integers\n"
+"are §2, §3, §4 and §5.\n"
+"\n"
+"The goal §6 reads *for every §7 in the list\n"
+"§8, …*. The list is finite and concrete, so §9 can check every\n"
+"element."
+msgstr "宽度 §0 与 §1 这叫做一个**阶段**. 乘以一个阶段的变化改变了宽度,但不是重量. 在高斯整数中的四个阶段是 §2, §3, §4 和 §5.\n"
+"\n"
+"目标 §6 阅读 *每一个 §7 在列表中 §8, …*. 列表是有限的,具体的. §9 可以检查每一个元素."
+
+#: Game/Levels/Interferometer/L14_SloppyExtremes.lean:33
+msgid "And in between?"
+msgstr "在中间?"
+
+#. §0: `1`
+#: Game/Levels/Measurement/L12_Collapse.lean:35
+msgid "And on outcome §0? Next level."
+msgstr "在结果上 §0? 下一个层次."
+
+#: Game/Levels/BB84/L09_TwentyFive.lean:5
+msgid "Average the disturbance we proved"
+msgstr "平均我们所证明的干扰"
+
+#: Game/Levels/BB84/L09_TwentyFive.lean:13
+#: Game/Levels/BB84/L09_TwentyFive.lean:16
+msgid "Average the disturbance we proved."
+msgstr "我们所证明的干扰."
+
+#: Game/Levels/BB84.lean:14
+msgid "BB84"
+msgstr "BB84"
+
+#: Game/Levels/Measurement/L09_BasisCertainty.lean:21
+msgid "BB84 will reuse this theorem to prove that matching bases produce no errors."
+msgstr "BB84将重复使用这个定理来证明匹配的基础不会产生错误."
+
+#: Game/Levels/BB84/L07_NoEve.lean:5
+msgid "BB84: reuse matching-basis certainty"
+msgstr "BB84:重用匹配基础的确定性"
+
+#: Game/Levels/BB84/L07_NoEve.lean:11
+#: Game/Levels/BB84/L07_NoEve.lean:14
+msgid "BB84: reuse matching-basis certainty."
+msgstr "BB84:重新使用的匹配基础确定性."
+
+#: Game/Levels/Amplitudes.lean:15
+msgid "Before meeting qubits, we need to understand amplitudes. We begin with their\n"
+"arithmetic, weights, phases and complex conjugation."
+msgstr "在遇到量子位之前,我们需要了解扩大. 我们从它们的算法,重量,相和复杂的结合开始."
+
+#. §0: `record`
+#. §1: `afterRecord = record (H₁ start)`
+#. §2: `rfl`
+#: Game/Levels/Interferometer/L06_Record.lean:9
+msgid "Between the beam splitters we place the which-path detector §0: it flips the\n"
+"chip exactly when the photon is on the lower path (a CNOT gate). So\n"
+"\n"
+"§1.\n"
+"\n"
+"Compute this state. §2 alone would do, but unfold the definitions first to see the\n"
+"record being written."
+msgstr "在光束分离器之间,我们放置了哪条路检测器 §0:当光子在下层路径 (CNOT门) 上时,它就会翻转芯片. 所以\n"
+"\n"
+"§1.\n"
+"\n"
+"计算这个状态. 单独的 §2 能做到,但首先解开定义,"
+
+#: Game/Doc/Definitions.lean:279
+msgid "Bob applies CNOT and then Hadamard on the first qubit. In this unnormalised model the result has an overall factor 2."
+msgstr "⁇ 勃将CNOT和Hadamard应用到第一个量子位上. 在这种非正常化模型中,结果总体是2."
+
+#: Game/Levels/Entanglement/L07_Decode.lean:21
+msgid "Bob decodes the unmodified Bell pair as 00. Next, decode every message."
+msgstr "⁇ 勃将未修改的贝尔对解读为00 接下来,解码每一个消息."
+
+#: Game/Levels/Entanglement/L07_Decode.lean:5
+msgid "Bob opens the Bell pair"
+msgstr "⁇ 勃打开了贝尔双"
+
+#: Game/Levels/Entanglement/L07_Decode.lean:11
+#: Game/Levels/Entanglement/L07_Decode.lean:14
+msgid "Bob opens the Bell pair."
+msgstr "⁇ 勃打开了贝尔双."
+
+#. §0: `alice`
+#. §1: `eveBasis`
+#. §2: `wrong`
+#. §3: `Σ_e P(e | alice) · P(wrong | e)`
+#: Game/Doc/Definitions.lean:226
+msgid "Bob's error probability when Alice sent §0, Eve measured in §1 and\n"
+"resent what she found, and §2 is the state that makes Bob's bit wrong:\n"
+"§3."
+msgstr "在爱丽丝发送时, ⁇ 勃的错误概率 §0伊娃测量了 §1 她发现了什么东西, §2 这种情况让 ⁇ 勃有点错误: §3."
+
+#: Game/Doc/Definitions.lean:231
+msgid "Bob's error probability when Eve picks her basis at random."
+msgstr "在伊娃随机选择她的基础时, ⁇ 勃的错误概率."
+
+#. §0: `0`
+#. §1: `Z`
+#. §2: `|α|²`
+#: Game/Doc/Definitions.lean:76
+#: Game/Doc/Definitions.lean:79
+msgid "Born weight of outcome §0 when measuring in the computational (§1) basis: §2."
+msgstr "产生的结果重量 §0 在计算过程中测量 (§1) 的基础: §2."
+
+#: Game/Levels/Entanglement/L08_DenseCoding.lean:5
+msgid "Boss: superdense coding"
+msgstr "主持人:超密度编码"
+
+#: Game/Levels/Entanglement/L08_DenseCoding.lean:11
+#: Game/Levels/Entanglement/L08_DenseCoding.lean:14
+msgid "Boss: superdense coding."
+msgstr "主管:超密度编码."
+
+#: Game/Levels/Superposition/L10_XEigen.lean:5
+msgid "Both at once?"
+msgstr "两者同时?"
+
+#. §0: `exact ⟨rfl, rfl⟩`
+#: Game/Levels/Superposition/L10_XEigen.lean:26
+msgid "Both halves are computations. Try §0."
+msgstr "两半都是计算. 试着 §0."
+
+#. §0: `normSq 1`
+#. §1: `rfl`
+#: Game/Levels/Superposition/L03_FiftyFifty.lean:36
+msgid "Both sides are now literally §0. §1 finishes."
+msgstr "现在双方都在 §0. §1 结束了."
+
+#. §0: `rfl`
+#: Game/Levels/Superposition/L01_HKet0.lean:35
+msgid "Both sides compute to the same pair: §0."
+msgstr "两侧都计算出相同的对: §0."
+
+#. §0: `1`
+#. §1: `1/2`
+#. §2: `1/2`
+#. §3: `Z`
+#. §4: `|+⟩`
+#. §5: `0`
+#. §6: `1`
+#: Game/Levels/Superposition/L03_FiftyFifty.lean:39
+msgid "Both weights are §0, so the probabilities are §1 and §2.\n"
+"\n"
+"When measured in the §3 basis, §4 is indistinguishable from a fair coin that is\n"
+"secretly §5 or §6. In the next levels we distinguish the two preparations by\n"
+"measuring in a different basis."
+msgstr "这两个重量都是 §0,所以概率是 §1 和 §2.\n"
+"\n"
+"根据 §3 的标准, §4 不能与秘密 §5 或 §6 的公平硬币区分. 在接下来的水平中,我们通过测量以不同的基础来区分两种制剂."
+
+#: Game/Levels/Measurement/L01_Bracket.lean:5
+msgid "Bras and kets"
+msgstr "胸罩和猫头 ⁇"
+
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:5
+msgid "Build Eve’s error from the Born rule"
+msgstr "建立伊娃的错误从出生规则"
+
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:13
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:16
+msgid "Build Eve’s error from the Born rule."
+msgstr "建立以弗的错误从出生规则."
+
+#. §0: `X₂`
+#. §1: `X`
+#. §2: `D1`
+#. §3: `s`
+#. §4: `Int.add_comm : a + b = b + a`
+#: Game/Levels/Interferometer/L11_OceanX.lean:9
+msgid "Can we get the interference back by destroying the record? Say we throw the chip in\n"
+"the ocean and it gets flipped: §0 applies §1 to the chip only.\n"
+"\n"
+"Show that the click rate at §2 is unchanged, for **every** two-qubit state §3.\n"
+"\n"
+"After unfolding, the two sides are the same sum in the opposite order. The theorem\n"
+"§4 swaps a sum."
+msgstr "我们可以通过破坏记录来恢复干扰吗? 假设我们把芯片扔进海洋, §0 适用于 §1 只有芯片.\n"
+"\n"
+"显示 §2 的点击率是不变的,对于**每**两个量子位状态 §3.\n"
+"\n"
+"两面在相反的顺序上都是相同的. 定理 §4 换取一个数量."
+
+#. §0: `rw [bracket_swap]`
+#: Game/Levels/Measurement/L06_BornSymm.lean:26
+msgid "Careful: §0 only rewrote the *first* bracket it found. Rewriting\n"
+"both would have returned us to the original expression."
+msgstr "谨慎: §0只重写了它发现的第一个 ⁇ . 改写两者都会让我们回到原来的表达式."
+
+#: Game/Levels/BB84/L11_CatchingEve.lean:5
+msgid "Catching Eve"
+msgstr "捕捉夏娃"
+
+#. §0: `a = a`
+#. §1: `H ket0 = plus`
+#. §2: `rfl`
+#. §3: `⟨1, 1⟩`
+#: Game/Doc/Tactics.lean:7
+msgid "Closes a goal §0 (or any goal true by definitional/computational\n"
+"unfolding) by checking both sides reduce to the same normal form.\n"
+"\n"
+"Example: §1 is closed by §2, because both sides compute to §3."
+msgstr "通过检查两侧降低到相同的正常形式来关闭目标 §0 (或任何在 definitional/computational 展开的真实目标).\n"
+"\n"
+"例如: §1 用 §2 关闭,因为双方都计算到 §3."
+
+#. §0: `bases_unbiased`
+#. §1: `false`
+#. §2: `true`
+#. §3: `bit`
+#. §4: `!bit`
+#. §5: `have`
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:24
+msgid "Collect all four §0 instances: use §1 and §2 for the prepared X bit, and §3 and §4 for the tested Z outcome. Save each fact with §5."
+msgstr "收集所有4个 §0 实例:用于准备的 X 位的 §1 和 §2 ,用于测试的 Z 结果的 §3 和 §4. 保存每一个事实 §5."
+
+#. §0: `reverse_unbiased bit false`
+#. §1: `reverse_unbiased bit true`
+#. §2: `reverse_unbiased (!bit) false`
+#. §3: `reverse_unbiased (!bit) true`
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:36
+msgid "Collect the reverse direction too: §0, §1, §2, and §3. Together these eight facts cover Eve's measurement and Bob's wrong outcome for either Alice basis."
+msgstr "收集反向方向: §0, §1, §2 和 §3. 这八个事实都涵盖了伊娃的测量和 ⁇ 勃的错误结果."
+
+#. §0: `D1`
+#. §1: `rw`
+#: Game/Levels/Interferometer/L13_OceanBoth.lean:9
+msgid "Combine both: phase-kick the chip, then flip it. The §0 rate is still unchanged.\n"
+"\n"
+"No unfolding needed: §1 with the two previous theorems, in the right order."
+msgstr "组合两者:将芯片逐步敲击,然后翻转. 其他 §0 利率仍然没有变化.\n"
+"\n"
+"没有必要展开:§1与前两个定理,在正确的顺序."
+
+#. §0: `z · conj z`
+#. §1: `|z|²`
+#. §2: `(a + b𝑖)(a − b𝑖) = a² + b²`
+#. §3: `z`
+#. §4: `normSq`
+#. §5: `ext`
+#. §6: `simp`
+#. §7: `grind`
+#. §8: `ext <;> simp <;> grind`
+#: Game/Levels/Amplitudes/L09_MulConj.lean:9
+msgid "Complex conjugation connects amplitudes to weights: §0 is always real\n"
+"and equals the weight §1:\n"
+"\n"
+"§2.\n"
+"\n"
+"Prove it for every §3. Unfold §4 first, then compare the components with §5,\n"
+"and let §6 and §7 do the rest: §8."
+msgstr "复杂的结合连接幅度与重量: §0 总是真实的,等于重量 §1:\n"
+"\n"
+"§2.\n"
+"\n"
+"给每一个人证明 §3. 展开 §4 首先,然后将组件与 §5让我们 §6 和 §7 做其他工作: §8."
+
+#. §0: `conj (a + b𝑖) = a - b𝑖`
+#. §1: `z`
+#. §2: `decide`
+#. §3: `ext`
+#. §4: `simp`
+#. §5: `(conj z).re = z.re`
+#. §6: `(conj z).im = -z.im`
+#. §7: `-(-a) = a`
+#. §8: `ext <;> simp`
+#. §9: `t₁ <;> t₂`
+#. §10: `t₂`
+#. §11: `t₁`
+#: Game/Levels/Amplitudes/L06_ConjConj.lean:9
+msgid "Complex conjugation flips the sign of the imaginary part:\n"
+"§0. Conjugating twice returns the original amplitude.\n"
+"\n"
+"This is a statement about an *arbitrary* §1, so there is nothing to compute and\n"
+"§2 cannot help. Two new tactics:\n"
+"\n"
+"* §3 proves that two amplitudes are equal by proving that their real parts and their\n"
+"  imaginary parts are equal: it produces two goals.\n"
+"* §4 simplifies a goal using many known rules, for instance\n"
+"  §5, §6 and §7.\n"
+"\n"
+"Instead of solving both goals separately, write §8: the combinator\n"
+"§9 runs §10 on *every* goal created by §11."
+msgstr "复杂的结合将虚构部分的标志翻转: §0. 两次合并将原始幅度返回.\n"
+"\n"
+"这是关于一个\"任意\"的声明. §1所以没有什么可计算的. §2 不能帮助. 两种新策略:\n"
+"\n"
+"* §3证明两个幅度是相同的,通过证明它们的真实部分和它们的\n"
+"想象中的部分是相同的:它产生了两个目标.\n"
+"* §4通过许多已知规则简化目标,例如:\n"
+"§5, §6 和 §7.\n"
+"\n"
+"而不是单独解决两个目标, §8组合器 §9 运行 §10 在每一个创建的目标上 §11."
+
+#. §0: `re + im·i ↦ re - im·i`
+#: Game/Doc/Definitions.lean:35
+msgid "Complex conjugation §0."
+msgstr "复杂的结合式 §0."
+
+#. §0: `vsub (α, β) (α', β') = (α - α', β - β')`
+#: Game/Doc/Definitions.lean:64
+msgid "Componentwise difference of two states: §0."
+msgstr "两个状态的组件差异: §0."
+
+#. §0: `vadd (α, β) (α', β') = (α + α', β + β')`
+#: Game/Doc/Definitions.lean:61
+msgid "Componentwise sum of two states: §0."
+msgstr "两个状态的组件式总和: §0."
+
+#: Game/Levels/Amplitudes/L06_ConjConj.lean:5
+msgid "Conjugation"
+msgstr "结合性"
+
+#: Game/Levels/Amplitudes/L08_NormSqConj.lean:5
+msgid "Conjugation keeps the weight"
+msgstr "结合性保持了重量."
+
+#: Game/Levels/Entanglement/L03_Correlations.lean:24
+msgid "Correlation does not pick a secret definite outcome: the next lesson recalls why this is not a product of two pure states."
+msgstr "相关性并不是一个秘密的确定结果:下一课提醒我们为什么这不是两个纯状态的产物."
+
+#: Game/Doc/Definitions.lean:179
+msgid "Division of fractions."
+msgstr "部分的分化."
+
+#: Game/Levels/Entanglement/L04_Entangled.lean:9
+msgid "Do not prove the determinant test again. In the interferometer we established that every product passes it and the recorded state fails it. Since bell is that recorded state, reuse record_not_product to show that Alice and Bob cannot each be assigned an independent pure-state vector. Each subsystem still has a mixed reduced state."
+msgstr "不要再证明决定性测试. 在干扰计中,我们确定每个产品都通过了它,记录的状态失败了. 由于钟是记录的状态,再使用 record_not_product来显示Alice和Bob不能分配一个独立的纯状态向量. 每个子系统仍然具有混合降低状态."
+
+#. §0: `|+i⟩`
+#. §1: `|1⟩`
+#. §2: `⟨+i|1⟩ = −i`
+#. §3: `⟨1|+i⟩ = i`
+#: Game/Levels/Measurement/L04_SwapExample.lean:9
+msgid "Does it matter which state is the bra and which the ket? For §0 and §1 the two\n"
+"brackets are *different*: §2 but §3. Yet the Born weights, and\n"
+"hence the probabilities, are the same."
+msgstr "胸罩是什么状态和 ⁇ 子是什么状态? 对于 §0 和 §1 的两个括号是*不同的*: §2 但 §3. 然而,出生权重和概率是相同的."
+
+#. §0: `0`
+#. §1: `1`
+#. §2: `rfl`
+#: Game/Levels/Interferometer/L06_Record.lean:30
+msgid "Each amplitude is now a product of §0s and §1s. §2 finishes."
+msgstr "每个宽度现在是§0s和§1s的产量. §2 结束了."
+
+#: Game/Levels/Interferometer/L08_Entangled.lean:5
+msgid "Entanglement"
+msgstr "纠 ⁇"
+
+#: Game/Levels/Entanglement.lean:11
+msgid "Entanglement and communication"
+msgstr "纠缠与通信"
+
+#: Game/Levels/BB84/L10_AnyMix.lean:5
+msgid "Eve can't win by mixing"
+msgstr "伊娃不能通过混合赢得"
+
+#. §0: `X`
+#. §1: `Z`
+#: Game/Levels/BB84/L06_NoCloningRay.lean:26
+msgid "Eve cannot copy the §0 basis states with a cloner that works on the §1 basis. In fact\n"
+"no device clones two non-orthogonal states."
+msgstr "伊娃不能复制 §0 基因状态与一个克隆器, §1 的基础. 事实上,没有任何设备可以克隆两个非直角状态."
+
+#: Game/Levels/BB84/L09_TwentyFive.lean:9
+msgid "Eve chooses Z or X with equal probability. eveError is built from the actual Born probabilities. Use the conditional disturbance theorem we just proved to obtain (0 + 1/2)/2 = 1/4. The result holds for every basis and bit.\n"
+"\n"
+"As in the previous exercise, decide is disabled so that we practise theorem reuse. Fraction operations still need simplification: unfold alone leaves nested numerators and denominators that grind cannot compute. Use simp on both the saved result and the goal before grind."
+msgstr "错误是基于实际的出生概率. 我们刚刚证明得到的条件扰乱定理 (0 + 1/2)/2 = 1/4. 结果适用于每一个基础和部分.\n"
+"\n"
+"像上个练习一样,决定是禁用的,这样我们就可以练习重复定理. 部分操作仍然需要简化:单独打开的叶子嵌入式数码器和指标器,这些指数不能计算. 在 ⁇ 磨前使用Simp在保存的结果和目标上."
+
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:9
+msgid "Eve measures and resends. errorGiven sums P(e|Alice) times P(wrong|e) over her two outcomes. For each of Alice's bases, there are four cross-basis factors: two for Eve's measurement and two for Bob's wrong outcome. Reuse bases_unbiased and reverse_unbiased to collect these facts for both bases. The right basis causes no error; the wrong one causes error 1/2.\n"
+"\n"
+"This level practises reusing measurement theorems, so decide is disabled. Save the probability facts with have, then unfold Prob and simplify the fraction bookkeeping before using grind. Fractions keep their raw numerators and denominators, so Frac.Eqv compares them by cross multiplication. Optional hints give the longer simplification commands."
+msgstr "给出错误的数量, 给出了错误的结果. 对于爱丽丝的每个基,有四个交叉基因: 两个是伊娃的测量, 再利用无偏见的基础和反向无偏见,以收集这两个基础的数据. 正确的基础不会造成错误;错误的基础会导致错误 1/2.\n"
+"\n"
+"这种水平实践重复测量定理,所以决定是禁用的. 在使用 grind之前,保存概率事实,然后打开Prob和简化分数账本. 微分保持其原始数量和命名器,所以Frac.Eqv通过交叉乘法比较它们. 选项提示提供更长的简化命令."
+
+#: Game/Levels/Superposition/L11_XEigenBalanced.lean:5
+msgid "Every +1 eigenstate of X"
+msgstr "每一个+1的固体状态 X"
+
+#: Game/Levels/Measurement/L10_Unbiased.lean:9
+msgid "Every Hadamard state gives either computational outcome with probability one half. This single theorem captures all four combinations, rather than proving each probability again in the BB84 world."
+msgstr "每个哈达马德状态都会给出一半的概率. 这个单一定理捕捉到所有四种组合,而不是在BB84世界再次证明每个概率."
+
+#. §0: `exact t`
+#. §1: `t`
+#. §2: `H |0⟩`
+#. §3: `Z`
+#. §4: `rw [H_ket0]`
+#. §5: `plus_Z_fifty_fifty`
+#: Game/Levels/Superposition/L07_Exact.lean:9
+msgid "Every theorem we prove can be reused. The tactic §0 closes the goal when §1\n"
+"proves *exactly* the goal.\n"
+"\n"
+"Show that §2 is a fair coin in the §3 basis. After §4 the goal is\n"
+"precisely the theorem §5 from level 3."
+msgstr "我们所证明的每一个定理都可以被重复使用. 战术 §0 关闭目标时 §1 确实证明了目标.\n"
+"\n"
+"给我看. §2 是一个公平的硬币 §3 的基础. 在 §4 之后,目标是从3级的正确定理 §5."
+
+#. §0: `decide`
+#. §1: `exact ⟨rfl, rfl, rfl⟩`
+#: Game/Levels/Interferometer/L14_SloppyExtremes.lean:30
+msgid "Everything is concrete. §0 or §1."
+msgstr "所有东西都是具体的. §0 或 §1."
+
+#: Game/Doc/Definitions.lean:246
+msgid "Exchange the computational and Hadamard bases."
+msgstr "交换计算和哈达马德的基础."
+
+#. §0: `born`
+#. §1: `bracket`
+#. §2: `ket0`
+#. §3: `ket1`
+#. §4: `normSqV`
+#. §5: `w0`
+#. §6: `w1`
+#. §7: `conj`
+#. §8: `normSq`
+#: Game/Levels/Measurement/L08_TotalProbability.lean:18
+msgid "Expand §0 and §1, the basis vectors §2 and §3, and the weight definitions §4, §5, §6, §7, and §8. Then simplify."
+msgstr "扩大 §0 和 §1,基础向量 §2 和 §3,以及重量定义 §4, §5, §6, §7,和 §8. 然后简化."
+
+#. §0: `unfold w1X`
+#: Game/Levels/Superposition/L06_Ket0InX.lean:26
+msgid "First §0."
+msgstr "第一个 §0."
+
+#. §0: `exact ⟨rfl, rfl, rfl, rfl, rfl⟩`
+#. §1: `decide`
+#: Game/Levels/Interferometer/L15_SloppyRecord.lean:24
+msgid "Five computations. §0 or §1."
+msgstr "五个计算. §0 或 §1."
+
+#. §0: `p`
+#. §1: `c`
+#. §2: `tensor p c`
+#. §3: `detZero`
+#. §4: `(p.α * c.α) * (p.β * c.β) = (p.α * c.β) * (p.β * c.α)`
+#. §5: `grind`
+#. §6: `simp`
+#: Game/Levels/Interferometer/L09_TensorDetZero.lean:9
+msgid "For all qubits §0 and §1, the product §2 satisfies §3.\n"
+"\n"
+"After unfolding, the goal is an equation between products of Gaussian integers,\n"
+"§4.\n"
+"§5 knows that Gaussian integers form a commutative ring, so we can apply it directly\n"
+"without first using §6."
+msgstr "对于所有量子位 §0 和 §1,产品 §2 满足 §3.\n"
+"\n"
+"在展开之后,目标是加斯整数的产量之间的方程, §4. §5知道高斯整数构成交换环,所以我们可以直接应用它,而不需要首先使用 §6."
+
+#. §0: `q`
+#. §1: `Z`
+#. §2: `Z`
+#. §3: `X`
+#. §4: `w1 (Z q)`
+#. §5: `normSq (-q.β)`
+#. §6: `normSq_neg`
+#. §7: `normSq_neg q.β`
+#. §8: `normSq (-q.β) = normSq q.β`
+#: Game/Levels/Superposition/L14_ZInvisible.lean:9
+msgid "For every qubit §0, the phase flip §1 does not change the §2-basis statistics.\n"
+"(In level 13 we saw that it can change the §3-basis statistics completely.)\n"
+"\n"
+"§4 is by definition §5, and we have §6 from the Amplitudes world.\n"
+"A theorem with arguments is used by applying it: §7 is a proof of\n"
+"§8."
+msgstr "对于每一个量子位 §0, 阶段翻转 §1 不会改变 §2基础统计. (在13级我们看到它可以完全改变 §3基础统计).\n"
+"\n"
+"根据定义, §4是 §5,我们有从 振幅世界的 §6. 运用一个论证的定理: §7 是 §8 的证明."
+
+#. §0: `conj`
+#: Game/Levels/Measurement/L05_BracketSwap.lean:24
+msgid "For real amplitudes §0 does nothing and the bracket is symmetric. In general it\n"
+"is not, but…"
+msgstr "对于真实幅度 §0 没有什么效果,而且支架是对称的. 总的来说不是,但..."
+
+#: Game/Levels/Amplitudes/L02_ISquared.lean:5
+msgid "Giving i a name"
+msgstr "给我一个名字"
+
+#: Game/Levels/Superposition/L15_GlobalPhase.lean:5
+msgid "Global phase is not physical"
+msgstr "全球阶段不是物理"
+
+#: Game/Levels/Superposition/L16_HH.lean:5
+msgid "H undoes itself"
+msgstr "⁇ 除了自己"
+
+#: Game/Levels/Superposition/L01_HKet0.lean:5
+msgid "Hadamard makes |+⟩"
+msgstr "哈达马德制造 |+⟩"
+
+#. §0: `«{h}» : «{q}» = ket0`
+#. §1: `rw [«{h}»]`
+#. §2: `«{q}»`
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:42
+msgid "Here §0. Use §1 to replace §2."
+msgstr "在这里. §0. 使用 §1 取代 §2."
+
+#: Game/Levels/Superposition/L13_ZPlus.lean:27
+msgid "If the goal is still open, it is a computation."
+msgstr "如果目标仍然开放,那就是计算."
+
+#: Game/Levels/Interferometer/L15_SloppyRecord.lean:27
+msgid "In the boss level we prove that this is no coincidence."
+msgstr "在老板层面,我们证明这不是巧合."
+
+#. §0: `Z`
+#. §1: `|+⟩`
+#. §2: `X`
+#: Game/Levels/Superposition/L09_NotACoin.lean:33
+msgid "In the §0 basis the coin and §1 have the same statistics; in the §2 basis they\n"
+"differ. A superposition is **not** ignorance about a hidden classical value."
+msgstr "在§0基础上,硬币和§1具有相同的统计数据;在§2基础上,它们不同. 超置是关于一个隐藏的经典价值的无知."
+
+#: Game/Levels/Superposition/L05_Interference.lean:5
+msgid "Interference"
+msgstr "干扰"
+
+#: Game/Levels/Interferometer.lean:19
+msgid "Interferometer"
+msgstr "干涉仪"
+
+#: Game/Levels/Superposition/L14_ZInvisible.lean:5
+msgid "Invisible in Z"
+msgstr "在Z中看不见"
+
+#. §0: `|+⟩`
+#. §1: `|0⟩`
+#. §2: `plus ≠ ket0`
+#. §3: `rfl`
+#. §4: `decide`
+#. §5: `≠`
+#: Game/Levels/Superposition/L04_PlusNeKet0.lean:9
+msgid "Is §0 just §1 in disguise? No: the goal §2 says they are different.\n"
+"\n"
+"Remember: §3 only proves equalities, while §4 evaluates any concrete\n"
+"statement, including §5."
+msgstr "是 §0 只是 §1 在伪装中? 没有:目标 §2 他说他们是不同的.\n"
+"\n"
+"请记住:§3只证明了等式,而§4则评估了任何具体的陈述,包括§5."
+
+#: Game/Doc/Definitions.lean:267
+msgid "JointProb s a b n d means d times the outcome weight equals n times total weight. For a nonzero state and positive d, this is probability n/d."
+msgstr "JointProb s a b n d 表示d乘以结果重量等于n乘以总重量. 对于非零状态和正 d,这是概率 n/d."
+
+#: Game/Levels/Interferometer/L07_FiftyFifty.lean:30
+msgid "Knowing the path destroys the interference. Nobody even has to *look* at the chip:\n"
+"the record existing is enough."
+msgstr "知道路径会破坏干扰. 任何人都不需要看芯片:现有的记录足够."
+
+#: Game.lean:28
+msgid "Learn quantum computing by proving it. Explore interference, measurement, BB84 and superdense coding through 74 exercises that build on earlier results. We introduce Lean tactics and exact complex arithmetic as we need them."
+msgstr "通过证明它来学习量子计算. 探索干扰,测量,BB84和超密度编码通过74项基于早期结果的练习. 我们将精简的策略和精确的复杂算术引入,"
+
+#. §0: `«{hq}»`
+#. §1: `simp at «{hq}»`
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:38
+msgid "Look at the hypothesis §0 in the context. Simplify it with §1."
+msgstr "看看这个假设. §0 在本文中. 简化: §1."
+
+#: Game/Levels/Superposition/L02_HKet1.lean:5
+msgid "Looking inside"
+msgstr "看到里面"
+
+#: Game/Levels/Measurement/L09_BasisCertainty.lean:5
+msgid "Matching bases recover the bit"
+msgstr "匹配的基础恢复了比特"
+
+#: Game/Levels/Measurement/L09_BasisCertainty.lean:11
+#: Game/Levels/Measurement/L09_BasisCertainty.lean:14
+msgid "Matching bases recover the bit."
+msgstr "匹配的基地恢复了部分."
+
+#. §0: `SameRay s t`
+#. §1: `s`
+#. §2: `t`
+#. §3: `|+⟩`
+#. §4: `|−⟩`
+#: Game/Levels/BB84/L06_NoCloningRay.lean:9
+msgid "Maybe the cloner is right *up to a scalar*, which would be physically the same state?\n"
+"§0 says that §1 and §2 are multiples of each other: all 2×2 cross products of\n"
+"their amplitudes agree.\n"
+"\n"
+"Show that the cloner fails even in this weak sense, for §3 and for §4."
+msgstr "也许这位克隆器已经达到了一个尺度, §0说 §1 和 §2 是彼此的倍数:所有的 2 × 2 交叉产品的 amplitudes一致.\n"
+"\n"
+"证明克隆器即使在这个弱的意义上都失败了, §3 对于 §4."
+
+#. §0: `m, m⊥`
+#. §1: `perp (a, b) = (−b, a)`
+#. §2: `|0⟩`
+#. §3: `m`
+#. §4: `|+⟩`
+#. §5: `m⊥`
+#. §6: `success m`
+#. §7: `m = (5, −2)`
+#. §8: `99/116 ≈ 85.3%`
+#. §9: `Z`
+#. §10: `Frac.Lt p q`
+#. §11: `p < q`
+#: Game/Levels/BB84/L02_Tilted.lean:9
+msgid "Measure instead in a tilted basis §0, where §1: guess §2\n"
+"on outcome §3 and §4 on outcome §5. Its success probability is §6.\n"
+"\n"
+"The basis §7, tilted by about 22°, wins with probability\n"
+"§8, beating the §9 strategy. §10 means §11."
+msgstr "相反,在倾斜的基础上进行测量 §0,其中 §1:对结果的猜测 §2 §3 和 §4 关于结果 §5. 它的成功概率是 §6.\n"
+"\n"
+"根据 §7,倾斜约22°,赢得了概率 §8,击败了 §9战略. §10意味着 §11."
+
+#: Game/Levels/Measurement.lean:16
+msgid "Measurement"
+msgstr "测量"
+
+#: Game/Levels/Measurement/L12_Collapse.lean:5
+msgid "Measurement disturbs"
+msgstr "测量干扰"
+
+#: Game/Levels/Measurement/L13_InfoDestroyed.lean:40
+msgid "Measuring in the wrong basis destroys the information, for good.\n"
+"\n"
+"We have completed the Measurement world. Next: what this means for\n"
+"cryptography."
+msgstr "在错误的基础上测量将永远破坏信息.\n"
+"\n"
+"我们已经完成了测量世界. 接下来:这对加密技术意味着什么."
+
+#. §0: `Z`
+#. §1: `0`
+#. §2: `|0⟩`
+#. §3: `α`
+#. §4: `β`
+#. §5: `collapse0`
+#. §6: `|+⟩`
+#. §7: `Z`
+#. §8: `0`
+#. §9: `|−⟩`
+#. §10: `X`
+#. §11: `+`
+#. §12: `−`
+#. §13: `X`
+#. §14: `refine ⟨rfl, ?_, ?_⟩`
+#. §15: `<;> decide`
+#: Game/Levels/Measurement/L12_Collapse.lean:9
+msgid "Measuring in §0 with outcome §1 *projects* the state onto §2: keep §3, delete\n"
+"§4. That is §5.\n"
+"\n"
+"Bob measures §6 in §7 and gets §8. Show that\n"
+"\n"
+"1. had Alice sent §9, the collapsed state would be exactly the same,\n"
+"2. measuring the collapsed state in the §10 basis is now a coin flip, for §11 and\n"
+"   for §12.\n"
+"\n"
+"The information about which §13 state Alice sent is **gone**.\n"
+"\n"
+"§14 fills the first part right away and leaves two goals, and\n"
+"§15 handles both."
+msgstr "测量在 §0 的结果 §1 *项目*状态到 §2:保持 §3,删除 §4. 这就是 §5.\n"
+"\n"
+"⁇ 布措施 §6 在 §7 然后得到了 §8. 让我们看看.\n"
+"\n"
+"1. 爱丽丝发送了 §9,崩 ⁇ 的状态将完全相同,\n"
+"2. 在 §10 基础上测量崩 ⁇ 状态是现在的硬币转换,对于 §11 和\n"
+"对于 §12.\n"
+"\n"
+"关于爱丽丝发送的 §13 州的信息是****了.\n"
+"\n"
+"§14 填写第一部分立即,留下两个进球, §15 处理了两者."
+
+#. §0: `Z`
+#. §1: `1`
+#. §2: `β`
+#. §3: `collapse1`
+#. §4: `1`
+#. §5: `|+⟩`
+#. §6: `(0, 1)`
+#. §7: `|−⟩`
+#. §8: `(0, −1)`
+#. §9: `−1`
+#. §10: `collapse1 minus = scale (-1) (collapse1 plus)`
+#. §11: `global_phase_invisible (c : GInt) (hc : normSq c = 1) (q : Qubit) :
+#. w0 (scale c q) = w0 q ∧ w1 (scale c q) = w1 q`
+#. §12: `c`
+#. §13: `normSq c = 1`
+#. §14: `q`
+#. §15: `c = -1`
+#. §16: `normSq (-1) = 1`
+#. §17: `rfl`
+#: Game/Levels/Measurement/L13_InfoDestroyed.lean:9
+msgid "Measuring in §0 with outcome §1 keeps only §2: that is §3.\n"
+"\n"
+"On outcome §4, §5 collapses to §6 and §7 to §8. These differ only by\n"
+"the global phase §9:\n"
+"\n"
+"§10.\n"
+"\n"
+"So no later measurement can tell them apart. We can prove it with our theorem from the\n"
+"Superposition world:\n"
+"\n"
+"§11.\n"
+"\n"
+"It takes three arguments: the phase §12, a proof that §13, and the qubit §14.\n"
+"For §15 the proof of §16 is just §17."
+msgstr "在 §0 中的测量结果 §1 仅保留 §2:即 §3.\n"
+"\n"
+"在结果上, §4 §5 崩 ⁇ 成 §6 和 §7 到 §8. 它们只因全球阶段而不同 §9:\n"
+"\n"
+"§10.\n"
+"\n"
+"所以,后来的测量无法区分它们. 我们可以用超置世界的定理来证明:\n"
+"\n"
+"§11.\n"
+"\n"
+"这需要三个参数:阶段 §12,证明 §13,和量子比特 §14. 对于 §15 证明 §16 只是 §17."
+
+#. §0: `Z`
+#. §1: `1`
+#. §2: `α`
+#. §3: `β`
+#: Game/Doc/Definitions.lean:173
+msgid "Measuring in §0 with outcome §1: delete §2, keep §3."
+msgstr "在 §0 中测量结果 §1:删除 §2,保留 §3."
+
+#. §0: `Z`
+#. §1: `0`
+#. §2: `α`
+#. §3: `β`
+#: Game/Doc/Definitions.lean:170
+msgid "Measuring in §0 with outcome §1: keep §2, delete §3."
+msgstr "在 §0 中测量结果 §1:保持 §2,删除 §3."
+
+#: Game/Levels/Entanglement/L02_Bell.lean:5
+msgid "Meet a familiar Bell pair"
+msgstr "遇见一个熟悉的贝尔夫妇"
+
+#: Game/Levels/Entanglement/L02_Bell.lean:11
+#: Game/Levels/Entanglement/L02_Bell.lean:14
+msgid "Meet a familiar Bell pair."
+msgstr "遇见一个熟悉的贝尔夫妇."
+
+#. §0: `(a + b𝑖)(c + d𝑖) = (ac - bd) + (ad + bc)𝑖`
+#. §1: `unfold GInt.mul`
+#. §2: `z * w`
+#: Game/Doc/Definitions.lean:16
+msgid "Multiplication of Gaussian integers, §0.\n"
+"§1 writes out every product §2 in the goal this way."
+msgstr "加斯整数的乘法, §0. §1以这种方式写出目标中的每一个产品 §2."
+
+#. §0: `c`
+#. §1: `scale c (α, β) = (c·α, c·β)`
+#: Game/Doc/Definitions.lean:57
+msgid "Multiply a whole state by a scalar §0 (used for global phases):\n"
+"§1."
+msgstr "将整个状态乘以 skalar §0 (用于全球阶段): §1."
+
+#: Game/Doc/Definitions.lean:258
+msgid "Multiply every amplitude of a two-qubit state by the same scalar."
+msgstr "乘以相同的尺度."
+
+#. §0: `-(a + b𝑖) = -a + (-b)𝑖`
+#. §1: `unfold GInt.neg`
+#. §2: `-z`
+#: Game/Doc/Definitions.lean:28
+msgid "Negation of Gaussian integers, §0.\n"
+"§1 writes out every negation §2 in the goal this way."
+msgstr "消化高斯整数, §0. §1将目标中的每一个否定 §2 以这种方式写出来."
+
+#. §0: `|0⟩`
+#. §1: `|+⟩`
+#. §2: `(5, −2)`
+#: Game/Levels/BB84/L04_Helstrom.lean:34
+msgid "No measurement distinguishes §0 from §1 with certainty, and we now know the exact\n"
+"limit. The tilted basis §2 comes within 0.1% of it.\n"
+"\n"
+"So Eve cannot reliably *read* non-orthogonal states. Can she *copy* them?"
+msgstr "没有任何测量可以确定 §0 和 §1 的区别, 倾斜的基础 §2 在0.1%的范围内.\n"
+"\n"
+"所以夏娃不能可靠地 *阅读*非正方形状态. 她能复制吗?"
+
+#: Game/Levels/Interferometer/L10_NotProduct.lean:5
+msgid "No photon state, no chip state"
+msgstr "没有光子状态,没有芯片状态"
+
+#: Game.lean:29
+msgid "No prior quantum computing or Lean experience required. Familiarity with basic algebra is helpful."
+msgstr "没有需要先前的量子计算或精简经验. 熟悉基本代数是有帮助的."
+
+#: Game/Levels/BB84/L05_NoCloning.lean:5
+msgid "No-cloning"
+msgstr "没有克隆"
+
+#: Game/Levels/Superposition/L09_NotACoin.lean:5
+msgid "Not a coin"
+msgstr "没有硬币."
+
+#: Game/Levels/BB84/L06_NoCloningRay.lean:5
+msgid "Not even up to a scalar"
+msgstr "连一个尺度都没有."
+
+#. §0: `q`
+#. §1: `decide`
+#. §2: `rfl`
+#. §3: `X q = q`
+#. §4: `q`
+#. §5: `q`
+#. §6: `|+⟩`
+#. §7: `h : X q = q`
+#. §8: `Qubit.ext_iff : p = q ↔ p.α = q.α ∧ p.β = q.β`
+#. §9: `rw [Qubit.ext_iff] at h`
+#: Game/Levels/Superposition/L11_XEigenBalanced.lean:9
+msgid "Now a statement about an *arbitrary* qubit §0, so §1 and §2 are of no use:\n"
+"there is nothing to compute.\n"
+"\n"
+"**Claim.** If §3, then the two amplitudes of §4 are equal, so §5 is a multiple\n"
+"of §6.\n"
+"\n"
+"The hypothesis §7 is in the context. The theorem\n"
+"§8 says that two qubits are equal\n"
+"exactly when their amplitudes are. Rewrite *in the hypothesis* with\n"
+"§9."
+msgstr "现在关于一个*任意*量子位的陈述 §0,所以 §1 和 §2 没有用处:没有什么可计算.\n"
+"\n"
+"**要求.** 如果 §3,则 §4 的两个宽度是等,因此 §5 是 §6 的倍数.\n"
+"\n"
+"假设 §7 在本文中. 定理 §8 两位量子比特在它们的放大度时是相同的. 在假设中重写 §9."
+
+#. §0: `withDetector = H₁ afterRecord`
+#. §1: `D0`
+#. §2: `D1`
+#. §3: `withDetector`
+#. §4: `afterRecord_state`
+#: Game/Levels/Interferometer/L07_FiftyFifty.lean:9
+msgid "Now finish the interferometer: §0.\n"
+"\n"
+"With the record in place, the dark port lights up: §1 and §2 click equally often.\n"
+"\n"
+"Unfold §3 and rewrite with §4 to make the state explicit."
+msgstr "现在完成干扰计: §0.\n"
+"\n"
+"随着记录的设置,黑暗端口点亮: §1 和 §2 点击相同的频率.\n"
+"\n"
+"展开 §3 和重写 §4 为了使国家明确."
+
+#: Game/Levels/Entanglement/L01_BasisPair.lean:10
+msgid "Now let the first qubit belong to Alice and the second to Bob. The four amplitudes are ordered 00, 01, 10, 11. pairKet a b is the tensor product of the states encoding the two classical bits. Reuse the two-qubit model from the interferometer: no new number system is needed."
+msgstr "现在让第一个量子位属于爱丽丝,第二个属于 ⁇ 勃. 这四个振幅是序列 00, 01, 10, 11. 偶Ket a b 是编码两个经典位的状态的 ⁇ 子产量. 从干扰仪中重新使用两量子位模型:不需要新的数字系统."
+
+#. §0: `rw [H_ket0]`
+#: Game/Levels/Superposition/L06_Ket0InX.lean:28
+msgid "Now rewrite with §0."
+msgstr "现在再用 §0."
+
+#. §0: `«{h}»`
+#: Game/Levels/Measurement/L07_ProbSymm.lean:28
+msgid "Now the goal is exactly §0."
+msgstr "现在的目标是 §0."
+
+#. §0: `rfl`
+#: Game/Levels/Amplitudes/L03_NormSqI.lean:26
+msgid "Now the goal is plain integer arithmetic. Finish with §0."
+msgstr "现在目标是纯整数算法. 完成 §0."
+
+#. §0: `0 + 1 = 1`
+#. §1: `0 - 1 = -1`
+#. §2: `rfl`
+#: Game/Levels/Superposition/L02_HKet1.lean:25
+msgid "Now the goal is spelled out: §0 and §1 in each component.\n"
+"Finish with §2."
+msgstr "现在目标已经明确了: §0 和 §1 在每个组件中. 完成 §2."
+
+#. §0: `h`
+#. §1: `h.2 : (X q).β = q.β`
+#. §2: `q.α = q.β`
+#. §3: `(X q).β`
+#. §4: `q.α`
+#. §5: `exact h.2`
+#: Game/Levels/Superposition/L11_XEigenBalanced.lean:33
+msgid "Now §0 is an *and*. Its second half §1 says §2,\n"
+"since §3 is by definition §4. Try §5."
+msgstr "现在 §0 是一个\"和\". 它的下半场 §1 说 §2由于 §3 根据定义 §4. 试着 §5."
+
+#. §0: `«{hq}»`
+#. §1: `rcases «{hq}» with h | h`
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:40
+msgid "Now §0 is an *or*. Split it with §1."
+msgstr "现在 §0 是一个*或*. 把它分成 §1."
+
+#. §0: `simp [Int.neg_mul_neg]`
+#: Game/Levels/Amplitudes/L07_NormSqNeg.lean:24
+#: Game/Levels/Superposition/L07_Exact.lean:24
+#: Game/Levels/Superposition/L16_HH.lean:30
+#: Game/Levels/Interferometer/L01_MziEq.lean:31
+msgid "Now §0."
+msgstr "现在 §0."
+
+#: Game/Levels/Measurement/L03_Orthogonal.lean:5
+msgid "Orthogonal means distinguishable"
+msgstr "交叉式的意思可分辨"
+
+#: Game/Levels/Measurement/L09_BasisCertainty.lean:9
+msgid "Package the four familiar states uniformly. A Bool is a classical bit: false means 0, true means 1, and !bit flips it. basisState chooses a computational or Hadamard state. Prove once, for both bases and both bits, that the matching outcome is certain and the opposite outcome impossible."
+msgstr "包装四个熟悉的状态均 ⁇ . 一个Bool是一个经典的位:错误意味着0,真实意味着1,和!bit翻转它. basisState选择计算或 Hadamard状态. 证明对两个底线和两个比特来说,相匹配的结果是肯定的,而相反的结果是不可能的."
+
+#: Game/Levels/Interferometer/L15_SloppyRecord.lean:5
+msgid "Partial information"
+msgstr "部分信息"
+
+#. §0: `|+⟩`
+#. §1: `0`
+#. §2: `1`
+#. §3: `X (α, β) = (β, α)`
+#. §4: `|+⟩`
+#. §5: `X`
+#. §6: `+1`
+#. §7: `|−⟩`
+#. §8: `−1`
+#. §9: `−1`
+#. §10: `scale c q`
+#. §11: `q`
+#. §12: `c`
+#. §13: `constructor`
+#. §14: `exact ⟨p, q⟩`
+#. §15: `P ∧ Q`
+#. §16: `p : P`
+#. §17: `q : Q`
+#. §18: `⟨`
+#. §19: `⟩`
+#. §20: `\\<`
+#. §21: `\\>`
+#: Game/Levels/Superposition/L10_XEigen.lean:9
+msgid "People say §0 is *both §1 and §2 at once*. That is basis talk. From the point of\n"
+"view of the bit-flip gate §3, the state §4 is perfectly definite:\n"
+"§5 leaves it unchanged (eigenvalue §6). And §7 is flipped to §8 times itself\n"
+"(eigenvalue §9).\n"
+"\n"
+"§10 multiplies both amplitudes of §11 by §12.\n"
+"\n"
+"Instead of §13, we can build an *and* directly: §14 proves\n"
+"§15 from proofs §16 and §17. Type §18 and §19 as §20 and §21."
+msgstr "人们说 §0 是*两者 §1 和 §2 一个即刻*. 这是基本的谈话. 从比特翻转门 §3 的角度来看,状态 §4 完全明确: §5 保持不变 (eigenvalue §6). 并且 §7 被转换为 §8乘以自己 (eigenvalue §9).\n"
+"\n"
+"§10 乘以两个宽度的 §11 通过 §12.\n"
+"\n"
+"而不是 §13,我们可以直接构建一个\"和\" §14 证明 §15 来自证据 §16 和 §17. 类型 §18 和 §19 作为 §20 和 §21."
+
+#: Game/Levels/Amplitudes/L05_Phases.lean:5
+msgid "Phases"
+msgstr "阶段"
+
+#: Game/Levels/Amplitudes/L05_Phases.lean:31
+msgid "Phases will matter a lot: a phase on *one* amplitude of a qubit is physical, a phase on\n"
+"*all* amplitudes is not. We will prove both in the next world."
+msgstr "阶段会很重要:一个量子位的 *一*振幅上的阶段是物理的, 在下一个世界,我们将证明这两件事."
+
+#: Game/Levels/Interferometer/L05_TwoQubits.lean:5
+msgid "Photon and chip"
+msgstr "光子和芯片"
+
+#. §0: `|0⟩`
+#. §1: `|0⟩`
+#: Game/Doc/Definitions.lean:130
+msgid "Photon in §0, chip in §1."
+msgstr "摄像头 §0, 芯片进入 §1."
+
+#: Game/Levels/Measurement/L06_BornSymm.lean:5
+msgid "Probabilities are symmetric"
+msgstr "概率是对称的"
+
+#. §0: `0/1`
+#. §1: `1/1`
+#: Game/Levels/Measurement/L03_Orthogonal.lean:23
+msgid "Probability §0 and §1."
+msgstr "概率 §0 和 §1."
+
+#: Game/Levels/Interferometer/L09_TensorDetZero.lean:5
+msgid "Products pass the test"
+msgstr "产品经过了测试"
+
+#. §0: `|1⟩`
+#. §1: `|−⟩`
+#. §2: `rfl`
+#. §3: `unfold H ket1 minus`
+#: Game/Levels/Superposition/L02_HKet1.lean:9
+msgid "Prove that the Hadamard turns §0 into §1. §2 would do it at once, but unfold\n"
+"the definitions first to watch the computation: §3."
+msgstr "证明哈达马德转身 §0 在 §1. §2 我会立即做,但先把定义解开来看计算: §3."
+
+#. §0: `afterRecord`
+#. §1: `p`
+#. §2: `c`
+#. §3: `tensor p c = afterRecord`
+#. §4: `intro p c h`
+#. §5: `p`
+#. §6: `c`
+#. §7: `h : tensor p c = afterRecord`
+#. §8: `False`
+#. §9: `have hd := tensor_detZero p c`
+#. §10: `hd : detZero (tensor p c)`
+#. §11: `rw [h] at hd`
+#. §12: `hd : detZero afterRecord`
+#. §13: `afterRecord_entangled : ¬ detZero afterRecord`
+#. §14: `detZero afterRecord`
+#. §15: `False`
+#. §16: `exact afterRecord_entangled hd`
+#: Game/Levels/Interferometer/L10_NotProduct.lean:9
+msgid "Put the last two levels together: §0 is **not** a product state. There is\n"
+"no photon state §1 and chip state §2 with §3. After the\n"
+"record, the photon cannot be described by a standalone pure-state vector. Its reduced state is mixed.\n"
+"\n"
+"Plan:\n"
+"\n"
+"1. §4 introduces §5, §6 and §7, and the goal\n"
+"   §8.\n"
+"2. §9 adds §10 to the context.\n"
+"3. §11 turns it into §12.\n"
+"4. §13 is a function that takes a proof of\n"
+"   §14 and produces §15. So §16."
+msgstr "将最后两个水平结合在一起: §0 是**不是**产品状态. 没有光子状态 §1 和芯片状态 §2 与 §3. 记录后,光子不能用单独的纯状态向量来描述. 它的降低状态是混合的.\n"
+"\n"
+"计划:\n"
+"\n"
+"1. §4引入 §5, §6和 §7,以及目标\n"
+"§8.\n"
+"2. §9将 §10 添加到文本中.\n"
+"3. §11将其转化为 §12.\n"
+"4. §13 是一个需要证明的函数\n"
+"§14并产生 §15. 所以 §16."
+
+#: Game.lean:27
+msgid "Quantum Computing Game"
+msgstr "量子计算游戏"
+
+#: Game/Levels/BB84.lean:16
+msgid "Quantum key distribution. Alice sends qubits, Bob measures them, and an eavesdropper\n"
+"Eve tries to learn the key.\n"
+"\n"
+"First we prove that Eve can neither read non-orthogonal states reliably (the Helstrom\n"
+"bound) nor copy them (no-cloning). Then we compute the fingerprint her attack leaves in\n"
+"the key, and how many checked bits it takes to catch her."
+msgstr "量子钥匙分布. 爱丽丝发送量子位, ⁇ 勃测量它们,\n"
+"\n"
+"首先,我们证明夏娃既不能可靠地阅读非正方形状态 (Helstrom bound) 也不能复制它们 (无克隆). 然后我们计算了她的攻击留下的指纹在钥匙中,以及需要多少检查的比特来抓住她."
+
+#: Game/Levels/Entanglement/L03_Correlations.lean:5
+msgid "Random, but together"
+msgstr "随机,但在一起"
+
+#: Game/Levels/Entanglement/L03_Correlations.lean:11
+#: Game/Levels/Entanglement/L03_Correlations.lean:14
+msgid "Random, but together."
+msgstr "随机,但在一起."
+
+#. §0: `⟨u|v⟩`
+#: Game/Doc/Definitions.lean:148
+msgid "Real part of the inner product §0."
+msgstr "内部产品的真实部分 §0."
+
+#: Game/Levels/Interferometer/L06_Record.lean:5
+msgid "Recording the path"
+msgstr "记录路径"
+
+#: Game/Levels/Superposition/L12_RelativePhase.lean:5
+msgid "Relative phase is physical"
+msgstr "相对阶段是物理的"
+
+#. §0: `⟨φ|`
+#. §1: `|φ⟩`
+#: Game/Levels/Amplitudes/L09_MulConj.lean:29
+msgid "Remember this one. When we measure qubits, the *bra* §0 will be the conjugate of the\n"
+"*ket* §1 for exactly this reason."
+msgstr "记住这个. 当我们测量量子比特时, *bra* §0将是 *ket* §1的结合,正是出于这个原因."
+
+#: Game/Levels/Entanglement/L04_Entangled.lean:5
+msgid "Reuse the entanglement test"
+msgstr "重复使用纠 ⁇ 测试"
+
+#: Game/Levels/Entanglement/L04_Entangled.lean:11
+#: Game/Levels/Entanglement/L04_Entangled.lean:14
+msgid "Reuse the entanglement test."
+msgstr "复用 ⁇ 结测试."
+
+#: Game/Levels/Superposition/L07_Exact.lean:5
+msgid "Reusing a theorem"
+msgstr "重新使用定理"
+
+#: Game/Levels/Entanglement/L05_AliceFlip.lean:16
+msgid "Rewrite bell with bell_amplitudes, then compute Alice’s X gate."
+msgstr "然后计算Alice X门."
+
+#. §0: `rw [Qubit.ext_iff] at h`
+#: Game/Levels/Superposition/L11_XEigenBalanced.lean:31
+msgid "Rewrite the hypothesis: §0."
+msgstr "改写假设: §0."
+
+#. §0: `normSq_mul`
+#. §1: `hc`
+#. §2: `rw [normSq_mul, normSq_mul, hc]`
+#: Game/Levels/Superposition/L15_GlobalPhase.lean:26
+msgid "Rewrite with §0 (twice, once for each component), then with §1:\n"
+"§2."
+msgstr "用 §0 (两次,每组件一次) 重写,然后用 §1: §2."
+
+#. §0: `rw [H_ket0, H_ket1]`
+#: Game/Levels/Superposition/L13_ZPlus.lean:25
+msgid "Rewrite with §0."
+msgstr "改写 §0."
+
+#. §0: `tensor plus plus`
+#. §1: `cloneLinear plus`
+#. §2: `afterRecord`
+#. §3: `rw [← «{h}», «{hc}»] at «{hp}»`
+#: Game/Levels/BB84/L05_NoCloning.lean:35
+msgid "Rewrite §0 back into §1, and that into\n"
+"§2: §3."
+msgstr "转换 §0为 §1,再转换为 §2: §3."
+
+#: Game/Levels/Superposition/L06_Ket0InX.lean:5
+msgid "Rewriting"
+msgstr "重写"
+
+#: Game/Levels/Interferometer/L05_TwoQubits.lean:32
+msgid "Same dark port as before, now in the two-qubit language."
+msgstr "像以前一样,现在用双量子位语言."
+
+#. §0: `rw [«{h}»]`
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:46
+msgid "Same idea: §0, then the goal is concrete."
+msgstr "同样的想法: §0那么目标是具体的."
+
+#. §0: `|conj z|² = |z|²`
+#. §1: `grind`
+#. §2: `unfold normSq`
+#. §3: `simp`
+#. §4: `grind`
+#. §5: `unfold`
+#. §6: `simp`
+#. §7: `grind`
+#: Game/Levels/Amplitudes/L08_NormSqConj.lean:9
+msgid "Same idea: §0.\n"
+"\n"
+"We now introduce §1, an automatic prover that knows the algebra of commutative\n"
+"rings. After §2 and §3, the goal is an equation between integer\n"
+"polynomials, and §4 proves those.\n"
+"\n"
+"Our procedure for these algebraic proofs: **§5, then §6, then §7**."
+msgstr "同样的想法: §0.\n"
+"\n"
+"现在我们介绍 §1一个自动检测器,知道交换式环的代数. 在 §2 和 §3 之后,目标是整数多项之间的方程, §4 证明这些.\n"
+"\n"
+"我们对这些代数证明的程序: **§5然后, §6然后, §7**."
+
+#. §0: `Z`
+#. §1: `X`
+#: Game/Levels/Superposition/L12_RelativePhase.lean:30
+msgid "Same §0 statistics, different states, different §1 statistics."
+msgstr "同样的 §0 统计数据,不同的状态,不同的 §1 统计."
+
+#. §0: `have h := eve_basis_errors basis bit`
+#: Game/Levels/BB84/L09_TwentyFive.lean:19
+msgid "Save both conditional error results: §0."
+msgstr "保存两个条件错误结果: §0."
+
+#. §0: ```
+#. have hz0 := bases_unbiased false (!bit)
+#. have hz1 := bases_unbiased true (!bit)
+#. have hz0' := bases_unbiased false bit
+#. have hz1' := bases_unbiased true bit
+#. ```
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:25
+msgid "Save the four facts with:\n"
+"§0"
+msgstr "保存四个事实: §0"
+
+#. §0: `have hx0 := reverse_unbiased bit false`
+#. §1: `have hx1 := reverse_unbiased bit true`
+#. §2: `have hx0' := reverse_unbiased (!bit) false`
+#. §3: `have hx1' := reverse_unbiased (!bit) true`
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:37
+msgid "Save these as §0, §1, §2, and §3."
+msgstr "保存这些作为 §0, §1, §2 和 §3."
+
+#. §0: `have hz := (eve_basis_errors .x false).2`
+#. §1: `have hx := (eve_basis_errors .z false).2`
+#. §2: `.2`
+#: Game/Levels/BB84/L10_AnyMix.lean:36
+msgid "Save §0 and §1. The §2 selects the wrong-basis error from each conjunction."
+msgstr "保存 §0 和 §1. 在每个连接中,§2选择错误的基础错误."
+
+#: Game/Doc/Definitions.lean:243
+msgid "Select the state encoding a bit in the given basis."
+msgstr "在给定的基础中选择代码的状态."
+
+#. §0: `|0⟩`
+#. §1: `D1`
+#. §2: `1`
+#. §3: `D0`
+#. §4: `rw [mzi_eq]`
+#: Game/Levels/Interferometer/L02_DarkPort.lean:9
+msgid "Send the photon in along the upper path, §0. Detector §1 (outcome §2)\n"
+"**never** clicks, while §3 does.\n"
+"\n"
+"Use §4 to get rid of the interferometer first."
+msgstr "传送光子沿上路, §0. 探测器 §1 (结果 §2) **从来没有**点击, §3 是的.\n"
+"\n"
+"使用 §4 首先要摆脱干扰仪."
+
+#: Game/Levels/Amplitudes/L07_NormSqNeg.lean:5
+msgid "Signs don't weigh"
+msgstr "标志不重"
+
+#: Game/Levels/BB84/L03_SqNonneg.lean:34
+msgid "Small, but it is exactly the missing piece for the next level."
+msgstr "很小,但它是下一个级别的缺点."
+
+#. §0: `|0⟩`
+#. §1: `X`
+#. §2: `|+⟩`
+#. §3: `Z`
+#: Game/Levels/Superposition/L06_Ket0InX.lean:33
+msgid "So measuring §0 in the §1 basis is a coin flip, exactly like measuring §2\n"
+"in the §3 basis."
+msgstr "所以测量 §0 在 §1 基本是抛 ⁇ 硬币,就像测量 §2 在 §3 的基础."
+
+#: Game/Levels/Entanglement/L08_DenseCoding.lean:17
+msgid "Split both message bits into cases. Reuse decode_bell for 00, alice_flip for the flipped states, and alice_phase for the phase-only state."
+msgstr "分开两个信息比特成案例. 再用decode_bell为00,alice_flip用于翻转状态,alice _phase用于单个阶段状态."
+
+#: Game/Levels/Measurement/L01_Bracket.lean:33
+msgid "Split the amplitude claim and the probability claim with constructor. The first is a computation; the second uses Prob."
+msgstr "与构造器分开宽度要求和概率要求. 第一个是计算,第二个使用Prob."
+
+#. §0: `constructor`
+#. §1: `grind`
+#. §2: `constructor <;> grind`
+#: Game/Levels/Interferometer/L16_Visibility.lean:37
+msgid "Split with §0, then §1 each half (or §2)."
+msgstr "分开与 §0然后, §1 每一半 (或 §2)."
+
+#. §0: `basis`
+#. §1: `simp [Frac.Eqv, eveError, half, basisVectors, otherBasis] at *`
+#. §2: `grind`
+#. §3: `<;>`
+#: Game/Levels/BB84/L09_TwentyFive.lean:21
+msgid "Split §0 into its two cases. Then §1 expands the average and aligns h with the goal. Apply this simplification and then §2 to both goals using §3."
+msgstr "分裂 §0 在他的两个案例中. 然后 §1 扩大平均值并将 h 与目标一致. 应用这一简化,然后 §2 为了实现这两个目标, §3."
+
+#: Game/Levels/BB84/L03_SqNonneg.lean:5
+msgid "Squares are nonnegative"
+msgstr "平方是非负的"
+
+#: Game/Doc/Definitions.lean:276
+msgid "Start from a shared Bell pair. Apply X on Alice for the flip bit, then Z for the phase bit."
+msgstr "从一个共同的贝尔对开始. 在Alice上应用X为翻转比特,然后Z为阶段比特."
+
+#. §0: `have hcorrect := no_eve_no_errors basis bit`
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:22
+msgid "Start with matching-basis certainty: §0."
+msgstr "首先要确定相匹配的基础: §0."
+
+#. §0: `unfold normSq`
+#: Game/Levels/Amplitudes/L07_NormSqNeg.lean:22
+#: Game/Levels/Superposition/L05_Interference.lean:36
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:36
+#: Game/Levels/Measurement/L08_TotalProbability.lean:19
+msgid "Start with §0."
+msgstr "从 §0 开始。"
+
+#. §0: `(a + b𝑖) - (c + d𝑖) = (a - c) + (b - d)𝑖`
+#. §1: `unfold GInt.sub`
+#. §2: `z - w`
+#: Game/Doc/Definitions.lean:24
+msgid "Subtraction of Gaussian integers, §0.\n"
+"§1 writes out every difference §2 in the goal this way."
+msgstr "减小高斯整数, §0. §1以这种方式写出目标中的每一个区别 §2."
+
+#. §0: `{m, m⊥}`
+#. §1: `|0⟩`
+#. §2: `m`
+#. §3: `|+⟩`
+#. §4: `m⊥`
+#. §5: `|0⟩`
+#. §6: `|+⟩`
+#: Game/Doc/Definitions.lean:197
+msgid "Success probability of the strategy \"measure in the basis §0, guess §1 on\n"
+"outcome §2, guess §3 on outcome §4\", when Alice sends §5 or §6 half the time."
+msgstr "战略测量的成功概率 §0猜一下 §1 结果 §2猜一下 §3 结果 §4\"当爱丽丝发送 §5 或 §6 一半的时间."
+
+#: Game/Levels/Superposition.lean:19
+msgid "Superposition"
+msgstr "叠加"
+
+#: Game/Levels/Measurement/L04_SwapExample.lean:5
+#: Game/Levels/Measurement/L05_BracketSwap.lean:5
+msgid "Swapping bra and ket"
+msgstr "换胸罩和 ⁇"
+
+#. §0: `⟨φ|ψ⟩ = conj ⟨ψ|φ⟩`
+#. §1: `ext`
+#: Game/Levels/Measurement/L05_BracketSwap.lean:9
+msgid "Swapping bra and ket conjugates the bracket: §0.\n"
+"\n"
+"Both sides are Gaussian integers, so prove that the components agree with §1."
+msgstr "交换胸罩和 ket 将支架结合在一起: §0.\n"
+"\n"
+"两侧都是高斯整数,所以证明这些组件与 §1 一致."
+
+#: Game/Levels/Measurement/L07_ProbSymm.lean:5
+msgid "Symmetric probabilities"
+msgstr "同性概率"
+
+#: Game/Levels/BB84/L07_NoEve.lean:17
+msgid "Take the second half of matching_basis basis bit."
+msgstr "取出匹配_基础基位的第二半部分."
+
+#. §0: `u = (3, 4)`
+#. §1: `v = (5, 0)`
+#. §2: `25`
+#. §3: `15`
+#. §4: `15/25 = 0.6`
+#. §5: `D1`
+#. §6: `20`
+#. §7: `100`
+#. §8: `0.2 = (1 − 0.6)/2`
+#: Game/Levels/Interferometer/L15_SloppyRecord.lean:9
+msgid "Take §0 and §1. Both have squared length §2, and their overlap\n"
+"is §3, i.e. §4 after normalising. Then §5 gets weight §6 out of\n"
+"§7, a probability of §8.\n"
+"\n"
+"Partial which-path information gives partial interference."
+msgstr "接下来 §0 和 §1. 两者均有二方长度 §2,它们的重叠是 §3,即 §4 在正常化后. 然后 §5 在 §7 中得到重量 §6 ,一个概率为 §8.\n"
+"\n"
+"部分哪条路线信息会造成部分干扰."
+
+#: Game/Levels/BB84/L01_ZStrategy.lean:5
+msgid "Telling |0⟩ from |+⟩"
+msgstr "报道 |0⟩ 来自 |+⟩"
+
+#. §0: `φ.α·ψ.α + φ.β·ψ.β`
+#: Game/Doc/Definitions.lean:160
+msgid "The \"bracket\" without conjugation, §0. A tempting mistake."
+msgstr "没有结合的\"括号\", §0. 这是一个诱人的错误."
+
+#. §0: `a00·a11 = a01·a10`
+#: Game/Doc/Definitions.lean:142
+msgid "The \"determinant test\" §0. Every product state passes it."
+msgstr "\"决定性测试\" §0. 每个产品状态都通过了它."
+
+#. §0: `z`
+#. §1: `|z|² = re² + im²`
+#. §2: `normSq z`
+#. §3: `unfold`
+#. §4: `unfold normSq I`
+#. §5: `|i|² = 1`
+#: Game/Levels/Amplitudes/L03_NormSqI.lean:9
+msgid "The *weight* of an amplitude §0 is its squared absolute value\n"
+"§1, called §2 in Lean. We will use weights to calculate measurement probabilities.\n"
+"\n"
+"§3 can unfold several names at once: §4 replaces both by their\n"
+"definitions.\n"
+"\n"
+"Show that §5, unfolding first."
+msgstr "宽度的*重量* §0 是它的正方位绝对值 §1号称 §2 在利恩. 我们将使用权重来计算测量概率.\n"
+"\n"
+"§3可以同时推出多个名称: §4 取代了它们的定义.\n"
+"\n"
+"给我看. §5,首先展开."
+
+#: Game/Levels/BB84/L09_TwentyFive.lean:26
+msgid "The 25% fingerprint follows from our earlier measurement and disturbance theorems. This is the ideal intercept-resend error rate, not a proof of full cryptographic security."
+msgstr "我们的25%指纹来自我们以前的测量和扰乱定理. 这是一个理想的拦截转发错误率,而不是一个充分的加密安全性证明."
+
+#: Game/Doc/Definitions.lean:255
+msgid "The Bell pair |00⟩ + |11⟩, stored without normalisation. This is afterRecord."
+msgstr "贝尔对 |00⟩ + |11⟩,没有正常化存储. 这就是 afterRecord."
+
+#. §0: `P(φ | ψ)`
+#: Game/Doc/Definitions.lean:188
+msgid "The Born probability §0 as a fraction."
+msgstr "出生的概率 §0 作为一个小部分."
+
+#: Game/Levels/BB84/L04_Helstrom.lean:5
+msgid "The Helstrom bound"
+msgstr "赫尔斯特罗姆的约束"
+
+#: Game/Levels/Interferometer/L01_MziEq.lean:5
+msgid "The Mach–Zehnder interferometer"
+msgstr "马赫 ⁇ 德干扰仪"
+
+#. §0: `H`
+#. §1: `mzi q = H (H q)`
+#: Game/Doc/Definitions.lean:101
+msgid "The Mach–Zehnder interferometer: beam splitter, free flight, beam splitter.\n"
+"Both beam splitters act as §0, so §1."
+msgstr "马赫 ⁇ 德干扰仪:光束分离器,自由飞行器,光束分拆器. 两种光束分离器作为 §0,因此 §1."
+
+#. §0: `X`
+#. §1: `X (α, β) = (β, α)`
+#: Game/Doc/Definitions.lean:70
+msgid "The Pauli §0 gate (bit flip): §1."
+msgstr "波利 §0 门 (位翻): §1."
+
+#. §0: `Z`
+#. §1: `Z (α, β) = (α, -β)`
+#: Game/Doc/Definitions.lean:73
+msgid "The Pauli §0 gate (phase flip): §1."
+msgstr "波利 §0 门 (阶段翻转): §1."
+
+#: Game.lean:8
+msgid "The Quantum Computing Game"
+msgstr "量子计算游戏"
+
+#: Game.lean:18
+msgid "The Quantum Computing Game.\n"
+"\n"
+"Built on the [lean4game](https://github.com/leanprover-community/lean4game)\n"
+"engine (the same engine behind the Natural Number Game).\n"
+"\n"
+"The game uses plain Lean 4 (no Mathlib). Amplitudes are Gaussian integers and\n"
+"states are unnormalised, so every concrete fact can be computed exactly."
+msgstr "量子计算游戏.\n"
+"\n"
+"根据 [lean4game](https://github.com/leanprover-community/lean4game) 发动机 (自然数量游戏背后的相同发动机).\n"
+"\n"
+"游戏使用简单的Lean 4 (没有Mathlib). 宽度是高斯整数,状态是不正常化的,所以每一个具体的事实都能准确计算."
+
+#: Game/Doc/Definitions.lean:270
+msgid "The X gate on Alice: exchange the first-bit-0 and first-bit-1 amplitudes."
+msgstr "在爱丽丝的X门:交换第一位-0和第一位-1的放大度."
+
+#: Game/Levels/Measurement/L10_Unbiased.lean:20
+msgid "The Z and X bases are mutually unbiased. Next, reverse preparation and measurement without recomputing amplitudes."
+msgstr "根基是相互公正的. 接下来,不要重新计算幅度,扭转准备和测量."
+
+#: Game/Doc/Definitions.lean:273
+msgid "The Z gate on Alice: negate the amplitudes whose first bit is 1."
+msgstr "在Alice上的Z门:否定其第一个位为1."
+
+#. §0: `cases basis <;> cases bit <;> decide`
+#: Game/Levels/Measurement/L09_BasisCertainty.lean:18
+msgid "The basis and the bit each have two cases. Try §0."
+msgstr "基础和部分都有两个案例. 试着 §0."
+
+#. §0: `|0⟩ = (1, 0)`
+#: Game/Doc/Definitions.lean:42
+#: Game/Doc/Definitions.lean:45
+msgid "The basis state §0."
+msgstr "基本状态 §0."
+
+#: Game/Levels/Superposition/L14_ZInvisible.lean:29
+msgid "The basis we choose determines whether a phase is visible."
+msgstr "我们所选择的基础决定一个阶段是否可见."
+
+#. §0: `⟨φ|ψ⟩ = conj(φ.α)·ψ.α + conj(φ.β)·ψ.β`
+#: Game/Doc/Definitions.lean:157
+msgid "The bracket §0 (the bra is conjugated)."
+msgstr "支架 §0 (胸罩是结合的)."
+
+#: Game/Doc/Definitions.lean:282
+msgid "The classical bit 0, represented by false."
+msgstr "典型的位是0,由 false表示."
+
+#: Game/Doc/Definitions.lean:285
+msgid "The classical bit 1, represented by true."
+msgstr "典型的位1,代表为 true."
+
+#: Game/Levels/BB84/L05_NoCloning.lean:40
+msgid "The cloner entangles instead of copying. But is the output perhaps the right state\n"
+"*up to a scalar*?"
+msgstr "克隆器在复制而不是复制. 但产出可能是正确的状态?"
+
+#. §0: `simp`
+#: Game/Levels/Measurement/L08_TotalProbability.lean:21
+msgid "The components are now explicit. Use §0 to remove zero terms and simplify the amplitude operations."
+msgstr "它们的组成部分现在已经明确了. 使用 §0 删除零术语并简化宽度操作."
+
+#: Game/Doc/Definitions.lean:240
+msgid "The computational z basis or the Hadamard x basis."
+msgstr "计算z基础或哈达马德x基础."
+
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:56
+msgid "The conditional error model has now been derived from measurement probabilities, for either Alice basis and either bit."
+msgstr "条件错误模型现在从测量概率中得出,无论是Alice基础还是位."
+
+#: Game/Levels/Interferometer/L02_DarkPort.lean:5
+msgid "The dark port"
+msgstr "黑暗的港口"
+
+#. §0: `rfl`
+#: Game/Levels/Entanglement/L01_BasisPair.lean:18
+msgid "The definitions compute directly: §0."
+msgstr "定义直接计算: §0."
+
+#. §0: `m = (a, b)`
+#. §1: `(-b, a)`
+#: Game/Doc/Definitions.lean:194
+msgid "The direction perpendicular to a real state §0: §1."
+msgstr "垂直向真实状态的方向 §0: §1."
+
+#. §0: `1/2`
+#: Game/Doc/Definitions.lean:191
+msgid "The fraction §0."
+msgstr "部分 §0."
+
+#. §0: `plus`
+#. §1: `unfold plus`
+#: Game/Levels/Superposition/L03_FiftyFifty.lean:34
+msgid "The goal compares the weights of the two amplitudes of §0. Now §1."
+msgstr "目标比较了两幅宽度的重量 §0. 现在 §1."
+
+#. §0: `≠`
+#: Game/Levels/Superposition/L06_Ket0InX.lean:30
+msgid "The goal is a concrete §0 again."
+msgstr "目标是一个具体的 §0 再次."
+
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:5
+msgid "The hidden coin"
+msgstr "隐藏的硬币"
+
+#. §0: `|0⟩`
+#. §1: `|1⟩`
+#: Game/Doc/Definitions.lean:92
+msgid "The hidden coin: secretly §0 or secretly §1, each half the time."
+msgstr "隐藏的硬币:秘密 §0 或是秘密 §1每次都有一半."
+
+#. §0: `I = 0 + 1𝑖`
+#. §1: `I * I = -1`
+#: Game/Doc/Definitions.lean:13
+msgid "The imaginary unit §0, with §1."
+msgstr "想象中的单元 §0,与 §1."
+
+#: Game/Levels/Measurement/L13_InfoDestroyed.lean:5
+msgid "The information is gone"
+msgstr "信息已经消失了."
+
+#: Game/Levels/Entanglement/L04_Entangled.lean:16
+msgid "The interferometer already proved record_not_product. bell names the very same state."
+msgstr "⁇ 号已经证明了记录_不是_产品."
+
+#: Game/Doc/Definitions.lean:133
+msgid "The interferometer with no which-path detector."
+msgstr "没有哪个路径探测器的干扰仪."
+
+#: Game/Doc/Definitions.lean:139
+msgid "The interferometer with the which-path detector in the middle."
+msgstr "在中间有哪个路径探测器的干扰仪."
+
+#: Game/Levels/Interferometer/L13_OceanBoth.lean:5
+msgid "The ocean doesn't help"
+msgstr "海洋没有帮助."
+
+#: Game/Levels/Entanglement/L05_AliceFlip.lean:20
+msgid "The outcomes are now opposite rather than equal."
+msgstr "结果现在是相反的,而不是相同的."
+
+#. §0: `q ⊗ q`
+#: Game/Doc/Definitions.lean:210
+msgid "The output a perfect copy would need: §0."
+msgstr "一个完美的副本需要的输出: §0."
+
+#: Game/Doc/Definitions.lean:249
+msgid "The pair of vectors belonging to a basis."
+msgstr "两个向量属于一个基础."
+
+#: Game/Levels/Entanglement/L01_BasisPair.lean:21
+msgid "The pair |01⟩ has just one nonzero amplitude, at Alice=0 and Bob=1."
+msgstr "在 Alice=0 和 Bob=1 中,对 |01⟩ 只有一个非零幅度."
+
+#: Game/Levels/Superposition/L13_ZPlus.lean:5
+msgid "The phase flip"
+msgstr "阶段翻转"
+
+#. §0: `Z (α, β) = (α, −β)`
+#. §1: `Z`
+#. §2: `H ket0`
+#. §3: `H ket1`
+#. §4: `rw [H_ket0, H_ket1]`
+#: Game/Levels/Superposition/L13_ZPlus.lean:9
+msgid "The phase-flip gate is §0. It changes only the relative phase.\n"
+"\n"
+"Show that §1 turns §2 into §3. We can rewrite with several theorems in\n"
+"one go: §4."
+msgstr "阶段翻转门是 §0. 它只改变相对的阶段.\n"
+"\n"
+"证明 §1 将 §2 转化为 §3. 我们可以用几个定理重写一次: §4."
+
+#: Game/Levels/Interferometer/L01_MziEq.lean:34
+msgid "The photon comes out exactly as it went in."
+msgstr "光子就像进来一样出来了."
+
+#: Game/Levels/Interferometer/L04_OnePath.lean:26
+msgid "The photon did not take one path. Did it take both? Let's put a detector on the\n"
+"paths and find out."
+msgstr "光子没有走一个路. 这两者都需要吗? 让我们把一个探测器放在路径上,找出."
+
+#. §0: `Z`
+#. §1: `|0⟩`
+#. §2: `0`
+#. §3: `|+⟩`
+#. §4: `1`
+#: Game/Doc/Definitions.lean:201
+msgid "The plain §0-basis strategy: guess §1 on outcome §2, §3 on outcome §4."
+msgstr "在平原 §0- 基本战略:猜一下 §1 结果 §2, §3 结果 §4."
+
+#. §0: `(3/4)ⁿ`
+#. §1: `n`
+#: Game/Doc/Definitions.lean:234
+msgid "The probability §0 that Eve survives §1 checked bits."
+msgstr "概率 §0 让夏娃幸存下来 §1 检查了部分."
+
+#: Game/Doc/Definitions.lean:252
+msgid "The product basis state |a b⟩, with Alice first and Bob second."
+msgstr "产品基础状态是,爱丽丝第一, ⁇ 勃第二."
+
+#. §0: `p ⊗ c`
+#. §1: `a[i][j] = p[i] · c[j]`
+#: Game/Doc/Definitions.lean:109
+msgid "The product state §0: §1."
+msgstr "产品状态 §0: §1."
+
+#: Game/Levels/Interferometer/L07_FiftyFifty.lean:5
+msgid "The record destroys interference"
+msgstr "记录破坏干扰"
+
+#: Game/Levels/Entanglement/L02_Bell.lean:19
+msgid "The same entangled state explains lost interference and supplies a communication resource."
+msgstr "同样的纠 ⁇ 状态解释了损失的干扰,并提供了一个通信资源."
+
+#: Game/Levels/BB84/L07_NoEve.lean:20
+msgid "The sifted key has no ideal errors without Eve. This follows from the earlier general probability theorem."
+msgstr "没有夏娃的错误. 这来自早期的概率定理."
+
+#. §0: `|+⟩`
+#. §1: `|0⟩`
+#. §2: `|1⟩`
+#. §3: `|+⟩`
+#. §4: `−`
+#. §5: `X`
+#. §6: `|+⟩`
+#. §7: `∀ q ∈ [ket0, ket1], w1X q ≠ 0`
+#. §8: `q`
+#. §9: `[ket0, ket1]`
+#. §10: `decide`
+#. §11: `intro q hq`
+#. §12: `q`
+#. §13: `hq : q ∈ [ket0, ket1]`
+#. §14: `simp at hq`
+#. §15: `hq : q = ket0 ∨ q = ket1`
+#. §16: `simp`
+#. §17: `rcases hq with h | h`
+#. §18: `·`
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:9
+msgid "The skeptic says: *a qubit in §0 is secretly §1 or §2, we just don't know\n"
+"which.* If so, each hidden value would have to behave like §3. But both of them give\n"
+"outcome §4 in the §5 basis with nonzero weight, while §6 never does.\n"
+"\n"
+"The goal §7 reads *for every §8 in the list\n"
+"§9, …*. §10 could check it; here we write out the argument, using\n"
+"two new tactics:\n"
+"\n"
+"* §11 introduces the state §12 and the hypothesis §13.\n"
+"* §14 simplifies the hypothesis into §15\n"
+"  (§16 works on hypotheses too).\n"
+"* §17 splits an *or* into two cases.\n"
+"\n"
+"Finish the first goal before working on the second. In the code editor, each §18\n"
+"starts a branch: indent all the steps for that branch beneath it."
+msgstr "怀疑者说: §0 是秘密的 §1 或 §2如果是这样的话,每个隐藏值都必须像 §3. 但它们在 §5 基下得到结果 §4 的权重都非零，而 §6 从不会得到这个结果。\n"
+"\n"
+"目标 §7 阅读 *每一个 §8 在列表中 §9, …*. §10 这里我们写出了这两个新策略:\n"
+"\n"
+"* §11引入国家 §12 和假设 §13.\n"
+"* §14将假设简化为 §15\n"
+"(§16也涉及假设).\n"
+"* §17 分开一个*或*成两个案例.\n"
+"\n"
+"在完成第二个目标之前,完成第一个目标. 在代码编辑器中,每一个 §18 开始一个分支:在下面的分支中印出所有步骤."
+
+#. §0: `|0⟩`
+#. §1: `|1⟩`
+#. §2: `D1`
+#. §3: `D1`
+#. §4: `intro`
+#. §5: `simp at`
+#. §6: `rcases`
+#. §7: `decide`
+#. §8: `∀`
+#: Game/Levels/Interferometer/L04_OnePath.lean:9
+msgid "The skeptic's model: the photon *secretly* took one path, either §0 or §1.\n"
+"But either path alone reaches §2 with nonzero weight after the second beam splitter.\n"
+"Their model predicts that §3 clicks; it never does.\n"
+"\n"
+"We could prove this as in the *hidden coin* level, with §4, §5, §6.\n"
+"But §7 can check a §8 over a concrete list all by itself."
+msgstr "怀疑者的模型:光子*秘密*走了一条路, §0 或 §1. 但这两条路单独到达 §2 在第二个光束分断器之后,其重量不为零. 它们的模型预测 §3会点击,但从来没有.\n"
+"\n"
+"我们可以证明这在\"隐藏硬币\"水平, §4, §5, §6. 但是 §7 可以检查一个 §8 一个单独的具体列表."
+
+#: Game/Levels/Interferometer/L14_SloppyExtremes.lean:5
+msgid "The sloppy detector"
+msgstr "⁇ 的探测器"
+
+#. §0: `|z|² = re² + im²`
+#: Game/Doc/Definitions.lean:32
+msgid "The squared absolute value §0 of a Gaussian integer."
+msgstr "二次绝对值 §0 一个高斯整数."
+
+#: Game/Doc/Definitions.lean:264
+msgid "The squared amplitude magnitude of one joint computational outcome."
+msgstr "一个联合计算结果的二方振幅大小."
+
+#. §0: `(2P − 1)²`
+#. §1: `P`
+#: Game/Doc/Definitions.lean:204
+msgid "The squared bias §0 of a strategy with success probability §1."
+msgstr "平方偏差 §0 具有成功概率的战略 §1."
+
+#. §0: `|α|² + |β|²`
+#: Game/Doc/Definitions.lean:145
+msgid "The squared length §0 of a state."
+msgstr "平方长度 §0 一个国家."
+
+#: Game/Doc/Definitions.lean:136
+msgid "The state right after the which-path detector has written its record."
+msgstr "在哪个路径探测器后的状态已经写了记录."
+
+#: Game/Levels/Entanglement/L02_Bell.lean:9
+msgid "The state |00⟩ + |11⟩ is a Bell pair. Its two amplitudes are 1 in our unnormalised model; each joint outcome will therefore have probability 1/2. We have already prepared this state: it is the which-path record afterRecord. We now interpret that earlier result as a resource for quantum communication."
+msgstr "州 |00⟩ + |11⟩ 是一个贝尔对. 在我们的不正常模型中,它的两个振幅是1;因此每个结合结果都有概率 1/2. 我们已经准备好了这个状态:这是哪条路记录 afterRecord. 我们现在将此前的结果解释为量子通信的资源."
+
+#. §0: `|+⟩ ∝ |0⟩ + |1⟩`
+#. §1: `(1, 1)`
+#: Game/Doc/Definitions.lean:48
+#: Game/Doc/Definitions.lean:51
+#: Game/Doc/Definitions.lean:54
+msgid "The state §0, stored unnormalized as §1."
+msgstr "州 §0,存储不正常为 §1."
+
+#: Game/Doc/Definitions.lean:223
+msgid "The sum of a list of fractions."
+msgstr "分子列表的总和."
+
+#: Game/Doc/Definitions.lean:261
+msgid "The sum of the four squared amplitude magnitudes."
+msgstr "总数是四个平方幅度的大小."
+
+#: Game/Levels/Measurement/L08_TotalProbability.lean:5
+msgid "The two outcomes exhaust the weight"
+msgstr "这两种结果使得重量 ⁇ 尽."
+
+#: Game/Levels/Measurement/L08_TotalProbability.lean:13
+#: Game/Levels/Measurement/L08_TotalProbability.lean:16
+msgid "The two outcomes exhaust the weight."
+msgstr "这两种结果使人 ⁇ 乏."
+
+#. §0: `H (α, β) = (α + β, α - β)`
+#: Game/Doc/Definitions.lean:67
+msgid "The unnormalized Hadamard gate: §0."
+msgstr "没有正常化的哈达马德门: §0."
+
+#. §0: `+1`
+#. §1: `−1`
+#: Game/Levels/Interferometer/L03_PathsCancel.lean:27
+msgid "The upper path contributes §0, the lower path §1. They cancel: **destructive\n"
+"interference**."
+msgstr "上面的路径贡献 §0,下方的路径 §1. 他们取消了:**破坏性干扰**."
+
+#: Game/Levels/Amplitudes/L03_NormSqI.lean:5
+msgid "The weight of i"
+msgstr "的重量"
+
+#: Game/Doc/Definitions.lean:115
+msgid "The which-path detector: flips the chip iff the photon is on the lower path (a CNOT)."
+msgstr "哪条路检测器:如果光子在下面的路径上,将芯片翻转 (CNOT)."
+
+#. §0: `Z`
+#. §1: `{|0⟩, |1⟩}`
+#: Game/Doc/Definitions.lean:217
+#: Game/Doc/Definitions.lean:220
+msgid "The §0 basis §1."
+msgstr "其他 §0 基础 §1."
+
+#. §0: `simp`
+#: Game/Levels/Amplitudes/L07_NormSqNeg.lean:27
+msgid "Theorems from the inventory can be handed to §0 as extra rules."
+msgstr "库存的定理可以作为额外的规则交给 §0."
+
+#. §0: `cases bit <;> cases outcome <;> decide`
+#: Game/Levels/Measurement/L10_Unbiased.lean:17
+msgid "There are four pairs of bits. Check them with §0."
+msgstr "有四个对比. 检查它们 §0."
+
+#. §0: `rfl`
+#. §1: `rfl`
+#. §2: `unfold GInt.mul`
+#: Game/Levels/Amplitudes/L02_ISquared.lean:35
+msgid "This is exactly the goal of level 1! We could finish it the same way, with §0.\n"
+"But first look at what §1 computes: §2 multiplies out the left side."
+msgstr "这正是第一级的目标! 我们可以以同样的方式完成它, §0. 但首先,看看 §1 计算器: §2 乘以左侧."
+
+#: Game/Levels/Measurement/L08_TotalProbability.lean:24
+msgid "This is probability conservation in our integer model: the two outcomes account for all the weight."
+msgstr "这就是我们整数模型中的概率保存:这两个结果占所有重量."
+
+#. §0: `plus_X_certain`
+#. §1: `exact plus_X_certain.1`
+#: Game/Levels/Superposition/L09_NotACoin.lean:30
+msgid "This is the first half of §0: §1."
+msgstr "这是第一半 §0: §1."
+
+#. §0: `(ac − bd)² + (ad + bc)² = (a² + b²)(c² + d²)`
+#: Game/Levels/Amplitudes/L10_NormSqMul.lean:25
+msgid "This is the identity §0, known for\n"
+"centuries. Together with the phases from level 5 it says: **multiplying by a phase never\n"
+"changes a weight.**\n"
+"\n"
+"We have completed the Amplitudes world. We can now turn to qubits."
+msgstr "这就是身份. §0已知几个世纪. 结合第五级的阶段,它说: **乘以一个阶段永远不会改变重量.**\n"
+"\n"
+"我们已经完成了扩展世界. 我们现在可以转向量子位."
+
+#. §0: `0 · 0 − 1 · 1 = −1`
+#. §1: `0 · 1 + 1 · 0 = 0`
+#. §2: `rfl`
+#: Game/Levels/Amplitudes/L02_ISquared.lean:38
+msgid "This is the multiplication written out, as we would on paper. All that is left is\n"
+"integer arithmetic: §0 and §1. §2 performs that arithmetic for us."
+msgstr "这就是写出的乘法,就像我们在纸上一样. 剩下的是整数算法: §0 和 §1. §2 这种算法对我们来说."
+
+#. §0: `≠`
+#: Game/Levels/Superposition/L05_Interference.lean:40
+msgid "This one is a §0."
+msgstr "这是一个 §0."
+
+#: Game/Levels/Superposition/L05_Interference.lean:38
+msgid "This one is an equation between computable integers."
+msgstr "这是一个可计算整数之间的方程."
+
+#: Game/Levels/Interferometer/L11_OceanX.lean:5
+msgid "Throw it in the ocean"
+msgstr "把它扔进海洋."
+
+#. §0: `X`
+#. §1: `|+⟩, |−⟩`
+#. §2: `H`
+#. §3: `Z`
+#. §4: `w0X q = w0 (H q)`
+#. §5: `+`
+#. §6: `w1X q = w1 (H q)`
+#. §7: `−`
+#. §8: `H plus = (1 + 1, 1 − 1) = (2, 0)`
+#. §9: `|1⟩`
+#. §10: `|+⟩`
+#. §11: `−`
+#. §12: `0`
+#. §13: `+`
+#. §14: `P ∧ Q`
+#. §15: `constructor`
+#. §16: `·`
+#. §17: `\\.`
+#. §18: ```
+#. constructor
+#. · proof of the first goal
+#. · proof of the second goal
+#. ```
+#: Game/Levels/Superposition/L05_Interference.lean:9
+msgid "To measure in the §0 basis §1, apply §2 first and then measure in §3:\n"
+"\n"
+"* §4 is the weight of outcome §5,\n"
+"* §6 is the weight of outcome §7.\n"
+"\n"
+"Now §8: the two contributions to the §9 amplitude\n"
+"*cancel*. So §10 gives outcome §11 with weight §12, and outcome §13 with nonzero weight.\n"
+"\n"
+"The goal is an *and* §14. The tactic §15 splits it into two goals.\n"
+"Work on them one at a time with §16 (type §17):\n"
+"§18"
+msgstr "为了在 §0 基础 §1 中测量,首先应用 §2 然后在 §3 中测量\n"
+"\n"
+"* §4是结果的重量 §5,\n"
+"* §6是结果的重量 §7.\n"
+"\n"
+"现在 §8：对 §9 振幅的两个贡献*相互抵消*。 因此，§10 得到结果 §11 的权重为 §12，得到结果 §13 的权重非零。\n"
+"\n"
+"目标是*和* §14. 战术 §15 它将分成两个目标. 一个接一个地处理它们,使用 §16 (类型 §17): §18"
+
+#. §0: `Two`
+#. §1: `a00, a01, a10, a11`
+#. §2: `aXY`
+#. §3: `|X⟩`
+#. §4: `|Y⟩`
+#. §5: `tensor p c`
+#. §6: `p ⊗ c`
+#. §7: `aXY = p[X] · c[Y]`
+#. §8: `H₁`
+#. §9: `start = tensor ket0 ket0`
+#. §10: `|0⟩`
+#. §11: `noDetector = H₁ (H₁ start)`
+#. §12: `pD1 s = |a10|² + |a11|²`
+#. §13: `D1`
+#. §14: `D0`
+#. §15: `exact ⟨rfl, rfl⟩`
+#: Game/Levels/Interferometer/L05_TwoQubits.lean:9
+msgid "To record the path we add a **detector chip**: a second qubit. Photon and chip together\n"
+"form a two-qubit state §0 with four amplitudes §1, where §2\n"
+"belongs to *photon in §3, chip in §4*.\n"
+"\n"
+"* §5 is the product state §6, with §7.\n"
+"* §8 is the beam splitter acting on the photon only.\n"
+"* §9: photon on the upper path, chip in §10.\n"
+"* §11: the interferometer, ignoring the chip.\n"
+"* §12 is the weight of a click in §13, whatever the chip says.\n"
+"\n"
+"As a warm-up, check that without a detector nothing changes: the photon still ends up\n"
+"in §14 only. Prove both halves with §15."
+msgstr "为了记录路径,我们添加一个探测器芯片:第二个量子位. 光子和芯片一起形成一个两个量子位状态 §0 有四个放大度 §1,其中 §2 属于 *光子在 §3,芯片在 §4*.\n"
+"\n"
+"* §5是产品状态 §6,与 §7.\n"
+"* §8 是光束分离器仅作用于光子.\n"
+"* §9:光子在上方路径,芯片在 §10.\n"
+"* §11无视芯片的干扰仪.\n"
+"* §12是§13中的点击重量,无论芯片说什么.\n"
+"\n"
+"作为加热,检查如果没有探测器,什么都不会改变:光子仍然只会在 §14 中结束. 证明两个半径 §15."
+
+#. §0: `+`
+#. §1: `X`
+#: Game/Doc/Definitions.lean:95
+#: Game/Doc/Definitions.lean:98
+msgid "Total weight of outcome §0 (§1 basis) over all branches of a mixture."
+msgstr "混合物所有分支的总结果重量 §0 (§1基础)."
+
+#. §0: `ext`
+#. §1: `simp`
+#. §2: `ext <;> simp`
+#: Game/Levels/Amplitudes/L06_ConjConj.lean:30
+msgid "Try §0, then §1 on each goal (or §2 in one go)."
+msgstr "试着 §0然后, §1 在每个目标上 (或 §2 一次."
+
+#. §0: `unfold normSq I`
+#: Game/Levels/Amplitudes/L03_NormSqI.lean:24
+#: Game/Levels/Superposition/L02_HKet1.lean:23
+#: Game/Levels/Superposition/L14_ZInvisible.lean:26
+#: Game/Levels/Interferometer/L04_OnePath.lean:23
+msgid "Try §0."
+msgstr "试着 §0."
+
+#: Game/Levels/Measurement/L11_ReverseUnbiased.lean:5
+msgid "Turn the Born rule around"
+msgstr "扭转出生规则"
+
+#: Game/Levels/Measurement/L11_ReverseUnbiased.lean:11
+#: Game/Levels/Measurement/L11_ReverseUnbiased.lean:14
+msgid "Turn the Born rule around."
+msgstr "扭转出生的规则."
+
+#. §0: `born_symm`
+#. §1: `P(φ | ψ) = n/d`
+#. §2: `P(ψ | φ) = n/d`
+#. §3: `unfold Prob at *`
+#. §4: `Prob`
+#. §5: `rw [born_symm]`
+#. §6: `Int.mul_comm a b : a * b = b * a`
+#. §7: `Int.mul_comm (normSqV ψ)`
+#: Game/Levels/Measurement/L07_ProbSymm.lean:9
+msgid "Turn §0 into a statement about probabilities: if §1, then\n"
+"§2.\n"
+"\n"
+"§3 unfolds §4 both in the hypothesis and in the goal. After\n"
+"§5 the two still differ in the order of a product: the theorem\n"
+"§6 fixes that. To rewrite one specific product, give\n"
+"it the first factor: §7."
+msgstr "转化 §0为概率声明:如果 §1,则 §2.\n"
+"\n"
+"§3在假设和目标中都展开 §4. 在 §5 之后,两者仍然在产品的顺序中不同:定理 §6 修复了这一点. 要重写一个特定产品,给它第一个因素: §7."
+
+#: Game/Levels/Entanglement/L06_AlicePhase.lean:20
+msgid "Two local choices can now encode four different Bell states."
+msgstr "两个地方选择现在可以编码四个不同的贝尔状态."
+
+#: Game/Levels/Measurement/L10_Unbiased.lean:5
+msgid "Two mutually unbiased bases"
+msgstr "两种相互公正的基础"
+
+#: Game/Levels/Measurement/L10_Unbiased.lean:11
+#: Game/Levels/Measurement/L10_Unbiased.lean:14
+msgid "Two mutually unbiased bases."
+msgstr "两个相互公正的基地."
+
+#: Game/Levels/Interferometer/L03_PathsCancel.lean:5
+msgid "Two paths cancel"
+msgstr "两条路径取消"
+
+#: Game/Levels/Entanglement/L01_BasisPair.lean:6
+msgid "Two qubits, four outcomes"
+msgstr "两个量子位,四个结果"
+
+#: Game/Levels/Entanglement/L01_BasisPair.lean:12
+#: Game/Levels/Entanglement/L01_BasisPair.lean:15
+msgid "Two qubits, four outcomes."
+msgstr "两个量子位,四个结果."
+
+#: Game/Doc/Definitions.lean:213
+msgid "Two two-qubit states lie on the same ray (are equal up to a scalar):\n"
+"all 2×2 cross products of their amplitudes agree."
+msgstr "两个两量子位状态位于同一射线上 (高达一个尺度):所有2×2的交叉产品的幅度都一致."
+
+#. §0: `rfl`
+#: Game/Levels/Amplitudes/L01_ExplicitISq.lean:39
+msgid "Type §0 and press enter."
+msgstr "类型 §0 然后按输入."
+
+#. §0: `unfold I`
+#: Game/Levels/Amplitudes/L02_ISquared.lean:33
+msgid "Type §0."
+msgstr "类型 §0."
+
+#: Game/Levels/Entanglement/L03_Correlations.lean:18
+msgid "Unfold JointProb, then rewrite the state using bell_amplitudes."
+msgstr "展开 JointProb然后使用 bell_amplitudes 重写状态."
+
+#: Game/Levels/Entanglement/L07_Decode.lean:16
+msgid "Unfold decode, then use bell_amplitudes."
+msgstr "然后使用 bell_amplitudes."
+
+#: Game/Levels/Entanglement/L01_BasisPair.lean:17
+msgid "Unfold pairKet to see the tensor product of the two computational states."
+msgstr "解开KET对,看出两个计算状态的 ⁇ 子产量."
+
+#. §0: `H`
+#. §1: `scale`
+#: Game/Levels/Superposition/L16_HH.lean:28
+msgid "Unfold §0 and §1 first."
+msgstr "展开 §0 和 §1 首先."
+
+#. §0: `w0`
+#. §1: `w1`
+#. §2: `unfold w0 w1`
+#: Game/Levels/Superposition/L03_FiftyFifty.lean:32
+msgid "Unfold §0 and §1 to see what is being compared: §2."
+msgstr "展开 §0 和 §1 查看正在进行的比较: §2."
+
+#. §0: `w0`
+#. §1: `w1`
+#. §2: `scale`
+#: Game/Levels/Superposition/L15_GlobalPhase.lean:24
+msgid "Unfold §0, §1 and §2."
+msgstr "揭开 §0, §1 和 §2."
+
+#: Game/Levels/BB84/L01_ZStrategy.lean:28
+msgid "Use constructor to separate the impossible outcome from the success probability. rfl proves the first; decide computes the fraction in the second."
+msgstr "使用构造符来将不可能的结果与成功概率分开. rfl证明了第一个;决定计算了第二个分数."
+
+#: Game/Levels/Measurement/L11_ReverseUnbiased.lean:17
+msgid "Use prob_symm on the instance bases_unbiased outcome bit."
+msgstr "在实例基础_无偏见结果位上使用 prob_symm."
+
+#. §0: `unfold Prob at *`
+#. §1: `cases basis <;> cases bit`
+#. §2: `grind`
+#: Game/Levels/BB84/L08_EveWrongBasis.lean:42
+msgid "Use §0, then split both inputs with §1. Simplify the definitions in the hypotheses and goal before calling §2."
+msgstr "使用 §0,然后将两个输入与 §1 分开. 在调用之前,简化假设和目标中的定义 §2."
+
+#. §0: `simp [Frac.Eqv, half, basisVectors, otherBasis, basisState] at *`
+#. §1: `grind`
+#: Game/Levels/BB84/L10_AnyMix.lean:40
+msgid "Use §0, then §1. Simplifying both the saved facts and the goal aligns the basis names and expands the fraction operations into integer arithmetic."
+msgstr "使用 §0然后, §1. 简化保存的事实和目标,将基本名称与整数算法扩展."
+
+#. §0: `decide`
+#: Game/Levels/Amplitudes/L04_INeOne.lean:26
+#: Game/Levels/Superposition/L04_PlusNeKet0.lean:21
+#: Game/Levels/Superposition/L12_RelativePhase.lean:24
+msgid "Use §0."
+msgstr "使用 §0."
+
+#: Game/Levels/Interferometer/L16_Visibility.lean:5
+msgid "Visibility equals overlap"
+msgstr "可见性等于重叠"
+
+#. §0: `unfold afterRecord record H₁ start tensor ket0`
+#: Game/Levels/Interferometer/L06_Record.lean:28
+msgid "Watch the computation: §0."
+msgstr "观察计算: §0."
+
+#: Game/Levels/Measurement/L11_ReverseUnbiased.lean:9
+msgid "We already know the reverse experiment: bases_unbiased measures an X state in Z. The theorem prob_symm exchanges the prepared state and the tested state while preserving probability. Combine the two earned results to prove that a Z state also looks random in X."
+msgstr "我们已经知道反向实验:基础_无偏测量在Z中的X状态. 定理 prob_symm 在保留概率的情况下,交换了准备状态和测试状态. 结合两个获得的结果来证明一个Z状态在X中也看起来是随机的."
+
+#. §0: `H_ket0`
+#: Game/Levels/Superposition/L01_HKet0.lean:38
+msgid "We can now use §0 from the inventory."
+msgstr "我们现在可以使用 §0 在库存中."
+
+#. §0: `rfl`
+#. §1: `|+⟩`
+#: Game/Levels/BB84/L11_CatchingEve.lean:28
+msgid "We have completed the BB84 world.\n"
+"\n"
+"We have progressed from §0 to the Helstrom bound and from §1 to quantum key distribution:\n"
+"\n"
+"* superposition is not ignorance, and relative phase is physical,\n"
+"* which-path records destroy interference through entanglement,\n"
+"* non-orthogonal states cannot be read reliably, or copied,\n"
+"* so any eavesdropper on BB84 leaves a fingerprint, and 49 checked bits are enough to\n"
+"  catch intercept-resend with probability above 99.9999%."
+msgstr "我们已经完成了BB84世界.\n"
+"\n"
+"我们已经从 §0 到赫尔斯特罗边境和从 §1 对于量子钥匙分布:\n"
+"\n"
+"* 而相对阶段是物理的,\n"
+"* 哪些路径记录通过纠 ⁇ 破坏干扰,\n"
+"* 不正方形状态不能可靠地读取或复制,\n"
+"* 所以BB84上的任何窃听器都会留下指纹,\n"
+"捕获拦截-转发的概率超过99.9999%."
+
+#: Game/Levels/Interferometer/L16_Visibility.lean:42
+msgid "We have completed the Interferometer world.\n"
+"\n"
+"The photon did not take one path, and it did not *take both* in any classical sense\n"
+"either. What it did depends on what is recorded, and the record works through\n"
+"entanglement. Next: measurement itself."
+msgstr "我们已经完成了干扰仪的世界.\n"
+"\n"
+"光子并没有走一个路径,也没有在任何经典意义上走两条路径. 它所做的取决于记录的内容,记录通过纠 ⁇ . 下一个:测量本身."
+
+#: Game/Levels/Superposition/L16_HH.lean:33
+msgid "We have completed the Superposition world.\n"
+"\n"
+"We have shown that a superposition is not a hidden coin, that relative phases are\n"
+"physical and global phases are not, and that the normalised Hadamard is its own\n"
+"inverse. Next we study what happens when we send a photon through two Hadamards:\n"
+"the interferometer."
+msgstr "我们已经完成了超位的世界.\n"
+"\n"
+"我们已经证明,一个叠加不是一个隐藏的硬币,相对阶段是物理的,而全球阶段不是, 接下来,我们研究传送光子通过两个哈达马德的情况:"
+
+#. §0: `i_sq`
+#: Game/Levels/Amplitudes/L01_ExplicitISq.lean:42
+msgid "We have proved our first theorem, §0. It is now available in the inventory."
+msgstr "我们已经证明了第一个定理, §0. 现在可以在库存中找到."
+
+#. §0: `Z`
+#. §1: `c`
+#. §2: `c`
+#. §3: `|c|² = 1`
+#: Game/Levels/Superposition/L15_GlobalPhase.lean:32
+msgid "We have proved that a global phase leaves the §0-basis weights unchanged. The same\n"
+"principle applies in any measurement basis: each outcome amplitude depends linearly\n"
+"on the prepared state, so multiplying the state by §1 multiplies every outcome\n"
+"amplitude by §2. Since §3, their squared absolute values, and therefore the\n"
+"measurement probabilities, remain unchanged.\n"
+"\n"
+"For normalised pure states, we therefore identify vectors that differ only by a\n"
+"global phase. Relative phases can affect measurement probabilities; a global phase\n"
+"cannot."
+msgstr "我们已经证明,全球阶段 §0- 基本体重没有变化. 同样的原则适用于任何测量基础:每个结果幅度都依赖于已准备的状态,因此乘以 §1 将每一个结果幅度乘以 §2. 自从 §3,它们的平方绝对值,因此测量概率保持不变.\n"
+"\n"
+"因此,对于正常化纯状态,我们可以识别只有一个全球阶段的向量. 相对阶段可以影响测量概率;全球阶段不能."
+
+#: Game/Levels/Entanglement/L08_DenseCoding.lean:30
+msgid "We have proved that all four messages decode correctly. Entanglement and one transmitted qubit can convey two classical bits when a Bell pair was shared beforehand."
+msgstr "我们已经证明了四个信息都正确解码. 纠 ⁇ 和一个传输的量子位可以传达两个经典的比特,当之前共享贝尔对时."
+
+#. §0: `intro`
+#. §1: `rcases`
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:50
+msgid "We have proved the statement by case analysis.\n"
+"\n"
+"The step-by-step proof shows the structure of the argument, and §0 and §1\n"
+"work for any goal, not only for computable ones."
+msgstr "我们通过案例分析证明了这一说法.\n"
+"\n"
+"步骤证明表明了论点的结构, §0 和 §1 适用于任何目标,而不仅仅是可计算的目标."
+
+#: Game/Levels/BB84/L02_Tilted.lean:25
+msgid "We next prove an upper bound on the success probability."
+msgstr "我们将证明成功概率的上限."
+
+#. §0: `exact w1X_ket0`
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:44
+msgid "We proved exactly this in level 6: §0."
+msgstr "我们在6级证明了这一点. §0."
+
+#: Game/Levels/Entanglement.lean:13
+msgid "We return to the Bell pair from the interferometer, predict its joint probabilities, recall why it is entangled, and use local X and Z gates to construct a superdense-coding protocol. We use earlier results to build the protocol."
+msgstr "我们从干扰仪返回贝尔对,预测其联合概率, 记住它是为什么纠 ⁇ 的, 我们使用早期的结果来构建协议."
+
+#: Game/Levels/Interferometer/L08_Entangled.lean:30
+msgid "We still have to prove that *every* product state passes the test. That is the\n"
+"next level."
+msgstr "我们仍然必须证明*每个*产品状态都通过了测试. 这就是下一个层次."
+
+#: Game/Levels/Measurement/L08_TotalProbability.lean:9
+msgid "We store unnormalised amplitudes, so probabilities require division by the total weight. Before doing that, prove that the weights of the two computational outcomes add up to exactly that total. For a nonzero state, dividing both sides by this positive total makes the outcome probabilities sum to one.\n"
+"\n"
+"The bracket with ket0 selects the first amplitude of q, and the bracket with ket1 selects the second. Their squared norms are exactly the two terms in normSqV q. Expand those definitions, then let simp remove the zero terms and read off the components."
+msgstr "我们存储不正常的振幅,所以概率需要按总重量划分. 在这样做之前,证明两个计算结果的重量合到完全相同的总数. 对于一个非零状态,把两侧分为这个正数,使得结果概率总和为1.\n"
+"\n"
+"按 ket0 的括号选择q 的第一个幅度,而按 ket1 的括号选出第二幅度. 它们的正方形规则是标准SqV q中的两个术语. 扩大这些定义,然后让Simp删除零术语并读取组件."
+
+#: Game/Levels/Measurement.lean:18
+msgid "We study brackets, the Born rule, and what measurement does to a state. We examine\n"
+"why the bra is conjugated, why probabilities are symmetric, and why measuring in\n"
+"the wrong basis destroys information."
+msgstr "我们研究括号,Born规则,以及测量对一个状态的影响. 我们研究了为什么胸罩是结合的,为什么概率是对称的,"
+
+#: Game/Levels/Amplitudes/L09_MulConj.lean:5
+msgid "Weight from conjugation"
+msgstr "结合的重量"
+
+#. §0: `D0`
+#. §1: `|0⟩`
+#: Game/Doc/Definitions.lean:124
+#: Game/Doc/Definitions.lean:127
+msgid "Weight of a click at detector §0 (photon in §1), summed over both chip states."
+msgstr "检测器的点击重量 §0 (图片中) §1),对两种芯片状态进行总结."
+
+#. §0: `+`
+#. §1: `X`
+#. §2: `H`
+#. §3: `0`
+#: Game/Doc/Definitions.lean:82
+#: Game/Doc/Definitions.lean:85
+msgid "Weight of outcome §0 when measuring in the §1 basis: apply §2, then measure §3."
+msgstr "结果重量 §0 在测量时 §1 基础:适用 §2然后测量 §3."
+
+#: Game/Levels/Amplitudes/L10_NormSqMul.lean:5
+msgid "Weights multiply"
+msgstr "重量乘以"
+
+#: Game.lean:9
+msgid "Welcome to the Introduction to Quantum Computing game.\n"
+"We begin with **Amplitudes**, learning the basic tactics on complex numbers. We then\n"
+"study **Superposition** and the **Interferometer**, followed by the rules of\n"
+"**Measurement**. From there, we can explore **BB84** for state discrimination,\n"
+"no-cloning and quantum key distribution, or follow the familiar Bell pair into\n"
+"**Entanglement** and superdense coding. Each world builds on results we have\n"
+"already proved."
+msgstr "欢迎来到量子计算游戏的介绍. 我们从\" ⁇ 度\"开始,学习复杂数字的基本策略. 然后我们研究了超位和干扰仪,然后遵循了测量规则. 从那里,我们可以探索**BB84**的状态差别,无克隆和量子密钥分布,或者跟随熟悉的贝尔对进入**Entanglement**和超密度编码. 每个世界都基于我们已经证明的结果."
+
+#. §0: `a + b * i`
+#. §1: `a`
+#. §2: `b`
+#. §3: `a, b ∈ ℤ`
+#. §4: `GInt`
+#. §5: `a + b𝑖`
+#. §6: `𝑖`
+#. §7: `\\Mii`
+#. §8: `a + b𝑖`
+#. §9: `a`
+#. §10: `b`
+#. §11: `-3`
+#. §12: `(0 + 1𝑖) * (0 + 1𝑖) = -1`
+#. §13: `(0 + 1𝑖)(0 + 1𝑖) = (0·0 − 1·1) + (0·1 + 1·0)𝑖 = −1 + 0𝑖`
+#. §14: `rfl`
+#. §15: `a = a`
+#: Game/Levels/Amplitudes/L01_ExplicitISq.lean:9
+msgid "Welcome! In this game we prove facts about qubits in Lean.\n"
+"\n"
+"Quantum states are described by **amplitudes**, which are complex numbers. We\n"
+"represent an amplitude as a *Gaussian integer* §0, where §1 and §2 are\n"
+"integers (§3). In Lean this is the type §4, and we write its elements as\n"
+"§5 (type §6 as §7). Addition and multiplication work as for complex numbers.\n"
+"\n"
+"Note that §8 is a single *literal* recording the two parts §9 and §10, the way\n"
+"§11 is a single number. It is not an addition that still has to be carried out.\n"
+"\n"
+"**The goal.** The statement we want to prove is shown in the goal panel. Here it is\n"
+"§12. Lean can simply *compute*\n"
+"the left side:\n"
+"\n"
+"§13.\n"
+"\n"
+"The tactic §14 (*reflexivity*) closes any goal §15, and it is allowed to compute\n"
+"both sides first."
+msgstr "欢迎您! 在这个游戏中,我们证明了关于 ⁇ 的事实.\n"
+"\n"
+"量子状态是用**amplitudes**来描述的,这些都是复杂的数字. 我们以高斯整数* §0 表示一个宽度,其中 §1 和 §2 是整数 (§3). 在 Lean 中,这是类型 §4,我们把其元素写为 §5 (类型 §6 为 §7). 复杂数量的加和乘法工作.\n"
+"\n"
+"注意 §8 是单个*字母*记录了两个部分 §9 和 §10, §11 是单个数字. 这并不是还需要进行的补充.\n"
+"\n"
+"**目标.** 我们想要证明的声明显示在目标板上. 这里. §12. 简单地计算左侧:\n"
+"\n"
+"§13.\n"
+"\n"
+"战术 §14 (*反射性*) 关闭任何目标 §15首先可以计算两侧."
+
+#. §0: `|0⟩`
+#. §1: `X`
+#. §2: `w1X`
+#. §3: `H ket0`
+#. §4: `H_ket0 : H ket0 = plus`
+#. §5: `rw [H_ket0]`
+#. §6: `H ket0`
+#. §7: `plus`
+#: Game/Levels/Superposition/L06_Ket0InX.lean:9
+msgid "What does §0 do in the §1 basis? Unfolding §2 turns the goal into a statement\n"
+"about §3, and we already know §4.\n"
+"\n"
+"§5 replaces every §6 in the goal by §7. Rewriting with theorems\n"
+"we have already proved is a standard method in Lean."
+msgstr "什么是 §0 在 §1 什么是基础? 展开 §2 将目标变成关于 §3 的声明,我们已经知道 §4.\n"
+"\n"
+"§5 取代目标中的每一个 §6 通过 §7. 我们已经证明过的定理重写是 Lean 的标准方法."
+
+#. §0: `Z₂`
+#. §1: `normSq (-s.a01 - -s.a11)`
+#. §2: `normSq (s.a01 - s.a11)`
+#. §3: `normSq_neg : normSq (-z) = normSq z`
+#. §4: `-(s.a01 - s.a11)`
+#. §5: `have h : A = B := by grind`
+#. §6: `h`
+#: Game/Levels/Interferometer/L12_OceanZ.lean:9
+msgid "What if the ocean applies a phase flip §0 to the chip instead?\n"
+"\n"
+"After unfolding, one side contains §1 where the other has\n"
+"§2. We know §3, but first\n"
+"the argument must be written as §4.\n"
+"\n"
+"§5 proves a small equation on the side and adds it to the\n"
+"context as §6. Then rewrite with it."
+msgstr "如果海洋运行一个阶段翻转 §0 而不是给芯片?\n"
+"\n"
+"在展开后,一边包含 §1 而另一边则有 §2. 我们知道 §3但首先,该论点必须写成: §4.\n"
+"\n"
+"§5证明了侧面小方程,并将其添加到文本中作为 §6. 然后用它重新写."
+
+#. §0: `|+⟩`
+#. §1: `constructor`
+#. §2: `rw`
+#. §3: `exact`
+#. §4: `intro`
+#. §5: `rcases`
+#. §6: `refine`
+#: Game/Levels/Superposition.lean:21
+msgid "What is a superposition? Not a hidden coin, not *both at once*, but a definite state\n"
+"whose behaviour depends on the basis we measure in.\n"
+"\n"
+"In this world we prove that §0 is a new state, that interference rules\n"
+"out hidden classical values, and that relative phases are physical while global phases\n"
+"are not. New tactics: §1, §2, §3, §4, §5, §6."
+msgstr "什么是叠加? 不是隐藏的硬币,也不是同时的硬币.\n"
+"\n"
+"在这个世界上,我们证明 §0 是一个新的状态, 干扰排除了隐藏的经典价值, 新策略: §1, §2, §3, §4, §5, §6."
+
+#. §0: `Z`
+#. §1: `q ⊗ |0⟩`
+#. §2: `α|00⟩ + β|11⟩`
+#: Game/Doc/Definitions.lean:207
+msgid "What linearity forces a §0-basis cloner to output on §1: §2."
+msgstr "什么线性强迫一个 §0- 基础克隆器进行输出 §1: §2."
+
+#: Game/Levels/Interferometer/L13_OceanBoth.lean:24
+msgid "Whatever happens to the chip afterwards, the photon's statistics stay the same.\n"
+"Interference does not come back. (It *can* come back with a *quantum eraser*, which\n"
+"acts on photon and chip together, but that is another story.)"
+msgstr "无论之后发生什么事,光子的统计数据仍然是相同的. 干扰不会回来. (它可以用量子擦除器回来,它会对光子和芯片一起作用,但这是另一个故事.)"
+
+#: Game/Levels/BB84/L10_AnyMix.lean:44
+msgid "Whatever strategy Eve picks, intercept-resend costs her a 25% error rate. She cannot\n"
+"hide."
+msgstr "无论伊娃选择哪种策略,拦截再发送成本是25%的错误率. 她不能隐藏."
+
+#. §0: `pD1 (H₁ (X₂ ?))`
+#. §1: `pD1 (H₁ (Z₂ ?))`
+#. §2: `rw [ocean_X, ocean_Z]`
+#: Game/Levels/Interferometer/L13_OceanBoth.lean:20
+msgid "Which pattern matches the goal: §0 or §1?\n"
+"Try §2."
+msgstr "哪个模式符合目标: §0还是 §1? 试着 §2."
+
+#: Game/Levels/Interferometer/L04_OnePath.lean:5
+msgid "Which way did it go?"
+msgstr "它走了哪个方向?"
+
+#. §0: `|+i⟩ = (1, i)`
+#. §1: `plusI`
+#. §2: `1·1 + i·i = 0`
+#. §3: `1 + (−i)·i = 2`
+#. §4: `noConj φ ψ = φ.α·ψ.α + φ.β·ψ.β`
+#: Game/Levels/Measurement/L02_WhyConj.lean:9
+msgid "Why conjugate the bra at all? Take §0 (§1 in Lean). Without\n"
+"conjugation, its overlap with itself would be §2, as if the state were\n"
+"orthogonal to itself. With conjugation it is §3, its squared length.\n"
+"\n"
+"§4 is the bracket without conjugation."
+msgstr "为什么要 ⁇ 起胸罩呢? 接下来 §0 (§1 在\" ⁇ \"中. 如果没有结合,它与自身的重叠将是 §2,好像状态与自己直角. 结合时,它是 §3,它的长度是平方.\n"
+"\n"
+"§4是没有结合的括号."
+
+#. §0: `p ⊗ c`
+#. §1: `aXY = p[X]·c[Y]`
+#. §2: `a00·a11 = a01·a10`
+#. §3: `detZero s`
+#. §4: `afterRecord`
+#. §5: `¬`
+#. §6: `decide`
+#: Game/Levels/Interferometer/L08_Entangled.lean:9
+msgid "Why does the record have this effect? Because it **entangles** photon and chip.\n"
+"\n"
+"A product state §0 has amplitudes §1, so it always satisfies\n"
+"§2 (a 2×2 determinant is zero). This test is called §3.\n"
+"\n"
+"Show that §4 fails the test. The goal starts with §5: it is a statement\n"
+"like any other, and §6 can evaluate it once everything is concrete."
+msgstr "为什么记录会产生这种影响? 因为它把光子和芯片 ⁇ 在一起.\n"
+"\n"
+"一个产品状态 §0 有放大度 §1,所以它总是满足 §2 (一个 2 × 2 确定因素是零). 这项测试被称为 §3.\n"
+"\n"
+"给我看. §4 失败了测试. 目标始于: §5:这是像其他任何声明一样的声明, §6 一旦一切变得具体,"
+
+#: Game/Levels/Measurement/L02_WhyConj.lean:5
+msgid "Why the bra is conjugated"
+msgstr "为什么胸罩是结合的"
+
+#. §0: `⟨ψ|ψ⟩ = ‖ψ‖²`
+#. §1: `mul_conj : z * conj z = normSq z + 0𝑖`
+#: Game/Levels/Measurement/L02_WhyConj.lean:24
+msgid "With complex amplitudes, §0 needs the conjugate, for the same reason as\n"
+"§1 in the Amplitudes world."
+msgstr "对于复杂的扩大, §0 需要结合,就像在 振幅 世界中的 §1 的原因一样."
+
+#. §0: `0 + 1𝑖`
+#. §1: `I`
+#. §2: `I = 0 + 1𝑖`
+#. §3: `I * I = -1`
+#. §4: `unfold`
+#. §5: `unfold I`
+#. §6: `I`
+#. §7: `GInt.mul`
+#. §8: `unfold GInt.mul`
+#. §9: `z * w`
+#. §10: `(a + b𝑖)(c + d𝑖) = (ac − bd) + (ad + bc)𝑖`
+#: Game/Levels/Amplitudes/L02_ISquared.lean:9
+msgid "Writing §0 all the time is tedious, so the imaginary unit has a name:\n"
+"§1, defined as §2. Here is the same statement as in level 1, but with the name:\n"
+"§3.\n"
+"\n"
+"To see what a name stands for, use the tactic §4: §5 replaces every §6 in\n"
+"the goal by its definition. It never proves anything by itself; it shows us what is\n"
+"underneath.\n"
+"\n"
+"Multiplication is a definition too. It is called §7, and §8\n"
+"writes out every product §9 with the formula from school:\n"
+"\n"
+"§10."
+msgstr "总是很无聊的写 §0,所以想象中的单元有一个名字: §1,定义为 §2. 这里是1级相同的声明,但名称: §3.\n"
+"\n"
+"为了知道一个名字代表什么,使用策略 §4: §5 取代每一个 §6 在目标的定义上. 它本身从来没有证明过任何东西;它向我们展示了底层的东西.\n"
+"\n"
+"乘法也是一个定义. 它叫做 §7, §8 用学校的公式写出每种产品 §9:\n"
+"\n"
+"§10."
+
+#: Game/Levels/Entanglement/L06_AlicePhase.lean:9
+msgid "Z₁ changes the sign of amplitudes where Alice’s bit is 1. It produces |00⟩ − |11⟩. The computational probabilities have not changed, but this relative phase will be visible to Bob’s decoder. It encodes the phase bit."
+msgstr "Z₁ 改变Alice ⁇ 的位为 1 的幅度标志. 它产生 |00⟩ − |11⟩. 计算概率没有改变,但这相对阶段将是可见的Bob ⁇ 的解码器. 它编码了阶段位."
+
+#: Game/Levels/Entanglement/L02_Bell.lean:16
+msgid "bell is the state afterRecord from the interferometer. Reuse afterRecord_state."
+msgstr "钟声是国家 afterRecord 从干扰仪. 在Record_state之后再使用."
+
+#: Game/Levels/Amplitudes/L04_INeOne.lean:5
+msgid "i is not a sign"
+msgstr "我不是一个标志"
+
+#: Game/Levels/Amplitudes/L01_ExplicitISq.lean:5
+msgid "i squared"
+msgstr "我是二方"
+
+#. §0: `Int.neg_mul_neg (a b : Int) : -a * -b = a * b`
+#: Game/Doc/Theorems.lean:12
+#: Game/Doc/Theorems.lean:15
+#: Game/Doc/Theorems.lean:18
+#: Game/Doc/Theorems.lean:21
+#: Game/Doc/Theorems.lean:24
+#: Game/Doc/Theorems.lean:27
+#: Game/Levels/Amplitudes/L03_NormSqI.lean:19
+#: Game/Levels/Amplitudes/L03_NormSqI.lean:22
+#: Game/Levels/Amplitudes/L04_INeOne.lean:21
+#: Game/Levels/Amplitudes/L04_INeOne.lean:24
+#: Game/Levels/Amplitudes/L05_Phases.lean:28
+#: Game/Levels/Amplitudes/L06_ConjConj.lean:25
+#: Game/Levels/Amplitudes/L06_ConjConj.lean:28
+#: Game/Levels/Amplitudes/L07_NormSqNeg.lean:17
+#: Game/Levels/Amplitudes/L07_NormSqNeg.lean:20
+#: Game/Levels/Amplitudes/L08_NormSqConj.lean:19
+#: Game/Levels/Amplitudes/L08_NormSqConj.lean:22
+#: Game/Levels/Amplitudes/L08_NormSqConj.lean:24
+#: Game/Levels/Amplitudes/L08_NormSqConj.lean:26
+#: Game/Levels/Amplitudes/L08_NormSqConj.lean:28
+#: Game/Levels/Amplitudes/L09_MulConj.lean:19
+#: Game/Levels/Amplitudes/L09_MulConj.lean:22
+#: Game/Levels/Amplitudes/L09_MulConj.lean:24
+#: Game/Levels/Amplitudes/L09_MulConj.lean:26
+#: Game/Levels/Amplitudes/L10_NormSqMul.lean:16
+#: Game/Levels/Amplitudes/L10_NormSqMul.lean:19
+#: Game/Levels/Superposition/L04_PlusNeKet0.lean:16
+#: Game/Levels/Superposition/L04_PlusNeKet0.lean:19
+#: Game/Levels/Superposition/L07_Exact.lean:17
+#: Game/Levels/Superposition/L07_Exact.lean:20
+#: Game/Levels/Superposition/L07_Exact.lean:22
+#: Game/Levels/Superposition/L09_NotACoin.lean:22
+#: Game/Levels/Superposition/L09_NotACoin.lean:25
+#: Game/Levels/Superposition/L10_XEigen.lean:21
+#: Game/Levels/Superposition/L10_XEigen.lean:24
+#: Game/Levels/Superposition/L12_RelativePhase.lean:18
+#: Game/Levels/Superposition/L12_RelativePhase.lean:21
+#: Game/Levels/Superposition/L14_ZInvisible.lean:18
+#: Game/Levels/Superposition/L14_ZInvisible.lean:21
+#: Game/Levels/Superposition/L15_GlobalPhase.lean:18
+#: Game/Levels/Superposition/L15_GlobalPhase.lean:21
+#: Game/Levels/Interferometer/L01_MziEq.lean:29
+#: Game/Levels/Interferometer/L02_DarkPort.lean:16
+#: Game/Levels/Interferometer/L02_DarkPort.lean:19
+#: Game/Levels/Interferometer/L02_DarkPort.lean:21
+#: Game/Levels/Interferometer/L03_PathsCancel.lean:18
+#: Game/Levels/Interferometer/L03_PathsCancel.lean:21
+#: Game/Levels/Interferometer/L03_PathsCancel.lean:23
+#: Game/Levels/Interferometer/L04_OnePath.lean:18
+#: Game/Levels/Interferometer/L04_OnePath.lean:21
+#: Game/Levels/Interferometer/L05_TwoQubits.lean:24
+#: Game/Levels/Interferometer/L05_TwoQubits.lean:27
+#: Game/Levels/Interferometer/L05_TwoQubits.lean:29
+#: Game/Levels/Interferometer/L07_FiftyFifty.lean:17
+#: Game/Levels/Interferometer/L07_FiftyFifty.lean:20
+#: Game/Levels/Interferometer/L07_FiftyFifty.lean:22
+#: Game/Levels/Interferometer/L07_FiftyFifty.lean:24
+#: Game/Levels/Interferometer/L08_Entangled.lean:19
+#: Game/Levels/Interferometer/L08_Entangled.lean:22
+#: Game/Levels/Interferometer/L09_TensorDetZero.lean:27
+#: Game/Levels/Interferometer/L09_TensorDetZero.lean:29
+#: Game/Levels/Interferometer/L10_NotProduct.lean:24
+#: Game/Levels/Interferometer/L10_NotProduct.lean:27
+#: Game/Levels/Interferometer/L10_NotProduct.lean:29
+#: Game/Levels/Interferometer/L10_NotProduct.lean:31
+#: Game/Levels/Interferometer/L10_NotProduct.lean:33
+#: Game/Levels/Interferometer/L10_NotProduct.lean:35
+#: Game/Levels/Interferometer/L11_OceanX.lean:19
+#: Game/Levels/Interferometer/L11_OceanX.lean:22
+#: Game/Levels/Interferometer/L11_OceanX.lean:24
+#: Game/Levels/Interferometer/L11_OceanX.lean:26
+#: Game/Levels/Interferometer/L12_OceanZ.lean:20
+#: Game/Levels/Interferometer/L12_OceanZ.lean:23
+#: Game/Levels/Interferometer/L12_OceanZ.lean:25
+#: Game/Levels/Interferometer/L12_OceanZ.lean:27
+#: Game/Levels/Interferometer/L12_OceanZ.lean:29
+#: Game/Levels/Interferometer/L13_OceanBoth.lean:15
+#: Game/Levels/Interferometer/L13_OceanBoth.lean:18
+#: Game/Levels/Interferometer/L14_SloppyExtremes.lean:24
+#: Game/Levels/Interferometer/L14_SloppyExtremes.lean:27
+#: Game/Levels/Interferometer/L15_SloppyRecord.lean:17
+#: Game/Levels/Interferometer/L15_SloppyRecord.lean:20
+#: Game/Levels/Interferometer/L16_Visibility.lean:33
+#: Game/Levels/Interferometer/L16_Visibility.lean:35
+#: Game/Levels/Measurement/L01_Bracket.lean:28
+#: Game/Levels/Measurement/L01_Bracket.lean:31
+#: Game/Levels/Measurement/L02_WhyConj.lean:17
+#: Game/Levels/Measurement/L02_WhyConj.lean:20
+#: Game/Levels/Measurement/L03_Orthogonal.lean:15
+#: Game/Levels/Measurement/L03_Orthogonal.lean:18
+#: Game/Levels/Measurement/L04_SwapExample.lean:15
+#: Game/Levels/Measurement/L04_SwapExample.lean:18
+#: Game/Levels/Measurement/L05_BracketSwap.lean:15
+#: Game/Levels/Measurement/L05_BracketSwap.lean:18
+#: Game/Levels/Measurement/L06_BornSymm.lean:16
+#: Game/Levels/Measurement/L06_BornSymm.lean:19
+#: Game/Levels/Measurement/L06_BornSymm.lean:21
+#: Game/Levels/Measurement/L06_BornSymm.lean:23
+#: Game/Levels/Measurement/L07_ProbSymm.lean:19
+#: Game/Levels/Measurement/L07_ProbSymm.lean:22
+#: Game/Levels/Measurement/L07_ProbSymm.lean:24
+#: Game/Levels/Measurement/L07_ProbSymm.lean:26
+#: Game/Levels/Measurement/L11_ReverseUnbiased.lean:18
+#: Game/Levels/Measurement/L12_Collapse.lean:25
+#: Game/Levels/Measurement/L12_Collapse.lean:28
+#: Game/Levels/Measurement/L12_Collapse.lean:32
+#: Game/Levels/Measurement/L13_InfoDestroyed.lean:27
+#: Game/Levels/Measurement/L13_InfoDestroyed.lean:30
+#: Game/Levels/Measurement/L13_InfoDestroyed.lean:33
+#: Game/Levels/Measurement/L13_InfoDestroyed.lean:35
+#: Game/Levels/Measurement/L13_InfoDestroyed.lean:37
+#: Game/Levels/BB84/L01_ZStrategy.lean:23
+#: Game/Levels/BB84/L01_ZStrategy.lean:26
+#: Game/Levels/BB84/L02_Tilted.lean:17
+#: Game/Levels/BB84/L02_Tilted.lean:20
+#: Game/Levels/BB84/L03_SqNonneg.lean:22
+#: Game/Levels/BB84/L03_SqNonneg.lean:25
+#: Game/Levels/BB84/L03_SqNonneg.lean:27
+#: Game/Levels/BB84/L03_SqNonneg.lean:29
+#: Game/Levels/BB84/L03_SqNonneg.lean:31
+#: Game/Levels/BB84/L04_Helstrom.lean:23
+#: Game/Levels/BB84/L04_Helstrom.lean:26
+#: Game/Levels/BB84/L04_Helstrom.lean:29
+#: Game/Levels/BB84/L04_Helstrom.lean:31
+#: Game/Levels/BB84/L05_NoCloning.lean:22
+#: Game/Levels/BB84/L05_NoCloning.lean:25
+#: Game/Levels/BB84/L05_NoCloning.lean:27
+#: Game/Levels/BB84/L05_NoCloning.lean:29
+#: Game/Levels/BB84/L05_NoCloning.lean:31
+#: Game/Levels/BB84/L05_NoCloning.lean:33
+#: Game/Levels/BB84/L06_NoCloningRay.lean:17
+#: Game/Levels/BB84/L06_NoCloningRay.lean:20
+#: Game/Levels/BB84/L09_TwentyFive.lean:22
+#: Game/Levels/BB84/L10_AnyMix.lean:28
+#: Game/Levels/BB84/L10_AnyMix.lean:31
+#: Game/Levels/BB84/L11_CatchingEve.lean:18
+#: Game/Levels/BB84/L11_CatchingEve.lean:21
+msgid "§0"
+msgstr "§0"
+
+#. §0: `afterRecord_state : afterRecord = ⟨1, 0, 0, 1⟩`
+#. §1: `|0⟩|D_up⟩ + |1⟩|D_down⟩`
+#: Game/Levels/Interferometer/L06_Record.lean:19
+#: Game/Levels/Interferometer/L06_Record.lean:24
+msgid "§0\n"
+"\n"
+"After the which-path record the state is §1."
+msgstr "§0\n"
+"\n"
+"在哪个路径记录之后,状态是 §1."
+
+#. §0: `classical_branches : ∀ q ∈ [ket0, ket1], w1X q ≠ 0`
+#. §1: `−`
+#. §2: `X`
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:27
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:32
+msgid "§0\n"
+"\n"
+"Each classical branch of the hidden coin gives outcome §1 in the §2 basis."
+msgstr "§0\n"
+"\n"
+"隐藏的硬币的每一个经典分支都产生了结果 §1 在 §2 的基础."
+
+#. §0: `tensor_detZero : detZero (tensor p c)`
+#: Game/Levels/Interferometer/L09_TensorDetZero.lean:18
+#: Game/Levels/Interferometer/L09_TensorDetZero.lean:23
+msgid "§0\n"
+"\n"
+"Every product state passes the determinant test."
+msgstr "§0\n"
+"\n"
+"每个产品状态都通过了决定性测试."
+
+#. §0: `X_eigen_balanced : X q = q → q.α = q.β`
+#. §1: `+1`
+#. §2: `X`
+#: Game/Levels/Superposition/L11_XEigenBalanced.lean:22
+#: Game/Levels/Superposition/L11_XEigenBalanced.lean:27
+msgid "§0\n"
+"\n"
+"Every §1 eigenstate of §2 has equal amplitudes."
+msgstr "§0\n"
+"\n"
+"每个 §1 固体状态的 §2 有相同的放宽度."
+
+#. §0: `visibility_eq_overlap`
+#: Game/Levels/Interferometer/L16_Visibility.lean:22
+#: Game/Levels/Interferometer/L16_Visibility.lean:27
+msgid "§0\n"
+"\n"
+"Interference visibility equals record overlap."
+msgstr "§0\n"
+"\n"
+"干扰可见性等于记录重叠."
+
+#. §0: `plus_Z_fifty_fifty : w0 plus = w1 plus`
+#. §1: `Z`
+#. §2: `|+⟩`
+#. §3: `0`
+#. §4: `1`
+#: Game/Levels/Superposition/L03_FiftyFifty.lean:23
+#: Game/Levels/Superposition/L03_FiftyFifty.lean:28
+msgid "§0\n"
+"\n"
+"Measured in the §1 basis, §2 gives §3 and §4 with equal probability."
+msgstr "§0\n"
+"\n"
+"在 §1 基础上测量, §2 与 §3 和 §4 的概率相同."
+
+#. §0: `plus_X_certain : w1X plus = 0 ∧ w0X plus ≠ 0`
+#. §1: `X`
+#. §2: `|+⟩`
+#. §3: `+`
+#: Game/Levels/Superposition/L05_Interference.lean:27
+#: Game/Levels/Superposition/L05_Interference.lean:32
+msgid "§0\n"
+"\n"
+"Measured in the §1 basis, §2 gives §3 with certainty."
+msgstr "§0\n"
+"\n"
+"测量在 §1 基础 §2 给出 §3 确实是如此."
+
+#. §0: `i_sq : (0 + 1𝑖) * (0 + 1𝑖) = -1`
+#. §1: `0 + 1𝑖`
+#. §2: `-1`
+#: Game/Levels/Amplitudes/L01_ExplicitISq.lean:30
+#: Game/Levels/Amplitudes/L01_ExplicitISq.lean:35
+msgid "§0\n"
+"\n"
+"The Gaussian integer §1 squares to §2."
+msgstr "§0\n"
+"\n"
+"加斯整数 §1 乘以 §2."
+
+#. §0: `H_ket0 : H ket0 = plus`
+#. §1: `|0⟩`
+#. §2: `|+⟩`
+#: Game/Levels/Superposition/L01_HKet0.lean:26
+#: Game/Levels/Superposition/L01_HKet0.lean:31
+#: Game/Levels/Superposition/L02_HKet1.lean:14
+#: Game/Levels/Superposition/L02_HKet1.lean:19
+msgid "§0\n"
+"\n"
+"The Hadamard gate turns §1 into §2."
+msgstr "§0\n"
+"\n"
+"哈达马德门转向 §1 在 §2."
+
+#. §0: `phases_normSq : ∀ c ∈ [1, -1, I, -I], normSq c = 1`
+#. §1: `1`
+#: Game/Levels/Amplitudes/L05_Phases.lean:19
+#: Game/Levels/Amplitudes/L05_Phases.lean:24
+msgid "§0\n"
+"\n"
+"The four phases all have weight §1."
+msgstr "§0\n"
+"\n"
+"这四个阶段都有重量. §1."
+
+#. §0: `I_mul_I : I * I = -1`
+#. §1: `-1`
+#: Game/Levels/Amplitudes/L02_ISquared.lean:24
+#: Game/Levels/Amplitudes/L02_ISquared.lean:29
+msgid "§0\n"
+"\n"
+"The imaginary unit squares to §1."
+msgstr "§0\n"
+"\n"
+"想象中的单位为 §1."
+
+#. §0: `mzi_eq : mzi q = scale 2 q`
+#: Game/Levels/Interferometer/L01_MziEq.lean:20
+#: Game/Levels/Interferometer/L01_MziEq.lean:25
+msgid "§0\n"
+"\n"
+"The interferometer does nothing (up to normalisation)."
+msgstr "§0\n"
+"\n"
+"干扰仪没有任何作用 (直到正常化)."
+
+#. §0: `Z_plus : Z (H ket0) = H ket1`
+#. §1: `Z`
+#. §2: `|+⟩`
+#. §3: `|−⟩`
+#: Game/Levels/Superposition/L13_ZPlus.lean:16
+#: Game/Levels/Superposition/L13_ZPlus.lean:21
+msgid "§0\n"
+"\n"
+"The phase flip §1 turns §2 into §3."
+msgstr "§0\n"
+"\n"
+"阶段转换 §1 将 §2 转化为 §3."
+
+#. §0: `H_H : H (H q) = scale 2 q`
+#: Game/Levels/Superposition/L16_HH.lean:19
+#: Game/Levels/Superposition/L16_HH.lean:24
+msgid "§0\n"
+"\n"
+"The unnormalised Hadamard squares to twice the identity."
+msgstr "§0\n"
+"\n"
+"不正常的哈达马德乘以两倍的身份."
+
+#. §0: `Qubit.ext_iff : p = q ↔ p.α = q.α ∧ p.β = q.β`
+#. §1: `rw [Qubit.ext_iff] at h`
+#. §2: `h : p = q`
+#. §3: `h : p.α = q.α ∧ p.β = q.β`
+#: Game/Doc/Theorems.lean:6
+msgid "§0\n"
+"\n"
+"Two qubits are equal exactly when both amplitudes are equal.\n"
+"§1 turns §2 into §3."
+msgstr "§0\n"
+"\n"
+"两位量子比特都等于两种幅度. §1将 §2 转化为 §3."
+
+#. §0: `w1X_ket0 : w1X ket0 ≠ 0`
+#. §1: `|0⟩`
+#. §2: `−`
+#. §3: `X`
+#: Game/Levels/Superposition/L06_Ket0InX.lean:17
+#: Game/Levels/Superposition/L06_Ket0InX.lean:22
+msgid "§0\n"
+"\n"
+"§1 gives outcome §2 in the §3 basis with nonzero probability."
+msgstr "§0\n"
+"\n"
+"§1 给出结果 §2 在 §3 基于非零概率的基础."
+
+#. §0: `ext`
+#. §1: `simp`
+#: Game/Levels/Amplitudes/L06_ConjConj.lean:33
+msgid "§0 + §1 is how we compare amplitudes component by component."
+msgstr "§0 + §1 是我们如何比较各个组件的幅度."
+
+#. §0: `exact`
+#. §1: `h.2`
+#. §2: `(X q).β = q.β`
+#. §3: `(X q).β`
+#. §4: `q.α`
+#: Game/Levels/Superposition/L11_XEigenBalanced.lean:37
+msgid "§0 accepts §1 even though its statement is written §2: Lean\n"
+"unfolds §3 to §4 by itself when comparing."
+msgstr "§0 接受 §1 即使其声明是书面的 §2:在比较时, Lean 自行展开了 §3至 §4."
+
+#. §0: `have h : P := proof`
+#. §1: `h : P`
+#. §2: `have h := t`
+#. §3: `t`
+#. §4: `have h := tensor_detZero p c`
+#. §5: `have h : a = b := by grind`
+#: Game/Doc/Tactics.lean:97
+msgid "§0 adds a new hypothesis §1 to the context.\n"
+"§2 adds whatever §3 proves, e.g. §4.\n"
+"\n"
+"The proof can be a tactic block: §5."
+msgstr "§0增加了一个新的假设 §1 文本. §2 添加 §3 证明的任何东西,例如 §4.\n"
+"\n"
+"证据可以是一个战术区块: §5."
+
+#. §0: `grind`
+#. §1: `normSq`
+#: Game/Levels/Interferometer/L12_OceanZ.lean:32
+msgid "§0 alone cannot see inside §1, but it is excellent at the small algebraic\n"
+"side facts we need to rewrite there."
+msgstr "§0 只有自己看不到内面 §1但它非常出色,我们需要重新编写的小代数方面事实."
+
+#. §0: `−i`
+#. §1: `i`
+#. §2: `normSq_conj`
+#: Game/Levels/Measurement/L04_SwapExample.lean:25
+msgid "§0 and §1 are conjugates of each other, and conjugation keeps the weight\n"
+"(§2). The next levels turn this example into a theorem."
+msgstr "§0 和 §1 是彼此的结合,结合保持重量 (§2). 接下来的水平将这个例子变成一个定理."
+
+#. §0: `|+⟩`
+#. §1: `|−⟩`
+#. §2: `⟨+|−⟩ = 0`
+#. §3: `|−⟩`
+#. §4: `+`
+#. §5: `−`
+#: Game/Levels/Measurement/L03_Orthogonal.lean:9
+msgid "§0 and §1 are orthogonal: §2. So §3 never passes the test\n"
+"*are you §4?* and always passes *are you §5?*. Orthogonal states can be told apart\n"
+"perfectly."
+msgstr "§0 和 §1 是直角的: §2. 所以 §3 你从来没有通过过考试 §4♪和总是通过 ♪是你 §5?*. 整形状态可以分开完美."
+
+#. §0: `|+⟩`
+#. §1: `|−⟩`
+#. §2: `X`
+#. §3: `|0⟩`
+#. §4: `X`
+#. §5: `X`
+#. §6: `|0⟩`
+#: Game/Levels/Superposition/L10_XEigen.lean:29
+msgid "§0 and §1 are the eigenstates of §2. Conversely §3 is *not* an eigenstate of\n"
+"§4, so from §5's point of view it is §6 that is the superposition."
+msgstr "§0 和 §1 是 §2 的自主状态. 相反, §3 是 §4 的固体状态,所以从 §5 的角度来看,它是 §6 的超值."
+
+#. §0: `|+⟩ = (1, 1)`
+#. §1: `|−⟩ = (1, −1)`
+#. §2: `Z`
+#. §3: `X`
+#. §4: `refine ⟨?_, ?_, ?_⟩`
+#. §5: `?_`
+#: Game/Levels/Superposition/L12_RelativePhase.lean:9
+msgid "§0 and §1 differ only by a sign on one amplitude, a\n"
+"*relative phase*. In the §2 basis they have the same statistics. In the §3 basis they\n"
+"are opposite certainties. So the relative phase is a real, measurable difference.\n"
+"\n"
+"The goal has three parts. §4 splits it into three goals at once:\n"
+"each §5 is a hole that becomes a goal."
+msgstr "§0 和 §1 只有一个幅度的标志,即相对阶段. 在 §2 基本上,他们的统计数据是相同的. 在 §3 根据它们是相反的确定性. 所以相对相是真正的可测量的区别.\n"
+"\n"
+"目标有三个部分. §4将其分成三个目标:每一个 §5 是一个成为目标的洞."
+
+#. §0: `decide`
+#. §1: `true`
+#. §2: `=`
+#. §3: `≠`
+#. §4: `<`
+#. §5: `≤`
+#. §6: `¬`
+#. §7: `∧`
+#. §8: `∨`
+#. §9: `∀ x ∈ [a, b, c], …`
+#. §10: `q : Qubit`
+#: Game/Doc/Tactics.lean:25
+msgid "§0 closes a goal that is a *decidable* statement with no variables in it,\n"
+"by evaluating it to §1. It handles §2, §3, §4, §5, §6, §7, §8 and even\n"
+"§9 over a concrete list.\n"
+"\n"
+"It cannot prove statements about an arbitrary §10: there is nothing to evaluate."
+msgstr "§0 通过将目标评价为 §1 关闭了一个*可决定的*声明,没有变量. 它处理 §2, §3, §4, §5, §6, §7, §8 甚至 §9 在一个具体的列表上.\n"
+"\n"
+"它不能证明关于任意 §10 的陈述:没有什么可评估的."
+
+#. §0: `exact e`
+#. §1: `e`
+#. §2: `h : P ∧ Q`
+#. §3: `exact h.1`
+#. §4: `P`
+#. §5: `exact h.2`
+#. §6: `Q`
+#. §7: `exact ⟨p, q⟩`
+#. §8: `P ∧ Q`
+#. §9: `p : P`
+#. §10: `q : Q`
+#: Game/Doc/Tactics.lean:70
+msgid "§0 closes the goal when §1 is a proof of exactly the goal.\n"
+"\n"
+"For example, if §2 then §3 proves §4 and §5 proves §6,\n"
+"and §7 proves §8 from §9 and §10."
+msgstr "§0 关闭目标,当 §1 是确切的目标证明.\n"
+"\n"
+"例如,如果 §2 那么 §3 证明 §4 和 §5 证明 §6, §7 证明 §8 从 §9 和 §10."
+
+#. §0: `decide`
+#. §1: `(1, 1)`
+#. §2: `(1, 0)`
+#: Game/Levels/Superposition/L04_PlusNeKet0.lean:24
+msgid "§0 compared §1 with §2 and found them different."
+msgstr "§0将 §1与 §2进行比较,发现它们不同."
+
+#. §0: `decide`
+#. §1: `I * I = -1 + 0𝑖`
+#. §2: `1 + 0𝑖`
+#: Game/Levels/Amplitudes/L04_INeOne.lean:29
+msgid "§0 computed §1, compared it with §2 and found them\n"
+"different."
+msgstr "§0计算了 §1,与 §2进行了比较,发现它们不同."
+
+#. §0: `Z`
+#. §1: `α`
+#: Game/Levels/Superposition/L14_ZInvisible.lean:24
+msgid "§0 does not touch §1. This is true by definition."
+msgstr "§0不涉及 §1. 这本质上是真的."
+
+#. §0: `i`
+#. §1: `1`
+#. §2: `1`
+#. §3: `−1`
+#. §4: `i · i`
+#. §5: `1`
+#. §6: `a ≠ b`
+#. §7: `¬ (a = b)`
+#. §8: `a = b`
+#. §9: `rfl`
+#. §10: `decide`
+#. §11: `true`
+#. §12: `false`
+#. §13: `true`
+#. §14: `=`
+#. §15: `≠`
+#. §16: `∧`
+#. §17: `∨`
+#. §18: `<`
+#: Game/Levels/Amplitudes/L04_INeOne.lean:9
+msgid "§0 has weight §1, just like §2 and §3. But it is not a real sign: §4 is not\n"
+"§5.\n"
+"\n"
+"§6 means §7, *it is not the case that §8*. §9 only proves\n"
+"equalities, so it cannot help here.\n"
+"\n"
+"The tactic §10 evaluates a statement without variables to §11 or §12\n"
+"and closes the goal if the answer is §13. It works for §14, §15, §16, §17, §18, …\n"
+"on concrete values."
+msgstr "§0重量为 §1,就像 §2和 §3一样. 但这不是一个真正的标志: §4不是 §5.\n"
+"\n"
+"§6意味着 §7, *这不是 §8* 的情况. §9 只有证实平等,所以这不能帮助.\n"
+"\n"
+"战术 §10 评估一个没有变量的声明 §11 或 §12 如果答案是 §13. 它适用于 §14, §15, §16, §17, §18在具体的价值观上."
+
+#. §0: `intro x`
+#. §1: `∀ x, P x`
+#. §2: `P → Q`
+#. §3: `a ≠ b`
+#. §4: `a = b → False`
+#. §5: `intro h`
+#. §6: `a ≠ b`
+#. §7: `False`
+#. §8: `h : a = b`
+#. §9: `intro x hx`
+#. §10: `∀ x ∈ l, P x`
+#: Game/Doc/Tactics.lean:50
+msgid "§0 introduces the variable of a goal §1, or the hypothesis of a goal\n"
+"§2. Since §3 means §4, §5 also turns a goal §6 into\n"
+"the goal §7 with the new hypothesis §8.\n"
+"\n"
+"§9 introduces two things at once, e.g. for §10."
+msgstr "§0引入目标的变量 §1,或目标的假设 §2. 由于 §3意味着 §4, §5 也将目标 §6转化为目标 §7 新假设 §8.\n"
+"\n"
+"§9同时引入两件事,例如 §10."
+
+#. §0: `D1`
+#: Game/Levels/Interferometer/L02_DarkPort.lean:27
+msgid "§0 is a *dark port*. Why? Next level."
+msgstr "§0 是一个\"黑暗端口\". 为什么? 下一个层次."
+
+#. §0: `1 * x = x`
+#. §1: `simp`
+#: Game/Levels/Superposition/L15_GlobalPhase.lean:29
+msgid "§0 is a job for §1."
+msgstr "§0是 §1 的工作."
+
+#. §0: `grind`
+#. §1: `(a + b) * (a - b) = a * a - b * b`
+#. §2: `≤`
+#. §3: `unfold`
+#. §4: `simp`
+#. §5: `grind`
+#: Game/Doc/Tactics.lean:89
+msgid "§0 is an automatic prover. Among other things it knows the algebra of\n"
+"commutative rings, so it proves equations like §1\n"
+"for integers *and* for Gaussian integers, and it can combine hypotheses with linear\n"
+"reasoning about §2.\n"
+"\n"
+"Tip: §3 the definitions and §4 first, so that §5 sees plain arithmetic."
+msgstr "§0是一个自动检测器. 它除了其他事情之外,还知道交换式环的代数,所以它证明了等式,例如 §1 对整数 *和* 对高斯整数,它可以结合假设与线性推理关于 §2.\n"
+"\n"
+"提示: §3定义和 §4首先,所以 §5看到简单的算法."
+
+#. §0: `1 * 1 = 0 * 0`
+#. §1: `decide`
+#: Game/Levels/Interferometer/L08_Entangled.lean:27
+msgid "§0 is false, so its negation is true: §1."
+msgstr "§0是错误的,所以它的否定是正确的: §1."
+
+#. §0: `rw`
+#: Game/Levels/Measurement/L07_ProbSymm.lean:31
+msgid "§0 is precise: with arguments we choose exactly which occurrence to rewrite."
+msgstr "§0是精确的:通过参数,我们选择准确地重写事件."
+
+#. §0: `rfl`
+#. §1: `decide`
+#: Game/Levels/Superposition/L07_Exact.lean:27
+msgid "§0 or §1 would also have worked here. For statements about arbitrary\n"
+"qubits, reusing earlier results lets us avoid repeating their proofs."
+msgstr "§0 或 §1 也会在这里工作. 在关于任意量子比特的陈述中,重复以前的结果使我们避免重复他们的证据."
+
+#. §0: `cases x`
+#. §1: `<;>`
+#: Game/Doc/Tactics.lean:103
+msgid "§0 proves a statement by considering each constructor of x.\n"
+"For a Bool, the cases are false and true; for Basis, they are z and x.\n"
+"Use §1 to apply the next tactic in every case."
+msgstr "§0通过考虑x的每个构造体来证明一个陈述. 对于Bool来说,案例是错误和真实的;对于Base来说,它们是z和x. 使用 §1 在每一个案例中都需要采取下一步的策略."
+
+#. §0: `ext`
+#. §1: `α`
+#. §2: `β`
+#. §3: `t₁ <;> t₂`
+#. §4: `t₂`
+#. §5: `t₁`
+#. §6: `ext <;> simp <;> grind`
+#: Game/Doc/Tactics.lean:81
+msgid "§0 proves an equality of structures (qubits, amplitudes, …) by proving that\n"
+"all the components are equal. For two qubits it produces four goals:\n"
+"the real and imaginary parts of §1 and of §2.\n"
+"\n"
+"The combinator §3 runs §4 on *every* goal produced by §5, so\n"
+"§6 treats all four components in one line."
+msgstr "§0 证明结构的平等性 (qubits, amplitudes, ...) 通过证明所有组件均等. 对于两个量子位,它产生了四个目标: §1和 §2的真实和虚构部分.\n"
+"\n"
+"组合器 §3 在 §5 所产生的*每一个*目标上运行 §4 所以 §6 将所有四个组件都在一条线中处理."
+
+#. §0: `unfold`
+#. §1: `(0 + 1𝑖).re`
+#. §2: `0`
+#: Game/Levels/Amplitudes/L03_NormSqI.lean:29
+msgid "§0 replaces names by their definitions and reads off components (§1\n"
+"becomes §2), but it does no arithmetic and never finishes a proof. It is the first thing\n"
+"to try when we need to see what a goal means."
+msgstr "§0将名称取代其定义,并删除组件 (§1成为 §2),但它不进行算术,也不会完成证明. 首先要尝试的是,当我们需要看到目标意味着什么时."
+
+#. §0: `unfold f g h`
+#. §1: `f`
+#. §2: `g`
+#. §3: `h`
+#. §4: `(0 + 1𝑖).re`
+#. §5: `0`
+#. §6: `unfold GInt.mul`
+#. §7: `z * w`
+#. §8: `(z.re * w.re - z.im * w.im) + (z.re * w.im + z.im * w.re)𝑖`
+#. §9: `GInt.add`
+#. §10: `GInt.sub`
+#. §11: `GInt.neg`
+#. §12: `+`
+#. §13: `-`
+#. §14: `unfold f at h`
+#. §15: `h`
+#. §16: `unfold f at *`
+#: Game/Doc/Tactics.lean:13
+msgid "§0 replaces the names §1, §2, §3 in the goal by their definitions,\n"
+"then tidies up: components of explicit pairs are read off, so §4 becomes §5.\n"
+"It does no arithmetic and never closes a goal, even if both sides become identical:\n"
+"we still need a separate step to finish the proof.\n"
+"\n"
+"Operations on amplitudes are definitions too: §6 writes out every product\n"
+"§7 as §8, and likewise\n"
+"§9, §10 and §11 for §12, §13 and negation.\n"
+"\n"
+"§14 does the same in the hypothesis §15, and §16 everywhere."
+msgstr "§0取代目标中的名称 §1, §2, §3 用它们的定义,然后清理起来:明确对组件被读取,因此 §4 成为 §5. 它没有算法,也从来没有关闭目标,即使双方都变得相同:我们仍然需要单独的步骤来完成证明.\n"
+"\n"
+"扩展的运算也是定义: §6 将每个产品 §7 写成 §8,同样 §9, §10 和 §11 对 §12, §13 和否定.\n"
+"\n"
+"§14 在假设中也是如此. §15并且 §16 在任何地方."
+
+#. §0: `rw`
+#. §1: `rfl`
+#: Game/Levels/Interferometer/L11_OceanX.lean:29
+msgid "§0 rewrote the first sum it found and then closed the goal with §1."
+msgstr "§0 重写了它发现的第一笔钱,然后用 §1 关闭了目标."
+
+#. §0: `Prob φ ψ num den`
+#. §1: `ψ`
+#. §2: `φ`
+#. §3: `num/den`
+#. §4: `|⟨φ|ψ⟩|² / (‖φ‖²·‖ψ‖²) = num/den`
+#: Game/Doc/Definitions.lean:166
+msgid "§0 says: the probability that §1 passes the test \"is it §2?\"\n"
+"is §3, i.e. §4, written cross-multiplied."
+msgstr "§0 说:可能是 §1 通过考试\"是吗? §2是什么? §3也就是说, §4,字面是交叉乘法."
+
+#. §0: `simp`
+#. §1: `(a + b).re = a.re + b.re`
+#. §2: `1 * x = x`
+#. §3: `simp [h₁, h₂]`
+#. §4: `h₁`
+#. §5: `h₂`
+#. §6: `simp at h`
+#. §7: `h`
+#: Game/Doc/Tactics.lean:57
+msgid "§0 simplifies the goal using a big list of known rewrite rules\n"
+"(for instance §1 or §2).\n"
+"\n"
+"* §3 also uses the extra lemmas or definitions §4, §5.\n"
+"* §6 simplifies the hypothesis §7 instead of the goal."
+msgstr "§0通过已知重写规则的大清单简化目标 (例如 §1或 §2).\n"
+"\n"
+"* §3也使用了额外的lemmas或定义 §4, §5.\n"
+"* §6 简化了假设 §7 而不是目标."
+
+#. §0: `refine ⟨?_, ?_, ?_⟩`
+#. §1: `P ∧ Q ∧ R`
+#. §2: `P`
+#. §3: `Q`
+#. §4: `R`
+#. §5: `?_`
+#. §6: `refine ⟨rfl, ?_, ?_⟩`
+#: Game/Doc/Tactics.lean:76
+msgid "§0 splits a goal §1 into the three goals §2, §3, §4.\n"
+"Every §5 is a hole that becomes a new goal; we can also fill some holes right away,\n"
+"as in §6."
+msgstr "§0将目标 §1 分为3个目标 §2, §3, §4. 每个§5都是一个洞,成为一个新的目标;我们也可以立即填补一些洞,就像 §6."
+
+#. §0: `constructor`
+#. §1: `P ∧ Q`
+#. §2: `P`
+#. §3: `Q`
+#. §4: `·`
+#. §5: `\\.`
+#. §6: ```
+#. constructor
+#. · proof of P
+#. · proof of Q
+#. ```
+#: Game/Doc/Tactics.lean:32
+msgid "§0 splits a goal §1 into two goals, §2 and §3.\n"
+"\n"
+"Use §4 (typed §5) to focus on one goal at a time:\n"
+"§6"
+msgstr "§0 分开一个目标 §1 在两个目标中, §2 和 §3.\n"
+"\n"
+"使用 §4 (类型为 §5) 专注于一个目标一次: §6"
+
+#. §0: `rcases h with h₁ | h₂`
+#. §1: `h : P ∨ Q`
+#. §2: `h₁ : P`
+#. §3: `h₂ : Q`
+#. §4: `rcases h with ⟨h₁, h₂⟩`
+#. §5: `h : P ∧ Q`
+#: Game/Doc/Tactics.lean:64
+msgid "§0 splits a hypothesis §1 into two cases:\n"
+"one where §2 and one where §3.\n"
+"\n"
+"§4 splits §5 into its two halves."
+msgstr "§0将假设 §1 分为两个案例:一个是 §2 的情况,另一个是 §3 的情况.\n"
+"\n"
+"§4将 §5分为两部分."
+
+#. §0: `unfold Prob`
+#: Game/Levels/Measurement/L01_Bracket.lean:36
+msgid "§0 to see the equation, then it is a computation."
+msgstr "§0 这就是一个计算."
+
+#. §0: `grind`
+#. §1: `GInt`
+#: Game/Levels/Interferometer/L09_TensorDetZero.lean:32
+msgid "§0 used commutativity and associativity of multiplication in §1."
+msgstr "§0 在 §1 中使用了交换性和乘法的关联性."
+
+#. §0: `rw [h]`
+#. §1: `h : a = b`
+#. §2: `a`
+#. §3: `b`
+#. §4: `rw [← h]`
+#. §5: `b`
+#. §6: `a`
+#. §7: `rw [h₁, h₂]`
+#. §8: `rw [h] at h'`
+#. §9: `h'`
+#. §10: `rw`
+#. §11: `rfl`
+#: Game/Doc/Tactics.lean:42
+msgid "§0 uses an equation §1 to replace every §2 in the goal by §3.\n"
+"§4 rewrites right-to-left, replacing §5 by §6.\n"
+"§7 rewrites with several equations in turn, and §8\n"
+"rewrites in the hypothesis §9 instead of the goal.\n"
+"\n"
+"After rewriting, §10 tries §11, so it often closes the goal by itself."
+msgstr "§0 用方程 §1 取代目标中的每一个 §2 通过 §3. §4 重写右至左,取代 §5 于 §6. §7反过来用几个方程重写, §8反过来在假设中重写 §9而不是目标.\n"
+"\n"
+"在重写之后, §10 试图 §11,所以它经常自行关闭目标."
+
+#. §0: `I`
+#. §1: `0 + 1𝑖`
+#. §2: `unfold GInt.mul`
+#. §3: `rfl`
+#: Game/Levels/Amplitudes/L02_ISquared.lean:42
+msgid "§0 was only a name for §1. Once unfolded, the goal was the one we had already\n"
+"solved, and §2 showed the computation that §3 does silently."
+msgstr "§0只是 §1 的名称. 一旦展开,目标是我们已经解决的, §2 结果显示, §3 在沉默中做."
+
+#. §0: `D0`
+#. §1: `‖u + v‖²`
+#: Game/Doc/Definitions.lean:151
+#: Game/Doc/Definitions.lean:154
+msgid "§0 weight of the sloppy-detector interferometer: §1."
+msgstr "§0 拖延探测器干扰仪的重量: §1."
+
+#. §0: `simp [Int.neg_mul_neg]`
+#. §1: `grind`
+#: Game/Levels/Amplitudes/L08_NormSqConj.lean:31
+msgid "§0 would have worked too. §1 is the more general tool."
+msgstr "§0 这也会奏效. §1是更一般的工具."
+
+#. §0: `|⟨φ|ψ⟩|²`
+#. §1: `φ`
+#. §2: `ψ`
+#: Game/Doc/Definitions.lean:163
+msgid "§0, the unnormalized Born weight of finding §1 when §2 is measured."
+msgstr "§0, 发现的不正常出生体重 §1 什么时候 §2 进行测量."
+
+#. §0: `rw [afterRecord_state]`
+#. §1: `unfold detZero`
+#: Game/Levels/Interferometer/L08_Entangled.lean:24
+#: Game/Levels/Measurement/L05_BracketSwap.lean:20
+msgid "§0, then §1."
+msgstr "§0然后, §1."
+
+#. §0: `0 − 1 = −1`
+#. §1: `|−⟩`
+#. §2: `H`
+#: Game/Levels/Superposition/L02_HKet1.lean:29
+msgid "§0: the minus sign of §1 comes from the minus sign in §2."
+msgstr "§0: 减值符号 §1 来自减值符号 §2."
+
+#. §0: `2 · 1 = 1 · (1 · 2)`
+#. §1: `1/2`
+#: Game/Levels/Measurement/L01_Bracket.lean:40
+msgid "§0: the probability is §1."
+msgstr "§0:概率为 §1."
+
+#. §0: `|0⟩|0⟩ + |1⟩|1⟩`
+#. §1: `D_up`
+#. §2: `D_down`
+#: Game/Levels/Interferometer/L06_Record.lean:33
+msgid "§0: upper path with chip §1, lower path with chip §2."
+msgstr "§0:芯片的上路 §1,芯片的下路 §2."
+
+#. §0: `Frac.Eqv p q`
+#. §1: `p`
+#. §2: `q`
+#: Game/Doc/Definitions.lean:182
+msgid "§0: §1 and §2 are equal as rational numbers."
+msgstr "§0: §1 和 §2 是等于理数."
+
+#. §0: `Frac.Lt p q`
+#. §1: `p`
+#. §2: `q`
+#: Game/Doc/Definitions.lean:185
+msgid "§0: §1 is strictly smaller than §2 as rational numbers."
+msgstr "§0: §1是比 §2 非常小的理数."
+
+#. §0: `|⟨φ|ψ⟩|² = |⟨ψ|φ⟩|²`
+#. §1: `ψ`
+#. §2: `φ`
+#. §3: `φ`
+#. §4: `ψ`
+#: Game/Levels/Measurement/L06_BornSymm.lean:9
+msgid "…the Born weight is symmetric: §0.\n"
+"\n"
+"The probability that §1 passes the test for §2 equals the probability that §3\n"
+"passes the test for §4. Two rewrites do it."
+msgstr "...出生体重是对称的: §0.\n"
+"\n"
+"这种可能性 §1 通过测试 §2 是等于 §3 通过测试 §4. 两次重写就能做到."

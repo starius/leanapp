@@ -4,7 +4,7 @@ This is a browser-only port. A static HTTP server serves files; Lean runs in a W
 Worker on the user's computer. There is no Lean process, Node API, Android bridge,
 CDN or remote proof-checking service at runtime.
 
-This port is experimental. The default `web` target includes all 11 games from the
+This port is experimental. The default `web` target includes all 14 games from the
 existing catalog. The smaller `web-nng4` target contains the Natural Number Game.
 
 ## Verification status
@@ -25,7 +25,7 @@ Tested with desktop Chromium 159 on a plain static server at a nested URL:
 - Unit tests cover UTF-8 transport, thread rings, API paths, result normalization,
   packing, engine/library compatibility and saved-console replay.
 
-Full parity across all 879 levels and other browsers has not been verified.
+Full parity across all 1,112 levels and other browsers has not been verified.
 
 ### Memory and library storage
 
@@ -268,4 +268,4 @@ the console's `#eval`, `#check`, definitions across commands, Undo, Stop, saved
 session Continue and file export. Test again from a nested URL on a plain static
 server with no configured isolation headers, and with external requests blocked.
 Compare proof results against `tools/check_level.py` / `tools/run_gates.py`; the
-small transport tests do not establish proof-checking parity for all 879 levels.
+small transport tests do not establish proof-checking parity for all 1,112 levels.

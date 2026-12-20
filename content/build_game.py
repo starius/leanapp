@@ -48,11 +48,15 @@ def main():
             if subprocess.run(["git", "apply", "--check", "-R", str(f)], cwd=d,
                               capture_output=True).returncode != 0:  # not applied yet
                 run(["git", "apply", str(f)], cwd=d)
-        manifest = json.loads((d / "lake-manifest.json").read_text())
+        workspace = d / g.get("source_dir", ".")
+        manifest = json.loads((workspace / "lake-manifest.json").read_text())
         if any(p["name"] == "mathlib" for p in manifest["packages"]):
-            run(["lake", "exe", "cache", "get"], cwd=d)
-        run(["lake", "build"], cwd=d)
-        run([sys.executable, str(HERE / "pack_game.py"), "--game", str(d), "--owner", g["owner"],
+            run(["lake", "exe", "cache", "get"], cwd=workspace)
+        run(["lake", "build"], cwd=workspace)
+        if g.get("validation_targets"):
+            run(["lake", "build", *g["validation_targets"]], cwd=workspace)
+        run([sys.executable, str(HERE / "pack_game.py"), "--game", str(workspace),
+             "--repository-root", str(d), "--owner", g["owner"],
              "--repo", g["repo"], "--out", a.out])
     # the app's translations and text overrides (content/i18n)
     run([sys.executable, str(HERE / "finalize_content.py"), a.out])

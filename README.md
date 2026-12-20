@@ -8,12 +8,12 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.6.3. The app has the games and a Lean console. Offline books and importing Lean
+Version 0.7.0. The app has the games and a Lean console. Offline books and importing Lean
 projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Games
 
-Eleven games, 879 levels. The app lists them in three groups, easiest first
+Fourteen games, 1,112 levels. The app lists them in three groups, easiest first
 ([why](IMPLEMENTATION.md#the-order-of-the-games-v044)):
 
 | Group | Game | Levels | Translated by the game |
@@ -27,18 +27,24 @@ Eleven games, 879 levels. The app lists them in three groups, easiest first
 |  | [Reintroduction to Proofs](https://github.com/emilyriehl/ReintroductionToProofs) | 158 | en, ru |
 | University courses | [Robo](https://github.com/hhu-adam/Robo) | 157 | de, en, es, ru, zh |
 |  | [Linear Algebra Game](https://github.com/ZRTMRH/LinearAlgebraGame) | 43 | en |
+|  | [The Abstract Algebra Game](https://github.com/PeterQJD/AbstractAlgebraGame) | 46 | en |
 |  | [Introduction to Program Verification](https://github.com/GitHubAvailable/ProgramVerificationGame) | 48 | en, zh |
 |  | [Vector Calculus in Lean](https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game) | 96 | en |
+|  | [The Quantum Computing Game](https://github.com/tachyonicbytes/lean4quantum-game) | 74 | en |
+|  | [Quantum Game](https://github.com/etjoa002/QIGame) | 113 | en |
 
 Every game is in ten languages: de, en, es, fr, it, ko, pt-BR, ru, uk and zh. Where a game
-had no translation into a language, or only part of one, the app adds its own: machine
-translation by Claude and Codex, reviewed by Boris Nagaev. A game's Info page names the
-translators of each of its languages. The app's own texts are in the same ten languages.
+had no translation into a language, or only part of one, the app adds its own. The original
+eleven games use translations by Claude and Codex, reviewed by Boris Nagaev. The three new
+courses use local NLLB-200 drafts with code/markup checks and terminology edits by Codex;
+native-speaker review is pending. A game's Info page names its translators and reviewers.
+The app's own texts are in the same ten languages.
 
-These are all the lean4game games we found that run on Lean v4.36 and whose levels can all
-be completed. For seven of them the app has the lean4game maintainers' ports to Lean v4.36;
-for five, the port was still an open pull request to the game when it was pinned.
-`content/games.json` pins each game to a commit.
+This is a curated catalog. More current-engine courses, older ports and translation variants
+are recorded in [the discovery inventory](research/lean-game-integration-2026-12-20-v2.md).
+Among the original eleven games, seven use the lean4game maintainers' ports to Lean v4.36;
+five ports were still open pull requests when pinned. `content/games.json` pins each game
+and assigns its group once for both Android and web.
 
 ## Lean console
 
@@ -109,7 +115,7 @@ An experimental browser-only port is in [`web/`](web/README.md). It builds the d
 lean4game interface with a matching WebAssembly Lean engine and local game libraries.
 The output is static files for localhost or, after validation, static hosting. See
 its README for build instructions and the current verification requirements.
-`nix build .#web` includes all 11 games; `nix run .#web` serves them locally.
+`nix build .#web` includes all 14 games; `nix run .#web` serves them locally.
 `nix build .#web-nng4` builds a smaller Natural Number Game bundle.
 Libraries use a browser disk cache to reduce RAM use; the engine runs entirely
 inside the browser and needs no external proof-checking backend.
@@ -140,6 +146,9 @@ without Nix.
 ## Tests
 
 - The JVM unit tests (`android/app/src/test`) run as part of the Nix build.
+- `tools/replay_catalog.py` checks every selected game's authored reference through the
+  packed libraries and the app's proof-checking API, plus empty/invalid proofs and revisits.
+  Browser catalog tests can replay every level of selected games in a shared instance.
 - `tools/run_gates.py` compares the reduced libraries with a normal build of each game. It
   installs the bundles the way the app does, then checks that both have the same
   declarations, apart from the proofs of theorems. In every level it checks the reference

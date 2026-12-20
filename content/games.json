@@ -1,5 +1,5 @@
 {
- "comment": "The games bundled with the app, pinned to upstream commits. build_game.py builds and packages them with the dependency versions of their lake-manifest.json. owner/repo is the upstream game (the save identity); a commit that is only on an upstream pull request is fetched by its \"ref\". \"patches\" are applied to the checkout in order (content/patches/REPO/). \"catalog\" is the app's list of games: its groups, easiest first, each with a heading in the app (client/tile-groups.patch), and the order of the games in them. It is kept apart from the order of \"games\", in which the games build, each after the one before, so that changing the list does not rebuild the games. \"credits\" names who made a game, as the game itself names them (its authors; the game engine's are credited with lean4game), its license and, by language, its translators, or \"app\" for a translation of this app's (content/i18n) with who reviewed it: the app shows them on the game's page, in its Game Info and on the About page.",
+ "comment": "The games bundled with the app, pinned to upstream commits. build_game.py builds and packages them with the dependency versions of their lake-manifest.json. owner/repo is the upstream game (the save identity); a commit that is only on an upstream pull request is fetched by its \"ref\". \"patches\" are applied to the checkout in order (content/patches/REPO/). \"catalog\" is the app's list of games: its groups, easiest first, each with a heading in the app (client/tile-groups.patch), and the order of the games in them. It is kept apart from the order of \"games\", in which the games build, each after the one before, so that changing the list does not rebuild the games. \"credits\" names who made a game, as the game itself names them (its authors; the game engine's are credited with lean4game), its license and, by language, its translators, or \"app\" for a translation of this app's (content/i18n) with who reviewed it: the app shows them on the game's page, in its Game Info and on the About page. \"source_dir\" optionally selects a relative Lake workspace within the repository; root notices are retained. \"validation_targets\" are additional Lake correctness-model targets built before packaging; only the Game import closure is shipped.",
  "catalog": [
   {
    "group": "start",
@@ -23,8 +23,11 @@
    "games": [
     "hhu-adam/Robo",
     "ZRTMRH/LinearAlgebraGame",
+    "PeterQJD/AbstractAlgebraGame",
     "GitHubAvailable/ProgramVerificationGame",
-    "andrewpringle/LEAN-Server-Vector-Calculus-Game"
+    "andrewpringle/LEAN-Server-Vector-Calculus-Game",
+    "tachyonicbytes/lean4quantum-game",
+    "etjoa002/QIGame"
    ]
   }
  ],
@@ -790,6 +793,219 @@
    },
    "patches": [
     "inventory.patch"
+   ]
+  },
+  {
+   "owner": "PeterQJD",
+   "repo": "AbstractAlgebraGame",
+   "url": "https://github.com/PeterQJD/AbstractAlgebraGame",
+   "commit": "00482712ccb03f639ffe8193fd21fc464b91aa41",
+   "credits": {
+    "license": "MIT",
+    "authors": [
+     "Peter Davidson",
+     "Alexander Brown",
+     "Adam Kennedy"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (Struktur und Fachbegriffe)"
+      }
+     },
+     "es": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (estructura y terminología)"
+      }
+     },
+     "fr": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (structure et terminologie)"
+      }
+     },
+     "it": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (struttura e terminologia)"
+      }
+     },
+     "ko": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (구조 및 용어)"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (estrutura e terminologia)"
+      }
+     },
+     "ru": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (структура и терминология)"
+      }
+     },
+     "uk": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (структура й термінологія)"
+      }
+     },
+     "zh": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex（结构与术语）"
+      }
+     }
+    }
+   }
+  },
+  {
+   "owner": "tachyonicbytes",
+   "repo": "lean4quantum-game",
+   "url": "https://github.com/tachyonicbytes/lean4quantum-game",
+   "commit": "7e648596343bfc9b10601d627aa4920a4815c14f",
+   "source_dir": "game",
+   "note": "Pure Lean quantum computing course; the Lake package is game/, while the repository root supplies its license and README.",
+   "credits": {
+    "license": "Apache-2.0",
+    "authors": [
+     "tachyonicbytes"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (Struktur und Fachbegriffe)"
+      }
+     },
+     "es": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (estructura y terminología)"
+      }
+     },
+     "fr": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (structure et terminologie)"
+      }
+     },
+     "it": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (struttura e terminologia)"
+      }
+     },
+     "ko": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (구조 및 용어)"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (estrutura e terminologia)"
+      }
+     },
+     "ru": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (структура и терминология)"
+      }
+     },
+     "uk": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (структура й термінологія)"
+      }
+     },
+     "zh": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex（结构与术语）"
+      }
+     }
+    }
+   }
+  },
+  {
+   "owner": "etjoa002",
+   "repo": "QIGame",
+   "url": "https://github.com/etjoa002/QIGame",
+   "commit": "7c8582a35d52263a978df81aeb7fb01c82bf7ef6",
+   "credits": {
+    "license": "Apache-2.0",
+    "authors": [
+     "Erickson Tjoa",
+     "Claude Code (lesson writing)",
+     "Codex and Antigravity (independent reviews)"
+    ],
+    "translations": {
+     "de": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (Struktur und Fachbegriffe)"
+      }
+     },
+     "es": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (estructura y terminología)"
+      }
+     },
+     "fr": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (structure et terminologie)"
+      }
+     },
+     "it": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (struttura e terminologia)"
+      }
+     },
+     "ko": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (구조 및 용어)"
+      }
+     },
+     "pt-BR": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (estrutura e terminologia)"
+      }
+     },
+     "ru": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (структура и терминология)"
+      }
+     },
+     "uk": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex (структура й термінологія)"
+      }
+     },
+     "zh": {
+      "app": {
+       "translator": "NLLB-200",
+       "reviewer": "Codex（结构与术语）"
+      }
+     }
+    }
+   },
+   "validation_targets": [
+    "Model"
    ]
   }
  ]

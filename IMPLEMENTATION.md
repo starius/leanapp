@@ -3,6 +3,44 @@
 Companion to [PLAN.md](PLAN.md) (requirements and research). This file is the
 engineering plan we execute against. Status: **M1 delivered for user testing (v0.1.0)**.
 
+## Three additional university games (v0.7.0)
+
+The shared `content/games.json` catalog now has fourteen games and 1,112 levels.
+Abstract Algebra (46 levels) follows Linear Algebra in **University courses**;
+Quantum Computing (74) and Quantum Game/QIGame (113) follow Vector Calculus.
+Android and the desktop bundle both consume this grouping, ordering, source pins,
+credits and static translations. `tools/catalog_test.py` checks unique membership
+and matching Nix source pins.
+
+The Quantum Computing repository keeps its Lake package in `game/`. Optional
+`source_dir` metadata supports that layout in both build routes, source archives,
+validation gates and license collection; repository-root notices are retained.
+QIGame additionally builds its separate `Model` target, including its concrete
+matrix and transfer/MPS checks. Those build-only validation modules do not enlarge
+the playable Game import closure. Quantum Computing needs no Mathlib; Abstract
+Algebra imports 208 Mathlib modules and QIGame imports 43.
+
+The three games have 27 committed static catalogs: 14,508 entries across German,
+Spanish, French, Italian, Korean, Brazilian Portuguese, Russian, Ukrainian and
+Chinese. NLLB-200 drafts were generated locally, with reviewed titles, terminology
+and selected scientific explanations, plus code/math/markup preservation checks.
+Credits state the translator and Codex's technical review scope; native-speaker
+review remains pending. Model weights and translation dependencies are development
+inputs only, and are absent from normal builds and delivered bundles.
+
+`tools/replay_catalog.py` checks every authored reference using packed native Lean
+and the real GameServer API. All 233 new levels passed, along with empty/invalid
+proofs in each of their 23 worlds and returning to each game's first level.
+The browser catalog harness can replay all levels of selected games while reusing
+one engine instance per game. Android device validation requires an actual device;
+native replay and the APK build do not establish device runtime equivalence.
+
+The dated research inventory preserves both search exports, all 818 unique search
+matches and a separately followed canonical parent. Its 137 ranked entries
+distinguish 67 courses, five special formats, eight prototypes and 57 variants.
+The search export is incomplete, so this is a curated catalog, not a claim that
+every public Lean game has been found.
+
 ## Guiding decisions
 
 1. **Reuse the upstream Lean4Game client unchanged where possible.** The React

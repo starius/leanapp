@@ -264,7 +264,7 @@ index 2e0ee3c..fd515b7 100644
 +   */
 +  translations?: Record<
 +    string,
-+    { names?: string[]; app?: { reviewer: string; gaps?: boolean } }
++    { names?: string[]; app?: { reviewer: string; translator?: string; gaps?: boolean } }
 +  >
 +}
 +
@@ -320,7 +320,7 @@ index 0000000..cd94bdf
 +    ...(tr.app
 +      ? [
 +          t(tr.app.gaps ? 'credits.appGaps' : 'credits.appTranslation', {
-+            reviewer: tr.app.reviewer,
++            reviewer: tr.app.reviewer, translator: tr.app.translator ?? 'Claude and Codex',
 +          }),
 +        ]
 +      : []),
@@ -691,9 +691,9 @@ index 8e9c50d..8fef143 100644
 +    original: 'Originalspiel',
 +    license: 'Lizenz: {{license}}',
 +    translation: 'Übersetzung ({{language}}): {{names}}',
-+    appTranslation: 'maschinelle Übersetzung von Claude und Codex, geprüft von {{reviewer}}',
++    appTranslation: 'maschinelle Übersetzung von {{translator}}, geprüft von {{reviewer}}',
 +    appGaps:
-+      'fehlende Texte: maschinelle Übersetzung von Claude und Codex, geprüft von {{reviewer}}',
++      'fehlende Texte: maschinelle Übersetzung von {{translator}}, geprüft von {{reviewer}}',
 +  },
  } as const
 diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
@@ -830,8 +830,8 @@ index 0a030c0..7409244 100644
 +    original: 'Original game',
 +    license: 'License: {{license}}',
 +    translation: 'Translation ({{language}}): {{names}}',
-+    appTranslation: 'machine translation by Claude and Codex, reviewed by {{reviewer}}',
-+    appGaps: 'missing texts: machine translation by Claude and Codex, reviewed by {{reviewer}}',
++    appTranslation: 'machine translation by {{translator}}, reviewed by {{reviewer}}',
++    appGaps: 'missing texts: machine translation by {{translator}}, reviewed by {{reviewer}}',
 +  },
  } as const
 diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
@@ -997,9 +997,9 @@ index 183c834..7c55f37 100644
 +    original: 'Juego original',
 +    license: 'Licencia: {{license}}',
 +    translation: 'Traducción ({{language}}): {{names}}',
-+    appTranslation: 'traducción automática de Claude y Codex, revisada por {{reviewer}}',
++    appTranslation: 'traducción automática de {{translator}}, revisada por {{reviewer}}',
 +    appGaps:
-+      'textos que faltaban: traducción automática de Claude y Codex, revisada por {{reviewer}}',
++      'textos que faltaban: traducción automática de {{translator}}, revisada por {{reviewer}}',
 +  },
  } as const
 diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
@@ -1166,9 +1166,9 @@ index 4fbb0df..7f49b40 100644
 +    original: 'Jeu original',
 +    license: 'Licence : {{license}}',
 +    translation: 'Traduction ({{language}}) : {{names}}',
-+    appTranslation: 'traduction automatique par Claude et Codex, relue par {{reviewer}}',
++    appTranslation: 'traduction automatique par {{translator}}, relue par {{reviewer}}',
 +    appGaps:
-+      'textes manquants : traduction automatique par Claude et Codex, relue par {{reviewer}}',
++      'textes manquants : traduction automatique par {{translator}}, relue par {{reviewer}}',
 +  },
  } as const
 diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
@@ -1334,8 +1334,8 @@ index ca75cff..a42d43f 100644
 +    original: 'Gioco originale',
 +    license: 'Licenza: {{license}}',
 +    translation: 'Traduzione ({{language}}): {{names}}',
-+    appTranslation: 'traduzione automatica di Claude e Codex, rivista da {{reviewer}}',
-+    appGaps: 'testi mancanti: traduzione automatica di Claude e Codex, rivista da {{reviewer}}',
++    appTranslation: 'traduzione automatica di {{translator}}, rivista da {{reviewer}}',
++    appGaps: 'testi mancanti: traduzione automatica di {{translator}}, rivista da {{reviewer}}',
 +  },
  } as const
 diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
@@ -1499,8 +1499,8 @@ index f6c9340..d3e0d19 100644
 +    original: '원본 게임',
 +    license: '라이선스: {{license}}',
 +    translation: '번역({{language}}): {{names}}',
-+    appTranslation: 'Claude와 Codex의 기계 번역, {{reviewer}} 검토',
-+    appGaps: '누락된 텍스트: Claude와 Codex의 기계 번역, {{reviewer}} 검토',
++    appTranslation: '{{translator}}의 기계 번역, {{reviewer}} 검토',
++    appGaps: '누락된 텍스트: {{translator}}의 기계 번역, {{reviewer}} 검토',
 +  },
  } as const
 diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
@@ -1667,9 +1667,9 @@ index 8ac80b9..4476a1a 100644
 +    original: 'Jogo original',
 +    license: 'Licença: {{license}}',
 +    translation: 'Tradução ({{language}}): {{names}}',
-+    appTranslation: 'tradução automática de Claude e Codex, revisada por {{reviewer}}',
++    appTranslation: 'tradução automática de {{translator}}, revisada por {{reviewer}}',
 +    appGaps:
-+      'textos que faltavam: tradução automática de Claude e Codex, revisada por {{reviewer}}',
++      'textos que faltavam: tradução automática de {{translator}}, revisada por {{reviewer}}',
 +  },
  } as const
 diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
@@ -1835,8 +1835,8 @@ index c415724..8d316e0 100644
 +    original: 'Оригинальная игра',
 +    license: 'Лицензия: {{license}}',
 +    translation: 'Перевод ({{language}}): {{names}}',
-+    appTranslation: 'машинный перевод Claude и Codex, проверка: {{reviewer}}',
-+    appGaps: 'недостающие тексты: машинный перевод Claude и Codex, проверка: {{reviewer}}',
++    appTranslation: 'машинный перевод {{translator}}, проверка: {{reviewer}}',
++    appGaps: 'недостающие тексты: машинный перевод {{translator}}, проверка: {{reviewer}}',
 +  },
  } as const
 diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
@@ -2002,8 +2002,8 @@ index 7ee6465..2632240 100644
 +    original: 'Оригінальна гра',
 +    license: 'Ліцензія: {{license}}',
 +    translation: 'Переклад ({{language}}): {{names}}',
-+    appTranslation: 'машинний переклад Claude і Codex, перевірка: {{reviewer}}',
-+    appGaps: 'відсутні тексти: машинний переклад Claude і Codex, перевірка: {{reviewer}}',
++    appTranslation: 'машинний переклад {{translator}}, перевірка: {{reviewer}}',
++    appGaps: 'відсутні тексти: машинний переклад {{translator}}, перевірка: {{reviewer}}',
 +  },
  } as const
 diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
@@ -2168,7 +2168,7 @@ index 9aad2a8..0084c06 100644
 +    original: '原版游戏',
 +    license: '许可证：{{license}}',
 +    translation: '翻译（{{language}}）：{{names}}',
-+    appTranslation: 'Claude 和 Codex 机器翻译，{{reviewer}} 审校',
-+    appGaps: '缺失的文本：Claude 和 Codex 机器翻译，{{reviewer}} 审校',
++    appTranslation: '{{translator}} 机器翻译，{{reviewer}} 审校',
++    appGaps: '缺失的文本：{{translator}} 机器翻译，{{reviewer}} 审校',
 +  },
  } as const

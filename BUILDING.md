@@ -78,11 +78,12 @@ Every part is a package of the flake (`nix build .#NAME`):
 | `web`, `web-nng4`, `web-with-docs` | standalone browser files: full catalog, NNG sample, or full catalog with documentation |
 | `web-engine`, `web-client`, `web-credits` | the browser's wasm64 engine, desktop client, and license notices |
 | `web-tests` | browser runtime and packaging unit tests, including read-only Nix inputs |
+| `catalog-tests` | every game appears once in its group and matches its generated source pin |
 | `lean`, `ndk`, `aapt2`, `androidSdk` | the tools |
 
 The games are built one after another: a game's `lake build` uses every core and a lot of
 memory. `nix flake check` runs `toolchain-test`, which exercises the Android tools,
-and `web-tests` for the browser runtime and packaging.
+`web-tests` for the browser runtime and packaging, and `catalog-tests` for the shared catalog.
 
 Google ships the NDK's compiler toolchain and `aapt2` only for x86_64 Linux. On an aarch64
 host the flake runs these same programs under QEMU user-mode emulation (`nix/x86-64.nix`,
@@ -103,6 +104,11 @@ takes an hour.
   each Lake package of their manifests, doc-gen4 with the packages of its manifest, and MathJax.
   `nix/update-sources.py` regenerates it from `content/games.json` and the games' and
   doc-gen4's `lake-manifest.json`.
+- `content/games.json` is shared by APK and web, including groups, credits and translations.
+  `source_dir` selects a nested Lake workspace (default `.`); root notices remain included.
+  `validation_targets` builds extra correctness models, such as QIGame's `Model`, before
+  packing. Only the `Game` import closure is distributed, so a validation-only model does
+  not enlarge the runtime libraries. Both the Nix and manual builders honor these fields.
 - `nix/hashes.json`: hashes known only from a build: the Mathlib cache and the client's npm
   packages. To update one, set it to `""` and build: Nix reports the new hash.
 - `nix/gradle-deps.json`: the Gradle and Maven artifacts (nixpkgs' Gradle support). To update
@@ -189,7 +195,8 @@ The Lean console's page is bundled with esbuild and @leanprover/unicode-input fr
 For every game of `content/games.json`, this:
 1. clones the game at its pinned commit into `build/src`;
 2. fetches Mathlib's prebuilt files where the game uses Mathlib (`lake exe cache get`);
-3. builds it with the package versions in its `lake-manifest.json`;
+3. builds its Lake workspace with the versions in its `lake-manifest.json`, including any
+   `validation_targets`;
 4. packs it with `content/pack_game.py`.
 
 Then `content/finalize_content.py` applies the app's translations of the games and its changes

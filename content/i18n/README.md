@@ -21,3 +21,18 @@ e.g. `Game.lean:52`) to replacements by language: `{"Game.lean:52": {"en": [[OLD
 [[OLD, NEW]], ...}}`. Each OLD must occur once in that language's text, and every language
 with a translation of the entry must be listed, as well as `en`, so that no language keeps the
 website's text. The catalogs stay as the game's own would be; the overrides are the app's.
+
+The Abstract Algebra Game, The Quantum Computing Game and Quantum Game have static
+catalogs for the nine additional interface languages. Drafts use local NLLB-200
+(`JustFrederik/nllb-200-distilled-600M-ct2-int8`, revision
+`302d78f00e6fdb50a1064059df7c392b735e9d05`), with code/math/markup checks,
+terminology edits and reviewed display titles by Codex. Native-speaker review
+remains useful. The headers record this scope; the credits identify the actual
+translator and technical reviewer, without assigning review to the user.
+
+`tools/translate_catalog.py` prepares resumable drafts using a separately supplied
+CTranslate2 model; `tools/prepare_game_translations.py` assembles and checks the
+built templates, with display titles from `tools/translation_terms.json`. These
+are development tools. Model weights and translation libraries are not included
+in the APK or browser bundle, and normal Nix builds only consume the committed
+static catalogs. No translation service is contacted at runtime.

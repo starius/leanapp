@@ -115,6 +115,7 @@ def main():
             src = Path(a.games_src) / f"{g['repo']}-{g['commit'][:12]}"
             patched = f" (patched at build time by app/content/patches/{g['repo']})" if g.get("patches") else ""
             add_git(src, g["commit"], f"games/{g['owner']}__{g['repo']}", f"game {g['owner']}/{g['repo']}{patched}")
+            src = src / g.get("source_dir", ".")
             for p in json.loads((src / "lake-manifest.json").read_text())["packages"]:
                 key = (p["name"], p["rev"])
                 if key in seen:
