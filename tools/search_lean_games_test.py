@@ -72,6 +72,46 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(result['items'][0]['path'], 'game/Game.lean')
         self.assertNotIn('fragment', json.dumps(result))
 
+    def test_empty_positive_control_prevents_false_success_for_global_code_search(self):
+        queries = []
+
+        class API:
+            def search(self, kind, query, page):
+                queries.append(query)
+                return {'total_count': 0, 'items': []}
+
+        report = {'searches': [], 'warnings': []}
+
+        def save(record=None):
+            if record is not None:
+                report['searches'].append(record)
+
+        survey.collect_code_searches(API(), 10, report, save)
+        self.assertEqual(len(queries), 1)
+        self.assertFalse(report['code_search_verified'])
+        self.assertTrue(report['warnings'])
+        self.assertEqual(len(report['skipped_code_queries']), len(survey.CODE_QUERIES))
+
+    def test_positive_control_allows_real_zero_result_queries(self):
+        match = {'repository': {'full_name': 'leanprover-community/NNG4', 'private': False},
+                 'path': 'Game.lean', 'html_url': 'https://github.com/leanprover-community/NNG4/blob/main/Game.lean',
+                 'sha': 'file-sha'}
+
+        class API:
+            def search(self, kind, query, page):
+                return {'total_count': 1, 'items': [match]} if 'repo:' in query else {'total_count': 0, 'items': []}
+
+        report = {'searches': [], 'warnings': []}
+
+        def save(record=None):
+            if record is not None:
+                report['searches'].append(record)
+
+        survey.collect_code_searches(API(), 10, report, save)
+        self.assertTrue(report['code_search_verified'])
+        self.assertEqual(len(report['searches']), len(survey.CODE_QUERIES) + 1)
+        self.assertFalse(report['warnings'])
+
 
 if __name__ == '__main__':
     unittest.main()

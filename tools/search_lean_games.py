@@ -27,14 +27,18 @@ REPOSITORY_QUERIES = [
     'bioinformatics language:Lean is:public',
     'cryptography game language:Lean is:public',
 ]
+# REST code search uses the legacy syntax. `is:public` is a repository-search
+# qualifier, not a supported legacy code qualifier; it silently returned zero
+# even for MakeGame. Export filtering below still excludes private matches.
+CODE_SEARCH_CONTROL = 'MakeGame filename:Game.lean repo:leanprover-community/NNG4'
 CODE_QUERIES = [
-    'GameServer filename:lakefile.lean fork:true is:public',
-    'GameServer filename:lakefile.toml fork:true is:public',
-    'MakeGame filename:Game.lean fork:true is:public',
-    'World Nash language:Lean fork:true is:public',
-    'World DNA language:Lean fork:true is:public',
-    'World bioinformatics language:Lean fork:true is:public',
-    'World cryptography language:Lean fork:true is:public',
+    'GameServer filename:lakefile.lean fork:true',
+    'GameServer filename:lakefile.toml fork:true',
+    'MakeGame filename:Game.lean fork:true',
+    'World Nash language:Lean fork:true',
+    'World DNA language:Lean fork:true',
+    'World bioinformatics language:Lean fork:true',
+    'World cryptography language:Lean fork:true',
 ]
 REPOSITORY_FIELDS = (
     'full_name', 'html_url', 'description', 'default_branch', 'fork', 'archived',
@@ -108,11 +112,26 @@ def collect_search(api, kind, query, max_pages, save):
     return record
 
 
+def collect_code_searches(api, max_pages, report, save):
+    control = collect_search(api, 'code', CODE_SEARCH_CONTROL, 1, save)
+    control['purpose'] = 'known_public_positive_control'
+    report['code_search_verified'] = bool(control['items']) and 'error' not in control
+    if report['code_search_verified']:
+        for query in CODE_QUERIES:
+            collect_search(api, 'code', query, max_pages, save)
+    else:
+        report['warnings'].append('Known public MakeGame control returned no usable match. '
+                                  'Code search is unverified; zero results do not establish absence.')
+        report['skipped_code_queries'] = CODE_QUERIES
+    save()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--output', type=Path, default=Path('lean-game-search.json'))
     parser.add_argument('--max-pages', type=int, choices=range(1, 11), default=10,
                         metavar='1..10', help='maximum pages per query (default: 10)')
+    parser.add_argument('--code-only', action='store_true', help='skip repository searches already collected')
     args = parser.parse_args()
     if not shutil.which('gh'):
         parser.error('Install GitHub CLI (gh) and authenticate on this machine first.')
@@ -120,9 +139,11 @@ def main():
     if auth.returncode:
         parser.error('gh is not authenticated to github.com here; run on your authenticated machine.')
     report = {
-        'schema_version': 1,
+        'schema_version': 2,
         'started_at': datetime.now(timezone.utc).isoformat(),
         'run_finished': False,
+        'code_search_verified': False,
+        'warnings': [],
         'limitations': ['GitHub indexes default branches, not every branch or pull request.',
                         'Search results may be incomplete or capped; inspect every search record.',
                         'Matches include templates, libraries and solutions, not just playable games.',
@@ -140,9 +161,10 @@ def main():
 
     api = GitHub()
     try:
-        for kind, queries in [('repositories', REPOSITORY_QUERIES), ('code', CODE_QUERIES)]:
-            for query in queries:
-                collect_search(api, kind, query, args.max_pages, save)
+        if not args.code_only:
+            for query in REPOSITORY_QUERIES:
+                collect_search(api, 'repositories', query, args.max_pages, save)
+        collect_code_searches(api, args.max_pages, report, save)
         report['run_finished'] = True
         report['finished_at'] = datetime.now(timezone.utc).isoformat()
     except KeyboardInterrupt:
@@ -151,8 +173,9 @@ def main():
     finally:
         save()
     errors = sum('error' in row for row in report['searches'])
-    print(f'Saved {args.output.resolve()} ({errors} failed queries).', file=sys.stderr)
-    return 1 if errors else 0
+    print(f'Saved {args.output.resolve()} ({errors} failed queries; '
+          f'code search verified: {report["code_search_verified"]}).', file=sys.stderr)
+    return 1 if errors or not report['code_search_verified'] else 0
 
 
 if __name__ == '__main__':

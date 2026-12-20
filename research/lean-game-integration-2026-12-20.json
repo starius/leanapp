@@ -1,0 +1,4514 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-20T01:38:06.384110+00:00",
+  "input_path": "/home/user/QubesIncoming/github/lean-game-search.json",
+  "input_sha256": "c71988db18aa8837deee52a42011dddd82b6882b2717c20252419ff78a9641b8",
+  "input_run_finished": true,
+  "unique_repositories_in_input": 267,
+  "input_search_summary": [
+    {
+      "kind": "repositories",
+      "query": "lean4game in:name,description,readme fork:false is:public",
+      "total_count": 222,
+      "pages": 3,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "repositories",
+      "query": "GameServer in:readme language:Lean is:public",
+      "total_count": 25,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "repositories",
+      "query": "GameSkeleton in:readme language:Lean is:public",
+      "total_count": 13,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "repositories",
+      "query": "\"game theory\" language:Lean is:public",
+      "total_count": 27,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "repositories",
+      "query": "bioinformatics language:Lean is:public",
+      "total_count": 11,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "repositories",
+      "query": "cryptography game language:Lean is:public",
+      "total_count": 2,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "code",
+      "query": "GameServer filename:lakefile.lean fork:true is:public",
+      "total_count": 0,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "code",
+      "query": "GameServer filename:lakefile.toml fork:true is:public",
+      "total_count": 0,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "code",
+      "query": "MakeGame filename:Game.lean fork:true is:public",
+      "total_count": 0,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "code",
+      "query": "World Nash language:Lean fork:true is:public",
+      "total_count": 0,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "code",
+      "query": "World DNA language:Lean fork:true is:public",
+      "total_count": 0,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "code",
+      "query": "World bioinformatics language:Lean fork:true is:public",
+      "total_count": 0,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    },
+    {
+      "kind": "code",
+      "query": "World cryptography language:Lean fork:true is:public",
+      "total_count": 0,
+      "pages": 1,
+      "capped": false,
+      "incomplete_results": false,
+      "error": null
+    }
+  ],
+  "input_code_search_reliable": false,
+  "input_code_search_issue": "All seven code searches returned zero. The helper used is:public, which is not supported in legacy REST code search. Corrected helper removes it from code queries, retains output filtering, and requires a known-public positive control.",
+  "corrected_helper_path": "/home/user/leanapp/tools/search_lean_games.py",
+  "target_lean": "leanprover/lean4:v4.36.0",
+  "target_platforms": [
+    "Android native",
+    "desktop browser WebAssembly"
+  ],
+  "ranking_basis": "Estimated engineering effort from source/dependency/localization review. Existing-language UI and English-readable game text are the baseline. Preserving current ten-language coverage adds game-text localization/review; reuse any available upstream translations only after coverage checks.",
+  "ranking_is_measured_effort": false,
+  "methodology": [
+    "Compared every repository result with the local catalog and prior dated survey.",
+    "Inspected game-oriented source trees without executing or building third-party code.",
+    "Followed source-module imports and counted Level declarations after masking Lean strings and comments; metadata package layouts were checked separately.",
+    "Read version pins, language declarations, native prose samples, license filenames/notices, model assumptions, unfinished-proof indicators and special runtime requirements.",
+    "An imported GameApi module is expected from current GameServer; it is not by itself a custom or missing game API."
+  ],
+  "limitations": [
+    "These are integration candidates and reuse opportunities, not release-ready compatibility certifications.",
+    "No new game was built, reference-proof replayed, or tested on Android or WebAssembly in this research pass.",
+    "The faulty global-code-search portion prevents an exhaustive claim about all public Lean games. Private, unindexed and non-default-branch projects are outside coverage.",
+    "Source counts are active Level commands reachable from the selected entry, not guaranteed completable levels. README totals can differ.",
+    "Placeholder-token and axiom locations are review indicators. Quoted tactic documentation, deliberate authoring branches and abstract-model assumptions are not automatically invalid puzzles.",
+    "License notices are an initial check, not a legal or full asset/dependency audit.",
+    "Cryptography project assessments cover metadata and correctness/security-proof teaching subsets; no attack lessons were inspected, ported or evaluated."
+  ],
+  "localization": {
+    "app_ui_languages_current": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ko",
+      "pt-BR",
+      "ru",
+      "uk",
+      "zh"
+    ],
+    "new_native_ui_options_if_preserved": [
+      "ja",
+      "fi",
+      "ca"
+    ],
+    "notes": [
+      "Game-text translation and application UI translation are separate tasks.",
+      "Japanese/Finnish courses can be translated into existing languages; selectable native UI additionally needs ja/fi interface support.",
+      "German/Spanish/Chinese UI is already supported, but each new course still needs its own text translations for equivalent coverage.",
+      "Legacy English/German/Spanish/Finnish and combined language labels should be normalized to ISO language codes during ports.",
+      "Some sources declare en while their actual prose is Japanese or Chinese; those metadata tags need correction.",
+      "Controlled-English Verbose Lean proof syntax is a parser feature and cannot be localized just by translating UI strings."
+    ]
+  },
+  "summary_counts": {
+    "main_course_rows": 66,
+    "special_runtime_rows": 5,
+    "prototype_rows": 8,
+    "variant_rows": 16,
+    "excluded_source_trees": 93,
+    "assessed_source_trees": 185
+  },
+  "ranked_entries": [
+    {
+      "repository": "PeterQJD/AbstractAlgebraGame",
+      "url": "https://github.com/PeterQJD/AbstractAlgebraGame",
+      "lean": "v4.36.0",
+      "active_source_levels": 46,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/PeterQJD/AbstractAlgebraGame/blob/00482712ccb03f639ffe8193fd21fc464b91aa41/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/Custom/MyNat/Addition.lean",
+          "line": 11
+        },
+        {
+          "path": "Game/Custom/MyNat/Addition.lean",
+          "line": 13
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 1,
+      "effort_band_description": "Current engine, English, conventional game interface",
+      "title": "Abstract Algebra Game",
+      "native_languages": "English",
+      "required_work": "Current Lean/GameServer; ordinary packaging. Review its abstract arithmetic assumptions and run all completion gates.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 1
+    },
+    {
+      "repository": "tachyonicbytes/lean4quantum-game",
+      "url": "https://github.com/tachyonicbytes/lean4quantum-game",
+      "lean": "v4.36.0",
+      "active_source_levels": 74,
+      "source_entry": "game/Game.lean",
+      "source_entry_url": "https://github.com/tachyonicbytes/lean4quantum-game/blob/7e648596343bfc9b10601d627aa4920a4815c14f/game/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 1,
+      "effort_band_description": "Current engine, English, conventional game interface",
+      "title": "Quantum Computing Game",
+      "native_languages": "English",
+      "required_work": "Current Lean; no Mathlib. Add canonical game/ package/source-directory support and validate the idealized quantum models.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 2
+    },
+    {
+      "repository": "emilyriehl/VerboseReintroductionToProofs",
+      "url": "https://github.com/emilyriehl/VerboseReintroductionToProofs",
+      "lean": "v4.36.0",
+      "active_source_levels": 158,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/emilyriehl/VerboseReintroductionToProofs/blob/f2147dee31b151c68b98d41bcad3ba01c4ab04ac/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/Metadata/Tactic/Xyzzy.lean",
+          "line": 6
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 1,
+      "effort_band_description": "Current engine, English, conventional game interface",
+      "title": "Verbose Reintroduction to Proofs",
+      "native_languages": "English",
+      "required_work": "Current Lean/Mathlib; add verbose dependency. Controlled-English proof syntax and authoring helpers need regression checks; overlaps our Riehl course.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 3
+    },
+    {
+      "repository": "etjoa002/QIGame",
+      "url": "https://github.com/etjoa002/QIGame",
+      "lean": "v4.36.0",
+      "active_source_levels": 113,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/etjoa002/QIGame/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/Core.lean",
+          "line": 237
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 1,
+      "effort_band_description": "Current engine, English, conventional game interface",
+      "title": "Quantum Information Game",
+      "native_languages": "English",
+      "required_work": "Current Lean; 113 actual levels. Review abstract rules and run its separate concrete-model validation target; Mathlib is used.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 4
+    },
+    {
+      "repository": "tachyonicbytes/lean4physics-game",
+      "url": "https://github.com/tachyonicbytes/lean4physics-game",
+      "lean": "v4.36.0",
+      "active_source_levels": 33,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/tachyonicbytes/lean4physics-game/blob/1bae85e5a5c9dde1abef66971c931c597f9e8e4d/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 1,
+      "effort_band_description": "Current engine, English, conventional game interface",
+      "title": "Exploring Physlib",
+      "native_languages": "English",
+      "required_work": "Current Lean; add pinned Physlib. Measure new library size and RAM before bundling.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 5
+    },
+    {
+      "repository": "Jlh18/GroupTheoryGame",
+      "url": "https://github.com/Jlh18/GroupTheoryGame",
+      "lean": "v4.35.0",
+      "active_source_levels": 6,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/Jlh18/GroupTheoryGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Imperial Group Theory",
+      "native_languages": "English",
+      "required_work": "Port 4.35 to 4.36 and update GameServer/Mathlib; small six-level course.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 6
+    },
+    {
+      "repository": "alainchmt/CAPGame",
+      "url": "https://github.com/alainchmt/CAPGame",
+      "lean": "v4.37.0",
+      "active_source_levels": 10,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/alainchmt/CAPGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Computer Assisted Proofs (CAP)",
+      "native_languages": "English",
+      "required_work": "Backport 4.37 to 4.36, or evaluate a coordinated engine upgrade; update GameServer/Mathlib.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 7
+    },
+    {
+      "repository": "RexRowan/CliffordGame",
+      "url": "https://github.com/RexRowan/CliffordGame",
+      "lean": "v4.23.0",
+      "active_source_levels": 7,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/RexRowan/CliffordGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Clifford Quantum-Circuit Game",
+      "native_languages": "English",
+      "required_work": "Port 4.23; seven pure-Lean circuit-equivalence puzzles, separate from its Python/Qiskit companion.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 8
+    },
+    {
+      "repository": "linglib-community/heim-kratzer-lean4",
+      "url": "https://github.com/linglib-community/heim-kratzer-lean4",
+      "lean": "v4.35.0",
+      "active_source_levels": 24,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/linglib-community/heim-kratzer-lean4/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Three-Valued Semantics",
+      "native_languages": "English",
+      "required_work": "Port 4.35 to 4.36; formal linguistics, truth tables and compositional semantics.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 9
+    },
+    {
+      "repository": "CRGibbons-Lab/algebra-game",
+      "url": "https://github.com/CRGibbons-Lab/algebra-game",
+      "lean": "v4.23.0",
+      "active_source_levels": 16,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/CRGibbons-Lab/algebra-game/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Algebra Game: rings",
+      "native_languages": "English",
+      "required_work": "Port 4.23 GameServer and dependencies; small ring-facts course following NNG.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 10
+    },
+    {
+      "repository": "gihanmarasingha/jsps2025_game",
+      "url": "https://github.com/gihanmarasingha/jsps2025_game",
+      "lean": "v4.22.0",
+      "active_source_levels": 8,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/gihanmarasingha/jsps2025_game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "JSPS Group-Theory Workshop",
+      "native_languages": "English",
+      "required_work": "Port 4.22; eight short lessons. Older group-theory-lean4 version has the same statement signatures.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 11
+    },
+    {
+      "repository": "adam0white/lean-experiments",
+      "url": "https://github.com/adam0white/lean-experiments",
+      "lean": "v4.23.0",
+      "active_source_levels": 15,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/adam0white/lean-experiments/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Logic for Engineers",
+      "native_languages": "English",
+      "required_work": "Port 4.23 to 4.36 and update GameServer/Mathlib.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 12
+    },
+    {
+      "repository": "stepan2698-cpu/Stepans-Lean-Game",
+      "url": "https://github.com/stepan2698-cpu/Stepans-Lean-Game",
+      "lean": "v4.23.0",
+      "active_source_levels": 8,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/stepan2698-cpu/Stepans-Lean-Game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Stepan's Number-Theory Game",
+      "native_languages": "English",
+      "required_work": "Port 4.23; eight-level draft toward the fundamental theorem of arithmetic.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 13
+    },
+    {
+      "repository": "artdol/MicroeconomicsGame",
+      "url": "https://github.com/artdol/MicroeconomicsGame",
+      "lean": "v4.23.0",
+      "active_source_levels": 20,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/artdol/MicroeconomicsGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Microeconomics Game",
+      "native_languages": "English",
+      "required_work": "Port 4.23; preferences, choice and utility. This is not a dedicated Nash-equilibrium course.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 14
+    },
+    {
+      "repository": "cherkis/Math323Game",
+      "url": "https://github.com/cherkis/Math323Game",
+      "lean": "v4.23.0",
+      "active_source_levels": 27,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/cherkis/Math323Game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Math 323: proof writing",
+      "native_languages": "English",
+      "required_work": "Port 4.23; course on logic, sets, functions, cardinality and elementary analysis.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 15
+    },
+    {
+      "repository": "alyata/ImperialDMGame",
+      "url": "https://github.com/alyata/ImperialDMGame",
+      "lean": "v4.23.0",
+      "active_source_levels": 30,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/alyata/ImperialDMGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Imperial Discrete Mathematics",
+      "native_languages": "English",
+      "required_work": "Port 4.23; logic and discrete-mathematics course.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 16
+    },
+    {
+      "repository": "Anup-Nayak/Games-of-Computation",
+      "url": "https://github.com/Anup-Nayak/Games-of-Computation",
+      "lean": "v4.23.0",
+      "active_source_levels": 58,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/Anup-Nayak/Games-of-Computation/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Games of Computation",
+      "native_languages": "English",
+      "required_work": "Port 4.23; automata, regular languages, closure and non-regularity.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 17
+    },
+    {
+      "repository": "pkriti48/bsc-thesis",
+      "url": "https://github.com/pkriti48/bsc-thesis",
+      "lean": "v4.23.0",
+      "active_source_levels": 35,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/pkriti48/bsc-thesis/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Pumping Lemma Game (thesis)",
+      "native_languages": "English",
+      "required_work": "Port 4.23; compare content with the older 29-level pumping-lemma game to avoid redundant courses.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 18
+    },
+    {
+      "repository": "Lean-zh/GlimpseToGame",
+      "url": "https://github.com/Lean-zh/GlimpseToGame",
+      "lean": "v4.23.0",
+      "active_source_levels": 49,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/Lean-zh/GlimpseToGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en",
+        "zh"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 2,
+      "effort_band_description": "Smaller or nearby-version ports",
+      "title": "Glimpse to Game",
+      "native_languages": "English, Chinese",
+      "required_work": "Port 4.23; upstream includes English and Chinese material.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 19
+    },
+    {
+      "repository": "william10310406/reals-game",
+      "url": "https://github.com/william10310406/reals-game",
+      "lean": "v4.35.0",
+      "active_source_levels": 177,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/william10310406/reals-game/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Build the Reals",
+      "native_languages": "English",
+      "required_work": "Port 4.35; no Mathlib, but 177 levels and custom arithmetic/completeness development require broad validation.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 20
+    },
+    {
+      "repository": "EternalRecursion121/echelon",
+      "url": "https://github.com/EternalRecursion121/echelon",
+      "lean": "v4.35.0",
+      "active_source_levels": 243,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/EternalRecursion121/echelon/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Echelon: linear algebra",
+      "native_languages": "English",
+      "required_work": "Port 4.35; 243 source levels. Its optional PDF/tutorial export workflow is separate from proof checking.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 21
+    },
+    {
+      "repository": "iulian-birlica/lean4game-algorithms",
+      "url": "https://github.com/iulian-birlica/lean4game-algorithms",
+      "lean": "v4.28.0",
+      "active_source_levels": 27,
+      "source_entry": "game/Game.lean",
+      "source_entry_url": "https://github.com/iulian-birlica/lean4game-algorithms/blob/HEAD/game/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Algorithms Game",
+      "native_languages": "English",
+      "required_work": "Port 4.28 and its nested game/ package; structural induction and asymptotic reasoning.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 22
+    },
+    {
+      "repository": "jessealama/leanpvgame",
+      "url": "https://github.com/jessealama/leanpvgame",
+      "lean": "v4.26.0",
+      "active_source_levels": 69,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/jessealama/leanpvgame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Program Verification Game (Alama)",
+      "native_languages": "English",
+      "required_work": "Port 4.26 and its verification libraries; separate curriculum from the already bundled verification game.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 23
+    },
+    {
+      "repository": "math-xmum/AbstractAlgebra",
+      "url": "https://github.com/math-xmum/AbstractAlgebra",
+      "lean": "v4.28.0",
+      "active_source_levels": 71,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/math-xmum/AbstractAlgebra/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Abstract Algebra (math-xmum)",
+      "native_languages": "English",
+      "required_work": "Port 4.28; groups, rings, substructures and homomorphisms.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 24
+    },
+    {
+      "repository": "JayDogon/lean-number-theory-game",
+      "url": "https://github.com/JayDogon/lean-number-theory-game",
+      "lean": "v4.36.0",
+      "active_source_levels": 62,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/JayDogon/lean-number-theory-game/blob/82bd3ae8b6ad62513f97db813f1bab206d51753d/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "The Prime Atlas",
+      "native_languages": "English",
+      "required_work": "Lean already matches, but adapt its patched local GameServer dependency/checking policy and packaging.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 25
+    },
+    {
+      "repository": "Anchen0823/lean-odyssey",
+      "url": "https://github.com/Anchen0823/lean-odyssey",
+      "lean": "v4.36.0",
+      "active_source_levels": 520,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/Anchen0823/lean-odyssey/blob/e9ae71766ab6884bcd565c1b4d111370f24825b9/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "zh"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Lean Odyssey",
+      "native_languages": "Chinese",
+      "required_work": "Lean already matches; large Chinese course. Localize 520 lessons as needed; includes nine finite-game strategy lessons.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 26
+    },
+    {
+      "repository": "secondcart/TextI",
+      "url": "https://github.com/secondcart/TextI",
+      "lean": "v4.36.0",
+      "active_source_levels": 145,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/secondcart/TextI/blob/818c408d22f36e055be7b5d9263f3fdad88fa08e/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "TextI: introductory proofs",
+      "native_languages": "Japanese",
+      "required_work": "Lean already matches. Japanese prose needs localization into our languages or native ja UI support; correct its en metadata tag.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 27
+    },
+    {
+      "repository": "bjornarhem/topology_lean_game",
+      "url": "https://github.com/bjornarhem/topology_lean_game",
+      "lean": "v4.23.0",
+      "active_source_levels": 88,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/bjornarhem/topology_lean_game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Topology Game (Bjornarhem)",
+      "native_languages": "English",
+      "required_work": "Port 4.23 and Mathlib topology APIs; 88 source levels.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 28
+    },
+    {
+      "repository": "timothy-all/FTAGame",
+      "url": "https://github.com/timothy-all/FTAGame",
+      "lean": "v4.23.0",
+      "active_source_levels": 86,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/timothy-all/FTAGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/Metadata.lean",
+          "line": 244
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Fundamental Theorem of Arithmetic",
+      "native_languages": "English",
+      "required_work": "Port 4.23; audit the custom power-helper assumption and completion behavior.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 29
+    },
+    {
+      "repository": "IreneGarnelo/upb_lean_intro",
+      "url": "https://github.com/IreneGarnelo/upb_lean_intro",
+      "lean": "v4.23.0",
+      "active_source_levels": 47,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/IreneGarnelo/upb_lean_intro/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "de"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Lean Proof Workshop",
+      "native_languages": "German",
+      "required_work": "Port 4.23. German UI already exists; add other game-text translations. Quoted sorry documentation is not an unfinished proof.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 30
+    },
+    {
+      "repository": "lionelsemion/my-lean-games",
+      "url": "https://github.com/lionelsemion/my-lean-games",
+      "lean": "v4.23.0",
+      "active_source_levels": 38,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/lionelsemion/my-lean-games/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "de"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Linear Algebra II",
+      "native_languages": "German",
+      "required_work": "Port 4.23. German course; review localization and overlap with existing linear algebra.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 31
+    },
+    {
+      "repository": "matematiflo/HeidelbergLeanGame",
+      "url": "https://github.com/matematiflo/HeidelbergLeanGame",
+      "lean": "v4.22.0",
+      "active_source_levels": 17,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/matematiflo/HeidelbergLeanGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Heidelberg Lean Game",
+      "native_languages": "English",
+      "required_work": "Port 4.22; validate all authored proof branches and the 17 active levels.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 32
+    },
+    {
+      "repository": "NUS-Math-Formalization/CS1231Skeleton",
+      "url": "https://github.com/NUS-Math-Formalization/CS1231Skeleton",
+      "lean": "v4.7.0",
+      "active_source_levels": 17,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/NUS-Math-Formalization/CS1231Skeleton/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "CS1231 Discrete Mathematics",
+      "native_languages": "English",
+      "required_work": "Port 4.7 and normalize legacy language tags. Two efessas repositories repeat the same statement signatures.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 33
+    },
+    {
+      "repository": "nlohrer/proof-game-pumping-lemma",
+      "url": "https://github.com/nlohrer/proof-game-pumping-lemma",
+      "lean": "v4.7.0",
+      "active_source_levels": 29,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/nlohrer/proof-game-pumping-lemma/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Proof Game for the Pumping Lemma",
+      "native_languages": "English",
+      "required_work": "Port 4.7 and automata/Mathlib APIs. The quoted sorry tactic name is documentation, not a reference-proof hole.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 34
+    },
+    {
+      "repository": "rossprogram/integer-game",
+      "url": "https://github.com/rossprogram/integer-game",
+      "lean": "v4.7.0",
+      "active_source_levels": 10,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/rossprogram/integer-game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Ross Integer Game",
+      "native_languages": "English",
+      "required_work": "Port 4.7 and normalize legacy language tags.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 35
+    },
+    {
+      "repository": "suhas11A/lean_game",
+      "url": "https://github.com/suhas11A/lean_game",
+      "lean": "v4.7.0",
+      "active_source_levels": 36,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/suhas11A/lean_game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Infinite Descent into Pure Mathematics",
+      "native_languages": "English",
+      "required_work": "Port 4.7 and review course completeness, inventory and old Mathlib references.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 36
+    },
+    {
+      "repository": "kisonecat/topology-game",
+      "url": "https://github.com/kisonecat/topology-game",
+      "lean": "v4.7.0",
+      "active_source_levels": 8,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/kisonecat/topology-game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Topology Game (Kisonecat)",
+      "native_languages": "English",
+      "required_work": "Port 4.7 and Mathlib topology APIs; eight active lessons.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 37
+    },
+    {
+      "repository": "AlexBrodbelt/metric-spaces-and-topology-game",
+      "url": "https://github.com/AlexBrodbelt/metric-spaces-and-topology-game",
+      "lean": "v4.6.0",
+      "active_source_levels": 11,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/AlexBrodbelt/metric-spaces-and-topology-game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Metric Spaces and Topology",
+      "native_languages": "English",
+      "required_work": "Port 4.6; 11 active lessons despite its default title.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 38
+    },
+    {
+      "repository": "keaidemao/LeanGameHEGL",
+      "url": "https://github.com/keaidemao/LeanGameHEGL",
+      "lean": "v4.7.0",
+      "active_source_levels": 6,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/keaidemao/LeanGameHEGL/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Heidelberg Lean Prototype",
+      "native_languages": "English",
+      "required_work": "Port 4.7; six-lesson prototype needs a completeness/pedagogy review.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 39
+    },
+    {
+      "repository": "HyperionU/huLean",
+      "url": "https://github.com/HyperionU/huLean",
+      "lean": "v4.7.0",
+      "active_source_levels": 69,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/HyperionU/huLean/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/Addition/L02_succadd.lean",
+          "line": 34
+        }
+      ],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/NatHU/Addition.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/NatHU/Addition.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/NatHU/Multiplication.lean",
+          "line": 11
+        },
+        {
+          "path": "Game/NatHU/Multiplication.lean",
+          "line": 14
+        },
+        {
+          "path": "Game/NatHU/Power.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/NatHU/Power.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/Tactic/xyzzy.lean",
+          "line": 6
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "huLean: introductory Lean",
+      "native_languages": "English",
+      "required_work": "Port 4.7; audit authored branch placeholders and custom arithmetic assumptions.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 40
+    },
+    {
+      "repository": "EricTianC/lean4-sfd2025",
+      "url": "https://github.com/EricTianC/lean4-sfd2025",
+      "lean": "v4.22.0",
+      "active_source_levels": 5,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/EricTianC/lean4-sfd2025/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "zh"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "SFD 2025 Lean Workshop",
+      "native_languages": "Chinese",
+      "required_work": "Port 4.22; Chinese source text. Correct language metadata and add translations as needed.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 41
+    },
+    {
+      "repository": "yanjiawe/A-Discrete-Mathematics-Learning-Game-Based-on-Lean-4",
+      "url": "https://github.com/yanjiawe/A-Discrete-Mathematics-Learning-Game-Based-on-Lean-4",
+      "lean": "v4.23.0",
+      "active_source_levels": 76,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/yanjiawe/A-Discrete-Mathematics-Learning-Game-Based-on-Lean-4/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Chinese Discrete Mathematics",
+      "native_languages": "Chinese",
+      "required_work": "Port 4.23; Chinese prose, despite en source metadata. Localize and validate its multiple play modes.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 42
+    },
+    {
+      "repository": "ColorlessBoy/Lean4QuickStart",
+      "url": "https://github.com/ColorlessBoy/Lean4QuickStart",
+      "lean": "v4.7.0",
+      "active_source_levels": 23,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/ColorlessBoy/Lean4QuickStart/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "Chinese"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Lean4 Quick Start",
+      "native_languages": "Chinese",
+      "required_work": "Port 4.7; Chinese course and legacy language tags.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 43
+    },
+    {
+      "repository": "pabsansig/SpecGame",
+      "url": "https://github.com/pabsansig/SpecGame",
+      "lean": "v4.7.0",
+      "active_source_levels": 47,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/pabsansig/SpecGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "Spanish"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Spectrum Game: commutative algebra",
+      "native_languages": "Spanish",
+      "required_work": "Port 4.7 and advanced Mathlib algebra APIs; Spanish course, with existing es app UI.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 44
+    },
+    {
+      "repository": "csharpython/re_nat_game",
+      "url": "https://github.com/csharpython/re_nat_game",
+      "lean": "v4.7.0",
+      "active_source_levels": 64,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/csharpython/re_nat_game/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/MyObj/MyNat/Function.lean",
+          "line": 12
+        },
+        {
+          "path": "Game/MyObj/MyNat/Function.lean",
+          "line": 14
+        },
+        {
+          "path": "Game/MyObj/MyNat/Function.lean",
+          "line": 22
+        },
+        {
+          "path": "Game/MyObj/MyNat/Function.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/MyObj/MyNat/Function.lean",
+          "line": 35
+        },
+        {
+          "path": "Game/MyObj/MyNat/Function.lean",
+          "line": 37
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Japanese Natural Numbers Game",
+      "native_languages": "Japanese",
+      "required_work": "Port 4.7; distinct 64-level NNG-inspired course. Add Japanese UI support or localize into current languages.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 45
+    },
+    {
+      "repository": "alma-n/ConstructiveLogicCourseGame",
+      "url": "https://github.com/alma-n/ConstructiveLogicCourseGame",
+      "lean": "v4.7.0",
+      "active_source_levels": 78,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/alma-n/ConstructiveLogicCourseGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "Finnish"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/EksistenssiKvanttori/L05.lean",
+          "line": 11
+        }
+      ],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Constructive Logic Course",
+      "native_languages": "Finnish",
+      "required_work": "Port 4.7; Finnish support or translations are needed. At least one authored Statement uses a placeholder proof.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 46
+    },
+    {
+      "repository": "AamindMandragora/lean4game",
+      "url": "https://github.com/AamindMandragora/lean4game",
+      "lean": "v4.23.0",
+      "active_source_levels": 24,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/AamindMandragora/lean4game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Abstract Algebra, the Game (Mandragora)",
+      "native_languages": "English",
+      "required_work": "Port 4.23. Author explicitly describes it as unfinished; review the 24 active lessons.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 47
+    },
+    {
+      "repository": "d-avidgold/practice-lean4-game",
+      "url": "https://github.com/d-avidgold/practice-lean4-game",
+      "lean": "v4.4.0",
+      "active_source_levels": 4,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/d-avidgold/practice-lean4-game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "The Threeven Game",
+      "native_languages": "English",
+      "required_work": "Port 4.4; four custom lessons about divisibility by three, not a large course.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 48
+    },
+    {
+      "repository": "CBirkbeck/DnDLean4",
+      "url": "https://github.com/CBirkbeck/DnDLean4",
+      "lean": "v4.7.0",
+      "active_source_levels": 53,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/CBirkbeck/DnDLean4/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/Bonus/logic14.lean",
+          "line": 22
+        }
+      ],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/Levels/NotLogic/notlogic.lean",
+          "line": 9
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Dungeons and De Morgan's",
+      "native_languages": "English",
+      "required_work": "Port 4.7; at least one authored Statement is unfinished and custom assumptions need review.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 49
+    },
+    {
+      "repository": "scpsyche123/syntax-game-v2-demo",
+      "url": "https://github.com/scpsyche123/syntax-game-v2-demo",
+      "lean": "v4.23.0",
+      "active_source_levels": 4,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/scpsyche123/syntax-game-v2-demo/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 3,
+      "effort_band_description": "Larger ports, custom policy or localization",
+      "title": "Syntax Game v2 / Bare Grammar",
+      "native_languages": "English",
+      "required_work": "Port 4.23 and package its grammar libraries; review its demonstration workflow. Four active GameServer lessons; no separate-runtime requirement established.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 50
+    },
+    {
+      "repository": "secondcart/TextII",
+      "url": "https://github.com/secondcart/TextII",
+      "lean": "v4.36.0",
+      "active_source_levels": 996,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/secondcart/TextII/blob/a502e5b34440c8e8ae68a30b4f79d7e2087d712c/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "ja"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "TextII: logic, sets and foundations",
+      "native_languages": "Japanese",
+      "required_work": "Lean already matches; 996 Japanese lessons. No project license notice found; clarify licensing and localization before inclusion.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 51
+    },
+    {
+      "repository": "AHartNtkn/lean-4-game-creator",
+      "url": "https://github.com/AHartNtkn/lean-4-game-creator",
+      "lean": "v4.23.0",
+      "active_source_levels": 138,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/AHartNtkn/lean-4-game-creator/blob/HEAD/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Group Theory Game / lean4game-studio",
+      "native_languages": "English",
+      "required_work": "Port 4.23; 138 active lessons. No project license notice found; clarify licensing.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 52
+    },
+    {
+      "repository": "bhavyapuri15/mh1812-lean-game",
+      "url": "https://github.com/bhavyapuri15/mh1812-lean-game",
+      "lean": "v4.29.1",
+      "active_source_levels": 24,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/bhavyapuri15/mh1812-lean-game/blob/HEAD/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "MH1812 Graph Theory",
+      "native_languages": "English",
+      "required_work": "Port 4.29.1; work in progress. No project license notice found; clarify licensing.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 53
+    },
+    {
+      "repository": "iulian-birlica/lean4game-quantum",
+      "url": "https://github.com/iulian-birlica/lean4game-quantum",
+      "lean": "v4.31.0",
+      "active_source_levels": 15,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/iulian-birlica/lean4game-quantum/blob/HEAD/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "A Quantum Game (Birlica)",
+      "native_languages": "English",
+      "required_work": "Port 4.31; 15 active lessons. No project license notice found; clarify licensing.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 54
+    },
+    {
+      "repository": "artdol/FormalEthicsGame",
+      "url": "https://github.com/artdol/FormalEthicsGame",
+      "lean": "v4.28.0",
+      "active_source_levels": 5,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/artdol/FormalEthicsGame/blob/HEAD/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Formal Ethics Game",
+      "native_languages": "English",
+      "required_work": "Port 4.28; five lessons. No project license notice found; clarify licensing.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 55
+    },
+    {
+      "repository": "davechendatascience/intro-to-complex-analysis",
+      "url": "https://github.com/davechendatascience/intro-to-complex-analysis",
+      "lean": "v4.23.0",
+      "active_source_levels": 5,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/davechendatascience/intro-to-complex-analysis/blob/HEAD/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Complex Analysis Game",
+      "native_languages": "English",
+      "required_work": "Port 4.23; five actual lessons. No project license notice found; clarify licensing.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 56
+    },
+    {
+      "repository": "Mezzovilla/Banach-Steinhaus-Sokal-proof-",
+      "url": "https://github.com/Mezzovilla/Banach-Steinhaus-Sokal-proof-",
+      "lean": "v4.31.0",
+      "active_source_levels": 14,
+      "source_entry": "game/Game.lean",
+      "source_entry_url": "https://github.com/Mezzovilla/Banach-Steinhaus-Sokal-proof-/blob/HEAD/game/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Banach-Steinhaus via Sokal",
+      "native_languages": "English",
+      "required_work": "Port nested 4.31 package; advanced analysis, 14 lessons. No project license notice found.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 57
+    },
+    {
+      "repository": "Mezzovilla/Lean-Toy-Example",
+      "url": "https://github.com/Mezzovilla/Lean-Toy-Example",
+      "lean": "v4.31.0",
+      "active_source_levels": 4,
+      "source_entry": "game/Game.lean",
+      "source_entry_url": "https://github.com/Mezzovilla/Lean-Toy-Example/blob/HEAD/game/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Lean Toy Example game",
+      "native_languages": "English",
+      "required_work": "Nested game pins 4.31 while outer project pins 4.34.0-rc2; align pins and port. No project license notice found.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 58
+    },
+    {
+      "repository": "adas1236/FormalizeGame",
+      "url": "https://github.com/adas1236/FormalizeGame",
+      "lean": "v4.29.1",
+      "active_source_levels": 60,
+      "source_entry": "TheFormalizer/Game.lean",
+      "source_entry_url": "https://github.com/adas1236/FormalizeGame/blob/HEAD/TheFormalizer/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "The Formalizer",
+      "native_languages": "English",
+      "required_work": "Port nested TheFormalizer/ package from 4.29.1, custom verification tactics and Template/Hole behavior. No license for the course was found.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 59
+    },
+    {
+      "repository": "code-cntrl/rubiks-cube-game",
+      "url": "https://github.com/code-cntrl/rubiks-cube-game",
+      "lean": "v4.29.1",
+      "active_source_levels": 47,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/code-cntrl/rubiks-cube-game/blob/HEAD/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 28
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 32
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 34
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 36
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 38
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 49
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 52
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 55
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 58
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 61
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 66
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 69
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 120
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 122
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 124
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 126
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 128
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 130
+        },
+        {
+          "path": "Game/Algebra/Cube.lean",
+          "line": 143
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 25
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 28
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 29
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 30
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 31
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 33
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 42
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 43
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 44
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 45
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 46
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 47
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 48
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 49
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 73
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 86
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 89
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 90
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 91
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 92
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 94
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 103
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 104
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 105
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 106
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 107
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 108
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 109
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 110
+        },
+        {
+          "path": "Game/Algebra/CyclicGroups.lean",
+          "line": 134
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 27
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 28
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 29
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 31
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 33
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 41
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 42
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 43
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 44
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 45
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 46
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 49
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 51
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 70
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 73
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 74
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 75
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 76
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 78
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 80
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 89
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 90
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 91
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 92
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 93
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 94
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 95
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 100
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 102
+        },
+        {
+          "path": "Game/Algebra/MoreGroups.lean",
+          "line": 105
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Rubik's Cube Group Game",
+      "native_languages": "English",
+      "required_work": "Port 4.29.1; substantial abstract cube-axiom/model review. No project license notice found.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 60
+    },
+    {
+      "repository": "AlexKontorovich/RealAnalysisGame",
+      "url": "https://github.com/AlexKontorovich/RealAnalysisGame",
+      "lean": "v4.26.0",
+      "active_source_levels": 139,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/AlexKontorovich/RealAnalysisGame/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/L15Levels/L01_check.lean",
+          "line": 132
+        },
+        {
+          "path": "Game/Levels/L17Levels/L04.lean",
+          "line": 82
+        },
+        {
+          "path": "Game/Levels/L18Levels/L01.lean",
+          "line": 55
+        },
+        {
+          "path": "Game/Levels/L18Levels/L01.lean",
+          "line": 65
+        },
+        {
+          "path": "Game/Levels/L18Levels/L02.lean",
+          "line": 60
+        },
+        {
+          "path": "Game/Levels/L18Levels/L02.lean",
+          "line": 68
+        },
+        {
+          "path": "Game/Levels/L18Levels/L02.lean",
+          "line": 77
+        },
+        {
+          "path": "Game/Levels/L18Levels/L02.lean",
+          "line": 85
+        },
+        {
+          "path": "Game/Levels/L18Levels/L02.lean",
+          "line": 93
+        },
+        {
+          "path": "Game/Levels/L18Levels/L02.lean",
+          "line": 101
+        },
+        {
+          "path": "Game/Levels/L18Levels/L02.lean",
+          "line": 109
+        },
+        {
+          "path": "Game/Levels/L18Levels/L02.lean",
+          "line": 117
+        },
+        {
+          "path": "Game/Levels/L19Levels/L04.lean",
+          "line": 80
+        },
+        {
+          "path": "Game/Levels/L22Pset/L02.lean",
+          "line": 22
+        },
+        {
+          "path": "Game/Levels/L22Pset/L02.lean",
+          "line": 27
+        },
+        {
+          "path": "Game/Levels/L22Pset/L02.lean",
+          "line": 28
+        },
+        {
+          "path": "Game/Levels/L22Pset/L02.lean",
+          "line": 29
+        },
+        {
+          "path": "Game/Levels/L22Pset/L03.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/Levels/L22Pset/L03.lean",
+          "line": 29
+        },
+        {
+          "path": "Game/Levels/L22Pset/L03.lean",
+          "line": 30
+        },
+        {
+          "path": "Game/Levels/L23Levels/L01.lean",
+          "line": 31
+        },
+        {
+          "path": "Game/Levels/L23Levels/L01.lean",
+          "line": 59
+        },
+        {
+          "path": "Game/Levels/L23Levels/L01.lean",
+          "line": 68
+        },
+        {
+          "path": "Game/Levels/L23Levels/L01.lean",
+          "line": 73
+        },
+        {
+          "path": "Game/Levels/L23Levels/L01.lean",
+          "line": 74
+        },
+        {
+          "path": "Game/Levels/L23Levels/L01.lean",
+          "line": 77
+        },
+        {
+          "path": "Game/Levels/L23Levels/L02.lean",
+          "line": 60
+        },
+        {
+          "path": "Game/Levels/L23Levels/L02.lean",
+          "line": 61
+        },
+        {
+          "path": "Game/Levels/L23Levels/L03.lean",
+          "line": 64
+        },
+        {
+          "path": "Game/Levels/L23Levels/L03.lean",
+          "line": 134
+        },
+        {
+          "path": "Game/Levels/L23Levels/L03.lean",
+          "line": 137
+        },
+        {
+          "path": "Game/Levels/L23Levels/L03.lean",
+          "line": 139
+        },
+        {
+          "path": "Game/Levels/L23Levels/L03.lean",
+          "line": 141
+        },
+        {
+          "path": "Game/Levels/L24Levels/L03.lean",
+          "line": 135
+        },
+        {
+          "path": "Game/Levels/L24Levels/L03.lean",
+          "line": 138
+        },
+        {
+          "path": "Game/Levels/L24Levels/L03.lean",
+          "line": 141
+        },
+        {
+          "path": "Game/Levels/L24Levels/L03.lean",
+          "line": 160
+        },
+        {
+          "path": "Game/Levels/L24Levels/L03.lean",
+          "line": 172
+        },
+        {
+          "path": "Game/Levels/L24Levels/L03.lean",
+          "line": 185
+        },
+        {
+          "path": "Game/Levels/L24Levels/L03.lean",
+          "line": 186
+        },
+        {
+          "path": "Game/Levels/L24Levels/L04.lean",
+          "line": 58
+        },
+        {
+          "path": "Game/Levels/L24Levels/L04.lean",
+          "line": 64
+        },
+        {
+          "path": "Game/Levels/L24Levels/L04.lean",
+          "line": 70
+        },
+        {
+          "path": "Game/Levels/L24Levels/L04.lean",
+          "line": 77
+        },
+        {
+          "path": "Game/Levels/L24Levels/L04.lean",
+          "line": 78
+        },
+        {
+          "path": "Game/Levels/L25Levels/L01.lean",
+          "line": 54
+        },
+        {
+          "path": "Game/Levels/L25Levels/L01.lean",
+          "line": 70
+        },
+        {
+          "path": "Game/Levels/L25Levels/L01.lean",
+          "line": 89
+        },
+        {
+          "path": "Game/Levels/L25Levels/L02.lean",
+          "line": 128
+        },
+        {
+          "path": "Game/Levels/L25Levels/L02.lean",
+          "line": 129
+        }
+      ],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Real Analysis, The Game",
+      "native_languages": "English",
+      "required_work": "Main pins 4.26; 4.36 port PR 131 exists. Fix the completion/inventory issues previously recorded in our IMPLEMENTATION.md and rerun all gates.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 61
+    },
+    {
+      "repository": "RobinSchabert/lean-konstanz",
+      "url": "https://github.com/RobinSchabert/lean-konstanz",
+      "lean": "v4.23.0",
+      "active_source_levels": 49,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/RobinSchabert/lean-konstanz/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/CalcWorld1/L01_Equality.lean",
+          "line": 15
+        },
+        {
+          "path": "Game/Levels/CalcWorld1/L02_Equality.lean",
+          "line": 13
+        },
+        {
+          "path": "Game/Levels/CalcWorld1/L03_Inequality.lean",
+          "line": 21
+        },
+        {
+          "path": "Game/Levels/CalcWorld1/L04_Inequality.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/Levels/LogicWorld1/L01_Existence.lean",
+          "line": 18
+        },
+        {
+          "path": "Game/Levels/LogicWorld1/L02_Existence.lean",
+          "line": 21
+        },
+        {
+          "path": "Game/Levels/LogicWorld1/L03_Existence.lean",
+          "line": 22
+        },
+        {
+          "path": "Game/Levels/LogicWorld1/L04_And.lean",
+          "line": 15
+        },
+        {
+          "path": "Game/Levels/LogicWorld1/L05_And.lean",
+          "line": 13
+        },
+        {
+          "path": "Game/Levels/LogicWorld1/L06_And.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/Levels/LogicWorld1/L07_And.lean",
+          "line": 18
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L01_Implication.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L02_Implication.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L03_Implication.lean",
+          "line": 22
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L04_Negation.lean",
+          "line": 31
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L05_Negation.lean",
+          "line": 18
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L06_Negation.lean",
+          "line": 15
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L07_ByContra.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L08_Induction.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L09_Induction.lean",
+          "line": 15
+        },
+        {
+          "path": "Game/Levels/LogicWorld2/L10_Induction.lean",
+          "line": 13
+        },
+        {
+          "path": "Game/Levels/LogicWorld3/L01_Disjunction.lean",
+          "line": 18
+        },
+        {
+          "path": "Game/Levels/LogicWorld3/L02_Disjunction.lean",
+          "line": 15
+        },
+        {
+          "path": "Game/Levels/LogicWorld3/L03_ByCases.lean",
+          "line": 30
+        },
+        {
+          "path": "Game/Levels/LogicWorld3/L04_ByCases.lean",
+          "line": 21
+        },
+        {
+          "path": "Game/Levels/LogicWorld3/L05_Forall.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/Levels/LogicWorld3/L06_Equivalence.lean",
+          "line": 28
+        },
+        {
+          "path": "Game/Levels/LogicWorld3/L07_Equivalence.lean",
+          "line": 39
+        },
+        {
+          "path": "Game/Levels/LogicWorld3/L08_Forall.lean",
+          "line": 18
+        },
+        {
+          "path": "Game/Levels/LogicWorld3/L09_Equivalence.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/Levels/SetWorld1/L01_Basic.lean",
+          "line": 22
+        },
+        {
+          "path": "Game/Levels/SetWorld1/L02_Basic.lean",
+          "line": 31
+        },
+        {
+          "path": "Game/Levels/SetWorld1/L03_Basic.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/Levels/SetWorld1/L04_Basic.lean",
+          "line": 43
+        },
+        {
+          "path": "Game/Levels/SetWorld1/L05_Basic.lean",
+          "line": 13
+        },
+        {
+          "path": "Game/Levels/SetWorld1/L06_Basic.lean",
+          "line": 18
+        },
+        {
+          "path": "Game/Levels/SetWorld1/L07_Basic.lean",
+          "line": 22
+        },
+        {
+          "path": "Game/Levels/SetWorld1/L08_Basic.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/Levels/SetWorld1/L09_Basic.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L01_Complement.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L02_Complement.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L03_Inter.lean",
+          "line": 15
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L04_Inter.lean",
+          "line": 22
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L05_Union.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L06_Union.lean",
+          "line": 12
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L07_Inter.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L08_Inter.lean",
+          "line": 13
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L09_Union.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/Levels/SetWorld2/L10_Mixed.lean",
+          "line": 13
+        }
+      ],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Theorem Proving with Lean",
+      "native_languages": "English",
+      "required_work": "Port 4.23; authored reference Statements contain placeholder proofs, so solutions/completion checks need substantial work.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 62
+    },
+    {
+      "repository": "NUS-Math-Formalization/CalculusSkeleton",
+      "url": "https://github.com/NUS-Math-Formalization/CalculusSkeleton",
+      "lean": "v4.7.0",
+      "active_source_levels": 19,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/NUS-Math-Formalization/CalculusSkeleton/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Lemmas/Inequalities.lean",
+          "line": 2
+        },
+        {
+          "path": "Game/Lemmas/Limits/Basic.lean",
+          "line": 107
+        },
+        {
+          "path": "Game/Lemmas/Limits/Basic.lean",
+          "line": 111
+        },
+        {
+          "path": "Game/Lemmas/Limits/Basic.lean",
+          "line": 141
+        },
+        {
+          "path": "Game/Lemmas/Limits/Basic.lean",
+          "line": 145
+        },
+        {
+          "path": "Game/Lemmas/Limits/Basic.lean",
+          "line": 149
+        },
+        {
+          "path": "Game/Lemmas/Limits/Basic.lean",
+          "line": 153
+        },
+        {
+          "path": "Game/Lemmas/Limits/Lemmas.lean",
+          "line": 8
+        },
+        {
+          "path": "Game/Lemmas/Limits/Lemmas.lean",
+          "line": 10
+        },
+        {
+          "path": "Game/Lemmas/Limits/Lemmas.lean",
+          "line": 12
+        },
+        {
+          "path": "Game/Lemmas/Limits/Lemmas.lean",
+          "line": 14
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 55
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 86
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 97
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 104
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 115
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 118
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 121
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 123
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 126
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 130
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 132
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 135
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 138
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 142
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 145
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 148
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 152
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 154
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 157
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 160
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 164
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 167
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 170
+        },
+        {
+          "path": "Game/Lemmas/Limits/LimitLaws.lean",
+          "line": 175
+        },
+        {
+          "path": "Game/Levels/Derivative/L05_EXpowerEX.lean",
+          "line": 14
+        },
+        {
+          "path": "Game/Levels/Derivative/L05_EXpowerEX.lean",
+          "line": 16
+        }
+      ],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Calculus Game",
+      "native_languages": "English",
+      "required_work": "Port 4.7; many supporting lemmas have placeholder proofs. Complete and audit the mathematical dependencies.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 63
+    },
+    {
+      "repository": "hewzhew/FermatGameN4",
+      "url": "https://github.com/hewzhew/FermatGameN4",
+      "lean": "v4.7.0",
+      "active_source_levels": 22,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/hewzhew/FermatGameN4/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English, Chinese"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/W02_PythagoreanTriples/L06_GeneralSolution.lean",
+          "line": 114
+        },
+        {
+          "path": "Game/Levels/W02_PythagoreanTriples/L06_GeneralSolution.lean",
+          "line": 115
+        },
+        {
+          "path": "Game/Levels/W02_PythagoreanTriples/L06_GeneralSolution.lean",
+          "line": 135
+        },
+        {
+          "path": "Game/Levels/W02_PythagoreanTriples/L06_GeneralSolution.lean",
+          "line": 138
+        },
+        {
+          "path": "Game/Levels/W02_PythagoreanTriples/L06_GeneralSolution.lean",
+          "line": 141
+        },
+        {
+          "path": "Game/Levels/W02_PythagoreanTriples/L06_GeneralSolution.lean",
+          "line": 144
+        },
+        {
+          "path": "Game/Levels/W02_PythagoreanTriples/L06_GeneralSolution.lean",
+          "line": 146
+        }
+      ],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/Levels/W02_PythagoreanTriples/L02_ParityAnalysis.lean",
+          "line": 29
+        },
+        {
+          "path": "Game/Levels/W02_PythagoreanTriples/L06_GeneralSolution.lean",
+          "line": 31
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "title": "Fermat n=4 Game",
+      "native_languages": "Chinese, English",
+      "required_work": "Port 4.7; unfinished proof steps and custom assumptions need review, plus localization of Chinese text.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 64
+    },
+    {
+      "repository": "DimiK1337/IntroToCryptographyLeanGame",
+      "url": "https://github.com/DimiK1337/IntroToCryptographyLeanGame",
+      "title": "Cryptography Proof Quest",
+      "lean": "v4.37.0",
+      "active_source_levels": 47,
+      "count_basis": "author README claim, not source-counted",
+      "native_languages": "English",
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "required_work": "Metadata only: pins 4.37, and README says a build was not certified. Correctness/security-proof teaching subset needs source port and validation.",
+      "license_status": "MIT reported by GitHub; not independently audited here",
+      "assessment_scope": "Metadata/correctness-security-proof teaching subset only",
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "rank": 65
+    },
+    {
+      "repository": "antsaaims/mathematical-cryptography-in-lean",
+      "url": "https://github.com/antsaaims/mathematical-cryptography-in-lean",
+      "title": "Mathematical Cryptography in Lean",
+      "lean": "v4.37.0",
+      "active_source_levels": null,
+      "count_basis": "not assessed",
+      "native_languages": "English",
+      "effort_band": 4,
+      "effort_band_description": "Content or licensing questions first",
+      "required_work": "Metadata only: pins 4.37. Only correctness/security-proof teaching subsets are considered; attack-focused content is outside this integration assessment.",
+      "license_status": "MIT reported by GitHub; not independently audited here",
+      "assessment_scope": "Metadata/correctness-security-proof teaching subset only",
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "rank": 66
+    },
+    {
+      "repository": "astroautomata/NNVG",
+      "url": "https://github.com/astroautomata/NNVG",
+      "lean": "v4.28.0",
+      "active_source_levels": 105,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/astroautomata/NNVG/blob/HEAD/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/MyNat/Definition.lean",
+          "line": 42
+        },
+        {
+          "path": "Game/MyNat/Definition.lean",
+          "line": 45
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 22
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 22
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 25
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 5,
+      "effort_band_description": "Different runtime/frontend or special workflow",
+      "title": "Natural Numbers Video Game",
+      "native_languages": "English",
+      "required_work": "Port 4.28 plus Visual Lean-specific level directives and drag-and-drop frontend; clarify project licensing. Not a standard content-only addition.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 67
+    },
+    {
+      "repository": "thomasnormal/python-proof-game",
+      "url": "https://github.com/thomasnormal/python-proof-game",
+      "lean": "v4.33.0-rc1",
+      "active_source_levels": 23,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/thomasnormal/python-proof-game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 5,
+      "effort_band_description": "Different runtime/frontend or special workflow",
+      "title": "Python Proof Game",
+      "native_languages": "English",
+      "required_work": "Port 4.33.0-rc1 and lean-surfaces; assess/precompute its CPython-based import/parsing steps for offline Android and browser operation.",
+      "assessment_scope": "Course integration feasibility; not validated for release",
+      "rank": 68
+    },
+    {
+      "repository": "mmasdeu/leancraftgame",
+      "url": "https://github.com/mmasdeu/leancraftgame",
+      "title": "Lean Craft Game",
+      "lean": "v4.35.0",
+      "active_source_levels": null,
+      "native_languages": "English",
+      "effort_band": 5,
+      "effort_band_description": "Different runtime/frontend or special workflow",
+      "required_work": "Definition-writing/test-based game, not ordinary proof-tactic levels. Port version, checking workflow and input UX; inventory its level.json files.",
+      "license_status": "Review project and asset notices",
+      "assessment_scope": "Separate format/runtime adaptation",
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "rank": 69
+    },
+    {
+      "repository": "cauli/lean4-wasm-in-browser",
+      "url": "https://github.com/cauli/lean4-wasm-in-browser",
+      "title": "Manifold Adventure",
+      "lean": "Not pinned independently in inspected course directory",
+      "active_source_levels": null,
+      "native_languages": "English",
+      "effort_band": 5,
+      "effort_band_description": "Different runtime/frontend or special workflow",
+      "required_work": "Convert the other browser runtime/course format into GameServer levels; establish matching Lean/Mathlib pins and validate custom policy. Do not reuse its binary engine artifacts.",
+      "license_status": "Review project and asset notices",
+      "assessment_scope": "Separate format/runtime adaptation",
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "rank": 70
+    },
+    {
+      "repository": "RexRowan/Qiskit-LEAN-Verify-Game",
+      "url": "https://github.com/RexRowan/Qiskit-LEAN-Verify-Game",
+      "title": "Qiskit companion to CliffordGame",
+      "lean": "v4.23.0 reference project",
+      "active_source_levels": null,
+      "native_languages": "English",
+      "effort_band": 5,
+      "effort_band_description": "Different runtime/frontend or special workflow",
+      "required_work": "Python/Qiskit SDK application, sharing content with CliffordGame. Requires a different runtime/UI; prefer the pure-Lean CliffordGame for this app.",
+      "license_status": "Review project and asset notices",
+      "assessment_scope": "Separate format/runtime adaptation",
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "rank": 71
+    },
+    {
+      "repository": "Chr0mium24/math-atlas-lean",
+      "url": "https://github.com/Chr0mium24/math-atlas-lean",
+      "lean": "v4.23.0",
+      "active_source_levels": 1,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/Chr0mium24/math-atlas-lean/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "zh"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "vendor/verbose/Verbose/English/Calc.lean",
+          "line": 108
+        },
+        {
+          "path": "vendor/verbose/Verbose/English/Calc.lean",
+          "line": 134
+        },
+        {
+          "path": "vendor/verbose/Verbose/Tactics/Calc.lean",
+          "line": 250
+        }
+      ],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 6,
+      "effort_band_description": "Small prototypes",
+      "title": "Math Atlas: eigenvector proof",
+      "native_languages": "Chinese",
+      "required_work": "One substantive exercise; port 4.23, Verbose Lean and Chinese text. Author a fuller course if desired.",
+      "assessment_scope": "Prototype/material reuse",
+      "rank": 72
+    },
+    {
+      "repository": "cpabad/topology-game",
+      "url": "https://github.com/cpabad/topology-game",
+      "lean": "v4.31.0",
+      "active_source_levels": 3,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/cpabad/topology-game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 6,
+      "effort_band_description": "Small prototypes",
+      "title": "Topology prototype",
+      "native_languages": "English",
+      "required_work": "Port 4.31; three active levels mix topology sketches and a template puzzle.",
+      "assessment_scope": "Prototype/material reuse",
+      "rank": 73
+    },
+    {
+      "repository": "miguelmarco/topologia_general_game",
+      "url": "https://github.com/miguelmarco/topologia_general_game",
+      "lean": "v4.4.0",
+      "active_source_levels": 2,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/miguelmarco/topologia_general_game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 6,
+      "effort_band_description": "Small prototypes",
+      "title": "General topology prototype",
+      "native_languages": "Spanish",
+      "required_work": "Port 4.4 and old Mathlib metric APIs; two Spanish lessons.",
+      "assessment_scope": "Prototype/material reuse",
+      "rank": 74
+    },
+    {
+      "repository": "chenson2018/LambdaCalculusGame",
+      "url": "https://github.com/chenson2018/LambdaCalculusGame",
+      "lean": "v4.7.0",
+      "active_source_levels": 1,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/chenson2018/LambdaCalculusGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 6,
+      "effort_band_description": "Small prototypes",
+      "title": "Lambda-calculus prototype",
+      "native_languages": "English",
+      "required_work": "Port 4.7 and its lambda-calculus definitions; one actual lesson.",
+      "assessment_scope": "Prototype/material reuse",
+      "rank": 75
+    },
+    {
+      "repository": "kvanvels/TG4",
+      "url": "https://github.com/kvanvels/TG4",
+      "lean": "v4.7.0",
+      "active_source_levels": 2,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/kvanvels/TG4/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 6,
+      "effort_band_description": "Small prototypes",
+      "title": "Images and preimages prototype",
+      "native_languages": "English",
+      "required_work": "Port 4.7; two real set/map exercises.",
+      "assessment_scope": "Prototype/material reuse",
+      "rank": 76
+    },
+    {
+      "repository": "pepamontero/Lean-game-test",
+      "url": "https://github.com/pepamontero/Lean-game-test",
+      "lean": "v4.7.0",
+      "active_source_levels": 3,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/pepamontero/Lean-game-test/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 6,
+      "effort_band_description": "Small prototypes",
+      "title": "Open-set prototype",
+      "native_languages": "English",
+      "required_work": "Port 4.7; three levels including the sample puzzle, with topology exercise material.",
+      "assessment_scope": "Prototype/material reuse",
+      "rank": 77
+    },
+    {
+      "repository": "crgibbons/AlgebraIsland",
+      "url": "https://github.com/crgibbons/AlgebraIsland",
+      "lean": "v4.23.0",
+      "active_source_levels": 2,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/crgibbons/AlgebraIsland/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 6,
+      "effort_band_description": "Small prototypes",
+      "title": "Algebra Island prototype",
+      "native_languages": "English",
+      "required_work": "Port 4.23; two elementary lessons. More content needs authoring.",
+      "assessment_scope": "Prototype/material reuse",
+      "rank": 78
+    },
+    {
+      "repository": "CanekPro/proba-test",
+      "url": "https://github.com/CanekPro/proba-test",
+      "lean": "v4.23.0",
+      "active_source_levels": 1,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/CanekPro/proba-test/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 6,
+      "effort_band_description": "Small prototypes",
+      "title": "Divisibility prototype",
+      "native_languages": "English",
+      "required_work": "Port 4.23; one divisibility exercise. More content needs authoring.",
+      "assessment_scope": "Prototype/material reuse",
+      "rank": 79
+    },
+    {
+      "repository": "LumaKernel/nng4-ja-2026-02",
+      "url": "https://github.com/LumaKernel/nng4-ja-2026-02",
+      "lean": "v4.23.0",
+      "active_source_levels": 79,
+      "source_entry": "NNG4/Game.lean",
+      "source_entry_url": "https://github.com/LumaKernel/nng4-ja-2026-02/blob/HEAD/NNG4/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en",
+        "fr",
+        "it",
+        "uk",
+        "zh"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "NNG4/Game/Levels/Addition/L02succ_add.lean",
+          "line": 35
+        }
+      ],
+      "axiom_declaration_sites": [
+        {
+          "path": "NNG4/Game/MyNat/Addition.lean",
+          "line": 17
+        },
+        {
+          "path": "NNG4/Game/MyNat/Addition.lean",
+          "line": 24
+        },
+        {
+          "path": "NNG4/Game/MyNat/Multiplication.lean",
+          "line": 11
+        },
+        {
+          "path": "NNG4/Game/MyNat/Multiplication.lean",
+          "line": 14
+        },
+        {
+          "path": "NNG4/Game/MyNat/Power.lean",
+          "line": 16
+        },
+        {
+          "path": "NNG4/Game/MyNat/Power.lean",
+          "line": 19
+        },
+        {
+          "path": "NNG4/Game/Tactic/Xyzzy.lean",
+          "line": 6
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Japanese NNG translation",
+      "native_languages": "Japanese",
+      "required_work": "Port/reconcile its 4.23 NNG translation with our current 79-level NNG; add ja UI or localize source text.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 80
+    },
+    {
+      "repository": "secondcart/Robo_wayaku",
+      "url": "https://github.com/secondcart/Robo_wayaku",
+      "lean": "v4.7.0",
+      "active_source_levels": 156,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/secondcart/Robo_wayaku/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "de"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Japanese Robo translation",
+      "native_languages": "Japanese",
+      "required_work": "Map 4.7 level identities against current Robo before reusing Japanese text; add ja UI/localization.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 81
+    },
+    {
+      "repository": "KKKeViN7/myLean4GameBeta",
+      "url": "https://github.com/KKKeViN7/myLean4GameBeta",
+      "lean": "v4.7.0",
+      "active_source_levels": 54,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/KKKeViN7/myLean4GameBeta/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "Chinese"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Chinese linear-algebra variant",
+      "native_languages": "Chinese",
+      "required_work": "Port 4.7 and compare the 54-level syllabus with our bundled linear algebra before merging additional lessons.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 82
+    },
+    {
+      "repository": "AdamJasonKern/LinearAlgebraGame",
+      "url": "https://github.com/AdamJasonKern/LinearAlgebraGame",
+      "lean": "v4.7.0",
+      "active_source_levels": 39,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/AdamJasonKern/LinearAlgebraGame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Older linear-algebra source",
+      "native_languages": "English",
+      "required_work": "Compare 39-level 4.7 course with current bundled version; audit placeholder proof sites.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 83
+    },
+    {
+      "repository": "AdamJasonKern/LBPTester",
+      "url": "https://github.com/AdamJasonKern/LBPTester",
+      "lean": "v4.7.0",
+      "active_source_levels": 16,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/AdamJasonKern/LBPTester/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Linear-algebra test variant",
+      "native_languages": "English",
+      "required_work": "Compare its 16 lessons with existing linear algebra; port only distinct useful material.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 84
+    },
+    {
+      "repository": "CBirkbeck/testgame",
+      "url": "https://github.com/CBirkbeck/testgame",
+      "lean": "v4.22.0",
+      "active_source_levels": 20,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/CBirkbeck/testgame/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Linear-algebra variant",
+      "native_languages": "English",
+      "required_work": "Compare 20 active 4.22 lessons with existing linear algebra.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 85
+    },
+    {
+      "repository": "chenjulang/Robo_Hidden",
+      "url": "https://github.com/chenjulang/Robo_Hidden",
+      "lean": "v4.7.0",
+      "active_source_levels": 150,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/chenjulang/Robo_Hidden/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "de"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/LinearAlgebra/L08_GeneratingSet.lean",
+          "line": 26
+        },
+        {
+          "path": "Game/Levels/LinearAlgebra/M02_LinearIndep.lean",
+          "line": 26
+        },
+        {
+          "path": "Game/Levels/LinearAlgebra/M04_Basis.lean",
+          "line": 21
+        },
+        {
+          "path": "Game/Levels/LinearAlgebra/M04_Basis.lean",
+          "line": 23
+        },
+        {
+          "path": "Game/Levels/LinearAlgebra/N03_Idempotent.lean",
+          "line": 18
+        },
+        {
+          "path": "Game/Levels/LinearAlgebra/N04_Idempotent.lean",
+          "line": 18
+        },
+        {
+          "path": "Game/Levels/LinearAlgebra/N07_Prod.lean",
+          "line": 37
+        },
+        {
+          "path": "Game/Levels/LinearAlgebra/N08_Prod.lean",
+          "line": 40
+        },
+        {
+          "path": "Game/Levels/LinearAlgebra/N09_Prod.lean",
+          "line": 32
+        }
+      ],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Robo variant",
+      "native_languages": "German",
+      "required_work": "Compare 4.7 source and content with bundled Robo; authored placeholders need review.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 86
+    },
+    {
+      "repository": "chenjulang/Robo_Hidden3",
+      "url": "https://github.com/chenjulang/Robo_Hidden3",
+      "lean": "v4.7.0",
+      "active_source_levels": 130,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/chenjulang/Robo_Hidden3/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "de"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Robo variant",
+      "native_languages": "German",
+      "required_work": "Compare 4.7 source and 130 active lessons with bundled Robo.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 87
+    },
+    {
+      "repository": "CaioAraujoSouto/teste_traducao_lean",
+      "url": "https://github.com/CaioAraujoSouto/teste_traducao_lean",
+      "lean": "v4.23.0",
+      "active_source_levels": 79,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/CaioAraujoSouto/teste_traducao_lean/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "de",
+        "en",
+        "fr",
+        "it",
+        "ru",
+        "uk",
+        "zh"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/Addition/L02succ_add.lean",
+          "line": 35
+        }
+      ],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 11
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 14
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/Tactic/Xyzzy.lean",
+          "line": 6
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "NNG translation experiment",
+      "native_languages": "English and existing translations",
+      "required_work": "Existing 79-level NNG curriculum; inspect translation changes and retain only useful additions.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 88
+    },
+    {
+      "repository": "ThalisAFalqueto/lean",
+      "url": "https://github.com/ThalisAFalqueto/lean",
+      "lean": "v4.23.0",
+      "active_source_levels": 79,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/ThalisAFalqueto/lean/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en",
+        "fr",
+        "it",
+        "uk",
+        "zh"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/Addition/L02succ_add.lean",
+          "line": 35
+        }
+      ],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 11
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 14
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/Tactic/Xyzzy.lean",
+          "line": 6
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "NNG copy",
+      "native_languages": "English and existing translations",
+      "required_work": "Already bundled curriculum; compare changes instead of adding another copy.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 89
+    },
+    {
+      "repository": "olramde/NNG4",
+      "url": "https://github.com/olramde/NNG4",
+      "lean": "v4.23.0",
+      "active_source_levels": 79,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/olramde/NNG4/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en",
+        "fr",
+        "it",
+        "ko",
+        "uk",
+        "zh"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/Addition/L02succ_add.lean",
+          "line": 35
+        }
+      ],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 11
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 14
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/Tactic/Xyzzy.lean",
+          "line": 6
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "NNG copy",
+      "native_languages": "English and existing translations",
+      "required_work": "Already bundled curriculum; compare any extra translations against current NNG.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 90
+    },
+    {
+      "repository": "ldct/NNG4-ios",
+      "url": "https://github.com/ldct/NNG4-ios",
+      "lean": "Not determined",
+      "active_source_levels": 79,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/ldct/NNG4-ios/blob/HEAD/Game.lean",
+      "license_status": "Apache-2.0 notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "en",
+        "fr",
+        "it",
+        "uk",
+        "zh"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/Addition/L02succ_add.lean",
+          "line": 35
+        }
+      ],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 11
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 14
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/Tactic/Xyzzy.lean",
+          "line": 6
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "NNG iOS adaptation",
+      "native_languages": "English and existing translations",
+      "required_work": "Already bundled curriculum; iOS GameServer shims are not an Android/browser content addition.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 91
+    },
+    {
+      "repository": "rafraf9/divisibility_game",
+      "url": "https://github.com/rafraf9/divisibility_game",
+      "lean": "v4.4.0",
+      "active_source_levels": 79,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/rafraf9/divisibility_game/blob/HEAD/Game.lean",
+      "license_status": "No project license notice located; clarification needed",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [
+        {
+          "path": "Game/Levels/Addition/L02succ_add.lean",
+          "line": 35
+        }
+      ],
+      "axiom_declaration_sites": [
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 17
+        },
+        {
+          "path": "Game/MyNat/Addition.lean",
+          "line": 24
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 11
+        },
+        {
+          "path": "Game/MyNat/Multiplication.lean",
+          "line": 14
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 16
+        },
+        {
+          "path": "Game/MyNat/Power.lean",
+          "line": 19
+        },
+        {
+          "path": "Game/Tactic/Xyzzy.lean",
+          "line": 6
+        }
+      ],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Older NNG copy",
+      "native_languages": "English",
+      "required_work": "Compare old 4.4 source with bundled NNG; project license notice needs clarification.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 92
+    },
+    {
+      "repository": "efessas/CS1231Game",
+      "url": "https://github.com/efessas/CS1231Game",
+      "lean": "v4.7.0",
+      "active_source_levels": 17,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/efessas/CS1231Game/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "CS1231 duplicate source",
+      "native_languages": "English",
+      "required_work": "Same 17 Statement signatures as NUS-Math-Formalization/CS1231Skeleton; choose one source.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 93
+    },
+    {
+      "repository": "efessas/CS1231Skeleton",
+      "url": "https://github.com/efessas/CS1231Skeleton",
+      "lean": "v4.7.0",
+      "active_source_levels": 17,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/efessas/CS1231Skeleton/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [
+        "English"
+      ],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "CS1231 duplicate source",
+      "native_languages": "English",
+      "required_work": "Same 17 Statement signatures as NUS-Math-Formalization/CS1231Skeleton; choose one source.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 94
+    },
+    {
+      "repository": "gihanmarasingha/group-theory-lean4",
+      "url": "https://github.com/gihanmarasingha/group-theory-lean4",
+      "lean": "v4.7.0",
+      "active_source_levels": 8,
+      "source_entry": "Game.lean",
+      "source_entry_url": "https://github.com/gihanmarasingha/group-theory-lean4/blob/HEAD/Game.lean",
+      "license_status": "MIT notice located; asset/dependency audit remains",
+      "declared_language_tags": [],
+      "placeholder_token_sites": [],
+      "axiom_declaration_sites": [],
+      "unresolved_internal_game_imports": [],
+      "build_tested": false,
+      "reference_proofs_replayed": false,
+      "android_tested": false,
+      "wasm_tested": false,
+      "effort_band": 7,
+      "effort_band_description": "Reuse/compare existing-game variants",
+      "title": "Older group-theory workshop",
+      "native_languages": "English",
+      "required_work": "Same eight Statement signatures as jsps2025_game, with older 4.7 dependencies; prefer the newer source.",
+      "assessment_scope": "Comparison/translation reuse, not an independent new-game count",
+      "rank": 95
+    }
+  ],
+  "excluded_or_unready_sources": [
+    {
+      "repository": "12ff54e/topology-game",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "AdamJasonKern/lean4gameSheep",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "ArchooD2/Card-Theory-Game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "Blackfeather007/test_game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "CEH36623/nng4",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "CaioAraujoSouto/jogo_lean_grafos",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "CanekPro/lean-math-course",
+      "source_levels": 0,
+      "reason": "No reachable playable Level declarations; missing imports or course source needs authoring/repair",
+      "unresolved_internal_imports": [
+        "Game.Levels.Intro.L01_Rfl"
+      ]
+    },
+    {
+      "repository": "CanekPro/lean-math-course-for-8",
+      "source_levels": 0,
+      "reason": "No reachable playable Level declarations; missing imports or course source needs authoring/repair",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "Choi-EunSeok0312/LeanGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "ConstCorrectness/HorribleLean",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "FreddyFozzyFilms/utm-game1",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "HlG4399/AlgebraicTopologyLeanGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "HuanchenNUS/GameSkeleton",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "HuanchenNUS/Lean4game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "Jlh18/LeanGameTest",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "JuanFernandoCastaneda/my-game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "Koldertsov/leangame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "Korenchen/leangame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "Math529/math529-sample-lean-game-starter-GameSkeleton",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "PaladinMG/Lean-Game-MalGen06",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "PaytonMFrye/Operation-Proof",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "PaytonMFrye/Overly-Mathed",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "PaytonMFrye/Overly-Mathmatized",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "Rand0mCactus/redesigned-spoon",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "RyanMartin1138/testLean",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "S-Raine/Lean-Group-Project",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "SebLhye/gamelean",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "StarliiLight/OmniNumberGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "StephenZhou2009/MyLeanGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "Strawberrydog32/lean4game_experiment",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "VhRvo/Lean4Game",
+      "source_levels": 0,
+      "reason": "No GameServer entry found in inspected sources; library/tool or separate format requires manual assessment",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "XiYu-OWO/Test",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "XintaoYu/PizzaGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "ZRTMRH/lean-game-",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "ZRTMRH/leangametemplate",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "aarestad/lean-games",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "aelswo/leangame",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "alainchmt/CAP-Game-2025",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "bananaman34/fuzzy-computing-machine",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "bananaman34/game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "biscuitthepigy/linearalgebra",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "cakeandmilkcup/AxiomaticGeometryLeanGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "cappuccinocosmico/calculus_but_better",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "chien521/Lean-Game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "crgibbons/AbstractAlgebraActivelyLean",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "desaxce/game-lean4",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "driverdark/SDA",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "elainetopoi/CategoryTheoryGame",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "elwais/formalising-mathematics-game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "gaursh101/LeanGame",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "gihanmarasingha/exeter-scholars-lean-2024",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "gihanmarasingha/lean-game-test",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "hewzhew/FermatGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "hhu-adam/GameSkeleton",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "ichxorya/Lean4Noobs",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "jllovet/category-theory-game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "jnarboux/YalepLean4Game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "joneugster/MyGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "jstoobysmith/CategoryTheoryGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "justin-t-morrill/Lean4GameTesting",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "kvanvels/integerGame",
+      "source_levels": 0,
+      "reason": "No reachable playable Level declarations; missing imports or course source needs authoring/repair",
+      "unresolved_internal_imports": [
+        "Game.Levels.MyWorld"
+      ]
+    },
+    {
+      "repository": "lijungeometry/LEAN4NaturalNumber",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "lijungeometry/NNG4",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "lnay/lean4_game_test",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "martigon56/GrupsAmbLean",
+      "source_levels": 0,
+      "reason": "No reachable playable Level declarations; missing imports or course source needs authoring/repair",
+      "unresolved_internal_imports": [
+        "Game.Levels.TutorialLean",
+        "Game.Levels.W01_OperacionsMonoidesGrups",
+        "Game.Levels.W02_Subobjectes_i_subgrups",
+        "Game.Levels.W03_Morfismes",
+        "Game.Levels.W04_Epi_mono_i_iso",
+        "Game.Levels.W05_Producte_cartesia",
+        "Game.Levels.W06_Morfismes_i_subgrups",
+        "Game.Levels.W07_G_conjunts",
+        "Game.Levels.W08_Orbites_i_estabilitzadors",
+        "Game.Levels.W09_Nuclis_i_subgrups_normals",
+        "Game.Levels.W10_Quocients",
+        "Game.Levels.W11_Primer_teorema_disomorfisme",
+        "Game.Levels.W12_Aplicacions_del_teorema_disomorfisme",
+        "Game.Levels.W13_Subgrups_del_quocient",
+        "Game.Levels.W14_Teorema_de_Lagrange",
+        "Game.Levels.W15_Teorema_de_lorbita_i_lestabilitzador",
+        "Game.Levels.W16_Grup_lliure",
+        "Game.Levels.W17_Grups_donats_per_generadors_i_relacions",
+        "Game.Levels.W18_Producte_lliure",
+        "Game.Levels.W19_Resultats_sobre_conjugacio",
+        "Game.Levels.W20_p_grups",
+        "Game.Levels.W21_Burnside",
+        "Game.Levels.W22_Grup_diedric",
+        "Game.Levels.W23_Producte_de_subgrups",
+        "Game.Levels.W24_Teorema_de_Cauchy",
+        "Game.Levels.W25_Teoremes_de_Sylow",
+        "Game.Levels.W26_JordanHolder",
+        "Game.Levels.W27_Grups_resolubles"
+      ]
+    },
+    {
+      "repository": "matematiflo/LeanGameSkeleton",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "matematiflo/LeanGameTemplate",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "matlorr/codespace-test",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "matlorr/memory-test",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "mika-morgan/LEAN-Practice",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "nathanielbd/matrix-culinary-school",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "nethanweerathunga2010-debug/Sankya-Combined-Maths-Game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "nitheesh-me/Lean-PL",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "ondrejfranko/lean-bit-manipulation-game",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "pacmanboss256/complex_analysis_lean",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "pepamontero/Topology-Game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "ralianuo/MyLeanGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "richardlford/fordgame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "richardlford/my_lean_game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "robsimmons/ovenchar-game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "rruff82/IntroCatsGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "superproton110/Lean-Logic-Game-New",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "sydneywb/leanGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "systemizer/lean4-game-test",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "tasinskii/lean-game",
+      "source_levels": 3,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "ternary-search/ModuloOperandi",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "timechess/LeanGame",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "titusng0110/law-from-game-theory",
+      "source_levels": 0,
+      "reason": "No reachable playable Level declarations; missing imports or course source needs authoring/repair",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "wonseong-s1/Category-game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "xhalo32/constructive-logic-course",
+      "source_levels": 0,
+      "reason": "No GameServer entry found in inspected sources; library/tool or separate format requires manual assessment",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "xuyan160322-ux/GameSK",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "yanjiawe/lean4game",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    },
+    {
+      "repository": "youngsu-Kim/lean_game_test",
+      "source_levels": 1,
+      "reason": "Only template/sample arithmetic or an incomplete seed in the active entry; no substantive course identified",
+      "unresolved_internal_imports": []
+    }
+  ],
+  "topic_gaps": {
+    "game_theory": "Lean Odyssey includes nine finite-strategy lessons, and MicroeconomicsGame covers preferences/choice/utility. No dedicated Nash-equilibrium GameServer course was identified in these repository results; code-search coverage is incomplete.",
+    "bioinformatics": "The repository hits include research/algorithm libraries, not a ready GameServer learning course. A new course needs lesson authoring, not merely a Lean-version update."
+  }
+}
