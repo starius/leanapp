@@ -5,7 +5,7 @@
 
   python3 tools/i18n_test.py
 """
-import json, subprocess, sys, tempfile, unittest
+import argparse, contextlib, io, json, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -135,6 +135,39 @@ msgstr ""
     def test_warnings(self):
         self.assertIn("same as the English", i18n_tool.check_entry(self.entry(3), self.entry(3).msgid)[1])
         self.assertIn("number of paragraphs differs", i18n_tool.check_entry(self.entry(3), "Uno.\n\nDos.")[1])
+
+    def test_machine_translation_damage(self):
+        e = i18n_po.Entry("The state pairKet uses alice_phase; H ⊗ H acts on §0.", extracted=["§0: `q`"])
+        self.assertEqual(i18n_tool.check_entry(e, "El estado pairKet usa alice_phase; H ⊗ H actúa sobre §0."), ([], []))
+        self.assertIn("a replacement glyph (⁇ or �) the English does not have",
+                      i18n_tool.check_entry(e, "El estado pairKet usa alice_phase; H ⁇ H actúa sobre §0.")[0])
+        warnings = i18n_tool.check_entry(e, "El estado par usa alic_phase; H x H actúa sobre §0.")[1]
+        self.assertIn("names from the code differ: alic_phase, alice_phase, pairKet", warnings)
+        self.assertIn("notation outside the code blocks differs: ⊗", warnings)
+        # a name the English does not have, or one more time, is as wrong as a lost one
+        self.assertIn("names from the code differ: pairKet",
+                      i18n_tool.check_entry(e, "pairKet: el estado pairKet usa alice_phase; H ⊗ H actúa sobre §0.")[1])
+        # a link destination is not prose
+        link = i18n_po.Entry("See [the docs](https://example.org/some_page).")
+        self.assertEqual(i18n_tool.check_entry(link, "Ver [la documentación](https://example.org/some_page)."), ([], []))
+
+    def test_complete(self):
+        with tempfile.TemporaryDirectory() as d:
+            tpl, po = Path(d, "Game.pot"), Path(d, "Game.po")
+            entries = [i18n_po.Entry("One.", refs=["G.lean:1"]), i18n_po.Entry("Two.", refs=["G.lean:2"]),
+                       i18n_po.Entry("Three.", refs=["G.lean:3"])]
+            tpl.write_text(i18n_po.format_po("X-Game-Revision: 1", entries), encoding="utf-8")
+            # "Two." only blank, "Three." not in the catalog at all
+            entries = [i18n_po.Entry("One.", "Uno.", refs=["G.lean:1"]), i18n_po.Entry("Two.", " \n", refs=["G.lean:2"])]
+            po.write_text(i18n_po.format_po("Language: es\nX-Game-Revision: 1", entries), encoding="utf-8")
+            args = lambda complete: argparse.Namespace(template=str(tpl), po=str(po), baseline=None, complete=complete)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(i18n_tool.check(args(False)), 0)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(i18n_tool.check(args(True)), 1)
+            self.assertIn("without translation: 'Two.'", out.getvalue())
+            self.assertIn("without translation: 'Three.'", out.getvalue())
 
 
 class Finalize(unittest.TestCase):

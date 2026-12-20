@@ -9,10 +9,11 @@
                      [--header-from PO] [--translator TEXT]
       the catalog from the template and the translations (JSON: entry number → text, numbers
       as in the work list)
-  i18n_tool.py check TEMPLATE PO [--baseline PO]
+  i18n_tool.py check TEMPLATE PO [--baseline PO] [--complete]
       checks every entry of the catalog against the template (see `check_entry`); exit 1 on
       errors. An entry the same as in the baseline (the game's own translation it was carried
-      over from) only warns: human translators may rephrase around a code block
+      over from) only warns: human translators may rephrase around a code block. With
+      --complete, a text of the template without a translation is an error
 
 The code of the catalog format is content/i18n_po.py.
 """
@@ -136,6 +137,14 @@ LINK = re.compile(r"\]\(\s*([^)\s]+)|(?:href|src)\s*=\s*\"([^\"]*)\"")
 TAG = re.compile(r"</?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>")
 HEADING = re.compile(r"^(#{1,6})\s", re.M)
 LIST_ITEM = re.compile(r"^\s*(?:[*+-]|\d+\.)\s", re.M)
+# names from the game's code written in its prose without backticks (snake_case, camelCase): a
+# translation keeps them, since the player types them; and notation written in prose
+BARE_IDENTIFIER = re.compile(r"(?<![A-Za-z0-9_§\\])(?:[a-z][A-Za-z0-9]*_[A-Za-z0-9_]+"
+                             r"|[a-z]+[A-Z][A-Za-z0-9]*)(?![A-Za-z0-9_])")
+URL = re.compile(r"\]\([^)]*\)|https?://\S+")
+SYMBOLS = "⊗†⟨⟩∀∃→↔≠≤≥∧∨¬∈∉⊆∘ℕℤℚℝℂ√"
+# what a broken machine translation leaves for a character it could not write
+REPLACEMENT_GLYPHS = "\u2047\ufffd"
 
 
 def markdown_tables(text):
@@ -207,6 +216,15 @@ def check_entry(e, s):
                       "doubles them)")
     elif len(re.findall(r"(?<!\\)\\\n", outside)) < len(re.findall(r"(?<!\\)\\\\\n", m)):
         warnings.append("fewer hard line breaks (a backslash at a line's end) than the English")
+    if any(g in s and g not in m for g in REPLACEMENT_GLYPHS):
+        errors.append("a replacement glyph (⁇ or �) the English does not have")
+    prose_m, prose_s = URL.sub(" ", m), URL.sub(" ", s)
+    names_m, names_s = Counter(BARE_IDENTIFIER.findall(prose_m)), Counter(BARE_IDENTIFIER.findall(prose_s))
+    if names_m != names_s:
+        warnings.append("names from the code differ: " + ", ".join(sorted((names_m - names_s) + (names_s - names_m))))
+    symbols = [c for c in SYMBOLS if prose_m.count(c) != prose_s.count(c)]
+    if symbols:
+        warnings.append("notation outside the code blocks differs: " + " ".join(symbols))
     if len(LIST_ITEM.findall(s)) != len(LIST_ITEM.findall(m)):
         warnings.append("number of list items differs")
     if s.count("\n\n") != m.count("\n\n"):
@@ -257,6 +275,12 @@ def check(a):
             report("warning", c.msgid, w)
         n_err += len(errs)
         n_warn += len(warns)
+    if a.complete:
+        translated = {c.msgid for c in cat if c.msgstr.strip() and not c.obsolete}
+        for e in tpl:
+            if e.msgid not in translated:
+                report("error", e.msgid, "without translation")
+                n_err += 1
     done = sum(1 for c in cat if c.msgstr and not c.obsolete and c.msgid in byid)
     print(f"{a.po}: {done} of {len(tpl)} texts translated, {n_err} errors, {n_warn} warnings")
     return 1 if n_err else 0
@@ -282,6 +306,7 @@ def main():
     c.add_argument("template")
     c.add_argument("po")
     c.add_argument("--baseline")
+    c.add_argument("--complete", action="store_true")
     a = ap.parse_args()
     sys.exit({"worklist": worklist, "build": build, "check": check}[a.cmd](a) or 0)
 
