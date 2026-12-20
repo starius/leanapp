@@ -34,7 +34,7 @@ assessment covers metadata and correctness/security-proof teaching material only
 No ready bioinformatics or dedicated Nash-equilibrium GameServer course was
 identified in these exports; keyword matches alone do not establish a course.
 
-The three selected integrations are pinned once in `content/games.json`, with
+The first three selected integrations are pinned once in `content/games.json`, with
 build inputs generated in `nix/sources.json`; APK and web consume the same finalized
 content. All 233 new native references passed, as did 46 browser boundary references across
 23 worlds. Actual APK/web catalog and new-game text/source parity also passed.
@@ -50,3 +50,16 @@ reviews the three courses and baseline translation failures, and ranks future
 additions by educational value as well as engineering cost. The 0.7.1 update
 corrects selected strings and mathematical-product terminology and uses English
 fallback for detected damaged entries. This does not certify the remaining prose.
+
+The subsequent 0.8.0 integration adds Physics, Three-Valued Semantics and
+Microeconomics. Its [review](physics-semantics-microeconomics-2026-12-20.md) and
+[validation record](physics-semantics-microeconomics-validation-2026-12-20.json)
+cover all 77 new reference proofs in native Lean and browser WebAssembly.
+
+The [domain-course plan](domain-courses-plan-2026-12-20.md), developed with three
+Astra 6.3 Ultra research/review agents, proposes section-by-section courses in
+Game Theory, cryptographic correctness/security proofs, Bioinformatics and
+Bitcoin consensus, plus a separate advanced determinacy/choice/analysis course.
+Its [35-candidate source ledger](domain-course-candidates-2026-12-20.json) records
+exact source pins, versions, licenses, useful modules and important gaps. These
+are planning/source-inspection results, not new builds or implemented games.

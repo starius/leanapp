@@ -1,0 +1,1008 @@
+{
+  "schema_version": 1,
+  "checked": "2026-12-20",
+  "scope": "Planning and pinned source inspection only. No new builds, ports, course implementation or proof replays. Prior integrated-course validation is referenced separately. A null license means no project license was located, not a legal determination.",
+  "app_baseline": {
+    "commit": "48e1d5a",
+    "lean": "v4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "cslib_rev": "22b39634cb3dc80d829683ad1f65c5680b722309",
+    "games": 17,
+    "levels": 1189
+  },
+  "review": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "ultra",
+    "agents": 3,
+    "final_draft_reviewed": true,
+    "material_corrections_incorporated": [
+      "Point-mass correlated equilibrium and both-player welfare boundaries",
+      "Information sets, behavioral mixing and utility assumptions",
+      "PMF versus missing mass and query caps versus admissibility",
+      "DNA core versus proposed RNA/codon lessons; rooted-cluster RF",
+      "Guarded Bitcoin updates and precise Go proof premises",
+      "AD universal quantifier, object-level theories and explicit DC assumptions"
+    ]
+  },
+  "recommendation": {
+    "game_theory": [
+      "gametheoryinlean/EconCSLib",
+      "matheconlib/matheconlib"
+    ],
+    "cryptography": [
+      "leanprover/cslib",
+      "Verified-zkEVM/VCVio"
+    ],
+    "bioinformatics": [
+      "richardsondx/lean-biology",
+      "CuteSurtr/NeedlemanWunschLean",
+      "CODEPhylo/phylolean"
+    ],
+    "bitcoin": [
+      "Roasbeef/btclean"
+    ],
+    "foundations": [
+      "sven-manthe/A-formalization-of-Borel-determinacy-in-Lean",
+      "aetilley/banach-tarski",
+      "FormalizedFormalLogic/Foundation"
+    ],
+    "first_implementation_decision": "A small Game Theory pilot, separately authorized. All implementation remains proposed."
+  },
+  "candidates": [
+    {
+      "domain": "cryptography",
+      "repository": "leanprover/cslib",
+      "rev": "22b39634cb3dc80d829683ad1f65c5680b722309",
+      "url": "https://github.com/leanprover/cslib/tree/22b39634cb3dc80d829683ad1f65c5680b722309",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "primary",
+      "selected_paths": [
+        "Cslib/Crypto/Protocols/PerfectSecrecy/OneTimePad.lean",
+        "Cslib/Crypto/Protocols/PerfectSecrecy/Basic.lean",
+        "Cslib/Crypto/Protocols/SecretSharing/Shamir.lean",
+        "Cslib/Crypto/Protocols/Commitment/Defs.lean",
+        "Cslib/Crypto/Primitives/PRG/Defs.lean",
+        "Cslib/Crypto/Negligible.lean"
+      ],
+      "note": "App already pins this source. Pack only the needed modules.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/leanprover/cslib/blob/22b39634cb3dc80d829683ad1f65c5680b722309/Cslib/Crypto/Protocols/PerfectSecrecy/OneTimePad.lean",
+        "https://github.com/leanprover/cslib/blob/22b39634cb3dc80d829683ad1f65c5680b722309/Cslib/Crypto/Protocols/PerfectSecrecy/Basic.lean",
+        "https://github.com/leanprover/cslib/blob/22b39634cb3dc80d829683ad1f65c5680b722309/Cslib/Crypto/Protocols/SecretSharing/Shamir.lean",
+        "https://github.com/leanprover/cslib/blob/22b39634cb3dc80d829683ad1f65c5680b722309/Cslib/Crypto/Protocols/Commitment/Defs.lean",
+        "https://github.com/leanprover/cslib/blob/22b39634cb3dc80d829683ad1f65c5680b722309/Cslib/Crypto/Primitives/PRG/Defs.lean",
+        "https://github.com/leanprover/cslib/blob/22b39634cb3dc80d829683ad1f65c5680b722309/Cslib/Crypto/Negligible.lean"
+      ],
+      "source_already_pinned": true,
+      "toolchain_source": "https://github.com/leanprover/cslib/blob/22b39634cb3dc80d829683ad1f65c5680b722309/lean-toolchain"
+    },
+    {
+      "domain": "cryptography",
+      "repository": "Verified-zkEVM/VCVio",
+      "rev": "8781becff83faa559bfd1f1abf376d6e3ecd8f2d",
+      "url": "https://github.com/Verified-zkEVM/VCVio/tree/8781becff83faa559bfd1f1abf376d6e3ecd8f2d",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "primary",
+      "selected_paths": [
+        "VCVio/OracleComp/OracleSpec.lean",
+        "VCVio/OracleComp/ProbComp/Basic.lean",
+        "VCVio/OracleComp/QueryTracking/LoggingOracle/Core.lean",
+        "VCVio/OracleComp/QueryTracking/CountingOracle/Core.lean"
+      ],
+      "note": "Pinned v4.36.0 release. Typed oracles, logging, counting. Exclude widgets and native FFI.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/Verified-zkEVM/VCVio/blob/8781becff83faa559bfd1f1abf376d6e3ecd8f2d/VCVio/OracleComp/OracleSpec.lean",
+        "https://github.com/Verified-zkEVM/VCVio/blob/8781becff83faa559bfd1f1abf376d6e3ecd8f2d/VCVio/OracleComp/ProbComp/Basic.lean",
+        "https://github.com/Verified-zkEVM/VCVio/blob/8781becff83faa559bfd1f1abf376d6e3ecd8f2d/VCVio/OracleComp/QueryTracking/LoggingOracle/Core.lean",
+        "https://github.com/Verified-zkEVM/VCVio/blob/8781becff83faa559bfd1f1abf376d6e3ecd8f2d/VCVio/OracleComp/QueryTracking/CountingOracle/Core.lean"
+      ],
+      "toolchain_source": "https://github.com/Verified-zkEVM/VCVio/blob/8781becff83faa559bfd1f1abf376d6e3ecd8f2d/lean-toolchain"
+    },
+    {
+      "domain": "cryptography",
+      "repository": "Verified-zkEVM/PolyFun",
+      "rev": "528b3b1fda285487e55704409bd1b058dc18fcad",
+      "url": "https://github.com/Verified-zkEVM/PolyFun/tree/528b3b1fda285487e55704409bd1b058dc18fcad",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "transitive",
+      "selected_paths": [
+        "lakefile.toml"
+      ],
+      "note": "VCVio dependency through its Lake manifest.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/Verified-zkEVM/PolyFun/blob/528b3b1fda285487e55704409bd1b058dc18fcad/lakefile.toml"
+      ],
+      "toolchain_source": "https://github.com/Verified-zkEVM/PolyFun/blob/528b3b1fda285487e55704409bd1b058dc18fcad/lean-toolchain"
+    },
+    {
+      "domain": "cryptography",
+      "repository": "lean-crypto-foundations/QuantumFoundations",
+      "rev": "5ecbeec205ce3e9e4a5b7cb900c181884856ba19",
+      "url": "https://github.com/lean-crypto-foundations/QuantumFoundations/tree/5ecbeec205ce3e9e4a5b7cb900c181884856ba19",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT OR Apache-2.0",
+      "license_paths": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "role": "transitive",
+      "selected_paths": [
+        "lakefile.toml"
+      ],
+      "note": "VCVio manifest dependency. Check actual import closure.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/lakefile.toml"
+      ],
+      "toolchain_source": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/lean-toolchain"
+    },
+    {
+      "domain": "cryptography",
+      "repository": "ravst/Hopscotch",
+      "rev": "2699b4feda99047cd009021fd6f14e046a022da8",
+      "url": "https://github.com/ravst/Hopscotch/tree/2699b4feda99047cd009021fd6f14e046a022da8",
+      "lean": "v4.28.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "design reference",
+      "selected_paths": [
+        "lake-manifest.json"
+      ],
+      "note": "Stateful oracle game proofs. Old VCVio dependency.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/ravst/Hopscotch/blob/2699b4feda99047cd009021fd6f14e046a022da8/lake-manifest.json"
+      ],
+      "toolchain_source": "https://github.com/ravst/Hopscotch/blob/2699b4feda99047cd009021fd6f14e046a022da8/lean-toolchain"
+    },
+    {
+      "domain": "cryptography",
+      "repository": "DimiK1337/IntroToCryptographyLeanGame",
+      "rev": "f83da14840f9521ccbfedf556d3105e5251dcaff",
+      "url": "https://github.com/DimiK1337/IntroToCryptographyLeanGame/tree/f83da14840f9521ccbfedf556d3105e5251dcaff",
+      "lean": "v4.37.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "game metadata only",
+      "selected_paths": [
+        "lakefile.lean"
+      ],
+      "note": "47 author-reported levels, build uncertified. Template license needs asset review.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/DimiK1337/IntroToCryptographyLeanGame/blob/f83da14840f9521ccbfedf556d3105e5251dcaff/lakefile.lean"
+      ],
+      "toolchain_source": "https://github.com/DimiK1337/IntroToCryptographyLeanGame/blob/f83da14840f9521ccbfedf556d3105e5251dcaff/lean-toolchain"
+    },
+    {
+      "domain": "cryptography",
+      "repository": "antsaaims/mathematical-cryptography-in-lean",
+      "rev": "199634ed3d7b2d48e486f7577b60deadf33aae00",
+      "url": "https://github.com/antsaaims/mathematical-cryptography-in-lean/tree/199634ed3d7b2d48e486f7577b60deadf33aae00",
+      "lean": "v4.37.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "game metadata only",
+      "selected_paths": [
+        "lakefile.lean"
+      ],
+      "note": "No assessed level count. Template license needs asset review.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/antsaaims/mathematical-cryptography-in-lean/blob/199634ed3d7b2d48e486f7577b60deadf33aae00/lakefile.lean"
+      ],
+      "toolchain_source": "https://github.com/antsaaims/mathematical-cryptography-in-lean/blob/199634ed3d7b2d48e486f7577b60deadf33aae00/lean-toolchain"
+    },
+    {
+      "domain": "cryptography",
+      "repository": "formalverification/lean4crypto",
+      "rev": "46fc1fa8403c240958a5f7e607ee707aadc986fd",
+      "url": "https://github.com/formalverification/lean4crypto/tree/46fc1fa8403c240958a5f7e607ee707aadc986fd",
+      "lean": "v4.22.0-rc3",
+      "toolchain_path": "lean-toolchain",
+      "license": null,
+      "license_paths": [],
+      "role": "reference only",
+      "selected_paths": [
+        "lakefile.lean"
+      ],
+      "note": "OTP package, no project license found.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/formalverification/lean4crypto/blob/46fc1fa8403c240958a5f7e607ee707aadc986fd/lakefile.lean"
+      ],
+      "toolchain_source": "https://github.com/formalverification/lean4crypto/blob/46fc1fa8403c240958a5f7e607ee707aadc986fd/lean-toolchain"
+    },
+    {
+      "domain": "bioinformatics",
+      "repository": "richardsondx/lean-biology",
+      "rev": "15abe22f7933db976cee4e9fc68c64cf48964028",
+      "url": "https://github.com/richardsondx/lean-biology/tree/15abe22f7933db976cee4e9fc68c64cf48964028",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "primary",
+      "selected_paths": [
+        "lean/Biology/Floor.lean",
+        "lean/Biology/Core.lean"
+      ],
+      "note": "Init only. DNA alphabet, complement and list type, counts, frames. Author sequence-level proofs and RNA.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/richardsondx/lean-biology/blob/15abe22f7933db976cee4e9fc68c64cf48964028/lean/Biology/Floor.lean",
+        "https://github.com/richardsondx/lean-biology/blob/15abe22f7933db976cee4e9fc68c64cf48964028/lean/Biology/Core.lean"
+      ],
+      "toolchain_source": "https://github.com/richardsondx/lean-biology/blob/15abe22f7933db976cee4e9fc68c64cf48964028/lean-toolchain"
+    },
+    {
+      "domain": "bioinformatics",
+      "repository": "CODEPhylo/phylolean",
+      "rev": "2c000825d98cc6be90f7625b918c2cf889398c64",
+      "url": "https://github.com/CODEPhylo/phylolean/tree/2c000825d98cc6be90f7625b918c2cf889398c64",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "primary advanced",
+      "selected_paths": [
+        "PhyloLean/TreeTopology/Basic.lean",
+        "PhyloLean/TimeTree/Basic.lean",
+        "PhyloLean/Coalescent/Kingman.lean"
+      ],
+      "note": "Rooted tree clusters, Robinson–Foulds metric and conditional coalescent results.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/CODEPhylo/phylolean/blob/2c000825d98cc6be90f7625b918c2cf889398c64/PhyloLean/TreeTopology/Basic.lean",
+        "https://github.com/CODEPhylo/phylolean/blob/2c000825d98cc6be90f7625b918c2cf889398c64/PhyloLean/TimeTree/Basic.lean",
+        "https://github.com/CODEPhylo/phylolean/blob/2c000825d98cc6be90f7625b918c2cf889398c64/PhyloLean/Coalescent/Kingman.lean"
+      ],
+      "toolchain_source": "https://github.com/CODEPhylo/phylolean/blob/2c000825d98cc6be90f7625b918c2cf889398c64/lean-toolchain"
+    },
+    {
+      "domain": "bioinformatics",
+      "repository": "CuteSurtr/NeedlemanWunschLean",
+      "rev": "90162967c2931a0eb4a0105da3f18ee0dac840bc",
+      "url": "https://github.com/CuteSurtr/NeedlemanWunschLean/tree/90162967c2931a0eb4a0105da3f18ee0dac840bc",
+      "lean": "v4.11.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "selective port",
+      "selected_paths": [
+        "NeedlemanWunschLean/Basic.lean",
+        "NeedlemanWunschLean/Alignment.lean",
+        "NeedlemanWunschLean/DP.lean"
+      ],
+      "note": "Generic constant-gap alignment, projections and DP correctness. Narrow Mathlib.Tactic.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/CuteSurtr/NeedlemanWunschLean/blob/90162967c2931a0eb4a0105da3f18ee0dac840bc/NeedlemanWunschLean/Basic.lean",
+        "https://github.com/CuteSurtr/NeedlemanWunschLean/blob/90162967c2931a0eb4a0105da3f18ee0dac840bc/NeedlemanWunschLean/Alignment.lean",
+        "https://github.com/CuteSurtr/NeedlemanWunschLean/blob/90162967c2931a0eb4a0105da3f18ee0dac840bc/NeedlemanWunschLean/DP.lean"
+      ],
+      "toolchain_source": "https://github.com/CuteSurtr/NeedlemanWunschLean/blob/90162967c2931a0eb4a0105da3f18ee0dac840bc/lean-toolchain"
+    },
+    {
+      "domain": "bioinformatics",
+      "repository": "TheFangLab/LeanAlign",
+      "rev": "f12304d36369e4a5f60dd7d311f0ed72723db758",
+      "url": "https://github.com/TheFangLab/LeanAlign/tree/f12304d36369e4a5f60dd7d311f0ed72723db758",
+      "lean": "v4.37.0-rc2",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "alternate selective port",
+      "selected_paths": [
+        "LeanAlign/Spec/Levenshtein.lean",
+        "LeanAlign/RefDP/Levenshtein.lean"
+      ],
+      "note": "Byte lists. Isolate pure layers from SIMD, C and Python bindings.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/TheFangLab/LeanAlign/blob/f12304d36369e4a5f60dd7d311f0ed72723db758/LeanAlign/Spec/Levenshtein.lean",
+        "https://github.com/TheFangLab/LeanAlign/blob/f12304d36369e4a5f60dd7d311f0ed72723db758/LeanAlign/RefDP/Levenshtein.lean"
+      ],
+      "toolchain_source": "https://github.com/TheFangLab/LeanAlign/blob/f12304d36369e4a5f60dd7d311f0ed72723db758/lean-toolchain"
+    },
+    {
+      "domain": "bioinformatics",
+      "repository": "ATOMSLab/LeanGenetics",
+      "rev": "0b0d8265cf24dc912357e8624532cf865aa0905d",
+      "url": "https://github.com/ATOMSLab/LeanGenetics/tree/0b0d8265cf24dc912357e8624532cf865aa0905d",
+      "lean": "v4.21.0-rc3",
+      "toolchain_path": "lean-toolchain",
+      "license": null,
+      "license_paths": [],
+      "role": "reference only",
+      "selected_paths": [
+        "GeneticCode/GeneticCode.lean"
+      ],
+      "note": "Paper reports earlier 4.17.0-rc1. No project license found.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/ATOMSLab/LeanGenetics/blob/0b0d8265cf24dc912357e8624532cf865aa0905d/GeneticCode/GeneticCode.lean"
+      ],
+      "toolchain_source": "https://github.com/ATOMSLab/LeanGenetics/blob/0b0d8265cf24dc912357e8624532cf865aa0905d/lean-toolchain"
+    },
+    {
+      "domain": "bioinformatics",
+      "repository": "cenozoic-works/rhone-theory",
+      "rev": "d99f66a730569e5b693eb6bc59b58a5e66da2978",
+      "url": "https://github.com/cenozoic-works/rhone-theory/tree/d99f66a730569e5b693eb6bc59b58a5e66da2978",
+      "lean": "v4.35.0-rc3",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "later reference",
+      "selected_paths": [
+        "lakefile.lean"
+      ],
+      "note": "Population genetics. Distinguish library from challenge registry.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/cenozoic-works/rhone-theory/blob/d99f66a730569e5b693eb6bc59b58a5e66da2978/lakefile.lean"
+      ],
+      "toolchain_source": "https://github.com/cenozoic-works/rhone-theory/blob/d99f66a730569e5b693eb6bc59b58a5e66da2978/lean-toolchain"
+    },
+    {
+      "domain": "bioinformatics",
+      "repository": "marpaia/crnt-lean",
+      "rev": "7386777488a41efd92e6abc2bccf889fb611660e",
+      "url": "https://github.com/marpaia/crnt-lean/tree/7386777488a41efd92e6abc2bccf889fb611660e",
+      "lean": "v4.34.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "later reference",
+      "selected_paths": [
+        "README.md"
+      ],
+      "note": "Finite networks and abstract conservation laws only.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/marpaia/crnt-lean/blob/7386777488a41efd92e6abc2bccf889fb611660e/README.md"
+      ],
+      "toolchain_source": "https://github.com/marpaia/crnt-lean/blob/7386777488a41efd92e6abc2bccf889fb611660e/lean-toolchain"
+    },
+    {
+      "domain": "bioinformatics",
+      "repository": "BogdanDidenko/biocore-lean",
+      "rev": "95adc1f1cc16eb7df056fb37297b6f838ccb11ff",
+      "url": "https://github.com/BogdanDidenko/biocore-lean/tree/95adc1f1cc16eb7df056fb37297b6f838ccb11ff",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "later reference",
+      "selected_paths": [
+        "README.md"
+      ],
+      "note": "Chemistry bookkeeping. README excludes gene-level decoding.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/BogdanDidenko/biocore-lean/blob/95adc1f1cc16eb7df056fb37297b6f838ccb11ff/README.md"
+      ],
+      "toolchain_source": "https://github.com/BogdanDidenko/biocore-lean/blob/95adc1f1cc16eb7df056fb37297b6f838ccb11ff/lean-toolchain"
+    },
+    {
+      "domain": "bioinformatics",
+      "repository": "formal-phylogenetics/lean4-phylo-alignment",
+      "rev": "1a964416df41cfbf761e687306a589eb52ff6633",
+      "url": "https://github.com/formal-phylogenetics/lean4-phylo-alignment/tree/1a964416df41cfbf761e687306a589eb52ff6633",
+      "lean": "v4.37.0-rc1",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "catalog only",
+      "selected_paths": [
+        "PhyloAlignment.lean"
+      ],
+      "note": "No standalone alignment algorithm modules identified.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/formal-phylogenetics/lean4-phylo-alignment/blob/1a964416df41cfbf761e687306a589eb52ff6633/PhyloAlignment.lean"
+      ],
+      "toolchain_source": "https://github.com/formal-phylogenetics/lean4-phylo-alignment/blob/1a964416df41cfbf761e687306a589eb52ff6633/lean-toolchain"
+    },
+    {
+      "domain": "game_theory",
+      "repository": "gametheoryinlean/EconCSLib",
+      "rev": "e4b6302a8b6743c9ba57597be67d85814fccc619",
+      "url": "https://github.com/gametheoryinlean/EconCSLib/tree/e4b6302a8b6743c9ba57597be67d85814fccc619",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "primary selective donor",
+      "selected_paths": [
+        "EconCSLib/GameTheory/StrategicGame/NashEquilibrium.lean",
+        "EconCSLib/GameTheory/StrategicGame/CorrelatedEq.lean",
+        "EconCSLib/GameTheory/ExtensiveGame/GameTreeNE.lean",
+        "EconCSLib/Examples/PrisonersDilemma.lean"
+      ],
+      "note": "Provisional module-by-module use. Point-mass CE is not general CE. The PD welfare example compares player 0 only. Check dominance conventions and root-specific SPE; selected native-only proofs need replacement.",
+      "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/gametheoryinlean/EconCSLib/blob/e4b6302a8b6743c9ba57597be67d85814fccc619/EconCSLib/GameTheory/StrategicGame/NashEquilibrium.lean",
+        "https://github.com/gametheoryinlean/EconCSLib/blob/e4b6302a8b6743c9ba57597be67d85814fccc619/EconCSLib/GameTheory/StrategicGame/CorrelatedEq.lean",
+        "https://github.com/gametheoryinlean/EconCSLib/blob/e4b6302a8b6743c9ba57597be67d85814fccc619/EconCSLib/GameTheory/ExtensiveGame/GameTreeNE.lean",
+        "https://github.com/gametheoryinlean/EconCSLib/blob/e4b6302a8b6743c9ba57597be67d85814fccc619/EconCSLib/Examples/PrisonersDilemma.lean"
+      ],
+      "toolchain_source": "https://github.com/gametheoryinlean/EconCSLib/blob/e4b6302a8b6743c9ba57597be67d85814fccc619/lean-toolchain"
+    },
+    {
+      "domain": "game_theory",
+      "repository": "matheconlib/matheconlib",
+      "rev": "2a850a8a6c7fbdb2a74020f509354ccf47772715",
+      "url": "https://github.com/matheconlib/matheconlib/tree/2a850a8a6c7fbdb2a74020f509354ccf47772715",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "advanced selective donor",
+      "selected_paths": [
+        "MathEconLib/GameTheory/Strategic/Bayesian/Correlated.lean",
+        "MathEconLibExamples/GameTheory/MatchingPennies.lean"
+      ],
+      "note": "Distributional obedience and Bayesian material. Different carriers, indexing and payoff order need proved adapters. Examples can import heavy existence machinery.",
+      "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/matheconlib/matheconlib/blob/2a850a8a6c7fbdb2a74020f509354ccf47772715/MathEconLib/GameTheory/Strategic/Bayesian/Correlated.lean",
+        "https://github.com/matheconlib/matheconlib/blob/2a850a8a6c7fbdb2a74020f509354ccf47772715/MathEconLibExamples/GameTheory/MatchingPennies.lean"
+      ],
+      "toolchain_source": "https://github.com/matheconlib/matheconlib/blob/2a850a8a6c7fbdb2a74020f509354ccf47772715/lean-toolchain"
+    },
+    {
+      "domain": "game_theory",
+      "repository": "Anchen0823/lean-odyssey",
+      "rev": "e9ae71766ab6884bcd565c1b4d111370f24825b9",
+      "url": "https://github.com/Anchen0823/lean-odyssey/tree/e9ae71766ab6884bcd565c1b4d111370f24825b9",
+      "lean": null,
+      "toolchain_path": null,
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "existing lessons: bridge",
+      "selected_paths": [
+        "Game/Levels/StrategyGames",
+        "OdysseyProofs/StrategyGames.lean",
+        "lake-manifest.json"
+      ],
+      "note": "Nine Chinese contingent-strategy lessons within 520 levels. No root toolchain file in this snapshot. Adapt prerequisites, local links and GameServer pin; not a Nash curriculum.",
+      "manifest_lean_evidence": "Mathlib and GameServer v4.36.0",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/Anchen0823/lean-odyssey/tree/e9ae71766ab6884bcd565c1b4d111370f24825b9/Game/Levels/StrategyGames",
+        "https://github.com/Anchen0823/lean-odyssey/blob/e9ae71766ab6884bcd565c1b4d111370f24825b9/OdysseyProofs/StrategyGames.lean",
+        "https://github.com/Anchen0823/lean-odyssey/blob/e9ae71766ab6884bcd565c1b4d111370f24825b9/lake-manifest.json"
+      ],
+      "toolchain_source": null
+    },
+    {
+      "domain": "game_theory",
+      "repository": "artdol/MicroeconomicsGame",
+      "rev": "c58e05b777a5eef43cdeb7fab10acf3dcf138fc4",
+      "url": "https://github.com/artdol/MicroeconomicsGame/tree/c58e05b777a5eef43cdeb7fab10acf3dcf138fc4",
+      "lean": "v4.23.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "already integrated prerequisite",
+      "selected_paths": [
+        "Game.lean"
+      ],
+      "note": "Preferences, finite choice and utility, 20 levels. Already ported and validated in 0.8.0. Optional prerequisite, not Nash. Ordinal utility alone is not expected utility.",
+      "app_lean": "v4.36.0",
+      "prior_validation_record": "physics-semantics-microeconomics-validation-2026-12-20.json",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/artdol/MicroeconomicsGame/blob/c58e05b777a5eef43cdeb7fab10acf3dcf138fc4/Game.lean"
+      ],
+      "toolchain_source": "https://github.com/artdol/MicroeconomicsGame/blob/c58e05b777a5eef43cdeb7fab10acf3dcf138fc4/lean-toolchain"
+    },
+    {
+      "domain": "game_theory",
+      "repository": "danlyng/Econlib",
+      "rev": "d7bd9477476cade1c6695c8891746048ceddc52f",
+      "url": "https://github.com/danlyng/Econlib/tree/d7bd9477476cade1c6695c8891746048ceddc52f",
+      "lean": "v4.29.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "later advanced reference",
+      "selected_paths": [
+        "Econlib/GameTheory/Strategic/Basic.lean",
+        "EconlibExamples/GameTheory"
+      ],
+      "note": "Advanced examples on an older stack. Inspect statements and selected closure rather than porting the aggregate.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/danlyng/Econlib/blob/d7bd9477476cade1c6695c8891746048ceddc52f/Econlib/GameTheory/Strategic/Basic.lean",
+        "https://github.com/danlyng/Econlib/tree/d7bd9477476cade1c6695c8891746048ceddc52f/EconlibExamples/GameTheory"
+      ],
+      "toolchain_source": "https://github.com/danlyng/Econlib/blob/d7bd9477476cade1c6695c8891746048ceddc52f/lean-toolchain"
+    },
+    {
+      "domain": "game_theory",
+      "repository": "math-xmum/Brouwer",
+      "rev": "0733484a2d5abc562d22dadd403e8a9006730448",
+      "url": "https://github.com/math-xmum/Brouwer/tree/0733484a2d5abc562d22dadd403e8a9006730448",
+      "lean": "v4.35.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "optional existence capstone",
+      "selected_paths": [
+        "ARTIFACT.md",
+        "Gametheory/Nash.lean",
+        "Gametheory/AxiomAudit.lean"
+      ],
+      "note": "Scarf/Brouwer/Nash existence proof-seminar donor. Not required for concrete-equilibrium pilot; port and audit still needed.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/math-xmum/Brouwer/blob/0733484a2d5abc562d22dadd403e8a9006730448/ARTIFACT.md",
+        "https://github.com/math-xmum/Brouwer/blob/0733484a2d5abc562d22dadd403e8a9006730448/Gametheory/Nash.lean",
+        "https://github.com/math-xmum/Brouwer/blob/0733484a2d5abc562d22dadd403e8a9006730448/Gametheory/AxiomAudit.lean"
+      ],
+      "toolchain_source": "https://github.com/math-xmum/Brouwer/blob/0733484a2d5abc562d22dadd403e8a9006730448/lean-toolchain"
+    },
+    {
+      "domain": "game_theory",
+      "repository": "math-xmum/gametheory",
+      "rev": "ea4bb7cb9548abb82ebd14524f19bb956b168695",
+      "url": "https://github.com/math-xmum/gametheory/tree/ea4bb7cb9548abb82ebd14524f19bb956b168695",
+      "lean": null,
+      "toolchain_path": null,
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "deprioritized older proof source",
+      "selected_paths": [
+        "Nash1.lean"
+      ],
+      "note": "Inspected older Nash endpoints have admissions. Prefer newer sources. Toolchain not curated here.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/math-xmum/gametheory/blob/ea4bb7cb9548abb82ebd14524f19bb956b168695/Nash1.lean"
+      ],
+      "toolchain_source": null
+    },
+    {
+      "domain": "game_theory",
+      "repository": "vihdzp/combinatorial-games",
+      "rev": "27824221dc70dd3702861d43c422732b384f226f",
+      "url": "https://github.com/vihdzp/combinatorial-games/tree/27824221dc70dd3702861d43c422732b384f226f",
+      "lean": "v4.38.0-rc2",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "optional normal-play elective",
+      "selected_paths": [
+        "CombinatorialGames/Game/Impartial/Grundy.lean"
+      ],
+      "note": "Sprague–Grundy and normal play are distinct from economic Nash theory. Newer compiler; not the first release.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/vihdzp/combinatorial-games/blob/27824221dc70dd3702861d43c422732b384f226f/CombinatorialGames/Game/Impartial/Grundy.lean"
+      ],
+      "toolchain_source": "https://github.com/vihdzp/combinatorial-games/blob/27824221dc70dd3702861d43c422732b384f226f/lean-toolchain"
+    },
+    {
+      "domain": "foundations",
+      "repository": "sven-manthe/A-formalization-of-Borel-determinacy-in-Lean",
+      "rev": "42bc874b2357ca7e7573b31854a0d09761e11e41",
+      "url": "https://github.com/sven-manthe/A-formalization-of-Borel-determinacy-in-Lean/tree/42bc874b2357ca7e7573b31854a0d09761e11e41",
+      "lean": "v4.28.0-rc1",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "primary determinacy proof donor",
+      "selected_paths": [
+        "BorelDet/Proof/borel_determinacy.lean",
+        "BorelDet/Game/undetermined.lean"
+      ],
+      "note": "Borel determinacy and an undetermined-game proof. Borel determinacy is compatible with ambient choice; unrestricted AD is not. Older compiler port required.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/sven-manthe/A-formalization-of-Borel-determinacy-in-Lean/blob/42bc874b2357ca7e7573b31854a0d09761e11e41/BorelDet/Proof/borel_determinacy.lean",
+        "https://github.com/sven-manthe/A-formalization-of-Borel-determinacy-in-Lean/blob/42bc874b2357ca7e7573b31854a0d09761e11e41/BorelDet/Game/undetermined.lean"
+      ],
+      "toolchain_source": "https://github.com/sven-manthe/A-formalization-of-Borel-determinacy-in-Lean/blob/42bc874b2357ca7e7573b31854a0d09761e11e41/lean-toolchain"
+    },
+    {
+      "domain": "foundations",
+      "repository": "aetilley/banach-tarski",
+      "rev": "a920deea0a3f3207049f8201fc1e7a0bb8cf4c93",
+      "url": "https://github.com/aetilley/banach-tarski/tree/a920deea0a3f3207049f8201fc1e7a0bb8cf4c93",
+      "lean": "v4.25.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "optional geometric capstone",
+      "selected_paths": [
+        "BanachTarski/Basic.lean"
+      ],
+      "note": "Closed unit 3-ball, all isometries, two disjoint subsets each equidecomposable to the ball, no coverage condition. Preserve the exact statement; substantial port.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/aetilley/banach-tarski/blob/a920deea0a3f3207049f8201fc1e7a0bb8cf4c93/BanachTarski/Basic.lean"
+      ],
+      "toolchain_source": "https://github.com/aetilley/banach-tarski/blob/a920deea0a3f3207049f8201fc1e7a0bb8cf4c93/lean-toolchain"
+    },
+    {
+      "domain": "foundations",
+      "repository": "Bergschaf/lean-banach-tarski",
+      "rev": "1c6bf6edb1dff258a7967a51986f7139bf89a51b",
+      "url": "https://github.com/Bergschaf/lean-banach-tarski/tree/1c6bf6edb1dff258a7967a51986f7139bf89a51b",
+      "lean": "v4.25.0-rc2",
+      "toolchain_path": "lean-toolchain",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "deprioritized admitted endpoint",
+      "selected_paths": [
+        "LeanBanachTarski/BanachTarski.lean"
+      ],
+      "note": "Inspected Banach–Tarski endpoint uses sorry. Not a completed proof donor.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/Bergschaf/lean-banach-tarski/blob/1c6bf6edb1dff258a7967a51986f7139bf89a51b/LeanBanachTarski/BanachTarski.lean"
+      ],
+      "toolchain_source": "https://github.com/Bergschaf/lean-banach-tarski/blob/1c6bf6edb1dff258a7967a51986f7139bf89a51b/lean-toolchain"
+    },
+    {
+      "domain": "foundations",
+      "repository": "FormalizedFormalLogic/Foundation",
+      "rev": "933e214763d6442a571cc18a19d666cb9f2867ae",
+      "url": "https://github.com/FormalizedFormalLogic/Foundation/tree/933e214763d6442a571cc18a19d666cb9f2867ae",
+      "lean": "v4.37.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "object-theory research prerequisite",
+      "selected_paths": [
+        "Foundation/FirstOrder/SetTheory/ZF/Basic.lean"
+      ],
+      "note": "Separates object-level ZF and ZFC. No ready AD model or course verified. Do not add ambient AD as an axiom or refutable premise to stock Lean.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/FormalizedFormalLogic/Foundation/blob/933e214763d6442a571cc18a19d666cb9f2867ae/Foundation/FirstOrder/SetTheory/ZF/Basic.lean"
+      ],
+      "toolchain_source": "https://github.com/FormalizedFormalLogic/Foundation/blob/933e214763d6442a571cc18a19d666cb9f2867ae/lean-toolchain"
+    },
+    {
+      "domain": "shared_foundations",
+      "repository": "leanprover-community/mathlib4",
+      "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "url": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "already pinned shared substrate",
+      "selected_paths": [
+        "Mathlib/InformationTheory/Hamming.lean",
+        "Mathlib/SetTheory/ZFC/Basic.lean",
+        "Mathlib/Algebra/Group/Action/Equidecomp.lean",
+        "Mathlib/GroupTheory/FreeGroup/Orbit.lean"
+      ],
+      "note": "Pinned host substrate. ZFSet validates choice, not ZF+AD. Equidecomposition ingredients alone do not establish the geometric Banach–Tarski theorem.",
+      "source_already_pinned": true,
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/InformationTheory/Hamming.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Action/Equidecomp.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/FreeGroup/Orbit.lean"
+      ],
+      "toolchain_source": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/lean-toolchain"
+    },
+    {
+      "domain": "bitcoin",
+      "repository": "Roasbeef/btclean",
+      "rev": "974a06a338b4acff0ea40cd2b14cb07f5d142e56",
+      "url": "https://github.com/Roasbeef/btclean/tree/974a06a338b4acff0ea40cd2b14cb07f5d142e56",
+      "lean": "v4.34.1",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "primary selective donor",
+      "selected_paths": [
+        "BtcLean/Serialize/CompactSize.lean",
+        "BtcLean/Transaction/Tx.lean",
+        "BtcLean/Script/Interpreter/Eval.lean",
+        "BtcLean/Script/Interpreter/CoreOpcodeCheck.lean",
+        "BtcLean/Consensus/ConnectBlock.lean",
+        "Verification/Btcd/README.md"
+      ],
+      "note": "Executable Script and chain models, conditional implementation proofs, v28 fixture baseline. Not Core equivalence. No fork-tip CI claim. Selective 4.36 port and interpreted-runtime checks required.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/Roasbeef/btclean/blob/974a06a338b4acff0ea40cd2b14cb07f5d142e56/BtcLean/Serialize/CompactSize.lean",
+        "https://github.com/Roasbeef/btclean/blob/974a06a338b4acff0ea40cd2b14cb07f5d142e56/BtcLean/Transaction/Tx.lean",
+        "https://github.com/Roasbeef/btclean/blob/974a06a338b4acff0ea40cd2b14cb07f5d142e56/BtcLean/Script/Interpreter/Eval.lean",
+        "https://github.com/Roasbeef/btclean/blob/974a06a338b4acff0ea40cd2b14cb07f5d142e56/BtcLean/Script/Interpreter/CoreOpcodeCheck.lean",
+        "https://github.com/Roasbeef/btclean/blob/974a06a338b4acff0ea40cd2b14cb07f5d142e56/BtcLean/Consensus/ConnectBlock.lean",
+        "https://github.com/Roasbeef/btclean/blob/974a06a338b4acff0ea40cd2b14cb07f5d142e56/Verification/Btcd/README.md"
+      ],
+      "toolchain_source": "https://github.com/Roasbeef/btclean/blob/974a06a338b4acff0ea40cd2b14cb07f5d142e56/lean-toolchain"
+    },
+    {
+      "domain": "bitcoin",
+      "repository": "ProofOfKeags/btc-verified",
+      "rev": "d16a5c322271f034653733cef0b09f8ac12e7f4d",
+      "url": "https://github.com/ProofOfKeags/btc-verified/tree/d16a5c322271f034653733cef0b09f8ac12e7f4d",
+      "lean": "v4.30.0-rc2",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "upstream provenance and component reference",
+      "selected_paths": [
+        "BtcVerified/Script/README.md",
+        "BtcVerified/Consensus/README.md"
+      ],
+      "note": "Smaller serialization and UTXO source. At inspected pin, Script is raw bytes; chain fold/fork choice remain roadmap. Avoid two competing canonical imports.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/ProofOfKeags/btc-verified/blob/d16a5c322271f034653733cef0b09f8ac12e7f4d/BtcVerified/Script/README.md",
+        "https://github.com/ProofOfKeags/btc-verified/blob/d16a5c322271f034653733cef0b09f8ac12e7f4d/BtcVerified/Consensus/README.md"
+      ],
+      "toolchain_source": "https://github.com/ProofOfKeags/btc-verified/blob/d16a5c322271f034653733cef0b09f8ac12e7f4d/lean-toolchain"
+    },
+    {
+      "domain": "bitcoin",
+      "repository": "douglaz/lean-cyberkrill",
+      "rev": "e2e9082830f9a6fa69417b214d48d1660478af93",
+      "url": "https://github.com/douglaz/lean-cyberkrill/tree/e2e9082830f9a6fa69417b214d48d1660478af93",
+      "lean": "v4.35.0",
+      "toolchain_path": "lean-toolchain",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "role": "secondary interoperability reference",
+      "selected_paths": [
+        "packages/bitcoin"
+      ],
+      "note": "Pure format, amount, transaction and address candidate. Native Rust bindings, wallet and Lightning targets are unnecessary for core teaching.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/douglaz/lean-cyberkrill/tree/e2e9082830f9a6fa69417b214d48d1660478af93/packages/bitcoin"
+      ],
+      "toolchain_source": "https://github.com/douglaz/lean-cyberkrill/blob/e2e9082830f9a6fa69417b214d48d1660478af93/lean-toolchain"
+    },
+    {
+      "domain": "bitcoin",
+      "repository": "neopunisher/bitcoin-lean-formalization",
+      "rev": "87d4266c8382fed8f75489d6a409faf50074cf3d",
+      "url": "https://github.com/neopunisher/bitcoin-lean-formalization/tree/87d4266c8382fed8f75489d6a409faf50074cf3d",
+      "lean": "v4.36.0",
+      "toolchain_path": "lean-toolchain",
+      "license": null,
+      "license_paths": [],
+      "role": "reading reference only",
+      "selected_paths": [
+        "BtcSupplyCap.lean"
+      ],
+      "note": "Small nominal subsidy-sum example, not a valid-chain UTXO bound. No repository license located; independently author from appropriately licensed primary materials.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/neopunisher/bitcoin-lean-formalization/blob/87d4266c8382fed8f75489d6a409faf50074cf3d/BtcSupplyCap.lean"
+      ],
+      "toolchain_source": "https://github.com/neopunisher/bitcoin-lean-formalization/blob/87d4266c8382fed8f75489d6a409faf50074cf3d/lean-toolchain"
+    },
+    {
+      "domain": "bitcoin",
+      "repository": "portlandhodl/miniscript-lean",
+      "rev": "995df1fb9cc0f237b146cc708528cbb633c79ec6",
+      "url": "https://github.com/portlandhodl/miniscript-lean/tree/995df1fb9cc0f237b146cc708528cbb633c79ec6",
+      "lean": null,
+      "toolchain_path": null,
+      "license": null,
+      "license_paths": [],
+      "role": "later reading reference only",
+      "selected_paths": [
+        "readme.md"
+      ],
+      "note": "Miniscript type-system elective. No repository license located; compiler pin not curated here.",
+      "build_tested_in_this_plan": false,
+      "native_reference_replayed_in_this_plan": false,
+      "wasm_tested_in_this_plan": false,
+      "android_tested_in_this_plan": false,
+      "source_links": [
+        "https://github.com/portlandhodl/miniscript-lean/blob/995df1fb9cc0f237b146cc708528cbb633c79ec6/readme.md"
+      ],
+      "toolchain_source": null
+    }
+  ],
+  "reference_baselines": [
+    {
+      "project": "bitcoin/bitcoin",
+      "ref": "v28.0",
+      "role": "Existing btclean public-fixture baseline, not a complete conformance certificate",
+      "url": "https://github.com/bitcoin/bitcoin/tree/v28.0"
+    },
+    {
+      "project": "bitcoin/bitcoin",
+      "ref": "v32.1",
+      "role": "Newer inspected comparison release; no port/conformance run performed",
+      "url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.1"
+    }
+  ]
+}
