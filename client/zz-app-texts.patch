@@ -24,7 +24,7 @@ index c2bd1ea..b21b395 100644
        return <PrivacyPage />
      case 'preferences':
 diff --git a/client/src/Chat/Chat.tsx b/client/src/Chat/Chat.tsx
-index 8aaf4d1..b252bf8 100644
+index 945f53b..2dea22d 100644
 --- a/client/src/Chat/Chat.tsx
 +++ b/client/src/Chat/Chat.tsx
 @@ -7,6 +7,7 @@ import { twMerge } from 'tailwind-merge'
@@ -35,7 +35,7 @@ index 8aaf4d1..b252bf8 100644
  import { Markdown } from '../components/Markdown'
  import { gameCompletedAtom } from '../GamePage/world-tree-atoms'
  import {
-@@ -332,6 +333,8 @@ export function GameChat() {
+@@ -361,6 +362,8 @@ export function GameChat() {
        {gameCompleted && (
          <IntroMessages text={gameInfo?.conclusion} variant="conclusion" />
        )}
@@ -244,7 +244,7 @@ index 909ec24..e1a15fd 100644
            <Markdown game={gameId?.replace(/^g\//, '')}>
              {gameT(gameInfo.info)}
 diff --git a/client/src/api.ts b/client/src/api.ts
-index 2e0ee3c..fd515b7 100644
+index 2e0ee3c..457f725 100644
 --- a/client/src/api.ts
 +++ b/client/src/api.ts
 @@ -148,8 +148,42 @@ export interface ApiGameSettings {
@@ -292,7 +292,7 @@ index 2e0ee3c..fd515b7 100644
    info: null | string
 diff --git a/client/src/components/GameCredits.tsx b/client/src/components/GameCredits.tsx
 new file mode 100644
-index 0000000..cd94bdf
+index 0000000..b4d1c4a
 --- /dev/null
 +++ b/client/src/components/GameCredits.tsx
 @@ -0,0 +1,101 @@
@@ -399,7 +399,7 @@ index 0000000..cd94bdf
 +}
 diff --git a/client/src/pages/AboutPage.tsx b/client/src/pages/AboutPage.tsx
 new file mode 100644
-index 0000000..be82685
+index 0000000..97a06c8
 --- /dev/null
 +++ b/client/src/pages/AboutPage.tsx
 @@ -0,0 +1,101 @@
@@ -558,7 +558,7 @@ index 3495ae1..86e7c41 100644
  /**
   * The page the URL points to. Game, world and level are lowercase, as they are
 diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
-index 8e9c50d..8fef143 100644
+index d2cff5d..25f3c14 100644
 --- a/client/src/translations/de.ts
 +++ b/client/src/translations/de.ts
 @@ -30,11 +30,12 @@ export const de: DeepPartialTranslation<typeof en> = {
@@ -635,7 +635,7 @@ index 8e9c50d..8fef143 100644
        'Eine Sammlung von Lernspielen für den Beweisassistenten <leanLink>Lean</leanLink> <i>(Lean 4)</i> und dessen mathematische Bibliothek <mathlibLink>mathlib</mathlibLink>',
      games: {
 @@ -269,30 +271,42 @@ export const de: DeepPartialTranslation<typeof en> = {
-           'Themen aus Universitätskursen in Mathematik oder Informatik.',
+           'Themen aus Universitätskursen.',
        },
      },
 -    capacity: {
@@ -697,7 +697,7 @@ index 8e9c50d..8fef143 100644
 +  },
  } as const
 diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
-index 0a030c0..7409244 100644
+index accc016..70f7bb9 100644
 --- a/client/src/translations/en.ts
 +++ b/client/src/translations/en.ts
 @@ -27,11 +27,12 @@ export const en = {
@@ -774,7 +774,7 @@ index 0a030c0..7409244 100644
        'A repository of learning games for the proof assistant <leanLink>Lean</leanLink> <i>(Lean 4)</i> and its mathematical library <mathlibLink>mathlib</mathlibLink>',
      games: {
 @@ -265,30 +267,41 @@ export const en = {
-           'Topics from university courses in mathematics or computer science.',
+           'Topics from university courses.',
        },
      },
 -    capacity: {
@@ -835,7 +835,7 @@ index 0a030c0..7409244 100644
 +  },
  } as const
 diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
-index 183c834..7c55f37 100644
+index 9b68cb4..57bb9c9 100644
 --- a/client/src/translations/es.ts
 +++ b/client/src/translations/es.ts
 @@ -30,11 +30,12 @@ export const es: DeepPartialTranslation<typeof en> = {
@@ -941,7 +941,7 @@ index 183c834..7c55f37 100644
        'Un repositorio de juegos educativos sobre el asistente de demostración <leanLink>Lean</leanLink> <i>(Lean 4)</i> y su librería matemática <mathlibLink>mathlib</mathlibLink>',
      games: {
 @@ -226,30 +257,42 @@ export const es: DeepPartialTranslation<typeof en> = {
-           'Temas de cursos universitarios de matemáticas o informática.',
+           'Temas de cursos universitarios.',
        },
      },
 -    capacity: {
@@ -1003,7 +1003,7 @@ index 183c834..7c55f37 100644
 +  },
  } as const
 diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
-index 4fbb0df..7f49b40 100644
+index 18f7daa..a12c2fc 100644
 --- a/client/src/translations/fr.ts
 +++ b/client/src/translations/fr.ts
 @@ -30,11 +30,12 @@ export const fr: DeepPartialTranslation<typeof en> = {
@@ -1110,7 +1110,7 @@ index 4fbb0df..7f49b40 100644
        "Un répertoire de jeux d'apprentissage pour l'assistant de preuve <leanLink>Lean</leanLink> <i>(Lean 4)</i> et sa bibliothèque mathématique <mathlibLink>mathlib</mathlibLink>",
      games: {
 @@ -229,30 +259,42 @@ export const fr: DeepPartialTranslation<typeof en> = {
-           'Des thèmes de cours universitaires de mathématiques ou d’informatique.',
+           'Des thèmes de cours universitaires.',
        },
      },
 -    capacity: {
@@ -1172,7 +1172,7 @@ index 4fbb0df..7f49b40 100644
 +  },
  } as const
 diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
-index ca75cff..a42d43f 100644
+index b4bb244..4dceac7 100644
 --- a/client/src/translations/it.ts
 +++ b/client/src/translations/it.ts
 @@ -29,11 +29,12 @@ export const it: DeepPartialTranslation<typeof en> = {
@@ -1278,7 +1278,7 @@ index ca75cff..a42d43f 100644
        'Un repository di giochi didattici per il proof assistant <leanLink>Lean</leanLink> <i>(Lean 4)</i> e la sua libreria matematica <mathlibLink>mathlib</mathlibLink>',
      games: {
 @@ -227,30 +258,41 @@ export const it: DeepPartialTranslation<typeof en> = {
-           'Argomenti di corsi universitari di matematica o informatica.',
+           'Argomenti di corsi universitari.',
        },
      },
 -    capacity: {
@@ -1339,7 +1339,7 @@ index ca75cff..a42d43f 100644
 +  },
  } as const
 diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
-index f6c9340..d3e0d19 100644
+index 5e40221..761e8ee 100644
 --- a/client/src/translations/ko.ts
 +++ b/client/src/translations/ko.ts
 @@ -29,11 +29,10 @@ export const ko: DeepPartialTranslation<typeof en> = {
@@ -1443,7 +1443,7 @@ index f6c9340..d3e0d19 100644
        '<leanLink>린(Lean 4)</leanLink> 증명 보조기와 그 수학 라이브러리 <mathlibLink>매스리브(mathlib)</mathlibLink>를 학습하기 위한 게임들의 저장소',
      games: {
 @@ -224,30 +253,41 @@ export const ko: DeepPartialTranslation<typeof en> = {
-         description: '대학의 수학 또는 컴퓨터 과학 과목에서 다루는 주제입니다.',
+         description: '대학 과목에서 다루는 주제입니다.',
        },
      },
 -    capacity: {
@@ -1504,7 +1504,7 @@ index f6c9340..d3e0d19 100644
 +  },
  } as const
 diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
-index 8ac80b9..4476a1a 100644
+index d1635f6..0f2144b 100644
 --- a/client/src/translations/pt-BR.ts
 +++ b/client/src/translations/pt-BR.ts
 @@ -30,11 +30,12 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
@@ -1611,7 +1611,7 @@ index 8ac80b9..4476a1a 100644
        'Um repositório de jogos de aprendizado para o assistente de provas <leanLink>Lean</leanLink> <i>(Lean 4)</i> e sua biblioteca matemática <mathlibLink>mathlib</mathlibLink>',
      games: {
 @@ -228,30 +258,42 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
-           'Temas de cursos universitários de matemática ou computação.',
+           'Temas de cursos universitários.',
        },
      },
 -    capacity: {
@@ -1673,7 +1673,7 @@ index 8ac80b9..4476a1a 100644
 +  },
  } as const
 diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
-index c415724..8d316e0 100644
+index 1e51877..59caf3b 100644
 --- a/client/src/translations/ru.ts
 +++ b/client/src/translations/ru.ts
 @@ -30,11 +30,12 @@ export const ru: DeepPartialTranslation<typeof en> = {
@@ -1779,7 +1779,7 @@ index c415724..8d316e0 100644
        'Репозиторий обучающих игр для системы интерактивного доказательства теорем <leanLink>Lean</leanLink> <i>(Lean 4)</i> и её математической библиотеки <mathlibLink>mathlib</mathlibLink>',
      games: {
 @@ -226,30 +257,41 @@ export const ru: DeepPartialTranslation<typeof en> = {
-         description: 'Темы университетских курсов математики или информатики.',
+         description: 'Темы университетских курсов.',
        },
      },
 -    capacity: {
@@ -1840,7 +1840,7 @@ index c415724..8d316e0 100644
 +  },
  } as const
 diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
-index 7ee6465..2632240 100644
+index 6020494..8ccb8eb 100644
 --- a/client/src/translations/uk.ts
 +++ b/client/src/translations/uk.ts
 @@ -30,11 +30,12 @@ export const uk: DeepPartialTranslation<typeof en> = {
@@ -1946,7 +1946,7 @@ index 7ee6465..2632240 100644
        'Репозиторій навчальних ігор для помічника з доказів <leanLink>Lean</leanLink> <i>(Lean 4)</i> і його математичної бібліотеки <mathlibLink>mathlib</mathlibLink>',
      games: {
 @@ -226,30 +257,41 @@ export const uk: DeepPartialTranslation<typeof en> = {
-         description: 'Теми університетських курсів математики або інформатики.',
+         description: 'Теми університетських курсів.',
        },
      },
 -    capacity: {
@@ -2007,7 +2007,7 @@ index 7ee6465..2632240 100644
 +  },
  } as const
 diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
-index 9aad2a8..0084c06 100644
+index 96c84e5..cefdc19 100644
 --- a/client/src/translations/zh.ts
 +++ b/client/src/translations/zh.ts
 @@ -29,11 +29,10 @@ export const zh: DeepPartialTranslation<typeof en> = {
@@ -2112,7 +2112,7 @@ index 9aad2a8..0084c06 100644
        '这是一个为证明助手 <leanLink>Lean</leanLink> <i>(Lean 4)</i> 及其数学库 <mathlibLink>mathlib</mathlibLink> 设计的学习游戏库',
      games: {
 @@ -223,30 +250,41 @@ export const zh: DeepPartialTranslation<typeof en> = {
-         description: '大学数学或计算机科学课程中的主题。',
+         description: '大学课程中的主题。',
        },
      },
 -    capacity: {
