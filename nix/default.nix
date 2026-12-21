@@ -86,7 +86,7 @@ let
   '';
   webApp = lib.fileset.toSource {
     root = ../.;
-    fileset = lib.fileset.unions [ ../web ../engine ../LICENSE ../credits/licenses.py
+    fileset = lib.fileset.unions [ ../web ../engine ../LICENSE ../LICENSES.md ../credits/licenses.py
                                    ../content/games.json ../credits/components.json
                                    # Android's texts, which web/runtime/strings.mjs repeats
                                    (lib.fileset.fileFilter (f: f.name == "strings.xml")
@@ -102,8 +102,9 @@ let
   };
   webNoticeSources = lib.fileset.toSource {
     root = ../.;
-    fileset = lib.fileset.unions [ ../LICENSE ../credits/licenses.py ../web/make-notices.py
-                                  ../content/games.json ../credits/components.json ];
+    fileset = lib.fileset.unions [ ../LICENSE ../LICENSES.md ../credits/licenses.py
+                                  ../web/make-notices.py ../content/games.json
+                                  ../credits/components.json ];
   };
   webEngineScripts = lib.fileset.toSource {
     root = ../engine;
