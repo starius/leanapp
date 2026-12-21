@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'content'))
-from local_source import source_directory, source_pin  # noqa: E402
+from local_source import patches_error, source_directory, source_pin  # noqa: E402
 
 
 class CatalogTest(unittest.TestCase):
@@ -36,6 +36,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(pin.get('package_patches', {}), game.get('package_patches', {}))
                 self.assertEqual(pin.get('local_source'), game.get('local_source'))
                 if game.get('local_source'):
+                    self.assertIsNone(patches_error(game))
                     local = source_pin(source_directory(ROOT, game['local_source']))
                     self.assertEqual(pin['rev'], local['rev'])
                     self.assertEqual(pin['source_files'], local['source_files'])

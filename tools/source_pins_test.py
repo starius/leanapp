@@ -1,5 +1,7 @@
 """Source pins must follow compatibility patches, including nested workspaces."""
+import contextlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -59,6 +61,21 @@ class SourcePinsTest(unittest.TestCase):
                     patch.object(update, 'github', side_effect=AssertionError('fetch')), \
                     self.assertRaises(SystemExit):
                 update.main()
+            self.assertEqual(output.read_bytes(), before_output)
+            self.assertEqual(config.read_bytes(), before_config)
+            # an authored course is edited directly, not patched
+            (course / 'lake-manifest.json').write_text('{"packages":[]}\n')
+            catalog['games'][1]['patches'] = ['fix.patch']
+            config.write_text(json.dumps(catalog))
+            before_config = config.read_bytes()
+            errors = io.StringIO()
+            with patch.object(update, 'ROOT', root), patch.object(update, 'OUT', output), \
+                    patch('sys.argv', ['update-sources.py', '--local-games-only']), \
+                    patch.object(update, 'get', side_effect=AssertionError('network')), \
+                    patch.object(update, 'github', side_effect=AssertionError('fetch')), \
+                    contextlib.redirect_stderr(errors), self.assertRaises(SystemExit):
+                update.main()
+            self.assertIn('Local/Example: a local_source course cannot have "patches"', errors.getvalue())
             self.assertEqual(output.read_bytes(), before_output)
             self.assertEqual(config.read_bytes(), before_config)
 

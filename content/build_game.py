@@ -12,7 +12,7 @@ pack_game.py into OUT_DIR. Requires git, elan and zstd.
 """
 import argparse, json, shutil, subprocess, sys
 from pathlib import Path
-from local_source import source_directory, source_pin
+from local_source import patches_error, source_directory, source_pin
 
 HERE = Path(__file__).resolve().parent
 
@@ -123,6 +123,8 @@ def main():
     for g in games:
         d = src / f"{g['repo']}-{g['commit'][:12]}"
         if g.get('local_source'):
+            if error := patches_error(g):
+                sys.exit(error)
             original = source_directory(HERE.parent, g['local_source'])
             prepare_local_game(original, d, g['commit'])
         else:

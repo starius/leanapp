@@ -7,6 +7,15 @@ from pathlib import Path
 BUILD_DIRS = {'.git', '.lake', '.direnv', '.venv', '__pycache__', 'build'}
 
 
+def patches_error(game):
+    """Why a local course has no `patches`, or None: a build would patch its reusable workspace,
+    which then no longer matches the course's pin on the next build."""
+    if game.get('local_source') and game.get('patches'):
+        return (f"{game['owner']}/{game['repo']}: a local_source course cannot have \"patches\" in "
+                f"content/games.json; edit {game['local_source']} directly instead")
+    return None
+
+
 def source_directory(root, relative):
     root = Path(root).resolve()
     path = Path(relative)

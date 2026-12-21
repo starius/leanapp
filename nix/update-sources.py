@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'content'))
-from local_source import source_directory, source_pin  # noqa: E402
+from local_source import patches_error, source_directory, source_pin  # noqa: E402
 
 OUT = ROOT / "nix" / "sources.json"
 
@@ -140,6 +140,8 @@ def main():
         source_dir = g.get("source_dir", ".")
         manifest_path = (Path(source_dir) / "lake-manifest.json").as_posix()
         if g.get('local_source'):
+            if error := patches_error(g):
+                parser.error(error)
             directory = source_directory(ROOT, g['local_source'])
             pin = source_pin(directory)
             if g.get('commit') != pin['rev']:
