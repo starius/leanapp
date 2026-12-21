@@ -268,7 +268,9 @@ Continue before running again, because commands can execute code.
 
 Navigation uses hashes (`index.html#/g/...`), and local assets use relative URLs.
 The service worker adds the isolation headers required for shared memory, including
-on static hosts that cannot set response headers. The first visit reloads once.
+on static hosts that cannot set response headers; responses that already carry them,
+as from `serve.py`, pass unchanged. It answers `/api/` paths that are not bundled
+files itself, so no proof-API request reaches the host. The first visit reloads once.
 A `.nojekyll` file is included for GitHub Pages. No deployment is configured or run.
 The current `lean.wasm` is about 131 MiB. Check per-file and total-site limits and
 adapt the engine packaging before a Pages release.
