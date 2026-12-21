@@ -3,6 +3,7 @@
 
 Run on a machine where `gh auth login` has already been completed:
   python3 search_lean_games.py --output lean-game-search.json
+  python3 search_lean_games.py --code-only --output lean-game-code-search.json
 
 Requires Python 3.10+ and gh, with no third-party Python packages. Searches only;
 does not clone, build, execute project code, or change GitHub. Allow several minutes.
@@ -137,8 +138,14 @@ def main():
     parser.add_argument('--output', type=Path, default=Path('lean-game-search.json'))
     parser.add_argument('--max-pages', type=int, choices=range(1, 11), default=10,
                         metavar='1..10', help='maximum pages per query (default: 10)')
-    parser.add_argument('--code-only', action='store_true', help='skip repository searches already collected')
+    parser.add_argument('--code-only', action='store_true',
+                        help='only the code searches, into a new --output (merge it with the earlier '
+                             'report by merge_game_searches.py)')
     args = parser.parse_args()
+    if args.code_only and args.output.exists():
+        # it would replace the earlier report, which has the repository searches
+        parser.error(f'--code-only writes a report without repository searches; give an --output '
+                     f'other than the existing {args.output}, then merge both with merge_game_searches.py')
     if not shutil.which('gh'):
         parser.error('Install GitHub CLI (gh) and authenticate on this machine first.')
     auth = subprocess.run(['gh', 'auth', 'status', '--hostname', 'github.com'], capture_output=True)
@@ -149,6 +156,7 @@ def main():
         'started_at': datetime.now(timezone.utc).isoformat(),
         'run_finished': False,
         'code_search_verified': False,
+        'code_only': args.code_only,
         'warnings': [],
         'limitations': ['GitHub indexes default branches, not every branch or pull request.',
                         'Search results may be incomplete or capped; inspect every search record.',

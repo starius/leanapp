@@ -1,8 +1,12 @@
 """Check export coverage and privacy without GitHub credentials or network calls."""
+import contextlib
 import importlib.util
+import io
 import json
 from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('search_lean_games', Path(__file__).with_name('search_lean_games.py'))
 survey = importlib.util.module_from_spec(spec)
@@ -116,6 +120,18 @@ class SearchTest(unittest.TestCase):
         self.assertTrue(report['code_search_verified'])
         self.assertEqual(len(report['searches']), len(survey.CODE_QUERIES) + 1)
         self.assertFalse(report['warnings'])
+
+    def test_code_only_never_replaces_an_earlier_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            earlier = Path(tmp) / 'lean-game-search.json'
+            earlier.write_text('{"searches": ["repository evidence"]}\n')
+            errors = io.StringIO()
+            with patch('sys.argv', ['search_lean_games.py', '--code-only', '--output', str(earlier)]), \
+                    patch.object(survey.shutil, 'which', side_effect=AssertionError('gh')), \
+                    contextlib.redirect_stderr(errors), self.assertRaises(SystemExit):
+                survey.main()
+            self.assertIn('merge_game_searches.py', errors.getvalue())
+            self.assertEqual(earlier.read_text(), '{"searches": ["repository evidence"]}\n')
 
 
 if __name__ == '__main__':
