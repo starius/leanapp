@@ -14,7 +14,21 @@ mkdir -p "$BUILD"
 BUILD="$(cd "$BUILD" && pwd)"
 [ -d "$BUILD/lean4" ] || git clone --depth 1 --branch v4.36.0 https://github.com/leanprover/lean4 "$BUILD/lean4"
 [ "${LEAN_SRC_HASH:-$(git -C "$BUILD/lean4" rev-parse HEAD)}" = "$REV" ]
-[ -d "$BUILD/gmp-6.3.0" ] || { curl -fL https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz -o "$BUILD/gmp.tar.xz"; tar xJf "$BUILD/gmp.tar.xz" -C "$BUILD"; }
+if [ ! -d "$BUILD/gmp-6.3.0" ]; then
+  # The release that nix/sources.json pins, checked against its hash as the Nix build does.
+  GMP="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["gmp"]["url"])' "$HERE/../nix/sources.json")"
+  curl -fL "$GMP" -o "$BUILD/gmp.tar.xz"
+  python3 - "$HERE/../nix/sources.json" "$BUILD/gmp.tar.xz" <<'PY'
+import base64, hashlib, json, sys
+expected = json.load(open(sys.argv[1]))['gmp']['hash']
+assert expected.startswith('sha256-'), expected
+with open(sys.argv[2], 'rb') as f:
+    actual = 'sha256-' + base64.b64encode(hashlib.file_digest(f, 'sha256').digest()).decode()
+if actual != expected:
+    sys.exit(f'{sys.argv[2]}: {actual}, but nix/sources.json pins {expected}')
+PY
+  tar xJf "$BUILD/gmp.tar.xz" -C "$BUILD"
+fi
 if [ ! -f "$BUILD/gmp-install/lib/libgmp.a" ]; then
   (cd "$BUILD/gmp-6.3.0"
    emconfigure ./configure --host=wasm64-unknown-emscripten --disable-assembly --disable-shared --enable-static \
@@ -62,7 +76,6 @@ cmake --build "$BUILD/stage/stage1" --target lean -j"$JOBS"
 mkdir -p "$BUILD/out"
 cp "$BUILD/stage/stage1/bin/lean.js" "$BUILD/stage/stage1/bin/lean.wasm" "$BUILD/out/"
 if [ "${LEAN_WEB_PATCH_GLUE:-1}" != 0 ]; then python3 "$HERE/patch-web-glue.py" "$BUILD/out/lean.js"; fi
-for f in "$BUILD/stage/stage1/bin/"*.worker.js; do [ ! -f "$f" ] || cp "$f" "$BUILD/out/"; done
 python3 - "$BUILD/out" "$REV" <<'PY'
 import json, sys
 from pathlib import Path

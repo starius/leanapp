@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { frame, Parser, Lsp } from '../runtime/lsp.mjs'
 import { CAPACITY, Ring } from '../runtime/ring.mjs'
 import { bundleUrl, staticPath, safePath } from '../runtime/paths.mjs'
+import { BROWSER_ADVICE } from '../runtime/browser-support.mjs'
+import { readFile } from 'node:fs/promises'
 
 test('LSP byte framing survives split headers, split Unicode and several messages', () => {
   const expected = [{ id: 1, result: '∀ α → β 🦀' }, { method: 'diagnostics', params: [1] }]
@@ -66,4 +68,12 @@ test('levels with equal plain imports reuse a document; richer headers stay sepa
   assert.deepEqual(levelImports('import Game.Metadata\nimport Game.MyNat\nWorld "Tutorial"\nLevel 1'), ['Game.Metadata', 'Game.MyNat'])
   assert.deepEqual(levelImports('-- comment\nimport Game.Metadata -- note\nimport Game.MyNat\nLevel 2'), ['Game.Metadata', 'Game.MyNat'])
   for (const header of ['module\nimport X', '/- comment -/\nimport X', 'import X Y\nLevel 1', 'public import X\nLevel 1']) assert.equal(levelImports(header), null)
+})
+
+test('start errors give the same browser advice', async () => {
+  for (const file of ['isolation.mjs', 'library-worker.mjs']) {
+    const source = await readFile(new URL('../runtime/' + file, import.meta.url), 'utf8')
+    assert.ok(source.includes('BROWSER_ADVICE') || source.includes(BROWSER_ADVICE), file)
+    assert.doesNotMatch(source, /Firefox|desktop Chrome /, file)
+  }
 })

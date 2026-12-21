@@ -251,8 +251,10 @@ python3 build/standalone/serve.py build/standalone
 Any ordinary static server works, including `python3 -m http.server` in the output
 directory. Use a recent desktop browser with WebAssembly Memory64, shared memory,
 module service workers, gzip DecompressionStream, Web Locks and OPFS read-only
-synchronous access handles. Chromium in a normal window is the initial validation
-target. Private browsing may restrict the required storage. Opening `index.html`
+synchronous access handles. Chromium in a normal window is the validated target, and
+the read-only access handles, which let several tabs share the library cache, are
+Chromium-only so far; the start errors recommend a Chromium-based browser. Private
+browsing may restrict the required storage. Opening `index.html`
 as a `file://` URL does not work: browsers
 restrict workers and service workers there. No internet connection is needed when
 serving the complete directory from localhost.

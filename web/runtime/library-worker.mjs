@@ -68,7 +68,8 @@ self.onmessage = async ({ data }) => {
     if (data.type === 'init') {
       base = data.base; packs = data.packs
       control = new Int32Array(data.buffer, 0, 4); output = new Uint8Array(data.buffer, 16)
-      if (!navigator.storage?.getDirectory || !navigator.locks) throw new Error('Lean requires browser storage support. Use a recent desktop Chrome in a normal window.')
+      // browser-support.mjs's advice; the tests run this worker as a script, without imports
+      if (!navigator.storage?.getDirectory || !navigator.locks) throw new Error('Lean requires browser storage support. Use a recent desktop Chromium-based browser, such as Chrome or Edge, in a normal window.')
       root = await (await navigator.storage.getDirectory()).getDirectoryHandle('lean-library-cache-v1', { create: true })
       self.postMessage({ type: 'ready' })
     } else if (data.type === 'read') {
