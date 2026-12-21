@@ -9,15 +9,20 @@ self.addEventListener('fetch', event => {
     const url = new URL(request.url)
     if (url.origin === base.origin && url.pathname.startsWith('/api/')) {
       const manifest = await fetch(new URL('runtime.json', base), { cache: 'no-cache' }).then(r => r.json())
-      const path = staticPath(manifest, url.pathname)
-      if (path) request = new Request(new URL(path, base), request)
+      let path = null
+      try { path = staticPath(manifest, url.pathname) } catch {}
+      // The proof API lives in the page (runtime/api.mjs): no other /api/ request goes to the host.
+      if (!path) return isolated(new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers: { 'Content-Type': 'application/json' } }))
+      request = new Request(new URL(path, base), request)
     }
-    const response = await fetch(request)
-    if (response.type === 'opaque' || response.status === 0) return response
-    const headers = new Headers(response.headers)
-    headers.set('Cross-Origin-Opener-Policy', 'same-origin')
-    headers.set('Cross-Origin-Embedder-Policy', 'require-corp')
-    headers.set('Cross-Origin-Resource-Policy', 'same-origin')
-    return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
+    return isolated(await fetch(request))
   })())
 })
+function isolated(response) {
+  if (response.type === 'opaque' || response.status === 0) return response
+  const headers = new Headers(response.headers)
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin')
+  headers.set('Cross-Origin-Embedder-Policy', 'require-corp')
+  headers.set('Cross-Origin-Resource-Policy', 'same-origin')
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
+}

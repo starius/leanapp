@@ -98,5 +98,16 @@ i18n.on('languageChanged', declareLanguage)
 
 export default i18n''', 1))
 
+# The web runtime stops Lean on pagehide itself (runtime/api.mjs). A beacon would bypass the page's
+# fetch shim and post to the static host.
+p = root / 'client/src/state/proof-atoms.ts'
+s = p.read_text()
+beacon = '''  for (const id of startedInstances) {
+    navigator.sendBeacon(`/api/lean/instances/${id}/stop`)
+  }
+'''
+assert s.count(beacon) == 1, 'proof-atoms.ts: the pagehide beacon changed'
+p.write_text(s.replace(beacon, ''))
+
 p = root / 'client/src/pages/AboutPage.tsx'
 p.write_text(p.read_text().replace('href="/api/notices"', 'href={new URL("notices.txt", document.baseURI).href}'))
