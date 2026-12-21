@@ -246,6 +246,54 @@ class Finalize(unittest.TestCase):
         self.assertEqual((self.game / '.lake/gamedata/images/lean-offline-cover.png').read_bytes(), image)
         self.assertEqual((self.game / '.lake/gamedata/level.olean').read_bytes(), before)
 
+    def install_cover(self, data):
+        """the game's own cover images/cover.png, with game.json `data`, replaced by the app's"""
+        covers = Path(self.tmp.name) / 'covers'
+        covers.mkdir()
+        (covers / 'cover.png').write_bytes(b'\x89PNG\r\n\x1a\napp')
+        images = self.game / '.lake/gamedata/images'
+        images.mkdir()
+        (images / 'cover.png').write_bytes(b'\x89PNG\r\n\x1a\nupstream')
+        (images / 'world.png').write_bytes(b'\x89PNG\r\n\x1a\nworld')
+        (self.game / '.lake/gamedata/game.json').write_text(json.dumps(data))
+        self.cfg['games'][0]['cover_image'] = 'cover.png'
+        self.games.write_text(json.dumps(self.cfg))
+        return self.run_finalize('--covers', str(covers))
+
+    def test_replaced_cover_is_removed_when_nothing_else_names_it(self):
+        rc, output = self.install_cover({'tile': {'languages': ['en', 'de'], 'image': 'images/cover.png'},
+                                         'worlds': {'nodes': {'W': {'image': 'images/world.png'}}}})
+        self.assertEqual(rc, 0, output)
+        images = self.game / '.lake/gamedata/images'
+        self.assertFalse((images / 'cover.png').exists())
+        self.assertTrue((images / 'world.png').exists())
+        self.assertTrue((images / 'lean-offline-cover.png').exists())
+        self.assertIn('images/cover.png, now unused, removed', output)
+
+    def test_replaced_cover_named_elsewhere_is_kept(self):
+        for where in ['world', 'translation']:
+            with self.subTest(where=where):
+                self.tearDown()
+                self.setUp()
+                world = 'images/cover.png' if where == 'world' else 'images/world.png'
+                if where == 'translation':
+                    texts = json.loads((self.game / '.i18n/de/Game.json').read_text())
+                    texts['Hello World'] = 'Hallo ![Robo](images/cover.png) Welt'
+                    (self.game / '.i18n/de/Game.json').write_text(json.dumps(texts))
+                rc, output = self.install_cover({'tile': {'languages': ['en', 'de'], 'image': 'images/cover.png'},
+                                                 'worlds': {'nodes': {'W': {'image': world}}}})
+                self.assertEqual(rc, 0, output)
+                self.assertTrue((self.game / '.lake/gamedata/images/cover.png').exists())
+                self.assertIn('still referenced, kept', output)
+
+    def test_cover_image_and_cover_crop_are_rejected_together(self):
+        self.cfg['games'][0]['cover_image'] = 'cover.png'
+        self.cfg['games'][0]['cover_crop'] = '0 0 10 10'
+        self.games.write_text(json.dumps(self.cfg))
+        rc, output = self.run_finalize()
+        self.assertNotEqual(rc, 0)
+        self.assertIn('both cover_image and cover_crop', output)
+
     def test_cover_cannot_escape_asset_directory(self):
         self.cfg['games'][0]['cover_image'] = '../private.png'
         self.games.write_text(json.dumps(self.cfg))
