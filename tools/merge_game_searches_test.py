@@ -31,6 +31,22 @@ class MergeTest(unittest.TestCase):
             self.assertEqual(project['matches'][1]['path'], 'game/Game.lean')
             self.assertEqual(result['inputs'][1]['searches'][0]['error'], 'HTTP 403')
             self.assertTrue(result['inputs'][1]['searches'][0]['capped'])
+            self.assertIn("second.json: code query 'MakeGame' failed after 0 pages (HTTP 403).",
+                          result['limitations'])
+            self.assertFalse([n for n in result['limitations'] if 'unverified' in n])
+
+    def test_limitations_come_from_the_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            export = Path(tmp) / 'search.json'
+            export.write_text(json.dumps({'run_finished': True, 'code_search_verified': False,
+                'skipped_code_queries': ['MakeGame'], 'searches': [{'kind': 'code',
+                    'query': 'control', 'items': []}, {'kind': 'code', 'query': 'World Nash',
+                    'pages': 4, 'error': 'gh api failed (HTTP 403)', 'items': []}]}))
+            limitations = merge([export])['limitations']
+            self.assertIn('search.json: code search was unverified', ' '.join(limitations))
+            self.assertIn("search.json: code query 'World Nash' failed after 4 pages "
+                          '(gh api failed (HTTP 403)).', limitations)
+            self.assertFalse([n for n in limitations if 'Search 1' in n or 'cryptography' in n])
 
 
 if __name__ == '__main__':

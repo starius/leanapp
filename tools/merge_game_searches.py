@@ -13,8 +13,26 @@ import json
 from pathlib import Path
 
 
+def input_limitations(path, report):
+    """What one export could not establish, from its own records"""
+    notes = []
+    searches = report.get('searches', [])
+    if (any(s.get('kind') == 'code' for s in searches) or report.get('skipped_code_queries')) \
+            and not report.get('code_search_verified', False):
+        notes.append(f'{path.name}: code search was unverified (its positive control found no '
+                     'usable match); zero code results there do not establish absence.')
+    if report.get('run_finished') is False:
+        notes.append(f'{path.name}: the run did not finish.')
+    for search in searches:
+        if search.get('error'):
+            pages = search.get('pages') or 0
+            notes.append(f"{path.name}: {search.get('kind')} query {search.get('query')!r} failed "
+                         f"after {pages} page{'' if pages == 1 else 's'} ({search['error']}).")
+    return notes
+
+
 def merge(paths):
-    projects, inputs = {}, []
+    projects, inputs, notes = {}, [], []
     for path in paths:
         raw = path.read_bytes()
         report = json.loads(raw)
@@ -37,6 +55,7 @@ def merge(paths):
                 if search['kind'] == 'code':
                     evidence.update({k: item[k] for k in ('path', 'html_url', 'sha')})
                 row['matches'].append(evidence)
+        notes += input_limitations(path, report)
         inputs.append({'file': path.name, 'sha256': hashlib.sha256(raw).hexdigest(),
                        'run_finished': report.get('run_finished'),
                        'code_search_verified': report.get('code_search_verified', False),
@@ -46,8 +65,8 @@ def merge(paths):
             'limitations': [
                 'A search match can be a library, tool, sample, solution or fork, not a course.',
                 'Source inspection, compilation, license review and reference-proof replay are separate checks.',
-                'Search 1 code queries were unverified; search 2 passed its control but its cryptography query failed after four pages.',
                 'Default-branch indexing, fork indexing and query caps prevent a claim of exhaustive coverage.',
+                *notes,
             ],
             'projects': sorted(projects.values(), key=lambda r: r['repository'].lower())}
 
