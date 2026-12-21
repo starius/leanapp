@@ -1,4 +1,4 @@
-import { staticPath } from './runtime/paths.mjs'
+import { bundleUrl, staticPath } from './runtime/paths.mjs'
 const base = new URL('./', import.meta.url)
 const ISOLATION = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp', 'Cross-Origin-Resource-Policy': 'same-origin' }
 // The manifest, read once per worker start, activation and page load rather than per request.
@@ -20,11 +20,11 @@ self.addEventListener('fetch', event => {
     const url = new URL(request.url)
     if (request.mode === 'navigate' || !manifest) refreshManifest()
     if (url.origin === base.origin && url.pathname.startsWith('/api/')) {
-      let path = null
-      try { path = staticPath(await manifest, url.pathname) } catch {}
+      let path = null, current
+      try { current = await manifest; path = staticPath(current, url.pathname) } catch {}
       // The proof API lives in the page (runtime/api.mjs): no other /api/ request goes to the host.
       if (!path) return isolated(new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers: { 'Content-Type': 'application/json' } }))
-      request = new Request(new URL(path, base), request)
+      request = new Request(bundleUrl(current, base, path), request)
     }
     return isolated(await fetch(request))
   })())

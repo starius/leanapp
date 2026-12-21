@@ -271,6 +271,11 @@ The service worker adds the isolation headers required for shared memory, includ
 on static hosts that cannot set response headers; responses that already carry them,
 as from `serve.py`, pass unchanged. It answers `/api/` paths that are not bundled
 files itself, so no proof-API request reaches the host. The first visit reloads once.
+Hosts such as GitHub Pages let browsers cache files for minutes. `runtime.json` is
+therefore always revalidated, and the runtime adds its `contentVersion` (a digest of
+levels, sources, images, credits and the docs index) to the URLs of these files, as
+library packs carry their digests and the engine its directory. Static runtime
+scripts (`boot.mjs`, `runtime/`) and `index.html` have no version yet.
 A `.nojekyll` file is included for GitHub Pages. No deployment is configured or run.
 The current `lean.wasm` is about 131 MiB. Check per-file and total-site limits and
 adapt the engine packaging before a Pages release.

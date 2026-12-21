@@ -83,6 +83,7 @@ class BundleTest(unittest.TestCase):
             library = json.loads((out / 'library-index.json').read_text())['files']
             self.assertEqual(runtime['console']['packs'], [library[core + '/Init.olean'][0]])
             self.assertEqual(runtime['libraryIndex'], 'library-index.json')
+            self.assertRegex(runtime['contentVersion'], r'^[0-9a-f]{16}$')
             self.assertIn(core + '/Init.olean', json.loads((out / 'library-index.json').read_text())['files'])
             self.assertTrue(all((out / pack).is_file() for pack in runtime['games'][0]['packs']))
             self.assertEqual(json.loads((out / 'manifest.json').read_text())['icons'][0]['src'], 'logo192.png')
@@ -96,6 +97,12 @@ class BundleTest(unittest.TestCase):
             newer = root / 'newer'
             subprocess.run([*command, '--out', str(newer)], check=True, capture_output=True)
             self.assertNotEqual(json.loads((newer / 'runtime.json').read_text())['enginePath'], engine_path)
+            self.assertEqual(json.loads((newer / 'runtime.json').read_text())['contentVersion'], runtime['contentVersion'])
+            # a changed level or text must change the URLs of the bundle's mutable files
+            (tree / game_dir / '.lake/gamedata/game.json').write_bytes(b'changed')
+            changed = root / 'changed'
+            subprocess.run([*command, '--out', str(changed)], check=True, capture_output=True)
+            self.assertNotEqual(json.loads((changed / 'runtime.json').read_text())['contentVersion'], runtime['contentVersion'])
             games[0]['leanGithash'] = 'different-revision'
             (content / 'games.json').write_text(json.dumps(games))
             bad = subprocess.run([*command, '--out', str(root / 'bad')], capture_output=True, text=True)

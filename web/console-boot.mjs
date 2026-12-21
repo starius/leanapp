@@ -3,7 +3,8 @@ import { installConsole } from './runtime/console.mjs'
 const base = new URL('./', import.meta.url)
 try {
   if (await isolate(base)) {
-    const response = await fetch(new URL('runtime.json', base))
+    // revalidated: a cached copy may name engine files that a newer bundle replaced
+    const response = await fetch(new URL('runtime.json', base), { cache: 'no-cache' })
     if (!response.ok) throw new Error('The standalone bundle is incomplete.')
     installConsole(base, await response.json())
     const script = document.createElement('script')

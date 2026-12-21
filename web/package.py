@@ -54,6 +54,18 @@ def packs_for(root, paths, out, prefix, compression=6, index=None):
     flush()
     return packs
 
+def content_version(out):
+    """A digest of the files that the runtime fetches by unversioned names (levels, sources, images,
+    credits, docs index), which it adds to their URLs: a host's HTTP cache cannot mix releases."""
+    digest = hashlib.sha256()
+    paths = [p for p in (out / 'content').rglob('*') if p.is_file()]
+    paths += [out / name for name in ('credits.json', 'notices.txt', 'docs/offline-docs.json') if (out / name).is_file()]
+    for path in sorted(paths):
+        digest.update(path.relative_to(out).as_posix().encode() + b'\0')
+        with path.open('rb') as source:
+            digest.update(hashlib.file_digest(source, 'sha256').digest())
+    return digest.hexdigest()[:16]
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--client', type=Path, required=True, help='built desktop client/dist')
@@ -147,7 +159,8 @@ def main():
         'packs': sorted({pack for unit in console_path for pack in pack_unit(unit)}),
     }
     (out / 'library-index.json').write_text(json.dumps(library_index, separators=(',', ':')))
-    manifest = {'engine': engine, 'enginePath': engine_path, 'clientEntry': client_entry, 'games': games, 'console': console, 'hasDocs': bool(args.docs), 'libraryIndex': 'library-index.json'}
+    manifest = {'engine': engine, 'enginePath': engine_path, 'clientEntry': client_entry, 'games': games, 'console': console, 'hasDocs': bool(args.docs), 'libraryIndex': 'library-index.json',
+                'contentVersion': content_version(out)}
     (out / 'runtime.json').write_text(json.dumps(manifest, indent=1))
     pwa = json.loads((out / 'manifest.json').read_text())
     pwa.update(name='Lean Offline', short_name='Lean Offline', start_url='./', scope='./', id='./')

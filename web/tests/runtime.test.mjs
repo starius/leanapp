@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { frame, Parser, Lsp } from '../runtime/lsp.mjs'
 import { CAPACITY, Ring } from '../runtime/ring.mjs'
-import { staticPath, safePath } from '../runtime/paths.mjs'
+import { bundleUrl, staticPath, safePath } from '../runtime/paths.mjs'
 
 test('LSP byte framing survives split headers, split Unicode and several messages', () => {
   const expected = [{ id: 1, result: '∀ α → β 🦀' }, { method: 'diagnostics', params: [1] }]
@@ -45,6 +45,11 @@ test('static routes preserve case-sensitive world IDs and work independently of 
   assert.equal(staticPath(manifest, '/api/i18n/alice/game/pt-BR'), 'content/games/alice/game/.i18n/pt-BR/Game.json')
   assert.equal(staticPath(manifest, '/api/data/alice/game/images/test.svg'), 'content/games/alice/game/.lake/gamedata/images/test.svg')
   for (const path of ['../secret', 'a/../../secret', 'a\\secret', 'a/./b']) assert.throws(() => safePath(path))
+})
+test('mutable bundle files carry the content version, so that an HTTP cache cannot mix releases', () => {
+  const base = new URL('http://localhost/nested/')
+  assert.equal(bundleUrl({ contentVersion: '0123abcd' }, base, 'content/games/a/b/x.json').href, 'http://localhost/nested/content/games/a/b/x.json?v=0123abcd')
+  assert.equal(bundleUrl({}, base, 'credits.json').href, 'http://localhost/nested/credits.json')
 })
 
 const { normalizeResult, writesSorry } = await import('../runtime/results.mjs')

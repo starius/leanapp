@@ -6,6 +6,15 @@ export function safePath(path) {
 export function gameFor(manifest, owner, repo) {
   return manifest.games.find(g => g.owner.toLowerCase() === owner.toLowerCase() && g.repo.toLowerCase() === repo.toLowerCase())
 }
+/**
+ * A mutable bundle file's URL, with the bundle's content version (runtime.json), so that a host's
+ * HTTP cache cannot serve a copy from another release.
+ */
+export function bundleUrl(manifest, base, path) {
+  const url = new URL(path, base)
+  if (manifest.contentVersion) url.searchParams.set('v', manifest.contentVersion)
+  return url
+}
 /** Maps static lean4game API routes to files in the packaged content tree. */
 export function staticPath(manifest, pathname) {
   const p = pathname.split('/').filter(Boolean).map(decodeURIComponent)

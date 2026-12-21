@@ -1,5 +1,5 @@
 import { BrowserEngine } from './engine.mjs'
-import { gameFor, staticPath, safePath } from './paths.mjs'
+import { bundleUrl, gameFor, staticPath, safePath } from './paths.mjs'
 
 export function installApi(base, manifest) {
   const fetchFile = window.fetch.bind(window)
@@ -7,7 +7,7 @@ export function installApi(base, manifest) {
   const instances = new Map()
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
   async function readText(path) {
-    const response = await fetchFile(new URL('content/' + safePath(path), base))
+    const response = await fetchFile(bundleUrl(manifest, base, 'content/' + safePath(path)))
     if (!response.ok) throw new Error(`Missing bundled content: ${path}`)
     return response.text()
   }
@@ -31,7 +31,7 @@ export function installApi(base, manifest) {
           return json({ ...await readJSON(`${game.dir}/.lake/gamedata/game.json`), credits: game.credits && { ...game.credits, title: game.title } })
         }
         const path = staticPath(manifest, url.pathname)
-        if (path) return fetchFile(new URL(path, base))
+        if (path) return fetchFile(bundleUrl(manifest, base, path))
       }
       if (p[1] === 'lean') {
         if (p[2] === 'start' && request.method === 'POST') {

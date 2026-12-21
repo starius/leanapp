@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 const handlers = {}
 globalThis.self = { addEventListener: (type, handler) => { handlers[type] = handler }, skipWaiting() {}, clients: { claim: async () => {} } }
 const base = new URL('../', import.meta.url)
-const manifest = { games: [{ owner: 'alice', repo: 'test', dir: 'games/alice/test' }] }
+const manifest = { games: [{ owner: 'alice', repo: 'test', dir: 'games/alice/test' }], contentVersion: 'c0ffee' }
 const ISOLATION = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp', 'Cross-Origin-Resource-Policy': 'same-origin' }
 const fetched = [], served = []
 let hostHeaders = {}
@@ -31,7 +31,7 @@ test('the service worker maps static API files and answers other /api/ paths its
   const file = await respond('/api/data/alice/test/game')
   assert.equal(file.status, 200)
   assert.equal(file.headers.get('Cross-Origin-Embedder-Policy'), 'require-corp')
-  assert.ok(fetched.includes(new URL('content/games/alice/test/.lake/gamedata/game.json', base).href))
+  assert.ok(fetched.includes(new URL('content/games/alice/test/.lake/gamedata/game.json?v=c0ffee', base).href))
   for (const path of ['/api/lean/instances/x/stop', '/api/data/bob/none/game', '/api/data/alice/test/images/a%5Cb']) {
     fetched.length = 0
     const response = await respond(path)
