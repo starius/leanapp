@@ -27,6 +27,20 @@ class SharedWordingTest(unittest.TestCase):
         self.assertEqual(mathematical_products('The tensor product §0.', 'Тензорний продукт §0.', 'uk'),
                          'Тензорний добуток §0.')
 
+    def test_mathematical_products_only_in_the_games_that_have_them(self):
+        source = 'The product sells well.'
+        self.assertEqual(polish(source, 'Продукт хорошо продаётся.', 'ru', {}, {}), 'Продукт хорошо продаётся.')
+        self.assertEqual(polish(source, 'Продукт добре продається.', 'uk', {}, {}, products=False),
+                         'Продукт добре продається.')
+        self.assertEqual(polish('The tensor product §0.', 'Тензорний продукт §0.', 'uk', {}, {}, products=True),
+                         'Тензорний добуток §0.')
+        terms = json.loads((ROOT / 'tools/translation_terms.json').read_text())
+        catalog = {f"{g['owner']}/{g['repo']}" for g in json.loads((ROOT / 'content/games.json').read_text())['games']}
+        games = terms['mathematicalProducts']['games']
+        self.assertLessEqual(set(games), catalog)
+        self.assertIn('PeterQJD/AbstractAlgebraGame', games)
+        self.assertFalse([g for g in games if 'Microeconomics' in g])
+
     def test_inner_product_and_product_state_have_domain_terms(self):
         self.assertEqual(mathematical_products('Inner product.', 'Внутренний продукт.', 'ru'),
                          'Скалярное произведение.')

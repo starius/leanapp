@@ -6,8 +6,9 @@
 
 Requires drafts/sentence caches for the built translation templates. Detected
 corruption falls back to English; reports distinguish translated and fallback entries.
-Applies reviewed titles and terminology, preserves code/math/interpolations,
-and writes a report of missing/invalid texts and nonzero-language checks.
+Applies reviewed titles and terminology, preserves code/math/interpolations
+(ru/uk «произведение»/«добуток» for "product" only in the games listed under
+mathematicalProducts in tools/translation_terms.json), and writes a report of missing/invalid texts and nonzero-language checks.
 Language fluency and mathematical meaning still need review; these are machine
 translations with technical checks, not certified native-speaker translations.
 
@@ -133,8 +134,11 @@ def mathematical_products(source, text, lang):
     return text
 
 
-def polish(source, text, lang, drafts, titles):
-    text = mathematical_products(source, text, lang)
+def polish(source, text, lang, drafts, titles, products=False):
+    """A draft with the reviewed titles and terms; `products`: the game's "product" is a
+    mathematical one (mathematicalProducts of tools/translation_terms.json)"""
+    if products:
+        text = mathematical_products(source, text, lang)
     for english in sorted(titles, key=len, reverse=True):
         correct = titles[english][lang]
         if source == english:
@@ -314,6 +318,7 @@ def main():
     catalog = json.loads((ROOT / 'content/games.json').read_text())
     terminology = json.loads((ROOT / 'tools/translation_terms.json').read_text())
     titles = terminology['titles']
+    products = {g.lower() for g in terminology['mathematicalProducts']['games']}
     wanted = {g.lower() for g in args.game}
     selected = [g for g in catalog['games'] if f"{g['owner']}/{g['repo']}".lower() in wanted]
     if len(selected) != len(wanted):
@@ -348,7 +353,8 @@ def main():
                     continue
                 translated = reviewed_sentences(entry.msgid, translated, lang, sentences,
                                                 terminology.get('sentences', {}))
-                translated = polish(entry.msgid, translated, lang, drafts, titles)
+                translated = polish(entry.msgid, translated, lang, drafts, titles,
+                                    products=gid.lower() in products)
                 translated = terminology.get('entries', {}).get(entry.msgid, {}).get(lang, translated)
                 quality = translation_quality_issues(entry.msgid, translated)
                 if quality:
