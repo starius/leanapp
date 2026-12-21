@@ -287,11 +287,6 @@ node --test web/tests/*.test.mjs
 python3 -m unittest discover -s web/tests -p '*_test.py'
 ```
 
-To reproduce the C++/JavaScript transport check without building Lean, run
-`web/tests/build-transport.sh build/web-transport`, then serve that directory with
-`web/serve.py`. This test exercises pthread startup and Unicode bytes; it does not
-check a proof.
-
 With a dedicated Chromium profile (`--user-data-dir=/tmp/lean-browser-test`)
 running with `--remote-debugging-port=9222`, run
 `node web/tests/browser-smoke.mjs http://localhost:8000/` to check actual NNG
