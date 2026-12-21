@@ -23,6 +23,7 @@ import argparse, concurrent.futures, hashlib, io, json, lzma, os, sys, tarfile
 from pathlib import Path
 
 import olean_filter
+from console_path import console_lean_path
 
 
 GAMES_JSON = Path(__file__).resolve().parent / "games.json"
@@ -194,20 +195,9 @@ class Bundler:
 
 
 def console_libraries(tree, bundles):
-    """The Lean console's libraries: `leanPath`, core and every other package of the games but
-    their own (GameServer, i18n), and the `bundles` of these packages."""
-    units = sorted(str(u.relative_to(tree)) for u in (tree / "lean").glob("*/*") if u.is_dir())
-    by_name = {}
-    for unit in units:
-        name = unit.rsplit("/", 1)[1].split("@")[0]
-        if name in ("GameServer", "i18n"):
-            continue
-        if name in by_name:
-            sys.exit(f"two revisions of {name} for the console: {by_name[name]}, {unit}")
-        by_name[name] = unit
-    if "core" not in by_name:
-        sys.exit("no core library for the console")
-    lean_path = [by_name.pop("core")] + sorted(by_name.values())
+    """The Lean console's libraries: `leanPath` (console_path.py) and the `bundles` of these
+    packages."""
+    lean_path = console_lean_path(tree)
     return {"leanPath": lean_path, "bundles": [b["file"] for b in bundles if b["unit"] in lean_path]}
 
 

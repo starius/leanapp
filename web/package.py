@@ -8,9 +8,13 @@ import re
 import shutil
 import stat
 import struct
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# The APK's rule for the console's packages, so that both consoles import the same libraries.
+sys.path.insert(0, str(HERE.parent / 'content'))
+from console_path import console_lean_path  # noqa: E402
 PACK_SIZE = 24 * 1024 * 1024
 
 def copy_tree(source, target, **kwargs):
@@ -109,6 +113,13 @@ def main():
     (out / 'packs').mkdir()
     units = {}
     library_index = {'version': 1, 'packs': {}, 'files': {}}
+    def pack_unit(unit, game_dir=None):
+        if unit not in units:
+            paths = sorted(p for p in (tree / unit).rglob('*') if p.is_file() and (unit != game_dir or p.relative_to(tree / unit).parts[0] != 'lib'))
+            if not paths: parser.error(f'Missing content unit: {unit}')
+            tag = hashlib.sha256(unit.encode()).hexdigest()[:16]
+            units[unit] = packs_for(tree, paths, out, tag, index=library_index)
+        return units[unit]
     catalog = catalog_spec['catalog']
     order = {gid.lower(): (i, j, group['group']) for i, group in enumerate(catalog) for j, gid in enumerate(group['games'])}
     games.sort(key=lambda g: order.get(f"{g['owner']}/{g['repo']}".lower(), (999, 999, ''))[:2])
@@ -116,12 +127,7 @@ def main():
         game['group'] = order.get(f"{game['owner']}/{game['repo']}".lower(), (999, 999, None))[2]
         game['packs'] = []
         for unit in [*game['leanPath'], game['dir']]:
-            if unit not in units:
-                paths = sorted(p for p in (tree / unit).rglob('*') if p.is_file() and (unit != game['dir'] or p.relative_to(tree / unit).parts[0] != 'lib'))
-                if not paths: parser.error(f'Missing content unit: {unit}')
-                tag = hashlib.sha256(unit.encode()).hexdigest()[:16]
-                units[unit] = packs_for(tree, paths, out, tag, index=library_index)
-            game['packs'].extend(units[unit])
+            game['packs'].extend(pack_unit(unit, game['dir']))
         # Static API files and sources, outside the compressed engine filesystem.
         shutil.copytree(tree / game['dir'], out / 'content' / game['dir'],
                         ignore=shutil.ignore_patterns('lib'), dirs_exist_ok=True)
@@ -135,11 +141,10 @@ def main():
     for path in (out / 'assets').glob('*.css'):
         path.write_text(path.read_text().replace('url(/assets/', 'url(./'))
     (out / '.nojekyll').touch()
+    console_path = console_lean_path(tree)
     console = {
-        'dir': 'console', 'options': {},
-        'leanPath': sorted({p for g in games for p in g['leanPath'] if p.startswith('lean/')},
-                           key=lambda p: ('/core@' not in p, p)),
-        'packs': sorted({pack for unit, packs in units.items() if unit.startswith('lean/') for pack in packs}),
+        'dir': 'console', 'options': {}, 'leanPath': console_path,
+        'packs': sorted({pack for unit in console_path for pack in pack_unit(unit)}),
     }
     (out / 'library-index.json').write_text(json.dumps(library_index, separators=(',', ':')))
     manifest = {'engine': engine, 'enginePath': engine_path, 'clientEntry': client_entry, 'games': games, 'console': console, 'hasDocs': bool(args.docs), 'libraryIndex': 'library-index.json'}

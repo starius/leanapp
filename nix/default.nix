@@ -87,7 +87,8 @@ let
   webApp = lib.fileset.toSource {
     root = ../.;
     fileset = lib.fileset.unions [ ../web ../engine ../LICENSE ../LICENSES.md ../credits/licenses.py
-                                   ../content/games.json ../credits/components.json
+                                   ../content/games.json ../content/console_path.py
+                                   ../credits/components.json
                                    # the client's texts, which web/patch-client.py edits
                                    ../client/zz-app-texts.patch
                                    # Android's texts, which web/runtime/strings.mjs repeats
@@ -100,7 +101,7 @@ let
     root = ../.;
     fileset = lib.fileset.unions [ ../web/package.py ../web/runtime ../web/boot.mjs
       ../web/console-boot.mjs ../web/service-worker.mjs ../web/serve.py
-      ../web/README-bundle.txt ../content/games.json ];
+      ../web/README-bundle.txt ../content/games.json ../content/console_path.py ];
   };
   webNoticeSources = lib.fileset.toSource {
     root = ../.;

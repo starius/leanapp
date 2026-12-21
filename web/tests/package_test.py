@@ -37,7 +37,6 @@ class PacksTest(unittest.TestCase):
             package_web.packs_for(root, paths, out, 'test')
             self.assertEqual(before, (out / packs[0]).read_bytes())
 
-if __name__ == '__main__': unittest.main()
 
 class BundleTest(unittest.TestCase):
     def test_static_bundle_and_engine_version_guard(self):
@@ -59,10 +58,13 @@ class BundleTest(unittest.TestCase):
             (credits / 'notices.txt').write_text('test notices')
             game_dir = 'games/alice/test'
             core = 'lean/4.36.0/core@test'
+            # Another game's GameServer revision; neither belongs on the console's path.
+            server, other_server = 'lean/4.36.0/GameServer@aaa', 'lean/4.36.0/GameServer@bbb'
             tree = content / 'tree'
-            for name in (f'{game_dir}/lib/Game.olean', f'{core}/Init.olean', f'{game_dir}/.lake/gamedata/game.json'):
+            for name in (f'{game_dir}/lib/Game.olean', f'{core}/Init.olean', f'{game_dir}/.lake/gamedata/game.json',
+                         f'{server}/GameServer.olean', f'{other_server}/GameServer.olean'):
                 path = tree / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(b'fixture')
-            games = [{'owner': 'alice', 'repo': 'test', 'title': 'Test', 'dir': game_dir, 'leanPath': [f'{game_dir}/lib', core], 'leanGithash': 'test-revision'}]
+            games = [{'owner': 'alice', 'repo': 'test', 'title': 'Test', 'dir': game_dir, 'leanPath': [f'{game_dir}/lib', core, server], 'leanGithash': 'test-revision'}]
             (content / 'games.json').write_text(json.dumps(games))
             # Real Nix inputs have read-only directories and files. Packaging edits
             # copied HTML/CSS and adds console assets without changing those inputs.
@@ -78,6 +80,8 @@ class BundleTest(unittest.TestCase):
             self.assertRegex(engine_path, r'^engine/[0-9a-f]{64}/$')
             self.assertEqual((out / engine_path / 'lean.wasm').read_bytes(), (engine / 'lean.wasm').read_bytes())
             self.assertEqual(runtime['console']['leanPath'], [core])
+            library = json.loads((out / 'library-index.json').read_text())['files']
+            self.assertEqual(runtime['console']['packs'], [library[core + '/Init.olean'][0]])
             self.assertEqual(runtime['libraryIndex'], 'library-index.json')
             self.assertIn(core + '/Init.olean', json.loads((out / 'library-index.json').read_text())['files'])
             self.assertTrue(all((out / pack).is_file() for pack in runtime['games'][0]['packs']))
@@ -97,3 +101,23 @@ class BundleTest(unittest.TestCase):
             bad = subprocess.run([*command, '--out', str(root / 'bad')], capture_output=True, text=True)
             self.assertNotEqual(bad.returncode, 0)
             self.assertIn('Engine/library commit mismatch', bad.stderr)
+
+class ConsolePathTest(unittest.TestCase):
+    """The APK's rule (content/console_path.py), which the web console shares."""
+    def tree(self, tmp, units):
+        for unit in units: (Path(tmp) / 'lean/4.36.0' / unit).mkdir(parents=True)
+        return Path(tmp)
+
+    def test_core_first_without_game_packages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = self.tree(tmp, ['Mathlib@m', 'GameServer@a', 'GameServer@b', 'i18n@i', 'core@c', 'Batteries@b'])
+            self.assertEqual(package_web.console_lean_path(tree),
+                             ['lean/4.36.0/core@c', 'lean/4.36.0/Batteries@b', 'lean/4.36.0/Mathlib@m'])
+
+    def test_two_revisions_of_a_package_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = self.tree(tmp, ['core@c', 'Mathlib@a', 'Mathlib@b'])
+            with self.assertRaisesRegex(SystemExit, 'two revisions of Mathlib'):
+                package_web.console_lean_path(tree)
+
+if __name__ == '__main__': unittest.main()
