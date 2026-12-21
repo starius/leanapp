@@ -1,5 +1,9 @@
 """Authored-course identities must match sources, not build artifacts."""
+import contextlib
+import io
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -112,6 +116,67 @@ class LocalSourceTest(unittest.TestCase):
         self.assertEqual(source_pin(archived), source_pin(original))
         self.assertEqual((archived / 'LICENSE').read_text(), 'MIT course notice\n')
         self.assertFalse((archived / '.lake').exists())
+
+
+class GitCheckoutTest(unittest.TestCase):
+    """In a git checkout a course is its tracked files, as Nix copies them from the flake."""
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.course = self.root / 'courses' / 'Example'
+        self.course.mkdir(parents=True)
+        (self.course / 'Game.lean').write_text('import GameServer\n')
+        (self.course / 'Old.lean').write_text('deleted later\n')
+        self.git('init', '-q')
+        (self.root / '.gitignore').write_text('/build/\n*~\n')
+        self.git('add', '.gitignore', 'courses/Example')
+        (self.course / 'Old.lean').unlink()
+
+    def git(self, *args):
+        subprocess.run(['git', *args], cwd=self.root, check=True, capture_output=True)
+
+    def pin(self, directory=None):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            pin = source_pin(directory or self.course)
+        return pin, errors.getvalue()
+
+    def test_untracked_files_are_left_out_with_a_warning(self):
+        tracked, warning = self.pin()
+        self.assertEqual(tracked['source_files'], ['Game.lean'])
+        self.assertEqual(warning, '')
+        (self.course / 'Lesson.lean').write_text('theorem t : True := trivial\n')
+        (self.course / 'Game.lean~').write_text('editor backup\n')
+        pin, warning = self.pin()
+        self.assertEqual(pin, tracked)
+        self.assertIn('git add', warning)
+        self.assertIn('Game.lean~, Lesson.lean', warning)
+        self.git('add', 'courses/Example/Lesson.lean')
+        pin, warning = self.pin()
+        self.assertEqual(pin['source_files'], ['Game.lean', 'Lesson.lean'])
+        self.assertIn('Game.lean~', warning)
+        self.assertNotIn('Lesson.lean', warning)
+
+    def test_same_identity_as_outside_git_for_tracked_files(self):
+        tracked, _ = self.pin()
+        copy = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, copy)
+        shutil.copytree(self.course, copy, dirs_exist_ok=True)
+        self.assertEqual(source_pin(copy), tracked)
+
+    def test_untracked_course_and_ignored_workspace(self):
+        new = self.root / 'courses' / 'New'
+        new.mkdir()
+        (new / 'Game.lean').write_text('import GameServer\n')
+        pin, warning = self.pin(new)
+        self.assertEqual(pin['source_files'], ['Game.lean'])
+        self.assertIn('git tracks none', warning)
+        workspace = self.root / 'build' / 'Example'
+        prepare_local_game(self.course, workspace, self.pin()[0]['rev'])
+        pin, warning = self.pin(workspace)
+        self.assertEqual(pin, self.pin()[0])
+        self.assertEqual(warning, '')
 
 
 if __name__ == '__main__':

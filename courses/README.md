@@ -15,8 +15,11 @@ Android and desktop WebAssembly use the same sources and shared catalog.
 Translations and covers are maintained by the existing content pipeline.
 
 An entry's `local_source` in `content/games.json` selects a course directory.
-Run `nix/update-sources.py --local-games-only` after changing those sources.
-It records the exact file list and a SHA-256 source identity in `nix/sources.json`
+Run `nix/update-sources.py --local-games-only` after changing those sources, and
+`git add` new or renamed files first: Nix copies only the files git tracks, so
+inside a git checkout the source identity covers the tracked files (with their
+working-tree contents), and the script warns about files it leaves out. A course
+has no `patches`; edit its sources directly. The script records the exact file list and a SHA-256 source identity in `nix/sources.json`
 and refreshes the catalog's `commit` field. This is a local source digest rather
 than a remote Git commit. Lake build outputs and generated language catalogs are
 excluded; the authored `.i18n/config.json` is included. Nix verifies the source
