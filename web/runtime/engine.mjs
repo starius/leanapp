@@ -1,6 +1,15 @@
 import { normalizeResult } from './results.mjs'
 import { Lsp, frame } from './lsp.mjs'
 
+/**
+ * A check that a newer check or a stop replaced: the API answers 409, which the client does not
+ * show, as Android's CheckSupersededException.
+ */
+export class SupersededError extends Error {
+  status = 409
+  constructor(message = 'Superseded by a newer check') { super(message) }
+}
+
 /** Import groups can reuse one file worker, as in Android's LevelDocuments. */
 export function levelImports(source) {
   const imports = []
@@ -38,19 +47,22 @@ function shutdownWorker(worker) {
 
 export class BrowserEngine {
   stopping = Promise.resolve()
-  constructor(base, manifest) { this.base = base; this.manifest = manifest; this.tail = Promise.resolve(); this.epoch = 0; this.documentUris = new Map() }
+  constructor(base, manifest) { this.base = base; this.manifest = manifest; this.waiting = null; this.busy = false; this.epoch = 0; this.endedBy = new Map(); this.documentUris = new Map() }
   async open(game, uri) {
     if (this.uri === uri && this.game === game && this.lsp) return
-    this.stop(new Error('Switching Lean document'), false)
+    this.stop(new SupersededError('Switching Lean document'), false)
     // The console can stop or replace a pending open even during teardown.
     const token = this.opening = Symbol()
     await this.stopping
-    if (this.opening !== token) throw new Error('Lean startup was superseded')
+    if (this.opening !== token) throw new SupersededError('Lean startup was superseded')
     this.opening = null
     const worker = this.worker = new Worker(new URL('runtime/lean-worker.js', this.base))
     this.game = game; this.uri = uri; this.version = 0
     await new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { reject(new Error('Lean engine startup timed out')); this.stop() }, 600000)
+      const timer = setTimeout(() => {
+        const error = new Error('Lean engine startup timed out')
+        reject(error); this.stop(error)
+      }, 600000)
       this.rejectStart = error => { clearTimeout(timer); reject(error) }
       worker.onerror = event => { if (this.worker === worker) this.fail(new Error(event.error?.stack || `${event.message} (${event.filename}:${event.lineno}:${event.colno})`)) }
       worker.onmessage = ({ data }) => {
@@ -92,8 +104,17 @@ export class BrowserEngine {
     })
   }
   fail(error) { this.stop(error) }
-  stop(error = new Error('Lean stopped'), cancelQueued = true) {
-    if (cancelQueued) this.epoch++
+  /**
+   * Stops Lean. With `cancelQueued` the waiting check fails with `error` too: a deliberate stop
+   * supersedes it (409), a failure of Lean is its failure as well (the client shows it).
+   */
+  stop(error = new SupersededError('Lean stopped'), cancelQueued = true) {
+    if (cancelQueued) {
+      // a check of an ended epoch fails with what ended it (see checkNow)
+      this.endedBy.set(this.epoch, error); this.endedBy.delete(this.epoch - 8)
+      this.epoch++
+      this.waiting?.reject(error); this.waiting = null
+    }
     this.opening = null
     this.rejectStart?.(error); this.rejectStart = null
     if (this.port) { this.port.onmessage = null; this.port.close(); this.port = null }
@@ -103,15 +124,28 @@ export class BrowserEngine {
     this.uri = null; this.game = null; this.diagnostics = null
     return this.stopping
   }
+  /**
+   * One running check and at most one waiting, as Android's scheduleCheck: a newer check
+   * replaces the waiting one, which fails with a SupersededError.
+   */
   check(game, input, readJSON, readText) {
     const epoch = this.epoch
-    const task = this.tail.catch(() => {}).then(() => this.checkNow(game, input, readJSON, readText, epoch))
-    this.tail = task
-    return task
+    return new Promise((resolve, reject) => {
+      this.waiting?.reject(new SupersededError())
+      this.waiting = { run: () => this.checkNow(game, input, readJSON, readText, epoch), resolve, reject }
+      this.next()
+    })
+  }
+  next() {
+    if (this.busy || !this.waiting) return
+    const { run, resolve, reject } = this.waiting
+    this.waiting = null
+    this.busy = true
+    run().then(resolve, reject).finally(() => { this.busy = false; this.next() })
   }
   async checkNow(game, input, readJSON, readText, epoch) {
     const checkCurrent = () => {
-      if (epoch !== this.epoch) throw new Error('Proof check was superseded')
+      if (epoch !== this.epoch) throw this.endedBy.get(epoch) ?? new SupersededError('Proof check was superseded')
     }
     checkCurrent()
     const { world, level, difficulty = 2, inventory = [], tactics = [] } = input

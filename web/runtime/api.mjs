@@ -40,7 +40,7 @@ export function installApi(base, manifest) {
           engine.stop(); instances.clear()
           const instance = { id: crypto.randomUUID(), status: 'running', phase: 'idle', exitCode: null, startedAt: new Date().toISOString(), game }
           instances.set(instance.id, instance)
-          return json({ ...instance, game: undefined }, 201)
+          return json({ ...instance, game: undefined, checks: undefined }, 201)
         }
         if (p[2] === 'unblock') return new Response(null, { status: 204 })
         if (p[2] === 'instances' && p[3] === 'count') return json(instances.size)
@@ -49,19 +49,30 @@ export function installApi(base, manifest) {
         if (p[4] === 'check' && request.method === 'POST') {
           const input = await request.json()
           if (instances.get(instance.id) !== instance) return json({ error: 'Instance not found' }, 404)
+          // the phase stays busy until the last of the instance's checks has answered
+          instance.checks = (instance.checks ?? 0) + 1
           instance.phase = engine.worker ? 'checking' : 'loading'
           try { return json(await engine.check(instance.game, input, readJSON, readText)) }
-          finally { instance.phase = 'idle' }
+          catch (error) {
+            // as Android's ApiRouter: an ended instance is unknown (404, the client starts a new
+            // one), and a superseded or stopped check is 409 (not shown)
+            if (instances.get(instance.id) !== instance) return json({ error: 'Instance not found' }, 404)
+            if (error.status) return json({ error: error.message }, error.status)
+            throw error
+          } finally { if (--instance.checks === 0) instance.phase = 'idle' }
         }
         if (request.method === 'DELETE' || p[4] === 'stop') {
           engine.stop(); instances.delete(instance.id)
           return json({ id: instance.id, status: 'exited' })
         }
         if (p[4] === 'keepalive' || p[4] === 'prepare') return new Response(null, { status: 204 })
-        if (request.method === 'GET') return json({ ...instance, game: undefined })
+        if (request.method === 'GET') return json({ ...instance, game: undefined, checks: undefined })
       }
       return json({ error: 'Not found' }, 404)
     } catch (error) { return json({ error: error.message }, 500) }
   }
-  window.addEventListener('pagehide', () => engine.stop())
+  // A hidden page keeps no Lean running. Its instances end too: a check that was interrupted, and
+  // the first one after the page is restored, answer 404, so the client starts a new instance and
+  // checks the proof again.
+  window.addEventListener('pagehide', () => { engine.stop(); instances.clear() })
 }
