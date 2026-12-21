@@ -16,8 +16,9 @@ FILE is the NDK's NOTICE (its C++ runtime is in the APK).
 credits.json lists the parts of credits/components.json by group, with their versions, and the
 client's npm packages as their package.json names them; the app adds the games (from
 content/games.json, through the content's index). Each part of the notices belongs to an entry
-of credits/components.json, a game or an npm package, and each entry has a license text there
-unless its `noText` says why not; every Lake package of the content has an entry, and every
+of credits/components.json, a game or an npm package, and each entry has a license text there,
+or its `attribution` where the license asks for one instead (CC BY), unless its `noText` says why
+not; every Lake package of the content has an entry, and every
 pinned Lake package an entry or a place in `buildOnly`.
 """
 import argparse
@@ -200,6 +201,11 @@ def main():
     for c in comps.values():
         if c["group"] == "android" and c["license"] == "Apache-2.0":
             part(c["name"], apache, c["id"])
+
+    # a license that asks for an attribution, not for its text (CC BY): the attribution
+    for c in comps.values():
+        if c.get("attribution"):
+            part(c["name"], c["attribution"], c["id"])
 
     if missing := [i for i, c in comps.items() if i not in used and not c.get("noText")]:
         fail(f"entries without a license text in the notices: {missing}")

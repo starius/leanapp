@@ -48,6 +48,12 @@ for game in json.loads(a.games_config.read_text())['games']:
     tree(f"{game['owner']}/{game['repo']}", directory, game['url'], game['credits']['license'])
     for dependency in sorted((workspace / '.lake/packages').iterdir()):
         if dependency.is_dir() and license_files(dependency): tree(dependency.name, dependency)
+# licenses that ask for an attribution instead of their text (CC BY: Robo's illustrations, which
+# the client and some games show)
+for c in json.loads((root / 'credits/components.json').read_text())['components']:
+    if c.get('attribution'):
+        notices.add(c['name'], c['attribution'])
+        entries.append({'name': c['name'], 'url': c['url'], 'license': c['license'], 'authors': c['authors']})
 for name, version, _, _ in npm_packages(a.client / 'package-lock.json'):
     directory = a.client / 'node_modules' / name
     if not directory.is_dir(): continue  # npm omits platform-specific optional dependencies.
