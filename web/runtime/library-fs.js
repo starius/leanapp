@@ -19,15 +19,26 @@ async function leanInstallLibraries(FS, base, packs, indexPath, childWorker) {
     io.postMessage({ type: 'init', base, packs: Object.fromEntries(packs.map(p => [p, index.packs[p]])), buffer })
   })
   io.onmessage = ({ data }) => { if (data.type === 'stats') self.leanWebLibraryStats = data.stats }
+  const decoder = new TextDecoder()
+  let cachedPack, cachedOffset = 0, cachedSize = 0
+  // the storage worker's crash: later reads fail at once instead of waiting for it
+  let failure
   io.onerror = event => {
-    const message = new TextEncoder().encode(event.message || 'Library storage worker failed')
+    failure = event.message || 'Library storage worker failed'
+    // the error text overwrites the shared buffer, which the read-ahead cache describes
+    cachedPack = undefined
+    const message = new TextEncoder().encode(failure)
     bytes.set(message.subarray(0, bytes.length))
     Atomics.store(control, 1, Math.min(message.length, bytes.length))
     Atomics.store(control, 0, 3); Atomics.notify(control, 0)
   }
-  const decoder = new TextDecoder()
-  let cachedPack, cachedOffset = 0, cachedSize = 0
+  // Lean reports an I/O error for EIO; any other exception would abort the engine.
+  function fail(message) {
+    console.error('Lean library read failed:', message)
+    throw new FS.ErrnoError(29 /* EIO */)
+  }
   function read(pack, offset, target, start, length, end) {
+    if (failure) fail(failure)
     let done = 0
     while (done < length) {
       const position = offset + done
@@ -38,14 +49,16 @@ async function leanInstallLibraries(FS, base, packs, indexPath, childWorker) {
         continue
       }
       const count = Math.min(bytes.length, end - position)
+      // the request overwrites the buffer, also if it fails
+      cachedPack = undefined
       Atomics.store(control, 0, 1)
       io.postMessage({ type: 'read', pack, offset: offset + done, length: count })
       while (Atomics.load(control, 0) === 1) {
         const status = Atomics.wait(control, 0, 1, 120000)
-        if (status === 'timed-out') throw new Error(`Timed out loading Lean library ${pack}`)
+        if (status === 'timed-out') fail(`Timed out loading Lean library ${pack}`)
       }
       const size = Atomics.load(control, 1)
-      if (Atomics.load(control, 0) === 3) throw new Error(decoder.decode(bytes.subarray(0, size)))
+      if (Atomics.load(control, 0) === 3) fail(decoder.decode(bytes.subarray(0, size)))
       cachedPack = pack; cachedOffset = position; cachedSize = size
       if (!size) break
     }
