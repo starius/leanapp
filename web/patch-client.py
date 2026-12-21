@@ -1,13 +1,26 @@
 #!/usr/bin/env python3
+"""Adapt the Android client's source (client/*.patch applied) to the desktop web edition.
+
+Each replacement must match exactly once, or find its result already there: an upstream or
+client-patch change that moves a target fails the build rather than silently shipping, e.g., the
+mobile layout or root-absolute links.
+"""
 from pathlib import Path
+import json
+import re
 import sys
 root = Path(sys.argv[1]).resolve()
-p = root / 'client/src/state/preferences-atoms.ts'
-p.write_text(p.read_text().replace("layout: 'mobile',", "layout: 'desktop',", 1))
-p = root / 'client/src/Navigation/AppBar.tsx'
-p.write_text(p.read_text().replace("window.location.assign('/console')", "window.location.assign(new URL('console/index.html', document.baseURI).href)", 1))
-p = root / 'client/src/state/location-atoms.ts'
-s = p.read_text().replace('atomWithLocation()', """atomWithLocation({
+
+def patch(path, old, new):
+    p = root / 'client/src' / path
+    s = p.read_text()
+    if new in s: return
+    if s.count(old) != 1: sys.exit(f'{path}: {s.count(old)} matches instead of one for {old!r}')
+    p.write_text(s.replace(old, new))
+
+patch('state/preferences-atoms.ts', "layout: 'mobile',", "layout: 'desktop',")
+patch('Navigation/AppBar.tsx', "window.location.assign('/console')", "window.location.assign(new URL('console/index.html', document.baseURI).href)")
+patch('state/location-atoms.ts', 'atomWithLocation()', """atomWithLocation({
   getLocation: () => ({ pathname: window.location.hash.slice(1) || '/', hash: '', searchParams: new URLSearchParams() }),
   applyLocation: (location, options) => {
     const url = new URL(window.location.href)
@@ -22,28 +35,19 @@ s = p.read_text().replace('atomWithLocation()', """atomWithLocation({
       window.removeEventListener('hashchange', callback)
     }
   },
-})""", 1)
-p.write_text(s)
-p = root / 'client/src/components/Link.tsx'
-s = p.read_text().replace('<a href={href}', '<a href={new URL("#" + href, document.baseURI).href}', 1)
-p.write_text(s)
+})""")
+patch('components/Link.tsx', '<a href={href}', '<a href={new URL("#" + href, document.baseURI).href}')
 
 # Drafts can be typed during the initial import. Keep submission blocked until
 # goals arrive, and keep the usual edit lock while checking a submitted command.
-p = root / 'client/src/Masks/Typewriter/CommandInput.tsx'
-s = p.read_text()
-s = s.replace('  disabled,\n', '  disabled,\n  inputDisabled = disabled,\n', 1)
-s = s.replace('  disabled: boolean\n', '  disabled: boolean\n  inputDisabled?: boolean\n', 1)
-s = s.replace('        disabled={disabled}', '        disabled={inputDisabled}', 1)
-p.write_text(s)
-p = root / 'client/src/Masks/Typewriter/TypewriterInput.tsx'
-s = p.read_text().replace('const disabled = isFetching || loading || otherGoal', 'const disabled = isFetching || !data || otherGoal', 1)
-s = s.replace('      disabled={disabled}', '      disabled={disabled}\n      inputDisabled={otherGoal || (!!data && isFetching)}', 1)
-p.write_text(s)
+patch('Masks/Typewriter/CommandInput.tsx', '  disabled,\n', '  disabled,\n  inputDisabled = disabled,\n')
+patch('Masks/Typewriter/CommandInput.tsx', '  disabled: boolean\n', '  disabled: boolean\n  inputDisabled?: boolean\n')
+# the textarea's; the submit button keeps `disabled`
+patch('Masks/Typewriter/CommandInput.tsx', '        value={value}\n        disabled={disabled}', '        value={value}\n        disabled={inputDisabled}')
+patch('Masks/Typewriter/TypewriterInput.tsx', 'const disabled = isFetching || loading || otherGoal', 'const disabled = isFetching || !data || otherGoal')
+patch('Masks/Typewriter/TypewriterInput.tsx', '      disabled={disabled}\n', '      disabled={disabled}\n      inputDisabled={otherGoal || (!!data && isFetching)}\n')
 
 # Browser storage and network behavior differ from Android's permission model.
-import json
-import re
 texts = {
     'en': ('on your phone', 'in your browser', 'Proofs are checked in your browser. The application loads its static files from the host; it sends no proofs to a checking service.', 'Progress and console history are stored in this browser. Clearing site data deletes them. Export progress to keep a backup.'),
     'de': ('auf deinem Handy', 'in deinem Browser', 'Beweise werden in deinem Browser geprüft. Die Anwendung lädt statische Dateien vom Host und sendet keine Beweise an einen Prüfdienst.', 'Spielstände und Konsolenverlauf werden in diesem Browser gespeichert. Das Löschen der Websitedaten entfernt sie. Exportiere deinen Spielstand als Sicherung.'),
@@ -58,7 +62,10 @@ texts = {
 }
 for language, (phone, browser, network, storage) in texts.items():
     p = root / f'client/src/translations/{language}.ts'
-    s = p.read_text().replace(phone, browser)
+    s = p.read_text()
+    # every mention of the phone, unless an earlier run replaced them
+    if phone not in s and json.dumps(network, ensure_ascii=False) not in s: sys.exit(f'{language}: {phone!r} is missing')
+    s = s.replace(phone, browser)
     for key, value in [('network', network), ('storage', storage)]:
         s, count = re.subn(rf"(    {key}:)\s*(?:\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'),", lambda m: m[1] + '\n      ' + json.dumps(value, ensure_ascii=False) + ',', s, count=1)
         assert count == 1, f'Missing privacy.{key} in {language}'
@@ -86,28 +93,20 @@ for language, title in engine_group.items():
     p.write_text(s)
 
 # The web runtime's own texts (the Copied notice) follow the interface's language
-p = root / 'client/src/i18n.ts'
-s = p.read_text()
-assert s.count('export default i18n') == 1, 'i18n.ts changed'
-p.write_text(s.replace('export default i18n', '''/** The interface's language as the document's, for the web runtime's own texts */
+patch('i18n.ts', 'export default i18n', '''/** The interface's language as the document's, for the web runtime's own texts */
 function declareLanguage() {
   document.documentElement.lang = i18n.resolvedLanguage ?? i18n.language ?? DEFAULT_LANGUAGE
 }
 declareLanguage()
 i18n.on('languageChanged', declareLanguage)
 
-export default i18n''', 1))
+export default i18n''')
 
 # The web runtime stops Lean on pagehide itself (runtime/api.mjs). A beacon would bypass the page's
 # fetch shim and post to the static host.
-p = root / 'client/src/state/proof-atoms.ts'
-s = p.read_text()
-beacon = '''  for (const id of startedInstances) {
+patch('state/proof-atoms.ts', '''  for (const id of startedInstances) {
     navigator.sendBeacon(`/api/lean/instances/${id}/stop`)
   }
-'''
-assert s.count(beacon) == 1, 'proof-atoms.ts: the pagehide beacon changed'
-p.write_text(s.replace(beacon, ''))
+''', '  // the web runtime stops Lean itself (web/runtime/api.mjs)\n')
 
-p = root / 'client/src/pages/AboutPage.tsx'
-p.write_text(p.read_text().replace('href="/api/notices"', 'href={new URL("notices.txt", document.baseURI).href}'))
+patch('pages/AboutPage.tsx', 'href="/api/notices"', 'href={new URL("notices.txt", document.baseURI).href}')
