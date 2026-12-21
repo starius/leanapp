@@ -532,13 +532,17 @@ input.addEventListener('keydown', event => {
   }
 })
 
-// tapping a command or a message copies it, as in the games
-$('log').addEventListener('click', event => {
+// tapping a command or a message copies it, as in the games; the outline shows once the app
+// has confirmed the copy
+$('log').addEventListener('click', async event => {
   const selection = window.getSelection()
   if (selection && !selection.isCollapsed) return
   const pre = event.target.closest('pre')
   if (!pre) return
-  send({ type: 'copy', text: pre.textContent })
+  const id = nextId++
+  const reply = new Promise(resolve => pending.set(id, resolve))
+  send({ type: 'copy', id, text: pre.textContent })
+  if (!(await reply).ok) return
   pre.classList.add('copied')
   setTimeout(() => pre.classList.remove('copied'), 400)
 })

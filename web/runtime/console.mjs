@@ -1,4 +1,5 @@
 import { BrowserEngine } from './engine.mjs'
+import { copyText, showCopied } from './clipboard.mjs'
 const KEY = 'lean-offline-desktop-console-v1'
 const MARKER = '«console»'
 const SEPARATOR = `#print "${MARKER}"\n#print "${MARKER}"`
@@ -105,7 +106,18 @@ export function installConsole(base, manifest) {
   async function dispatch(message) {
     if (message.type === 'attach') { push(); return }
     if (message.type === 'close') { location.href = new URL('index.html', base); return }
-    if (message.type === 'copy') { await navigator.clipboard.writeText(message.text); return }
+    if (message.type === 'copy') {
+      // as the games' tap-to-copy (and Android's console): with the browser's copy command as a
+      // fallback, and the brief notice; a copy that failed is no error of Lean
+      let copied = false
+      try { copied = await copyText(message.text) }
+      catch (error) { console.warn('Could not copy text', error) }
+      if (copied) {
+        try { showCopied() } catch (error) { console.warn('Could not show the notice', error) }
+      }
+      if (message.id !== undefined) send({ type: 'reply', id: message.id, ok: copied })
+      return
+    }
     if (message.type === 'export') {
       const text = [state.header, ...state.commands.map(c => c.text)].filter(Boolean).join('\n\n') + '\n'
       const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))

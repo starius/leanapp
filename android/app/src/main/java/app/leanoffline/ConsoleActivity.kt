@@ -172,12 +172,20 @@ class ConsoleActivity : Activity() {
             "close" -> finish()
             "copy" -> {
                 val text = msg.optString("text")
-                getSystemService(android.content.ClipboardManager::class.java)
-                    ?.setPrimaryClip(android.content.ClipData.newPlainText("Lean", text))
+                val copied = try {
+                    val clipboard = getSystemService(android.content.ClipboardManager::class.java)
+                    clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("Lean", text))
+                    clipboard != null
+                } catch (x: Exception) {
+                    Log.w(TAG, "copy failed", x)
+                    false
+                }
                 // Android 13 and later confirm copies themselves
-                if (android.os.Build.VERSION.SDK_INT < 33) {
+                if (copied && android.os.Build.VERSION.SDK_INT < 33) {
                     android.widget.Toast.makeText(this, R.string.copied, android.widget.Toast.LENGTH_SHORT).show()
                 }
+                // the page outlines the copied text once it is confirmed
+                proxy.postMessage(JSONObject().put("type", "reply").put("id", msg.optInt("id")).put("ok", copied).toString())
             }
             "export" -> {
                 // application/octet-stream: the file keeps its name (a text type could get `.txt`)
