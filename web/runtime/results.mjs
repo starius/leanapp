@@ -1,5 +1,10 @@
-/** Match the Android fallback when Lean loses an error during ambiguous tactic parsing. */
-export function normalizeResult(result, tactics) {
+import { textsFor } from './strings.mjs'
+
+/**
+ * Match the Android fallback when Lean loses an error during ambiguous tactic parsing; its
+ * message is in the client's `language`.
+ */
+export function normalizeResult(result, tactics, language) {
   const steps = result.steps || []
   for (const step of steps) {
     const seen = new Set()
@@ -15,7 +20,7 @@ export function normalizeResult(result, tactics) {
     for (const step of steps) step.diagnostics = step.diagnostics.filter(d => d.severity !== 2 || !d.message.startsWith('declaration uses `sorry`'))
   }
   steps.at(-1).diagnostics.push({ severity: 1, line: steps.slice(1, -1).reduce((n, s) => n + s.tactic.split('\n').length, 0), character: 0,
-    message: 'Lean stopped at this command or an earlier command without reporting its error.' })
+    message: textsFor(language).checkStopped })
   result.completed = false; result.completedWithWarnings = false
   return result
 }

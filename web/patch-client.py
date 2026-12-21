@@ -64,5 +64,18 @@ for language, (phone, browser, network, storage) in texts.items():
         assert count == 1, f'Missing privacy.{key} in {language}'
     p.write_text(s)
 
+# The web runtime's own texts (the Copied notice) follow the interface's language
+p = root / 'client/src/i18n.ts'
+s = p.read_text()
+assert s.count('export default i18n') == 1, 'i18n.ts changed'
+p.write_text(s.replace('export default i18n', '''/** The interface's language as the document's, for the web runtime's own texts */
+function declareLanguage() {
+  document.documentElement.lang = i18n.resolvedLanguage ?? i18n.language ?? DEFAULT_LANGUAGE
+}
+declareLanguage()
+i18n.on('languageChanged', declareLanguage)
+
+export default i18n''', 1))
+
 p = root / 'client/src/pages/AboutPage.tsx'
 p.write_text(p.read_text().replace('href="/api/notices"', 'href={new URL("notices.txt", document.baseURI).href}'))

@@ -87,7 +87,10 @@ let
   webApp = lib.fileset.toSource {
     root = ../.;
     fileset = lib.fileset.unions [ ../web ../engine ../LICENSE ../credits/licenses.py
-                                   ../content/games.json ];
+                                   ../content/games.json
+                                   # Android's texts, which web/runtime/strings.mjs repeats
+                                   (lib.fileset.fileFilter (f: f.name == "strings.xml")
+                                     ../android/app/src/main/res) ];
   };
   # Runtime/test/documentation edits should not rebuild the npm license scan, and
   # changing a browser test should not recompress the complete game catalog.

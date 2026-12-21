@@ -184,7 +184,7 @@ export class BrowserEngine {
         },
       })
       checkCurrent()
-      return normalizeResult(result, tactics)
+      return normalizeResult(result, tactics, input.language)
     } catch (error) {
       // Closing an old LSP rejects its pending requests. A new check may
       // already be queued in the next epoch when this handler runs.
