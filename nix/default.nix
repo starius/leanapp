@@ -169,6 +169,11 @@ in
         ../tools/build_game_test.py ../tools/local_source_test.py
         ../tools/i18n_tool.py ../tools/i18n_test.py
         ../tools/localize_hint_cases.py ../tools/localize_hint_cases_test.py
+        ../tools/translate_catalog.py ../tools/translate_catalog_test.py
+        ../tools/prepare_game_translations.py ../tools/prepare_game_translations_test.py
+        ../tools/translation_terms.json
+        ../tools/search_lean_games.py ../tools/search_lean_games_test.py
+        ../tools/merge_game_searches.py ../tools/merge_game_searches_test.py
         ../tools/make_source_archive.py ../credits/licenses.py
         ../credits/make_credits.py ../content/i18n_po.py ../content/finalize_content.py
         ../content/build_game.py ../content/local_source.py ../courses
