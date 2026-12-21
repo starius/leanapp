@@ -1,8 +1,10 @@
 # Browser-only notices: no Android SDK/NDK inputs. npm dependencies use the client's
-# fixed-output cache; games and Lake packages use the existing source pins.
+# fixed-output cache; games and Lake packages use the existing source pins. `withDocs`: the
+# bundle has the offline documentation (web-with-docs), so doc-gen4's and MathJax's notices too,
+# from the sources nix/credits.nix links for the APK.
 { lib, runCommand, buildNpmPackage, fetchFromGitHub, fetchurl, nodejs, python3
 , client, clientPatches, sources, webSources, emscripten, lake, appSources
-, games ? sources.games }:
+, games ? sources.games, withDocs ? false }:
 let
   gh = import ./source.nix { inherit lib fetchFromGitHub; };
   layout = runCommand "lean-offline-web-notices-sources" { } (''
@@ -10,6 +12,11 @@ let
     ln -s ${gh sources.lean.src} $out/engine/lean4
     tar xf ${fetchurl { inherit (sources.gmp) url hash; }} -C $out/engine
     ln -s ${gh webSources.libuv} $out/engine/stage/libuv/src/libuv
+  '' + lib.optionalString withDocs ''
+    mkdir $out/docgen
+    ln -s ${gh sources.docgen."doc-gen4"} $out/docgen/doc-gen4
+    ln -s ${fetchurl { inherit (sources.docgen.mathjax) url hash; }} \
+      $out/docgen/mathjax-${sources.docgen.mathjax.version}.tgz
   '' + lib.concatMapStrings (g: ''
     cp -r ${gh g} $out/games/${g.owner}__${g.repo}
     chmod u+w $out/games/${g.owner}__${g.repo}
@@ -34,7 +41,8 @@ buildNpmPackage {
     runHook preBuild
     python3 ${appSources}/web/make-notices.py --client . \
       --engine-build ${layout}/engine --games-src ${layout}/games \
-      --emscripten ${emscripten}/share/emscripten --out $out
+      --emscripten ${emscripten}/share/emscripten \
+      ${lib.optionalString withDocs "--docgen ${layout}/docgen"} --out $out
     runHook postBuild
   '';
   installPhase = "true";

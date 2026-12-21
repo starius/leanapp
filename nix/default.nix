@@ -178,7 +178,7 @@ in
     python3 -m unittest discover -s ${testSources}/tools -p '*_test.py'
     touch $out
   '';
-  web-with-docs = web.override { inherit docs; };
+  web-with-docs = web.override { inherit docs; credits = webCredits.override { withDocs = true; }; };
   web-engine = webEngine;
   web-client = webClient;
   web-credits = webCredits;

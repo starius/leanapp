@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import tarfile
 import tempfile
 import unittest
 
@@ -66,6 +67,34 @@ class NoticesTest(unittest.TestCase):
             self.assertIn(components['lean4game']['name'], [e['name'] for e in groups['gameEngine']])
             self.assertIn(components['gmp']['name'], [e['name'] for e in groups['engine']])
             self.assertNotIn('docs', groups)
+            self.assertIn('This bundle has no offline documentation', notices)
+
+    def test_documentation(self):
+        """A bundle with the offline documentation (web-with-docs): doc-gen4's and MathJax's
+        notices and credits, as in the APK"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            command = fixture(root)
+            docgen = root / 'docgen'
+            (docgen / 'doc-gen4').mkdir(parents=True)
+            (docgen / 'doc-gen4/LICENSE').write_text('doc-gen4 license text')
+            package = root / 'mathjax/package'
+            package.mkdir(parents=True)
+            (package / 'LICENSE').write_text('MathJax license text')
+            with tarfile.open(docgen / 'mathjax-3.2.2.tgz', 'w:gz') as t:
+                t.add(package, arcname='package')
+            subprocess.run(command + ['--docgen', str(docgen)], check=True, capture_output=True)
+            notices = (root / 'out/notices.txt').read_text()
+            self.assertIn('doc-gen4 license text', notices)
+            self.assertIn('MathJax license text', notices)
+            self.assertNotIn('This bundle has no offline documentation', notices)
+            groups = {g['id']: g['entries'] for g in json.loads((root / 'out/credits.json').read_text())['groups']}
+            self.assertEqual(['doc-gen4', 'MathJax'], [e['name'] for e in groups['docs']])
+            self.assertEqual('3.2.2', groups['docs'][1]['version'])
+            (docgen / 'mathjax-3.2.2.tgz').unlink()
+            failed = subprocess.run(command + ['--docgen', str(docgen)], capture_output=True, text=True)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn('mathjax-VERSION.tgz', failed.stderr)
 
 
 if __name__ == '__main__':

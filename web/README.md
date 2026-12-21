@@ -189,7 +189,8 @@ nix run .#web-nng4 -- --port 8000
 ```
 
 `nix build .#web -o result-web` includes the full game catalog. `web-with-docs`
-also includes the offline documentation. The `web` and `web-nng4` apps only run
+also includes the offline documentation, and doc-gen4's and MathJax's license
+texts in its `notices.txt`. The `web` and `web-nng4` apps only run
 the static HTTP server. You can copy the complete output directory to another
 computer and use any suitable static server there, without Nix installed.
 

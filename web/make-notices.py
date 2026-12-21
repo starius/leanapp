@@ -5,11 +5,13 @@ notices.txt is LICENSES.md, after a note on what the browser bundle has instead 
 native and Android parts, followed by the license texts of every part (as the APK's
 credits/make_credits.py writes it). credits.json lists the parts by the groups of
 credits/components.json, with that table's names, links, licenses and authors where it has an
-entry for the part; web/package.py adds the games.
+entry for the part; web/package.py adds the games. With --docgen (a bundle with the offline
+documentation), doc-gen4 and MathJax are among the parts.
 """
 import argparse
 import json
 import sys
+import tarfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'credits'))
 from licenses import Notices, license_files, npm_packages
@@ -29,6 +31,8 @@ parser.add_argument('--games-src', type=Path, required=True)
 parser.add_argument('--games-config', type=Path,
                     default=Path(__file__).resolve().parents[1] / 'content/games.json')
 parser.add_argument('--emscripten', type=Path, required=True, help='Emscripten source/SDK directory containing LICENSE')
+parser.add_argument('--docgen', type=Path,
+                    help='directory with doc-gen4 (its source) and mathjax-VERSION.tgz, for a bundle with the documentation')
 parser.add_argument('--out', type=Path, required=True)
 a = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
@@ -96,6 +100,14 @@ for c in comps.values():
     if c.get('attribution'):
         notices.add(c['name'], c['attribution'])
         component(c)
+# the offline documentation, when the bundle has it
+if a.docgen:
+    tree('doc-gen4', a.docgen / 'doc-gen4', comp=comps['doc-gen4'])
+    tarballs = sorted(a.docgen.glob('mathjax-*.tgz'))
+    if len(tarballs) != 1: parser.error(f'Expected one mathjax-VERSION.tgz in {a.docgen}: {tarballs}')
+    with tarfile.open(tarballs[0]) as t:
+        notices.add('MathJax', t.extractfile('package/LICENSE').read().decode())
+    component(comps['mathjax'], tarballs[0].name.removeprefix('mathjax-').removesuffix('.tgz'))
 npm = {}
 for name, version, _, _ in npm_packages(a.client / 'package-lock.json'):
     directory = a.client / 'node_modules' / name
@@ -111,7 +123,8 @@ groups['npm'] = npm
 order = [g for g in table['groups'] if g != 'games']  # web/package.py adds the games
 order += sorted(set(groups) - set(order))
 a.out.mkdir(parents=True, exist_ok=True)
-(a.out / 'notices.txt').write_text(notices.render(BROWSER_NOTE + '\n' + (root / 'LICENSES.md').read_text()))
+note = BROWSER_NOTE if a.docgen else BROWSER_NOTE + 'This bundle has no offline documentation (doc-gen4, MathJax).\n'
+(a.out / 'notices.txt').write_text(notices.render(note + '\n' + (root / 'LICENSES.md').read_text()))
 (a.out / 'credits.json').write_text(json.dumps(
     {'groups': [{'id': g, 'entries': list(groups[g].values())} for g in order if groups.get(g)]},
     ensure_ascii=False, indent=1))
