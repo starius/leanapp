@@ -1,6 +1,7 @@
 // Use a fresh, dedicated browser profile. Generate cases with tools/course_hint_cases.py.
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
+import { recordRequests } from './cdp-requests.mjs'
 const [url, casesPath, output] = process.argv.slice(2)
 if (!output) throw Error('usage: node web/tests/browser-course-hints.mjs BUNDLE_URL CASES.json REPORT.json')
 const cases = JSON.parse(await readFile(casesPath, 'utf8'))
@@ -172,9 +173,11 @@ async function checkLevel(row) {
   await writeFile(output, JSON.stringify(report, null, 2) + '\n')
 }
 
+let workerRequests
 try {
   await call('Inspector.enable')
   await call('Network.enable')
+  workerRequests = await recordRequests(devtools, target, url, requests)
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
   await waitFor(() => evaluate('crossOriginIsolated && document.body?.innerText?.includes(' + JSON.stringify(cases.find(r => r.catalog_title)?.catalog_title ?? 'Game Theory') + ')'), 'catalog')
   assert.ok(cases.length > 1, 'Pass multiple levels to exercise revisits')
@@ -200,6 +203,7 @@ try {
   report.error = String(e)
   throw e
 } finally {
+  workerRequests?.close()
   await writeFile(output, JSON.stringify(report, null, 2) + '\n')
   socket.close()
   for (const p of pending.values()) { clearTimeout(p.timer); p.reject(Error('Test ended')) }

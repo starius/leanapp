@@ -298,6 +298,10 @@ running with `--remote-debugging-port=9222`, run
 proofs through the browser API, or add `--ui-only` to check the catalog and game page alone. `--ui-proof` also
 submits a tactic through the desktop interface and checks saved progress.
 `node web/tests/browser-console.mjs http://localhost:8000/` exercises the real console.
+The smoke, catalog, console and course-hint tests fail on any request to another
+origin, including those of Lean's workers, pthreads and the service worker
+(`web/tests/cdp-requests.mjs`). The browser results recorded above predate this and
+observed the page's own requests only.
 Add `--clipboard --ui-only` to `browser-smoke.mjs` to check native clipboard writes,
 multiline code, goal text, the brief Copied message and its timer, selection/control
 exclusions and the copy-command fallback.

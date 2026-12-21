@@ -1,5 +1,6 @@
 // Launch Chromium with --remote-debugging-port=9222, then pass the static bundle URL.
 import assert from 'node:assert/strict'
+import { recordRequests } from './cdp-requests.mjs'
 const url = process.argv[2] && new URL('console/index.html', process.argv[2]).href
 if (!url) throw new Error('usage: node web/tests/browser-console.mjs http://localhost:8000/')
 const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
@@ -50,9 +51,11 @@ async function run(text) {
   assert.equal(result.error, null, JSON.stringify(result.error))
   return result
 }
+let workerRequests
 try {
   await call('Page.enable')
   await call('Network.enable')
+  workerRequests = await recordRequests(devtools, target, url, requests)
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
   await waitFor('window.LeanBridge && document.getElementById("run").textContent', 'console interface')
   await evaluate(`window.LeanBridge.postMessage(JSON.stringify({type:'console',action:'reset',id:-1}))`)
@@ -90,6 +93,7 @@ try {
   assert.deepEqual(external, [])
   console.log('Real browser console: evaluation, definitions across commands, Undo, Stop, reload and explicit Continue passed.')
 } finally {
+  workerRequests?.close()
   socket.close()
   for (const p of pending.values()) { clearTimeout(p.timer); p.reject(new Error('Test ended')) }
   await fetch(`${devtools}/json/close/${target.id}`)

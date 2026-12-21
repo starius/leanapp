@@ -1,5 +1,6 @@
 // Launch Chromium with --remote-debugging-port=9222, then pass the static bundle URL.
 import assert from 'node:assert/strict'
+import { recordRequests } from './cdp-requests.mjs'
 const url = process.argv[2]
 if (!url) throw new Error('usage: node web/tests/browser-smoke.mjs http://localhost:8000/ [--ui-only] [--clipboard]')
 const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
@@ -31,8 +32,10 @@ async function evaluate(expression) {
   if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails))
   return result.result.value
 }
+let workerRequests
 try {
   await call('Network.enable')
+  workerRequests = await recordRequests(devtools, target, url, requests)
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
   if (process.argv.includes('--startup-draft')) {
     // This option requires the documented dedicated test profile.
@@ -202,6 +205,7 @@ try {
   assert.deepEqual(external, [], 'Application requested an external resource')
   console.log('Desktop catalog, images, subpath links and browser isolation passed.')
 } finally {
+  workerRequests?.close()
   socket.close()
   for (const p of pending.values()) { clearTimeout(p.timer); p.reject(new Error('Test ended')) }
   await fetch(`${devtools}/json/close/${target.id}`)

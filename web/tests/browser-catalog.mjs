@@ -1,6 +1,7 @@
 // Generate cases with catalog-cases.py, then test the complete packaged catalog.
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { recordRequests } from './cdp-requests.mjs'
 const [url, casesPath] = process.argv.slice(2)
 if (!casesPath) throw Error('usage: node web/tests/browser-catalog.mjs BUNDLE_URL CASES.json [--game=OWNER/REPO] [--world-ends]')
 const cases = JSON.parse(await readFile(casesPath, 'utf8'))
@@ -50,9 +51,11 @@ async function evaluate(expression) {
   if (result.exceptionDetails) throw Error(JSON.stringify(result.exceptionDetails))
   return result.result.value
 }
+let workerRequests
 try {
   await call('Inspector.enable')
   await call('Network.enable')
+  workerRequests = await recordRequests(devtools, target, url, requests)
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
   for (let i = 0; i < 120; i++) {
     let ready = false
@@ -131,6 +134,7 @@ try {
   assert.deepEqual(requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin), [])
   console.log(`All ${selected.length} reference cases across ${grouped.size} selected games passed with local files only.`)
 } finally {
+  workerRequests?.close()
   socket.close()
   for (const p of pending.values()) { clearTimeout(p.timer); p.reject(Error('Test ended')) }
   await fetch(`${devtools}/json/close/${target.id}`)
