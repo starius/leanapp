@@ -169,6 +169,22 @@ msgstr ""
             self.assertIn("without translation: 'Two.'", out.getvalue())
             self.assertIn("without translation: 'Three.'", out.getvalue())
 
+    def test_build_is_no_machine_draft(self):
+        # prepare_game_translations.py overwrites only catalogs with its X-Machine-Translation mark:
+        # a catalog built from another catalog's header must not inherit it
+        with tempfile.TemporaryDirectory() as d:
+            tpl, old, tr, out = (Path(d, n) for n in ("Game.pot", "old.po", "tr.json", "Game.po"))
+            tpl.write_text(i18n_po.format_po("X-Game-Revision: 1", [i18n_po.Entry("One.", refs=["G.lean:1"])]))
+            old.write_text(i18n_po.format_po("Language: es\nX-Machine-Translation: model@1\nX-Review-Scope: x", []))
+            tr.write_text('{"0": "Uno."}')
+            args = argparse.Namespace(template=str(tpl), translations=str(tr), out=str(out), lang="es",
+                                      revision="2", header_from=str(old), translator="Claude")
+            with contextlib.redirect_stdout(io.StringIO()):
+                i18n_tool.build(args)
+            fields = i18n_po.header_fields(i18n_po.parse(out.read_text())[0])
+            self.assertNotIn("X-Machine-Translation", fields)
+            self.assertEqual((fields["Last-Translator"], fields["X-Game-Revision"]), ("Claude", "2"))
+
 
 class Finalize(unittest.TestCase):
     REV = "0" * 40

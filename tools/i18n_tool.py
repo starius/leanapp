@@ -114,6 +114,9 @@ def build(a):
     if a.header_from:
         fields.update(i18n_po.header_fields(load(a.header_from)[0]))
     fields.pop("POT-Creation-Date", None)
+    # the mark of prepare_game_translations.py's machine drafts, which that tool may overwrite:
+    # a catalog built here is not one
+    fields.pop("X-Machine-Translation", None)
     fields["Language"] = a.lang
     fields["X-Game-Revision"] = a.revision
     if a.translator:

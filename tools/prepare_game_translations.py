@@ -2,7 +2,7 @@
 """Assemble checked, static game catalogs from local translation drafts.
 
   prepare_game_translations.py --content CONTENT --drafts DRAFTS --game OWNER/REPO ...
-                              [--output content/i18n] [--report REPORT.json]
+                              [--output content/i18n] [--report REPORT.json] [--replace-reviewed]
 
 Requires drafts/sentence caches for the built translation templates. Detected
 corruption falls back to English; reports distinguish translated and fallback entries.
@@ -10,6 +10,11 @@ Applies reviewed titles and terminology, preserves code/math/interpolations,
 and writes a report of missing/invalid texts and nonzero-language checks.
 Language fluency and mathematical meaning still need review; these are machine
 translations with technical checks, not certified native-speaker translations.
+
+A game's nine catalogs and its app overrides are written together or not at all. A catalog
+this tool did not write (no X-Machine-Translation header of its model) is a translation made or
+reviewed otherwise: the game is then left alone, unless --replace-reviewed. The credits in
+games.json are not changed: the review step names who translated and reviewed a translation.
 """
 import argparse
 from collections import Counter
@@ -26,12 +31,6 @@ from i18n_tool import check_entry
 from translate_catalog import IMMUTABLE, RAW_NOTATION, BARE_IDENTIFIERS, parts, protected, restored
 
 LANGUAGES = ['de', 'es', 'fr', 'it', 'ko', 'pt-BR', 'ru', 'uk', 'zh']
-REVIEWERS = dict(zip(LANGUAGES, [
-    'Codex und Astra 6.3 (teilweise technische Prüfung)', 'Codex y Astra 6.3 (revisión técnica parcial)',
-    'Codex et Astra 6.3 (révision technique partielle)', 'Codex e Astra 6.3 (revisione tecnica parziale)',
-    'Codex 및 Astra 6.3 (부분 기술 검토)', 'Codex e Astra 6.3 (revisão técnica parcial)',
-    'Codex и Astra 6.3 (выборочная техническая проверка)', 'Codex і Astra 6.3 (вибіркова технічна перевірка)',
-    'Codex 与 Astra 6.3（部分技术审查）']))
 NONZERO = dict(zip(LANGUAGES, [
     r'nicht.?null|nicht.?nullem|ungleich\s+null|von\s+null\s+verschieden|nicht\w*\s+verschwind',
     r'no\s+nul|distint\w*\s+de\s+cero|diferent\w*\s+de\s+cero',
@@ -43,6 +42,9 @@ NONZERO = dict(zip(LANGUAGES, [
     r'не.?нул|не є нул|відмін\w*\s+від\s+нуля',
     r'非零|不[为為等于於]+[零0]|不[是为為][零0]',
 ]))
+
+MODEL = 'JustFrederik/nllb-200-distilled-600M-ct2-int8'
+
 
 def translation_quality_issues(source, text):
     """Conservative checks for damaged glyphs and bare teaching-code identifiers."""
@@ -259,6 +261,15 @@ WIP = dict(zip(['en'] + LANGUAGES, [
 ]))
 
 
+def machine_draft(path):
+    """whether a catalog is absent or one of this tool's drafts, which it may write again; a
+    translation made or reviewed otherwise (another header) must not be replaced by a draft"""
+    if not path.exists():
+        return True
+    header, _ = i18n_po.parse(path.read_text())
+    return i18n_po.header_fields(header).get('X-Machine-Translation', '').startswith(MODEL + '@')
+
+
 def neutral_progress(template, translations):
     """Keep the upstream catalogs intact; apply shared app/web wording afterward.
 
@@ -297,9 +308,10 @@ def main():
     parser.add_argument('--game', action='append', required=True)
     parser.add_argument('--output', type=Path, default=ROOT / 'content/i18n')
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--replace-reviewed', action='store_true',
+                        help='also overwrite catalogs that this tool did not write')
     args = parser.parse_args()
-    catalog_path = ROOT / 'content/games.json'
-    catalog = json.loads(catalog_path.read_text())
+    catalog = json.loads((ROOT / 'content/games.json').read_text())
     terminology = json.loads((ROOT / 'tools/translation_terms.json').read_text())
     titles = terminology['titles']
     wanted = {g.lower() for g in args.game}
@@ -311,7 +323,15 @@ def main():
         gid = f"{game['owner']}/{game['repo']}"
         pot = args.content / 'templates' / gid.lower() / 'Game.pot'
         _, template = i18n_po.parse(pot.read_text())
-        completed_translations = {}
+        # all of a game's catalogs or none: one reviewed catalog among new drafts would leave the
+        # shared app overrides (from all nine languages) stale for it
+        protected = [lang for lang in LANGUAGES if not machine_draft(
+            args.output / game['owner'] / game['repo'] / lang / 'Game.po')]
+        if protected and not args.replace_reviewed:
+            print(f'{gid}: translations this tool did not write ({", ".join(protected)}); '
+                  'nothing written (--replace-reviewed)', flush=True)
+            continue
+        written = {}  # language: (catalog file, its text), written only when all nine are done
         for lang in LANGUAGES:
             draft_file = args.drafts / f'translations-{lang}.json'
             sentence_file = args.drafts / f'sentences-{lang}.json'
@@ -358,39 +378,40 @@ def main():
                 print(f'{gid} {lang}: {len(failures)} errors; not written', flush=True)
                 continue
             directory = args.output / game['owner'] / game['repo'] / lang
-            directory.mkdir(parents=True, exist_ok=True)
             header = '\n'.join([
                 f'Project-Id-Version: {gid}', f'Language: {lang}',
                 'Content-Type: text/plain; charset=UTF-8', f'X-Game-Revision: {game["commit"]}',
                 'Last-Translator: NLLB-200; selected corrections by Codex and Astra 6.3',
-                'X-Machine-Translation: JustFrederik/nllb-200-distilled-600M-ct2-int8@302d78f00e6fdb50a1064059df7c392b735e9d05',
+                f'X-Machine-Translation: {MODEL}@302d78f00e6fdb50a1064059df7c392b735e9d05',
                 'X-Review-Scope: Partial technical review; English fallback for detected corruption; native-speaker review pending',
             ])
-            (directory / 'Game.po').write_text(i18n_po.format_po(header, entries))
-            completed_translations[lang] = {e.msgid: e.msgstr for e in entries}
-            game['credits']['translations'][lang] = {
-                'app': {'translator': 'NLLB-200', 'reviewer': REVIEWERS[lang]}}
+            written[lang] = (directory / 'Game.po', i18n_po.format_po(header, entries), entries)
             print(f'{directory / "Game.po"}: {row["translated"]}/{len(template)} texts, '
                   f'{len(fallbacks)} English fallbacks, {len(reviews)} meaning checks', flush=True)
-        if len(completed_translations) == len(LANGUAGES):
-            overrides = neutral_progress(template, completed_translations)
-            if overrides:
-                (args.output / game['owner'] / game['repo'] / 'app-overrides.json').write_text(
-                    json.dumps(overrides, ensure_ascii=False, indent=2) + '\n')
+        if len(written) < len(LANGUAGES):
+            print(f'{gid}: {len(LANGUAGES) - len(written)} languages with errors; nothing written',
+                  flush=True)
+            continue
+        try:
+            overrides = neutral_progress(template, {lang: {e.msgid: e.msgstr for e in entries}
+                                                    for lang, (_, _, entries) in written.items()})
+        except ValueError as e:
+            reports.append({'game': gid, 'errors': [{'issue': f'app overrides: {e}'}]})
+            print(f'{gid}: app overrides: {e}; nothing written', flush=True)
+            continue
+        for path, text, _ in written.values():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+        if overrides:
+            (args.output / game['owner'] / game['repo'] / 'app-overrides.json').write_text(
+                json.dumps(overrides, ensure_ascii=False, indent=2) + '\n')
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(reports, ensure_ascii=False, indent=2) + '\n')
     if missing_entries:
         missing = args.report.with_suffix('.missing.pot')
         missing.write_text(i18n_po.format_po('Language: en\n', list(missing_entries.values())))
         print(f'Missing texts saved to {missing.resolve()}')
-    if any(r['errors'] for r in reports):
-        return 1
-    # Previewing into a temporary directory must not make the shared catalog
-    # claim that translations already exist in the source i18n directory.
-    destination = catalog_path if args.output.resolve() == (ROOT / 'content/i18n').resolve() \
-        else args.report.with_suffix('.catalog.json')
-    destination.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + '\n')
-    return 0
+    return 1 if any(r['errors'] for r in reports) else 0
 
 
 if __name__ == '__main__':

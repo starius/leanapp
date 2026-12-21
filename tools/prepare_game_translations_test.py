@@ -1,8 +1,18 @@
 """Shared progress wording must remain true for both native and browser storage."""
 import unittest
 
-from prepare_game_translations import (i18n_po, neutral_progress, polish, reviewed_sentences,
-                                       NONZERO, mathematical_products, translation_quality_issues)
+import contextlib
+import io
+import json
+import sys
+import tempfile
+from pathlib import Path
+from unittest import mock
+
+import prepare_game_translations
+from prepare_game_translations import (i18n_po, machine_draft, neutral_progress, polish,
+                                       reviewed_sentences, LANGUAGES, NONZERO, MODEL, ROOT,
+                                       mathematical_products, translation_quality_issues)
 
 
 class SharedWordingTest(unittest.TestCase):
@@ -63,6 +73,100 @@ class SharedWordingTest(unittest.TestCase):
         self.assertNotRegex('Gewicht null', re.compile(NONZERO['de'], re.I))
         self.assertRegex('с ненулевым весом', re.compile(NONZERO['ru'], re.I))
         self.assertNotRegex('с нулевым весом', re.compile(NONZERO['ru'], re.I))
+
+    def test_only_absent_catalogs_and_own_drafts_may_be_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            po = Path(d, 'Game.po')
+            self.assertTrue(machine_draft(po))
+            po.write_text(i18n_po.format_po(f'Language: de\nX-Machine-Translation: {MODEL}@1', []))
+            self.assertTrue(machine_draft(po))
+            po.write_text(i18n_po.format_po('Language: de\nLast-Translator: Claude', []))
+            self.assertFalse(machine_draft(po))
+            po.write_text(i18n_po.format_po(f'Language: de\nX-Machine-Translation: {MODEL}-other@1', []))
+            self.assertFalse(machine_draft(po))
+
+
+class MixedRunTest(unittest.TestCase):
+    """A game's catalogs and overrides are written all together or not at all, and its credits
+    are never changed"""
+    GAME = 'etjoa002/QIGame'
+
+    INFO = 'Hello.\n\n## Progress saving\n\nIn your browser.\n\n## Credits\n\nUs.'
+
+    def run_tool(self, d, *extra, info=None):
+        content, drafts, out = Path(d, 'content'), Path(d, 'drafts'), Path(d, 'i18n')
+        pot = content / 'templates' / self.GAME.lower() / 'Game.pot'
+        pot.parent.mkdir(parents=True, exist_ok=True)
+        pot.write_text(i18n_po.format_po('Language: en', [i18n_po.Entry(self.INFO, refs=['Game.lean:9'])]))
+        drafts.mkdir(exist_ok=True)
+        for lang in LANGUAGES:
+            # one language without its drafts (uk unless the test wrote it): an error, so nothing
+            # is written; `info` replaces a language's text
+            if lang != 'uk':
+                text = (info or {}).get(lang, self.INFO.replace('Hello', f'Hallo-{lang}'))
+                (drafts / f'translations-{lang}.json').write_text(json.dumps({self.INFO: text}))
+        games = (ROOT / 'content/games.json').read_text()
+        argv = ['prepare', '--content', str(content), '--drafts', str(drafts), '--game', self.GAME,
+                '--output', str(out), '--report', str(Path(d, 'report.json')), *extra]
+        with mock.patch.object(sys, 'argv', argv), contextlib.redirect_stdout(io.StringIO()) as log:
+            rc = prepare_game_translations.main()
+        self.assertEqual((ROOT / 'content/games.json').read_text(), games)
+        return rc, log.getvalue(), out / self.GAME
+
+    def test_a_language_with_errors_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            rc, log, game = self.run_tool(d)
+            self.assertEqual(rc, 1)
+            self.assertIn('nothing written', log)
+            self.assertFalse(game.exists())
+
+    def test_a_reviewed_catalog_protects_the_whole_game(self):
+        with tempfile.TemporaryDirectory() as d:
+            de = Path(d, 'i18n', self.GAME, 'de', 'Game.po')
+            de.parent.mkdir(parents=True)
+            reviewed = i18n_po.format_po('Language: de\nLast-Translator: Claude', [])
+            de.write_text(reviewed)
+            (de.parent.parent / 'app-overrides.json').write_text('{}')
+            Path(d, 'drafts').mkdir()
+            Path(d, 'drafts', 'translations-uk.json').write_text(json.dumps({self.INFO: self.INFO.replace('Hello', 'Привіт')}))
+            rc, log, game = self.run_tool(d)
+            self.assertEqual(rc, 0)
+            self.assertIn('translations this tool did not write (de)', log)
+            self.assertEqual(de.read_text(), reviewed)
+            self.assertEqual(sorted(p.name for p in game.iterdir()), ['app-overrides.json', 'de'])
+            self.assertEqual((game / 'app-overrides.json').read_text(), '{}')
+
+    def test_drafts_of_all_languages_are_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, 'drafts').mkdir()
+            Path(d, 'drafts', 'translations-uk.json').write_text(json.dumps({self.INFO: self.INFO.replace('Hello', 'Привіт')}))
+            rc, _, game = self.run_tool(d)
+            self.assertEqual(rc, 0)
+            for lang in LANGUAGES:
+                po = game / lang / 'Game.po'
+                self.assertTrue(po.exists() and machine_draft(po), lang)
+            overrides = json.loads((game / 'app-overrides.json').read_text())
+            self.assertNotIn('Progress saving', overrides['Game.lean:9']['de'][0][1])
+            # drafts again over drafts: a changed draft is written
+            changed = self.INFO.replace('Hello', 'Guten Tag')
+            rc, _, game = self.run_tool(d, info={'de': changed})
+            self.assertEqual(rc, 0)
+            self.assertEqual(i18n_po.parse((game / 'de' / 'Game.po').read_text())[1][0].msgstr, changed)
+            overrides = json.loads((game / 'app-overrides.json').read_text())
+            self.assertEqual(overrides['Game.lean:9']['de'][0][0], changed)
+
+    def test_overrides_that_fail_write_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, 'drafts').mkdir()
+            Path(d, 'drafts', 'translations-uk.json').write_text(json.dumps({self.INFO: self.INFO.replace('Hello', 'Привіт')}))
+            # the overrides cannot be made (as for a Game Info whose sections do not match)
+            failing = mock.Mock(side_effect=ValueError('de: Game Info sections do not match'))
+            with mock.patch.object(prepare_game_translations, 'neutral_progress', failing):
+                rc, log, game = self.run_tool(d)
+            failing.assert_called_once()
+            self.assertIn('app overrides', log)
+            self.assertEqual(rc, 1)
+            self.assertFalse(game.exists())
 
 
 if __name__ == '__main__':
