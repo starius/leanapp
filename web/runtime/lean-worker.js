@@ -1,8 +1,6 @@
 // Classic worker: Emscripten's generated lean.js is loaded with importScripts.
-// Recent Emscripten versions start pthreads from the outer worker's URL.
-if (self.name.startsWith('em-pthread')) {
-  importScripts(new URL('../engine/lean.js', self.location.href).href)
-} else self.onmessage = async ({ data }) => {
+// Its pthreads start from Module.mainScriptUrlOrBlob, the versioned lean.js itself.
+self.onmessage = async ({ data }) => {
   if (data.type !== 'start') return
   const children = []
   let stopping = false
@@ -30,7 +28,7 @@ if (self.name.startsWith('em-pthread')) {
     event.preventDefault()
   })
   try {
-    const { base, game, uri, packs, libraryIndex, enginePath = 'engine/' } = data
+    const { base, game, uri, packs, libraryIndex, enginePath } = data
     self.Module = {
       noInitialRun: true,
       thisProgram: '/content/bin/lean',
@@ -63,30 +61,8 @@ if (self.name.startsWith('em-pthread')) {
     function fail(error) { if (!stopping) self.postMessage({ type: 'error', error: String(error?.stack || error) }) }
     async function install() {
       const FS = Module.FS
-      if (libraryIndex) {
-        importScripts(new URL('runtime/library-fs.js', base).href)
-        await leanInstallLibraries(FS, base, packs, libraryIndex, childWorker)
-      }
-      const decoder = new TextDecoder()
-      let count = 0
-      for (const pack of libraryIndex ? [] : packs) {
-        const response = await fetch(new URL(pack, base))
-        if (!response.ok) throw new Error(`Missing library pack: ${pack}`)
-        const buffer = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-        const view = new DataView(buffer)
-        let offset = 0
-        while (offset < buffer.byteLength) {
-          const pathSize = view.getUint32(offset, true)
-          const size = view.getUint32(offset + 4, true)
-          offset += 8
-          const path = '/content/' + decoder.decode(new Uint8Array(buffer, offset, pathSize))
-          offset += pathSize
-          FS.mkdirTree(path.slice(0, path.lastIndexOf('/')))
-          FS.writeFile(path, new Uint8Array(buffer, offset, size))
-          offset += size
-        }
-        self.postMessage({ type: 'progress', done: ++count, total: packs.length })
-      }
+      importScripts(new URL('runtime/library-fs.js', base).href)
+      await leanInstallLibraries(FS, base, packs, libraryIndex, childWorker)
       const core = game.leanPath.find(path => path.includes('/core@'))
       if (core) {
         FS.mkdirTree('/content/lib')

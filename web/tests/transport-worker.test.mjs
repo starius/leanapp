@@ -110,7 +110,7 @@ async function startOwner(fetchIndex) {
   context.self = context
   vm.runInContext(owner, context)
   await context.onmessage({ data: { type: 'start', base: 'http://localhost/',
-    game: { dir: 'test', leanPath: [] }, packs: [], libraryIndex: 'index.json' } })
+    game: { dir: 'test', leanPath: [] }, packs: [], libraryIndex: 'index.json', enginePath: 'engine/0123/' } })
   await new Promise(resolve => setImmediate(resolve))
   return { context, events, children, stop: () => context.onmessage({ data: { type: 'stop' } }) }
 }
