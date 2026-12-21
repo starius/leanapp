@@ -42,6 +42,19 @@ class ProtectedTextTest(unittest.TestCase):
         self.assertIn('Another sentence.', translatable)
         self.assertNotIn('* First item', translatable)
 
+    def test_table_structure_is_preserved(self):
+        text = 'Weights:\n\n| Sent | Weight |\n|---|:---:|\n| First output | 1 |\n| `a \\| b` | 2.5 |\n\nAfter.'
+        chunks = parts(text)
+        self.assertEqual(''.join(s for _, s in chunks), text)
+        translatable = [s for yes, s in chunks if yes]
+        self.assertEqual(translatable, ['Weights:', 'Sent', 'Weight', 'First output', '`a \\| b`', 'After.'])
+        fixed = ''.join(s for yes, s in chunks if not yes)
+        self.assertIn('|---|:---:|', fixed)
+        # each row stays on its own line, with all its pipes
+        drafted = ''.join(s.upper() if yes else s for yes, s in chunks)
+        self.assertEqual(drafted.splitlines()[2:6],
+                         ['| SENT | WEIGHT |', '|---|:---:|', '| FIRST OUTPUT | 1 |', '| `A \\| B` | 2.5 |'])
+
 
 if __name__ == '__main__':
     unittest.main()

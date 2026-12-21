@@ -11,8 +11,8 @@ content/i18n/README.md. No network calls are made by this script.
                       [--languages de es fr it ko pt-BR ru uk zh] [--threads 4]
 
 Writes translations-LANG.json (msgid -> translation), resuming completed texts.
-Code/math placeholders, interpolations, links, tags and Markdown structure are
-preserved. Existing app translations are reused on exact msgid matches.
+Code/math placeholders, interpolations, links, tags and Markdown structure
+(including table pipes, separator rows and numeric cells) are preserved. Existing app translations are reused on exact msgid matches.
 """
 import argparse
 from collections import Counter
@@ -35,6 +35,9 @@ IMMUTABLE = re.compile(
     + '|' + BARE_IDENTIFIERS.pattern)
 SENTENCE = re.compile(r'(?<=[.!?])\s+(?=[A-Z«§])')
 PREFIX = re.compile(r'^(\s*(?:#{1,6}\s+|(?:[*+-]|\d+\.)\s+|>\s+))')
+TABLE_ROW = re.compile(r'^\s*\|')
+TABLE_SEPARATOR = re.compile(r'^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$')
+UNTRANSLATED_CELL = re.compile(r'[\s\d.,:;+\-−×·/%=<>≤≥()\[\]]*')
 
 
 def protected(text):
@@ -55,15 +58,33 @@ def restored(text, values):
     return re.sub(r'§(\d+)', lambda m: values[int(m[1])], text)
 
 
+def table_row(line):
+    """A Markdown table row: its pipes, separator rows and numeric cells fixed, the text of
+    the other cells to translate."""
+    if TABLE_SEPARATOR.match(line):
+        return [(False, line)]
+    out = []
+    for i, cell in enumerate(re.split(r'(?<!\\)(\|)', line)):
+        if i % 2 or UNTRANSLATED_CELL.fullmatch(cell):
+            out.append((False, cell))
+            continue
+        text = cell.strip()
+        left = cell[:len(cell) - len(cell.lstrip())]
+        right = cell[len(cell.rstrip()):]
+        out.extend([(False, left), (True, text), (False, right)])
+    return out
+
+
 def parts(text):
-    """Paragraphs/sentences and fixed whitespace/Markdown prefixes, in order."""
+    """Paragraphs/sentences and fixed whitespace/Markdown prefixes, in order; a table's
+    structure is fixed and only its cells' text is translated."""
     out = []
     for paragraph in re.split(r'(\n[ \t]*\n)', text.replace('\\\\', '\\')):
         if not paragraph.strip():
             out.append((False, paragraph))
             continue
         lines = paragraph.strip().splitlines()
-        markdown = any(PREFIX.match(line) for line in lines)
+        markdown = any(PREFIX.match(line) or TABLE_ROW.match(line) for line in lines)
         blocks = lines if markdown else [' '.join(line.strip() for line in lines)]
         leading = re.match(r'^\s*', paragraph)[0]
         trailing = re.search(r'\s*$', paragraph)[0]
@@ -72,6 +93,9 @@ def parts(text):
             if i:
                 out.append((False, '\n'))
             block = block.strip()
+            if TABLE_ROW.match(block):
+                out.extend(table_row(block))
+                continue
             prefix = PREFIX.match(block)
             if prefix:
                 out.append((False, prefix[0]))
