@@ -15,6 +15,17 @@ export function bundleUrl(manifest, base, path) {
   if (manifest.contentVersion) url.searchParams.set('v', manifest.contentVersion)
   return url
 }
+/**
+ * The bundle URL of a static API route (a game's image), versioned from `manifest`, the page's
+ * own; null for other routes. The page builds image URLs with it, so that they keep its release
+ * even when the service worker restarts with a newer manifest.
+ */
+export function staticUrl(manifest, base, url) {
+  try {
+    const path = staticPath(manifest, new URL(url, base).pathname)
+    return path && bundleUrl(manifest, base, path).href
+  } catch { return null }
+}
 /** Maps static lean4game API routes to files in the packaged content tree. */
 export function staticPath(manifest, pathname) {
   const p = pathname.split('/').filter(Boolean).map(decodeURIComponent)

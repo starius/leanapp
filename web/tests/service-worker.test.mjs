@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { staticUrl } from '../runtime/paths.mjs'
 
 // The worker's base is this file's directory: requests are file: URLs of the same (null) origin.
 const handlers = {}
@@ -101,4 +102,19 @@ test('each page keeps requesting files of the release it loaded, whatever other 
   await (await respond(runtime, undefined, 'B')).json()
   await new Promise(resolve => setImmediate(resolve))
   assert.equal(await image('A'), 'v2')
+})
+
+test('an old page keeps its images after the worker restarts with a newer manifest without its game', async () => {
+  const old = { games: [{ owner: 'alice', repo: 'test', dir: 'games/alice/test' }], contentVersion: 'v1' }
+  const image = staticUrl(old, base, '/api/data/alice/test/images/cover.png')
+  // a fresh worker (a new module instance) whose manifest no longer lists the game
+  manifest = { games: [], contentVersion: 'v2' }
+  await import('../service-worker.mjs?restarted')
+  fetched.length = 0
+  let answer
+  handlers.fetch({ request: new Request(image), clientId: 'old-page', respondWith: p => { answer = p } })
+  assert.equal((await answer).status, 200)
+  assert.deepEqual(fetched.filter(url => !url.endsWith('/runtime.json')), [new URL('content/games/alice/test/.lake/gamedata/images/cover.png?v=v1', base).href])
+  // the same image by its API route would now be unknown
+  assert.equal((await respond('/api/data/alice/test/images/cover.png', undefined, 'old-page')).status, 404)
 })

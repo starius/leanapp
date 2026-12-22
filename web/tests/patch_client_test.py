@@ -36,6 +36,10 @@ FIXTURE = {
     'i18n.ts': 'export default i18n\n',
     'state/proof-atoms.ts': "window.addEventListener('pagehide', () => {\n  for (const id of startedInstances) {\n    navigator.sendBeacon(`/api/lean/instances/${id}/stop`)\n  }\n  startedInstances.clear()\n})\n",
     'pages/AboutPage.tsx': '<a href="/api/notices" />\n',
+    'utils/fetch.ts': '/** The URL of the game data `path` of the game `gameId`, which is `g/owner/repo` */\nexport function gameDataUrl() {}\n',
+    'components/WorldImage.tsx': "import { gameDataUrl } from '../utils/fetch'\n      src={gameDataUrl(gameId, image)}\n",
+    'LandingPage/GameTile.tsx': "import { gamePath } from '../state/location-atoms'\n            src={`/api/data/${game}/${tile.image}`}\n",
+    'components/Markdown.tsx': "import { closeFences } from '../utils/close-fences'\n            ? `/api/data/${game}/${url}`\n",
     **{f'translations/{language}.ts': 'export default {\n' + '\n'.join(lines) + '\n}\n'
        for language, lines in translation_blocks().items()},
 }
@@ -63,6 +67,13 @@ class PatchClientTest(unittest.TestCase):
         self.assertIn('disabled={inputDisabled}\n        disabled={disabled}', patched['Masks/Typewriter/CommandInput.tsx'])
         self.assertNotIn('sendBeacon', patched['state/proof-atoms.ts'])
         self.assertIn('in your browser', patched['translations/en.ts'])
+        # images from the page's own manifest
+        self.assertIn('export function staticUrl(url: string)', patched['utils/fetch.ts'])
+        self.assertIn('src={staticUrl(gameDataUrl(gameId, image))}', patched['components/WorldImage.tsx'])
+        self.assertIn('src={staticUrl(`/api/data/${game}/${tile.image}`)}', patched['LandingPage/GameTile.tsx'])
+        self.assertIn('? staticUrl(`/api/data/${game}/${url}`)', patched['components/Markdown.tsx'])
+        for name in ('LandingPage/GameTile.tsx', 'components/Markdown.tsx'):
+            self.assertIn("import { staticUrl } from '../utils/fetch'\n", patched[name])
         self.assertIn('"notices.txt?v=" + (document.documentElement.dataset.contentVersion', patched['pages/AboutPage.tsx'])
 
     def test_engine_group_is_the_webassembly_runtime_in_every_language(self):

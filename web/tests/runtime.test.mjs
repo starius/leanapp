@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { frame, Parser, Lsp } from '../runtime/lsp.mjs'
 import { CAPACITY, Ring } from '../runtime/ring.mjs'
-import { bundleUrl, staticPath, safePath } from '../runtime/paths.mjs'
+import { bundleUrl, staticPath, staticUrl, safePath } from '../runtime/paths.mjs'
 import { BROWSER_ADVICE } from '../runtime/browser-support.mjs'
 import { readFile } from 'node:fs/promises'
 
@@ -47,6 +47,13 @@ test('static routes preserve case-sensitive world IDs and work independently of 
   assert.equal(staticPath(manifest, '/api/i18n/alice/game/pt-BR'), 'content/games/alice/game/.i18n/pt-BR/Game.json')
   assert.equal(staticPath(manifest, '/api/data/alice/game/images/test.svg'), 'content/games/alice/game/.lake/gamedata/images/test.svg')
   for (const path of ['../secret', 'a/../../secret', 'a\\secret', 'a/./b']) assert.throws(() => safePath(path))
+})
+test('the page builds image URLs from its own manifest', () => {
+  const base = new URL('http://localhost/nested/')
+  const manifest = { games: [{ owner: 'alice', repo: 'game', dir: 'games/alice/game' }], contentVersion: 'v1' }
+  assert.equal(staticUrl(manifest, base, '/api/data/alice/game/images/world%201.png'), 'http://localhost/nested/content/games/alice/game/.lake/gamedata/images/world%201.png?v=v1')
+  assert.equal(staticUrl(manifest, base, '/api/data/bob/other/images/x.png'), null)
+  assert.equal(staticUrl(manifest, base, '/api/data/alice/game/images/a%5Cb'), null)
 })
 test('mutable bundle files carry the content version, so that an HTTP cache cannot mix releases', () => {
   const base = new URL('http://localhost/nested/')

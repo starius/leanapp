@@ -1,7 +1,7 @@
 import { isolate } from './runtime/isolation.mjs'
 import { installApi } from './runtime/api.mjs'
 import { installTapToCopy } from './runtime/clipboard.mjs'
-import { bundleUrl } from './runtime/paths.mjs'
+import { bundleUrl, staticUrl } from './runtime/paths.mjs'
 const base = new URL('./', import.meta.url)
 const status = document.getElementById('boot-status')
 try {
@@ -12,6 +12,8 @@ try {
     const manifest = await response.json()
     // for links that the interface builds to bundle files (the About page's notices)
     document.documentElement.dataset.contentVersion = manifest.contentVersion ?? ''
+    // for the interface's image URLs (patch-client.py's staticUrl)
+    globalThis.leanOfflineStaticUrl = url => staticUrl(manifest, base, url) ?? url
     installApi(base, manifest)
     installTapToCopy()
     if (manifest.hasDocs) {

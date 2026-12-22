@@ -115,5 +115,21 @@ patch('state/proof-atoms.ts', '''  for (const id of startedInstances) {
   }
 ''', '  // the web runtime stops Lean itself (web/runtime/api.mjs)\n')
 
+# Images are files of this page's release: their URLs come from the page's own manifest (boot.mjs),
+# not from the service worker, which may restart with a newer one.
+patch('utils/fetch.ts', """/** The URL of the game data `path` of the game `gameId`, which is `g/owner/repo` */""", """/** A bundled image's URL from the page's own manifest (the web edition's boot.mjs) */
+export function staticUrl(url: string): string {
+  const resolve = (globalThis as unknown as { leanOfflineStaticUrl?: (url: string) => string }).leanOfflineStaticUrl
+  return resolve ? resolve(url) : url
+}
+
+/** The URL of the game data `path` of the game `gameId`, which is `g/owner/repo` */""")
+patch('components/WorldImage.tsx', "import { gameDataUrl } from '../utils/fetch'", "import { gameDataUrl, staticUrl } from '../utils/fetch'")
+patch('components/WorldImage.tsx', 'src={gameDataUrl(gameId, image)}', 'src={staticUrl(gameDataUrl(gameId, image))}')
+patch('LandingPage/GameTile.tsx', "import { gamePath } from '../state/location-atoms'\n", "import { gamePath } from '../state/location-atoms'\nimport { staticUrl } from '../utils/fetch'\n")
+patch('LandingPage/GameTile.tsx', 'src={`/api/data/${game}/${tile.image}`}', 'src={staticUrl(`/api/data/${game}/${tile.image}`)}')
+patch('components/Markdown.tsx', "import { closeFences } from '../utils/close-fences'\n", "import { closeFences } from '../utils/close-fences'\nimport { staticUrl } from '../utils/fetch'\n")
+patch('components/Markdown.tsx', '? `/api/data/${game}/${url}`', '? staticUrl(`/api/data/${game}/${url}`)')
+
 # with the bundle's content version (boot.mjs), as the runtime's own requests
 patch('pages/AboutPage.tsx', 'href="/api/notices"', 'href={new URL("notices.txt?v=" + (document.documentElement.dataset.contentVersion ?? ""), document.baseURI).href}')
