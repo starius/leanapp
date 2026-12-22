@@ -820,7 +820,7 @@ msgstr "在第 5 关中，我们证明了对一个给定的 §0，有 §1。在�
 #. §4: `a = 0`
 #. §5: `specialize h 0`
 #: Game/Levels/TutorialWorld/L09_specialize.lean:8
-msgid "In level 7 we learned how to prove a for all statement using the §0 tactic (checkout the **Tactics** tab for a reminder).\n"
+msgid "In level 7 we learned how to prove a for all statement using the §0 tactic (check out the **Tactics** tab for a reminder).\n"
 "\n"
 "In this level we will learn how to *use* a for all statement.\n"
 "\n"
@@ -906,7 +906,7 @@ msgstr "在这一关中，你将证明：两个群元素乘积的逆元，等于
 "前面几关证明过的一些定理会帮助你解决目标。"
 
 #: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:9
-msgid "In this level you will show that commutativity follows from an associativity like property."
+msgid "In this level you will show that commutativity follows from an associativity-like property."
 msgstr "在这一关中，你将证明交换律可以由一个类似结合律的性质推出。"
 
 #. §0: $a * b = a * c$
@@ -1532,17 +1532,17 @@ msgstr "这一关的目标是证明：对群 §1 中的所有 §0，有 §2。\n
 "\n"
 "上一关介绍的技巧会有帮助！"
 
-#. §0: `a * b`
-#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:39
-msgid "The goal says that §0 is an idempotent, up to brackets. Level 7 helps."
-msgstr "不考虑括号的话，这个目标说的是 §0 是一个幂等元。第 7 关会有帮助。"
+#. §0: `rewrite [Idempotent] at «{ha}» «{hb}»`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:32
+msgid "Start with §0."
+msgstr "先用 §0。"
 
 #: Game/Doc/Theorems.lean:110
 msgid "The identity element of a monoid is unique."
 msgstr "幺半群的单位元是唯一的。"
 
 #: Game/Levels/TutorialWorld.lean:17
-msgid "The individual syntax that we're going to learn in this tutorial are all examples of what are called **tactics** in Lean.\n"
+msgid "The individual pieces of syntax that we're going to learn in this tutorial are all examples of what are called **tactics** in Lean.\n"
 "\n"
 "Tactics are used to write proofs of theorems. You can think of the finished proof as a programme. If Lean accepts the programme without any errors, then we can be very sure that our proof of the theorem is correct. This, in short, is what formalising mathematics is all about.\n"
 "\n"
@@ -1815,9 +1815,10 @@ msgstr "为了帮助我们证明定理，可以使用已经证明过的定理。
 "\n"
 "这可以通过 §4 来完成。试一试吧。"
 
+#. §0: `rewrite [Idempotent]`
 #: Game/Levels/SemigroupWorld/L04_prod_idempotent.lean:20
-msgid "Try 'rewrite [Idempotent]' to use the definition of an element being an idempotent."
-msgstr "试试 'rewrite [Idempotent]'，来使用“一个元素是幂等元”的定义。"
+msgid "Try §0 to use the definition of an element being an idempotent."
+msgstr "试试 §0，来使用“一个元素是幂等元”的定义。"
 
 #. §0: `rewrite [add_succ]`
 #: Game/Levels/TutorialWorld/L12_induction.lean:26
@@ -2017,26 +2018,11 @@ msgstr "干得好！\n"
 "\n"
 "你可能已经猜到了，我们可以在 §1 中使用 §0 记号。例如：§2。"
 
-#. §0: `x : ℕ`
-#. §1: `x`
-#. §2: `:`
-#. §3: `∈`
-#. §4: `rfl`
-#: Game/Levels/TutorialWorld/L01_reflexive.lean:28
-msgid "Well done!\n"
-"\n"
-"Before we move on to the next level, let's take a moment to understand what we've just done, as all future levels will look similar to this one.\n"
-"\n"
-"Under **Objects**, we see §0. This means that §1 is a natural number. The fact that §2 is used instead of the set membership relation §3 hints that the mathematical foundations upon which Lean is built is not axiomatic set theory, but this isn't something that you need to worry about for now.\n"
-"\n"
-"The **Goal** is the current state of our proof. In this case, we immediately *closed the goal* by using the §4 tactic, but in general we will update the goal using local assumptions or known theorems before closing it and thus completing the proof."
-msgstr "干得好！\n"
-"\n"
-"在进入下一关之前，我们花点时间理解一下刚才做了什么，因为以后的所有关卡看起来都和这一关类似。\n"
-"\n"
-"在**对象**下，我们看到 §0。这表示 §1 是一个自然数。这里用的是 §2 而不是集合的属于关系 §3，这暗示 Lean 所依据的数学基础并不是公理化集合论，不过现在你还不必为此操心。\n"
-"\n"
-"**目标**是我们证明的当前状态。在这个例子中，我们使用 §4 策略直接*解决了目标*，但一般来说，我们会先利用局部假设或已知定理更新目标，然后再解决它，从而完成证明。"
+#. §0: `x = x`
+#. §1: `rfl`
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:26
+msgid "Both sides of the goal §0 are exactly the same, and this is precisely the kind of statement that §1 proves."
+msgstr "目标 §0 的两边完全相同，而这正是 §1 能证明的那类命题。"
 
 #. §0: `at`
 #. §1: `rewrite`
@@ -2103,10 +2089,12 @@ msgstr "现在你可以用 §0 规则来重写交换半群中的表达式了。"
 msgid "You can now use §0 to transform §1 to §2 whenever you see it in a goal."
 msgstr "现在，只要在目标中看到 §1，你就可以用 §0 把它变为 §2。"
 
-#. §0: `a * a⁻¹`
-#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:43
-msgid "You proved that §0 is an idempotent in Level 3: repeat that proof."
-msgstr "你在第 3 关中证明过 §0 是幂等元：把那个证明重复一遍。"
+#. §0: `rewrite [← mul_assoc (a * b) b⁻¹ a⁻¹]`
+#. §1: `rewrite [← mul_assoc (a * b * b⁻¹ * a⁻¹) a b]`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:33
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:63
+msgid "First remove the brackets: §0, then §1."
+msgstr "先去掉括号：§0，然后 §1。"
 
 #. §0: `mul_assoc`
 #: Game/Levels/MonoidWorld/L04_partial_inv.lean:9
@@ -2121,15 +2109,17 @@ msgstr "在你的证明中，至少需要使用一次 §0。"
 msgid "§0 acts as a left identity on §1, by §2. Level 4 says what that means: §3."
 msgstr "由 §2 可知，§0 在 §1 上起到左单位元的作用。第 4 关说明了这意味着什么：§3。"
 
-#. §0: `rewrite [Idempotent] at ha hb`
-#. §1: `ha`
-#. §2: `hb`
-#. §3: `a * a`
-#. §4: `b * b`
-#. §5: `mul_assoc`
+#. §0: `Idempotent`
+#. §1: `«{ha}»`
+#. §2: `«{hb}»`
+#. §3: `«{a}» * «{a}»`
+#. §4: `«{a}»`
+#. §5: `«{b}» * «{b}»`
+#. §6: `«{b}»`
+#. §7: `mul_assoc`
 #: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:31
-msgid "§0 lets you use §1 and §2 to remove §3 and §4. Rearrange the brackets with §5 until they appear."
-msgstr "§0 让你可以用 §1 和 §2 去掉 §3 和 §4。用 §5 调整括号，直到它们出现。"
+msgid "Unfold §0 in §1 and §2, so that they replace §3 by §4 and §5 by §6. Rearrange the brackets with §7 until these products appear, and finish with Level 7."
+msgstr "在 §1 和 §2 中展开 §0，这样它们就把 §3 换成 §4，把 §5 换成 §6。用 §7 调整括号，直到这些乘积出现，最后用第 7 关的结论完成证明。"
 
 #. §0: `nth_rewrite n [h]`
 #. §1: `n`
@@ -2192,3 +2182,1057 @@ msgstr "§0 会让证明取得进展。"
 #: Game/Levels/TutorialWorld/L02_rewrite.lean:32
 msgid "§0 will now close the goal."
 msgstr "现在 §0 可以解决目标。"
+
+#. §0: `a`
+#. §1: `a * (a * a⁻¹)`
+#. §2: `mul_inv`
+#. §3: `a * a⁻¹`
+#. §4: `e`
+#. §5: `a⁻¹ * a`
+#. §6: `inv_mul`
+#: Game/Levels/GroupWorld/L01_inverses.lean:37
+msgid "Both sides are equal to §0. On the left, regroup as §1, so that §2 turns §3 into §4. On the right, §5 already appears, so §6 applies."
+msgstr "两边都等于 §0。在左边，重新组合成 §1，这样 §2 就把 §3 变成 §4。在右边，§5 已经出现，所以可以用 §6。"
+
+#. §0: `rewrite [mul_assoc]`
+#: Game/Levels/GroupWorld/L01_inverses.lean:38
+#: Game/Levels/GroupWorld/L02_trick.lean:30
+#: Game/Levels/GroupWorld/L02_trick.lean:33
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:32
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:35
+#: Game/Levels/GroupWorld/L04_left_identity.lean:30
+#: Game/Levels/GroupWorld/L04_left_identity.lean:33
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:28
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:30
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:33
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:27
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:30
+#: Game/Levels/GroupWorld/L08_product_inv.lean:30
+#: Game/Levels/GroupWorld/L08_product_inv.lean:33
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:28
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:31
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:33
+#: Game/Levels/GroupWorld/L11_comm.lean:32
+#: Game/Levels/GroupWorld/L11_comm.lean:35
+#: Game/Levels/GroupWorld/L11_comm.lean:49
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:37
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:26
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:29
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:30
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:33
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:30
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:71
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:42
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:70
+#: Game/Levels/MonoidWorld/L01_identities.lean:33
+#: Game/Levels/MonoidWorld/L02_id_id.lean:21
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:24
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:27
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:30
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:28
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:30
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:22
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:29
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:36
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:29
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:24
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:23
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:30
+#: Game/Levels/TutorialWorld/L04_exact.lean:21
+#: Game/Levels/TutorialWorld/L04_exact.lean:24
+#: Game/Levels/TutorialWorld/L05_theorems.lean:27
+#: Game/Levels/TutorialWorld/L11_rcases.lean:21
+#: Game/Levels/TutorialWorld/L11_rcases.lean:24
+#: Game/Levels/TutorialWorld/L11_rcases.lean:27
+msgid "Type §0."
+msgstr "输入 §0。"
+
+#. §0: `a * a⁻¹`
+#. §1: `e`
+#. §2: `e`
+#: Game/Levels/GroupWorld/L01_inverses.lean:40
+msgid "Now replace §0 by §1 and remove the §2."
+msgstr "现在把 §0 替换为 §1，再去掉 §2。"
+
+#. §0: `rewrite [mul_inv]`
+#. §1: `rewrite [mul_id]`
+#: Game/Levels/GroupWorld/L01_inverses.lean:41
+#: Game/Levels/GroupWorld/L02_trick.lean:36
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:36
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:39
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:33
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:36
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:34
+#: Game/Levels/GroupWorld/L11_comm.lean:41
+#: Game/Levels/GroupWorld/L11_comm.lean:52
+#: Game/Levels/GroupWorld/L11_comm.lean:56
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:40
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:44
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:33
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:37
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:40
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:36
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:40
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:29
+#: Game/Levels/MonoidWorld/L01_identities.lean:36
+#: Game/Levels/MonoidWorld/L02_id_id.lean:23
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:31
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:35
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:27
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:26
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:33
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:37
+msgid "Type §0, then §1."
+msgstr "输入 §0，然后输入 §1。"
+
+#: Game/Levels/GroupWorld/L01_inverses.lean:44
+msgid "Now simplify the right-hand side in the same way."
+msgstr "现在用同样的方法化简右边。"
+
+#. §0: `rewrite [inv_mul]`
+#. §1: `rewrite [id_mul]`
+#. §2: `rfl`
+#: Game/Levels/GroupWorld/L01_inverses.lean:45
+#: Game/Levels/GroupWorld/L08_product_inv.lean:36
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:46
+msgid "Type §0, then §1 and §2."
+msgstr "输入 §0，然后输入 §1 和 §2。"
+
+#. §0: `b * b⁻¹`
+#. §1: `e`
+#. §2: `a`
+#. §3: `a * a = (a * e) * a = (a * (b * b⁻¹)) * a`
+#. §4: `a`
+#. §5: `a * e`
+#. §6: `rewrite [← mul_id a]`
+#. §7: `a`
+#. §8: `nth_rewrite`
+#: Game/Levels/GroupWorld/L02_trick.lean:27
+msgid "The right-hand side is the left-hand side with §0, which equals §1, inserted between the two §2s. So insert it on the left: §3.\n"
+"\n"
+"First, turn the first §4 into §5. A plain §6 would change every §7 in the goal, so use §8."
+msgstr "右边就是在左边的两个 §2 之间插入了等于 §1 的 §0。所以在左边插入它：§3。\n"
+"\n"
+"首先，把第一个 §4 变成 §5。直接用 §6 会改变目标中的每个 §7，所以要用 §8。"
+
+#. §0: `e`
+#. §1: `b * b⁻¹`
+#. §2: `mul_inv b`
+#. §3: `b * b⁻¹ = e`
+#: Game/Levels/GroupWorld/L02_trick.lean:32
+msgid "Now replace §0 by §1. The axiom §2 says §3, so rewrite with it from right to left."
+msgstr "现在把 §0 替换为 §1。公理 §2 说的是 §3，所以用它从右到左重写。"
+
+#: Game/Levels/GroupWorld/L02_trick.lean:35
+msgid "Only the brackets differ now."
+msgstr "现在只有括号不同了。"
+
+#. §0: `a⁻¹⁻¹ = e * a⁻¹⁻¹ = (a * a⁻¹) * a⁻¹⁻¹ = a * (a⁻¹ * a⁻¹⁻¹)`
+#. §1: `a⁻¹`
+#. §2: `e`
+#. §3: `a⁻¹⁻¹`
+#. §4: `e * a⁻¹⁻¹`
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:29
+msgid "Use the trick from the previous level: §0. The last bracket is an element times its inverse (the element is §1), so it equals §2.\n"
+"\n"
+"Start by writing §3 as §4."
+msgstr "使用上一关的技巧：§0。最后一个括号是一个元素乘以它的逆元（这个元素是 §1），所以它等于 §2。\n"
+"\n"
+"先把 §3 写成 §4。"
+
+#. §0: `e`
+#. §1: `a * a⁻¹`
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:34
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:32
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:29
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:30
+msgid "Now replace §0 by §1."
+msgstr "现在把 §0 替换为 §1。"
+
+#. §0: `a⁻¹ * a⁻¹⁻¹`
+#. §1: `mul_inv`
+#. §2: `e`
+#. §3: `x * x⁻¹`
+#. §4: `x = a⁻¹`
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:37
+msgid "Regroup, so that §0 appears. §1 turns it into §2, because it has the form §3 with §4."
+msgstr "调整括号，使 §0 出现。§1 把它变成 §2，因为它具有 §3 的形式，其中 §4。"
+
+#. §0: `rewrite [mul_assoc]`
+#. §1: `rewrite [mul_inv]`
+#. §2: `rewrite [mul_id]`
+#. §3: `rfl`
+#: Game/Levels/GroupWorld/L03_inv_inv.lean:38
+#: Game/Levels/GroupWorld/L04_left_identity.lean:36
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:31
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:38
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:36
+#: Game/Levels/GroupWorld/L11_comm.lean:44
+msgid "Type §0, then §1, §2 and §3."
+msgstr "输入 §0，然后输入 §1、§2 和 §3。"
+
+#. §0: `e = b * b⁻¹ = (a * b) * b⁻¹ = a * (b * b⁻¹) = a * e = a`
+#. §1: `h`
+#. §2: `e`
+#. §3: `b * b⁻¹`
+#: Game/Levels/GroupWorld/L04_left_identity.lean:27
+msgid "Here is the idea: §0, where the second step uses §1.\n"
+"\n"
+"Start by replacing §2 in the goal by §3."
+msgstr "思路是这样的：§0，其中第二步用到 §1。\n"
+"\n"
+"先把目标中的 §2 替换为 §3。"
+
+#. §0: `h`
+#. §1: `b`
+#. §2: `a * b`
+#: Game/Levels/GroupWorld/L04_left_identity.lean:32
+msgid "Now use §0 from right to left to replace the first §1 (and only that one) by §2."
+msgstr "现在从右到左使用 §0，把第一个 §1（只替换这一个）替换为 §2。"
+
+#. §0: `b * b⁻¹`
+#. §1: `e`
+#: Game/Levels/GroupWorld/L04_left_identity.lean:35
+msgid "Regroup, then simplify §0 and the resulting §1."
+msgstr "调整括号，然后化简 §0 以及由此得到的 §1。"
+
+#. §0: `h`
+#. §1: `b`
+#. §2: `x * a`
+#. §3: `x * a * a⁻¹`
+#. §4: `x`
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:27
+msgid "By §0, the §1 on the right-hand side is §2. Replace it, and the right-hand side becomes §3, which simplifies to §4."
+msgstr "由 §0 可知，右边的 §1 就是 §2。替换它，右边就变成 §3，它可以化简为 §4。"
+
+#. §0: `a * a⁻¹`
+#: Game/Levels/GroupWorld/L05_solving_equations_one.lean:30
+msgid "Regroup so that §0 appears, then simplify."
+msgstr "调整括号使 §0 出现，然后化简。"
+
+#. §0: `a = a * e = a * (b * b⁻¹) = (a * b) * b⁻¹ = e * b⁻¹ = b⁻¹`
+#. §1: `h`
+#. §2: `a`
+#. §3: `a * e`
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:27
+msgid "Here is the idea: §0, where the fourth step uses §1.\n"
+"\n"
+"Start by writing §2 as §3."
+msgstr "思路是这样的：§0，其中第四步用到 §1。\n"
+"\n"
+"先把 §2 写成 §3。"
+
+#. §0: `a * b`
+#. §1: `h`
+#: Game/Levels/GroupWorld/L06_left_inverse.lean:35
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:32
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:33
+msgid "Regroup so that §0 appears, then use §1."
+msgstr "调整括号使 §0 出现，然后使用 §1。"
+
+#. §0: `a⁻¹`
+#. §1: `b = e * b = (a⁻¹ * a) * b = a⁻¹ * (a * b) = a⁻¹ * e = a⁻¹`
+#. §2: `h`
+#. §3: `b`
+#. §4: `e * b`
+#: Game/Levels/GroupWorld/L07_right_inverse.lean:24
+msgid "This time, multiply by §0 on the left: §1, where the fourth step uses §2.\n"
+"\n"
+"Start by writing §3 as §4."
+msgstr "这一次，在左边乘以 §0：§1，其中第四步用到 §2。\n"
+"\n"
+"先把 §3 写成 §4。"
+
+#. §0: `b⁻¹ * a⁻¹`
+#. §1: `a * b`
+#. §2: `y * a⁻¹`
+#. §3: `eq_mul_inv_of_mul_eq`
+#. §4: `x = y * a⁻¹`
+#. §5: `x * a = y`
+#: Game/Levels/GroupWorld/L08_product_inv.lean:29
+msgid "Show that §0 is the inverse of §1 by solving equations. The right-hand side has the form §2, and Level 5 (§3) says that to prove §4 it suffices to prove §5."
+msgstr "通过解方程来证明 §0 是 §1 的逆元。右边具有 §2 的形式，而第 5 关（§3）说明，要证明 §4，只需证明 §5。"
+
+#. §0: `x = b⁻¹`
+#. §1: `x = (a * b)⁻¹ * a`
+#. §2: `eq_inv_of_mul_eq_id`
+#. §3: `x * b = e`
+#: Game/Levels/GroupWorld/L08_product_inv.lean:32
+msgid "The goal now has the form §0, with §1. Level 6 (§2) says that it suffices to prove §3."
+msgstr "现在目标具有 §0 的形式，其中 §1。第 6 关（§2）说明，只需证明 §3。"
+
+#. §0: `(a * b)⁻¹ * a * b`
+#. §1: `mul_assoc`
+#. §2: `(a * b)⁻¹ * (a * b)`
+#. §3: `inv_mul`
+#: Game/Levels/GroupWorld/L08_product_inv.lean:35
+msgid "Regroup §0 with §1, so that §2 appears, and use §3."
+msgstr "用 §1 调整 §0 的括号，使 §2 出现，然后使用 §3。"
+
+#. §0: `a⁻¹`
+#. §1: `b = e * b = (a⁻¹ * a) * b = a⁻¹ * (a * b)`
+#. §2: `h`
+#. §3: `a * b`
+#. §4: `a * c`
+#. §5: `c`
+#. §6: `b`
+#. §7: `e * b`
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:25
+msgid "Multiply by §0 on the left: §1. Now §2 replaces §3 by §4, and the same steps backwards give §5.\n"
+"\n"
+"Start by writing §6 as §7."
+msgstr "在左边乘以 §0：§1。现在 §2 把 §3 替换为 §4，再把同样的步骤倒过来做，就得到 §5。\n"
+"\n"
+"先把 §6 写成 §7。"
+
+#. §0: `a⁻¹ * a * c`
+#: Game/Levels/GroupWorld/L09_left_cancellation.lean:37
+msgid "Now undo the first steps: regroup to §0 and simplify."
+msgstr "现在撤销最初的几步：调整括号得到 §0，然后化简。"
+
+#. §0: `x`
+#. §1: `b * a⁻¹`
+#. §2: `h`
+#. §3: `b * a⁻¹ * a`
+#. §4: `b`
+#. §5: `mul_left_cancel`
+#. §6: `y = z`
+#. §7: `c * y = c * z`
+#. §8: `c`
+#. §9: `apply mul_left_cancel x⁻¹`
+#. §10: `x⁻¹`
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:27
+msgid "The obvious route: replace §0 by §1 using §2, and simplify §3 to §4.\n"
+"\n"
+"The alternative uses Level 9 (§5): to prove §6 it suffices to prove §7 for some element §8. §9 multiplies both sides on the left by §10."
+msgstr "显而易见的途径：用 §2 把 §0 替换为 §1，再把 §3 化简为 §4。\n"
+"\n"
+"另一种方法使用第 9 关（§5）：要证明 §6，只需对某个元素 §8 证明 §7。§9 在两边的左侧都乘以 §10。"
+
+#. §0: `rewrite [h]`
+#. §1: `apply mul_left_cancel x⁻¹`
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:30
+msgid "Either type §0, or type §1."
+msgstr "输入 §0，或者输入 §1。"
+
+#. §0: `x`
+#. §1: `x * a`
+#. §2: `b * a⁻¹`
+#. §3: `x`
+#. §4: `x⁻¹`
+#. §5: `nth_rewrite`
+#. §6: `x`
+#. §7: `x⁻¹`
+#. §8: `x`
+#. §9: `x * a`
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:32
+msgid "Replace the §0 in §1 by §2, but keep the §3 in §4. With §5, the §6 inside §7 is occurrence 1, and the §8 in §9 is occurrence 2."
+msgstr "把 §1 中的 §0 替换为 §2，但保留 §4 中的 §3。使用 §5 时，§7 里面的 §6 是第 1 处出现，§9 中的 §8 是第 2 处出现。"
+
+#. §0: `b * a⁻¹ * a`
+#. §1: `b`
+#. §2: `inv_mul`
+#. §3: `mul_id`
+#: Game/Levels/GroupWorld/L10_solving_equations_two.lean:35
+msgid "Simplify §0 to §1: regroup it, then use §2 and §3."
+msgstr "把 §0 化简为 §1：调整括号，然后使用 §2 和 §3。"
+
+#. §0: `x * x = e`
+#. §1: `x`
+#. §2: `x = x⁻¹`
+#. §3: `a * b = a⁻¹ * b⁻¹ = (b * a)⁻¹`
+#. §4: `(b * a)⁻¹ = b * a`
+#. §5: `(b * a) * (b * a) = e`
+#. §6: `a`
+#. §7: `b`
+#. §8: `a⁻¹`
+#. §9: `b⁻¹`
+#. §10: `a`
+#. §11: `a = a * e = a * (a * a⁻¹) = (a * a) * a⁻¹ = e * a⁻¹ = a⁻¹`
+#. §12: `nth_rewrite`
+#: Game/Levels/GroupWorld/L11_comm.lean:27
+msgid "Since §0 for every §1, every element is its own inverse: §2. So §3, by Level 8, and §4, because §5.\n"
+"\n"
+"Start by turning the §6 and the §7 on the left-hand side into §8 and §9. For §10, the chain is §11. Use §12, so that the right-hand side does not change."
+msgstr "由于对每个 §1 都有 §0，每个元素都是它自身的逆元：§2。所以由第 8 关可得 §3，又因为 §5，所以 §4。\n"
+"\n"
+"先把左边的 §6 和 §7 分别变成 §8 和 §9。对于 §10，推导链是 §11。使用 §12，这样右边就不会改变。"
+
+#. §0: `e`
+#. §1: `b`
+#. §2: `a`
+#. §3: `nth_rewrite 1 [← mul_id b]`
+#. §4: `nth_rewrite 1 [← mul_id a]`
+#: Game/Levels/GroupWorld/L11_comm.lean:30
+msgid "First put an §0 after §1 and after §2 on the left-hand side: §3, then §4."
+msgstr "先在左边的 §1 后面和 §2 后面各放一个 §0：先输入 §3，再输入 §4。"
+
+#. §0: `e`
+#. §1: `a`
+#. §2: `a * a⁻¹`
+#: Game/Levels/GroupWorld/L11_comm.lean:34
+msgid "Replace the §0 after §1 by §2."
+msgstr "把 §1 后面的 §0 替换为 §2。"
+
+#. §0: `a * (a * a⁻¹)`
+#. §1: `a * a * a⁻¹`
+#. §2: `h`
+#. §3: `a * a`
+#. §4: `e`
+#: Game/Levels/GroupWorld/L11_comm.lean:37
+msgid "Regroup §0 as §1, so that §2 can turn §3 into §4."
+msgstr "把 §0 的括号调整为 §1，这样 §2 就能把 §3 变成 §4。"
+
+#. §0: `nth_rewrite 2 [← mul_assoc]`
+#. §1: `← mul_assoc`
+#. §2: `a * (a * a⁻¹)`
+#: Game/Levels/GroupWorld/L11_comm.lean:38
+msgid "Type §0. The first match of §1 is the whole left-hand side; the second is §2."
+msgstr "输入 §0。§1 的第一个匹配是整个左边；第二个匹配是 §2。"
+
+#. §0: `h`
+#. §1: `a * a`
+#. §2: `e`
+#. §3: `e`
+#: Game/Levels/GroupWorld/L11_comm.lean:40
+msgid "Now use §0 to turn §1 into §2, then remove that §3."
+msgstr "现在用 §0 把 §1 变成 §2，然后去掉这个 §3。"
+
+#. §0: `a`
+#. §1: `a⁻¹`
+#. §2: `b`
+#. §3: `e`
+#. §4: `b`
+#. §5: `b * b⁻¹`
+#. §6: `h`
+#: Game/Levels/GroupWorld/L11_comm.lean:43
+msgid "The §0 has become §1. Do the same for §2: replace the §3 after §4 by §5, regroup, and use §6."
+msgstr "§0 已经变成了 §1。对 §2 做同样的事：把 §4 后面的 §3 替换为 §5，调整括号，然后使用 §6。"
+
+#. §0: `a⁻¹ * b⁻¹`
+#. §1: `(x * y)⁻¹ = y⁻¹ * x⁻¹`
+#: Game/Levels/GroupWorld/L11_comm.lean:48
+msgid "The left-hand side is now §0. Which theorem from this world says that §1? Use it from right to left."
+msgstr "现在左边是 §0。本世界的哪个定理说的是 §1？从右到左使用它。"
+
+#. §0: `b * a`
+#. §1: `inv_eq_of_mul_eq_id`
+#. §2: `y = x⁻¹`
+#. §3: `x * y = e`
+#: Game/Levels/GroupWorld/L11_comm.lean:51
+msgid "It remains to show that §0 is its own inverse. Level 7 (§1) proves goals of the form §2 from §3. Turn the goal around first."
+msgstr "还需要证明 §0 是它自身的逆元。第 7 关（§1）由 §3 证明形如 §2 的目标。先把目标的两边对调。"
+
+#. §0: `h`
+#. §1: `x = b * a`
+#: Game/Levels/GroupWorld/L11_comm.lean:55
+msgid "This is §0 for §1."
+msgstr "这就是取 §1 时的 §0。"
+
+#. §0: `mul_inv`
+#. §1: `a * a⁻¹`
+#. §2: `e`
+#. §3: `id_mul`
+#. §4: `e`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:33
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:39
+msgid "§0 turns §1 into §2, and §3 removes the §4."
+msgstr "§0 把 §1 变成 §2，§3 去掉 §4。"
+
+#. §0: `constructor`
+#: Game/Levels/GroupWorld/L12_inverse_semigroup.lean:37
+msgid "Split the remaining goal again with §0."
+msgstr "再用 §0 拆分剩下的目标。"
+
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:36
+msgid "The goal is an *and* of two equations. Split it into two goals first."
+msgstr "目标是用 *且* 连接的两个等式。先把它拆分成两个目标。"
+
+#. §0: `mul_inv_mul`
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:39
+#: Game/Levels/InverseSemigroupWorld/L01_inverses.lean:43
+msgid "This equation is exactly the axiom §0."
+msgstr "这个等式正好是公理 §0。"
+
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:25
+msgid "Split the goal into its two parts first."
+msgstr "先把目标拆分成两部分。"
+
+#. §0: `a * a⁻¹ * (a * a⁻¹) = a * a⁻¹`
+#. §1: `a * a⁻¹ * a * a⁻¹`
+#. §2: `a * a⁻¹ * a`
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:28
+msgid "Unfold the definition: you must show §0. Without brackets, the left-hand side is §1, and it starts with §2, which an axiom simplifies."
+msgstr "展开定义：你需要证明 §0。去掉括号后，左边是 §1，它以 §2 开头，而某条公理可以化简这一部分。"
+
+#. §0: `rewrite [← mul_assoc]`
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:31
+msgid "Type §0 to remove the brackets."
+msgstr "输入 §0 去掉括号。"
+
+#. §0: `a⁻¹ * a * (a⁻¹ * a)`
+#. §1: `a⁻¹ * a * a⁻¹`
+#: Game/Levels/InverseSemigroupWorld/L03_idempotents.lean:36
+msgid "The same idea works here, with the other axiom: §0 without brackets starts with §1."
+msgstr "同样的思路在这里也适用，只是要用另一条公理：§0 去掉括号后以 §1 开头。"
+
+#. §0: `symm`
+#. §1: `e = e⁻¹`
+#. §2: `apply inv_unique`
+#: Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean:28
+msgid "Now proceed as in Level 2: turn the goal around with §0, so that it has the form §1, and then use §2."
+msgstr "现在像第 2 关那样做：用 §0 把目标的两边对调，使它具有 §1 的形式，然后使用 §2。"
+
+#. §0: `(b * x * a) * (b * x * a) = b * x * a`
+#. §1: `x * (a * b) * x`
+#. §2: `x = (a * b)⁻¹`
+#. §3: `(a * b)⁻¹ * (a * b) * (a * b)⁻¹`
+#. §4: `inv_mul_inv`
+#. §5: `(a * b)⁻¹`
+#. §6: `x`
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:27
+msgid "You have to show §0. The idea: after regrouping, the middle of the left-hand side is §1. Since §2, this is §3, which the axiom §4 simplifies to §5, that is, to §6.\n"
+"\n"
+"Start by unfolding the definition of an idempotent."
+msgstr "你需要证明 §0。思路：调整括号后，左边的中间部分是 §1。由于 §2，它就是 §3，公理 §4 把它化简为 §5，也就是 §6。\n"
+"\n"
+"先展开幂等元的定义。"
+
+#. §0: `p * q * r * (p * q * r)`
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:32
+msgid "The left-hand side has the form §0. Which theorem from Semigroup World regroups such a product? Look in the **Theorems** tab."
+msgstr "左边具有 §0 的形式。半群世界中的哪个定理可以调整这种乘积的括号？在 **定理** 标签页中找一找。"
+
+#. §0: `a * b`
+#. §1: `x`
+#. §2: `h`
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:35
+msgid "Group §0 together inside the middle bracket, then replace §1 using §2."
+msgstr "在中间的括号里把 §0 组合在一起，然后用 §2 替换 §1。"
+
+#: Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean:39
+msgid "The middle bracket is now an instance of an inverse semigroup axiom."
+msgstr "现在中间的括号是逆半群某条公理的一个实例。"
+
+#. §0: `y = (a * b)⁻¹`
+#. §1: `inv_unique`
+#. §2: `b * x * a`
+#. §3: `a * b`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:29
+msgid "The goal has the form §0, which is what §1 proves. Apply it to get the two equations that say §2 is an inverse of §3."
+msgstr "目标具有 §0 的形式，这正是 §1 所证明的。应用它，得到表明 §2 是 §3 的一个逆元的两个等式。"
+
+#. §0: `b * b`
+#. §1: `a * a`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:38
+msgid "The §0 is gone. Now regroup so that §1 appears."
+msgstr "§0 已经去掉了。现在调整括号，使 §1 出现。"
+
+#. §0: `nth_rewrite 1 [← mul_assoc a]`
+#. §1: `rewrite [mul_assoc]`
+#. §2: `rewrite [mul_assoc x]`
+#. §3: `rewrite [← mul_assoc a]`
+#. §4: `rewrite [ha]`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:39
+msgid "One way: §0, §1, §2, §3, then §4."
+msgstr "一种做法：§0、§1、§2、§3，然后 §4。"
+
+#. §0: `a * b * x * (a * b)`
+#. §1: `x`
+#. §2: `h`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:45
+msgid "Both idempotents are used. Regroup the left-hand side as §0 and replace §1 using §2."
+msgstr "两个幂等元都已用上。把左边的括号调整为 §0，再根据假设 §2 重写 §1。"
+
+#. §0: `a * a`
+#. §1: `b * b`
+#. §2: `ha`
+#. §3: `hb`
+#. §4: `b * x * a * (b * x * a)`
+#. §5: `inv_prod_idempotent`
+#. §6: `b * x * a`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:51
+msgid "Again, regroup until §0 and §1 appear, and remove them with §2 and §3. What is left is §4, and Level 5 (§5) says that §6 is an idempotent."
+msgstr "再次调整括号，直到 §0 和 §1 出现，然后用 §2 和 §3 去掉它们。剩下的是 §4，而第 5 关（§5）说明 §6 是一个幂等元。"
+
+#. §0: `a * a`
+#. §1: `b`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:58
+msgid "The §0 is gone. Now bring the two §1s in the middle together."
+msgstr "§0 已经去掉了。现在把中间的两个 §1 凑到一起。"
+
+#. §0: `rewrite [mul_assoc]`
+#. §1: `nth_rewrite 2 [mul_assoc b]`
+#. §2: `nth_rewrite 2 [← mul_assoc b]`
+#. §3: `rewrite [hb]`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:59
+msgid "One way: §0, §1, §2, then §3."
+msgstr "一种做法：§0、§1、§2，然后 §3。"
+
+#. §0: `b * x * a`
+#. §1: `b * x * a`
+#. §2: `Idempotent y`
+#. §3: `y * y = y`
+#. §4: `inv_prod_idempotent`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:64
+msgid "Now regroup both factors as §0. Then the goal says that §1 is an idempotent. Because §2 means §3, you can rewrite with §4; Lean will then ask you to prove its hypothesis."
+msgstr "现在把两个因子的括号都调整为 §0。这样目标说的就是 §1 是一个幂等元。由于 §2 的意思是 §3，你可以用 §4 重写；之后 Lean 会要求你证明它的假设。"
+
+#. §0: `nth_rewrite 1 [← mul_assoc b]`
+#. §1: `rewrite [inv_prod_idempotent]`
+#. §2: `rfl`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:65
+msgid "Type §0 twice, then §1 and §2."
+msgstr "输入两次 §0，然后输入 §1 和 §2。"
+
+#. §0: `inv_prod_idempotent`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:70
+msgid "This is the hypothesis of §0, and you already have it."
+msgstr "这是 §0 的假设，你已经有了。"
+
+#. §0: `inv_unique`
+#. §1: `b⁻¹ * a⁻¹`
+#. §2: `a * b`
+#. §3: `x = a * b`
+#. §4: `y = b⁻¹ * a⁻¹`
+#. §5: `x * y * x = x`
+#. §6: `y * x * y = y`
+#. §7: `y = x⁻¹`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:28
+msgid "By §0, it suffices to show that §1 is an inverse of §2, that is, §3 and §4 satisfy §5 and §6. As in Level 2, the goal must first have the form §7."
+msgstr "由 §0，只需证明 §1 是 §2 的一个逆元，即 §3 和 §4 满足 §5 和 §6。和第 2 关一样，目标必须先具有 §7 的形式。"
+
+#. §0: `b * b⁻¹`
+#. §1: `a⁻¹ * a`
+#. §2: `a * (b * b⁻¹ * (a⁻¹ * a)) * b = a * b`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:36
+msgid "All brackets are gone. Now put brackets around §0, around §1, and then around the product of these two, so that the goal becomes §2."
+msgstr "所有括号都去掉了。现在给 §0 加上括号，给 §1 加上括号，再给这两者的乘积加上括号，使目标变成 §2。"
+
+#. §0: `rewrite [mul_assoc a b b⁻¹]`
+#. §1: `rewrite [mul_assoc (a * (b * b⁻¹)) a⁻¹ a]`
+#. §2: `rewrite [mul_assoc a (b * b⁻¹) (a⁻¹ * a)]`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:37
+msgid "Type §0, §1, then §2."
+msgstr "输入 §0、§1，然后输入 §2。"
+
+#. §0: `b * b⁻¹`
+#. §1: `a⁻¹ * a`
+#. §2: `idempotent_comm`
+#. §3: `b * b⁻¹`
+#. §4: `a⁻¹ * a`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:41
+msgid "Now swap the two idempotents §0 and §1 with §2. Lean will add two goals afterwards: that §3 and §4 are idempotents."
+msgstr "现在用 §2 交换两个幂等元 §0 和 §1。之后 Lean 会添加两个目标：§3 和 §4 是幂等元。"
+
+#. §0: `a`
+#. §1: `a⁻¹`
+#. §2: `a`
+#. §3: `b`
+#. §4: `b⁻¹`
+#. §5: `b`
+#. §6: `a * a⁻¹ * a`
+#. §7: `b * b⁻¹ * b`
+#. §8: `mul_inv_mul`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:44
+msgid "After the swap, the factors read §0, §1, §2, §3, §4, §5. Regroup so that §6 and then §7 appear, and simplify each with §8."
+msgstr "交换之后，因子依次是 §0、§1、§2、§3、§4、§5。调整括号，使 §6 和 §7 先后出现，并分别用 §8 化简。"
+
+#. §0: `rewrite [← mul_assoc a (a⁻¹ * a) (b * b⁻¹)]`
+#. §1: `rewrite [← mul_assoc a a⁻¹ a]`
+#. §2: `rewrite [mul_inv_mul]`
+#. §3: `rewrite [mul_assoc a (b * b⁻¹) b]`
+#. §4: `rewrite [mul_inv_mul]`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:45
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:73
+msgid "Type §0, §1 and §2. Then §3 and §4."
+msgstr "输入 §0、§1 和 §2。然后输入 §3 和 §4。"
+
+#. §0: `b * b⁻¹`
+#. §1: `b`
+#. §2: `a`
+#. §3: `rewrite [Idempotent]`
+#. §4: `rewrite [← mul_assoc]`
+#. §5: `rewrite [mul_inv_mul]`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:52
+msgid "§0 is idempotent by the argument of Level 3 with §1 in place of §2: §3, §4, §5."
+msgstr "§0 是幂等的，论证与第 3 关相同，只是用 §1 代替 §2：§3、§4、§5。"
+
+#. §0: `a⁻¹ * a`
+#. §1: `rewrite [Idempotent]`
+#. §2: `rewrite [← mul_assoc]`
+#. §3: `rewrite [inv_mul_inv]`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:57
+msgid "§0 is idempotent by the second part of Level 3: §1, §2, §3."
+msgstr "由第 3 关的第二部分，§0 是幂等的：§1、§2、§3。"
+
+#. §0: `(a⁻¹ * a) * (b * b⁻¹)`
+#. §1: `idempotent_comm`
+#. §2: `inv_mul_inv`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:62
+msgid "Same pattern as the first identity: group §0, swap the two idempotents with §1, then use §2 twice."
+msgstr "与第一个恒等式的模式相同：把 §0 组合起来，用 §1 交换两个幂等元，然后使用 §2 两次。"
+
+#. §0: `rewrite [mul_assoc b⁻¹ a⁻¹ a]`
+#. §1: `rewrite [mul_assoc (b⁻¹ * (a⁻¹ * a)) b b⁻¹]`
+#. §2: `rewrite [mul_assoc b⁻¹ (a⁻¹ * a) (b * b⁻¹)]`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:66
+msgid "Now group: §0, §1 and §2."
+msgstr "现在加括号组合：§0、§1 和 §2。"
+
+#. §0: `b⁻¹ * b * b⁻¹`
+#. §1: `a⁻¹ * a * a⁻¹`
+#. §2: `inv_mul_inv`
+#: Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean:72
+msgid "Now regroup so that §0 and then §1 appear, and simplify each with §2."
+msgstr "现在调整括号，使 §0 和 §1 先后出现，并分别用 §2 化简。"
+
+#. §0: `a`
+#. §1: `id_mul`
+#. §2: `e * a`
+#. §3: `a`
+#. §4: `mul_id`
+#. §5: `a * e`
+#. §6: `a`
+#: Game/Levels/MonoidWorld/L01_identities.lean:32
+msgid "Both sides are equal to §0. §1 turns §2 into §3, and §4 turns §5 into §6."
+msgstr "两边都等于 §0。§1 把 §2 变成 §3，§4 把 §5 变成 §6。"
+
+#. §0: `e`
+#: Game/Levels/MonoidWorld/L01_identities.lean:35
+msgid "Now remove the §0 on the right-hand side."
+msgstr "现在去掉右边的 §0。"
+
+#. §0: `e * a * b * e`
+#. §1: `((e * a) * b) * e`
+#. §2: `id_mul`
+#. §3: `e`
+#. §4: `mul_id`
+#: Game/Levels/MonoidWorld/L02_id_id.lean:20
+msgid "Remember that §0 means §1. A rewrite finds its pattern anywhere in the goal, even inside brackets, so §2 removes the first §3 and §4 the last one."
+msgstr "记住，§0 的意思是 §1。重写会在目标中的任何位置寻找它的模式，即使在括号里面也是如此，所以 §2 去掉第一个 §3，§4 去掉最后一个。"
+
+#. §0: `h1`
+#. §1: `a`
+#. §2: `a`
+#. §3: `f * a = a`
+#. §4: `e`
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:23
+msgid "The hypothesis §0 holds for *every* §1. Which choice of §2 turns §3 into something useful? Try the identity element §4 itself."
+msgstr "假设 §0 对*每个* §1 都成立。选择怎样的 §2，才能把 §3 变成有用的东西？试试单位元 §4 本身。"
+
+#. §0: `h1`
+#. §1: `f * e = e`
+#. §2: `h1`
+#. §3: `e`
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:26
+msgid "Now §0 says §1. Simplify the left-hand side of §2 with the identity axiom that removes an §3 on the right."
+msgstr "现在 §0 说的是 §1。用去掉右侧 §3 的那条单位元公理化简 §2 的左边。"
+
+#. §0: `h1`
+#: Game/Levels/MonoidWorld/L03_id_unique.lean:29
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:28
+msgid "§0 is now exactly the goal."
+msgstr "现在 §0 正好就是目标。"
+
+#. §0: `c * a * b`
+#. §1: `(c * a) * b = e * b = b`
+#. §2: `h2`
+#. §3: `c * (a * b) = c * e = c`
+#. §4: `h1`
+#. §5: `b = c`
+#. §6: `b`
+#. §7: `e * b`
+#. §8: `e`
+#. §9: `c * a`
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:22
+msgid "Compute the product §0 in two ways: §1 by §2, and §3 by §4. So §5.\n"
+"\n"
+"In Lean, start from §6: write it as §7, then replace that §8 by §9."
+msgstr "用两种方法计算乘积 §0：由 §2 得 §1，由 §4 得 §3。所以 §5。\n"
+"\n"
+"在 Lean 中，从 §6 开始：把它写成 §7，然后把那个 §8 替换为 §9。"
+
+#. §0: `id_mul b`
+#. §1: `e * b = b`
+#. §2: `rewrite [← id_mul b]`
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:25
+msgid "§0 says §1. Rewrite with it from right to left: §2."
+msgstr "§0 说的是 §1。从右到左用它重写：§2。"
+
+#. §0: `e`
+#. §1: `c * a`
+#. §2: `h2`
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:27
+msgid "Now replace §0 by §1, using §2 from right to left."
+msgstr "现在从右到左使用 §2，把 §0 替换为 §1。"
+
+#. §0: `a * b`
+#. §1: `h1`
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:30
+msgid "Regroup the left-hand side so that §0 appears, and then use §1."
+msgstr "调整左边的括号，使 §0 出现，然后使用 §1。"
+
+#. §0: `e`
+#. §1: `rewrite [mul_id]`
+#. §2: `rfl`
+#: Game/Levels/MonoidWorld/L04_partial_inv.lean:34
+msgid "Remove the §0 with §1, then use §2."
+msgstr "用 §1 去掉 §0，然后使用 §2。"
+
+#. §0: `mul_comm`
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:29
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:28
+msgid "The goal is exactly the commutative rule §0: rewriting with it swaps the two factors on the left-hand side."
+msgstr "目标正好就是交换律 §0：用它重写会交换左边的两个因子。"
+
+#. §0: `rfl`
+#: Game/Levels/MonoidWorld/L05_commutativity.lean:32
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:38
+#: Game/Levels/SemigroupWorld/L05_commutativity.lean:31
+#: Game/Levels/TutorialWorld/L05_theorems.lean:29
+msgid "Both sides are now the same, so §0 closes the goal."
+msgstr "现在两边完全相同，所以 §0 可以解决目标。"
+
+#. §0: `h`
+#. §1: `x`
+#. §2: `y`
+#. §3: `z`
+#. §4: `h`
+#. §5: `x = e`
+#. §6: `y = a`
+#. §7: `z = b`
+#. §8: `e * (a * b) = e * b * a`
+#. §9: `e`
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:21
+msgid "The hypothesis §0 holds for all §1, §2 and §3. Choose them so that §4 becomes the goal: with §5, §6 and §7 it says §8, and the identity axioms remove the §9s."
+msgstr "假设 §0 对所有 §1、§2 和 §3 都成立。选择它们，使 §4 变成目标：取 §5、§6 和 §7 时，它说的是 §8，而单位元公理可以去掉其中的 §9。"
+
+#. §0: `e`
+#. §1: `h`
+#. §2: `rewrite [id_mul] at h`
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:24
+msgid "Now remove the two §0s from §1. Each §2 removes one of them."
+msgstr "现在去掉 §1 中的两个 §0。每次 §2 去掉其中一个。"
+
+#. §0: `rewrite [id_mul] at h`
+#: Game/Levels/MonoidWorld/L06_comm_from_assoc.lean:25
+msgid "Type §0 twice."
+msgstr "输入两次 §0。"
+
+#. §0: `mul_assoc`
+#: Game/Levels/SemigroupWorld/L01_associativity.lean:35
+msgid "The goal is exactly the associative rule §0: rewriting with it moves the brackets of the left-hand side to the right."
+msgstr "目标正好就是结合律 §0：用它重写会把左边的括号移到右边。"
+
+#. §0: `a`
+#. §1: `b`
+#. §2: `c`
+#. §3: `a`
+#. §4: `b`
+#. §5: `c`
+#. §6: `mul_assoc`
+#. §7: `mul_assoc`
+#. §8: `← mul_assoc`
+#. §9: `mul_assoc a`
+#. §10: `nth_rewrite`
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:24
+msgid "Both sides are the same product §0, §1, §2, §3, §4, §5; only the brackets differ. Use §6 to move the brackets of the left-hand side until it looks like the right-hand side.\n"
+"\n"
+"§7 rewrites from left to right, §8 from right to left. You can name the first element, as in §9, to say which product to regroup, and §10 lets you choose which match to rewrite."
+msgstr "两边是同一个乘积 §0、§1、§2、§3、§4、§5；只有括号不同。用 §6 移动左边的括号，直到它看起来和右边一样。\n"
+"\n"
+"§7 从左到右重写，§8 从右到左重写。你可以像 §9 那样指明第一个元素，以说明要调整哪个乘积的括号；§10 让你选择要重写哪一个匹配。"
+
+#. §0: `a`
+#. §1: `nth_rewrite 1 [mul_assoc a]`
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:27
+msgid "One way: first gather everything after the first §0 into one bracket. §1 does one step of this; use it twice."
+msgstr "一种做法：先把第一个 §0 之后的所有东西放进一个括号里。§1 完成其中一步；使用它两次。"
+
+#. §0: `a * (…)`
+#. §1: `b * c * (a * b * c)`
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:30
+msgid "The left-hand side is now §0, like the start of the right-hand side. Next, remove the inner brackets in §1."
+msgstr "左边现在是 §0，和右边的开头一样。接下来，去掉 §1 中内层的括号。"
+
+#. §0: `rewrite [← mul_assoc (b * c)]`
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:31
+msgid "§0 removes one pair of brackets. Use it twice."
+msgstr "§0 去掉一对括号。使用它两次。"
+
+#. §0: `c`
+#. §1: `a * (b * c * a * b) * c`
+#: Game/Levels/SemigroupWorld/L02_using_assoc.lean:34
+msgid "Now only the last §0 has to be split off: the left-hand side should become §1."
+msgstr "现在只需要把最后一个 §0 分离出来：左边应该变成 §1。"
+
+#. §0: `a`
+#. §1: `b`
+#. §2: `c`
+#. §3: `a * (b * c)`
+#. §4: `a`
+#. §5: `b * c`
+#. §6: `rewrite [mul_comm]`
+#. §7: `mul_comm b c`
+#. §8: `b * c = c * b`
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:21
+msgid "On the right, §0 comes last and §1 and §2 are swapped. So swap twice: first the outer product §3, so that §4 moves to the end, and then §5.\n"
+"\n"
+"§6 swaps the first product that Lean finds, here the whole left-hand side. To swap a particular product, name its factors: §7 is the statement §8."
+msgstr "在右边，§0 排在最后，而 §1 和 §2 交换了位置。所以要交换两次因子。先交换 §3 的两个因子，使 §4 移到最后，再交换 §5 的两个因子。\n"
+"\n"
+"§6 会交换 Lean 找到的第一个乘积的两个因子。这里第一个乘积就是整个左边。要指定在哪个乘积中交换因子，就指明它的两个因子。§7 就是命题 §8。"
+
+#. §0: `b`
+#. §1: `c`
+#. §2: `rewrite [mul_comm]`
+#: Game/Levels/SemigroupWorld/L06_using_comm.lean:26
+msgid "Now swap §0 and §1. A plain §2 would swap the whole left-hand side back, so name the factors."
+msgstr "现在交换 §0 和 §1。直接用 §2 会把整个左边的两个因子又交换回去，所以要指明要交换的因子。"
+
+#. §0: `(a * b) * (a * b) = a * b`
+#. §1: `b * a`
+#. §2: `a * b`
+#. §3: `a * a`
+#. §4: `b * b`
+#. §5: `ha`
+#. §6: `hb`
+#. §7: `a`
+#. §8: `b`
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:20
+msgid "You have to show §0. The idea: swap the middle §1 to §2 using commutativity. Then §3 and §4 appear, and §5 and §6 turn them into §7 and §8.\n"
+"\n"
+"Start by unfolding the definition of an idempotent."
+msgstr "你需要证明 §0。思路：用交换律把中间的 §1 换成 §2。这样就出现了 §3 和 §4，而 §5 和 §6 把它们变成 §7 和 §8。\n"
+"\n"
+"先展开幂等元的定义。"
+
+#. §0: `a * (b * a) * b`
+#. §1: `← mul_assoc`
+#. §2: `b * a`
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:25
+msgid "Regroup the left-hand side as §0: first remove the brackets with §1, then put new ones around §2."
+msgstr "把左边的括号调整为 §0：先用 §1 去掉括号，再给 §2 加上新的括号。"
+
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:29
+msgid "Now swap the middle product."
+msgstr "现在交换中间那个乘积的两个因子。"
+
+#. §0: `a`
+#. §1: `ha`
+#. §2: `Idempotent a`
+#. §3: `a * a = a`
+#. §4: `ha`
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:32
+msgid "Bring the two §0s together, then use §1. Since §2 means §3, you can rewrite with §4 directly."
+msgstr "把两个 §0 凑到一起，然后使用 §1。由于 §2 的意思是 §3，你可以直接用 §4 重写。"
+
+#. §0: `b`
+#: Game/Levels/SemigroupWorld/L07_idempotent_prod.lean:36
+msgid "Do the same for the two §0s."
+msgstr "对两个 §0 做同样的事。"
+
+#. §0: `rfl`
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:27
+msgid "Type §0 and press Enter."
+msgstr "输入 §0，然后按回车键。"
+
+#. §0: `x : ℕ`
+#. §1: `x`
+#. §2: `:`
+#. §3: `∈`
+#. §4: `rfl`
+#: Game/Levels/TutorialWorld/L01_reflexive.lean:30
+msgid "Well done!\n"
+"\n"
+"Before we move on to the next level, let's take a moment to understand what we've just done, as all future levels will look similar to this one.\n"
+"\n"
+"Under **Objects**, we see §0. This means that §1 is a natural number. The fact that §2 is used instead of the set membership relation §3 hints that the mathematical foundations upon which Lean is built are not axiomatic set theory, but this isn't something that you need to worry about for now.\n"
+"\n"
+"The **Goal** is the current state of our proof. In this case, we immediately *closed the goal* by using the §4 tactic, but in general we will update the goal using local assumptions or known theorems before closing it and thus completing the proof."
+msgstr "干得好！\n"
+"\n"
+"在进入下一关之前，我们花点时间理解一下刚才做了什么，因为以后的所有关卡看起来都和这一关类似。\n"
+"\n"
+"在**对象**下，我们看到 §0。这表示 §1 是一个自然数。这里用的是 §2 而不是集合的属于关系 §3，这暗示 Lean 所依据的数学基础并不是公理化集合论，不过现在你还不必为此操心。\n"
+"\n"
+"**目标**是我们证明的当前状态。在这个例子中，我们使用 §4 策略直接*解决了目标*，但一般来说，我们会先利用局部假设或已知定理更新目标，然后再解决它，从而完成证明。"
+
+#. §0: `h2`
+#. §1: `y = z`
+#. §2: `x = z`
+#. §3: `h1`
+#. §4: `x`
+#. §5: `y`
+#: Game/Levels/TutorialWorld/L04_exact.lean:20
+msgid "The hypothesis §0 says §1, but the goal is §2. First use §3 to replace §4 by §5 in the goal."
+msgstr "假设 §0 说的是 §1，但目标是 §2。先用 §3 把目标中的 §4 替换为 §5。"
+
+#. §0: `h2`
+#: Game/Levels/TutorialWorld/L04_exact.lean:23
+msgid "The goal is now exactly the hypothesis §0."
+msgstr "现在目标正好就是假设 §0。"
+
+#. §0: `add_zero`
+#. §1: `a + 0 = a`
+#. §2: `a`
+#. §3: `m + 0`
+#. §4: `m`
+#: Game/Levels/TutorialWorld/L05_theorems.lean:26
+msgid "The theorem §0 says that §1 for every natural number §2. Rewriting with it turns §3 in the goal into §4."
+msgstr "定理 §0 说的是：对每个自然数 §2，都有 §1。用它重写会把目标中的 §3 变成 §4。"
+
+#. §0: `h`
+#. §1: `m = n`
+#. §2: `n = 1`
+#: Game/Levels/TutorialWorld/L11_rcases.lean:20
+msgid "The hypothesis §0 is an *and* statement: it contains the two facts §1 and §2. Split it into these two facts first."
+msgstr "假设 §0 是一个 *且* 命题：它包含两个事实 §1 和 §2。先把它拆分成这两个事实。"
+
+#. §0: `«{left}» : m = n`
+#. §1: `«{right}» : n = 1`
+#. §2: `«{left}»`
+#. §3: `m`
+#. §4: `n`
+#: Game/Levels/TutorialWorld/L11_rcases.lean:23
+msgid "Now you have §0 and §1. Use §2 to replace §3 by §4 in the goal."
+msgstr "现在你有了 §0 和 §1。用 §2 把目标中的 §3 替换为 §4。"
+
+#. §0: `n = 1`
+#. §1: `«{right}»`
+#: Game/Levels/TutorialWorld/L11_rcases.lean:26
+msgid "The goal §0 is now exactly the hypothesis §1."
+msgstr "目标 §0 现在正好就是假设 §1。"
+
+#. §0: `b * b`
+#. §1: `a * a`
+#. §2: `hb`
+#. §3: `b * b`
+#. §4: `b`
+#. §5: `ha`
+#. §6: `a * a`
+#. §7: `a`
+#. §8: `a * b * x * (a * b)`
+#. §9: `h`
+#. §10: `a * b * (a * b)⁻¹ * (a * b)`
+#. §11: `mul_inv_mul`
+#: Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean:32
+msgid "Regroup the left-hand side to expose §0 and §1. Use §2 to reduce §3 to §4 and §5 to reduce §6 to §7. What is left is §8, and with §9 this is §10, an instance of §11."
+msgstr "调整左边的括号，使 §0 和 §1 出现。用 §2 把 §3 化为 §4，用 §5 把 §6 化为 §7。剩下的是 §8，用 §9 可得 §10，这是 §11 的一个实例。"
+
+#. §0: `«{b}» * «{b}»`
+#. §1: `rewrite [← mul_assoc («{a}» * «{b}») «{b}» «{a}»]`
+#. §2: `rewrite [mul_assoc «{a}» «{b}» «{b}»]`
+#. §3: `rewrite [«{hb}»]`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:34
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:38
+msgid "Expose §0: §1, then §2 and §3."
+msgstr "使 §0 出现：先用 §1，再用 §2 和 §3。"
+
+#. §0: `«{a}» * «{b}»`
+#. §1: `rewrite [mul_assoc («{a}» * «{b}») «{a}» «{b}»]`
+#. §2: `exact idempotent_mul «{a}» «{b}» «{ha}» «{hb}»`
+#: Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean:42
+msgid "The goal says that §0 is an idempotent, up to brackets. Level 7 helps: §1, then §2."
+msgstr "不考虑括号的话，这个目标说的是 §0 是一个幂等元。第 7 关会有帮助：先用 §1，再用 §2。"

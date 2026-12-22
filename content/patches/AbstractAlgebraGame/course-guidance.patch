@@ -1,0 +1,833 @@
+diff --git a/Game/Doc/Tactics.lean b/Game/Doc/Tactics.lean
+--- a/Game/Doc/Tactics.lean
++++ b/Game/Doc/Tactics.lean
+@@ -32,7 +32,7 @@
+ TacticDoc symm
+ 
+ /--
+-If the goal is a for all statement, e.g., `∀ (n : ℕ) p(n)` then `intro n` will introduce a new variable `n` and the goal becomes `p(n)`.
++If the goal is a for all statement, e.g., `∀ (n : ℕ), p n` then `intro n` will introduce a new variable `n` and the goal becomes `p n`.
+ -/
+ TacticDoc intro
+ 
+diff --git a/Game/Levels/GroupWorld/L01_inverses.lean b/Game/Levels/GroupWorld/L01_inverses.lean
+--- a/Game/Levels/GroupWorld/L01_inverses.lean
++++ b/Game/Levels/GroupWorld/L01_inverses.lean
+@@ -34,9 +34,15 @@
+ Let $G$ be a group. Then, for all $a ∈ G$, $a * a * a⁻¹ = a⁻¹ * a * a$.
+ -/
+ Statement  (a : G) : a * a * a⁻¹ = a⁻¹ * a * a := by
++  Hint "Both sides are equal to `a`. On the left, regroup as `a * (a * a⁻¹)`, so that `mul_inv` turns `a * a⁻¹` into `e`. On the right, `a⁻¹ * a` already appears, so `inv_mul` applies."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`."
+   rewrite [mul_assoc]
++  Hint "Now replace `a * a⁻¹` by `e` and remove the `e`."
++  Hint (hidden := true) "Type `rewrite [mul_inv]`, then `rewrite [mul_id]`."
+   rewrite [mul_inv]
+   rewrite [mul_id]
++  Hint "Now simplify the right-hand side in the same way."
++  Hint (hidden := true) "Type `rewrite [inv_mul]`, then `rewrite [id_mul]` and `rfl`."
+   rewrite [inv_mul]
+   rewrite [id_mul]
+   rfl
+diff --git a/Game/Levels/GroupWorld/L02_trick.lean b/Game/Levels/GroupWorld/L02_trick.lean
+--- a/Game/Levels/GroupWorld/L02_trick.lean
++++ b/Game/Levels/GroupWorld/L02_trick.lean
+@@ -24,8 +24,16 @@
+ Let $G$ be a group and let $a, b ∈ G$. Then $a * a = a * b * b⁻¹ * a$.
+ -/
+ Statement  (a b : G) : a * a = a * b * b⁻¹ * a := by
++  Hint "The right-hand side is the left-hand side with `b * b⁻¹`, which equals `e`, inserted between the two `a`s. So insert it on the left: `a * a = (a * e) * a = (a * (b * b⁻¹)) * a`.
++
++  First, turn the first `a` into `a * e`. A plain `rewrite [← mul_id a]` would change every `a` in the goal, so use `nth_rewrite`."
++  Hint (hidden := true) "Type `nth_rewrite 1 [← mul_id a]`."
+   nth_rewrite 1 [← mul_id a]
++  Hint "Now replace `e` by `b * b⁻¹`. The axiom `mul_inv b` says `b * b⁻¹ = e`, so rewrite with it from right to left."
++  Hint (hidden := true) "Type `rewrite [← mul_inv b]`."
+   rewrite [← mul_inv b]
++  Hint "Only the brackets differ now."
++  Hint (hidden := true) "Type `rewrite [← mul_assoc]`, then `rfl`."
+   rewrite [← mul_assoc]
+   rfl
+ 
+diff --git a/Game/Levels/GroupWorld/L03_inv_inv.lean b/Game/Levels/GroupWorld/L03_inv_inv.lean
+--- a/Game/Levels/GroupWorld/L03_inv_inv.lean
++++ b/Game/Levels/GroupWorld/L03_inv_inv.lean
+@@ -26,8 +26,16 @@
+ Let $G$ be a group and let $a ∈ G$. Then $(a⁻¹)⁻¹ = a$.
+ -/
+ Statement inv_inv (a : G) : a ⁻¹ ⁻¹ = a := by
++  Hint "Use the trick from the previous level: `a⁻¹⁻¹ = e * a⁻¹⁻¹ = (a * a⁻¹) * a⁻¹⁻¹ = a * (a⁻¹ * a⁻¹⁻¹)`. The last bracket is an element times its inverse (the element is `a⁻¹`), so it equals `e`.
++
++  Start by writing `a⁻¹⁻¹` as `e * a⁻¹⁻¹`."
++  Hint (hidden := true) "Type `rewrite [← id_mul a⁻¹⁻¹]`."
+   rewrite [← id_mul a⁻¹⁻¹]
++  Hint "Now replace `e` by `a * a⁻¹`."
++  Hint (hidden := true) "Type `rewrite [← mul_inv a]`."
+   rewrite [← mul_inv a]
++  Hint "Regroup, so that `a⁻¹ * a⁻¹⁻¹` appears. `mul_inv` turns it into `e`, because it has the form `x * x⁻¹` with `x = a⁻¹`."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`, then `rewrite [mul_inv]`, `rewrite [mul_id]` and `rfl`."
+   rewrite [mul_assoc]
+   rewrite [mul_inv]
+   rewrite [mul_id]
+diff --git a/Game/Levels/GroupWorld/L04_left_identity.lean b/Game/Levels/GroupWorld/L04_left_identity.lean
+--- a/Game/Levels/GroupWorld/L04_left_identity.lean
++++ b/Game/Levels/GroupWorld/L04_left_identity.lean
+@@ -24,8 +24,16 @@
+ Let $G$ be a group and let $a, b ∈ G$. If $a * b = b$ then $a = e$.
+ -/
+ Statement mul_left_eq_self {a b : G}  (h : a * b = b):  a = e := by
++  Hint "Here is the idea: `e = b * b⁻¹ = (a * b) * b⁻¹ = a * (b * b⁻¹) = a * e = a`, where the second step uses `h`.
++
++  Start by replacing `e` in the goal by `b * b⁻¹`."
++  Hint (hidden := true) "Type `rewrite [← mul_inv b]`."
+   rewrite [← mul_inv b]
++  Hint "Now use `h` from right to left to replace the first `b` (and only that one) by `a * b`."
++  Hint (hidden := true) "Type `nth_rewrite 1 [← h]`."
+   nth_rewrite 1 [← h]
++  Hint "Regroup, then simplify `b * b⁻¹` and the resulting `e`."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`, then `rewrite [mul_inv]`, `rewrite [mul_id]` and `rfl`."
+   rewrite [mul_assoc]
+   rewrite [mul_inv]
+   rewrite [mul_id]
+diff --git a/Game/Levels/GroupWorld/L05_solving_equations_one.lean b/Game/Levels/GroupWorld/L05_solving_equations_one.lean
+--- a/Game/Levels/GroupWorld/L05_solving_equations_one.lean
++++ b/Game/Levels/GroupWorld/L05_solving_equations_one.lean
+@@ -24,7 +24,11 @@
+ Let $G$ be a group and let $a, b, x ∈ G$. If $x * a = b$ then $x = b * a⁻¹$.
+ -/
+ Statement eq_mul_inv_of_mul_eq {a b x : G} (h : x * a = b) : x = b * a⁻¹ := by
++  Hint "By `h`, the `b` on the right-hand side is `x * a`. Replace it, and the right-hand side becomes `x * a * a⁻¹`, which simplifies to `x`."
++  Hint (hidden := true) "Type `rewrite [← h]`."
+   rewrite [← h]
++  Hint "Regroup so that `a * a⁻¹` appears, then simplify."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`, then `rewrite [mul_inv]`, `rewrite [mul_id]` and `rfl`."
+   rewrite [mul_assoc]
+   rewrite [mul_inv]
+   rewrite [mul_id]
+diff --git a/Game/Levels/GroupWorld/L06_left_inverse.lean b/Game/Levels/GroupWorld/L06_left_inverse.lean
+--- a/Game/Levels/GroupWorld/L06_left_inverse.lean
++++ b/Game/Levels/GroupWorld/L06_left_inverse.lean
+@@ -24,10 +24,19 @@
+ Let $G$ be a group and let $a, b ∈ G$. If $a * b = e$ then $a = b⁻¹$.
+ -/
+ Statement eq_inv_of_mul_eq_id {a b : G} (h : a * b = e) : a = b⁻¹ := by
++  Hint "Here is the idea: `a = a * e = a * (b * b⁻¹) = (a * b) * b⁻¹ = e * b⁻¹ = b⁻¹`, where the fourth step uses `h`.
++
++  Start by writing `a` as `a * e`."
++  Hint (hidden := true) "Type `rewrite [← mul_id a]`."
+   rewrite [← mul_id a]
++  Hint "Now replace `e` by `b * b⁻¹`."
++  Hint (hidden := true) "Type `rewrite [← mul_inv b]`."
+   rewrite [← mul_inv b]
++  Hint "Regroup so that `a * b` appears, then use `h`."
++  Hint (hidden := true) "Type `rewrite [← mul_assoc]`, then `rewrite [h]`."
+   rewrite [← mul_assoc]
+   rewrite [h]
++  Hint (hidden := true) "Type `rewrite [id_mul]`, then `rfl`."
+   rewrite [id_mul]
+   rfl
+ 
+diff --git a/Game/Levels/GroupWorld/L07_right_inverse.lean b/Game/Levels/GroupWorld/L07_right_inverse.lean
+--- a/Game/Levels/GroupWorld/L07_right_inverse.lean
++++ b/Game/Levels/GroupWorld/L07_right_inverse.lean
+@@ -21,10 +21,19 @@
+ Let $G$ be a group and let $a, b ∈ G$. If $a * b = e$ then $b = a⁻¹$.
+ -/
+ Statement inv_eq_of_mul_eq_id {a b : G} (h : a * b = e) : b = a⁻¹ := by
++  Hint "This time, multiply by `a⁻¹` on the left: `b = e * b = (a⁻¹ * a) * b = a⁻¹ * (a * b) = a⁻¹ * e = a⁻¹`, where the fourth step uses `h`.
++
++  Start by writing `b` as `e * b`."
++  Hint (hidden := true) "Type `rewrite [← id_mul b]`."
+   rewrite [← id_mul b]
++  Hint "Now replace `e` by `a⁻¹ * a`."
++  Hint (hidden := true) "Type `rewrite [← inv_mul a]`."
+   rewrite [← inv_mul a]
++  Hint "Regroup so that `a * b` appears, then use `h`."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`, then `rewrite [h]`."
+   rewrite [mul_assoc]
+   rewrite [h]
++  Hint (hidden := true) "Type `rewrite [mul_id]`, then `rfl`."
+   rewrite [mul_id]
+   rfl
+ 
+diff --git a/Game/Levels/GroupWorld/L08_product_inv.lean b/Game/Levels/GroupWorld/L08_product_inv.lean
+--- a/Game/Levels/GroupWorld/L08_product_inv.lean
++++ b/Game/Levels/GroupWorld/L08_product_inv.lean
+@@ -26,8 +26,14 @@
+ Let $G$ be a group and let $a, b ∈ G$. Then $(a * b)⁻¹ = b⁻¹ * a⁻¹$.
+ -/
+ Statement product_inv {a b : G} : (a * b)⁻¹ = b⁻¹ * a⁻¹ := by
++  Hint "Show that `b⁻¹ * a⁻¹` is the inverse of `a * b` by solving equations. The right-hand side has the form `y * a⁻¹`, and Level 5 (`eq_mul_inv_of_mul_eq`) says that to prove `x = y * a⁻¹` it suffices to prove `x * a = y`."
++  Hint (hidden := true) "Type `apply eq_mul_inv_of_mul_eq`."
+   apply eq_mul_inv_of_mul_eq
++  Hint "The goal now has the form `x = b⁻¹`, with `x = (a * b)⁻¹ * a`. Level 6 (`eq_inv_of_mul_eq_id`) says that it suffices to prove `x * b = e`."
++  Hint (hidden := true) "Type `apply eq_inv_of_mul_eq_id`."
+   apply eq_inv_of_mul_eq_id
++  Hint "Regroup `(a * b)⁻¹ * a * b` with `mul_assoc`, so that `(a * b)⁻¹ * (a * b)` appears, and use `inv_mul`."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`, then `rewrite [inv_mul]` and `rfl`."
+   rewrite [mul_assoc]
+   rewrite [inv_mul (a * b)]
+   rfl
+diff --git a/Game/Levels/GroupWorld/L09_left_cancellation.lean b/Game/Levels/GroupWorld/L09_left_cancellation.lean
+--- a/Game/Levels/GroupWorld/L09_left_cancellation.lean
++++ b/Game/Levels/GroupWorld/L09_left_cancellation.lean
+@@ -22,10 +22,20 @@
+ Let $G$ be a group and let $a, b, c ∈ G$. If $a * b = a * c$ then $b = c$.
+ -/
+ Statement mul_left_cancel (a b c : G) (h : a * b = a * c) : b = c := by
++  Hint "Multiply by `a⁻¹` on the left: `b = e * b = (a⁻¹ * a) * b = a⁻¹ * (a * b)`. Now `h` replaces `a * b` by `a * c`, and the same steps backwards give `c`.
++
++  Start by writing `b` as `e * b`."
++  Hint (hidden := true) "Type `rewrite [← id_mul b]`."
+   rewrite [← id_mul b]
++  Hint "Now replace `e` by `a⁻¹ * a`."
++  Hint (hidden := true) "Type `rewrite [← inv_mul a]`."
+   rewrite [← inv_mul a]
++  Hint "Regroup so that `a * b` appears, then use `h`."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`, then `rewrite [h]`."
+   rewrite [mul_assoc]
+   rewrite [h]
++  Hint "Now undo the first steps: regroup to `a⁻¹ * a * c` and simplify."
++  Hint (hidden := true) "Type `rewrite [← mul_assoc]`, then `rewrite [inv_mul]`, `rewrite [id_mul]` and `rfl`."
+   rewrite [← mul_assoc]
+   rewrite [inv_mul]
+   rewrite [id_mul]
+diff --git a/Game/Levels/GroupWorld/L10_solving_equations_two.lean b/Game/Levels/GroupWorld/L10_solving_equations_two.lean
+--- a/Game/Levels/GroupWorld/L10_solving_equations_two.lean
++++ b/Game/Levels/GroupWorld/L10_solving_equations_two.lean
+@@ -24,8 +24,16 @@
+ Let $G$ be a group and let $a, b, x ∈ G$. If $x = b * a⁻¹$ then $x * a = b$.
+ -/
+ Statement mul_eq_of_eq_mul_inv (a b x : G) (h : x = b * a⁻¹) : x * a = b := by
++  Hint "The obvious route: replace `x` by `b * a⁻¹` using `h`, and simplify `b * a⁻¹ * a` to `b`.
++
++  The alternative uses Level 9 (`mul_left_cancel`): to prove `y = z` it suffices to prove `c * y = c * z` for some element `c`. `apply mul_left_cancel x⁻¹` multiplies both sides on the left by `x⁻¹`."
++  Hint (hidden := true) "Either type `rewrite [h]`, or type `apply mul_left_cancel x⁻¹`."
+   apply mul_left_cancel x⁻¹
++  Hint "Replace the `x` in `x * a` by `b * a⁻¹`, but keep the `x` in `x⁻¹`. With `nth_rewrite`, the `x` inside `x⁻¹` is occurrence 1, and the `x` in `x * a` is occurrence 2."
++  Hint (hidden := true) "Type `nth_rewrite 2 [h]`."
+   nth_rewrite 2 [h]
++  Hint "Simplify `b * a⁻¹ * a` to `b`: regroup it, then use `inv_mul` and `mul_id`."
++  Hint (hidden := true) "Type `rewrite [mul_assoc b]`, then `rewrite [inv_mul]`, `rewrite [mul_id]` and `rfl`."
+   rewrite [mul_assoc b]
+   rewrite [inv_mul]
+   rewrite [mul_id]
+diff --git a/Game/Levels/GroupWorld/L11_comm.lean b/Game/Levels/GroupWorld/L11_comm.lean
+--- a/Game/Levels/GroupWorld/L11_comm.lean
++++ b/Game/Levels/GroupWorld/L11_comm.lean
+@@ -24,17 +24,36 @@
+ Let $G$ be a group. If, for all $x ∈ G$, $x * x = e$ then $G$ is a commutative group.
+ -/
+ Statement mul_comm_of_sq_eq_id {a b : G} (h : ∀ x : G, x * x = e) : a * b = b * a := by
++  Hint "Since `x * x = e` for every `x`, every element is its own inverse: `x = x⁻¹`. So `a * b = a⁻¹ * b⁻¹ = (b * a)⁻¹`, by Level 8, and `(b * a)⁻¹ = b * a`, because `(b * a) * (b * a) = e`.
++
++  Start by turning the `a` and the `b` on the left-hand side into `a⁻¹` and `b⁻¹`. For `a`, the chain is `a = a * e = a * (a * a⁻¹) = (a * a) * a⁻¹ = e * a⁻¹ = a⁻¹`. Use `nth_rewrite`, so that the right-hand side does not change."
++  Hint (hidden := true) "First put an `e` after `b` and after `a` on the left-hand side: `nth_rewrite 1 [← mul_id b]`, then `nth_rewrite 1 [← mul_id a]`."
+   nth_rewrite 1 [← mul_id b]
++  Hint (hidden := true) "Type `nth_rewrite 1 [← mul_id a]`."
+   nth_rewrite 1 [← mul_id a]
++  Hint "Replace the `e` after `a` by `a * a⁻¹`."
++  Hint (hidden := true) "Type `nth_rewrite 1 [← mul_inv a]`."
+   nth_rewrite 1 [← mul_inv a]
++  Hint "Regroup `a * (a * a⁻¹)` as `a * a * a⁻¹`, so that `h` can turn `a * a` into `e`."
++  Hint (hidden := true) "Type `nth_rewrite 2 [← mul_assoc]`. The first match of `← mul_assoc` is the whole left-hand side; the second is `a * (a * a⁻¹)`."
+   nth_rewrite 2 [← mul_assoc]
++  Hint "Now use `h` to turn `a * a` into `e`, then remove that `e`."
++  Hint (hidden := true) "Type `rewrite [h]`, then `rewrite [id_mul]`."
+   nth_rewrite 1 [h, id_mul]
++  Hint "The `a` has become `a⁻¹`. Do the same for `b`: replace the `e` after `b` by `b * b⁻¹`, regroup, and use `h`."
++  Hint (hidden := true) "Type `nth_rewrite 1 [← mul_inv b]`, then `nth_rewrite 2 [← mul_assoc]`, `rewrite [h]` and `rewrite [id_mul]`."
+   nth_rewrite 1 [← mul_inv b]
+   nth_rewrite 2 [← mul_assoc]
+   nth_rewrite 1 [h, id_mul]
++  Hint "The left-hand side is now `a⁻¹ * b⁻¹`. Which theorem from this world says that `(x * y)⁻¹ = y⁻¹ * x⁻¹`? Use it from right to left."
++  Hint (hidden := true) "Type `rewrite [← product_inv]`."
+   rewrite [← product_inv]
++  Hint "It remains to show that `b * a` is its own inverse. Level 7 (`inv_eq_of_mul_eq_id`) proves goals of the form `y = x⁻¹` from `x * y = e`. Turn the goal around first."
++  Hint (hidden := true) "Type `symm`, then `apply inv_eq_of_mul_eq_id`."
+   symm
+   apply inv_eq_of_mul_eq_id
++  Hint "This is `h` for `x = b * a`."
++  Hint (hidden := true) "Type `rewrite [h]`, then `rfl`."
+   rewrite [h]
+   rfl
+ 
+diff --git a/Game/Levels/GroupWorld/L12_inverse_semigroup.lean b/Game/Levels/GroupWorld/L12_inverse_semigroup.lean
+--- a/Game/Levels/GroupWorld/L12_inverse_semigroup.lean
++++ b/Game/Levels/GroupWorld/L12_inverse_semigroup.lean
+@@ -30,11 +30,14 @@
+ Statement (a : G) :
+     a * a⁻¹ * a = a ∧ a⁻¹ * a * a⁻¹ = a⁻¹ ∧ ∀ b : G, a * b * a = a → b * a * b = b → b = a⁻¹ := by
+   constructor
+-  · rewrite [mul_inv]
++  · Hint (hidden := true) "`mul_inv` turns `a * a⁻¹` into `e`, and `id_mul` removes the `e`."
++    rewrite [mul_inv]
+     rewrite [id_mul]
+     rfl
++  Hint (hidden := true) "Split the remaining goal again with `constructor`."
+   constructor
+-  · rewrite [inv_mul]
++  · Hint (hidden := true) "`inv_mul` turns `a⁻¹ * a` into `e`, and `id_mul` removes the `e`."
++    rewrite [inv_mul]
+     rewrite [id_mul]
+     rfl
+   Hint "Introduce `b` and the two hypotheses with `intro b h1 h2`."
+diff --git a/Game/Levels/InverseSemigroupWorld/L01_inverses.lean b/Game/Levels/InverseSemigroupWorld/L01_inverses.lean
+--- a/Game/Levels/InverseSemigroupWorld/L01_inverses.lean
++++ b/Game/Levels/InverseSemigroupWorld/L01_inverses.lean
+@@ -33,10 +33,16 @@
+ Let $S$ be an inverse semigroup. Then for all $a ∈ S$, $a * a⁻¹ * a = a$ and $a⁻¹ * a * a⁻¹ = a⁻¹$.
+ -/
+ Statement (a : S) : a * a⁻¹ * a = a ∧ a⁻¹ * a * a⁻¹ = a⁻¹ := by
++  Hint "The goal is an *and* of two equations. Split it into two goals first."
++  Hint (hidden := true) "Type `constructor`."
+   constructor
+-  · rewrite [mul_inv_mul]
++  · Hint "This equation is exactly the axiom `mul_inv_mul`."
++    Hint (hidden := true) "Type `rewrite [mul_inv_mul]`, then `rfl`."
++    rewrite [mul_inv_mul]
+     rfl
+-  · rewrite [inv_mul_inv]
++  · Hint "This equation is exactly the axiom `inv_mul_inv`."
++    Hint (hidden := true) "Type `rewrite [inv_mul_inv]`, then `rfl`."
++    rewrite [inv_mul_inv]
+     rfl
+ 
+ Conclusion "
+diff --git a/Game/Levels/InverseSemigroupWorld/L03_idempotents.lean b/Game/Levels/InverseSemigroupWorld/L03_idempotents.lean
+--- a/Game/Levels/InverseSemigroupWorld/L03_idempotents.lean
++++ b/Game/Levels/InverseSemigroupWorld/L03_idempotents.lean
+@@ -22,13 +22,22 @@
+ Let $S$ be an inverse semigroup. Then for all $a ∈ S$, $a * a⁻¹$ and $a⁻¹ * a$ are idempotent.
+ -/
+ Statement (a : S) : Idempotent (a * a⁻¹) ∧ Idempotent (a⁻¹ * a) := by
++  Hint "Split the goal into its two parts first."
++  Hint (hidden := true) "Type `constructor`."
+   constructor
+-  · rewrite [Idempotent]
++  · Hint "Unfold the definition: you must show `a * a⁻¹ * (a * a⁻¹) = a * a⁻¹`. Without brackets, the left-hand side is `a * a⁻¹ * a * a⁻¹`, and it starts with `a * a⁻¹ * a`, which an axiom simplifies."
++    Hint (hidden := true) "Type `rewrite [Idempotent]`."
++    rewrite [Idempotent]
++    Hint (hidden := true) "Type `rewrite [← mul_assoc]` to remove the brackets."
+     rewrite [← mul_assoc]
++    Hint (hidden := true) "Type `rewrite [mul_inv_mul]`, then `rfl`."
+     rewrite [mul_inv_mul]
+     rfl
+-  · rewrite [Idempotent]
++  · Hint "The same idea works here, with the other axiom: `a⁻¹ * a * (a⁻¹ * a)` without brackets starts with `a⁻¹ * a * a⁻¹`."
++    Hint (hidden := true) "Type `rewrite [Idempotent]`, then `rewrite [← mul_assoc]`."
++    rewrite [Idempotent]
+     rewrite [← mul_assoc]
++    Hint (hidden := true) "Type `rewrite [inv_mul_inv]`, then `rfl`."
+     rewrite [inv_mul_inv]
+     rfl
+ 
+diff --git a/Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean b/Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean
+--- a/Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean
++++ b/Game/Levels/InverseSemigroupWorld/L04_idempotent_self_inverse.lean
+@@ -25,6 +25,7 @@
+ Statement inv_of_idempotent (e : S) (h : Idempotent e) : e⁻¹ = e := by
+   Hint (hidden := true) "`rewrite [Idempotent] at h` turns `h` into an equation you can rewrite with."
+   rewrite [Idempotent] at h
++  Hint "Now proceed as in Level 2: turn the goal around with `symm`, so that it has the form `e = e⁻¹`, and then use `apply inv_unique`."
+   symm
+   apply inv_unique
+   · Hint (hidden := true) "Use `h` twice."
+diff --git a/Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean b/Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean
+--- a/Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean
++++ b/Game/Levels/InverseSemigroupWorld/L05_inverse_product_idempotent.lean
+@@ -24,10 +24,20 @@
+ Let $S$ be an inverse semigroup and let $a, b ∈ S$. Let $x = (a * b)⁻¹$. Then $b * x * a$ is an idempotent.
+ -/
+ Statement inv_prod_idempotent (a b x : S) (h : x = (a * b)⁻¹) : Idempotent (b * x * a) := by
++  Hint "You have to show `(b * x * a) * (b * x * a) = b * x * a`. The idea: after regrouping, the middle of the left-hand side is `x * (a * b) * x`. Since `x = (a * b)⁻¹`, this is `(a * b)⁻¹ * (a * b) * (a * b)⁻¹`, which the axiom `inv_mul_inv` simplifies to `(a * b)⁻¹`, that is, to `x`.
++
++  Start by unfolding the definition of an idempotent."
++  Hint (hidden := true) "Type `rewrite [Idempotent]`."
+   rewrite [Idempotent]
++  Hint "The left-hand side has the form `p * q * r * (p * q * r)`. Which theorem from Semigroup World regroups such a product? Look in the **Theorems** tab."
++  Hint (hidden := true) "Type `rewrite [sq_assoc]`."
+   rewrite [sq_assoc]
++  Hint "Group `a * b` together inside the middle bracket, then replace `x` using `h`."
++  Hint (hidden := true) "Type `rewrite [mul_assoc x]`, then `rewrite [h]`."
+   rewrite [mul_assoc x]
+   rewrite [h]
++  Hint "The middle bracket is now an instance of an inverse semigroup axiom."
++  Hint (hidden := true) "Type `rewrite [inv_mul_inv]`, then `rfl`."
+   rewrite [inv_mul_inv]
+   rfl
+ 
+diff --git a/Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean b/Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean
+--- a/Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean
++++ b/Game/Levels/InverseSemigroupWorld/L06_idempotent_inverse.lean
+@@ -26,35 +26,49 @@
+ Let $S$ be an inverse semigroup and let $a, b ∈ S$ be idempotents. Let $x = (a * b)⁻¹$. Then $b * x * a = (a * b)⁻¹$.
+ -/
+ Statement idempotent_inv (a b x : S) (h : x = (a * b)⁻¹) (ha : Idempotent a) (hb : Idempotent b) : b * x * a = (a * b)⁻¹ := by
++  Hint "The goal has the form `y = (a * b)⁻¹`, which is what `inv_unique` proves. Apply it to get the two equations that say `b * x * a` is an inverse of `a * b`."
++  Hint (hidden := true) "Type `apply inv_unique`."
+   apply inv_unique
+-  · Hint (hidden := true) "Use `ha` and `hb` to remove the repeated `a` and `b`, then `h` and `mul_inv_mul`."
++  · Hint "Regroup the left-hand side to expose `b * b` and `a * a`. Use `hb` to reduce `b * b` to `b` and `ha` to reduce `a * a` to `a`. What is left is `a * b * x * (a * b)`, and with `h` this is `a * b * (a * b)⁻¹ * (a * b)`, an instance of `mul_inv_mul`."
++    Hint (hidden := true) "Use `ha` and `hb` to remove the repeated `a` and `b`, then `h` and `mul_inv_mul`."
+     nth_rewrite 1 [mul_assoc a]
+     rewrite [mul_assoc b]
+     rewrite [← mul_assoc b]
+     rewrite [hb]
++    Hint "The `b * b` is gone. Now regroup so that `a * a` appears."
++    Hint (hidden := true) "One way: `nth_rewrite 1 [← mul_assoc a]`, `rewrite [mul_assoc]`, `rewrite [mul_assoc x]`, `rewrite [← mul_assoc a]`, then `rewrite [ha]`."
+     nth_rewrite 1 [← mul_assoc a]
+     rewrite [mul_assoc]
+     rewrite [mul_assoc x]
+     rewrite [← mul_assoc a]
+     rewrite [ha]
++    Hint "Both idempotents are used. Regroup the left-hand side as `a * b * x * (a * b)` and replace `x` using `h`."
++    Hint (hidden := true) "Type `rewrite [← mul_assoc (a * b)]`, then `rewrite [h]` and `rewrite [mul_inv_mul]`."
+     rewrite [← mul_assoc (a * b)]
+     rewrite [h]
+     rewrite [mul_inv_mul]
+     rfl
+-  · Hint (hidden := true) "Start with `rewrite [← mul_assoc (b * x * a) a b]` to bring `a * a` together. The theorem from the previous level will help at the end."
++  · Hint "Again, regroup until `a * a` and `b * b` appear, and remove them with `ha` and `hb`. What is left is `b * x * a * (b * x * a)`, and Level 5 (`inv_prod_idempotent`) says that `b * x * a` is an idempotent."
++    Hint (hidden := true) "Start with `rewrite [← mul_assoc (b * x * a) a b]` to bring `a * a` together. The theorem from the previous level will help at the end."
+     rewrite [← mul_assoc (b * x * a) a b]
+     nth_rewrite 1 [mul_assoc b]
+     rewrite [mul_assoc b]
+     rewrite [mul_assoc x]
+     rewrite [ha]
++    Hint "The `a * a` is gone. Now bring the two `b`s in the middle together."
++    Hint (hidden := true) "One way: `rewrite [mul_assoc]`, `nth_rewrite 2 [mul_assoc b]`, `nth_rewrite 2 [← mul_assoc b]`, then `rewrite [hb]`."
+     rewrite [mul_assoc]
+     nth_rewrite 2 [mul_assoc b]
+     nth_rewrite 2 [← mul_assoc b]
+     rewrite [hb]
++    Hint "Now regroup both factors as `b * x * a`. Then the goal says that `b * x * a` is an idempotent. Because `Idempotent y` means `y * y = y`, you can rewrite with `inv_prod_idempotent`; Lean will then ask you to prove its hypothesis."
++    Hint (hidden := true) "Type `nth_rewrite 1 [← mul_assoc b]` twice, then `rewrite [inv_prod_idempotent]` and `rfl`."
+     nth_rewrite 1 [← mul_assoc b]
+     nth_rewrite 1 [← mul_assoc b]
+     rewrite [inv_prod_idempotent]
+     rfl
++    Hint "This is the hypothesis of `inv_prod_idempotent`, and you already have it."
++    Hint (hidden := true) "Type `exact h`."
+     exact h
+ 
+ Conclusion "
+diff --git a/Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean b/Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean
+--- a/Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean
++++ b/Game/Levels/InverseSemigroupWorld/L08_idempotents_commute.lean
+@@ -28,15 +28,18 @@
+   Hint "Now the goal has the form `(a * b)⁻¹ = b * a`. After `symm`, you can `apply inv_unique`."
+   symm
+   apply inv_unique
+-  · Hint (hidden := true) "`rewrite [Idempotent] at ha hb` lets you use `ha` and `hb` to remove `a * a` and `b * b`. Rearrange the brackets with `mul_assoc` until they appear."
++  · Hint "Unfold `Idempotent` in `{ha}` and `{hb}`, so that they replace `{a} * {a}` by `{a}` and `{b} * {b}` by `{b}`. Rearrange the brackets with `mul_assoc` until these products appear, and finish with Level 7."
++    Hint (hidden := true) "Start with `rewrite [Idempotent] at {ha} {hb}`."
+     rewrite [Idempotent] at ha hb
++    Hint (hidden := true) "Expose `{b} * {b}`: `rewrite [← mul_assoc ({a} * {b}) {b} {a}]`, then `rewrite [mul_assoc {a} {b} {b}]` and `rewrite [{hb}]`."
+     rewrite [← mul_assoc (a * b) b a]
+     rewrite [mul_assoc a b b]
+     rewrite [hb]
++    Hint (hidden := true) "Expose `{a} * {a}`: `rewrite [← mul_assoc ({a} * {b} * {a}) {a} {b}]`, then `rewrite [mul_assoc ({a} * {b}) {a} {a}]` and `rewrite [{ha}]`."
+     rewrite [← mul_assoc (a * b * a) a b]
+     rewrite [mul_assoc (a * b) a a]
+     rewrite [ha]
+-    Hint (hidden := true) "The goal says that `a * b` is an idempotent, up to brackets. Level 7 helps."
++    Hint (hidden := true) "The goal says that `{a} * {b}` is an idempotent, up to brackets. Level 7 helps: `rewrite [mul_assoc ({a} * {b}) {a} {b}]`, then `exact idempotent_mul {a} {b} {ha} {hb}`."
+     rewrite [mul_assoc (a * b) a b]
+     exact idempotent_mul a b ha hb
+   · rewrite [Idempotent] at ha hb
+diff --git a/Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean b/Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean
+--- a/Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean
++++ b/Game/Levels/InverseSemigroupWorld/L09_product_inverse.lean
+@@ -25,37 +25,53 @@
+ Let $S$ be an inverse semigroup and let $a, b ∈ S$. Then $(a * b)⁻¹ = b⁻¹ * a⁻¹$.
+ -/
+ Statement product_inv (a b : S) : (a * b)⁻¹ = b⁻¹ * a⁻¹ := by
++  Hint "By `inv_unique`, it suffices to show that `b⁻¹ * a⁻¹` is an inverse of `a * b`, that is, `x = a * b` and `y = b⁻¹ * a⁻¹` satisfy `x * y * x = x` and `y * x * y = y`. As in Level 2, the goal must first have the form `y = x⁻¹`."
++  Hint (hidden := true) "Type `symm`, then `apply inv_unique`."
+   symm
+   apply inv_unique
+   · Hint "Rearrange the brackets until you can see `(b * b⁻¹) * (a⁻¹ * a)`, then swap them with `rewrite [idempotent_comm (b * b⁻¹) (a⁻¹ * a)]`."
++    Hint (hidden := true) "First remove the brackets: `rewrite [← mul_assoc (a * b) b⁻¹ a⁻¹]`, then `rewrite [← mul_assoc (a * b * b⁻¹ * a⁻¹) a b]`."
+     rewrite [← mul_assoc (a * b) b⁻¹ a⁻¹]
+     rewrite [← mul_assoc (a * b * b⁻¹ * a⁻¹) a b]
++    Hint "All brackets are gone. Now put brackets around `b * b⁻¹`, around `a⁻¹ * a`, and then around the product of these two, so that the goal becomes `a * (b * b⁻¹ * (a⁻¹ * a)) * b = a * b`."
++    Hint (hidden := true) "Type `rewrite [mul_assoc a b b⁻¹]`, `rewrite [mul_assoc (a * (b * b⁻¹)) a⁻¹ a]`, then `rewrite [mul_assoc a (b * b⁻¹) (a⁻¹ * a)]`."
+     rewrite [mul_assoc a b b⁻¹]
+     rewrite [mul_assoc (a * (b * b⁻¹)) a⁻¹ a]
+     rewrite [mul_assoc a (b * b⁻¹) (a⁻¹ * a)]
++    Hint "Now swap the two idempotents `b * b⁻¹` and `a⁻¹ * a` with `idempotent_comm`. Lean will add two goals afterwards: that `b * b⁻¹` and `a⁻¹ * a` are idempotents."
++    Hint (hidden := true) "Type `rewrite [idempotent_comm (b * b⁻¹) (a⁻¹ * a)]`."
+     rewrite [idempotent_comm (b * b⁻¹) (a⁻¹ * a)]
+-    · rewrite [← mul_assoc a (a⁻¹ * a) (b * b⁻¹)]
++    · Hint "After the swap, the factors read `a`, `a⁻¹`, `a`, `b`, `b⁻¹`, `b`. Regroup so that `a * a⁻¹ * a` and then `b * b⁻¹ * b` appear, and simplify each with `mul_inv_mul`."
++      Hint (hidden := true) "Type `rewrite [← mul_assoc a (a⁻¹ * a) (b * b⁻¹)]`, `rewrite [← mul_assoc a a⁻¹ a]` and `rewrite [mul_inv_mul]`. Then `rewrite [mul_assoc a (b * b⁻¹) b]` and `rewrite [mul_inv_mul]`."
++      rewrite [← mul_assoc a (a⁻¹ * a) (b * b⁻¹)]
+       rewrite [← mul_assoc a a⁻¹ a]
+       rewrite [mul_inv_mul]
+       rewrite [mul_assoc a (b * b⁻¹) b]
+       rewrite [mul_inv_mul]
+       rfl
+-    · Hint (hidden := true) "You proved that `a * a⁻¹` is an idempotent in Level 3: repeat that proof."
++    · Hint (hidden := true) "`b * b⁻¹` is idempotent by the argument of Level 3 with `b` in place of `a`: `rewrite [Idempotent]`, `rewrite [← mul_assoc]`, `rewrite [mul_inv_mul]`."
+       rewrite [Idempotent]
+       rewrite [← mul_assoc]
+       rewrite [mul_inv_mul]
+       rfl
+-    · rewrite [Idempotent]
++    · Hint (hidden := true) "`a⁻¹ * a` is idempotent by the second part of Level 3: `rewrite [Idempotent]`, `rewrite [← mul_assoc]`, `rewrite [inv_mul_inv]`."
++      rewrite [Idempotent]
+       rewrite [← mul_assoc]
+       rewrite [inv_mul_inv]
+       rfl
+-  · rewrite [← mul_assoc (b⁻¹ * a⁻¹) a b]
++  · Hint "Same pattern as the first identity: group `(a⁻¹ * a) * (b * b⁻¹)`, swap the two idempotents with `idempotent_comm`, then use `inv_mul_inv` twice."
++    Hint (hidden := true) "First remove the brackets: `rewrite [← mul_assoc (b⁻¹ * a⁻¹) a b]`, then `rewrite [← mul_assoc (b⁻¹ * a⁻¹ * a * b) b⁻¹ a⁻¹]`."
++    rewrite [← mul_assoc (b⁻¹ * a⁻¹) a b]
+     rewrite [← mul_assoc (b⁻¹ * a⁻¹ * a * b) b⁻¹ a⁻¹]
++    Hint (hidden := true) "Now group: `rewrite [mul_assoc b⁻¹ a⁻¹ a]`, `rewrite [mul_assoc (b⁻¹ * (a⁻¹ * a)) b b⁻¹]` and `rewrite [mul_assoc b⁻¹ (a⁻¹ * a) (b * b⁻¹)]`."
+     rewrite [mul_assoc b⁻¹ a⁻¹ a]
+     rewrite [mul_assoc (b⁻¹ * (a⁻¹ * a)) b b⁻¹]
+     rewrite [mul_assoc b⁻¹ (a⁻¹ * a) (b * b⁻¹)]
++    Hint (hidden := true) "Type `rewrite [idempotent_comm (a⁻¹ * a) (b * b⁻¹)]`."
+     rewrite [idempotent_comm (a⁻¹ * a) (b * b⁻¹)]
+-    · rewrite [← mul_assoc b⁻¹ (b * b⁻¹) (a⁻¹ * a)]
++    · Hint "Now regroup so that `b⁻¹ * b * b⁻¹` and then `a⁻¹ * a * a⁻¹` appear, and simplify each with `inv_mul_inv`."
++      Hint (hidden := true) "Type `rewrite [← mul_assoc b⁻¹ (b * b⁻¹) (a⁻¹ * a)]`, `rewrite [← mul_assoc b⁻¹ b b⁻¹]` and `rewrite [inv_mul_inv]`. Then `rewrite [mul_assoc b⁻¹ (a⁻¹ * a) a⁻¹]` and `rewrite [inv_mul_inv]`."
++      rewrite [← mul_assoc b⁻¹ (b * b⁻¹) (a⁻¹ * a)]
+       rewrite [← mul_assoc b⁻¹ b b⁻¹]
+       rewrite [inv_mul_inv]
+       rewrite [mul_assoc b⁻¹ (a⁻¹ * a) a⁻¹]
+diff --git a/Game/Levels/MonoidWorld/L01_identities.lean b/Game/Levels/MonoidWorld/L01_identities.lean
+--- a/Game/Levels/MonoidWorld/L01_identities.lean
++++ b/Game/Levels/MonoidWorld/L01_identities.lean
+@@ -29,7 +29,11 @@
+ In a monoid $M$, $∀ a ∈ M, e * a = a * e$.
+ -/
+ Statement (a : M) : e * a = a * e := by
++  Hint "Both sides are equal to `a`. `id_mul` turns `e * a` into `a`, and `mul_id` turns `a * e` into `a`."
++  Hint (hidden := true) "Type `rewrite [id_mul]`."
+   rewrite [id_mul]
++  Hint "Now remove the `e` on the right-hand side."
++  Hint (hidden := true) "Type `rewrite [mul_id]`, then `rfl`."
+   rewrite [mul_id]
+   rfl
+ 
+diff --git a/Game/Levels/MonoidWorld/L02_id_id.lean b/Game/Levels/MonoidWorld/L02_id_id.lean
+--- a/Game/Levels/MonoidWorld/L02_id_id.lean
++++ b/Game/Levels/MonoidWorld/L02_id_id.lean
+@@ -17,7 +17,10 @@
+ 
+ /-- For all $a, b ∈ M$, $e * a * b * e = a * b$. -/
+ Statement (a b : M) : e * a * b * e = a * b := by
++  Hint "Remember that `e * a * b * e` means `((e * a) * b) * e`. A rewrite finds its pattern anywhere in the goal, even inside brackets, so `id_mul` removes the first `e` and `mul_id` the last one."
++  Hint (hidden := true) "Type `rewrite [id_mul]`."
+   rewrite [id_mul]
++  Hint (hidden := true) "Type `rewrite [mul_id]`, then `rfl`."
+   rewrite [mul_id]
+   rfl
+ 
+diff --git a/Game/Levels/MonoidWorld/L03_id_unique.lean b/Game/Levels/MonoidWorld/L03_id_unique.lean
+--- a/Game/Levels/MonoidWorld/L03_id_unique.lean
++++ b/Game/Levels/MonoidWorld/L03_id_unique.lean
+@@ -20,8 +20,14 @@
+ In a monoid, the identity element is unique.
+ -/
+ Statement id_unique (f : M) (h1 : ∀ a, f * a = a) (h2 : ∀ a, a * f = a) : f = e := by
++  Hint "The hypothesis `h1` holds for *every* `a`. Which choice of `a` turns `f * a = a` into something useful? Try the identity element `e` itself."
++  Hint (hidden := true) "Type `specialize h1 e`."
+   specialize h1 e
++  Hint "Now `h1` says `f * e = e`. Simplify the left-hand side of `h1` with the identity axiom that removes an `e` on the right."
++  Hint (hidden := true) "Type `rewrite [mul_id] at h1`."
+   rewrite [mul_id] at h1
++  Hint "`h1` is now exactly the goal."
++  Hint (hidden := true) "Type `exact h1`."
+   exact h1
+ 
+ Conclusion "
+diff --git a/Game/Levels/MonoidWorld/L04_partial_inv.lean b/Game/Levels/MonoidWorld/L04_partial_inv.lean
+--- a/Game/Levels/MonoidWorld/L04_partial_inv.lean
++++ b/Game/Levels/MonoidWorld/L04_partial_inv.lean
+@@ -19,10 +19,19 @@
+ Let $a$ be an element of a monoid $M$. If there exist elements $b, c ∈ M$ such that $a * b = e$ and $c * a = e$ then $b = c$.
+ -/
+ Statement (a b c : M) (h1 : a * b = e) (h2 : c * a = e) : b = c := by
++  Hint "Compute the product `c * a * b` in two ways: `(c * a) * b = e * b = b` by `h2`, and `c * (a * b) = c * e = c` by `h1`. So `b = c`.
++
++  In Lean, start from `b`: write it as `e * b`, then replace that `e` by `c * a`."
++  Hint (hidden := true) "`id_mul b` says `e * b = b`. Rewrite with it from right to left: `rewrite [← id_mul b]`."
+   rewrite [← id_mul b]
++  Hint "Now replace `e` by `c * a`, using `h2` from right to left."
++  Hint (hidden := true) "Type `rewrite [← h2]`."
+   rewrite [← h2]
++  Hint "Regroup the left-hand side so that `a * b` appears, and then use `h1`."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`, then `rewrite [h1]`."
+   rewrite [mul_assoc]
+   rewrite [h1]
++  Hint (hidden := true) "Remove the `e` with `rewrite [mul_id]`, then use `rfl`."
+   rewrite [mul_id]
+   rfl
+ 
+diff --git a/Game/Levels/MonoidWorld/L05_commutativity.lean b/Game/Levels/MonoidWorld/L05_commutativity.lean
+--- a/Game/Levels/MonoidWorld/L05_commutativity.lean
++++ b/Game/Levels/MonoidWorld/L05_commutativity.lean
+@@ -26,7 +26,10 @@
+ Let $M$ be a commutative monoid. Then $*$ is commutative: $\forall a, b \in M,  a * b = b * a$.
+ -/
+ Statement (a b c : M) : a * b = b * a := by
++  Hint "The goal is exactly the commutative rule `mul_comm`: rewriting with it swaps the two factors on the left-hand side."
++  Hint (hidden := true) "Type `rewrite [mul_comm]`."
+   rewrite [mul_comm]
++  Hint "Both sides are now the same, so `rfl` closes the goal."
+   rfl
+ 
+ Conclusion "
+diff --git a/Game/Levels/MonoidWorld/L06_comm_from_assoc.lean b/Game/Levels/MonoidWorld/L06_comm_from_assoc.lean
+--- a/Game/Levels/MonoidWorld/L06_comm_from_assoc.lean
++++ b/Game/Levels/MonoidWorld/L06_comm_from_assoc.lean
+@@ -7,7 +7,7 @@
+ Title "Proving Commutativity"
+ 
+ Introduction "
+-In this level you will show that commutativity follows from an associativity like property.
++In this level you will show that commutativity follows from an associativity-like property.
+ "
+ 
+ open MyMonoid
+@@ -18,9 +18,15 @@
+ Let $M$ be a monoid and let $a, b ∈ M$. If, $\forall x, y, z ∈ M$, $x * (y * z) = (x * z) * y$ then $a * b = b * a$.
+ -/
+ Statement {a b : M} (h : ∀ x y z : M, x * (y * z) = (x * z) * y) : a * b = b * a := by
++  Hint "The hypothesis `h` holds for all `x`, `y` and `z`. Choose them so that `h` becomes the goal: with `x = e`, `y = a` and `z = b` it says `e * (a * b) = e * b * a`, and the identity axioms remove the `e`s."
++  Hint (hidden := true) "Type `specialize h e a b`."
+   specialize h e a b
++  Hint "Now remove the two `e`s from `h`. Each `rewrite [id_mul] at h` removes one of them."
++  Hint (hidden := true) "Type `rewrite [id_mul] at h` twice."
+   rewrite [id_mul] at h
+   rewrite [id_mul] at h
++  Hint "`h` is now exactly the goal."
++  Hint (hidden := true) "Type `exact h`."
+   exact h
+ 
+ Conclusion "
+diff --git a/Game/Levels/SemigroupWorld/L01_associativity.lean b/Game/Levels/SemigroupWorld/L01_associativity.lean
+--- a/Game/Levels/SemigroupWorld/L01_associativity.lean
++++ b/Game/Levels/SemigroupWorld/L01_associativity.lean
+@@ -32,7 +32,10 @@
+ Let $S$ be a semigroup. Then $*$ is associative: $∀ a, b, c \in S, (a * b) * c = a * (b * c)$.
+ -/
+ Statement (a b c : S) : (a * b) * c = a * (b * c) := by
++  Hint "The goal is exactly the associative rule `mul_assoc`: rewriting with it moves the brackets of the left-hand side to the right."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`."
+   rewrite [mul_assoc]
++  Hint "Both sides are now the same, so `rfl` closes the goal."
+   rfl
+ 
+ Conclusion "
+diff --git a/Game/Levels/SemigroupWorld/L02_using_assoc.lean b/Game/Levels/SemigroupWorld/L02_using_assoc.lean
+--- a/Game/Levels/SemigroupWorld/L02_using_assoc.lean
++++ b/Game/Levels/SemigroupWorld/L02_using_assoc.lean
+@@ -21,10 +21,18 @@
+ Let $S$ be a semigroup. Then for all $a, b, c∈ S$, $(a * b * c) * (a * b * c) = a * (b * c * a * b) * c$.
+ -/
+ Statement sq_assoc (a b c: S) : (a * b * c) * (a * b * c) = a * (b * c * a * b) * c := by
++  Hint "Both sides are the same product `a`, `b`, `c`, `a`, `b`, `c`; only the brackets differ. Use `mul_assoc` to move the brackets of the left-hand side until it looks like the right-hand side.
++
++  `mul_assoc` rewrites from left to right, `← mul_assoc` from right to left. You can name the first element, as in `mul_assoc a`, to say which product to regroup, and `nth_rewrite` lets you choose which match to rewrite."
++  Hint (hidden := true) "One way: first gather everything after the first `a` into one bracket. `nth_rewrite 1 [mul_assoc a]` does one step of this; use it twice."
+   nth_rewrite 1 [mul_assoc a]
+   nth_rewrite 1 [mul_assoc a]
++  Hint "The left-hand side is now `a * (…)`, like the start of the right-hand side. Next, remove the inner brackets in `b * c * (a * b * c)`."
++  Hint (hidden := true) "`rewrite [← mul_assoc (b * c)]` removes one pair of brackets. Use it twice."
+   rewrite [← mul_assoc (b * c)]
+   rewrite [← mul_assoc (b * c)]
++  Hint "Now only the last `c` has to be split off: the left-hand side should become `a * (b * c * a * b) * c`."
++  Hint (hidden := true) "Type `nth_rewrite 1 [← mul_assoc a]`, then `rfl`."
+   nth_rewrite 1 [← mul_assoc a]
+   rfl
+ 
+diff --git a/Game/Levels/SemigroupWorld/L04_prod_idempotent.lean b/Game/Levels/SemigroupWorld/L04_prod_idempotent.lean
+--- a/Game/Levels/SemigroupWorld/L04_prod_idempotent.lean
++++ b/Game/Levels/SemigroupWorld/L04_prod_idempotent.lean
+@@ -17,7 +17,7 @@
+ Let $S$ be a semigroup and let $a, b ∈ S$. If $a * b * a = a$, then $a * b$ is an idempotent.
+ -/
+ Statement (a b: S) (h : a * b * a = a) : Idempotent (a * b) := by
+-  Hint (hidden := true) "Try 'rewrite [Idempotent]' to use the definition of an element being an idempotent."
++  Hint (hidden := true) "Try `rewrite [Idempotent]` to use the definition of an element being an idempotent."
+   rewrite [Idempotent]
+   rewrite [← mul_assoc]
+   rewrite [h]
+diff --git a/Game/Levels/SemigroupWorld/L05_commutativity.lean b/Game/Levels/SemigroupWorld/L05_commutativity.lean
+--- a/Game/Levels/SemigroupWorld/L05_commutativity.lean
++++ b/Game/Levels/SemigroupWorld/L05_commutativity.lean
+@@ -25,7 +25,10 @@
+ Let $S$ be a commutative semigroup. Then $*$ is commutative: $\forall a, b \in S,  a * b = b * a$.
+ -/
+ Statement (a b c : S) : a * b = b * a := by
++  Hint "The goal is exactly the commutative rule `mul_comm`: rewriting with it swaps the two factors on the left-hand side."
++  Hint (hidden := true) "Type `rewrite [mul_comm]`."
+   rewrite [mul_comm]
++  Hint "Both sides are now the same, so `rfl` closes the goal."
+   rfl
+ 
+ Conclusion "
+diff --git a/Game/Levels/SemigroupWorld/L06_using_comm.lean b/Game/Levels/SemigroupWorld/L06_using_comm.lean
+--- a/Game/Levels/SemigroupWorld/L06_using_comm.lean
++++ b/Game/Levels/SemigroupWorld/L06_using_comm.lean
+@@ -18,7 +18,13 @@
+ Let $S$ be a commutative semigroup. Then for all $a, b, c ∈ S$, $a * (b * c) = c * b * a$.
+ -/
+ Statement (a b c: S) : (a * (b * c)) = c * b * a := by
++  Hint "On the right, `a` comes last and `b` and `c` are swapped. So swap twice: first the outer product `a * (b * c)`, so that `a` moves to the end, and then `b * c`.
++
++  `rewrite [mul_comm]` swaps the first product that Lean finds, here the whole left-hand side. To swap a particular product, name its factors: `mul_comm b c` is the statement `b * c = c * b`."
++  Hint (hidden := true) "Type `rewrite [mul_comm]`."
+   rewrite [mul_comm]
++  Hint "Now swap `b` and `c`. A plain `rewrite [mul_comm]` would swap the whole left-hand side back, so name the factors."
++  Hint (hidden := true) "Type `rewrite [mul_comm b c]`, then `rfl`."
+   rewrite [mul_comm b c]
+   rfl
+ 
+diff --git a/Game/Levels/SemigroupWorld/L07_idempotent_prod.lean b/Game/Levels/SemigroupWorld/L07_idempotent_prod.lean
+--- a/Game/Levels/SemigroupWorld/L07_idempotent_prod.lean
++++ b/Game/Levels/SemigroupWorld/L07_idempotent_prod.lean
+@@ -17,12 +17,24 @@
+ 
+ /--Let $S$ be a commutative semigroup and let $a, b ∈ S$. If $a$ and $b$ are idempotents then so is $a * b$.-/
+ Statement (a b : S) (ha : Idempotent a) (hb : Idempotent b) : Idempotent (a * b) := by
++  Hint "You have to show `(a * b) * (a * b) = a * b`. The idea: swap the middle `b * a` to `a * b` using commutativity. Then `a * a` and `b * b` appear, and `ha` and `hb` turn them into `a` and `b`.
++
++  Start by unfolding the definition of an idempotent."
++  Hint (hidden := true) "Type `rewrite [Idempotent]`."
+   rewrite [Idempotent]
++  Hint "Regroup the left-hand side as `a * (b * a) * b`: first remove the brackets with `← mul_assoc`, then put new ones around `b * a`."
++  Hint (hidden := true) "Type `rewrite [← mul_assoc]`, then `rewrite [mul_assoc a b a]`."
+   rewrite [← mul_assoc]
+   rewrite [mul_assoc a b a]
++  Hint "Now swap the middle product."
++  Hint (hidden := true) "Type `rewrite [mul_comm b a]`."
+   rewrite [mul_comm b a]
++  Hint "Bring the two `a`s together, then use `ha`. Since `Idempotent a` means `a * a = a`, you can rewrite with `ha` directly."
++  Hint (hidden := true) "Type `rewrite [← mul_assoc a a b]`, then `rewrite [ha]`."
+   rewrite [← mul_assoc a a b]
+   rewrite [ha]
++  Hint "Do the same for the two `b`s."
++  Hint (hidden := true) "Type `rewrite [mul_assoc]`, then `rewrite [hb]`."
+   rewrite [mul_assoc]
+   rewrite [hb]
+   rfl
+diff --git a/Game/Levels/TutorialWorld.lean b/Game/Levels/TutorialWorld.lean
+--- a/Game/Levels/TutorialWorld.lean
++++ b/Game/Levels/TutorialWorld.lean
+@@ -15,7 +15,7 @@
+ Title "Tutorial World"
+ 
+ Introduction "
+-The individual syntax that we're going to learn in this tutorial are all examples of what are called **tactics** in Lean.
++The individual pieces of syntax that we're going to learn in this tutorial are all examples of what are called **tactics** in Lean.
+ 
+ Tactics are used to write proofs of theorems. You can think of the finished proof as a programme. If Lean accepts the programme without any errors, then we can be very sure that our proof of the theorem is correct. This, in short, is what formalising mathematics is all about.
+ 
+diff --git a/Game/Levels/TutorialWorld/L01_reflexive.lean b/Game/Levels/TutorialWorld/L01_reflexive.lean
+--- a/Game/Levels/TutorialWorld/L01_reflexive.lean
++++ b/Game/Levels/TutorialWorld/L01_reflexive.lean
+@@ -23,6 +23,8 @@
+ 
+ /--If $x$ is a natural number, then $x = x$.-/
+ Statement (x : MyNat): x = x := by
++  Hint "Both sides of the goal `x = x` are exactly the same, and this is precisely the kind of statement that `rfl` proves."
++  Hint (hidden := true) "Type `rfl` and press Enter."
+   rfl
+ 
+ Conclusion "
+@@ -30,7 +32,7 @@
+ 
+ Before we move on to the next level, let's take a moment to understand what we've just done, as all future levels will look similar to this one.
+ 
+-Under **Objects**, we see `x : ℕ`. This means that `x` is a natural number. The fact that `:` is used instead of the set membership relation `∈` hints that the mathematical foundations upon which Lean is built is not axiomatic set theory, but this isn't something that you need to worry about for now.
++Under **Objects**, we see `x : ℕ`. This means that `x` is a natural number. The fact that `:` is used instead of the set membership relation `∈` hints that the mathematical foundations upon which Lean is built are not axiomatic set theory, but this isn't something that you need to worry about for now.
+ 
+ The **Goal** is the current state of our proof. In this case, we immediately *closed the goal* by using the `rfl` tactic, but in general we will update the goal using local assumptions or known theorems before closing it and thus completing the proof.
+ "
+diff --git a/Game/Levels/TutorialWorld/L03_nth_rewrite.lean b/Game/Levels/TutorialWorld/L03_nth_rewrite.lean
+--- a/Game/Levels/TutorialWorld/L03_nth_rewrite.lean
++++ b/Game/Levels/TutorialWorld/L03_nth_rewrite.lean
+@@ -8,7 +8,7 @@
+ Introduction "
+ The `nth_rewrite` tactic allows you to rewrite one particular occurrence of a term.
+ 
+-For example, in the current goal we can replace the second occurrence of `x` with `y` by entering `nth_rewrite 2 [h]`.
++For example, in the current goal we can replace the second occurrence of `x` with `z` by entering `nth_rewrite 2 [h]`.
+ 
+ Try it out and then complete the proof.
+ "
+diff --git a/Game/Levels/TutorialWorld/L04_exact.lean b/Game/Levels/TutorialWorld/L04_exact.lean
+--- a/Game/Levels/TutorialWorld/L04_exact.lean
++++ b/Game/Levels/TutorialWorld/L04_exact.lean
+@@ -17,7 +17,11 @@
+ 
+ /--If $x$, $y$, and $z$ are natural numbers, and $x = y$ and $y = z$, then $x = z$.-/
+ Statement (x y z : ℕ) (h1 : x = y) (h2 : y = z): x = z := by
++  Hint "The hypothesis `h2` says `y = z`, but the goal is `x = z`. First use `h1` to replace `x` by `y` in the goal."
++  Hint (hidden := true) "Type `rewrite [h1]`."
+   rewrite [h1]
++  Hint "The goal is now exactly the hypothesis `h2`."
++  Hint (hidden := true) "Type `exact h2`."
+   exact h2
+ 
+ Conclusion "Good work!"
+diff --git a/Game/Levels/TutorialWorld/L05_theorems.lean b/Game/Levels/TutorialWorld/L05_theorems.lean
+--- a/Game/Levels/TutorialWorld/L05_theorems.lean
++++ b/Game/Levels/TutorialWorld/L05_theorems.lean
+@@ -23,7 +23,10 @@
+ 
+ /--For a given natural number `m`, we have `m + 0 = m`.-/
+ Statement (m : MyNat) : m + 0 = m := by
++  Hint "The theorem `add_zero` says that `a + 0 = a` for every natural number `a`. Rewriting with it turns `m + 0` in the goal into `m`."
++  Hint (hidden := true) "Type `rewrite [add_zero]`."
+   rewrite [add_zero]
++  Hint "Both sides are now the same, so `rfl` closes the goal."
+   rfl
+ 
+ Conclusion "
+diff --git a/Game/Levels/TutorialWorld/L06_symmetry.lean b/Game/Levels/TutorialWorld/L06_symmetry.lean
+--- a/Game/Levels/TutorialWorld/L06_symmetry.lean
++++ b/Game/Levels/TutorialWorld/L06_symmetry.lean
+@@ -28,5 +28,5 @@
+ Conclusion "
+ Well done!
+ 
+-The `at` syntax also works for the `rewrite` tactic: `rewrite g at h` will rewrite `h` using `g`.
++The `at` syntax also works for the `rewrite` tactic: `rewrite [g] at h` will rewrite `h` using `g`.
+ "
+diff --git a/Game/Levels/TutorialWorld/L09_specialize.lean b/Game/Levels/TutorialWorld/L09_specialize.lean
+--- a/Game/Levels/TutorialWorld/L09_specialize.lean
++++ b/Game/Levels/TutorialWorld/L09_specialize.lean
+@@ -6,7 +6,7 @@
+ Title "The specialize tactic"
+ 
+ Introduction "
+-In level 7 we learned how to prove a for all statement using the `intro` tactic (checkout the **Tactics** tab for a reminder).
++In level 7 we learned how to prove a for all statement using the `intro` tactic (check out the **Tactics** tab for a reminder).
+ 
+ In this level we will learn how to *use* a for all statement.
+ 
+diff --git a/Game/Levels/TutorialWorld/L11_rcases.lean b/Game/Levels/TutorialWorld/L11_rcases.lean
+--- a/Game/Levels/TutorialWorld/L11_rcases.lean
++++ b/Game/Levels/TutorialWorld/L11_rcases.lean
+@@ -17,8 +17,14 @@
+ 
+ /--If $m$ and $n$ are natural numbers, and $m = n$ and $n = 1$, then $m = 1$.-/
+ Statement (m n : MyNat) (h : m = n ∧ n = 1) : m = 1 := by
++  Hint "The hypothesis `h` is an *and* statement: it contains the two facts `m = n` and `n = 1`. Split it into these two facts first."
++  Hint (hidden := true) "Type `rcases h`."
+   rcases h
++  Hint "Now you have `{left} : m = n` and `{right} : n = 1`. Use `{left}` to replace `m` by `n` in the goal."
++  Hint (hidden := true) "Type `rewrite [{left}]`."
+   rewrite [left]
++  Hint "The goal `n = 1` is now exactly the hypothesis `{right}`."
++  Hint (hidden := true) "Type `exact {right}`."
+   exact right
+ 
+ Conclusion "Good work!"
