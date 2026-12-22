@@ -5,9 +5,9 @@ Level 3
 
 Title "Two version-zero programs"
 
-Introduction "With SegWit active, a recognized **witness program** contains a version and a short data payload. Here the payload is a digest that identifies the key or script the spender must supply. Its length counts bytes, independent of the number of items in the witness.
+Introduction "With SegWit active, an output script is a **witness program** if it has exactly two parts. First comes a version opcode: `OP_0` for version 0, or `OP_1` through `OP_16` for versions 1–16. Then comes one push of 2 to 40 bytes, whose opcode is that length. The pushed bytes are the **payload**. For version 0 the payload is a digest that identifies the key or script the spender must supply. Its length counts bytes, independent of the number of items in the witness.
 
-`route taprootActive nested version size` chooses which checks to run after recognizing such a program. The first two arguments tell us whether the newer Taproot rules are active and whether the program is wrapped in P2SH. We begin with direct outputs, so `nested` is false.
+`route taprootActive nested version size` chooses which checks to run after recognizing such a program. The first two arguments tell us whether the newer Taproot rules (introduced in the next level) are active and whether the program is wrapped in P2SH. We begin with direct outputs, so `nested` is false.
 
 For version 0, 20 bytes select a public-key hash (`.keyHash`) and 32 select a script hash (`.scriptHash`). Other payload sizes are invalid (`.invalidV0`). Verify both recognized sizes and the nearby size 21."
 

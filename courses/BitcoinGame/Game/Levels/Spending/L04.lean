@@ -7,9 +7,11 @@ Title "A native version-one output"
 
 Introduction "**Taproot** is a newer set of spending rules described in BIP341. Once active, it applies to a native version-1 witness program with a 32-byte payload. The payload encodes an output public key.
 
-Compare two calls to `route` with the same version and length. The second Boolean changes from direct (`false`) to P2SH-wrapped (`true`). The first case selects `.taproot`. In this model, `.future` means the current dispatch has no assigned checks for that witness form. It does not report successful authorization.
+Compare two calls to `route` with the same version and length. The second Boolean changes from direct (`false`) to P2SH-wrapped (`true`). The first case selects `.taproot`.
 
-Prove the two dispatch results. This distinction matters even if the inner bytes look the same."
+In the wrapped case here, `.future` means there are no further witness checks. The spender must still reveal the matching redeem script in a single push. Running that script leaves its 32-byte payload on top of the stack, and the payload must count as true in Script. Anyone who knows such a script can spend the output without a signature. Bitcoin Core v28.0’s default **relay policy** refuses to forward this spend. A future tightening of the consensus rules, called a **soft fork**, could give this form a new meaning. The route tells us which checks come next. It does not establish that the whole spend succeeds.
+
+Prove the two dispatch results. The same 32 bytes get Taproot rules only when they appear directly in the output."
 
 open Bitcoin
 

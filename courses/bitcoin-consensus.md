@@ -18,22 +18,22 @@ the next command, including names chosen by the student.
 
 | World | Subject |
 |---|---|
-| Bytes | Low-byte-first words, field widths and preserved suffixes |
-| CompactSize | Length prefixes, canonical encoding and truncated fields |
-| Transaction checks | Syntax versus eligibility, duplicate inputs and amount bounds |
-| Transaction encoding | Inputs, outputs, witness structure and serialization |
-| Coins | Previous outputs, coinbase maturity and guarded state changes |
-| Script tokens | Data pushes, parsing and number/Boolean conventions |
-| Script machine | Stack operations, branches and precise errors |
-| Spending paths | Rule-set differences including witness and tapscript conditions |
-| Signatures | Supplied verification interfaces and transaction-bound messages |
-| Clocks | Absolute/relative locks, sequence values and contextual time |
-| Commitments | Transaction/block commitments under stated hash interfaces |
-| Block connection | Ordered checks, fees, subsidy and explicit resource budgets |
-| Headers | Supplied hashes, targets, work and difficulty-related arithmetic |
-| Competing histories | Valid candidates, cumulative work and ties |
-| Rule history | Activation context and versioned rule families |
-| Evidence | What a validator theorem or a test fixture actually establishes |
+| Bytes | Low-byte-first words, field widths, truncated fields and preserved suffixes |
+| CompactSize | Length prefixes, canonical encoding and unique decoding |
+| Transactions | Syntax versus eligibility, duplicate inputs and amount bounds |
+| Transaction bytes | Inputs, outputs, witness structure and serialization |
+| Unspent outputs | Previous outputs, coinbase maturity and guarded state changes |
+| Script bytes | Data pushes, parsing and number/Boolean conventions |
+| Executing Script | Stack operations, branches and precise errors |
+| How an input spends a coin | Rule-set differences including witness and tapscript conditions |
+| What a signature covers | Supplied verification interfaces and transaction-bound messages |
+| When can a coin be spent? | Absolute/relative locks, sequence values and contextual time |
+| Inside a block | Transaction/block commitments under stated hash interfaces |
+| Connect a block | Ordered checks, fees, subsidy and explicit resource budgets |
+| Headers and targets | Supplied hashes, targets and difficulty-related arithmetic |
+| Competing histories | Valid candidates, work per header, cumulative work and ties |
+| Rules through time | Activation context and versioned rule families |
+| What has been proved? | What a validator theorem or a test fixture actually establishes |
 
 The course reuses selected executable protocol components and proves properties
 of its teaching models. It is **not** an exhaustive consensus specification or

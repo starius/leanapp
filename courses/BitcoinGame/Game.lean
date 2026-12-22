@@ -17,7 +17,7 @@ import Game.Levels.Evidence
 
 Title "Bitcoin Consensus"
 
-Introduction "How does a Bitcoin node decide whether to accept a payment? A **node** is a computer running the rules. It reads a message, checks that the sender may spend particular earlier payments, then checks the block that contains the new payment. Nodes that independently enforce the same rules can agree on a history. This is **consensus**.
+Introduction "How does a Bitcoin node decide whether to accept a payment? A **node** is a computer running the rules. It reads a message, checks that the transaction may spend the earlier outputs it names, then checks the block that contains the new payment. Nodes that independently enforce the same rules can agree on a history. This is **consensus**.
 
 Follow a fictional payment of 4,700 satoshis, the smallest units recorded by Bitcoin. You will start by reading two bytes and end by proving what a small validator checks. We supply the data. No wallet, network connection or previous Bitcoin course is needed.
 

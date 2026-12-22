@@ -5,7 +5,7 @@ Level 1
 
 Title "An exception has an identity"
 
-Introduction "An output is indexed by a transaction ID and an output number. If a later transaction reused that ID, it could overwrite an earlier unspent entry. BIP30 guards against this. Two old mainnet blocks have specific exceptions.
+Introduction "An output is indexed by a transaction ID and an output number. If a later transaction reused that ID, it could overwrite an earlier unspent entry. Duplicate IDs actually happened. Before BIP34, which you will meet next, a coinbase did not have to contain the block height. In 2010 two blocks contained coinbase transactions identical to earlier ones, byte for byte, so they had the same txids. BIP30 guards against overwrites. Those two old mainnet blocks are its specific exceptions.
 
 `enforce30 height id hasBip34Ancestor` returns `true` when a node should **perform an explicit overwrite check**. A false result means to skip that check. Neither result alone accepts the block. Keep the last argument false for these early heights. We will study it next.
 

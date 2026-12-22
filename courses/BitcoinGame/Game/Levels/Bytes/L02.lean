@@ -9,7 +9,7 @@ Introduction "A receiver needs to know where the next field begins. A **parser**
 
 A successful result looks like `some (value, rest)`. Parentheses pair the decoded number with the list of bytes left over. For example, `readLE 2 [7, 1, 8, 9]` returns `some (263, [8, 9])` because `7 + 1 * 256 = 263`.
 
-Now read two bytes of `[1, 2, 99]`. Verify both the decoded number and the remaining list. This settles why the first two bytes represent 513."
+Now read two bytes of `[1, 2, 99]`. Verify both the decoded number and the remaining list. This answers the question from the start of the world: Bitcoin reads `[1, 2]` as 513."
 
 open Bitcoin
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr "Project-Id-Version: LeanOffline/BitcoinGame\n"
 "Language: pt-BR\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"X-Game-Revision: 709ad20951d8bd3dd3ab4dc2d3d3f4eb50ef33a818ec9248e4b3af7d54f64d13\n"
+"X-Game-Revision: 60d739958f254bbf4c9f049e43e8d52199f3fc09021b88c5192bfa7fe5c4f244\n"
 "Last-Translator: Codex and Astra 6.3 Ultra\n"
 "X-Review-Scope: Reviewed against Lean statements and course context. Native-speaker review pending."
 
@@ -30,10 +30,14 @@ msgstr "No **pagamento ao hash de um script** (P2SH, BIP16), a saída identifica
 #: Game/Levels/Encoding/L03.lean:8
 msgid "**Segregated Witness**, or **SegWit**, adds a way to carry witness data. If any input has a nonempty witness list, §0 writes a marker byte 0 and a flag byte 1 after the version. The witness lists themselves go after the outputs and before locktime. Otherwise §1 uses the basic layout.\n"
 "\n"
+"The marker sits where the input count would be. A valid transaction always has at least one input, so a count of 0 followed by flag 1 can only mean the extended layout.\n"
+"\n"
 "§2 copies the version-2 payment and sets its only input’s witness to §3. Think of §4 as sample bytes for the layout. They need not authorize a payment.\n"
 "\n"
 "The operation §5 keeps the first §6 entries. Check just the first six bytes of this example to see where the layout changes."
-msgstr "**Segregated Witness**, ou **SegWit**, permite incluir testemunhas. Se alguma entrada tiver uma lista de testemunha não vazia, §0 escreve após a versão um byte marcador 0 e um byte de sinalização 1. As listas ficam após as saídas e antes do bloqueio. Caso contrário, §1 usa o formato básico.\n"
+msgstr "**Segregated Witness**, ou **SegWit**, permite incluir testemunhas. Se alguma entrada tiver uma lista de testemunha não vazia, §0 escreve após a versão um byte marcador 0 e um byte de sinalização 1. As listas ficam após as saídas e antes do locktime. Caso contrário, §1 usa o formato básico.\n"
+"\n"
+"O marcador fica onde estaria a contagem de entradas. Uma transação válida sempre tem pelo menos uma entrada, então uma contagem 0 seguida da sinalização 1 só pode indicar o formato estendido.\n"
 "\n"
 "§2 copia o pagamento de versão 2 e define como §3 a testemunha da única entrada. Os bytes §4 ilustram o formato e não precisam autorizar o pagamento.\n"
 "\n"
@@ -47,14 +51,18 @@ msgstr "**Segregated Witness**, ou **SegWit**, permite incluir testemunhas. Se a
 #: Game/Levels/Spending/L04.lean:8
 msgid "**Taproot** is a newer set of spending rules described in BIP341. Once active, it applies to a native version-1 witness program with a 32-byte payload. The payload encodes an output public key.\n"
 "\n"
-"Compare two calls to §0 with the same version and length. The second Boolean changes from direct (§1) to P2SH-wrapped (§2). The first case selects §3. In this model, §4 means the current dispatch has no assigned checks for that witness form. It does not report successful authorization.\n"
+"Compare two calls to §0 with the same version and length. The second Boolean changes from direct (§1) to P2SH-wrapped (§2). The first case selects §3.\n"
 "\n"
-"Prove the two dispatch results. This distinction matters even if the inner bytes look the same."
-msgstr "**Taproot** é um conjunto mais recente de regras de gasto descrito na BIP341. Uma vez ativo, aplica-se a um programa de testemunha nativo de versão 1 com 32 bytes de dados. Eles codificam uma chave pública de saída.\n"
+"In the wrapped case here, §4 means there are no further witness checks. The spender must still reveal the matching redeem script in a single push. Running that script leaves its 32-byte payload on top of the stack, and the payload must count as true in Script. Anyone who knows such a script can spend the output without a signature. Bitcoin Core v28.0’s default **relay policy** refuses to forward this spend. A future tightening of the consensus rules, called a **soft fork**, could give this form a new meaning. The route tells us which checks come next. It does not establish that the whole spend succeeds.\n"
 "\n"
-"Compare duas chamadas de §0 com versão e tamanho iguais. O segundo booleano muda de direto (§1) para envolvido em P2SH (§2). O primeiro caso escolhe §3. Aqui §4 significa que a seleção atual não atribui verificações a essa forma de testemunha. Isso não confirma a autorização.\n"
+"Prove the two dispatch results. The same 32 bytes get Taproot rules only when they appear directly in the output."
+msgstr "**Taproot** é um conjunto mais recente de regras de gasto descrito na BIP341. Uma vez ativo, aplica-se a um programa de testemunha nativo de versão 1 com 32 bytes de carga útil. Ela codifica uma chave pública de saída.\n"
 "\n"
-"Prove ambos os resultados. A distinção importa mesmo com bytes internos iguais."
+"Compare duas chamadas de §0 com versão e tamanho iguais. O segundo booleano muda de direto (§1) para envolvido em P2SH (§2). O primeiro caso escolhe §3.\n"
+"\n"
+"No caso envolvido, §4 significa aqui que não há mais verificações de testemunha. Quem gasta ainda precisa revelar o script de resgate correspondente em um único push. Ao ser executado, esse script deixa sua carga útil de 32 bytes no topo da pilha. A linguagem Script precisa interpretar esse valor como verdadeiro. Qualquer pessoa que conheça um script assim pode gastar a saída sem assinatura. A **política de retransmissão** padrão do Bitcoin Core v28.0 se recusa a repassar esse gasto. Um endurecimento futuro das regras de consenso, chamado de **soft fork**, poderia dar um novo significado a essa forma. A rota diz quais verificações vêm a seguir. Ela não garante que o gasto inteiro seja bem-sucedido.\n"
+"\n"
+"Prove os dois resultados. As regras do Taproot só se aplicam a esses mesmos 32 bytes quando eles aparecem diretamente na saída."
 
 #. §0: `IF`
 #. §1: `[1]`
@@ -100,12 +108,12 @@ msgstr "Um **bloco** agrupa transações. A **altura** conta os blocos desde o p
 #: Game/Levels/Encoding/L04.lean:8
 msgid "A **hash function** gives a fixed-size result, called a **digest**, for a list of bytes. Bitcoin uses the result of applying SHA-256 twice to identify a transaction. Here §0 stands for a supplied function from bytes to a 32-byte digest.\n"
 "\n"
-"§1 hashes the basic bytes from §2. The witness identifier §3 hashes the full bytes from §4. The input to the next payment normally points to a transaction by its txid.\n"
+"§1 hashes the basic bytes from §2. The witness identifier §3 hashes the full bytes from §4. An input of a later payment always names the earlier transaction by its txid, never by its wtxid.\n"
 "\n"
 "The input in §5 has an empty witness list. Prove that its two identifiers agree for **any** supplied hash function. What matters is which bytes enter the function."
 msgstr "Uma **função hash** transforma uma lista de bytes em um resultado de tamanho fixo chamado **resumo**. O Bitcoin identifica uma transação aplicando SHA-256 duas vezes. Aqui §0 representa uma função fornecida que recebe bytes e gera um resumo de 32 bytes.\n"
 "\n"
-"§1 calcula o hash dos bytes básicos de §2. O ID com testemunha §3 usa todos os bytes de §4. A entrada do próximo pagamento normalmente indica a transação pelo txid.\n"
+"§1 calcula o hash dos bytes básicos de §2. O ID com testemunha §3 usa todos os bytes de §4. A entrada de um pagamento posterior sempre indica a transação anterior pelo txid, nunca pelo wtxid.\n"
 "\n"
 "A entrada de §5 tem lista de testemunha vazia. Prove que os dois IDs coincidem para **qualquer** função hash fornecida. O que conta são os bytes recebidos."
 
@@ -132,25 +140,33 @@ msgstr "Uma **folha** é um dos IDs de transação iniciais. Em cada nível agru
 #. §3: `auth.verify msg sig key`
 #. §4: `keySpend auth expected msg sig key`
 #. §5: `ok`
+#. §6: `h`
+#. §7: `P ∧ Q`
+#. §8: `h.1 : P`
+#. §9: `h.2 : Q`
 #: Game/Levels/Signatures/L02.lean:8
-msgid "A **pay-to-public-key-hash** output identifies its intended public key by a 20-byte digest. A spender provides a candidate key and a signature. A key that matches the digest still has to verify that signature for this message.\n"
+msgid "A **pay-to-public-key-hash** output identifies its intended public key by a 20-byte digest. A spender provides a candidate key and a signature. Even when the key matches the digest, the signature must still be valid for this message under that key.\n"
 "\n"
 "§0 supplies two functions. §1 returns a 160-bit value, written §2. §3 returns a Boolean verdict for the given 32-byte message digest, signature bytes and key bytes.\n"
 "\n"
-"§4 requires a matching key hash and successful verification. Assume §5 records success. Prove the second check succeeded even though the checker itself is unknown."
-msgstr "Uma saída de **pagamento ao hash de chave pública** identifica a chave esperada por um resumo de 20 bytes. Quem gasta fornece uma chave candidata e uma assinatura. Mesmo que o hash coincida, a chave ainda precisa validar a assinatura dessa mensagem.\n"
+"§4 requires a matching key hash and successful verification. Assume §5 records success. Prove the second check succeeded even though the checker itself is unknown.\n"
+"\n"
+"A proof §6 of §7 has two parts: §8 and §9."
+msgstr "Uma saída de **pagamento ao hash de chave pública** identifica a chave esperada por um resumo de 20 bytes. Quem gasta fornece uma chave candidata e uma assinatura. Mesmo que a chave corresponda ao resumo, a assinatura ainda precisa ser válida para essa mensagem com essa chave.\n"
 "\n"
 "§0 fornece duas funções. §1 retorna um valor de 160 bits, escrito §2. §3 retorna um booleano para o resumo de mensagem de 32 bytes, os bytes da assinatura e os da chave.\n"
 "\n"
-"§4 exige o hash correto e a verificação bem-sucedida. Suponha que §5 registre o sucesso. Prove que o segundo teste passou mesmo sem conhecer o verificador."
+"§4 exige o hash correto e a verificação bem-sucedida. Suponha que §5 registre o sucesso. Prove que o segundo teste passou mesmo sem conhecer o verificador.\n"
+"\n"
+"Uma prova §6 de §7 tem duas partes: §8 e §9."
 
 #: Game/Levels/Signatures.lean:9
-msgid "A **signature** is evidence for a particular message under a public key. A node reconstructs the message from the spend and checks the signature against it. The message format matters. A field left out of the message cannot be checked by comparing that message alone.\n"
+msgid "A **signature** is evidence for a particular message under a public key. A node reconstructs the message from the spend and checks the signature against it. The message format matters. A signature protects only the fields that are part of its message. A field left out could be changed without making the signature invalid.\n"
 "\n"
 "We separate three jobs. Read the signature’s format. Check that the supplied public key is the intended one. Assemble exactly the bytes the verifier needs.\n"
 "\n"
 "The examples take digests and the cryptographic checker as inputs. You will prove which checks a successful result entails and which fields occupy particular byte positions. You do not need keys or a live transaction."
-msgstr "Uma **assinatura** é uma evidência sobre uma mensagem específica sob uma chave pública. O nó reconstrói a mensagem a partir do gasto e verifica a assinatura com ela. O formato importa. A comparação da mensagem sozinha não permite verificar um campo omitido.\n"
+msgstr "Uma **assinatura** é uma evidência sobre uma mensagem específica sob uma chave pública. O nó reconstrói a mensagem a partir do gasto e verifica a assinatura com ela. O formato importa. Uma assinatura só protege os campos que fazem parte da sua mensagem. Um campo omitido poderia ser alterado sem invalidar a assinatura.\n"
 "\n"
 "Separamos três tarefas. Ler o formato da assinatura. Conferir se a chave pública fornecida é a esperada. Montar exatamente os bytes necessários ao verificador.\n"
 "\n"
@@ -218,12 +234,12 @@ msgstr "Um programa de gasto do Bitcoin, chamado **script**, é uma lista de byt
 #: Game/Levels/Spending/L05.lean:8
 msgid "A Taproot spender may prove control of the output key directly or reveal an authorized alternative program. In the **key path**, one signature is left. In the **script path**, the last two items are a script and a control block that links it to the output. Earlier items can supply script arguments.\n"
 "\n"
-"§0 classifies a nonempty witness **after** removal of an optional extra item called an annex. An empty list gives §1.\n"
+"§0 classifies the witness items that remain **after** removing an optional final item called the **annex**. An empty list gives §1.\n"
 "\n"
 "For arbitrary byte strings §2, §3 and §4, show how list length selects §5 or §6. No signature or commitment has yet been verified."
 msgstr "No Taproot é possível provar diretamente o controle da chave de saída ou revelar um programa alternativo autorizado. No **caminho da chave** sobra uma assinatura. No **caminho do script** os dois últimos itens são um script e um bloco de controle que o vincula à saída. Os itens anteriores podem fornecer argumentos.\n"
 "\n"
-"§0 classifica uma testemunha não vazia **após** remover um item extra opcional chamado anexo. A lista vazia dá §1.\n"
+"§0 classifica os itens da testemunha que restam **após** remover um último item opcional chamado **anexo**. A lista vazia dá §1.\n"
 "\n"
 "Para sequências de bytes arbitrárias §2, §3 e §4, mostre como o tamanho da lista escolhe §5 ou §6. Nenhuma assinatura ou compromisso foi verificado ainda."
 
@@ -234,12 +250,12 @@ msgstr "Um bloco no limite"
 #: Game/Levels/Commitments.lean:10
 msgid "A block starts with a short **header**, then a CompactSize transaction count and the ordered transactions. The first transaction is the coinbase. How can a short header refer to an entire list?\n"
 "\n"
-"A **commitment** records a digest computed from data so that a node can later recompute it and check for a match. Bitcoin groups transaction IDs in a tree. Each parent is a digest of two child digests. The last remaining digest is the **Merkle root** stored in the header.\n"
+"A **commitment** records a digest computed from data so that a node can later recompute it and check for a match. This works because nobody can feasibly find different data with the same SHA-256 digest. The course takes that as a given and never proves it. Bitcoin groups transaction IDs in a tree. Each parent is a digest of two child digests. The last remaining digest is the **Merkle root** stored in the header.\n"
 "\n"
 "The basic IDs leave witness data out. An additional commitment in the coinbase can cover the witnesses. In these exercises the relevant hash functions and comparisons are supplied."
 msgstr "Um bloco começa com um **cabeçalho** curto, seguido da contagem de transações em CompactSize e das transações em ordem. A primeira é a coinbase. Como um cabeçalho curto se refere a uma lista inteira?\n"
 "\n"
-"Um **compromisso** registra um resumo dos dados para o nó recalcular e comparar depois. O Bitcoin agrupa os IDs das transações numa árvore. Cada pai é um resumo dos resumos de dois filhos. O último resumo restante é a **raiz de Merkle** guardada no cabeçalho.\n"
+"Um **compromisso** registra um resumo dos dados para o nó recalcular e comparar depois. Isso funciona porque, na prática, ninguém consegue encontrar dados diferentes com o mesmo resumo SHA-256. O curso toma isso como premissa e nunca o prova. O Bitcoin agrupa os IDs das transações numa árvore. Cada pai é um resumo dos resumos de dois filhos. O último resumo restante é a **raiz de Merkle** guardada no cabeçalho.\n"
 "\n"
 "Os IDs básicos omitem as testemunhas. Outro compromisso na coinbase pode cobri-las. Os exercícios fornecem as funções hash e as comparações."
 
@@ -247,16 +263,16 @@ msgstr "Um bloco começa com um **cabeçalho** curto, seguido da contagem de tra
 #. §1: `finalAt`
 #. §2: `[0xffffffff]`
 #: Game/Levels/Clocks/L02.lean:8
-msgid "A block’s **parent** is the previous block. Under BIP113 the time reference for a new block is the parent’s **median time past**. Collect the last eleven timestamps, or all available if fewer, ending with the parent. Sort them and take the middle entry, using the upper middle for an even length.\n"
+msgid "A block’s **parent** is the previous block. Under BIP113, a timestamp lock is compared with the parent’s **median time past** (MTP) instead of the new block’s own timestamp. A miner can choose its block’s timestamp fairly freely, but cannot easily move a median of eleven earlier blocks. Collect the last eleven timestamps, or all available if fewer, ending with the parent. Sort them and take the middle entry, using the upper middle for an even length.\n"
 "\n"
 "For instance, the median of §0 is 9. The caller has already computed the median in our exercise.\n"
 "\n"
 "Both calls to §1 use height 700,000 and time 600,000,000. The lock is exactly that time. Compare a sequence of 1 with the all-final list §2. Only one allows the transaction through this check."
-msgstr "O **pai** é o bloco anterior. Pela BIP113, a referência do novo bloco é a **mediana dos tempos passados** do pai. Reúna as últimas onze marcas até o pai inclusive, ou todas se houver menos. Ordene e escolha a central, a maior das duas centrais se a quantidade for par.\n"
+msgstr "O **pai** de um bloco é o bloco anterior. Pela BIP113, uma trava por marca de tempo é comparada com a **mediana dos tempos passados** (MTP) do pai, e não com a marca de tempo do próprio bloco novo. Um minerador pode escolher a marca de tempo do seu bloco com bastante liberdade, mas não consegue mover facilmente uma mediana de onze blocos anteriores. Reúna as últimas onze marcas até o pai inclusive, ou todas se houver menos. Ordene e escolha a central, a maior das duas centrais se a quantidade for par.\n"
 "\n"
 "Por exemplo, a mediana de §0 é 9. No exercício, quem chama a função já a calculou.\n"
 "\n"
-"As duas chamadas de §1 usam altura 700.000 e tempo 600.000.000. A trava vale exatamente esse tempo. Compare a sequência 1 com a lista toda final §2. Só uma passa nesse teste."
+"As duas chamadas de §1 usam altura 700.000 e tempo 600.000.000. A trava vale exatamente esse tempo. Compare o caso em que o número de sequência é 1 com o da lista §2, em que todos os números de sequência são finais. Só um dos dois passa nesse teste."
 
 #: Game/Levels/Connection/L05.lean:32
 msgid "A block’s data and transactions are only part of the decision. A node must also check the header in the context of its parent."
@@ -353,7 +369,7 @@ msgstr "Um sufixo que falha"
 #: Game/Levels/Lengths.lean:11
 msgid "A four-byte sequence number is always four bytes long. A payment can have one input or a thousand. How can a reader tell how many inputs to expect?\n"
 "\n"
-"**CompactSize** writes a nonnegative count using a short form for small values. Read the first byte to learn how to continue. A **marker** tells you the size of the number that follows, called the payload.\n"
+"**CompactSize** writes a nonnegative count using a short form for small values. Read the first byte to learn how to continue. A **marker** byte tells you how many bytes follow. Those bytes, called the **payload**, hold the count.\n"
 "\n"
 "| First byte | What to read |\n"
 "|---|---|\n"
@@ -362,10 +378,10 @@ msgid "A four-byte sequence number is always four bytes long. A payment can have
 "| 254 | 4 more bytes |\n"
 "| 255 | 8 more bytes |\n"
 "\n"
-"Read a payload in little-endian order. Only the shortest possible form is **canonical**, meaning permitted by the encoding rule. A later check may impose a smaller limit on the number of items in a particular field."
+"Read a payload in little-endian order. Bitcoin accepts only the shortest possible form, called the **canonical** encoding. A later check may impose a smaller limit on the number of items in a particular field."
 msgstr "Um número de sequência de quatro bytes sempre ocupa quatro bytes. Um pagamento pode ter uma entrada ou mil. Como o leitor sabe quantas entradas esperar?\n"
 "\n"
-"**CompactSize** escreve uma contagem não negativa usando uma forma curta para valores pequenos. Leia o primeiro byte para saber como continuar. Um **marcador** informa o tamanho do número que vem a seguir, chamado de carga útil.\n"
+"**CompactSize** escreve uma contagem não negativa usando uma forma curta para valores pequenos. Leia o primeiro byte para saber como continuar. Um byte **marcador** informa quantos bytes vêm a seguir. Esses bytes, chamados de **carga útil**, contêm a contagem.\n"
 "\n"
 "| Primeiro byte | O que ler |\n"
 "|---|---|\n"
@@ -374,7 +390,7 @@ msgstr "Um número de sequência de quatro bytes sempre ocupa quatro bytes. Um p
 "| 254 | Mais 4 bytes |\n"
 "| 255 | Mais 8 bytes |\n"
 "\n"
-"Leia a carga útil na ordem little-endian. Só a forma mais curta possível é **canônica**, ou seja, permitida pela regra de codificação. Uma verificação posterior pode impor um limite menor ao número de itens de um campo específico."
+"Leia a carga útil na ordem little-endian. O Bitcoin só aceita a forma mais curta possível, chamada de codificação **canônica**. Uma verificação posterior pode impor um limite menor ao número de itens de um campo específico."
 
 #. §0: `extendsTip parentID expected h`
 #. §1: `h`
@@ -392,7 +408,7 @@ msgid "A header cannot choose its own standard of difficulty. A node uses the pr
 "By passing §6 we guarantee the first equality. The hypothesis §7 says the second equality fails. Prove rejection for **every** header with that mismatch."
 msgstr "Um cabeçalho não pode escolher seu próprio padrão de dificuldade. Um nó usa a cadeia anterior para determinar o campo nBits exato esperado nessa altura.\n"
 "\n"
-"§0 verifica duas igualdades. O cabeçalho candidato §1 deve identificar §2 no campo §3 e armazenar §4 no campo §5. Esse pequeno teste deixa as verificações do hash e do tempo para outras etapas.\n"
+"§0 verifica duas igualdades. O cabeçalho candidato §1 deve identificar §2 no campo §3 e armazenar §4 no campo §5. Esse pequeno teste deixa as verificações do resumo e do tempo para outras etapas.\n"
 "\n"
 "Ao passar §6, garantimos a primeira igualdade. A hipótese §7 diz que a segunda falha. Prove a rejeição de **todo** cabeçalho com essa divergência."
 
@@ -423,7 +439,7 @@ msgstr "Um alvo da rede principal deve ser positivo e no máximo §0. No campo c
 "\n"
 "Considere três falhas. O campo 0 representa zero. Em §2, o bit de sinal está ativado. O campo §3 tem expoente 30, um a mais que o campo inicial, então multiplica aquela magnitude inicial por 256.\n"
 "\n"
-"Mostre que §4 retorna §5 nos três casos. Isso verifica o próprio campo antes de qualquer comparação com um hash."
+"Mostre que §4 retorna §5 nos três casos. Isso verifica o próprio campo antes de qualquer comparação com um resumo."
 
 #: Game/Levels/Commitments/L05.lean:21
 msgid "A matching comparison cannot turn an empty list into one 32-byte item."
@@ -434,20 +450,22 @@ msgid "A matching public key"
 msgstr "Uma chave pública correspondente"
 
 #. §0: `OP_CHECKMULTISIG`
-#. §1: `[[], [], [1]]`
-#. §2: `[1]`
-#. §3: `.sigNullDummy`
+#. §1: `OP_CHECKMULTISIG`
+#. §2: `[[], [], [1]]`
+#. §3: `[1]`
+#. §4: `execute`
+#. §5: `.sigNullDummy`
 #: Game/Levels/Machine/L06.lean:8
-msgid "A multisignature script can ask for several signatures from a set of public keys. The legacy opcode §0 (174) also consumes one extra stack item, a historical quirk. A **Bitcoin Improvement Proposal** (BIP) documents a change or convention. BIP147 introduced the **NULLDUMMY** rule requiring that extra item to be empty.\n"
+msgid "A **Bitcoin Improvement Proposal** (BIP) documents a change or convention. A multisignature script can require several signatures from a set of public keys. The legacy opcode §0 (174) also consumes one extra stack item, called the **dummy**, because of a historical bug. BIP147 introduced the **NULLDUMMY** rule, which requires that extra item to be empty.\n"
 "\n"
-"The artificial stack §1 requests zero public keys and zero signatures, using empty items for both counts. It leaves §2 in the extra position. No signatures need to be checked here.\n"
+"§1 reads, from the top: the number of public keys, then that many keys, then the number of required signatures, then that many signatures, and finally the dummy. (A public key and a signature are byte strings used to prove permission to spend. The world on what a signature covers explains them.) The artificial stack §2 therefore asks for zero keys and zero signatures, using empty items for both counts. It leaves §3 in the dummy position. No signatures need to be checked here.\n"
 "\n"
-"With this rule active, verify the specific error §3. The example isolates the extra item from any question of cryptographic validity."
-msgstr "Um script de múltiplas assinaturas pode exigir várias assinaturas de um conjunto de chaves públicas. Por razões históricas, o código legado §0 (174) consome mais um item da pilha. Uma **proposta de melhoria do Bitcoin** (BIP) documenta uma mudança ou convenção. A BIP147 introduziu a regra **NULLDUMMY**, que exige que esse item extra esteja vazio.\n"
+"§4 applies the consensus rules in force today, so NULLDUMMY is active. Verify the specific error §5. The example isolates the extra item from any question of cryptographic validity."
+msgstr "Uma **proposta de melhoria do Bitcoin** (BIP) documenta uma mudança ou convenção. Um script de múltiplas assinaturas pode exigir assinaturas correspondentes a várias chaves públicas de um conjunto dado. O código legado §0 (174) também consome um item extra da pilha, chamado de **dummy**, por causa de um bug histórico. A BIP147 introduziu a regra **NULLDUMMY**, que exige que esse item extra esteja vazio.\n"
 "\n"
-"A pilha artificial §1 pede zero chaves públicas e zero assinaturas, com itens vazios para as duas contagens. Na posição extra fica §2. Não há assinaturas a verificar aqui.\n"
+"§1 lê, a partir do topo: o número de chaves públicas, depois essa quantidade de chaves, depois o número de assinaturas exigidas, depois essa quantidade de assinaturas e, por fim, o dummy. (Uma chave pública e uma assinatura são sequências de bytes usadas para provar a permissão de gastar. O mundo “O que a assinatura cobre” as explica.) Portanto, a pilha artificial §2 pede zero chaves e zero assinaturas, com itens vazios para as duas contagens. Na posição do dummy fica §3. Não há assinaturas a verificar aqui.\n"
 "\n"
-"Com a regra ativa, verifique o erro específico §3. O exemplo isola o item extra de questões de validade criptográfica."
+"§4 aplica as regras de consenso em vigor hoje, então a NULLDUMMY está ativa. Verifique o erro específico §5. O exemplo isola o item extra de questões de validade criptográfica."
 
 #: Game/Levels/Spending/L04.lean:6
 msgid "A native version-one output"
@@ -456,14 +474,18 @@ msgstr "Uma saída nativa de versão 1"
 #: Game/Levels/Headers.lean:10
 msgid "A node receives an 80-byte header and its computed digest. The header names a parent and carries a four-byte field called **nBits**. This encodes a **target**, an upper bound on the numeric value of a valid header digest. A smaller target is a stricter requirement.\n"
 "\n"
+"Blocks are built by **miners**. A miner changes the nonce and other header fields and recomputes the digest until it happens to be at most the target. Each try succeeds with tiny probability, so a valid header is evidence that a lot of computation was spent. This is called **proof of work**. Every 2,016 blocks the target is adjusted so that blocks keep arriving about every ten minutes.\n"
+"\n"
 "We will check three separate facts. Does the field describe a permitted target? Does the supplied digest meet it? Is this the exact field required for a block extending this parent?\n"
 "\n"
 "All digests and interval endpoints in these exercises are given. We study how a node checks them. The rules and numerical limits in this world are for Bitcoin mainnet."
-msgstr "Um nó recebe um cabeçalho de 80 bytes e seu hash calculado. O cabeçalho identifica um pai e contém um campo de quatro bytes chamado **nBits**. Esse campo codifica um **alvo**, um limite superior para o valor numérico de um hash de cabeçalho válido. Um alvo menor impõe uma exigência mais rigorosa.\n"
+msgstr "Um nó recebe um cabeçalho de 80 bytes e seu resumo calculado. O cabeçalho identifica um pai e contém um campo de quatro bytes chamado **nBits**. Esse campo codifica um **alvo**, um limite superior para o valor numérico de um resumo de cabeçalho válido. Um alvo menor impõe uma exigência mais rigorosa.\n"
 "\n"
-"Vamos verificar três fatos separados. O campo descreve um alvo permitido? O hash fornecido o satisfaz? Este é exatamente o campo exigido para um bloco que estende esse pai?\n"
+"Os blocos são construídos por **mineradores**. Um minerador muda o nonce e outros campos do cabeçalho e recalcula o resumo até que, por acaso, ele fique menor ou igual ao alvo. Cada tentativa tem uma probabilidade minúscula de sucesso, então um cabeçalho válido é um indício de que foram feitos muitos cálculos. Isso se chama **prova de trabalho**. A cada 2.016 blocos o alvo é ajustado para que os blocos continuem chegando mais ou menos a cada dez minutos.\n"
 "\n"
-"Todos os hashes e extremos dos intervalos são fornecidos nestes exercícios. Estudamos como um nó os verifica. As regras e os limites numéricos deste mundo são os da rede principal do Bitcoin."
+"Vamos verificar três fatos separados. O campo descreve um alvo permitido? O resumo fornecido o satisfaz? Este é exatamente o campo exigido para um bloco que estende esse pai?\n"
+"\n"
+"Todos os resumos e extremos dos intervalos são fornecidos nestes exercícios. Estudamos como um nó os verifica. As regras e os limites numéricos deste mundo são os da rede principal do Bitcoin."
 
 #. §0: `amount : BitVec 64`
 #. §1: `amount`
@@ -493,17 +515,18 @@ msgstr "Um pagamento registra o valor em um campo de oito bytes. Até o valor 1 
 #. §3: `some (263, [8, 9])`
 #. §4: `7 + 1 * 256 = 263`
 #. §5: `[1, 2, 99]`
+#. §6: `[1, 2]`
 #: Game/Levels/Bytes/L02.lean:8
 msgid "A receiver needs to know where the next field begins. A **parser** reads part of a message and reports what it found. §0 reads exactly the given width in little-endian order. LE stands for little-endian.\n"
 "\n"
 "A successful result looks like §1. Parentheses pair the decoded number with the list of bytes left over. For example, §2 returns §3 because §4.\n"
 "\n"
-"Now read two bytes of §5. Verify both the decoded number and the remaining list. This settles why the first two bytes represent 513."
+"Now read two bytes of §5. Verify both the decoded number and the remaining list. This answers the question from the start of the world: Bitcoin reads §6 as 513."
 msgstr "Quem recebe a mensagem precisa saber onde começa o próximo campo. Um **analisador** lê parte da mensagem e informa o que encontrou. §0 lê exatamente a largura indicada na ordem little-endian. LE significa little-endian.\n"
 "\n"
 "Quando a leitura dá certo, o resultado tem a forma §1. Os parênteses agrupam em um par o número decodificado e a lista de bytes restantes. Por exemplo, §2 retorna §3 porque §4.\n"
 "\n"
-"Agora leia dois bytes de §5. Verifique o número decodificado e a lista restante. Isso mostra por que os dois primeiros bytes representam 513."
+"Agora leia dois bytes de §5. Verifique o número decodificado e a lista restante. Isso responde à pergunta do início do mundo: o Bitcoin lê §6 como 513."
 
 #: Game/Doc/Chain.lean:58
 msgid "A record containing base size and total size in bytes, signature-operation cost, fees and coinbase claim in satoshis, and block height. Each is a natural number."
@@ -511,7 +534,7 @@ msgstr "Um registro com tamanho base e total em bytes, custo das operações de 
 
 #: Game/Doc/Blocks.lean:31
 msgid "A record of the block version, parent hash, Merkle root, timestamp, compact target and nonce. The two digests are 32 bytes each. The other four fields are 4 bytes each."
-msgstr "Um registro com versão do bloco, hash do pai, raiz de Merkle, carimbo de tempo, alvo compacto e nonce. Os dois resumos têm 32 bytes cada. Os outros quatro campos têm 4 bytes cada."
+msgstr "Um registro com versão do bloco, hash do pai, raiz de Merkle, marca de tempo, alvo compacto e nonce. Os dois resumos têm 32 bytes cada. Os outros quatro campos têm 4 bytes cada."
 
 #: Game/Levels/Clocks/L03.lean:6
 msgid "A relative delay"
@@ -701,7 +724,7 @@ msgstr "Um gasto válido altera a visão. O modelo §0 trata uma entrada e uma s
 
 #: Game/Doc/Transactions.lean:52
 msgid "A version-1 object with no inputs or outputs and locktime zero. Its basic serialization illustrates why writing bytes does not imply validity."
-msgstr "Um objeto de versão 1 sem entradas nem saídas e com tempo de trava zero. A serialização básica mostra por que escrever bytes não garante validade."
+msgstr "Um objeto de versão 1 sem entradas nem saídas e com locktime zero. A serialização básica mostra por que escrever bytes não garante validade."
 
 #. §0: `Candidate`
 #. §1: `⟨height, work, valid⟩`
@@ -726,10 +749,12 @@ msgstr "Um registro §0 se escreve §1. Os campos são a altura da ponta, o trab
 msgid "Activation and replay"
 msgstr "Ativação e revalidação do histórico"
 
-#. §0: `by decide +kernel`
+#. §0: `n`
+#. §1: `[9]`
+#. §2: `by decide +kernel`
 #: Game/Levels/Machine/L02.lean:16
-msgid "Add 3 and 2. Give that byte as your single witness and check the stack equality with §0."
-msgstr "Some 3 e 2. Dê esse byte como única testemunha e verifique a igualdade das pilhas com §0."
+msgid "Add 3 and 2. Supply their sum for §0, leave §1 below it and check the equality with §2."
+msgstr "Some 3 e 2. Forneça a soma como §0, deixe §1 abaixo dela e verifique a igualdade com §2."
 
 #. §0: `2^16`
 #: Game/Levels/Histories/L03.lean:17
@@ -783,14 +808,14 @@ msgstr "As quatro quantidades estão dentro dos limites. A reivindicação usa t
 #. §2: `none`
 #. §3: `p`
 #: Game/Levels/Histories/L01.lean:8
-msgid "All mainnet histories start with the same **genesis block**, at height zero. There is a special initialization rule. The coinbase of that block never enters the ordinary set of spendable outputs.\n"
+msgid "All mainnet histories start with the same **genesis block**, at height zero. It has a special rule: Bitcoin Core never adds the genesis block’s coinbase output to the set of spendable outputs, so its 50 bitcoins can never be spent.\n"
 "\n"
 "§0 represents the initial view immediately after genesis. Applying a view to an outpoint looks for its coin. For example, §1 asks about the first output of transaction 42.\n"
 "\n"
 "Prove the lookup returns §2 for an arbitrary outpoint §3, including any reference to the genesis coinbase."
-msgstr "Todos os históricos da rede principal começam no mesmo **bloco gênese**, de altura zero. Uma regra inicial especial impede que sua coinbase entre no conjunto comum de saídas disponíveis para gasto.\n"
+msgstr "Todos os históricos da rede principal começam no mesmo **bloco gênese**, de altura zero. Ele tem uma regra especial: o Bitcoin Core nunca adiciona a saída da coinbase do bloco gênese ao conjunto de saídas disponíveis para gasto, então seus 50 bitcoins nunca podem ser gastos.\n"
 "\n"
-"§0 representa a visão logo após a gênese. Aplicar a visão a um outpoint procura sua moeda. Por exemplo, §1 consulta a primeira saída da transação 42.\n"
+"§0 representa a visão logo após a gênese. Para procurar a moeda associada a um outpoint, aplique a visão a esse outpoint. Por exemplo, §1 consulta a primeira saída da transação 42.\n"
 "\n"
 "Prove que a consulta retorna §2 para um outpoint arbitrário §3, inclusive uma referência à coinbase da gênese."
 
@@ -834,12 +859,12 @@ msgstr "Um outpoint identifica uma saída pelo ID básico da transação e um í
 #. §2: `repeatA`
 #. §3: `repeatB`
 #: Game/Levels/History/L01.lean:8
-msgid "An output is indexed by a transaction ID and an output number. If a later transaction reused that ID, it could overwrite an earlier unspent entry. BIP30 guards against this. Two old mainnet blocks have specific exceptions.\n"
+msgid "An output is indexed by a transaction ID and an output number. If a later transaction reused that ID, it could overwrite an earlier unspent entry. Duplicate IDs actually happened. Before BIP34, which you will meet next, a coinbase did not have to contain the block height. In 2010 two blocks contained coinbase transactions identical to earlier ones, byte for byte, so they had the same txids. BIP30 guards against overwrites. Those two old mainnet blocks are its specific exceptions.\n"
 "\n"
 "§0 returns §1 when a node should **perform an explicit overwrite check**. A false result means to skip that check. Neither result alone accepts the block. Keep the last argument false for these early heights. We will study it next.\n"
 "\n"
 "§2 is the recorded block hash at height 91,842. §3 belongs to the other exception at 91,880. Try each hash at height 91,842 and show why height alone is insufficient."
-msgstr "Uma saída é indexada pelo ID da transação e pelo número da saída. Se uma transação posterior reutilizasse o ID, poderia sobrescrever um registro ainda não gasto. A BIP30 evita isso. Dois blocos antigos da rede principal têm exceções específicas.\n"
+msgstr "Uma saída é indexada pelo ID da transação e pelo número da saída. Se uma transação posterior reutilizasse o ID, poderia sobrescrever um registro ainda não gasto. IDs duplicados de fato ocorreram. Antes da BIP34, que você verá a seguir, uma coinbase não precisava conter a altura do bloco. Em 2010, dois blocos continham transações coinbase idênticas byte a byte a outras anteriores, portanto com os mesmos txids. A BIP30 protege contra sobrescritas. Esses dois blocos antigos da rede principal são suas exceções específicas.\n"
 "\n"
 "§0 retorna §1 quando o nó deve **verificar explicitamente a sobrescrita**. Falso significa pular a verificação. Nenhum resultado sozinho aceita o bloco. Mantenha falso o último argumento para essas alturas iniciais. Vamos estudá-lo a seguir.\n"
 "\n"
@@ -918,10 +943,11 @@ msgstr "Os limites superiores são 8.200 e 8.201. Verifique juntos os dois resul
 
 #. §0: `v0Example 5000`
 #. §1: `witnessMessage`
-#. §2: `.drop 106`
-#. §3: `.take 8`
+#. §2: `SIGHASH_ALL`
+#. §3: `.drop 106`
+#. §4: `.take 8`
 #: Game/Levels/Signatures/L03.lean:8
-msgid "BIP143 specifies a signature message for witness version 0. In the mode used here, the message includes the amount of the earlier output being spent. The legacy message omits that amount.\n"
+msgid "BIP143 specifies a signature message for witness version 0. Unlike the legacy message, it always includes the amount of the earlier output being spent, whatever the sighash type. If the signer is given the wrong amount for this input, the resulting signature will fail verification against the actual output.\n"
 "\n"
 "§0 supplies a test input worth 5,000 sats. §1 serializes its signing fields. Here is the prefix before the amount.\n"
 "\n"
@@ -933,8 +959,8 @@ msgid "BIP143 specifies a signature message for witness version 0. In the mode u
 "| Script length and one script byte | 1 + 1 |\n"
 "| Total | 106 |\n"
 "\n"
-"The script used for signing is called the script code. In this example the mode covers all outputs and the digests are supplied. §2 skips that prefix and §3 keeps just the amount. Verify its little-endian bytes."
-msgstr "A BIP143 especifica uma mensagem de assinatura para a versão 0 da testemunha. Neste modo, a mensagem inclui o valor da saída anterior que está sendo gasta. A mensagem legada o omite.\n"
+"The script used for signing is called the script code. In this example the sighash type is §2, which covers all outputs, and the digests are supplied. §3 skips that prefix and §4 keeps just the amount. Verify its little-endian bytes."
+msgstr "A BIP143 especifica uma mensagem de assinatura para a versão 0 da testemunha. Diferentemente da mensagem legada, ela sempre inclui o valor da saída anterior que está sendo gasta, qualquer que seja o tipo de sighash. Se quem assina receber o valor errado para essa entrada, a assinatura resultante não passará na verificação contra a saída real.\n"
 "\n"
 "§0 fornece uma entrada de teste de 5.000 sats. §1 serializa os campos da assinatura. Veja o prefixo antes do valor.\n"
 "\n"
@@ -946,17 +972,17 @@ msgstr "A BIP143 especifica uma mensagem de assinatura para a versão 0 da teste
 "| Tamanho do script e um byte de script | 1 + 1 |\n"
 "| Total | 106 |\n"
 "\n"
-"O script usado para assinar é chamado de código de script. Aqui o modo cobre todas as saídas e os resumos são dados. §2 pula o prefixo e §3 mantém só o valor. Verifique os bytes em ordem little-endian."
+"O script usado para assinar é chamado de código de script. Neste exemplo o tipo de sighash é §2, que cobre todas as saídas, e os resumos são dados. §3 pula o prefixo e §4 mantém só o valor. Verifique os bytes em ordem little-endian."
 
 #. §0: `enforce30`
 #. §1: `true`
 #: Game/Levels/History/L02.lean:8
-msgid "BIP34 made the block height part of the coinbase input script. On a chain known to contain the designated BIP34 activation block, Bitcoin Core v28.0 can use that history to skip many explicit BIP30 checks. The last argument to §0 records this **ancestry** condition.\n"
+msgid "BIP34 made the block height part of the coinbase input script. Once the input script of every coinbase must start by pushing its own height, two such coinbases at different heights cannot be identical. On a chain known to contain the designated BIP34 activation block, Bitcoin Core v28.0 can use that history to skip many explicit BIP30 checks. The last argument to §0 records this **ancestry** condition.\n"
 "\n"
 "This shortcut has a cutoff. Older scripts could already have begun with bytes that encode some later height. Core restores the explicit check from height 1,983,702.\n"
 "\n"
 "Use §1 for the known ancestor and 0 for an ordinary nonexceptional hash. Compare the last height before the cutoff with the cutoff itself."
-msgstr "A BIP34 incorporou a altura ao script de entrada da coinbase. Se a cadeia contém o bloco de ativação designado da BIP34, o Bitcoin Core v28.0 pode usar esse histórico para pular muitas verificações explícitas da BIP30. O último argumento de §0 registra essa condição de **ancestralidade**.\n"
+msgstr "A BIP34 incorporou a altura ao script de entrada da coinbase. Quando o script de entrada de cada coinbase precisa começar empilhando a altura do bloco, duas coinbases desse tipo em alturas diferentes não podem ser idênticas. Se a cadeia contém o bloco de ativação designado da BIP34, o Bitcoin Core v28.0 pode usar esse histórico para pular muitas verificações explícitas da BIP30. O último argumento de §0 registra essa condição de **ancestralidade**.\n"
 "\n"
 "Esse atalho tem limite. Scripts antigos já podiam começar com bytes que codificassem alguma altura futura. O Core retoma a verificação explícita a partir da altura 1.983.702.\n"
 "\n"
@@ -991,12 +1017,12 @@ msgstr "Consenso do Bitcoin"
 #. §3: `IF`
 #. §4: `legacyPair`
 #: Game/Levels/Evidence/L01.lean:8
-msgid "Bitcoin Core v28.0 publishes Script tests. We adapt cases 33 and 627 of its test data, counting from zero. Both use the locking program §0, written §1.\n"
+msgid "Bitcoin Core v28.0 ships a file of Script test cases. Each case lists the scripts, the active flags and the expected result. We adapt cases 33 and 627 of its test data, counting from zero. Both use the locking program §0, written §1.\n"
 "\n"
 "§2 copies the top item. §3 consumes that copy as a condition. There are no instructions in the branch, so the original item remains on top. The unlocking byte 81 pushes 1 and the unlocking byte 0 pushes an empty item.\n"
 "\n"
 "The expected verdicts are success and a false final value. Compare §4 on the two examples. They need no signatures. Our comparison covers only these Boolean outcomes."
-msgstr "O Bitcoin Core v28.0 publica testes de Script. Adaptamos os casos 33 e 627 contando a partir de zero. Ambos usam o programa de bloqueio §0, escrito §1.\n"
+msgstr "O Bitcoin Core v28.0 inclui um arquivo de casos de teste de Script. Cada caso lista os scripts, as flags ativas e o resultado esperado. Adaptamos os casos 33 e 627 desses dados de teste, contando a partir de zero. Ambos usam o programa de bloqueio §0, escrito §1.\n"
 "\n"
 "§2 copia o item do topo. §3 consome a cópia como condição. O ramo não tem instruções, então o original fica no topo. O byte de desbloqueio 81 empilha 1 e o byte 0 empilha um item vazio.\n"
 "\n"
@@ -1008,17 +1034,20 @@ msgstr "O Bitcoin Core v28.0 publica testes de Script. Adaptamos os casos 33 e 6
 #. §3: `∃ a b : Nat`
 #. §4: `∧`
 #. §5: `by decide`
+#. §6: `by`
+#. §7: `by decide`
+#. §8: `decide`
 #: Game/Levels/Transfers/L04.lean:8
 msgid "Bitcoin’s amount limit §0 is 21 million bitcoins expressed in satoshis, or §1 sats. The sum of the output amounts must fit this limit too.\n"
 "\n"
 "Imagine a smaller limit of 10. Two outputs worth 6 and 5 each fit, yet their total is 11. Find such a pair for the actual limit. This explains why a node must check the running total even after checking every output.\n"
 "\n"
-"§2 means a nonnegative whole number. In §3, supply two values and then a proof. The three comparisons joined by §4 can be checked together with §5 once the numbers are fixed."
+"§2 means a nonnegative whole number. In §3, supply two values and then a proof. The three comparisons joined by §4 can be checked together with §5 once the numbers are fixed. The word §6 starts a proof by tactics inside an expression, so inside the brackets §7 is a small proof written with the tactic §8."
 msgstr "O limite §0 equivale a 21 milhões de bitcoins em satoshis, ou §1 sats. A soma das saídas também deve respeitá-lo.\n"
 "\n"
 "Imagine um limite de 10. Duas saídas de 6 e 5 cabem separadamente, mas somam 11. Encontre um par assim para o limite real. Por isso um nó precisa verificar o total acumulado além de cada saída.\n"
 "\n"
-"§2 significa um inteiro não negativo. Em §3, forneça dois valores e depois uma prova. Fixados os números, §5 verifica juntas as três comparações ligadas por §4."
+"§2 significa um inteiro não negativo. Em §3, forneça dois valores e depois uma prova. Fixados os números, §5 verifica juntas as três comparações ligadas por §4. A palavra §6 inicia uma prova por táticas dentro de uma expressão, então, dentro dos sinais angulares, §7 é uma pequena prova escrita com a tática §8."
 
 #: Game/Levels/Histories/L02.lean:17
 msgid "Both calls clear the median. Only the upper bound changes."
@@ -1070,7 +1099,7 @@ msgid "Can a transaction have a perfectly definite byte layout and still fail a 
 "| Locktime 0 | §4 |\n"
 "\n"
 "§5 returns a Boolean, either §6 or §7. It requires nonempty input and output lists, no repeated outpoint and an output total within the money limit. Prove both the layout and the failure. This is a test of the writer and a few rules, with no claim that a network reader accepts the bytes."
-msgstr "Uma transação pode ter bytes bem definidos e ainda violar uma regra? §0 tem versão 1, nenhuma entrada ou saída e bloqueio 0. A versão escolhe um formato ou conjunto de regras. O bloqueio pode limitar quando usar a transação. Zero não impõe esse limite.\n"
+msgstr "Uma transação pode ter bytes bem definidos e ainda violar uma regra? §0 tem versão 1, nenhuma entrada ou saída e locktime 0. A versão escolhe um formato ou conjunto de regras. O locktime (tempo de bloqueio) pode limitar quando usar a transação. Zero não impõe esse limite.\n"
 "\n"
 "§1 escreve a forma básica sem os dados extras de autorização chamados testemunhas. Aqui não há itens depois de nenhuma das contagens.\n"
 "\n"
@@ -1078,7 +1107,7 @@ msgstr "Uma transação pode ter bytes bem definidos e ainda violar uma regra? �
 "|---|---|\n"
 "| Versão 1 | §2 |\n"
 "| Duas contagens iguais a zero | §3 |\n"
-"| Bloqueio 0 | §4 |\n"
+"| Locktime 0 | §4 |\n"
 "\n"
 "§5 retorna um booleano, §6 ou §7. Exige listas de entradas e saídas não vazias, outpoints distintos e total das saídas dentro do limite. Prove a representação e a rejeição. Testamos a escrita e algumas regras sem supor que um leitor da rede aceite os bytes."
 
@@ -1176,15 +1205,15 @@ msgstr "Confira o resultado do registro atualizado."
 
 #: Game/Levels/Headers/L05.lean:22
 msgid "Checking the target for one block is only part of comparing chains. Next we will distinguish the number of blocks from the work credited to their headers."
-msgstr "Verificar o alvo de um bloco é apenas parte da comparação de cadeias. A seguir vamos distinguir o número de blocos do trabalho creditado aos seus cabeçalhos."
+msgstr "Verificar o alvo de um bloco é apenas parte da comparação de cadeias. A seguir vamos distinguir o número de blocos do trabalho atribuído aos seus cabeçalhos."
 
 #: Game/Levels/Lengths/L01.lean:18
-msgid "Choose 252 as the witness. The remaining equality is a direct computation."
-msgstr "Escolha 252 como testemunha. A igualdade restante se verifica por cálculo direto."
+msgid "Choose 252 as the example. The remaining equality is a direct computation."
+msgstr "Escolha 252 como exemplo. A igualdade restante se verifica por cálculo direto."
 
 #: Game/Levels/Machine/L04.lean:6
 msgid "Choose a branch"
-msgstr "Escolha um ramo"
+msgstr "Escolher um ramo"
 
 #. §0: `«{c}»`
 #. §1: `pair`
@@ -1231,12 +1260,12 @@ msgstr "Conectar um bloco"
 #: Game/Levels/History.lean:10
 msgid "Consensus rules have changed over Bitcoin’s lifetime. A **soft fork** tightens the rules used by upgraded nodes. **Activation** is the point at which a new restriction starts to apply. To check an old block we need historical context.\n"
 "\n"
-"A client can also use known facts about old blocks to simplify **replay**, the process of validating that history again. A replay flag can be enabled for a range where it does not change the outcome for known blocks. A particular block may need an exception.\n"
+"A client can also use known facts about old blocks to simplify **replay**, the process of validating that history again. When revalidating old blocks, Core may switch a rule on even before its historical activation, as long as no known block in that range breaks it. A particular block may need an exception.\n"
 "\n"
 "We will compare mainnet activation heights with the checks performed by Bitcoin Core v28.0. Heights and block identities are supplied historical inputs. We will not reconstruct how nodes originally determined activation."
 msgstr "As regras de consenso do Bitcoin mudaram ao longo do tempo. Um **soft fork** torna mais rígidas as regras dos nós atualizados. A **ativação** é o momento em que uma nova restrição passa a valer. Verificar um bloco antigo exige contexto histórico.\n"
 "\n"
-"O cliente pode usar fatos conhecidos para simplificar a **revalidação** do histórico. Uma flag pode ficar ligada numa faixa em que não muda o resultado para os blocos conhecidos. Um bloco específico pode exigir exceção.\n"
+"O cliente também pode usar fatos conhecidos sobre blocos antigos para simplificar a **revalidação**, o processo de validar esse histórico de novo. Ao revalidar blocos antigos, o Core pode ligar uma regra antes mesmo da sua ativação histórica, desde que nenhum bloco conhecido nessa faixa a viole. Um bloco específico pode exigir exceção.\n"
 "\n"
 "Vamos comparar as alturas de ativação da rede principal com as verificações do Bitcoin Core v28.0. Alturas e identidades de blocos são dados históricos fornecidos. Não reconstruiremos como os nós determinaram originalmente a ativação."
 
@@ -1286,15 +1315,15 @@ msgstr "Duas contagens diferentes podem ter a mesma codificação? Tente decodif
 
 #: Game/Levels/Transfers/L02.lean:27
 msgid "Count four version bytes, two count bytes and four locktime bytes."
-msgstr "Conte quatro bytes de versão, dois de contagem e quatro de bloqueio."
+msgstr "Conte quatro bytes de versão, dois de contagem e quatro de locktime."
 
 #: Game/Levels/Encoding/L02.lean:17
 msgid "Count outer items first. Only then count the bytes inside each item."
 msgstr "Conte primeiro os itens externos e depois os bytes de cada um."
 
 #: Game/Levels/Signatures/L01.lean:17
-msgid "Count the available bytes. Can this list hold two tagged integers and a final mode byte?"
-msgstr "Conte os bytes. Há espaço para dois inteiros com marcador e um byte final de modo?"
+msgid "Count the available bytes. Can this list hold two tagged integers and a final sighash type byte?"
+msgstr "Conte os bytes. Há espaço para dois inteiros com marcador e um byte final de tipo de sighash?"
 
 #: Game/Levels/Bytes/L03.lean:17
 msgid "Count the entries, including both actual zeros. Is there a fourth entry?"
@@ -1351,28 +1380,29 @@ msgstr "Remover o termo não negativo §0 não aumenta a soma."
 #: Game/Levels/Clocks/L01.lean:8
 msgid "Each input carries a 32-bit sequence number. The maximum value §0 is called **final**. If every input is final, the transaction’s absolute lock is ignored. Any other value leaves the lock in force.\n"
 "\n"
-"§1 tests whether this transaction-level lock permits inclusion. Zero means no lock. Positive values below 500,000,000 represent heights. Larger values, including 500,000,000 itself, represent timestamps.\n"
+"§1 tests whether this transaction-level lock permits inclusion. Zero means no lock. Positive values below 500,000,000 represent heights. Larger values, including 500,000,000 itself, represent timestamps. Timestamps count seconds since 1 January 1970 UTC, called **Unix time**. The threshold 500,000,000 falls in November 1985, long before Bitcoin, so every real timestamp lies above it. Block heights will stay below it for thousands of years.\n"
 "\n"
-"A binding lock must be **strictly less** than the chosen reference. For lock 7 the first eligible height is 8. Here §2 is a list of one nonfinal sequence number. Test lock 200 at heights 200 and 201. The clock argument is unused in this case."
-msgstr "Cada entrada tem um número de sequência de 32 bits. O máximo §0 é chamado de **final**. Se todas as entradas forem finais, ignora-se a trava absoluta. Qualquer outro valor a mantém ativa.\n"
+"When the lock is in force, its value must be **strictly less** than the reference. For a height lock that is the height of the block that includes the transaction. The next level gives the reference for a timestamp lock. For lock 7 the first eligible height is 8. Here §2 is a list of one nonfinal sequence number. Test lock 200 at heights 200 and 201. The clock argument is unused in this case."
+msgstr "Cada entrada tem um número de sequência de 32 bits. O máximo §0 é chamado de **final**. Se todas as entradas forem finais, ignora-se a trava absoluta da transação. Qualquer outro valor a mantém em vigor.\n"
 "\n"
-"§1 testa se essa trava permite incluir a transação. Zero significa sem trava. Valores positivos abaixo de 500.000.000 são alturas. A partir de 500.000.000 inclusive são marcas de tempo.\n"
+"§1 testa se essa trava da transação permite incluí-la. Zero significa sem trava. Valores positivos abaixo de 500.000.000 são alturas. Valores maiores, incluindo o próprio 500.000.000, são marcas de tempo. As marcas de tempo contam os segundos desde 1º de janeiro de 1970 UTC, o chamado **tempo Unix**. O limiar 500.000.000 cai em novembro de 1985, muito antes do Bitcoin, então toda marca de tempo real fica acima dele. As alturas de bloco ficarão abaixo dele por milhares de anos.\n"
 "\n"
-"Uma trava em vigor deve ser **estritamente menor** que a referência. Para a trava 7, a primeira altura permitida é 8. Aqui §2 contém uma sequência não final. Teste a trava 200 nas alturas 200 e 201. O relógio não é usado aqui."
+"Quando a trava está em vigor, seu valor deve ser **estritamente menor** que a referência. Para uma trava por altura, a referência é a altura do bloco que inclui a transação. O próximo nível dá a referência para uma trava por marca de tempo. Para a trava 7, a primeira altura permitida é 8. Aqui §2 contém um único número de sequência não final. Teste a trava 200 nas alturas 200 e 201. O argumento do relógio não é usado neste caso."
 
 #. §0: `blockWork target`
 #. §1: `2^256 / (target + 1)`
-#. §2: `2^8`
-#. §3: `2^248`
+#. §2: `blockWork target`
+#. §3: `2^8`
+#. §4: `2^248`
 #: Game/Levels/Histories/L03.lean:8
-msgid "Each valid header contributes a quantity called **work**. In our model §0 uses the integer quotient §1. The denominator includes one because both zero and the target itself are admitted by the comparison. The numerator counts the possible 256-bit values.\n"
+msgid "Each valid header contributes a quantity called **work**. In our model §0 uses the integer quotient §1. The denominator includes one because both zero and the target itself are admitted by the comparison. The numerator counts the possible 256-bit values. If each attempt gives an independent, uniformly distributed 256-bit digest, §2 is the expected number of attempts to meet the target, rounded down.\n"
 "\n"
-"For example, a valid target of 255 gives a denominator of 256, or §2, so the credit is §3. A smaller target contributes more work, up to rounding.\n"
+"For example, a valid target of 255 gives a denominator of 256, or §3, so the credit is §4. A smaller target contributes more work, up to rounding.\n"
 "\n"
 "For the supplied valid target 65,535, determine the denominator as a power of two and verify the resulting credit."
-msgstr "Cada cabeçalho válido contribui com uma quantidade chamada **trabalho**. No modelo, §0 usa o quociente inteiro §1. Soma-se um ao denominador porque a comparação admite tanto zero quanto o próprio alvo. O numerador conta os valores possíveis de 256 bits.\n"
+msgstr "Cada cabeçalho válido contribui com uma quantidade chamada **trabalho**. No modelo, §0 usa o quociente inteiro §1. Soma-se um ao denominador porque a comparação admite tanto zero quanto o próprio alvo. O numerador conta os valores possíveis de 256 bits. Se cada tentativa gera um resumo de 256 bits independente e uniformemente distribuído, §2 é o número esperado de tentativas para atingir o alvo, arredondado para baixo.\n"
 "\n"
-"Por exemplo, para um alvo válido de 255 o denominador é 256, ou §2, e o trabalho atribuído é §3. Um alvo menor dá mais trabalho, salvo arredondamento.\n"
+"Por exemplo, para um alvo válido de 255 o denominador é 256, ou §3, e o trabalho atribuído é §4. Um alvo menor dá mais trabalho, salvo arredondamento.\n"
 "\n"
 "Para o alvo válido fornecido de 65.535, determine o denominador como potência de dois e verifique o trabalho resultante."
 
@@ -1588,11 +1618,11 @@ msgid "Every 2,016 mainnet blocks, the target is adjusted using the time between
 "The model §0 first limits the elapsed time to between one quarter and four times that duration. It multiplies the previous target by the limited time, divides by the reference duration using whole numbers, then applies the mainnet cap. Rounding into the compact field is a separate step.\n"
 "\n"
 "Start from a small illustrative target of 400. Check which limits apply to elapsed times of 1 second and 9,000,000 seconds. Neither result is near the mainnet cap."
-msgstr "A cada 2016 blocos da rede principal, o alvo é ajustado usando o tempo entre o primeiro e o último registro de tempo do intervalo. A duração de referência é de duas semanas, ou 1 209 600 segundos.\n"
+msgstr "A cada 2.016 blocos da rede principal, o alvo é ajustado usando o tempo entre a primeira e a última marca de tempo do intervalo. A duração de referência é de duas semanas, ou 1.209.600 segundos.\n"
 "\n"
-"O modelo §0 primeiro limita o tempo decorrido a entre um quarto e quatro vezes essa duração. Multiplica o alvo anterior pelo tempo limitado, divide pela duração de referência usando inteiros e depois aplica o teto da rede principal. O arredondamento para o campo compacto é uma etapa separada.\n"
+"O modelo §0 primeiro restringe o tempo decorrido ao intervalo entre um quarto e quatro vezes essa duração. Multiplica o alvo anterior pelo tempo limitado, divide pela duração de referência usando inteiros e depois aplica o teto da rede principal. O arredondamento para o campo compacto é uma etapa separada.\n"
 "\n"
-"Comece com um pequeno alvo ilustrativo de 400. Verifique quais limites se aplicam a tempos de 1 segundo e 9 000 000 segundos. Nenhum resultado fica perto do teto da rede principal."
+"Comece com um pequeno alvo ilustrativo de 400. Verifique quais limites se aplicam a tempos de 1 segundo e 9.000.000 segundos. Nenhum resultado fica perto do teto da rede principal."
 
 #: Game/Levels/Transfers/L04.lean:6
 msgid "Every output counts"
@@ -1611,7 +1641,7 @@ msgid "Every serialized header has the same six fields in the same order. §0 na
 "| Merkle root | 32 |\n"
 "| Timestamp | 4 |\n"
 "| Encoded target, called nBits | 4 |\n"
-"| Nonce, a numeric field | 4 |\n"
+"| Nonce, a number miners vary while searching for a valid header | 4 |\n"
 "\n"
 "The target sets an upper bound on the header’s digest. We will check that bound later. For now, prove that §2 bytes are written for any header. No field value is known."
 msgstr "Todo cabeçalho serializado tem os mesmos seis campos na mesma ordem. §0 indica um registro assim e §1 o escreve nessa ordem.\n"
@@ -1623,7 +1653,7 @@ msgstr "Todo cabeçalho serializado tem os mesmos seis campos na mesma ordem. §
 "| Raiz de Merkle | 32 |\n"
 "| Marca de tempo | 4 |\n"
 "| Alvo codificado, chamado nBits | 4 |\n"
-"| Nonce, um campo numérico | 4 |\n"
+"| Nonce, um número que os mineradores variam ao procurar um cabeçalho válido | 4 |\n"
 "\n"
 "O alvo limita por cima o resumo do cabeçalho. Veremos isso depois. Por ora prove que qualquer cabeçalho ocupa §2 bytes, sem conhecer os valores dos campos."
 
@@ -1649,7 +1679,7 @@ msgstr "Encontrar o marcador"
 
 #: Game/Levels/Spending/L01.lean:6
 msgid "Finish our payment"
-msgstr "Conclua o pagamento"
+msgstr "Concluir o pagamento"
 
 #: Game/Levels/Histories/L04.lean:17
 msgid "First check eligibility, then compare the totals. Counting blocks alone gives the wrong order here."
@@ -1713,7 +1743,7 @@ msgstr "Na espera relativa em blocos basta atingir a idade exigida. Some a esper
 #. §2: `2^256 / (t + 1)`
 #: Game/Doc/Chain.lean:37
 msgid "For an already validated target §0, §1 is the integer quotient §2. A chain’s cumulative work adds the credits of its headers."
-msgstr "Para um alvo §0 já validado, §1 é o quociente inteiro §2. O trabalho acumulado de uma cadeia soma o trabalho creditado aos cabeçalhos."
+msgstr "Para um alvo §0 já validado, §1 é o quociente inteiro §2. O trabalho acumulado de uma cadeia soma o trabalho atribuído aos cabeçalhos."
 
 #. §0: `b : Budget`
 #. §1: `Within b`
@@ -1741,6 +1771,7 @@ msgstr "Nesse bloco específico a verificação explícita é pulada. Avalie o b
 
 #. §0: `tapMessage`
 #. §1: `⟨2,0,1,2,3,4,5,0⟩`
+#. §2: `SIGHASH_DEFAULT`
 #: Game/Levels/Signatures/L04.lean:8
 msgid "For the default Taproot key path without an annex, §0 builds the input to a **tagged hash**, a hash labeled for this specific purpose. Count the bytes before that hash is applied.\n"
 "\n"
@@ -1748,7 +1779,7 @@ msgid "For the default Taproot key path without an annex, §0 builds the input t
 "\n"
 "| Contents | Bytes |\n"
 "|---|---|\n"
-"| Epoch 0 and default mode 0 | 1 + 1 |\n"
+"| Epoch 0 and sighash type 0 (§2) | 1 + 1 |\n"
 "| Version 2 and locktime 0 | 4 + 4 |\n"
 "| Outpoints, amounts, scripts, sequences, outputs | 5 × 32 |\n"
 "| Spend type for this path | 1 |\n"
@@ -1761,8 +1792,8 @@ msgstr "Para o caminho de chave padrão do Taproot sem anexo, §0 monta a entrad
 "\n"
 "| Conteúdo | Bytes |\n"
 "|---|---|\n"
-"| Época 0 e modo padrão 0 | 1 + 1 |\n"
-"| Versão 2 e tempo de bloqueio 0 | 4 + 4 |\n"
+"| Época 0 e tipo de sighash 0 (§2) | 1 + 1 |\n"
+"| Versão 2 e locktime 0 | 4 + 4 |\n"
 "| Outpoints, valores, scripts, sequências, saídas | 5 × 32 |\n"
 "| Tipo de gasto deste caminho | 1 |\n"
 "| Índice de entrada 0 | 4 |\n"
@@ -1784,7 +1815,7 @@ msgid "For the witness tree, use witness transaction IDs and give the coinbase l
 "§0 checks this part of the rule. The first two Booleans mean SegWit is active and the block contains witness data. §1 says the supplied commitment comparison matched, §2 says it failed and §3 means there is no commitment. The last argument is the coinbase witness list.\n"
 "\n"
 "Show why both examples with §4 fail, for different reasons."
-msgstr "Na árvore de testemunhas, use IDs com testemunha e o resumo zero para a folha coinbase. Uma saída apropriada da coinbase pode comprometer essa raiz junto com um valor reservado de 32 bytes. Nesse caso a testemunha da entrada coinbase deve conter **exatamente um** item com esse valor.\n"
+msgstr "Na árvore de testemunhas, use IDs com testemunha e o resumo zero para a folha coinbase. Uma saída correspondente da coinbase pode registrar um compromisso com essa raiz e com um valor reservado de 32 bytes. Nesse caso a testemunha da entrada coinbase deve conter **exatamente um** item com esse valor.\n"
 "\n"
 "§0 verifica essa parte. Os dois primeiros booleanos indicam se o SegWit está ativo e se há dados de testemunha no bloco. §1 indica que a comparação dada coincide, §2 que falhou e §3 que falta o compromisso. O último argumento é a lista de testemunha da coinbase.\n"
 "\n"
@@ -1793,18 +1824,26 @@ msgstr "Na árvore de testemunhas, use IDs com testemunha e o resumo zero para a
 #. §0: `heightPrefix h`
 #. §1: `[1, 2]`
 #. §2: `[2, 1, 2]`
-#. §3: `227931 = 91 + 122 * 256 + 3 * 65536`
+#. §3: `0x00`
+#. §4: `[128]`
+#. §5: `[128, 0]`
+#. §6: `227931 = 91 + 122 * 256 + 3 * 65536`
+#. §7: `rewardTx`
 #: Game/Levels/Commitments/L03.lean:8
 msgid "From mainnet height 227,931, BIP34 requires the coinbase input script to begin by pushing the block height in its shortest Script number form. This records the height in the transaction itself.\n"
 "\n"
 "§0 builds that first instruction. For height 513, the two data bytes are §1 and the push is §2. Its first byte is an opcode giving the payload length.\n"
 "\n"
-"For the activation height, §3. The last data byte has its sign bit clear, so it needs no extra zero byte. Verify the complete push including the opcode."
+"For a positive height, write its bytes in little-endian order without unnecessary zeros. The top bit of the last byte is reserved for the sign. If it is set, append §3 to preserve the magnitude. For example, §4 alone represents negative zero, so 128 is written §5.\n"
+"\n"
+"For the activation height, §6. The last data byte has its sign bit clear, so it needs no extra zero byte. Verify the complete push including the opcode. The input script of §7 from the previous level begins with exactly this push."
 msgstr "Desde a altura 227.931 da rede principal, a BIP34 exige que o script de entrada da coinbase comece empilhando a altura do bloco como número de Script na forma mais curta. A própria transação registra a altura.\n"
 "\n"
 "§0 monta a primeira instrução. Para 513, os bytes de dados são §1 e o push é §2. O primeiro byte é o código que informa o tamanho dos dados.\n"
 "\n"
-"Para a altura de ativação, §3. O último byte tem o bit de sinal zerado e dispensa outro byte zero. Verifique o push completo com o código."
+"Para uma altura positiva, escreva seus bytes na ordem little-endian sem zeros desnecessários. O bit mais alto do último byte é reservado para o sinal. Se ele estiver ligado, acrescente §3 para preservar o valor absoluto. Por exemplo, §4 sozinho representa zero negativo, então 128 se escreve §5.\n"
+"\n"
+"Para a altura de ativação, §6. O último byte tem o bit de sinal zerado e dispensa outro byte zero. Verifique o push completo com o código. O script de entrada de §7, do nível anterior, começa exatamente com esse push."
 
 #: Game.lean:31
 msgid "From transaction bytes to competing chains"
@@ -1812,8 +1851,8 @@ msgstr "Dos bytes de uma transação às cadeias concorrentes"
 
 #. §0: `by decide`
 #: Game/Levels/Clocks/L03.lean:18
-msgid "Give 203 as the witness. The two concrete tests at 203 and 202 can share one §0 proof."
-msgstr "Dê 203 como testemunha. Uma única prova §0 serve para os dois testes em 203 e 202."
+msgid "Give 203 as the height. The two concrete tests at 203 and 202 can share one §0 proof."
+msgstr "Dê 203 como altura. Uma única prova §0 serve para os dois testes em 203 e 202."
 
 #. §0: `«{k}».2`
 #: Game/Levels/Histories/L06.lean:24
@@ -1852,12 +1891,16 @@ msgid "Header timestamps have two bounds. §0 requires §1 for the parent’s me
 "\n"
 "Check a candidate with timestamp 8,201 and parent median 900. Compare the result when the supplied local clock reads 1,000 with the result one second later.\n"
 "\n"
-"The header and the parent are unchanged. This example explains why the local clock must be an explicit input to this check."
+"The header and the parent are unchanged. This example explains why the local clock must be an explicit input to this check.\n"
+"\n"
+"The two bounds differ in kind. A timestamp at or below the median is invalid forever. A timestamp too far ahead is only rejected for now: the node may accept the same header later, once its own clock has caught up."
 msgstr "As marcas de tempo do cabeçalho têm dois limites. §0 exige §1 para a mediana dos tempos passados do pai. Também exige §2, no máximo duas horas à frente do relógio do nó validador. Os três valores contam segundos.\n"
 "\n"
 "Teste um candidato com marca de tempo 8.201 e mediana do pai 900. Compare os resultados com o relógio local em 1.000 e um segundo depois.\n"
 "\n"
-"O cabeçalho e o pai não mudam. Isso mostra por que o relógio local precisa ser uma entrada explícita."
+"O cabeçalho e o pai não mudam. Isso mostra por que o relógio local precisa ser uma entrada explícita.\n"
+"\n"
+"Os dois limites são de natureza diferente. Uma marca de tempo menor ou igual à mediana é inválida para sempre. Uma marca de tempo muito adiantada só é rejeitada por enquanto: o nó pode aceitar o mesmo cabeçalho mais tarde, quando seu próprio relógio a alcançar."
 
 #: Game/Levels/Headers.lean:8
 msgid "Headers and targets"
@@ -1930,12 +1973,12 @@ msgstr "Como uma mensagem pode armazenar **500** se um byte comporta no máximo 
 
 #. §0: `⊢`
 #: Game.lean:20
-msgid "How does a Bitcoin node decide whether to accept a payment? A **node** is a computer running the rules. It reads a message, checks that the sender may spend particular earlier payments, then checks the block that contains the new payment. Nodes that independently enforce the same rules can agree on a history. This is **consensus**.\n"
+msgid "How does a Bitcoin node decide whether to accept a payment? A **node** is a computer running the rules. It reads a message, checks that the transaction may spend the earlier outputs it names, then checks the block that contains the new payment. Nodes that independently enforce the same rules can agree on a history. This is **consensus**.\n"
 "\n"
 "Follow a fictional payment of 4,700 satoshis, the smallest units recorded by Bitcoin. You will start by reading two bytes and end by proving what a small validator checks. We supply the data. No wallet, network connection or previous Bitcoin course is needed.\n"
 "\n"
 "In each level, read the example, predict the result and prove the goal shown after §0. Enter tactics one step at a time. Open another hint when you need a nudge. The last hint for a step gives a command you can try. Basic Lean is enough. Start with **Bytes**."
-msgstr "Como um nó de Bitcoin decide se aceita um pagamento? Um **nó** é um computador que aplica as regras. Ele lê uma mensagem, verifica se o remetente pode gastar determinados pagamentos anteriores e depois verifica o bloco que contém o novo pagamento. Nós que aplicam as mesmas regras de forma independente podem concordar sobre um histórico. Isso é **consenso**.\n"
+msgstr "Como um nó de Bitcoin decide se aceita um pagamento? Um **nó** é um computador que aplica as regras. Ele lê uma mensagem, verifica se a transação pode gastar as saídas anteriores que indica e depois verifica o bloco que contém o novo pagamento. Nós que aplicam as mesmas regras de forma independente podem concordar sobre um histórico. Isso é **consenso**.\n"
 "\n"
 "Acompanhe um pagamento fictício de 4.700 satoshis, as menores unidades registradas pelo Bitcoin. Você começará lendo dois bytes e terminará provando o que um pequeno validador verifica. Fornecemos os dados. Não é preciso ter carteira, conexão à rede ou curso anterior de Bitcoin.\n"
 "\n"
@@ -1959,14 +2002,14 @@ msgstr "Duas entradas podem apontar para a mesma saída anterior? Cada saída re
 "Confira que §4 falha. Não é preciso consultar transações anteriores nem verificar assinaturas."
 
 #: Game/Levels/Transfers.lean:10
-msgid "Imagine a payment stub worth 5,000 satoshis. To pay someone 4,700, a transaction points to that stub and creates a new one. The remaining 300 can go to the block producer as a fee. One bitcoin is 100 million **satoshis**, usually shortened to sats.\n"
+msgid "One bitcoin is 100 million **satoshis**, usually shortened to sats. Imagine a digital banknote worth 5,000 sats. To pay someone 4,700, a transaction hands in that note and creates a new one worth 4,700. The remaining 300 go as a fee to the **miner**, the participant who includes the transaction in a block.\n"
 "\n"
-"Bitcoin calls a stub an **output**. Each output pairs an amount with a condition for spending it. An **input** names an earlier output and supplies data intended to satisfy that condition. A **transaction** groups the inputs and the new outputs.\n"
+"Bitcoin calls such a note an **output**. Each output pairs an amount with a condition for spending it. An **input** names an earlier output and supplies data intended to satisfy that condition. A **transaction** groups the inputs and the new outputs.\n"
 "\n"
 "Our example uses just one of each. We will first check facts visible inside the transaction. Later we will ask whether the old output still exists and whether the supplied data actually unlocks it."
-msgstr "Imagine um vale de 5.000 satoshis. Para pagar 4.700, uma transação aponta para esse vale e cria um novo. Quem produz o bloco pode receber os 300 restantes como taxa. Um bitcoin vale 100 milhões de **satoshis**, abreviados como sats.\n"
+msgstr "Um bitcoin vale 100 milhões de **satoshis**, abreviados como sats. Imagine uma cédula digital de 5.000 sats. Para pagar 4.700 a alguém, uma transação entrega essa cédula e cria uma nova de 4.700. Os 300 restantes vão como taxa para o **minerador**, o participante que inclui a transação em um bloco.\n"
 "\n"
-"O Bitcoin chama esse vale de **saída**. Cada saída associa um valor a uma condição para gastá-lo. Uma **entrada** indica uma saída anterior e fornece dados para satisfazer essa condição. Uma **transação** reúne as entradas e as novas saídas.\n"
+"O Bitcoin chama essa cédula de **saída**. Cada saída associa um valor a uma condição para gastá-lo. Uma **entrada** indica uma saída anterior e fornece dados para satisfazer essa condição. Uma **transação** reúne as entradas e as novas saídas.\n"
 "\n"
 "Nosso exemplo tem uma de cada. Primeiro verificaremos o que a própria transação mostra. Depois veremos se a saída anterior ainda existe e se os dados realmente a desbloqueiam."
 
@@ -2007,20 +2050,21 @@ msgstr "O simplificador do Lean sabe reduzir decisões booleanas, condicionais e
 msgid "Learn how Bitcoin nodes read transactions, check spending conditions, connect blocks and compare valid histories. Prove rules and test their boundaries on small examples."
 msgstr "Veja como os nós do Bitcoin leem transações, verificam condições de gasto, conectam blocos e comparam históricos válidos. Prove regras e teste seus limites com pequenos exemplos."
 
-#. §0: `0x30`
-#. §1: `strictEncoding bytes`
-#. §2: `[48, 1, 0]`
+#. §0: `SIGHASH_ALL = 1`
+#. §1: `0x30`
+#. §2: `strictEncoding bytes`
+#. §3: `[48, 1, 0]`
 #: Game/Levels/Signatures/L01.lean:8
-msgid "Legacy Bitcoin signatures use an encoding called **DER** for a pair of integers, followed by a byte that selects which transaction data is signed. Under BIP66, a nonempty signature presented to this check must follow the strict format.\n"
+msgid "Legacy Bitcoin signatures use an encoding called **DER** for a pair of integers, followed by a **sighash type** byte. That byte selects which parts of the transaction the signature covers, for example §0 for all inputs and outputs. Under BIP66, a nonempty signature presented to this check must follow the strict format.\n"
 "\n"
-"A minimal layout needs a sequence tag and length, then two integer tags, lengths and values, and finally the mode byte. That takes at least nine bytes. The first tag is decimal 48, or §0.\n"
+"A minimal layout needs a sequence tag and length, then two integer tags, lengths and values, and finally the sighash type byte. That takes at least nine bytes. The first tag is decimal 48, or §1.\n"
 "\n"
-"§1 tests this envelope. Show that §2 fails even though it starts with the right tag. The empty-signature special case is outside this example."
-msgstr "As assinaturas legadas do Bitcoin codificam dois inteiros em **DER**, seguidos por um byte que escolhe os dados assinados da transação. A BIP66 exige o formato estrito para toda assinatura não vazia submetida a esse teste.\n"
+"§2 tests this envelope. Show that §3 fails even though it starts with the right tag. The empty-signature special case is outside this example."
+msgstr "As assinaturas legadas do Bitcoin codificam dois inteiros em **DER**, seguidos por um byte de **tipo de sighash**. Esse byte escolhe quais partes da transação a assinatura cobre, por exemplo §0 para todas as entradas e saídas. A BIP66 exige o formato estrito para toda assinatura não vazia submetida a esse teste.\n"
 "\n"
-"São necessários o marcador e o tamanho da sequência, dois inteiros com marcador, tamanho e valor e o byte de modo final. São pelo menos nove bytes. O primeiro marcador vale 48 em decimal, ou §0.\n"
+"São necessários o marcador e o tamanho da sequência, dois inteiros com marcador, tamanho e valor e, por fim, o byte de tipo de sighash. São pelo menos nove bytes. O primeiro marcador vale 48 em decimal, ou §1.\n"
 "\n"
-"§1 testa essa estrutura. Mostre que §2 falha apesar de começar com o marcador correto. O caso especial da assinatura vazia fica fora do exemplo."
+"§2 testa essa estrutura. Mostre que §3 falha apesar de começar com o marcador correto. O caso especial da assinatura vazia fica fora do exemplo."
 
 #: Game/Levels/Transfers/L04.lean:17
 msgid "Let one output use the entire allowance. How little does the other need to add?"
@@ -2100,28 +2144,29 @@ msgstr "Agora raciocine no sentido inverso. Duas saídas juntas respeitam o limi
 
 #. §0: `after`
 #. §1: `true`
-#. §2: `after.bind fun v => v old`
-#. §3: `old`
-#. §4: `v`
-#. §5: `none`
-#. §6: `fun v => …`
-#. §7: `v`
-#. §8: `.map Coin.value`
-#. §9: `some original`
-#. §10: `some 5000`
+#. §2: `old`
+#. §3: `after.bind fun v => v old`
+#. §4: `old`
+#. §5: `v`
+#. §6: `none`
+#. §7: `fun v => …`
+#. §8: `v`
+#. §9: `.map Coin.value`
+#. §10: `some original`
+#. §11: `some 5000`
 #: Game/Levels/Coins/L05.lean:8
 msgid "Now supply a successful authorization. §0 is the result of the same update at height 200 with the final argument set to §1.\n"
 "\n"
-"Since an update can fail, Lean uses §2. If the update succeeded, look up §3 in the new view §4. If it failed, return §5. The expression §6 describes what to do with the value §7.\n"
+"Because the update can fail, the goal looks up §2 with §3. If the update succeeded, look up §4 in the new view §5. If it failed, return §6. The expression §7 describes what to do with the value §8.\n"
 "\n"
-"The second lookup uses §8 to read just the amount inside a found coin. For example, §9 maps to §10.\n"
+"The second lookup uses §9 to read just the amount inside a found coin. For example, §10 maps to §11.\n"
 "\n"
 "Prove that the old entry disappeared and the new one holds 4,700 sats. Checking the new entry distinguishes a successful spend from an update that failed."
 msgstr "Agora conceda a autorização. §0 é o resultado da mesma atualização na altura 200 com §1 como último argumento.\n"
 "\n"
-"Como a atualização pode falhar, o Lean usa §2. Se deu certo, procure §3 na nova visão §4. Se falhou, retorne §5. A expressão §6 descreve o que fazer com o valor §7.\n"
+"Como a atualização pode falhar, o objetivo consulta §2 com §3. Se deu certo, procure §4 na nova visão §5. Se falhou, retorne §6. A expressão §7 descreve o que fazer com o valor §8.\n"
 "\n"
-"A segunda consulta usa §8 para ler apenas o valor da moeda encontrada. Por exemplo, §9 se transforma em §10.\n"
+"A segunda consulta usa §9 para ler apenas o valor da moeda encontrada. Por exemplo, §10 se transforma em §11.\n"
 "\n"
 "Prove que o registro antigo desapareceu e o novo contém 4.700 sats. Verificar o novo registro distingue um gasto bem-sucedido de uma atualização que falhou."
 
@@ -2195,7 +2240,7 @@ msgstr "Uma transação pode criar várias saídas. Para gastar uma delas, indiq
 "\n"
 "§0 indicaria a segunda saída da transação 42. Os IDs reais têm 32 bytes. Usamos IDs fictícios pequenos para facilitar o acompanhamento.\n"
 "\n"
-"§1 tem uma entrada que gasta a **primeira** saída da transação 42. §2 lista os outpoints indicados pelas entradas de §3. Encontre o índice §4 que falta na meta. Ele é do tipo §5, um inteiro de 32 bits sem sinal."
+"§1 tem uma entrada que gasta a **primeira** saída da transação 42. §2 lista os outpoints indicados pelas entradas de §3. Encontre o índice §4 que falta no objetivo. Ele é do tipo §5, um inteiro de 32 bits sem sinal."
 
 #: Game/Levels/Histories/L06.lean:27
 msgid "One work total is at least the other in both directions."
@@ -2249,7 +2294,7 @@ msgstr "A ordem muda a disponibilidade"
 #. §1: `[82, 83]`
 #: Game/Doc/Script.lean:43
 msgid "Our payment input references §0. Its unlocking bytes §1 push 2 and 3. The sequence is final and its witness list is empty."
-msgstr "A entrada do pagamento referencia §0. Seus bytes de desbloqueio §1 empilham 2 e 3. A sequência é final e a lista de testemunhas está vazia."
+msgstr "A entrada do pagamento referencia §0. Seus bytes de desbloqueio §1 empilham 2 e 3. A sequência é final e a lista de itens da testemunha está vazia."
 
 #: Game/Levels/Lengths/L04.lean:6
 msgid "Prefix or complete message?"
@@ -2257,7 +2302,7 @@ msgstr "Prefixo ou mensagem completa?"
 
 #: Game/Levels/Machine/L01.lean:6
 msgid "Push two numbers"
-msgstr "Empilhe dois números"
+msgstr "Empilhar dois números"
 
 #. §0: `[]`
 #. §1: `[[]]`
@@ -2459,7 +2504,7 @@ msgstr "Divida a afirmação para examinar separadamente o número e o booleano.
 
 #: Game/Levels/Encoding/L02.lean:18
 msgid "Split the conjunction into one goal for each list."
-msgstr "Separe a conjunção em uma meta por lista."
+msgstr "Separe a conjunção em um objetivo por lista."
 
 #: Game/Levels/Commitments/L05.lean:18
 msgid "Split the conjunction so that each failure has a separate goal."
@@ -2538,8 +2583,8 @@ msgid "Subtract the three coefficient bytes from 29. How many bits are in the re
 msgstr "Subtraia de 29 os três bytes do coeficiente. Quantos bits há nos 26 bytes restantes?"
 
 #: Game/Levels/Coins/L02.lean:17
-msgid "Subtract the total sent from the available value. The result is the witness."
-msgstr "Subtraia o total enviado do valor disponível. O resultado é a testemunha."
+msgid "Subtract the total sent from the available value. The result is the value to supply."
+msgstr "Subtraia o total enviado do valor disponível. O resultado é o valor a fornecer."
 
 #: Game/Levels/Signatures/L02.lean:17
 msgid "Success of a Boolean AND means both inputs were true. Expose these two facts inside the hypothesis."
@@ -2548,8 +2593,8 @@ msgstr "Um E booleano verdadeiro tem duas entradas verdadeiras. Revele os dois f
 #. §0: `∃`
 #. §1: `rfl`
 #: Game/Levels/Transfers/L01.lean:18
-msgid "Supply the index as the witness for §0. The one-element list can then be checked with §1."
-msgstr "Dê o índice como testemunha de §0. Confira a lista de um elemento com §1."
+msgid "Supply the index as the value for §0. The one-element list can then be checked with §1."
+msgstr "Dê o índice como valor para §0. Confira a lista de um elemento com §1."
 
 #. §0: `Option`
 #. §1: `some x`
@@ -2693,22 +2738,23 @@ msgstr "O classificador só precisa do construtor da lista. §0 reduz o cálculo
 #. §1: `execute code stack`
 #. §2: `.ok result`
 #. §3: `.error reason`
-#. §4: `[82, 83]`
-#. §5: `[]`
-#. §6: `a`
-#. §7: `b`
-#. §8: `by decide +kernel`
+#. §4: `execute`
+#. §5: `[82, 83]`
+#. §6: `[]`
+#. §7: `a`
+#. §8: `b`
+#. §9: `by decide +kernel`
 #: Game/Levels/Machine/L01.lean:8
 msgid "The command bytes 81 through 96 push the small integers 1 through 16. To find the integer, subtract 80. For example, 81 puts the one-byte item §0 on the stack.\n"
 "\n"
-"§1 runs an ordinary pre-SegWit, or **legacy**, script on the given starting stack. A normal return §2 contains the final stack. An execution error has the form §3. The leading dot lets Lean infer the result type.\n"
+"§1 runs an ordinary pre-SegWit, or **legacy**, script on the given starting stack. A normal return §2 contains the final stack. An execution error has the form §3. The leading dot tells Lean to look up the constructor using the expected result type. §4 applies the consensus rules for scripts that are in force today, including NULLDUMMY, which you will meet at the end of this world.\n"
 "\n"
-"Trace §4 starting from §5. Give the top byte §6 and the byte below it §7. After you supply these two witnesses, §8 lets Lean’s kernel evaluate this larger concrete check."
+"Trace §5 starting from §6. Give the top byte §7 and the byte below it §8. After you supply these two values, §9 lets Lean’s kernel evaluate this larger concrete check."
 msgstr "Os bytes de comando 81 a 96 empilham os inteiros de 1 a 16. Subtraia 80 para achar o inteiro. Por exemplo, 81 empilha o item de um byte §0.\n"
 "\n"
-"§1 executa um script tradicional anterior ao SegWit, ou **legacy**, sobre a pilha inicial dada. Um retorno normal §2 contém a pilha final. Um erro tem a forma §3. O ponto inicial deixa o Lean inferir o tipo do resultado.\n"
+"§1 executa um script tradicional anterior ao SegWit, ou **legacy**, sobre a pilha inicial dada. Um retorno normal §2 contém a pilha final. Um erro tem a forma §3. O ponto inicial indica ao Lean que procure o construtor com base no tipo de resultado esperado. §4 aplica as regras de consenso para scripts em vigor hoje, incluindo NULLDUMMY, que você verá no fim deste mundo.\n"
 "\n"
-"Acompanhe §4 a partir de §5. Forneça o byte do topo §6 e o de baixo §7. Após essas duas testemunhas, §8 permite ao núcleo do Lean avaliar essa verificação concreta maior."
+"Acompanhe §5 a partir de §6. Forneça o byte do topo §7 e o de baixo §8. Em seguida, use §9 para que o núcleo do Lean faça essa verificação, que exige mais cálculos."
 
 #. §0: `none`
 #: Game/Levels/Lengths/L04.lean:24
@@ -2754,8 +2800,8 @@ msgid "The exception is a pair of values. Match both the proposed height and the
 msgstr "A exceção é um par. A altura proposta e o hash do bloco devem coincidir."
 
 #: Game/Levels/Machine/L03.lean:16
-msgid "The expected error is fully specified. No witness is needed. Use the kernel check directly."
-msgstr "O erro esperado já está especificado. Não é preciso testemunha. Use diretamente a verificação do núcleo."
+msgid "The expected error is fully specified. No value needs to be supplied. Use the kernel check directly."
+msgstr "O erro esperado já está especificado. Não é preciso fornecer nenhum valor. Use diretamente a verificação do núcleo."
 
 #: Game/Levels/Headers/L04.lean:6
 msgid "The expected field"
@@ -2767,8 +2813,8 @@ msgid "The expression §0 gives the bound on the second candidate’s work. Reco
 msgstr "A expressão §0 limita o trabalho do segundo candidato. Registre isso como novo fato."
 
 #: Game/Levels/Machine/L04.lean:24
-msgid "The false branch pushes 3. The old item is gone, so there is just one witness byte to give."
-msgstr "O ramo falso empilha 3. O item anterior saiu, então basta dar um byte como testemunha."
+msgid "The false branch pushes 3. The old item is gone, so there is just one byte to give."
+msgstr "O ramo falso empilha 3. O item anterior saiu, então basta dar um byte."
 
 #. §0: `false`
 #: Game/Levels/Coins/L04.lean:22
@@ -2830,18 +2876,18 @@ msgid "The function §0 writes the count §1 as CompactSize bytes. Values up to 
 "\n"
 "The symbol §3 means *there exists*. A §4 is an unsigned integer stored in 64 bits. Find a count of this type whose encoding is exactly §5.\n"
 "\n"
-"To prove an existence claim in Lean, give an example, called a **witness**, and show that it works. For the analogous goal with §6, one could write §7. The angled brackets package the value and the proof together."
+"To prove an existence claim in Lean, give an example value and show that it works. Logicians call this value a witness. In this course we say *example* to avoid confusion with Bitcoin’s witness data, which you will meet soon. For the analogous goal with §6, one could write §7. The angled brackets package the value and the proof together."
 msgstr "A função §0 escreve a contagem §1 em bytes CompactSize. Valores até 252 representam a si mesmos. Por exemplo, §2. Os três últimos valores de byte, de 253 a 255, ficam reservados como marcadores.\n"
 "\n"
 "O símbolo §3 significa *existe*. Um §4 é um inteiro sem sinal armazenado em 64 bits. Encontre uma contagem desse tipo cuja codificação seja exatamente §5.\n"
 "\n"
-"Para provar existência no Lean, dê um exemplo, chamado de **testemunha**, e mostre que funciona. Para o objetivo análogo com §6, você poderia escrever §7. Os sinais angulares agrupam o valor e a prova."
+"Para provar uma afirmação de existência no Lean, dê um valor de exemplo e mostre que funciona. Os lógicos chamam esse valor de testemunha. Neste curso dizemos *exemplo* para evitar confusão com os dados de testemunha do Bitcoin, que você verá em breve. Para o objetivo análogo com §6, você poderia escrever §7. Os sinais angulares agrupam o valor e a prova."
 
 #. §0: `b ≤ a + b`
 #. §1: `h`
 #: Game/Levels/Transfers/L05.lean:18
 msgid "The goal follows from §0 and §1. Ask Lean’s linear arithmetic tactic to combine them."
-msgstr "A meta decorre de §0 e §1. Combine-as com a tática de aritmética linear do Lean."
+msgstr "O objetivo decorre de §0 e §1. Combine-as com a tática de aritmética linear do Lean."
 
 #: Game/Levels/Coins/L03.lean:21
 msgid "The goal now adds the amount sent back to the difference. The hypothesis ensures that no subtraction was cut off."
@@ -2874,7 +2920,7 @@ msgstr "A hipótese contém os dois fatos. A parte direita é exatamente o objet
 #. §0: `none`
 #: Game/Doc/Chain.lean:34
 msgid "The initial output view after the genesis block. Looking up any outpoint gives §0. The genesis coinbase never enters the ordinary spendable set."
-msgstr "O estado inicial das saídas após o bloco gênese. Consultar qualquer outpoint dá §0. A coinbase do gênese nunca entra no conjunto comum de saídas gastáveis."
+msgstr "A visão inicial das saídas após o bloco gênese. Consultar qualquer outpoint dá §0. A coinbase do gênese nunca entra no conjunto comum de saídas gastáveis."
 
 #: Game/Levels/Histories/L01.lean:6
 msgid "The initial view"
@@ -2912,11 +2958,11 @@ msgstr "O ancestral conhecido existe nos dois exemplos. Só a altura muda."
 
 #: Game/Doc/Chain.lean:43
 msgid "The known block hash for the first BIP30 exception. It is paired with mainnet height 91,842."
-msgstr "O hash de bloco conhecido da primeira exceção do BIP30. Ele é associado à altura 91.842 da rede principal."
+msgstr "O hash de bloco conhecido da primeira exceção da BIP30. Ele é associado à altura 91.842 da rede principal."
 
 #: Game/Doc/Chain.lean:46
 msgid "The known block hash for the second BIP30 exception. It is paired with mainnet height 91,880."
-msgstr "O hash de bloco conhecido da segunda exceção do BIP30. Ele é associado à altura 91.880 da rede principal."
+msgstr "O hash de bloco conhecido da segunda exceção da BIP30. Ele é associado à altura 91.880 da rede principal."
 
 #: Game/Levels/Lengths/L01.lean:6
 msgid "The last single byte"
@@ -2976,29 +3022,34 @@ msgstr "O novo outpoint §0. Seu identificador faz as vezes do ID do novo pagame
 
 #: Game/Doc/Transactions.lean:79
 msgid "The new output for 4,700 sats. Its example script simply pushes true and would give no protection for real funds."
-msgstr "A nova saída de 4.700 sats. O script de exemplo apenas empilha true e não protegeria fundos reais."
+msgstr "A nova saída de 4.700 sats. O script de exemplo apenas empilha o valor verdadeiro e não protegeria fundos reais."
 
 #. §0: `0x1d00ffff`
 #. §1: `0x1d`
 #. §2: `0x00ffff`
-#. §3: `256^(exponent - 3)`
-#. §4: `0x04000002`
-#. §5: `2 * 256 = 512`
-#. §6: `target bits`
-#. §7: `some value`
-#. §8: `none`
-#. §9: `^`
+#. §3: `0x1d00ffff`
+#. §4: `256^(exponent - 3)`
+#. §5: `0x04000002`
+#. §6: `2 * 256 = 512`
+#. §7: `target bits`
+#. §8: `some value`
+#. §9: `none`
+#. §10: `^`
 #: Game/Levels/Headers/L01.lean:8
 msgid "The notation §0 writes the **number** nBits in hexadecimal, most significant byte first. The first byte §1 is an exponent, 29 in decimal. The remaining part §2 supplies the positive coefficient 65,535. Its sign bit is clear.\n"
 "\n"
-"For an exponent of at least 3, multiply the coefficient by §3. The subtraction accounts for the three bytes already used for the coefficient. Smaller exponents shift right. For instance, §4 gives §5.\n"
+"§3 is the nBits of the genesis block. It encodes the easiest target Bitcoin mainnet has used, which corresponds to **difficulty 1**.\n"
 "\n"
-"§6 returns §7 for a permitted mainnet target and §8 otherwise. Decode the starting field and express its shift in **bits**. In Lean, §9 means exponentiation."
-msgstr "A notação §0 escreve o **número** nBits em hexadecimal, com o byte mais significativo primeiro. O primeiro byte §1 é um expoente, 29 em decimal. A parte restante §2 fornece o coeficiente positivo 65 535. Seu bit de sinal está desativado.\n"
+"For an exponent of at least 3, multiply the coefficient by §4. The subtraction accounts for the three bytes already used for the coefficient. Smaller exponents shift right. For instance, §5 gives §6.\n"
 "\n"
-"Para um expoente de pelo menos 3, multiplique o coeficiente por §3. A subtração desconta os três bytes do coeficiente. Expoentes menores deslocam para a direita. Por exemplo, §4 dá §5.\n"
+"§7 returns §8 for a permitted mainnet target and §9 otherwise. Decode the starting field and express its shift in **bits**. In Lean, §10 means exponentiation."
+msgstr "A notação §0 escreve o **número** nBits em hexadecimal, com o byte mais significativo primeiro. O primeiro byte §1 é um expoente, 29 em decimal. A parte restante §2 fornece o coeficiente positivo 65.535. Seu bit de sinal está desativado.\n"
 "\n"
-"§6 retorna §7 para um alvo permitido na rede principal e §8 caso contrário. Decodifique o campo inicial e expresse seu deslocamento em **bits**. Em Lean, §9 significa exponenciação."
+"§3 é o valor do campo nBits do bloco gênese. Ele codifica o alvo mais fácil de atingir já usado na rede principal do Bitcoin. Esse alvo corresponde à **dificuldade 1**.\n"
+"\n"
+"Para um expoente de pelo menos 3, multiplique o coeficiente por §4. A subtração desconta os três bytes do coeficiente. Expoentes menores deslocam para a direita. Por exemplo, §5 dá §6.\n"
+"\n"
+"§7 retorna §8 para um alvo permitido na rede principal e §9 caso contrário. Decodifique o campo inicial e expresse seu deslocamento em **bits**. Em Lean, §10 significa exponenciação."
 
 #. §0: `1 + 2 * 256`
 #. §1: `some`
@@ -3129,7 +3180,7 @@ msgstr "O registro §0 contém seis medições de um bloco na altura 840.000. A 
 
 #: Game/Doc/Chain.lean:55
 msgid "The recorded hash of the mainnet block at height 692,261 with an exception to the usual Taproot replay flag in Bitcoin Core v28.0."
-msgstr "O hash registrado do bloco da rede principal na altura 692.261, com uma exceção ao indicador usual do Taproot na reprodução do histórico no Bitcoin Core v28.0."
+msgstr "O hash registrado do bloco da rede principal na altura 692.261, com uma exceção à flag usual do Taproot na revalidação do histórico no Bitcoin Core v28.0."
 
 #: Game/Levels/Clocks/L05.lean:22
 msgid "The requirement 200 denotes a height. The proposed transaction lock denotes a time."
@@ -3188,7 +3239,7 @@ msgstr "O valor gasto"
 #. §1: `some original`
 #: Game/Doc/Transactions.lean:70
 msgid "The starting view. Only the lookup §0 succeeds, returning §1."
-msgstr "Estado inicial. Só a consulta §0 dá certo e retorna §1."
+msgstr "Visão inicial. Só a consulta §0 dá certo e retorna §1."
 
 #: Game/Levels/Lengths/L05.lean:17
 msgid "The successful reader has already checked the prefix for minimality. Keep the entire suffix."
@@ -3228,8 +3279,8 @@ msgstr "O token §0 guarda o código de operação e os bytes que ele toma como 
 
 #. §0: `by decide +kernel`
 #: Game/Levels/Machine/L01.lean:18
-msgid "The top item will contain 3. Give the witnesses in stack order and use §0 for the equality."
-msgstr "No topo ficará 3. Dê as testemunhas na ordem da pilha e use §0 para a igualdade."
+msgid "The top item will contain 3. Give the two bytes in stack order and use §0 for the equality."
+msgstr "No topo ficará 3. Dê os dois bytes na ordem da pilha e use §0 para a igualdade."
 
 #: Game/Levels/Tokens/L04.lean:25
 msgid "The truth test recognizes this special encoding of zero."
@@ -3341,8 +3392,8 @@ msgid "Think about the stack at the moment 147 runs. Later instructions cannot r
 msgstr "Pense na pilha quando 147 é executado. Instruções posteriores não corrigem a falta anterior de um operando."
 
 #: Game/Levels/Signatures/L04.lean:30
-msgid "This default message includes digests of the amounts and locking scripts of all spent outputs. Other signature modes select different fields. A correct signature still leaves the question of when the spend may be included."
-msgstr "A mensagem padrão inclui resumos dos valores e scripts de bloqueio de todas as saídas gastas. Outros modos de assinatura escolhem outros campos. Mesmo com assinatura correta, ainda é preciso saber quando o gasto pode ser incluído."
+msgid "This default message includes digests of the amounts and locking scripts of all spent outputs. Other sighash types select different fields. A correct signature still leaves the question of when the spend may be included."
+msgstr "A mensagem padrão inclui resumos dos valores e scripts de bloqueio de todas as saídas gastas. Outros tipos de sighash escolhem outros campos. Mesmo com assinatura correta, ainda é preciso saber quando o gasto pode ser incluído."
 
 #: Game/Levels/Lengths/L06.lean:30
 msgid "This proves that identical encodings imply identical counts. The earlier canonicality rule worked in the other direction, from a successful read back to the exact input bytes."
@@ -3410,18 +3461,18 @@ msgstr "Tente §0 e 1. Coloque os valores e a prova das três comparações dent
 #. §1: `checkSequence required version sequence`
 #. §2: `0x400003`
 #: Game/Levels/Clocks/L05.lean:8
-msgid "Two Script instructions let the old output constrain the spending transaction. Both compare like units, after a nonnegative script number has been read.\n"
+msgid "Two Script instructions let the old output constrain the spending transaction. Each compares a number in the script with a field of the spending transaction. The script’s number must be nonnegative, and both values must use the same unit.\n"
 "\n"
 "- **CHECKLOCKTIMEVERIFY** (CLTV, BIP65) uses §0. It requires the same kind of absolute lock, a high enough value and a nonfinal input.\n"
 "- **CHECKSEQUENCEVERIFY** (CSV, BIP112) uses §1. For an enabled delay it checks the version, disable bit, units and size of the relative lock.\n"
 "\n"
-"Here the script asks for height 200 or a delay of three blocks, respectively. The transaction offers timestamp 600,000,000 or §2. Explain why both fail despite the large numbers."
-msgstr "Duas instruções de Script permitem à saída antiga impor condições à transação de gasto. Ambas comparam unidades do mesmo tipo após ler um número de Script não negativo.\n"
+"Here the script asks for height 200 or a delay of three blocks, respectively. For CLTV the transaction’s locktime is the timestamp 600,000,000. For CSV the input’s sequence is §2, three units of 512 seconds. Explain why both fail despite the large numbers."
+msgstr "Duas instruções de Script permitem à saída antiga impor condições à transação de gasto. Cada uma compara um número do script com um campo da transação de gasto. O número do script deve ser não negativo, e os dois valores devem usar a mesma unidade.\n"
 "\n"
 "- **CHECKLOCKTIMEVERIFY** (CLTV, BIP65) usa §0. Exige o mesmo tipo de trava absoluta, valor suficiente e entrada não final.\n"
 "- **CHECKSEQUENCEVERIFY** (CSV, BIP112) usa §1. Para uma espera ativa, verifica versão, bit de desativação, unidades e tamanho da trava relativa.\n"
 "\n"
-"O script pede respectivamente altura 200 ou espera de três blocos. A transação oferece a marca de tempo 600.000.000 ou §2. Explique por que ambas falham apesar dos números grandes."
+"O script pede respectivamente altura 200 ou espera de três blocos. Para CLTV, o locktime da transação é a marca de tempo 600.000.000. Para CSV, a sequência da entrada é §2, três unidades de 512 segundos. Explique por que ambas falham apesar dos números grandes."
 
 #: Game/Levels/Spending/L03.lean:25
 msgid "Two comparisons remain. One uses exactly 32 bytes and the other uses 21."
@@ -3453,7 +3504,7 @@ msgstr "Dois nós recebem os mesmos bytes. Um lê o par §0 como 258 e o outro c
 "\n"
 "As mensagens do Bitcoin se dividem em **campos**, cada um com uma função, como armazenar um valor. Um campo de largura fixa sempre ocupa o mesmo número de bytes. Vamos escrever números nos campos, lê-los de volta e provar que o próximo campo é preservado.\n"
 "\n"
-"Em Lean, §1 é uma lista ordenada. Leia os elementos da esquerda para a direita na ordem de envio. §2 é a lista vazia. Em uma meta, **Bytes** significa uma lista de bytes."
+"Em Lean, §1 é uma lista ordenada. Leia os elementos da esquerda para a direita na ordem de envio. §2 é a lista vazia. Em um objetivo, **Bytes** significa uma lista de bytes."
 
 #: Game/Levels/Evidence/L01.lean:6
 msgid "Two reference cases"
@@ -3473,12 +3524,12 @@ msgid "Two units mean §0 seconds. Add that to the starting median."
 msgstr "Duas unidades dão §0 segundos. Some à mediana inicial."
 
 #: Game/Levels/Histories.lean:11
-msgid "Two valid blocks can name the same parent. Nodes may learn about their descendants in different orders, producing competing branches with a shared past. A node can change its preferred branch when it receives more valid blocks.\n"
+msgid "Two valid blocks can name the same parent. Nodes may learn about their descendants in different orders, producing competing branches with a shared past. A node switches to a competing branch when that branch is valid and has more total work.\n"
 "\n"
 "To compare branches, add the work credited to their headers. We will supply the resulting totals and a verdict about the validity of each history. A chain must pass the relevant checks before its work can make it preferable.\n"
 "\n"
 "Our comparison allows a tie. It does not model which tied branch a particular node keeps or how it restores an earlier coin view when changing branches."
-msgstr "Dois blocos válidos podem indicar o mesmo pai. Os nós podem conhecer os descendentes em ordens diferentes, com ramos concorrentes de passado comum. Ao receber mais blocos válidos, um nó pode mudar de ramo preferido.\n"
+msgstr "Dois blocos válidos podem indicar o mesmo pai. Os nós podem conhecer os descendentes em ordens diferentes, com ramos concorrentes de passado comum. Um nó passa para um ramo concorrente quando esse ramo é válido e tem mais trabalho total.\n"
 "\n"
 "Para comparar ramos, some o trabalho atribuído aos cabeçalhos. Vamos fornecer os totais e um veredito de validade para cada histórico. Uma cadeia deve passar pelas verificações cabíveis antes que o trabalho possa torná-la preferível.\n"
 "\n"
@@ -3532,7 +3583,7 @@ msgstr "Use a tática de conjunção. O objetivo esquerdo descreve a execução 
 
 #: Game/Levels/Transfers/L02.lean:24
 msgid "Use the tactic for a conjunction. The two goals can be checked independently."
-msgstr "Use a tática de conjunção. Verifique as duas metas separadamente."
+msgstr "Use a tática de conjunção. Verifique os dois objetivos separadamente."
 
 #. §0: `decide +kernel`
 #: Game/Levels/Commitments/L03.lean:18
@@ -3646,7 +3697,7 @@ msgid "What happens if we replace the witness? The expression §0 means a list o
 "This exercise says nothing about whether either witness is acceptable or whether their witness identifiers coincide."
 msgstr "O que acontece se trocarmos a testemunha? §0 indica uma lista de sequências de bytes. §1 e §2 podem ter testemunhas totalmente diferentes e manter iguais todos os demais campos de §3.\n"
 "\n"
-"Prove que seus **txids** coincidem. Por exemplo, trocar §4 por §5 acrescenta um marcador e uma flag à mensagem completa, mas a mensagem básica mantém exatamente os mesmos bytes.\n"
+"Prove que seus **txids** coincidem. Por exemplo, trocar §4 por §5 acrescenta um byte marcador e um byte de sinalização à mensagem completa, mas a mensagem básica mantém exatamente os mesmos bytes.\n"
 "\n"
 "O exercício não diz se alguma das testemunhas é aceitável nem se os identificadores com testemunha coincidem."
 
@@ -3691,14 +3742,14 @@ msgstr "O que sobra de 128 se o bit de peso 128 indicar apenas o sinal?"
 #: Game/Levels/Clocks/L04.lean:8
 msgid "When bit 22 is set, BIP68 measures age in units of **512 seconds**. In §0, the part §1 selects time and the low 16 bits give two units.\n"
 "\n"
-"Time starts at the median just **before** the coin’s block, supplied as §2. The comparison uses the median ending at the candidate’s parent, §3. For example, starting at 1,000 and waiting one unit requires a median of at least 1,512.\n"
+"The wait starts at the median time past of the block just **before** the coin’s block, supplied as §2. The comparison uses the median ending at the candidate’s parent, §3. For example, starting at 1,000 and waiting one unit requires a median of at least 1,512.\n"
 "\n"
 "Here §4 receives birth height 200, starting median 1,000 and candidate height 250. Compare parent medians 2,023 and 2,024 for a two-unit wait. The height difference cannot decide a time-based lock."
 msgstr "Com o bit 22 ligado, a BIP68 mede a idade em unidades de **512 segundos**. Em §0, a parte §1 escolhe tempo e os 16 bits baixos dão duas unidades.\n"
 "\n"
-"A contagem parte da mediana logo **antes** do bloco da moeda, dada por §2. A comparação usa a mediana que termina no pai do candidato, §3. Começando em 1.000, uma unidade exige no mínimo 1.512.\n"
+"A espera começa na mediana dos tempos passados do bloco logo **antes** do bloco da moeda, dada por §2. A comparação usa a mediana §3, calculada com a série de marcas de tempo que termina no bloco pai do candidato. Começando em 1.000, uma unidade exige no mínimo 1.512.\n"
 "\n"
-"Aqui §4 recebe altura de criação 200, mediana inicial 1.000 e altura candidata 250. Compare as medianas do pai 2.023 e 2.024 para duas unidades. A diferença de altura não decide uma trava por tempo."
+"Aqui §4 recebe altura de criação 200, mediana inicial 1.000 e altura candidata 250. Compare as medianas do pai 2.023 e 2.024 para duas unidades. A diferença de altura não basta para saber se o tempo de espera já passou."
 
 #: Game/Levels/Clocks.lean:8
 msgid "When can a coin be spent?"
@@ -3783,38 +3834,41 @@ msgstr "Por que um byte pode indicar um número ou um comando? Depende de onde o
 "\n"
 "Observe §0. O primeiro byte pede um byte de dados, então 82 é um dado. Em §1 falta esse prefixo. O mesmo 82 agora é um comando. Vamos separar as instruções antes de executá-las."
 
-#. §0: `route taprootActive nested version size`
-#. §1: `nested`
-#. §2: `.keyHash`
-#. §3: `.scriptHash`
-#. §4: `.invalidV0`
+#. §0: `OP_0`
+#. §1: `OP_1`
+#. §2: `OP_16`
+#. §3: `route taprootActive nested version size`
+#. §4: `nested`
+#. §5: `.keyHash`
+#. §6: `.scriptHash`
+#. §7: `.invalidV0`
 #: Game/Levels/Spending/L03.lean:8
-msgid "With SegWit active, a recognized **witness program** contains a version and a short data payload. Here the payload is a digest that identifies the key or script the spender must supply. Its length counts bytes, independent of the number of items in the witness.\n"
+msgid "With SegWit active, an output script is a **witness program** if it has exactly two parts. First comes a version opcode: §0 for version 0, or §1 through §2 for versions 1–16. Then comes one push of 2 to 40 bytes, whose opcode is that length. The pushed bytes are the **payload**. For version 0 the payload is a digest that identifies the key or script the spender must supply. Its length counts bytes, independent of the number of items in the witness.\n"
 "\n"
-"§0 chooses which checks to run after recognizing such a program. The first two arguments tell us whether the newer Taproot rules are active and whether the program is wrapped in P2SH. We begin with direct outputs, so §1 is false.\n"
+"§3 chooses which checks to run after recognizing such a program. The first two arguments tell us whether the newer Taproot rules (introduced in the next level) are active and whether the program is wrapped in P2SH. We begin with direct outputs, so §4 is false.\n"
 "\n"
-"For version 0, 20 bytes select a public-key hash (§2) and 32 select a script hash (§3). Other payload sizes are invalid (§4). Verify both recognized sizes and the nearby size 21."
-msgstr "Com o SegWit ativo, um **programa de testemunha** reconhecido contém uma versão e uma pequena carga de dados. Aqui é um resumo que identifica a chave ou o script a fornecer. O tamanho conta bytes, independentemente do número de itens da testemunha.\n"
+"For version 0, 20 bytes select a public-key hash (§5) and 32 select a script hash (§6). Other payload sizes are invalid (§7). Verify both recognized sizes and the nearby size 21."
+msgstr "Com o SegWit ativo, um script de saída é um **programa de testemunha** se tiver exatamente duas partes. Primeiro vem um código de versão: §0 para a versão 0, ou de §1 a §2 para as versões 1 a 16. Depois vem um único push de 2 a 40 bytes, cujo código é esse tamanho. Os bytes empilhados são a **carga útil**. Na versão 0, a carga útil é um resumo que identifica a chave ou o script que quem gasta deve fornecer. O tamanho conta bytes, independentemente do número de itens da testemunha.\n"
 "\n"
-"§0 escolhe as verificações. Os primeiros argumentos indicam se as regras mais recentes do Taproot estão ativas e se o programa está envolvido em P2SH. Começamos com saídas diretas, então §1 é falso.\n"
+"Após o reconhecimento de um programa desse tipo, §3 escolhe quais verificações executar. Os dois primeiros argumentos indicam se as regras mais recentes do Taproot (apresentadas no próximo nível) estão ativas e se o programa está envolvido em P2SH. Começamos com saídas diretas, então §4 é falso.\n"
 "\n"
-"Na versão 0, 20 bytes indicam um hash de chave pública (§2) e 32 um hash de script (§3). Outros tamanhos são inválidos (§4). Verifique os dois tamanhos reconhecidos e o vizinho 21."
+"Na versão 0, 20 bytes indicam um hash de chave pública (§5) e 32 um hash de script (§6). Outros tamanhos de carga útil são inválidos (§7). Verifique os dois tamanhos reconhecidos e o vizinho 21."
 
 #. §0: `meetsTarget bits digest`
 #. §1: `0x03010000`
 #. §2: `0x010000`
 #. §3: `256 * 256 = 65536`
 #: Game/Levels/Headers/L03.lean:8
-msgid "With a permitted target, the digest check is **inclusive**. §0 decodes nBits and compares the supplied 32-byte digest, interpreted numerically, with the target. It returns false if the target itself is invalid.\n"
+msgid "With a permitted target, the digest check is **inclusive**. §0 decodes nBits and compares the supplied 32-byte digest, interpreted numerically, with the target. It returns false if the target itself is invalid. Bitcoin reads the 32 digest bytes as a little-endian number, as in the Bytes world. This is why block hashes are usually displayed byte-reversed, with the leading zeros first.\n"
 "\n"
 "The field §1 has exponent 3, so its coefficient §2 needs no shift. That is §3.\n"
 "\n"
 "Compare digest values 65,536 and 65,537. One is right on the boundary and the other exceeds it by one."
-msgstr "Com um alvo permitido, a verificação do hash é **inclusiva**. §0 decodifica nBits e compara o hash fornecido de 32 bytes, interpretado numericamente, com o alvo. Retorna false se o próprio alvo for inválido.\n"
+msgstr "Com um alvo permitido, a verificação do resumo é **inclusiva**. §0 decodifica nBits e compara o resumo fornecido de 32 bytes, interpretado numericamente, com o alvo. Retorna falso se o próprio alvo for inválido. O Bitcoin lê os 32 bytes do resumo como um número little-endian, como no mundo “Bytes”. Por isso os hashes de bloco costumam ser exibidos com os bytes em ordem inversa e os zeros à esquerda.\n"
 "\n"
 "O campo §1 tem expoente 3, então seu coeficiente §2 não precisa de deslocamento. Ele vale §3.\n"
 "\n"
-"Compare os valores de hash 65 536 e 65 537. Um está exatamente no limite e o outro o excede em um."
+"Compare os valores de resumo 65.536 e 65.537. Um está exatamente no limite e o outro o excede em um."
 
 #: Game/Levels/Encoding/L04.lean:17
 msgid "Without witness data the full writer chooses the basic layout. Both calls receive the same bytes."
@@ -3862,15 +3916,15 @@ msgstr "Zero não satisfaz o limite inferior estrito."
 
 #: GameServer/RpcHandlers.lean:54
 msgid "intermediate goal solved! 🎉"
-msgstr "Meta intermediária atingida! 🎉"
+msgstr "Objetivo intermediário resolvido! 🎉"
 
 #: GameServer/RpcHandlers.lean:41
 msgid "level completed with warnings… 🎭"
-msgstr "Fase concluída com avisos… 🎭"
+msgstr "Nível concluído com avisos… 🎭"
 
 #: GameServer/RpcHandlers.lean:33
 msgid "level completed! 🎉"
-msgstr "Fase concluída! 🎉"
+msgstr "Nível concluído! 🎉"
 
 #. §0: `wholeCount bs`
 #. §1: `bs`
@@ -4002,13 +4056,13 @@ msgstr "§0 fecha o objetivo quando §1 o prova. Uma regra pode receber argument
 #. §2: `items`
 #: Game/Doc/Transactions.lean:61
 msgid "§0 gives the input of §1 the witness list §2. This models a change to the layout without checking the spend."
-msgstr "§0 atribui a lista de testemunhas §2 à entrada de §1. Isso modela uma mudança de estrutura sem verificar o gasto."
+msgstr "§0 atribui a lista de itens da testemunha §2 à entrada de §1. Isso modela uma mudança de estrutura sem verificar o gasto."
 
 #. §0: `payment`
 #. §1: `⟨42, 0⟩`
 #: Game/Doc/Transactions.lean:7
 msgid "§0 is a fictional version-2 transaction spending §1. Its only new output is 4,700 sats. Its witness list is empty and locktime is zero."
-msgstr "§0 é uma transação fictícia de versão 2 que gasta §1. Sua única nova saída vale 4.700 sats. A lista de testemunhas está vazia e o tempo de trava é zero."
+msgstr "§0 é uma transação fictícia de versão 2 que gasta §1. Sua única nova saída vale 4.700 sats. A lista de itens da testemunha está vazia e o locktime é zero."
 
 #. §0: `sigCost legacy p2sh witness`
 #: Game/Doc/Blocks.lean:52
@@ -4024,7 +4078,7 @@ msgstr "§0 é a conjunção dos limites de peso, custo de operações, taxas e 
 #. §1: `h`
 #: Game/Doc/Blocks.lean:37
 msgid "§0 is the initial script instruction required to push height §1 under BIP34. It uses a minimal Script number, including the special small-integer opcodes where applicable."
-msgstr "§0 é a instrução inicial de Script exigida pelo BIP34 para empilhar a altura §1. Usa um número de Script em codificação mínima, com os códigos especiais de inteiros pequenos quando aplicáveis."
+msgstr "§0 é a instrução inicial de Script exigida pela BIP34 para empilhar a altura §1. Usa um número de Script em codificação mínima, com os códigos especiais de inteiros pequenos quando aplicáveis."
 
 #. §0: `prevouts tx`
 #: Game/Doc/Transactions.lean:46
@@ -4058,7 +4112,7 @@ msgstr "§0 expande §1 e simplifica com a regra indicada e as regras padrão do
 #. §0: `stripped tx`
 #: Game/Doc/Transactions.lean:49
 msgid "§0 orders the version, counted inputs, counted outputs and locktime. It omits all witness fields even when present."
-msgstr "§0 ordena a versão, as entradas com contagem, as saídas com contagem e o tempo de trava. Omite todos os campos de testemunha mesmo quando presentes."
+msgstr "§0 ordena a versão, as entradas com contagem, as saídas com contagem e o locktime. Omite todos os campos de testemunha mesmo quando presentes."
 
 #. §0: `rootOfThree pair a b c`
 #. §1: `c`
@@ -4192,8 +4246,8 @@ msgstr "§0 exige que §1 corresponda ao pai fornecido e §2 ao campo compacto e
 #. §1: `.ok stack`
 #. §2: `.error reason`
 #: Game/Doc/Script.lean:10
-msgid "§0 runs one legacy script with the stack top on the left. A successful trace yields §1. An error yields §2. The supplied checker rejects all signature and lock requests in these examples."
-msgstr "§0 executa um script legado com o topo da pilha à esquerda. Em caso de sucesso dá §1 e em caso de erro §2. Nestes exemplos, o verificador fornecido rejeita todo pedido de verificar assinaturas ou travas."
+msgid "§0 runs one legacy script with the stack top on the left. A successful trace yields §1. An error yields §2. It applies the consensus rules for scripts that are in force today, including NULLDUMMY (BIP147). The supplied checker rejects all signature and lock requests in these examples."
+msgstr "§0 executa um script legado com o topo da pilha à esquerda. Em caso de sucesso dá §1 e em caso de erro §2. Aplica as regras de consenso para scripts em vigor hoje, incluindo NULLDUMMY (BIP147). Nestes exemplos, o verificador fornecido rejeita todo pedido de verificar assinaturas ou travas."
 
 #. §0: `preferred a b`
 #. §1: `a`
@@ -4206,7 +4260,7 @@ msgstr "§0 diz que §1 é válida e que, se §2 for válida, então §3. Permit
 #. §0: `replayFlags height id`
 #: Game/Doc/Chain.lean:22
 msgid "§0 selects Script checks for mainnet history as modeled on Bitcoin Core v28.0. Some flags depend on activation heights and others on exceptions identified by block hash."
-msgstr "§0 seleciona as verificações de Script para o histórico da rede principal conforme o modelo do Bitcoin Core v28.0. Alguns indicadores dependem das alturas de ativação e outros de exceções identificadas pelo hash do bloco."
+msgstr "§0 seleciona as verificações de Script para o histórico da rede principal conforme o modelo do Bitcoin Core v28.0. Algumas flags dependem das alturas de ativação e outras de exceções identificadas pelo hash do bloco."
 
 #. §0: `route active nested version size`
 #: Game/Doc/Script.lean:16
@@ -4221,17 +4275,18 @@ msgstr "§0 escolhe o horário do candidato antes da altura 419.328 da rede prin
 #. §0: `enforce30 height id ancestor`
 #: Game/Doc/Chain.lean:19
 msgid "§0 selects whether to run an explicit BIP30 overwrite check. It uses two exact block exceptions and a limited shortcut for descendants of the known BIP34 block."
-msgstr "§0 decide se deve verificar explicitamente a sobrescrita segundo o BIP30. Usa duas exceções de bloco exatas e um atalho limitado para descendentes do bloco BIP34 conhecido."
+msgstr "§0 decide se deve verificar explicitamente a sobrescrita segundo a BIP30. Usa duas exceções de bloco exatas e um atalho limitado para descendentes do bloco BIP34 conhecido."
 
 #. §0: `tapMessage c`
 #: Game/Doc/Script.lean:25
-msgid "§0 serializes the 175-byte input to the tagged hash for the default Taproot key path without an annex. It includes the epoch byte, mode, transaction fields, five digests, spend type and input index."
-msgstr "§0 serializa os 175 bytes de entrada do hash com etiqueta para o caminho de chave padrão do Taproot sem anexo. Inclui byte de época, modo, campos da transação, cinco resumos, tipo de gasto e índice de entrada."
+msgid "§0 serializes the 175-byte input to the tagged hash for the default Taproot key path without an annex. It includes the epoch byte, the sighash type, transaction fields, five digests, spend type and input index."
+msgstr "§0 serializa os 175 bytes de entrada do hash com etiqueta para o caminho de chave padrão do Taproot sem anexo. Inclui byte de época, tipo de sighash, campos da transação, cinco resumos, tipo de gasto e índice de entrada."
 
 #. §0: `witnessMessage c`
+#. §1: `SIGHASH_ALL`
 #: Game/Doc/Script.lean:22
-msgid "§0 serializes the selected BIP143 fields for witness version 0 in the mode covering all outputs, with the usual aggregate input digests. The caller supplies those digests and the appropriate script code."
-msgstr "§0 serializa os campos BIP143 selecionados para testemunha de versão 0 no modo que cobre todas as saídas, com os resumos agregados usuais das entradas. Quem chama fornece esses resumos e o código de script adequado."
+msgid "§0 serializes the selected BIP143 fields for witness version 0 with sighash type §1, which covers all outputs, and the usual aggregate input digests. The caller supplies those digests and the appropriate script code."
+msgstr "§0 serializa os campos BIP143 selecionados para testemunha de versão 0 com o tipo de sighash §1, que cobre todas as saídas, e os resumos agregados usuais das entradas. Quem chama fornece esses resumos e o código de script adequado."
 
 #. §0: `headerBytes h`
 #: Game/Doc/Blocks.lean:19
@@ -4257,8 +4312,8 @@ msgstr "§0 subtrai o total das saídas do total das entradas. Demonstre antes �
 
 #. §0: `strictEncoding bytes`
 #: Game/Doc/Script.lean:55
-msgid "§0 tests a legacy signature including its mode byte against the strict DER layout. This answers only the format question."
-msgstr "§0 verifica a estrutura DER estrita de uma assinatura legada com seu byte de modo. Só o formato é avaliado."
+msgid "§0 tests a legacy signature including its sighash type byte against the strict DER layout. This answers only the format question."
+msgstr "§0 verifica a estrutura DER estrita de uma assinatura legada, incluindo seu byte de tipo de sighash. Só o formato é avaliado."
 
 #. §0: `truth bs`
 #. §1: `truth [128] = false`
@@ -4284,13 +4339,13 @@ msgstr "§0 verifica se o hash da chave é §1 e se o verificador fornecido acei
 #. §0: `checkBudget b`
 #: Game/Doc/Chain.lean:28
 msgid "§0 tests weight, signature-operation cost, fees and the coinbase claim in order. It returns false as soon as one limit fails."
-msgstr "§0 testa na ordem peso, custo das operações de assinatura, taxas e valor reivindicado pela coinbase. Retorna false assim que um limite é violado."
+msgstr "§0 testa na ordem peso, custo das operações de assinatura, taxas e valor reivindicado pela coinbase. Retorna falso assim que um limite é violado."
 
 #. §0: `wire tx`
 #. §1: `[0, 1]`
 #: Game/Doc/Transactions.lean:16
 msgid "§0 uses the basic form if every witness list is empty. Otherwise it inserts §1 after the version and writes one witness list per input between the outputs and locktime."
-msgstr "§0 usa a forma básica se todas as listas de testemunhas forem vazias. Caso contrário, insere §1 após a versão e escreve uma lista por entrada entre as saídas e o tempo de trava."
+msgstr "§0 usa a forma básica se todas as listas de itens da testemunha forem vazias. Caso contrário, insere §1 após a versão e escreve uma lista por entrada entre as saídas e o locktime."
 
 #. §0: `field bs`
 #. §1: `bs`

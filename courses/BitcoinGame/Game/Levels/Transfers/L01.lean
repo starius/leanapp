@@ -15,7 +15,7 @@ open Bitcoin
 
 Statement : ∃ k : UInt32, prevouts payment = [⟨42, k⟩] := by
   Hint "Start counting at zero. Which index names the first output?"
-  Hint (hidden := true) "Supply the index as the witness for `∃`. The one-element list can then be checked with `rfl`."
+  Hint (hidden := true) "Supply the index as the value for `∃`. The one-element list can then be checked with `rfl`."
   Hint (hidden := true) "Enter `exact ⟨0, rfl⟩`."
   exact ⟨0, rfl⟩
 

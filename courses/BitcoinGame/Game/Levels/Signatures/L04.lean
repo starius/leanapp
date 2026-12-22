@@ -11,7 +11,7 @@ The brackets `⟨2,0,1,2,3,4,5,0⟩` fill the fields of a record in order. Value
 
 | Contents | Bytes |
 |---|---|
-| Epoch 0 and default mode 0 | 1 + 1 |
+| Epoch 0 and sighash type 0 (`SIGHASH_DEFAULT`) | 1 + 1 |
 | Version 2 and locktime 0 | 4 + 4 |
 | Outpoints, amounts, scripts, sequences, outputs | 5 × 32 |
 | Spend type for this path | 1 |
@@ -27,6 +27,6 @@ Statement : (tapMessage ⟨2,0,1,2,3,4,5,0⟩).length = 175 := by
   Hint (hidden := true) "Enter `simp [tapMessage, little_size]`."
   simp [tapMessage, little_size]
 
-Conclusion "This default message includes digests of the amounts and locking scripts of all spent outputs. Other signature modes select different fields. A correct signature still leaves the question of when the spend may be included."
+Conclusion "This default message includes digests of the amounts and locking scripts of all spent outputs. Other sighash types select different fields. A correct signature still leaves the question of when the spend may be included."
 
 NewDefinition Bitcoin.tapMessage

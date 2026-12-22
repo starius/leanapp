@@ -7,7 +7,7 @@ Title "Key or script?"
 
 Introduction "A Taproot spender may prove control of the output key directly or reveal an authorized alternative program. In the **key path**, one signature is left. In the **script path**, the last two items are a script and a control block that links it to the output. Earlier items can supply script arguments.
 
-`tapPath items` classifies a nonempty witness **after** removal of an optional extra item called an annex. An empty list gives `.missing`.
+`tapPath items` classifies the witness items that remain **after** removing an optional final item called the **annex**. An empty list gives `.missing`.
 
 For arbitrary byte strings `sig`, `code` and `control`, show how list length selects `.key` or `.script`. No signature or commitment has yet been verified."
 

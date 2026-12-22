@@ -21,6 +21,6 @@ open Bitcoin
 
 Statement : ∃ n : UInt8, execute [99,82,103,83,104] [[]] = .ok [[n]] := by
   Hint "The item being tested is the empty byte string. What value did the truth test assign it?"
-  Hint (hidden := true) "The false branch pushes 3. The old item is gone, so there is just one witness byte to give."
+  Hint (hidden := true) "The false branch pushes 3. The old item is gone, so there is just one byte to give."
   Hint (hidden := true) "Enter `exact ⟨3, by decide +kernel⟩`."
   exact ⟨3, by decide +kernel⟩

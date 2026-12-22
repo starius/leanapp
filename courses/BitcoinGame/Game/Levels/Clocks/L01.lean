@@ -7,9 +7,9 @@ Title "Strictly past the height"
 
 Introduction "Each input carries a 32-bit sequence number. The maximum value `0xffffffff` is called **final**. If every input is final, the transaction’s absolute lock is ignored. Any other value leaves the lock in force.
 
-`finalAt height clock lock sequences` tests whether this transaction-level lock permits inclusion. Zero means no lock. Positive values below 500,000,000 represent heights. Larger values, including 500,000,000 itself, represent timestamps.
+`finalAt height clock lock sequences` tests whether this transaction-level lock permits inclusion. Zero means no lock. Positive values below 500,000,000 represent heights. Larger values, including 500,000,000 itself, represent timestamps. Timestamps count seconds since 1 January 1970 UTC, called **Unix time**. The threshold 500,000,000 falls in November 1985, long before Bitcoin, so every real timestamp lies above it. Block heights will stay below it for thousands of years.
 
-A binding lock must be **strictly less** than the chosen reference. For lock 7 the first eligible height is 8. Here `[1]` is a list of one nonfinal sequence number. Test lock 200 at heights 200 and 201. The clock argument is unused in this case."
+When the lock is in force, its value must be **strictly less** than the reference. For a height lock that is the height of the block that includes the transaction. The next level gives the reference for a timestamp lock. For lock 7 the first eligible height is 8. Here `[1]` is a list of one nonfinal sequence number. Test lock 200 at heights 200 and 201. The clock argument is unused in this case."
 
 open Bitcoin
 

@@ -5,7 +5,7 @@ Level 3
 
 Title "Credit for a header"
 
-Introduction "Each valid header contributes a quantity called **work**. In our model `blockWork target` uses the integer quotient `2^256 / (target + 1)`. The denominator includes one because both zero and the target itself are admitted by the comparison. The numerator counts the possible 256-bit values.
+Introduction "Each valid header contributes a quantity called **work**. In our model `blockWork target` uses the integer quotient `2^256 / (target + 1)`. The denominator includes one because both zero and the target itself are admitted by the comparison. The numerator counts the possible 256-bit values. If each attempt gives an independent, uniformly distributed 256-bit digest, `blockWork target` is the expected number of attempts to meet the target, rounded down.
 
 For example, a valid target of 255 gives a denominator of 256, or `2^8`, so the credit is `2^248`. A smaller target contributes more work, up to rounding.
 

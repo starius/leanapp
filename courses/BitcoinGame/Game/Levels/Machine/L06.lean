@@ -5,11 +5,11 @@ Level 6
 
 Title "An extra argument"
 
-Introduction "A multisignature script can ask for several signatures from a set of public keys. The legacy opcode `OP_CHECKMULTISIG` (174) also consumes one extra stack item, a historical quirk. A **Bitcoin Improvement Proposal** (BIP) documents a change or convention. BIP147 introduced the **NULLDUMMY** rule requiring that extra item to be empty.
+Introduction "A **Bitcoin Improvement Proposal** (BIP) documents a change or convention. A multisignature script can require several signatures from a set of public keys. The legacy opcode `OP_CHECKMULTISIG` (174) also consumes one extra stack item, called the **dummy**, because of a historical bug. BIP147 introduced the **NULLDUMMY** rule, which requires that extra item to be empty.
 
-The artificial stack `[[], [], [1]]` requests zero public keys and zero signatures, using empty items for both counts. It leaves `[1]` in the extra position. No signatures need to be checked here.
+`OP_CHECKMULTISIG` reads, from the top: the number of public keys, then that many keys, then the number of required signatures, then that many signatures, and finally the dummy. (A public key and a signature are byte strings used to prove permission to spend. The world on what a signature covers explains them.) The artificial stack `[[], [], [1]]` therefore asks for zero keys and zero signatures, using empty items for both counts. It leaves `[1]` in the dummy position. No signatures need to be checked here.
 
-With this rule active, verify the specific error `.sigNullDummy`. The example isolates the extra item from any question of cryptographic validity."
+`execute` applies the consensus rules in force today, so NULLDUMMY is active. Verify the specific error `.sigNullDummy`. The example isolates the extra item from any question of cryptographic validity."
 
 open Bitcoin
 

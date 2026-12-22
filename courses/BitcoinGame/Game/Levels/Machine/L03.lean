@@ -13,6 +13,6 @@ open Bitcoin
 
 Statement : execute [147,85] [[3]] = .error .invalidStackOperation := by
   Hint "Think about the stack at the moment 147 runs. Later instructions cannot repair an earlier missing operand."
-  Hint (hidden := true) "The expected error is fully specified. No witness is needed. Use the kernel check directly."
+  Hint (hidden := true) "The expected error is fully specified. No value needs to be supplied. Use the kernel check directly."
   Hint (hidden := true) "Enter `decide +kernel`."
   decide +kernel

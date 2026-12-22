@@ -7,7 +7,7 @@ Title "Consume exactly once"
 
 Introduction "Now supply a successful authorization. `after` is the result of the same update at height 200 with the final argument set to `true`.
 
-Since an update can fail, Lean uses `after.bind fun v => v old`. If the update succeeded, look up `old` in the new view `v`. If it failed, return `none`. The expression `fun v => …` describes what to do with the value `v`.
+Because the update can fail, the goal looks up `old` with `after.bind fun v => v old`. If the update succeeded, look up `old` in the new view `v`. If it failed, return `none`. The expression `fun v => …` describes what to do with the value `v`.
 
 The second lookup uses `.map Coin.value` to read just the amount inside a found coin. For example, `some original` maps to `some 5000`.
 

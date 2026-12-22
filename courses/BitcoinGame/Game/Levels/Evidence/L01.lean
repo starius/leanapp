@@ -5,7 +5,7 @@ Level 1
 
 Title "Two reference cases"
 
-Introduction "Bitcoin Core v28.0 publishes Script tests. We adapt cases 33 and 627 of its test data, counting from zero. Both use the locking program `[118, 99, 104]`, written `DUP IF ENDIF`.
+Introduction "Bitcoin Core v28.0 ships a file of Script test cases. Each case lists the scripts, the active flags and the expected result. We adapt cases 33 and 627 of its test data, counting from zero. Both use the locking program `[118, 99, 104]`, written `DUP IF ENDIF`.
 
 `DUP` copies the top item. `IF` consumes that copy as a condition. There are no instructions in the branch, so the original item remains on top. The unlocking byte 81 pushes 1 and the unlocking byte 0 pushes an empty item.
 

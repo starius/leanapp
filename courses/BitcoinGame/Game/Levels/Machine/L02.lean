@@ -13,6 +13,6 @@ open Bitcoin
 
 Statement : ∃ n : UInt8, execute [147] [[3],[2],[9]] = .ok [[n],[9]] := by
   Hint "Which two numbers can the instruction reach from the top before it pushes anything?"
-  Hint (hidden := true) "Add 3 and 2. Give that byte as your single witness and check the stack equality with `by decide +kernel`."
+  Hint (hidden := true) "Add 3 and 2. Supply their sum for `n`, leave `[9]` below it and check the equality with `by decide +kernel`."
   Hint (hidden := true) "Enter `exact ⟨5, by decide +kernel⟩`."
   exact ⟨5, by decide +kernel⟩

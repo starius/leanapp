@@ -5,7 +5,7 @@ Level 3
 
 Title "The spent amount"
 
-Introduction "BIP143 specifies a signature message for witness version 0. In the mode used here, the message includes the amount of the earlier output being spent. The legacy message omits that amount.
+Introduction "BIP143 specifies a signature message for witness version 0. Unlike the legacy message, it always includes the amount of the earlier output being spent, whatever the sighash type. If the signer is given the wrong amount for this input, the resulting signature will fail verification against the actual output.
 
 `v0Example 5000` supplies a test input worth 5,000 sats. `witnessMessage` serializes its signing fields. Here is the prefix before the amount.
 
@@ -17,7 +17,7 @@ Introduction "BIP143 specifies a signature message for witness version 0. In the
 | Script length and one script byte | 1 + 1 |
 | Total | 106 |
 
-The script used for signing is called the script code. In this example the mode covers all outputs and the digests are supplied. `.drop 106` skips that prefix and `.take 8` keeps just the amount. Verify its little-endian bytes."
+The script used for signing is called the script code. In this example the sighash type is `SIGHASH_ALL`, which covers all outputs, and the digests are supplied. `.drop 106` skips that prefix and `.take 8` keeps just the amount. Verify its little-endian bytes."
 
 open Bitcoin
 

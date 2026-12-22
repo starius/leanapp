@@ -14,7 +14,7 @@ Find `f` and prove both that it is the computed fee and that it equals 300. A pr
 open Bitcoin
 
 Statement : ∃ f, fee original.value (outputTotal payment) = f ∧ f = 300 := by
-  Hint "Subtract the total sent from the available value. The result is the witness."
+  Hint "Subtract the total sent from the available value. The result is the value to supply."
   Hint (hidden := true) "Use `exact` with 300 followed by two proofs. Both equalities reduce by computation."
   Hint (hidden := true) "Enter `exact ⟨300, rfl, rfl⟩`."
   exact ⟨300, rfl, rfl⟩

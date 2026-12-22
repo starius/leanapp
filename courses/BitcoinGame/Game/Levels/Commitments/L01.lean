@@ -14,7 +14,7 @@ Introduction "Every serialized header has the same six fields in the same order.
 | Merkle root | 32 |
 | Timestamp | 4 |
 | Encoded target, called nBits | 4 |
-| Nonce, a numeric field | 4 |
+| Nonce, a number miners vary while searching for a valid header | 4 |
 
 The target sets an upper bound on the header’s digest. We will check that bound later. For now, prove that `4 + 32 + 32 + 4 + 4 + 4 = 80` bytes are written for any header. No field value is known."
 

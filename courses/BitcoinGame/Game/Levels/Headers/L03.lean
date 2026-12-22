@@ -5,7 +5,7 @@ Level 3
 
 Title "The boundary counts"
 
-Introduction "With a permitted target, the digest check is **inclusive**. `meetsTarget bits digest` decodes nBits and compares the supplied 32-byte digest, interpreted numerically, with the target. It returns false if the target itself is invalid.
+Introduction "With a permitted target, the digest check is **inclusive**. `meetsTarget bits digest` decodes nBits and compares the supplied 32-byte digest, interpreted numerically, with the target. It returns false if the target itself is invalid. Bitcoin reads the 32 digest bytes as a little-endian number, as in the Bytes world. This is why block hashes are usually displayed byte-reversed, with the leading zeros first.
 
 The field `0x03010000` has exponent 3, so its coefficient `0x010000` needs no shift. That is `256 * 256 = 65536`.
 

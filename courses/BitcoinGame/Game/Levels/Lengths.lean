@@ -10,7 +10,7 @@ Title "CompactSize"
 
 Introduction "A four-byte sequence number is always four bytes long. A payment can have one input or a thousand. How can a reader tell how many inputs to expect?
 
-**CompactSize** writes a nonnegative count using a short form for small values. Read the first byte to learn how to continue. A **marker** tells you the size of the number that follows, called the payload.
+**CompactSize** writes a nonnegative count using a short form for small values. Read the first byte to learn how to continue. A **marker** byte tells you how many bytes follow. Those bytes, called the **payload**, hold the count.
 
 | First byte | What to read |
 |---|---|
@@ -19,4 +19,4 @@ Introduction "A four-byte sequence number is always four bytes long. A payment c
 | 254 | 4 more bytes |
 | 255 | 8 more bytes |
 
-Read a payload in little-endian order. Only the shortest possible form is **canonical**, meaning permitted by the encoding rule. A later check may impose a smaller limit on the number of items in a particular field."
+Read a payload in little-endian order. Bitcoin accepts only the shortest possible form, called the **canonical** encoding. A later check may impose a smaller limit on the number of items in a particular field."

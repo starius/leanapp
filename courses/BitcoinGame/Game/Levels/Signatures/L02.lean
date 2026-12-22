@@ -5,11 +5,13 @@ Level 2
 
 Title "A matching public key"
 
-Introduction "A **pay-to-public-key-hash** output identifies its intended public key by a 20-byte digest. A spender provides a candidate key and a signature. A key that matches the digest still has to verify that signature for this message.
+Introduction "A **pay-to-public-key-hash** output identifies its intended public key by a 20-byte digest. A spender provides a candidate key and a signature. Even when the key matches the digest, the signature must still be valid for this message under that key.
 
 `auth : Auth` supplies two functions. `auth.keyHash key` returns a 160-bit value, written `BitVec 160`. `auth.verify msg sig key` returns a Boolean verdict for the given 32-byte message digest, signature bytes and key bytes.
 
-`keySpend auth expected msg sig key` requires a matching key hash and successful verification. Assume `ok` records success. Prove the second check succeeded even though the checker itself is unknown."
+`keySpend auth expected msg sig key` requires a matching key hash and successful verification. Assume `ok` records success. Prove the second check succeeded even though the checker itself is unknown.
+
+A proof `h` of `P ∧ Q` has two parts: `h.1 : P` and `h.2 : Q`."
 
 open Bitcoin
 

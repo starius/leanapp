@@ -5,7 +5,7 @@ Level 1
 
 Title "The initial view"
 
-Introduction "All mainnet histories start with the same **genesis block**, at height zero. There is a special initialization rule. The coinbase of that block never enters the ordinary set of spendable outputs.
+Introduction "All mainnet histories start with the same **genesis block**, at height zero. It has a special rule: Bitcoin Core never adds the genesis block’s coinbase output to the set of spendable outputs, so its 50 bitcoins can never be spent.
 
 `genesisCoins` represents the initial view immediately after genesis. Applying a view to an outpoint looks for its coin. For example, `genesisCoins ⟨42, 0⟩` asks about the first output of transaction 42.
 

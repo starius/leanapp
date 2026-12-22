@@ -15,7 +15,7 @@ open Bitcoin
 
 Statement : ∃ h, oldEnough true 2 3 200 0 h 0 = true ∧ oldEnough true 2 3 200 0 (h-1) 0 = false := by
   Hint "For a relative block delay, reaching the required age is enough. Add the delay to the birth height."
-  Hint (hidden := true) "Give 203 as the witness. The two concrete tests at 203 and 202 can share one `by decide` proof."
+  Hint (hidden := true) "Give 203 as the height. The two concrete tests at 203 and 202 can share one `by decide` proof."
   Hint (hidden := true) "Enter `exact ⟨203, by decide⟩`."
   exact ⟨203, by decide⟩
 

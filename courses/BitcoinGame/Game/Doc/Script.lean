@@ -7,7 +7,7 @@ DefinitionDoc Bitcoin.readToken as "readToken"
 /-- `truth bs` tests a stack item as a Boolean. Empty bytes, all zero bytes and negative zero are false. For example, `truth [128] = false` even though one bit is set. -/
 DefinitionDoc Bitcoin.truth as "truth"
 
-/-- `execute code stack` runs one legacy script with the stack top on the left. A successful trace yields `.ok stack`. An error yields `.error reason`. The supplied checker rejects all signature and lock requests in these examples. -/
+/-- `execute code stack` runs one legacy script with the stack top on the left. A successful trace yields `.ok stack`. An error yields `.error reason`. It applies the consensus rules for scripts that are in force today, including NULLDUMMY (BIP147). The supplied checker rejects all signature and lock requests in these examples. -/
 DefinitionDoc Bitcoin.execute as "execute"
 
 /-- `legacyPair unlock lock` passes the first program’s stack to the second, then checks for a true top item. This example only handles ordinary legacy outputs without P2SH or witness processing. -/
@@ -19,10 +19,10 @@ DefinitionDoc Bitcoin.route as "route"
 /-- `keySpend auth expected msg sig key` tests that the key hashes to `expected` and the supplied verifier accepts `sig` for `msg` and `key`. The caller handles parsing, signature encoding and message construction. -/
 DefinitionDoc Bitcoin.keySpend as "keySpend"
 
-/-- `witnessMessage c` serializes the selected BIP143 fields for witness version 0 in the mode covering all outputs, with the usual aggregate input digests. The caller supplies those digests and the appropriate script code. -/
+/-- `witnessMessage c` serializes the selected BIP143 fields for witness version 0 with sighash type `SIGHASH_ALL`, which covers all outputs, and the usual aggregate input digests. The caller supplies those digests and the appropriate script code. -/
 DefinitionDoc Bitcoin.witnessMessage as "witnessMessage"
 
-/-- `tapMessage c` serializes the 175-byte input to the tagged hash for the default Taproot key path without an annex. It includes the epoch byte, mode, transaction fields, five digests, spend type and input index. -/
+/-- `tapMessage c` serializes the 175-byte input to the tagged hash for the default Taproot key path without an annex. It includes the epoch byte, the sighash type, transaction fields, five digests, spend type and input index. -/
 DefinitionDoc Bitcoin.tapMessage as "tapMessage"
 
 /-- Given a successful token read `h`, the proof `fewer h` says that the remaining list is shorter than the opcode and its original suffix together. This gives progress even for a token with no data. -/
@@ -52,7 +52,7 @@ DefinitionDoc Bitcoin.tapPath as "tapPath"
 /-- `tapIf item` tests one conditional under Tapscript. Only the empty item and `[1]` are valid conditions. The example assumes Tapscript has already been selected. -/
 DefinitionDoc Bitcoin.tapIf as "tapIf"
 
-/-- `strictEncoding bytes` tests a legacy signature including its mode byte against the strict DER layout. This answers only the format question. -/
+/-- `strictEncoding bytes` tests a legacy signature including its sighash type byte against the strict DER layout. This answers only the format question. -/
 DefinitionDoc Bitcoin.strictEncoding as "strictEncoding"
 
 /-- `v0Example value` builds a sample BIP143 context for the outpoint `old` with the given amount and one byte of script code. Its digest fields are placeholders. -/

@@ -2,7 +2,7 @@ msgid ""
 msgstr "Project-Id-Version: LeanOffline/BitcoinGame\n"
 "Language: zh\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"X-Game-Revision: 709ad20951d8bd3dd3ab4dc2d3d3f4eb50ef33a818ec9248e4b3af7d54f64d13\n"
+"X-Game-Revision: 60d739958f254bbf4c9f049e43e8d52199f3fc09021b88c5192bfa7fe5c4f244\n"
 "Last-Translator: Codex and Astra 6.3 Ultra\n"
 "X-Review-Scope: Reviewed against Lean statements and course context. Native-speaker review pending."
 
@@ -30,12 +30,16 @@ msgstr "**支付到脚本哈希**（P2SH，BIP16）让输出通过哈希指定�
 #: Game/Levels/Encoding/L03.lean:8
 msgid "**Segregated Witness**, or **SegWit**, adds a way to carry witness data. If any input has a nonempty witness list, §0 writes a marker byte 0 and a flag byte 1 after the version. The witness lists themselves go after the outputs and before locktime. Otherwise §1 uses the basic layout.\n"
 "\n"
+"The marker sits where the input count would be. A valid transaction always has at least one input, so a count of 0 followed by flag 1 can only mean the extended layout.\n"
+"\n"
 "§2 copies the version-2 payment and sets its only input’s witness to §3. Think of §4 as sample bytes for the layout. They need not authorize a payment.\n"
 "\n"
 "The operation §5 keeps the first §6 entries. Check just the first six bytes of this example to see where the layout changes."
-msgstr "**隔离见证**（**SegWit**）提供携带见证数据的方式。只要任一输入的见证列表非空，§0 就在版本后写入标记字节 0 和标志字节 1。见证列表本身放在输出之后、锁定值之前。否则 §1 用基本布局。\n"
+msgstr "**隔离见证**（**SegWit**）提供携带见证数据的方式。只要任一输入的见证列表非空，§0 就在版本后写入标记字节 0 和标志字节 1。见证列表本身放在输出之后、锁定时间之前。否则 §1 用基本布局。\n"
 "\n"
-"§2 复制版本 2 的付款，把唯一输入的见证设为 §3。§4 是展示布局的示例字节，未必能授权付款。\n"
+"标记位于原本写输入计数的位置。有效交易总有至少一个输入，所以计数 0 后跟标志 1 只能表示扩展布局。\n"
+"\n"
+"§2 复制版本 2 的支付，把唯一输入的见证设为 §3。§4 是展示布局的示例字节，未必能授权支付。\n"
 "\n"
 "§5 保留前 §6 项。只检查前六个字节，看看布局从哪里开始变化。"
 
@@ -47,14 +51,18 @@ msgstr "**隔离见证**（**SegWit**）提供携带见证数据的方式。只�
 #: Game/Levels/Spending/L04.lean:8
 msgid "**Taproot** is a newer set of spending rules described in BIP341. Once active, it applies to a native version-1 witness program with a 32-byte payload. The payload encodes an output public key.\n"
 "\n"
-"Compare two calls to §0 with the same version and length. The second Boolean changes from direct (§1) to P2SH-wrapped (§2). The first case selects §3. In this model, §4 means the current dispatch has no assigned checks for that witness form. It does not report successful authorization.\n"
+"Compare two calls to §0 with the same version and length. The second Boolean changes from direct (§1) to P2SH-wrapped (§2). The first case selects §3.\n"
 "\n"
-"Prove the two dispatch results. This distinction matters even if the inner bytes look the same."
+"In the wrapped case here, §4 means there are no further witness checks. The spender must still reveal the matching redeem script in a single push. Running that script leaves its 32-byte payload on top of the stack, and the payload must count as true in Script. Anyone who knows such a script can spend the output without a signature. Bitcoin Core v28.0’s default **relay policy** refuses to forward this spend. A future tightening of the consensus rules, called a **soft fork**, could give this form a new meaning. The route tells us which checks come next. It does not establish that the whole spend succeeds.\n"
+"\n"
+"Prove the two dispatch results. The same 32 bytes get Taproot rules only when they appear directly in the output."
 msgstr "**Taproot** 是 BIP341 描述的一套较新的花费规则。激活后，它适用于载荷为 32 字节的原生版本 1 见证程序。载荷编码一个输出公钥。\n"
 "\n"
-"比较版本和长度相同的两次 §0 调用。第二个布尔值从直接使用（§1）改为用 P2SH 包装（§2）。第一种情况选中 §3。在本模型中，§4 表示当前没有为这种见证形式分配检查。它并不表示授权成功。\n"
+"比较版本和长度相同的两次 §0 调用。第二个布尔值从直接使用（§1）改为用 P2SH 包装（§2）。第一种情况选中 §3。\n"
 "\n"
-"证明这两个分派结果。即使内部字节相同，这一区别也很重要。"
+"在这里的包装情形中，§4 表示不再有进一步的见证检查。花费者仍须用一次压栈公开相符的赎回脚本。运行该脚本会把其 32 字节载荷留在栈顶，而且该载荷按 Script 规则必须算作真。任何知道这样一个脚本的人都可以不用签名就花费该输出。Bitcoin Core v28.0 的默认**中继策略**拒绝转发这种花费。将来对共识规则的收紧，即**软分叉**，可能赋予这种形式新的含义。分派结果只告诉我们接下来进行哪些检查，并不说明整笔花费会成功。\n"
+"\n"
+"证明这两个分派结果。同样的 32 个字节只有直接出现在输出中时才适用 Taproot 规则。"
 
 #. §0: `IF`
 #. §1: `[1]`
@@ -100,12 +108,12 @@ msgstr "**区块**把交易组织在一起。区块的**高度**从第一个区�
 #: Game/Levels/Encoding/L04.lean:8
 msgid "A **hash function** gives a fixed-size result, called a **digest**, for a list of bytes. Bitcoin uses the result of applying SHA-256 twice to identify a transaction. Here §0 stands for a supplied function from bytes to a 32-byte digest.\n"
 "\n"
-"§1 hashes the basic bytes from §2. The witness identifier §3 hashes the full bytes from §4. The input to the next payment normally points to a transaction by its txid.\n"
+"§1 hashes the basic bytes from §2. The witness identifier §3 hashes the full bytes from §4. An input of a later payment always names the earlier transaction by its txid, never by its wtxid.\n"
 "\n"
 "The input in §5 has an empty witness list. Prove that its two identifiers agree for **any** supplied hash function. What matters is which bytes enter the function."
 msgstr "**哈希函数**把字节列表变成定长的结果，称为**摘要**。比特币使用连续两次应用 SHA-256 的结果标识交易。这里 §0 代表一个给定函数，把字节映射为 32 字节摘要。\n"
 "\n"
-"§1 对 §2 生成的基本字节求哈希。见证标识符 §3 对 §4 生成的完整字节求哈希。下一笔付款的输入通常通过 txid 指向交易。\n"
+"§1 对 §2 生成的基本字节求哈希。见证标识符 §3 对 §4 生成的完整字节求哈希。后来的支付的输入总是通过 txid 指明先前的交易，从不使用 wtxid。\n"
 "\n"
 "§5 的输入有空见证列表。证明对**任意**给定哈希函数，两个标识符都相同。关键是函数收到哪些字节。"
 
@@ -132,25 +140,33 @@ msgstr "**叶子**是最初的交易 ID 之一。每一层都从左到右将相�
 #. §3: `auth.verify msg sig key`
 #. §4: `keySpend auth expected msg sig key`
 #. §5: `ok`
+#. §6: `h`
+#. §7: `P ∧ Q`
+#. §8: `h.1 : P`
+#. §9: `h.2 : Q`
 #: Game/Levels/Signatures/L02.lean:8
-msgid "A **pay-to-public-key-hash** output identifies its intended public key by a 20-byte digest. A spender provides a candidate key and a signature. A key that matches the digest still has to verify that signature for this message.\n"
+msgid "A **pay-to-public-key-hash** output identifies its intended public key by a 20-byte digest. A spender provides a candidate key and a signature. Even when the key matches the digest, the signature must still be valid for this message under that key.\n"
 "\n"
 "§0 supplies two functions. §1 returns a 160-bit value, written §2. §3 returns a Boolean verdict for the given 32-byte message digest, signature bytes and key bytes.\n"
 "\n"
-"§4 requires a matching key hash and successful verification. Assume §5 records success. Prove the second check succeeded even though the checker itself is unknown."
-msgstr "**支付到公钥哈希**的输出用 20 字节的摘要标识预期公钥。花费者提供候选公钥和签名。即使公钥的哈希匹配，还要用这把公钥验证针对该消息的签名。\n"
+"§4 requires a matching key hash and successful verification. Assume §5 records success. Prove the second check succeeded even though the checker itself is unknown.\n"
+"\n"
+"A proof §6 of §7 has two parts: §8 and §9."
+msgstr "**支付到公钥哈希**的输出用 20 字节的摘要标识预期公钥。花费者提供候选公钥和签名。即使公钥与摘要匹配，签名也还必须在这把公钥下对该消息有效。\n"
 "\n"
 "§0 提供两个函数。§1 返回一个 160 位的值，写作 §2。§3 接收 32 字节的消息摘要、签名字节和密钥字节，返回布尔判定。\n"
 "\n"
-"§4 要求公钥哈希匹配且验证成功。假设 §5 记录成功。即使不知道验证器的具体实现，也要证明第二项检查通过。"
+"§4 要求公钥哈希匹配且验证成功。假设 §5 记录成功。即使不知道验证器的具体实现，也要证明第二项检查通过。\n"
+"\n"
+"§7 的证明 §6 由两部分组成：§8 和 §9。"
 
 #: Game/Levels/Signatures.lean:9
-msgid "A **signature** is evidence for a particular message under a public key. A node reconstructs the message from the spend and checks the signature against it. The message format matters. A field left out of the message cannot be checked by comparing that message alone.\n"
+msgid "A **signature** is evidence for a particular message under a public key. A node reconstructs the message from the spend and checks the signature against it. The message format matters. A signature protects only the fields that are part of its message. A field left out could be changed without making the signature invalid.\n"
 "\n"
 "We separate three jobs. Read the signature’s format. Check that the supplied public key is the intended one. Assemble exactly the bytes the verifier needs.\n"
 "\n"
 "The examples take digests and the cryptographic checker as inputs. You will prove which checks a successful result entails and which fields occupy particular byte positions. You do not need keys or a live transaction."
-msgstr "**签名**是针对特定公钥和特定消息的证据。节点根据花费数据重建消息，并用它检查签名。消息格式很重要。只比较消息本身，无法检查没有包含在内的字段。\n"
+msgstr "**签名**是针对特定公钥和特定消息的证据。节点根据花费数据重建消息，并用它检查签名。消息格式很重要。签名只保护属于其消息的字段。更改未包含在消息中的字段，签名仍有可能有效。\n"
 "\n"
 "我们把工作分成三步。读取签名格式。检查给出的公钥是否是预期的公钥。准确拼出验证器需要的字节。\n"
 "\n"
@@ -206,7 +222,7 @@ msgstr "比特币的花费程序称为**脚本**，由指令字节组成。读�
 "\n"
 "§0 先用 CompactSize 写出 §1 的字节数，再写出这些字节。例如 §2。计数不包含它自身编码的长度。\n"
 "\n"
-"检查这笔付款中的程序 §3。十六进制的 §4 等于 §5。用十进制写出两个字节并检查长度前缀。"
+"检查这笔支付中的程序 §3。十六进制的 §4 等于 §5。用十进制写出两个字节并检查长度前缀。"
 
 #. §0: `tapPath items`
 #. §1: `.missing`
@@ -218,12 +234,12 @@ msgstr "比特币的花费程序称为**脚本**，由指令字节组成。读�
 #: Game/Levels/Spending/L05.lean:8
 msgid "A Taproot spender may prove control of the output key directly or reveal an authorized alternative program. In the **key path**, one signature is left. In the **script path**, the last two items are a script and a control block that links it to the output. Earlier items can supply script arguments.\n"
 "\n"
-"§0 classifies a nonempty witness **after** removal of an optional extra item called an annex. An empty list gives §1.\n"
+"§0 classifies the witness items that remain **after** removing an optional final item called the **annex**. An empty list gives §1.\n"
 "\n"
 "For arbitrary byte strings §2, §3 and §4, show how list length selects §5 or §6. No signature or commitment has yet been verified."
 msgstr "Taproot 花费者可以直接证明自己控制输出密钥，也可以公开一个获准的备选程序。**密钥路径**只剩一个签名。**脚本路径**的最后两项是脚本和把它与输出关联起来的控制块。前面的项可以提供脚本参数。\n"
 "\n"
-"§0 在移除称为附录的可选额外项**之后**，对非空见证进行分类。空列表得到 §1。\n"
+"§0 在移除可选的最后一项（称为**附录**）**之后**，对剩余的见证项进行分类。空列表得到 §1。\n"
 "\n"
 "对任意字节串 §2、§3 和 §4，说明列表长度如何选出 §5 或 §6。这里还没有验证签名或承诺。"
 
@@ -234,12 +250,12 @@ msgstr "恰好达到上限的区块"
 #: Game/Levels/Commitments.lean:10
 msgid "A block starts with a short **header**, then a CompactSize transaction count and the ordered transactions. The first transaction is the coinbase. How can a short header refer to an entire list?\n"
 "\n"
-"A **commitment** records a digest computed from data so that a node can later recompute it and check for a match. Bitcoin groups transaction IDs in a tree. Each parent is a digest of two child digests. The last remaining digest is the **Merkle root** stored in the header.\n"
+"A **commitment** records a digest computed from data so that a node can later recompute it and check for a match. This works because nobody can feasibly find different data with the same SHA-256 digest. The course takes that as a given and never proves it. Bitcoin groups transaction IDs in a tree. Each parent is a digest of two child digests. The last remaining digest is the **Merkle root** stored in the header.\n"
 "\n"
 "The basic IDs leave witness data out. An additional commitment in the coinbase can cover the witnesses. In these exercises the relevant hash functions and comparisons are supplied."
 msgstr "区块由一个简短的**区块头**开头，接着是用 CompactSize 编码的交易数量和按顺序排列的交易。第一笔是 coinbase。简短的区块头怎样指向整个列表？\n"
 "\n"
-"**承诺**记录从数据算出的摘要，使节点以后能重新计算并核对。比特币把交易 ID 组织成树。每个父节点都是两个子节点摘要的摘要。最后剩下的摘要就是存入区块头的**默克尔根**。\n"
+"**承诺**记录从数据算出的摘要，使节点以后能重新计算并核对。这之所以可行，是因为实际上没有人能找到 SHA-256 摘要相同的不同数据。本课程把这一点当作前提，并不证明它。比特币把交易 ID 组织成树。每个父节点都是两个子节点摘要的摘要。最后剩下的摘要就是存入区块头的**默克尔根**。\n"
 "\n"
 "基本 ID 不包含见证数据。coinbase 中的额外承诺可以覆盖见证。练习中已给出所需的哈希函数和比较结果。"
 
@@ -247,12 +263,12 @@ msgstr "区块由一个简短的**区块头**开头，接着是用 CompactSize �
 #. §1: `finalAt`
 #. §2: `[0xffffffff]`
 #: Game/Levels/Clocks/L02.lean:8
-msgid "A block’s **parent** is the previous block. Under BIP113 the time reference for a new block is the parent’s **median time past**. Collect the last eleven timestamps, or all available if fewer, ending with the parent. Sort them and take the middle entry, using the upper middle for an even length.\n"
+msgid "A block’s **parent** is the previous block. Under BIP113, a timestamp lock is compared with the parent’s **median time past** (MTP) instead of the new block’s own timestamp. A miner can choose its block’s timestamp fairly freely, but cannot easily move a median of eleven earlier blocks. Collect the last eleven timestamps, or all available if fewer, ending with the parent. Sort them and take the middle entry, using the upper middle for an even length.\n"
 "\n"
 "For instance, the median of §0 is 9. The caller has already computed the median in our exercise.\n"
 "\n"
 "Both calls to §1 use height 700,000 and time 600,000,000. The lock is exactly that time. Compare a sequence of 1 with the all-final list §2. Only one allows the transaction through this check."
-msgstr "区块的**父区块**是它的前一个区块。按 BIP113，新区块的时间参照是父区块的**过去时间中位数**。取截至父区块且包含父区块的最近 11 个时间戳，不足 11 个就全部取用。排序后选中间值，若个数为偶数，就选中间两个值中较大的那个。\n"
+msgstr "区块的**父区块**是它的前一个区块。按 BIP113，时间戳锁要与父区块的**过去时间中位数**（MTP）比较，而不是与新区块自己的时间戳比较。矿工可以相当自由地选择自己区块的时间戳，却很难左右此前 11 个区块的中位数。取截至父区块且包含父区块的最近 11 个时间戳，不足 11 个就全部取用。排序后选中间值，若个数为偶数，就选中间两个值中较大的那个。\n"
 "\n"
 "例如，§0 的中位数是 9。练习中调用者已经算好中位数。\n"
 "\n"
@@ -353,7 +369,7 @@ msgstr "后续步骤失败"
 #: Game/Levels/Lengths.lean:11
 msgid "A four-byte sequence number is always four bytes long. A payment can have one input or a thousand. How can a reader tell how many inputs to expect?\n"
 "\n"
-"**CompactSize** writes a nonnegative count using a short form for small values. Read the first byte to learn how to continue. A **marker** tells you the size of the number that follows, called the payload.\n"
+"**CompactSize** writes a nonnegative count using a short form for small values. Read the first byte to learn how to continue. A **marker** byte tells you how many bytes follow. Those bytes, called the **payload**, hold the count.\n"
 "\n"
 "| First byte | What to read |\n"
 "|---|---|\n"
@@ -362,10 +378,10 @@ msgid "A four-byte sequence number is always four bytes long. A payment can have
 "| 254 | 4 more bytes |\n"
 "| 255 | 8 more bytes |\n"
 "\n"
-"Read a payload in little-endian order. Only the shortest possible form is **canonical**, meaning permitted by the encoding rule. A later check may impose a smaller limit on the number of items in a particular field."
+"Read a payload in little-endian order. Bitcoin accepts only the shortest possible form, called the **canonical** encoding. A later check may impose a smaller limit on the number of items in a particular field."
 msgstr "四字节的序列号总是占四个字节。可一笔支付的输入可能只有一个，也可能有一千个。读取时怎么知道有多少个输入？\n"
 "\n"
-"**CompactSize** 用来写入非负的计数，小数值采用短格式。读第一个字节就知道接下来该读什么。**标记**指出后面的数占多大空间，这个数称为载荷。\n"
+"**CompactSize** 用来写入非负的计数，小数值采用短格式。读第一个字节就知道接下来该读什么。**标记**字节告诉你后面还有多少个字节。这些字节称为**载荷**，其中存放计数。\n"
 "\n"
 "| 第一个字节 | 读取内容 |\n"
 "|---|---|\n"
@@ -374,7 +390,7 @@ msgstr "四字节的序列号总是占四个字节。可一笔支付的输入可
 "| 254 | 再读 4 个字节 |\n"
 "| 255 | 再读 8 个字节 |\n"
 "\n"
-"载荷按小端序读取。只有最短的形式才是**规范的**，即编码规则允许的形式。后续检查还可能为某个字段的元素个数设置更低的上限。"
+"载荷按小端序读取。比特币只接受最短的形式，称为**规范**编码。后续检查还可能为某个字段的元素个数设置更低的上限。"
 
 #. §0: `extendsTip parentID expected h`
 #. §1: `h`
@@ -434,20 +450,22 @@ msgid "A matching public key"
 msgstr "匹配的公钥"
 
 #. §0: `OP_CHECKMULTISIG`
-#. §1: `[[], [], [1]]`
-#. §2: `[1]`
-#. §3: `.sigNullDummy`
+#. §1: `OP_CHECKMULTISIG`
+#. §2: `[[], [], [1]]`
+#. §3: `[1]`
+#. §4: `execute`
+#. §5: `.sigNullDummy`
 #: Game/Levels/Machine/L06.lean:8
-msgid "A multisignature script can ask for several signatures from a set of public keys. The legacy opcode §0 (174) also consumes one extra stack item, a historical quirk. A **Bitcoin Improvement Proposal** (BIP) documents a change or convention. BIP147 introduced the **NULLDUMMY** rule requiring that extra item to be empty.\n"
+msgid "A **Bitcoin Improvement Proposal** (BIP) documents a change or convention. A multisignature script can require several signatures from a set of public keys. The legacy opcode §0 (174) also consumes one extra stack item, called the **dummy**, because of a historical bug. BIP147 introduced the **NULLDUMMY** rule, which requires that extra item to be empty.\n"
 "\n"
-"The artificial stack §1 requests zero public keys and zero signatures, using empty items for both counts. It leaves §2 in the extra position. No signatures need to be checked here.\n"
+"§1 reads, from the top: the number of public keys, then that many keys, then the number of required signatures, then that many signatures, and finally the dummy. (A public key and a signature are byte strings used to prove permission to spend. The world on what a signature covers explains them.) The artificial stack §2 therefore asks for zero keys and zero signatures, using empty items for both counts. It leaves §3 in the dummy position. No signatures need to be checked here.\n"
 "\n"
-"With this rule active, verify the specific error §3. The example isolates the extra item from any question of cryptographic validity."
-msgstr "多重签名脚本可要求一组公钥中的多个签名。出于历史原因，传统操作码 §0（174）还会多消耗一个栈项。**比特币改进提案**（BIP）记录一项变更或约定。BIP147 引入的 **NULLDUMMY** 规则要求这个额外项为空。\n"
+"§4 applies the consensus rules in force today, so NULLDUMMY is active. Verify the specific error §5. The example isolates the extra item from any question of cryptographic validity."
+msgstr "**比特币改进提案**（BIP）记录一项变更或约定。多重签名脚本可以要求提供多个签名，分别对应于给定公钥集合中的若干把公钥。由于一个历史遗留的缺陷，传统操作码 §0（174）还会多消耗一个栈项，称为**哑元**（dummy）。BIP147 引入了 **NULLDUMMY** 规则，要求这个额外项为空。\n"
 "\n"
-"示例栈 §1 用两个空项分别表示需要零个公钥和零个签名。额外位置上留下了 §2。这里无需验证任何签名。\n"
+"§1 从栈顶开始依次读取：公钥个数，然后是这么多个公钥，然后是所需签名个数，然后是这么多个签名，最后是哑元。（公钥和签名都是用来证明有权花费的字节串，“签名涵盖哪些内容”世界会解释它们。）因此示例栈 §2 用两个空项分别表示零个公钥和零个签名。它在哑元的位置上留下了 §3。这里无需验证任何签名。\n"
 "\n"
-"在规则生效时，验证具体错误 §3。这个例子把额外项的检查与密码学有效性问题分开。"
+"§4 采用当前生效的共识规则，所以 NULLDUMMY 已生效。验证具体错误 §5。这个例子把额外项的检查与密码学有效性问题分开。"
 
 #: Game/Levels/Spending/L04.lean:6
 msgid "A native version-one output"
@@ -456,10 +474,14 @@ msgstr "原生版本 1 输出"
 #: Game/Levels/Headers.lean:10
 msgid "A node receives an 80-byte header and its computed digest. The header names a parent and carries a four-byte field called **nBits**. This encodes a **target**, an upper bound on the numeric value of a valid header digest. A smaller target is a stricter requirement.\n"
 "\n"
+"Blocks are built by **miners**. A miner changes the nonce and other header fields and recomputes the digest until it happens to be at most the target. Each try succeeds with tiny probability, so a valid header is evidence that a lot of computation was spent. This is called **proof of work**. Every 2,016 blocks the target is adjusted so that blocks keep arriving about every ten minutes.\n"
+"\n"
 "We will check three separate facts. Does the field describe a permitted target? Does the supplied digest meet it? Is this the exact field required for a block extending this parent?\n"
 "\n"
 "All digests and interval endpoints in these exercises are given. We study how a node checks them. The rules and numerical limits in this world are for Bitcoin mainnet."
 msgstr "节点收到一个 80 字节的区块头及其计算出的哈希值。区块头指明父区块，并带有一个名为 **nBits** 的四字节字段。它编码一个**目标值**，即有效区块头哈希所对应数值的上界。目标值越小，要求越严格。\n"
+"\n"
+"区块由**矿工**构造。矿工不断改变 nonce 和区块头的其他字段并重新计算哈希值，直到哈希值恰好不超过目标值。每次尝试成功的概率都极小，所以有效的区块头是矿工投入了大量计算的证据。这称为**工作量证明**。每隔 2016 个区块，目标值会调整一次，使区块大约每十分钟产生一个。\n"
 "\n"
 "我们将分别检查三个事实：该字段是否表示允许的目标值？提供的哈希值是否满足它？它是否恰好等于延伸这个父区块所要求的字段？\n"
 "\n"
@@ -493,17 +515,18 @@ msgstr "支付金额记录在八字节的字段里。即使金额只有 1，也�
 #. §3: `some (263, [8, 9])`
 #. §4: `7 + 1 * 256 = 263`
 #. §5: `[1, 2, 99]`
+#. §6: `[1, 2]`
 #: Game/Levels/Bytes/L02.lean:8
 msgid "A receiver needs to know where the next field begins. A **parser** reads part of a message and reports what it found. §0 reads exactly the given width in little-endian order. LE stands for little-endian.\n"
 "\n"
 "A successful result looks like §1. Parentheses pair the decoded number with the list of bytes left over. For example, §2 returns §3 because §4.\n"
 "\n"
-"Now read two bytes of §5. Verify both the decoded number and the remaining list. This settles why the first two bytes represent 513."
+"Now read two bytes of §5. Verify both the decoded number and the remaining list. This answers the question from the start of the world: Bitcoin reads §6 as 513."
 msgstr "接收方需要知道下一个字段从哪里开始。**解析器**会读取消息的一部分，并报告读到了什么。§0 恰好按指定宽度以小端序读取。LE 是 little-endian（小端序）的缩写。\n"
 "\n"
 "读取成功时，结果形如 §1。括号里的两个分量分别是解码得到的数和剩余字节的列表。例如，§2 返回 §3，因为 §4。\n"
 "\n"
-"现在从 §5 中读取两个字节。请同时验证解码得到的数和剩余列表。这样就能说明为什么前两个字节表示 513。"
+"现在从 §5 中读取两个字节。请同时验证解码得到的数和剩余列表。这就回答了本世界开头的问题：比特币把 §6 读作 513。"
 
 #: Game/Doc/Chain.lean:58
 msgid "A record containing base size and total size in bytes, signature-operation cost, fees and coinbase claim in satoshis, and block height. Each is a natural number."
@@ -590,7 +613,7 @@ msgid "A transaction can *say* it spends output zero of transaction 42. A node m
 "| §3 | absent | 4,700 sats |\n"
 "\n"
 "We will explain the missing 300 sats and why a failed payment must leave the starting view available."
-msgstr "一笔交易可以*声称*它花费了交易 42 的第 0 个输出。节点必须在自己的记录中找到该输出。**未花费交易输出**（UTXO）是满足条件后仍可用于后续花费的输出。\n"
+msgstr "一笔交易可以*声称*它花费了交易 42 的第 0 个输出。节点必须在自己的记录中找到该输出。**未花费交易输出**（UTXO）是仍可供日后花费的输出，花费时须满足它的条件。\n"
 "\n"
 "节点的**视图**把每个输出点映射到 §0 或 §1。币的记录包括金额、花费条件、创建高度和是否来自区块奖励。本世界的初始视图中只有一枚币。\n"
 "\n"
@@ -726,10 +749,12 @@ msgstr "§0 记录写作 §1。第一个字段是顶端区块的高度，第二�
 msgid "Activation and replay"
 msgstr "激活与历史重放"
 
-#. §0: `by decide +kernel`
+#. §0: `n`
+#. §1: `[9]`
+#. §2: `by decide +kernel`
 #: Game/Levels/Machine/L02.lean:16
-msgid "Add 3 and 2. Give that byte as your single witness and check the stack equality with §0."
-msgstr "把 3 和 2 相加。将这个字节作为唯一的见证，用 §0 验证两个栈相等。"
+msgid "Add 3 and 2. Supply their sum for §0, leave §1 below it and check the equality with §2."
+msgstr "把 3 和 2 相加。把它们的和作为 §0，把 §1 留在下面，再用 §2 验证等式。"
 
 #. §0: `2^16`
 #: Game/Levels/Histories/L03.lean:17
@@ -738,7 +763,7 @@ msgstr "先加一再相除。分母 65,536 就是 §0。"
 
 #: Game/Levels/Connection/L05.lean:28
 msgid "Add the witness unit once. Check that the resulting cost is strictly above 80,000."
-msgstr "把见证的一个单位加一次。确认所得成本严格大于 80,000。"
+msgstr "把这一个单位的见证成本加到刚算出的总额上。确认所得成本严格大于 80,000。"
 
 #. §0: `++`
 #: Game/Levels/Commitments/L01.lean:24
@@ -783,12 +808,12 @@ msgstr "四项都在限额之内。申领金额用尽了全部补贴和手续费
 #. §2: `none`
 #. §3: `p`
 #: Game/Levels/Histories/L01.lean:8
-msgid "All mainnet histories start with the same **genesis block**, at height zero. There is a special initialization rule. The coinbase of that block never enters the ordinary set of spendable outputs.\n"
+msgid "All mainnet histories start with the same **genesis block**, at height zero. It has a special rule: Bitcoin Core never adds the genesis block’s coinbase output to the set of spendable outputs, so its 50 bitcoins can never be spent.\n"
 "\n"
 "§0 represents the initial view immediately after genesis. Applying a view to an outpoint looks for its coin. For example, §1 asks about the first output of transaction 42.\n"
 "\n"
 "Prove the lookup returns §2 for an arbitrary outpoint §3, including any reference to the genesis coinbase."
-msgstr "所有主网历史都从高度为零的同一个**创世区块**开始。按照一条特殊的初始化规则，这个区块的 coinbase 永远不会进入普通可花费输出集合。\n"
+msgstr "所有主网历史都从高度为零的同一个**创世区块**开始。它有一条特殊规则：Bitcoin Core 从不把创世区块的 coinbase 输出加入可花费输出集合，因此其中的 50 个比特币永远无法花费。\n"
 "\n"
 "§0 表示创世区块之后的初始视图。把视图应用到某个输出点，就能查找对应的币。例如，§1 查询交易 42 的第一个输出。\n"
 "\n"
@@ -817,13 +842,13 @@ msgstr "单个输出的标识符。§0 的字段分别是 32 字节的交易摘�
 
 #: Game/Levels/Commitments/L04.lean:6
 msgid "An odd number of leaves"
-msgstr "奇数个叶节点"
+msgstr "奇数片叶子"
 
 #. §0: `⟨42, 0⟩`
 #. §1: `⟨107, 0⟩`
 #: Game/Doc/Blocks.lean:46
 msgid "An ordinary spend from §0 to §1. Its legacy scripts pass. The new output is worth 4,700 sats, leaving 300 sats in fees."
-msgstr "一笔从 §0 到 §1 的普通花费。旧式脚本通过检查。新输出金额为 4,700 聪，剩下 300 聪作为手续费。"
+msgstr "一笔从 §0 到 §1 的普通花费。传统脚本通过检查。新输出金额为 4,700 聪，剩下 300 聪作为手续费。"
 
 #: Game/Levels/Encoding/L05.lean:22
 msgid "An outpoint identifies an output by the transaction’s basic ID and an index. Next you will see why knowing that name alone cannot tell you whether the output is available."
@@ -834,14 +859,14 @@ msgstr "输出点通过交易的基本 ID 和索引来标识一个输出。接�
 #. §2: `repeatA`
 #. §3: `repeatB`
 #: Game/Levels/History/L01.lean:8
-msgid "An output is indexed by a transaction ID and an output number. If a later transaction reused that ID, it could overwrite an earlier unspent entry. BIP30 guards against this. Two old mainnet blocks have specific exceptions.\n"
+msgid "An output is indexed by a transaction ID and an output number. If a later transaction reused that ID, it could overwrite an earlier unspent entry. Duplicate IDs actually happened. Before BIP34, which you will meet next, a coinbase did not have to contain the block height. In 2010 two blocks contained coinbase transactions identical to earlier ones, byte for byte, so they had the same txids. BIP30 guards against overwrites. Those two old mainnet blocks are its specific exceptions.\n"
 "\n"
 "§0 returns §1 when a node should **perform an explicit overwrite check**. A false result means to skip that check. Neither result alone accepts the block. Keep the last argument false for these early heights. We will study it next.\n"
 "\n"
 "§2 is the recorded block hash at height 91,842. §3 belongs to the other exception at 91,880. Try each hash at height 91,842 and show why height alone is insufficient."
-msgstr "输出按交易 ID 和输出编号建立索引。后来的交易若重复使用同一 ID，可能覆盖旧的未花费记录。BIP30 用来防止这种情况。主网上有两个早期区块存在特定例外。\n"
+msgstr "输出按交易 ID 和输出编号建立索引。后来的交易若重复使用同一 ID，可能覆盖旧的未花费记录。重复的 ID 确实出现过。在 BIP34（下一关就会讲到）之前，coinbase 不必包含区块高度。2010 年，有两个区块中的 coinbase 交易与更早的 coinbase 交易逐字节相同，因此 txid 也相同。BIP30 用来防止覆盖。那两个早期主网区块就是它的特定例外。\n"
 "\n"
-"节点应当**显式检查是否发生覆盖**时，§0 返回 §1。假表示跳过这项检查。两个结果都不能单独说明区块已获接受。对这些早期高度，先把最后一个参数保持为假，下一节再研究它。\n"
+"节点应当**显式检查是否发生覆盖**时，§0 返回 §1。假表示跳过这项检查。两个结果都不能单独说明区块已获接受。对这些早期高度，先把最后一个参数保持为假，下一关再研究它。\n"
 "\n"
 "§2 是高度 91,842 的已记录区块哈希。§3 对应高度 91,880 的另一个例外。把两个哈希都放到高度 91,842 试验，说明为什么只看高度不够。"
 
@@ -918,10 +943,11 @@ msgstr "两个时刻的上限分别为 8,200 和 8,201。一起验证两个布�
 
 #. §0: `v0Example 5000`
 #. §1: `witnessMessage`
-#. §2: `.drop 106`
-#. §3: `.take 8`
+#. §2: `SIGHASH_ALL`
+#. §3: `.drop 106`
+#. §4: `.take 8`
 #: Game/Levels/Signatures/L03.lean:8
-msgid "BIP143 specifies a signature message for witness version 0. In the mode used here, the message includes the amount of the earlier output being spent. The legacy message omits that amount.\n"
+msgid "BIP143 specifies a signature message for witness version 0. Unlike the legacy message, it always includes the amount of the earlier output being spent, whatever the sighash type. If the signer is given the wrong amount for this input, the resulting signature will fail verification against the actual output.\n"
 "\n"
 "§0 supplies a test input worth 5,000 sats. §1 serializes its signing fields. Here is the prefix before the amount.\n"
 "\n"
@@ -933,8 +959,8 @@ msgid "BIP143 specifies a signature message for witness version 0. In the mode u
 "| Script length and one script byte | 1 + 1 |\n"
 "| Total | 106 |\n"
 "\n"
-"The script used for signing is called the script code. In this example the mode covers all outputs and the digests are supplied. §2 skips that prefix and §3 keeps just the amount. Verify its little-endian bytes."
-msgstr "BIP143 规定了见证版本 0 的签名消息。在这里使用的模式下，消息包含所花费的旧输出的金额。传统消息省略这个金额。\n"
+"The script used for signing is called the script code. In this example the sighash type is §2, which covers all outputs, and the digests are supplied. §3 skips that prefix and §4 keeps just the amount. Verify its little-endian bytes."
+msgstr "BIP143 规定了见证版本 0 的签名消息。与传统消息不同，无论签名哈希类型是什么，它都包含所花费的旧输出的金额。如果签名者得到的这个输入的金额有误，生成的签名就无法通过针对实际输出的验证。\n"
 "\n"
 "§0 给出一个值为 5,000 聪的测试输入。§1 序列化其中的签名字段。金额之前的前缀如下。\n"
 "\n"
@@ -946,17 +972,17 @@ msgstr "BIP143 规定了见证版本 0 的签名消息。在这里使用的模�
 "| 脚本长度和一个脚本字节 | 1 + 1 |\n"
 "| 合计 | 106 |\n"
 "\n"
-"用于签名的脚本称为脚本代码。此处的模式覆盖所有输出，摘要已给出。§2 跳过该前缀，§3 只保留金额。验证它的小端字节序列。"
+"用于签名的脚本称为脚本代码。此例中签名哈希类型为 §2，覆盖所有输出，摘要已给出。§3 跳过该前缀，§4 只保留金额。验证它的小端字节序列。"
 
 #. §0: `enforce30`
 #. §1: `true`
 #: Game/Levels/History/L02.lean:8
-msgid "BIP34 made the block height part of the coinbase input script. On a chain known to contain the designated BIP34 activation block, Bitcoin Core v28.0 can use that history to skip many explicit BIP30 checks. The last argument to §0 records this **ancestry** condition.\n"
+msgid "BIP34 made the block height part of the coinbase input script. Once the input script of every coinbase must start by pushing its own height, two such coinbases at different heights cannot be identical. On a chain known to contain the designated BIP34 activation block, Bitcoin Core v28.0 can use that history to skip many explicit BIP30 checks. The last argument to §0 records this **ancestry** condition.\n"
 "\n"
 "This shortcut has a cutoff. Older scripts could already have begun with bytes that encode some later height. Core restores the explicit check from height 1,983,702.\n"
 "\n"
 "Use §1 for the known ancestor and 0 for an ordinary nonexceptional hash. Compare the last height before the cutoff with the cutoff itself."
-msgstr "BIP34 将区块高度纳入 coinbase 输入脚本。若已知链中包含指定的 BIP34 激活区块，Bitcoin Core v28.0 就能利用这段历史，跳过许多显式的 BIP30 检查。§0 的最后一个参数记录这项**祖先区块**条件。\n"
+msgstr "BIP34 将区块高度纳入 coinbase 输入脚本。既然每笔 coinbase 交易的输入脚本都必须先把所在区块的高度压入栈中，不同高度上的两个这样的 coinbase 就不可能完全相同。若已知链中包含指定的 BIP34 激活区块，Bitcoin Core v28.0 就能利用这段历史，跳过许多显式的 BIP30 检查。§0 的最后一个参数记录这项**祖先区块**条件。\n"
 "\n"
 "这种简化有截止高度。旧脚本可能恰好以编码某个未来高度的字节开头。Core 从高度 1,983,702 起恢复显式检查。\n"
 "\n"
@@ -991,14 +1017,14 @@ msgstr "比特币共识"
 #. §3: `IF`
 #. §4: `legacyPair`
 #: Game/Levels/Evidence/L01.lean:8
-msgid "Bitcoin Core v28.0 publishes Script tests. We adapt cases 33 and 627 of its test data, counting from zero. Both use the locking program §0, written §1.\n"
+msgid "Bitcoin Core v28.0 ships a file of Script test cases. Each case lists the scripts, the active flags and the expected result. We adapt cases 33 and 627 of its test data, counting from zero. Both use the locking program §0, written §1.\n"
 "\n"
 "§2 copies the top item. §3 consumes that copy as a condition. There are no instructions in the branch, so the original item remains on top. The unlocking byte 81 pushes 1 and the unlocking byte 0 pushes an empty item.\n"
 "\n"
 "The expected verdicts are success and a false final value. Compare §4 on the two examples. They need no signatures. Our comparison covers only these Boolean outcomes."
-msgstr "Bitcoin Core v28.0 公开了脚本测试。我们改编其中从零开始编号的第 33 和 627 个用例。两者都使用锁定程序 §0，写作 §1。\n"
+msgstr "Bitcoin Core v28.0 附带一个 Script 测试用例文件。每个用例都列出脚本、启用的标志和预期结果。我们改编了其中编号为 33 和 627 的两个用例，编号从零开始。两者都使用锁定程序 §0，写作 §1。\n"
 "\n"
-"§2 复制栈顶元素。§3 把副本当作条件消耗掉。分支里没有指令，因此原元素仍在栈顶。解锁字节 81 把 1 压栈，解锁字节 0 则压入空元素。\n"
+"§2 复制栈顶项。§3 把副本当作条件消耗掉。分支里没有指令，因此原来的项仍在栈顶。解锁字节 81 把 1 压栈，解锁字节 0 则压入空项。\n"
 "\n"
 "预期判定分别是成功和最终值为假。请比较 §4 在两个例子中的结果。它们不需要签名。比较范围仅限这两个布尔结果。"
 
@@ -1008,17 +1034,20 @@ msgstr "Bitcoin Core v28.0 公开了脚本测试。我们改编其中从零开�
 #. §3: `∃ a b : Nat`
 #. §4: `∧`
 #. §5: `by decide`
+#. §6: `by`
+#. §7: `by decide`
+#. §8: `decide`
 #: Game/Levels/Transfers/L04.lean:8
 msgid "Bitcoin’s amount limit §0 is 21 million bitcoins expressed in satoshis, or §1 sats. The sum of the output amounts must fit this limit too.\n"
 "\n"
 "Imagine a smaller limit of 10. Two outputs worth 6 and 5 each fit, yet their total is 11. Find such a pair for the actual limit. This explains why a node must check the running total even after checking every output.\n"
 "\n"
-"§2 means a nonnegative whole number. In §3, supply two values and then a proof. The three comparisons joined by §4 can be checked together with §5 once the numbers are fixed."
+"§2 means a nonnegative whole number. In §3, supply two values and then a proof. The three comparisons joined by §4 can be checked together with §5 once the numbers are fixed. The word §6 starts a proof by tactics inside an expression, so inside the brackets §7 is a small proof written with the tactic §8."
 msgstr "比特币金额上限 §0 是把 2,100 万比特币换算成聪，即 §1 聪。输出总额也必须在限额内。\n"
 "\n"
 "假设上限为 10。两个输出的金额 6 和 5 分别合规，但相加为 11。为真实限额找出这样的一对值。这说明节点检查每个输出后仍须检查累计金额。\n"
 "\n"
-"§2 指非负整数。在 §3 中，先给出两个值，再给出证明。选定数值后，用 §5 一次检查由 §4 连接的三个比较。"
+"§2 指非负整数。在 §3 中，先给出两个值，再给出证明。选定数值后，用 §5 一次检查由 §4 连接的三个比较。关键字 §6 在表达式内部开始一段用策略写的证明，所以括号里的 §7 是用策略 §8 写成的一个小证明。"
 
 #: Game/Levels/Histories/L02.lean:17
 msgid "Both calls clear the median. Only the upper bound changes."
@@ -1044,7 +1073,7 @@ msgstr "单个输出的上界"
 
 #: Game/Levels/History/L04.lean:6
 msgid "Buried deployments"
-msgstr "固定激活高度的部署"
+msgstr "深埋部署"
 
 #: Game/Levels/Bytes.lean:8
 msgid "Bytes"
@@ -1070,7 +1099,7 @@ msgid "Can a transaction have a perfectly definite byte layout and still fail a 
 "| Locktime 0 | §4 |\n"
 "\n"
 "§5 returns a Boolean, either §6 or §7. It requires nonempty input and output lists, no repeated outpoint and an output total within the money limit. Prove both the layout and the failure. This is a test of the writer and a few rules, with no claim that a network reader accepts the bytes."
-msgstr "一笔交易的字节布局明确，是否仍可能违反规则？§0 的版本为 1，没有输入和输出，锁定值为 0。版本选择格式或规则集。锁定值可以限制交易何时可用，零表示没有这种限制。\n"
+msgstr "一笔交易的字节布局明确，是否仍可能违反规则？§0 的版本为 1，没有输入和输出，锁定时间为 0。版本选择格式或规则集。锁定时间可以限制交易何时可用，零表示没有这种限制。\n"
 "\n"
 "§1 写出基本形式，省略称为见证的额外授权数据。这里两个计数之后都没有对应条目。\n"
 "\n"
@@ -1078,9 +1107,9 @@ msgstr "一笔交易的字节布局明确，是否仍可能违反规则？§0 �
 "|---|---|\n"
 "| 版本 1 | §2 |\n"
 "| 两个零计数 | §3 |\n"
-"| 锁定值 0 | §4 |\n"
+"| 锁定时间 0 | §4 |\n"
 "\n"
-"§5 返回布尔值 §6 或 §7。它要求输入和输出列表均非空，outpoint 不重复，输出总额在限额内。证明字节布局和检查失败这两点。这里只检验写入方式及几项规则，尚不能断言网络读取器会接受这些字节。"
+"§5 返回布尔值 §6 或 §7。它要求输入和输出列表均非空，输出点不重复，输出总额在限额内。证明字节布局和检查失败这两点。这里只检验写入方式及几项规则，尚不能断言网络读取器会接受这些字节。"
 
 #: Game/Levels/Encoding/L05.lean:6
 msgid "Change only the witness"
@@ -1176,11 +1205,11 @@ msgstr "检查更新后记录的判定结果。"
 
 #: Game/Levels/Headers/L05.lean:22
 msgid "Checking the target for one block is only part of comparing chains. Next we will distinguish the number of blocks from the work credited to their headers."
-msgstr "检查单个区块的目标值只是比较链的一部分。接下来将区分区块数量与其区块头所获的工作量记分。"
+msgstr "检查单个区块的目标值只是比较链的一部分。接下来将区分区块数量与其区块头记入的工作量。"
 
 #: Game/Levels/Lengths/L01.lean:18
-msgid "Choose 252 as the witness. The remaining equality is a direct computation."
-msgstr "选 252 作为见证。剩下的等式可以直接计算验证。"
+msgid "Choose 252 as the example. The remaining equality is a direct computation."
+msgstr "选 252 作为例子。剩下的等式可以直接计算验证。"
 
 #: Game/Levels/Machine/L04.lean:6
 msgid "Choose a branch"
@@ -1206,7 +1235,7 @@ msgstr "CompactSize"
 
 #: Game/Levels/Transfers/L03.lean:17
 msgid "Compare the entire outpoints. The IDs and the indices both agree."
-msgstr "比较完整的 outpoint。ID 与索引都相同。"
+msgstr "比较完整的输出点。ID 与索引都相同。"
 
 #: Game/Levels/Histories.lean:9
 msgid "Competing histories"
@@ -1231,12 +1260,12 @@ msgstr "连接区块"
 #: Game/Levels/History.lean:10
 msgid "Consensus rules have changed over Bitcoin’s lifetime. A **soft fork** tightens the rules used by upgraded nodes. **Activation** is the point at which a new restriction starts to apply. To check an old block we need historical context.\n"
 "\n"
-"A client can also use known facts about old blocks to simplify **replay**, the process of validating that history again. A replay flag can be enabled for a range where it does not change the outcome for known blocks. A particular block may need an exception.\n"
+"A client can also use known facts about old blocks to simplify **replay**, the process of validating that history again. When revalidating old blocks, Core may switch a rule on even before its historical activation, as long as no known block in that range breaks it. A particular block may need an exception.\n"
 "\n"
 "We will compare mainnet activation heights with the checks performed by Bitcoin Core v28.0. Heights and block identities are supplied historical inputs. We will not reconstruct how nodes originally determined activation."
 msgstr "比特币的共识规则一直在变化。**软分叉**使升级节点采用的规则更严格。**激活**是新限制开始适用的时刻。检查旧区块需要当时的历史背景。\n"
 "\n"
-"客户端还可利用旧区块的已知事实，简化**重放**，即重新验证这段历史。在某段范围内，如果开启一个重放标志不会改变已知区块的结果，就可以开启它。某个特定区块可能需要例外处理。\n"
+"客户端还可利用旧区块的已知事实，简化**重放**，即重新验证这段历史。重新验证旧区块时，只要某段范围内没有已知区块违反某条规则，Core 就可以在这条规则的历史激活点之前提前启用它。某个特定区块可能需要例外处理。\n"
 "\n"
 "我们会对照主网激活高度和 Bitcoin Core v28.0 执行的检查。高度和区块标识作为历史输入提供。这里不重建节点最初确定激活的过程。"
 
@@ -1286,15 +1315,15 @@ msgstr "两个不同的计数能有相同的编码吗？试着解码同一串字
 
 #: Game/Levels/Transfers/L02.lean:27
 msgid "Count four version bytes, two count bytes and four locktime bytes."
-msgstr "数一数版本的四个字节、计数的两个字节和锁定值的四个字节。"
+msgstr "数一数版本的四个字节、计数的两个字节和锁定时间的四个字节。"
 
 #: Game/Levels/Encoding/L02.lean:17
 msgid "Count outer items first. Only then count the bytes inside each item."
 msgstr "先数外层的项，再数每一项中的字节。"
 
 #: Game/Levels/Signatures/L01.lean:17
-msgid "Count the available bytes. Can this list hold two tagged integers and a final mode byte?"
-msgstr "数数现有字节。列表能容下两个带标签的整数和最后的模式字节吗？"
+msgid "Count the available bytes. Can this list hold two tagged integers and a final sighash type byte?"
+msgstr "数数现有字节。列表能容下两个带标签的整数和最后的签名哈希类型字节吗？"
 
 #: Game/Levels/Bytes/L03.lean:17
 msgid "Count the entries, including both actual zeros. Is there a fourth entry?"
@@ -1351,28 +1380,29 @@ msgstr "去掉非负项 §0，和不会增大。"
 #: Game/Levels/Clocks/L01.lean:8
 msgid "Each input carries a 32-bit sequence number. The maximum value §0 is called **final**. If every input is final, the transaction’s absolute lock is ignored. Any other value leaves the lock in force.\n"
 "\n"
-"§1 tests whether this transaction-level lock permits inclusion. Zero means no lock. Positive values below 500,000,000 represent heights. Larger values, including 500,000,000 itself, represent timestamps.\n"
+"§1 tests whether this transaction-level lock permits inclusion. Zero means no lock. Positive values below 500,000,000 represent heights. Larger values, including 500,000,000 itself, represent timestamps. Timestamps count seconds since 1 January 1970 UTC, called **Unix time**. The threshold 500,000,000 falls in November 1985, long before Bitcoin, so every real timestamp lies above it. Block heights will stay below it for thousands of years.\n"
 "\n"
-"A binding lock must be **strictly less** than the chosen reference. For lock 7 the first eligible height is 8. Here §2 is a list of one nonfinal sequence number. Test lock 200 at heights 200 and 201. The clock argument is unused in this case."
+"When the lock is in force, its value must be **strictly less** than the reference. For a height lock that is the height of the block that includes the transaction. The next level gives the reference for a timestamp lock. For lock 7 the first eligible height is 8. Here §2 is a list of one nonfinal sequence number. Test lock 200 at heights 200 and 201. The clock argument is unused in this case."
 msgstr "每个输入都有一个 32 位序列号。最大值 §0 称为**最终值**。如果所有输入都是最终值，交易的绝对锁就会被忽略。只要有其他值，锁就仍然有效。\n"
 "\n"
-"§1 检查这项交易级别的锁是否允许交易被纳入区块。零表示没有锁。小于 500,000,000 的正数代表高度。大于或等于 500,000,000 的值代表时间戳。\n"
+"§1 检查这项交易级别的锁是否允许交易被纳入区块。零表示没有锁。小于 500,000,000 的正数代表高度。大于或等于 500,000,000 的值代表时间戳。时间戳记录自 1970 年 1 月 1 日（UTC）起经过的秒数，称为 **Unix 时间**。阈值 500,000,000 落在 1985 年 11 月，远早于比特币诞生，所以每个真实的时间戳都大于它。而区块高度在几千年内都会低于它。\n"
 "\n"
-"生效的锁定值必须**严格小于**所选参照值。锁定值为 7 时，首次符合条件的高度为 8。这里 §2 只含一个非最终序列号。在高度 200 和 201 检验锁定值 200。这种情况用不到时钟参数。"
+"锁生效时，锁定值必须**严格小于**参照值。对于高度锁，参照值是包含这笔交易的区块的高度。时间戳锁的参照值在下一关给出。锁定值为 7 时，首次符合条件的高度为 8。这里 §2 只含一个非最终序列号。在高度 200 和 201 检验锁定值 200。这种情况用不到时钟参数。"
 
 #. §0: `blockWork target`
 #. §1: `2^256 / (target + 1)`
-#. §2: `2^8`
-#. §3: `2^248`
+#. §2: `blockWork target`
+#. §3: `2^8`
+#. §4: `2^248`
 #: Game/Levels/Histories/L03.lean:8
-msgid "Each valid header contributes a quantity called **work**. In our model §0 uses the integer quotient §1. The denominator includes one because both zero and the target itself are admitted by the comparison. The numerator counts the possible 256-bit values.\n"
+msgid "Each valid header contributes a quantity called **work**. In our model §0 uses the integer quotient §1. The denominator includes one because both zero and the target itself are admitted by the comparison. The numerator counts the possible 256-bit values. If each attempt gives an independent, uniformly distributed 256-bit digest, §2 is the expected number of attempts to meet the target, rounded down.\n"
 "\n"
-"For example, a valid target of 255 gives a denominator of 256, or §2, so the credit is §3. A smaller target contributes more work, up to rounding.\n"
+"For example, a valid target of 255 gives a denominator of 256, or §3, so the credit is §4. A smaller target contributes more work, up to rounding.\n"
 "\n"
 "For the supplied valid target 65,535, determine the denominator as a power of two and verify the resulting credit."
-msgstr "每个有效区块头都会贡献一个称为**工作量**的数值。模型中的 §0 使用整数商 §1。分母加一是因为比较既允许零，也允许目标值本身。分子是所有可能的 256 位数值的个数。\n"
+msgstr "每个有效区块头都会贡献一个称为**工作量**的数值。模型中的 §0 使用整数商 §1。分母加一是因为比较既允许零，也允许目标值本身。分子是所有可能的 256 位数值的个数。如果每次尝试都得到一个独立且均匀分布的 256 位哈希值，§2 就是达到目标值所需的期望尝试次数（向下取整）。\n"
 "\n"
-"例如，有效目标值为 255 时，分母是 256，即 §2，记入的工作量就是 §3。忽略取整的影响，目标值越小，记入的工作量越多。\n"
+"例如，有效目标值为 255 时，分母是 256，即 §3，记入的工作量就是 §4。忽略取整的影响，目标值越小，记入的工作量越多。\n"
 "\n"
 "给定有效目标值 65,535，将分母表示成 2 的幂，并验证所得工作量。"
 
@@ -1611,7 +1641,7 @@ msgid "Every serialized header has the same six fields in the same order. §0 na
 "| Merkle root | 32 |\n"
 "| Timestamp | 4 |\n"
 "| Encoded target, called nBits | 4 |\n"
-"| Nonce, a numeric field | 4 |\n"
+"| Nonce, a number miners vary while searching for a valid header | 4 |\n"
 "\n"
 "The target sets an upper bound on the header’s digest. We will check that bound later. For now, prove that §2 bytes are written for any header. No field value is known."
 msgstr "每个序列化后的区块头都按同样顺序包含相同的六个字段。§0 表示一条这样的记录，§1 按该顺序把它写出。\n"
@@ -1623,9 +1653,9 @@ msgstr "每个序列化后的区块头都按同样顺序包含相同的六个字
 "| 默克尔根 | 32 |\n"
 "| 时间戳 | 4 |\n"
 "| 编码后的目标值，称为 nBits | 4 |\n"
-"| Nonce，一个数值字段 | 4 |\n"
+"| Nonce，矿工在寻找有效区块头时不断改变的一个数 | 4 |\n"
 "\n"
-"目标值是区块头摘要的上界，稍后再检查。现在各字段的值都未知，证明任何区块头都写出 §2 个字节。"
+"目标值是区块头哈希值的上界，稍后再检查。现在各字段的值都未知，证明任何区块头都写出 §2 个字节。"
 
 #: Game/Levels/Tokens/L03.lean:6
 msgid "Every step consumes bytes"
@@ -1713,7 +1743,7 @@ msgstr "按区块计算相对延迟时，达到要求的币龄就够了。把等
 #. §2: `2^256 / (t + 1)`
 #: Game/Doc/Chain.lean:37
 msgid "For an already validated target §0, §1 is the integer quotient §2. A chain’s cumulative work adds the credits of its headers."
-msgstr "对于已验证的目标值 §0，§1 是整数商 §2。链的累计工作量是各区块头获计工作量之和。"
+msgstr "对于已验证的目标值 §0，§1 是整数商 §2。链的累计工作量是各区块头记入的工作量之和。"
 
 #. §0: `b : Budget`
 #. §1: `Within b`
@@ -1741,6 +1771,7 @@ msgstr "对这个特定区块会跳过显式检查。算出布尔值。"
 
 #. §0: `tapMessage`
 #. §1: `⟨2,0,1,2,3,4,5,0⟩`
+#. §2: `SIGHASH_DEFAULT`
 #: Game/Levels/Signatures/L04.lean:8
 msgid "For the default Taproot key path without an annex, §0 builds the input to a **tagged hash**, a hash labeled for this specific purpose. Count the bytes before that hash is applied.\n"
 "\n"
@@ -1748,7 +1779,7 @@ msgid "For the default Taproot key path without an annex, §0 builds the input t
 "\n"
 "| Contents | Bytes |\n"
 "|---|---|\n"
-"| Epoch 0 and default mode 0 | 1 + 1 |\n"
+"| Epoch 0 and sighash type 0 (§2) | 1 + 1 |\n"
 "| Version 2 and locktime 0 | 4 + 4 |\n"
 "| Outpoints, amounts, scripts, sequences, outputs | 5 × 32 |\n"
 "| Spend type for this path | 1 |\n"
@@ -1761,7 +1792,7 @@ msgstr "在不带附录的 Taproot 默认密钥路径中，§0 为**带标签的
 "\n"
 "| 内容 | 字节数 |\n"
 "|---|---|\n"
-"| 纪元 0 与默认模式 0 | 1 + 1 |\n"
+"| 纪元 0 与签名哈希类型 0（§2） | 1 + 1 |\n"
 "| 版本 2 与锁定时间 0 | 4 + 4 |\n"
 "| 输出点、金额、脚本、序列号、输出 | 5 × 32 |\n"
 "| 此路径的花费类型 | 1 |\n"
@@ -1793,18 +1824,26 @@ msgstr "构造见证树时，使用含见证的交易 ID，并把 coinbase 叶�
 #. §0: `heightPrefix h`
 #. §1: `[1, 2]`
 #. §2: `[2, 1, 2]`
-#. §3: `227931 = 91 + 122 * 256 + 3 * 65536`
+#. §3: `0x00`
+#. §4: `[128]`
+#. §5: `[128, 0]`
+#. §6: `227931 = 91 + 122 * 256 + 3 * 65536`
+#. §7: `rewardTx`
 #: Game/Levels/Commitments/L03.lean:8
 msgid "From mainnet height 227,931, BIP34 requires the coinbase input script to begin by pushing the block height in its shortest Script number form. This records the height in the transaction itself.\n"
 "\n"
 "§0 builds that first instruction. For height 513, the two data bytes are §1 and the push is §2. Its first byte is an opcode giving the payload length.\n"
 "\n"
-"For the activation height, §3. The last data byte has its sign bit clear, so it needs no extra zero byte. Verify the complete push including the opcode."
-msgstr "从主网高度 227,931 起，BIP34 要求 coinbase 输入脚本先把区块高度按最短 Script 数字形式压栈。这样高度就记录在交易本身中。\n"
+"For a positive height, write its bytes in little-endian order without unnecessary zeros. The top bit of the last byte is reserved for the sign. If it is set, append §3 to preserve the magnitude. For example, §4 alone represents negative zero, so 128 is written §5.\n"
+"\n"
+"For the activation height, §6. The last data byte has its sign bit clear, so it needs no extra zero byte. Verify the complete push including the opcode. The input script of §7 from the previous level begins with exactly this push."
+msgstr "从主网高度 227,931 起，BIP34 要求 coinbase 输入脚本先把区块高度按最短 Script 数形式压栈。这样高度就记录在交易本身中。\n"
 "\n"
 "§0 构造这条首指令。高度为 513 时，两个数据字节是 §1，压栈指令是 §2。第一个字节是给出载荷长度的操作码。\n"
 "\n"
-"对于激活高度，有 §3。最后一个数据字节的符号位为零，因此不用再补一个零字节。验证包括操作码在内的完整压栈指令。"
+"对于正的高度，按小端序写出它的字节，不带多余的零。最后一个字节的最高位留作符号位。如果这一位被置位，就追加 §3，以保持绝对值不变。例如，单独的 §4 表示负零，所以 128 写作 §5。\n"
+"\n"
+"对于激活高度，有 §6。最后一个数据字节的符号位为零，因此不用再补一个零字节。验证包括操作码在内的完整压栈指令。上一关中 §7 的输入脚本正是以这条压栈指令开头。"
 
 #: Game.lean:31
 msgid "From transaction bytes to competing chains"
@@ -1812,8 +1851,8 @@ msgstr "从交易字节到竞争链"
 
 #. §0: `by decide`
 #: Game/Levels/Clocks/L03.lean:18
-msgid "Give 203 as the witness. The two concrete tests at 203 and 202 can share one §0 proof."
-msgstr "给出见证 203。高度 203 和 202 的两项具体检查可以共用一个 §0 证明。"
+msgid "Give 203 as the height. The two concrete tests at 203 and 202 can share one §0 proof."
+msgstr "给出高度 203。高度 203 和 202 的两项具体检查可以共用一个 §0 证明。"
 
 #. §0: `«{k}».2`
 #: Game/Levels/Histories/L06.lean:24
@@ -1852,12 +1891,16 @@ msgid "Header timestamps have two bounds. §0 requires §1 for the parent’s me
 "\n"
 "Check a candidate with timestamp 8,201 and parent median 900. Compare the result when the supplied local clock reads 1,000 with the result one second later.\n"
 "\n"
-"The header and the parent are unchanged. This example explains why the local clock must be an explicit input to this check."
+"The header and the parent are unchanged. This example explains why the local clock must be an explicit input to this check.\n"
+"\n"
+"The two bounds differ in kind. A timestamp at or below the median is invalid forever. A timestamp too far ahead is only rejected for now: the node may accept the same header later, once its own clock has caught up."
 msgstr "区块头时间戳有两个界限。对于父区块的过去时间中位数，§0 要求 §1。它还要求 §2，即最多比验证节点的时钟快两小时。三个数都以秒为单位。\n"
 "\n"
 "检查时间戳为 8,201、父区块中位数为 900 的候选区块。比较给定的本地时钟读数为 1,000 时和一秒之后的结果。\n"
 "\n"
-"区块头与父区块都没变。这个例子说明了为什么检查时必须显式传入本地时钟。"
+"区块头与父区块都没变。这个例子说明了为什么检查时必须显式传入本地时钟。\n"
+"\n"
+"这两个界限性质不同。不大于中位数的时间戳永远无效。时间戳过于超前则只是暂时被拒绝：等节点自己的时钟赶上后，它可能会接受同一个区块头。"
 
 #: Game/Levels/Headers.lean:8
 msgid "Headers and targets"
@@ -1930,12 +1973,12 @@ msgstr "一个字节最大只能表示 **255**，怎样才能在消息中存下 
 
 #. §0: `⊢`
 #: Game.lean:20
-msgid "How does a Bitcoin node decide whether to accept a payment? A **node** is a computer running the rules. It reads a message, checks that the sender may spend particular earlier payments, then checks the block that contains the new payment. Nodes that independently enforce the same rules can agree on a history. This is **consensus**.\n"
+msgid "How does a Bitcoin node decide whether to accept a payment? A **node** is a computer running the rules. It reads a message, checks that the transaction may spend the earlier outputs it names, then checks the block that contains the new payment. Nodes that independently enforce the same rules can agree on a history. This is **consensus**.\n"
 "\n"
 "Follow a fictional payment of 4,700 satoshis, the smallest units recorded by Bitcoin. You will start by reading two bytes and end by proving what a small validator checks. We supply the data. No wallet, network connection or previous Bitcoin course is needed.\n"
 "\n"
 "In each level, read the example, predict the result and prove the goal shown after §0. Enter tactics one step at a time. Open another hint when you need a nudge. The last hint for a step gives a command you can try. Basic Lean is enough. Start with **Bytes**."
-msgstr "比特币节点如何决定是否接受一笔支付？**节点**是执行规则的计算机。它读取消息，检查发送方能否花费之前收到的特定款项，然后检查包含新支付的区块。各节点独立执行相同的规则，就有可能对同一份历史记录达成一致。这就是**共识**。\n"
+msgstr "比特币节点如何决定是否接受一笔支付？**节点**是执行规则的计算机。它读取消息，检查这笔交易能否花费它所指明的先前输出，然后检查包含新支付的区块。各节点独立执行相同的规则，就有可能对同一份历史记录达成一致。这就是**共识**。\n"
 "\n"
 "我们将跟踪一笔虚构的 4,700 聪支付。聪是比特币所记录的最小单位。你将从读取两个字节开始，最后证明一个小型验证器检查了哪些内容。数据由我们提供，无需钱包、网络连接或比特币先修课。\n"
 "\n"
@@ -1954,19 +1997,19 @@ msgid "If a transaction lists two inputs, can it name the same earlier output tw
 "Verify that §4 fails. No lookup of older transactions or verification of signatures is needed for this check."
 msgstr "一笔交易的两个输入能指向同一个先前输出吗？每个输出代表一笔金额。重复引用就相当于尝试把这笔金额算两次。\n"
 "\n"
-"§0 复制了 §1，并重复同一个输入。它的 outpoint 列表是 §2。相反，像 §3 这样的一对值指向两个不同的输出。\n"
+"§0 复制了 §1，并重复同一个输入。它的输出点列表是 §2。相反，像 §3 这样的一对值指向两个不同的输出。\n"
 "\n"
 "验证 §4 失败。这项检查无需查找旧交易或验证签名。"
 
 #: Game/Levels/Transfers.lean:10
-msgid "Imagine a payment stub worth 5,000 satoshis. To pay someone 4,700, a transaction points to that stub and creates a new one. The remaining 300 can go to the block producer as a fee. One bitcoin is 100 million **satoshis**, usually shortened to sats.\n"
+msgid "One bitcoin is 100 million **satoshis**, usually shortened to sats. Imagine a digital banknote worth 5,000 sats. To pay someone 4,700, a transaction hands in that note and creates a new one worth 4,700. The remaining 300 go as a fee to the **miner**, the participant who includes the transaction in a block.\n"
 "\n"
-"Bitcoin calls a stub an **output**. Each output pairs an amount with a condition for spending it. An **input** names an earlier output and supplies data intended to satisfy that condition. A **transaction** groups the inputs and the new outputs.\n"
+"Bitcoin calls such a note an **output**. Each output pairs an amount with a condition for spending it. An **input** names an earlier output and supplies data intended to satisfy that condition. A **transaction** groups the inputs and the new outputs.\n"
 "\n"
 "Our example uses just one of each. We will first check facts visible inside the transaction. Later we will ask whether the old output still exists and whether the supplied data actually unlocks it."
-msgstr "想象一张面值 5,000 聪的凭单。要支付 4,700 聪，一笔交易会指向这张凭单并创建一张新凭单。剩下的 300 聪可作为手续费付给区块创建者。一个比特币等于一亿**聪**，英文常简写为 sats。\n"
+msgstr "一个比特币等于一亿**聪**，英文常简写为 sats。想象一张面值 5,000 聪的数字钞票。要支付 4,700 聪，一笔交易会交出这张钞票，并创建一张面值 4,700 聪的新钞票。剩下的 300 聪作为手续费付给**矿工**，即把这笔交易打包进区块的参与者。\n"
 "\n"
-"比特币把这种凭单称为**输出**。每个输出把一笔金额与花费它所需的条件关联起来。**输入**指明一个先前的输出，提供用于满足该条件的数据。**交易**把输入和新输出组合起来。\n"
+"比特币把这样的钞票称为**输出**。每个输出把一笔金额与花费它所需的条件关联起来。**输入**指明一个先前的输出，提供用于满足该条件的数据。**交易**把输入和新输出组合起来。\n"
 "\n"
 "示例里各有一个。我们先检查从交易本身能看出的事实，之后再看原输出是否仍可用，以及给定数据能否真正解锁它。"
 
@@ -2007,20 +2050,21 @@ msgstr "Lean 的化简器会处理布尔判定、条件表达式和严格不等�
 msgid "Learn how Bitcoin nodes read transactions, check spending conditions, connect blocks and compare valid histories. Prove rules and test their boundaries on small examples."
 msgstr "学习比特币节点如何读取交易、检查花费条件、接入区块并比较有效的交易历史。证明相关规则，用小例子检验边界情况。"
 
-#. §0: `0x30`
-#. §1: `strictEncoding bytes`
-#. §2: `[48, 1, 0]`
+#. §0: `SIGHASH_ALL = 1`
+#. §1: `0x30`
+#. §2: `strictEncoding bytes`
+#. §3: `[48, 1, 0]`
 #: Game/Levels/Signatures/L01.lean:8
-msgid "Legacy Bitcoin signatures use an encoding called **DER** for a pair of integers, followed by a byte that selects which transaction data is signed. Under BIP66, a nonempty signature presented to this check must follow the strict format.\n"
+msgid "Legacy Bitcoin signatures use an encoding called **DER** for a pair of integers, followed by a **sighash type** byte. That byte selects which parts of the transaction the signature covers, for example §0 for all inputs and outputs. Under BIP66, a nonempty signature presented to this check must follow the strict format.\n"
 "\n"
-"A minimal layout needs a sequence tag and length, then two integer tags, lengths and values, and finally the mode byte. That takes at least nine bytes. The first tag is decimal 48, or §0.\n"
+"A minimal layout needs a sequence tag and length, then two integer tags, lengths and values, and finally the sighash type byte. That takes at least nine bytes. The first tag is decimal 48, or §1.\n"
 "\n"
-"§1 tests this envelope. Show that §2 fails even though it starts with the right tag. The empty-signature special case is outside this example."
-msgstr "传统比特币签名用 **DER** 编码一对整数，后接一个字节，用于选择要签署的交易数据。按 BIP66，提交给这项检查的非空签名必须符合严格格式。\n"
+"§2 tests this envelope. Show that §3 fails even though it starts with the right tag. The empty-signature special case is outside this example."
+msgstr "传统比特币签名用 **DER** 编码一对整数，后接一个**签名哈希类型**（sighash type）字节。这个字节选择签名覆盖交易的哪些部分，例如 §0 表示覆盖所有输入和输出。按 BIP66，提交给这项检查的非空签名必须符合严格格式。\n"
 "\n"
-"最简布局包括序列的标签和长度，两个整数各自的标签、长度和值，以及最后的模式字节。至少要九个字节。首个标签是十进制 48，即 §0。\n"
+"最简布局包括序列的标签和长度，两个整数各自的标签、长度和值，以及最后的签名哈希类型字节。至少要九个字节。首个标签是十进制 48，即 §1。\n"
 "\n"
-"§1 检查这个外层格式。证明尽管 §2 以正确的标签开头，仍然无法通过。空签名的特殊情况不在这个例子之内。"
+"§2 检查这个外层格式。证明尽管 §3 以正确的标签开头，仍然无法通过。空签名的特殊情况不在这个例子之内。"
 
 #: Game/Levels/Transfers/L04.lean:17
 msgid "Let one output use the entire allowance. How little does the other need to add?"
@@ -2062,7 +2106,7 @@ msgid "Mainnet limits block **weight** and the cost of signature operations sepa
 "Check a block with 900,000 base bytes and 1,300,000 total bytes. Show how one extra unit of witness cost puts the **other** resource over its limit."
 msgstr "主网分别限制区块**重量**和签名操作成本。两项都必须满足。\n"
 "\n"
-"§0 等于 §1。基础大小不含见证数据，总大小则包含，所以每个基础字节共计四次。两个大小都包含区块头。重量上限是 4,000,000 单位。\n"
+"§0 等于 §1。基础大小不含见证数据，总大小则包含，因此每个基础字节总共计入四次。两个大小都包含区块头。重量上限是 4,000,000 单位。\n"
 "\n"
 "§2 用给出的操作次数和见证成本计算 §3。其上限是 80,000 单位。\n"
 "\n"
@@ -2100,28 +2144,29 @@ msgstr "现在反过来想。假设两个输出合计未超限。由于它们都
 
 #. §0: `after`
 #. §1: `true`
-#. §2: `after.bind fun v => v old`
-#. §3: `old`
-#. §4: `v`
-#. §5: `none`
-#. §6: `fun v => …`
-#. §7: `v`
-#. §8: `.map Coin.value`
-#. §9: `some original`
-#. §10: `some 5000`
+#. §2: `old`
+#. §3: `after.bind fun v => v old`
+#. §4: `old`
+#. §5: `v`
+#. §6: `none`
+#. §7: `fun v => …`
+#. §8: `v`
+#. §9: `.map Coin.value`
+#. §10: `some original`
+#. §11: `some 5000`
 #: Game/Levels/Coins/L05.lean:8
 msgid "Now supply a successful authorization. §0 is the result of the same update at height 200 with the final argument set to §1.\n"
 "\n"
-"Since an update can fail, Lean uses §2. If the update succeeded, look up §3 in the new view §4. If it failed, return §5. The expression §6 describes what to do with the value §7.\n"
+"Because the update can fail, the goal looks up §2 with §3. If the update succeeded, look up §4 in the new view §5. If it failed, return §6. The expression §7 describes what to do with the value §8.\n"
 "\n"
-"The second lookup uses §8 to read just the amount inside a found coin. For example, §9 maps to §10.\n"
+"The second lookup uses §9 to read just the amount inside a found coin. For example, §10 maps to §11.\n"
 "\n"
 "Prove that the old entry disappeared and the new one holds 4,700 sats. Checking the new entry distinguishes a successful spend from an update that failed."
 msgstr "现在让授权通过。§0 是在高度 200 执行同一更新、把最后一个参数设为 §1 后的结果。\n"
 "\n"
-"由于更新可能失败，Lean 使用 §2。若更新成功，就在新视图 §4 中查找 §3。若失败，则返回 §5。表达式 §6 描述如何处理值 §7。\n"
+"由于更新可能失败，目标用 §3 查找 §2。若更新成功，就在新视图 §5 中查找 §4。若失败，则返回 §6。表达式 §7 描述如何处理值 §8。\n"
 "\n"
-"第二次查询用 §8 只读取所找到的币的金额。例如，§9 会变为 §10。\n"
+"第二次查询用 §9 只读取所找到的币的金额。例如，§10 会变为 §11。\n"
 "\n"
 "证明旧记录已经消失，新记录含有 4,700 聪。检查新记录就能区分花费成功和更新失败。"
 
@@ -2191,11 +2236,11 @@ msgid "One transaction can create several outputs. To spend a particular one, gi
 "§0 would mean the second output of transaction 42. Real IDs are 32 bytes long. We use small invented IDs so you can follow the references.\n"
 "\n"
 "The example §1 has one input spending the **first** output of transaction 42. §2 lists the outpoints named by the inputs of §3. Find the missing index §4 in the goal. It is a §5, an unsigned 32-bit integer."
-msgstr "一笔交易可创建多个输出。花费其中一个需要交易 ID 和从零开始计数的输出位置。这一对值称为 **outpoint**。若有三个输出，其位置依次为 0、1、2。\n"
+msgstr "一笔交易可创建多个输出。花费其中一个需要交易 ID 和从零开始计数的输出位置。这一对值称为**输出点**（outpoint）。若有三个输出，其位置依次为 0、1、2。\n"
 "\n"
 "§0 指交易 42 的第二个输出。真实 ID 长 32 字节，这里用虚构的小数值方便追踪引用。\n"
 "\n"
-"§1 只有一个输入，花费交易 42 的**第一个**输出。§2 列出 §3 各输入指明的 outpoint。找出目标中缺少的索引 §4。它的类型是 §5，即 32 位无符号整数。"
+"§1 只有一个输入，花费交易 42 的**第一个**输出。§2 列出 §3 各输入指明的输出点。找出目标中缺少的索引 §4。它的类型是 §5，即 32 位无符号整数。"
 
 #: Game/Levels/Histories/L06.lean:27
 msgid "One work total is at least the other in both directions."
@@ -2538,8 +2583,8 @@ msgid "Subtract the three coefficient bytes from 29. How many bits are in the re
 msgstr "从 29 中减去系数的三个字节。剩下的 26 个字节共有多少位？"
 
 #: Game/Levels/Coins/L02.lean:17
-msgid "Subtract the total sent from the available value. The result is the witness."
-msgstr "用可用金额减去发送总额。所得的数就是存在性证明的见证。"
+msgid "Subtract the total sent from the available value. The result is the value to supply."
+msgstr "用可用金额减去发送总额。所得的数就是要给出的值。"
 
 #: Game/Levels/Signatures/L02.lean:17
 msgid "Success of a Boolean AND means both inputs were true. Expose these two facts inside the hypothesis."
@@ -2548,8 +2593,8 @@ msgstr "布尔与运算为真意味着两个输入都为真。在假设中展开
 #. §0: `∃`
 #. §1: `rfl`
 #: Game/Levels/Transfers/L01.lean:18
-msgid "Supply the index as the witness for §0. The one-element list can then be checked with §1."
-msgstr "给出索引作为 §0 的见证，再用 §1 检查只有一个元素的列表。"
+msgid "Supply the index as the value for §0. The one-element list can then be checked with §1."
+msgstr "给出索引作为 §0 所需的值，再用 §1 检查只有一个元素的列表。"
 
 #. §0: `Option`
 #. §1: `some x`
@@ -2640,9 +2685,9 @@ msgid "The **claim** is the total amount paid out by the coinbase. It may be les
 "Fees transfer existing value. To bound the newly claimed part, subtract fees from the claim. For instance, a claim of 950 with fees of 50 leaves 900. With a claim of 30 and fees of 50, natural-number subtraction stops at zero.\n"
 "\n"
 "Prove that the remainder never exceeds the subsidy. You may treat §3 as one unknown nonnegative quantity."
-msgstr "**领取额**是 coinbase 支付的总金额，可以小于上限。高度 §0 的规则是 §1，记在假设 §2 中。\n"
+msgstr "**申领金额**是 coinbase 支付的总金额，可以小于上限。高度 §0 的规则是 §1，记在假设 §2 中。\n"
 "\n"
-"手续费转移的是已有的价值。要限制新领取的部分，就从领取额中减去手续费。例如，领取 950、手续费为 50，就剩 900。若领取 30、手续费为 50，自然数减法会停在零。\n"
+"手续费转移的是已有的价值。要限制新申领的部分，就从申领金额中减去手续费。例如，申领 950、手续费为 50，就剩 900。若申领 30、手续费为 50，自然数减法会停在零。\n"
 "\n"
 "证明余量永远不超过补贴。可以把 §3 当作一个未知的非负量。"
 
@@ -2693,22 +2738,23 @@ msgstr "分类器只需要知道列表构造子。§0 无需查看字节就能�
 #. §1: `execute code stack`
 #. §2: `.ok result`
 #. §3: `.error reason`
-#. §4: `[82, 83]`
-#. §5: `[]`
-#. §6: `a`
-#. §7: `b`
-#. §8: `by decide +kernel`
+#. §4: `execute`
+#. §5: `[82, 83]`
+#. §6: `[]`
+#. §7: `a`
+#. §8: `b`
+#. §9: `by decide +kernel`
 #: Game/Levels/Machine/L01.lean:8
 msgid "The command bytes 81 through 96 push the small integers 1 through 16. To find the integer, subtract 80. For example, 81 puts the one-byte item §0 on the stack.\n"
 "\n"
-"§1 runs an ordinary pre-SegWit, or **legacy**, script on the given starting stack. A normal return §2 contains the final stack. An execution error has the form §3. The leading dot lets Lean infer the result type.\n"
+"§1 runs an ordinary pre-SegWit, or **legacy**, script on the given starting stack. A normal return §2 contains the final stack. An execution error has the form §3. The leading dot tells Lean to look up the constructor using the expected result type. §4 applies the consensus rules for scripts that are in force today, including NULLDUMMY, which you will meet at the end of this world.\n"
 "\n"
-"Trace §4 starting from §5. Give the top byte §6 and the byte below it §7. After you supply these two witnesses, §8 lets Lean’s kernel evaluate this larger concrete check."
+"Trace §5 starting from §6. Give the top byte §7 and the byte below it §8. After you supply these two values, §9 lets Lean’s kernel evaluate this larger concrete check."
 msgstr "命令字节 81 到 96 分别把整数 1 到 16 压栈。减去 80 就得到对应的整数。例如，81 会压入单字节项 §0。\n"
 "\n"
-"§1 在给定初始栈上运行 SegWit 之前的**传统**脚本。正常返回的 §2 包含最终的栈。执行错误的形式为 §3。开头的点让 Lean 推断结果类型。\n"
+"§1 在给定初始栈上运行普通的 SegWit 之前的脚本，即**传统**脚本。正常返回的 §2 包含最终的栈。执行错误的形式为 §3。开头的点让 Lean 根据预期的结果类型查找构造子。§4 采用当前生效的脚本共识规则，包括本世界最后会遇到的 NULLDUMMY。\n"
 "\n"
-"从 §5 开始跟踪 §4。给出栈顶字节 §6 和它下方的字节 §7。提供这两个见证后，用 §8 让 Lean 内核执行这次计算量较大的具体验证。"
+"从 §6 开始跟踪 §5。给出栈顶字节 §7 和它下方的字节 §8。提供这两个值后，用 §9 让 Lean 内核执行这次计算量较大的具体验证。"
 
 #. §0: `none`
 #: Game/Levels/Lengths/L04.lean:24
@@ -2725,7 +2771,7 @@ msgstr "内容未知，但两个列表的形状都是确定的。"
 
 #: Game/Levels/Evidence/L01.lean:17
 msgid "The copy is consumed. Which of the two original stack items is true?"
-msgstr "副本已经消耗掉了。两个原始栈元素中，哪个为真？"
+msgstr "副本已经消耗掉了。两个原始栈项中，哪个为真？"
 
 #. §0: `[0]`
 #: Game/Levels/Encoding/L02.lean:26
@@ -2742,7 +2788,7 @@ msgstr "实际使用的缩放倍数是四分之一和四。用判定过程检查
 
 #: Game/Levels/Evidence/L01.lean:25
 msgid "The empty item survives the second conditional. The final truth test fails even though the program finishes."
-msgstr "第二个条件执行后仍留下空元素。程序虽然执行完毕，最后的真值检查却会失败。"
+msgstr "第二个条件执行后仍留下空项。程序虽然执行完毕，最后的真值检查却会失败。"
 
 #. §0: `«{h}»`
 #: Game/Levels/Lengths/L06.lean:25
@@ -2754,8 +2800,8 @@ msgid "The exception is a pair of values. Match both the proposed height and the
 msgstr "例外由一对值确定。给出的高度和区块哈希都必须匹配。"
 
 #: Game/Levels/Machine/L03.lean:16
-msgid "The expected error is fully specified. No witness is needed. Use the kernel check directly."
-msgstr "预期的错误已完整给出。无需见证，直接用内核检查。"
+msgid "The expected error is fully specified. No value needs to be supplied. Use the kernel check directly."
+msgstr "预期的错误已完整给出。无需提供任何值，直接用内核检查。"
 
 #: Game/Levels/Headers/L04.lean:6
 msgid "The expected field"
@@ -2767,8 +2813,8 @@ msgid "The expression §0 gives the bound on the second candidate’s work. Reco
 msgstr "表达式 §0 给出第二个候选的工作量上界。把它记为一个新事实。"
 
 #: Game/Levels/Machine/L04.lean:24
-msgid "The false branch pushes 3. The old item is gone, so there is just one witness byte to give."
-msgstr "假分支压入 3。原来的项已弹出，所以只需给出一个字节作为见证。"
+msgid "The false branch pushes 3. The old item is gone, so there is just one byte to give."
+msgstr "假分支压入 3。原来的项已弹出，所以只需给出一个字节。"
 
 #. §0: `false`
 #: Game/Levels/Coins/L04.lean:22
@@ -2830,12 +2876,12 @@ msgid "The function §0 writes the count §1 as CompactSize bytes. Values up to 
 "\n"
 "The symbol §3 means *there exists*. A §4 is an unsigned integer stored in 64 bits. Find a count of this type whose encoding is exactly §5.\n"
 "\n"
-"To prove an existence claim in Lean, give an example, called a **witness**, and show that it works. For the analogous goal with §6, one could write §7. The angled brackets package the value and the proof together."
-msgstr "函数 §0 将计数 §1 写成 CompactSize 字节。到 252 为止，数值都能用本身表示。例如 §2。字节最后三个可能的取值 253 到 255 保留作标记。\n"
+"To prove an existence claim in Lean, give an example value and show that it works. Logicians call this value a witness. In this course we say *example* to avoid confusion with Bitcoin’s witness data, which you will meet soon. For the analogous goal with §6, one could write §7. The angled brackets package the value and the proof together."
+msgstr "函数 §0 将计数 §1 写成 CompactSize 字节。不超过 252 的数值直接用一个字节表示。例如 §2。字节最后三个可能的取值 253 到 255 保留作标记。\n"
 "\n"
 "符号 §3 表示*存在*。§4 是用 64 位存储的无符号整数。请找出该类型的一个计数，使其编码恰好为 §5。\n"
 "\n"
-"要在 Lean 中证明存在性，请给出一个例子，称为**见证**，再证明它满足条件。类似地，如果目标里的列表是 §6，可以写 §7。尖括号把值和证明放在一起。"
+"要在 Lean 中证明存在性，请给出一个具体的值作为例子，再证明它满足条件。逻辑学家把这个值称为见证（witness）。本课程改称*例子*，以免与你很快就会遇到的比特币见证数据混淆。类似地，如果目标里的列表是 §6，可以写 §7。尖括号把值和证明放在一起。"
 
 #. §0: `b ≤ a + b`
 #. §1: `h`
@@ -2976,29 +3022,34 @@ msgstr "新输出点 §0。其标识符是新支付 ID 的占位值。"
 
 #: Game/Doc/Transactions.lean:79
 msgid "The new output for 4,700 sats. Its example script simply pushes true and would give no protection for real funds."
-msgstr "新的 4,700 聪输出。它的示例脚本仅将 true 压栈，无法保护真实资金。"
+msgstr "新的 4,700 聪输出。它的示例脚本只把表示真的值压栈，无法保护真实资金。"
 
 #. §0: `0x1d00ffff`
 #. §1: `0x1d`
 #. §2: `0x00ffff`
-#. §3: `256^(exponent - 3)`
-#. §4: `0x04000002`
-#. §5: `2 * 256 = 512`
-#. §6: `target bits`
-#. §7: `some value`
-#. §8: `none`
-#. §9: `^`
+#. §3: `0x1d00ffff`
+#. §4: `256^(exponent - 3)`
+#. §5: `0x04000002`
+#. §6: `2 * 256 = 512`
+#. §7: `target bits`
+#. §8: `some value`
+#. §9: `none`
+#. §10: `^`
 #: Game/Levels/Headers/L01.lean:8
 msgid "The notation §0 writes the **number** nBits in hexadecimal, most significant byte first. The first byte §1 is an exponent, 29 in decimal. The remaining part §2 supplies the positive coefficient 65,535. Its sign bit is clear.\n"
 "\n"
-"For an exponent of at least 3, multiply the coefficient by §3. The subtraction accounts for the three bytes already used for the coefficient. Smaller exponents shift right. For instance, §4 gives §5.\n"
+"§3 is the nBits of the genesis block. It encodes the easiest target Bitcoin mainnet has used, which corresponds to **difficulty 1**.\n"
 "\n"
-"§6 returns §7 for a permitted mainnet target and §8 otherwise. Decode the starting field and express its shift in **bits**. In Lean, §9 means exponentiation."
+"For an exponent of at least 3, multiply the coefficient by §4. The subtraction accounts for the three bytes already used for the coefficient. Smaller exponents shift right. For instance, §5 gives §6.\n"
+"\n"
+"§7 returns §8 for a permitted mainnet target and §9 otherwise. Decode the starting field and express its shift in **bits**. In Lean, §10 means exponentiation."
 msgstr "记号 §0 把 nBits 这个**数**写成十六进制，最高有效字节在前。第一个字节 §1 是指数，十进制值为 29。其余部分 §2 给出正系数 65,535，符号位没有置位。\n"
 "\n"
-"指数至少为 3 时，把系数乘以 §3。这里减去 3，是因为系数已经占用了三个字节。指数更小时则向右移位。例如，§4 得到 §5。\n"
+"§3 是创世区块的 nBits 字段值。它所编码的目标值是比特币主网用过的最容易达到的目标值，对应的难度称为**难度 1**。\n"
 "\n"
-"对于允许的主网目标值，§6 返回 §7，否则返回 §8。请解码初始字段，并以**位**为单位表示移位量。在 Lean 中，§9 表示乘方。"
+"指数至少为 3 时，把系数乘以 §4。这里减去 3，是因为系数已经占用了三个字节。指数更小时则向右移位。例如，§5 得到 §6。\n"
+"\n"
+"对于允许的主网目标值，§7 返回 §8，否则返回 §9。请解码初始字段，并以**位**为单位表示移位量。在 Lean 中，§10 表示乘方。"
 
 #. §0: `1 + 2 * 256`
 #. §1: `some`
@@ -3046,7 +3097,7 @@ msgstr "操作码 135 即 §0 比较栈顶的两个字节串。它弹出这两�
 msgid "The opcode 147, written §0, removes two items, reads each as a Script number, and pushes their sum. Deeper items stay where they were. For example, adding on §1 leaves §2.\n"
 "\n"
 "In the goal the code is §3 and the starting stack is §4. Supply the byte §5 for the result of the addition. The lower item 9 lets you check whether the operation consumed exactly two items."
-msgstr "操作码 147 写作 §0。它弹出两项，分别按 Script 数字读取，再把总和压栈。更深处的项保持不动。例如，在 §1 上做加法会留下 §2。\n"
+msgstr "操作码 147 写作 §0。它弹出两项，分别按 Script 数读取，再把总和压栈。更深处的项保持不动。例如，在 §1 上做加法会留下 §2。\n"
 "\n"
 "目标中的代码是 §3，初始栈是 §4。给出和的字节 §5。下面的 9 能帮你检查这次运算是否正好消耗了两项。"
 
@@ -3228,8 +3279,8 @@ msgstr "记号 §0 存储操作码及其取作数据的字节。下一条未读�
 
 #. §0: `by decide +kernel`
 #: Game/Levels/Machine/L01.lean:18
-msgid "The top item will contain 3. Give the witnesses in stack order and use §0 for the equality."
-msgstr "栈顶项中是 3。按栈的顺序给出见证，再用 §0 验证等式。"
+msgid "The top item will contain 3. Give the two bytes in stack order and use §0 for the equality."
+msgstr "栈顶项中是 3。按栈的顺序给出这两个字节，再用 §0 验证等式。"
 
 #: Game/Levels/Tokens/L04.lean:25
 msgid "The truth test recognizes this special encoding of zero."
@@ -3297,7 +3348,7 @@ msgstr "5,000 中有 19 个完整的 256。余数 136 放在第一个字节。"
 
 #: Game/Levels/Lengths/L02.lean:16
 msgid "There are 253 ones and zero groups of 256. The complete list is now a concrete equality."
-msgstr "有 253 个一，零个 256。写出完整列表后，就得到了一个具体的等式。"
+msgstr "个位是 253，256 位是 0。写出完整列表后，就得到了一个具体的等式。"
 
 #: Game/Levels/Encoding/L02.lean:25
 msgid "There are no items this time. No item length follows the count."
@@ -3309,7 +3360,7 @@ msgstr "共有三个数据字节。开头的 3 表示长度，最后的 3 参与
 
 #: Game/Levels/Connection/L04.lean:17
 msgid "There is no need to determine the halving interval. The upper bound on the entire claim is already given."
-msgstr "无需确定处于哪个减半周期。领取总额的上界已经给出。"
+msgstr "无需确定处于哪个减半周期。整个申领金额的上界已经给出。"
 
 #. §0: `none`
 #: Game/Levels/Bytes/L03.lean:18
@@ -3341,8 +3392,8 @@ msgid "Think about the stack at the moment 147 runs. Later instructions cannot r
 msgstr "看 147 执行时的栈。后面的指令无法补救之前缺少操作数的问题。"
 
 #: Game/Levels/Signatures/L04.lean:30
-msgid "This default message includes digests of the amounts and locking scripts of all spent outputs. Other signature modes select different fields. A correct signature still leaves the question of when the spend may be included."
-msgstr "这条默认消息含有所花费的全部输出的金额摘要和锁定脚本摘要。其他签名模式会选择不同字段。即使签名正确，仍需判断何时可以纳入这笔花费。"
+msgid "This default message includes digests of the amounts and locking scripts of all spent outputs. Other sighash types select different fields. A correct signature still leaves the question of when the spend may be included."
+msgstr "这条默认消息含有所花费的全部输出的金额摘要和锁定脚本摘要。其他签名哈希类型会选择不同字段。即使签名正确，仍需判断何时可以纳入这笔花费。"
 
 #: Game/Levels/Lengths/L06.lean:30
 msgid "This proves that identical encodings imply identical counts. The earlier canonicality rule worked in the other direction, from a successful read back to the exact input bytes."
@@ -3382,7 +3433,7 @@ msgstr "字节过多"
 
 #: Game/Levels/Coins/L05.lean:19
 msgid "Track the source and destination separately. A missing source alone would also be consistent with a failed update."
-msgstr "分别追踪来源和目标。更新失败时，查询来源也可能得不到记录。"
+msgstr "分别追踪来源和目标。仅凭来源记录消失还不够：更新失败时，查询来源同样得不到记录。"
 
 #: Game/Levels/Encoding.lean:8
 msgid "Transaction bytes"
@@ -3410,18 +3461,18 @@ msgstr "试试 §0 和 1。把这两个值及三个比较的证明放入 §1。"
 #. §1: `checkSequence required version sequence`
 #. §2: `0x400003`
 #: Game/Levels/Clocks/L05.lean:8
-msgid "Two Script instructions let the old output constrain the spending transaction. Both compare like units, after a nonnegative script number has been read.\n"
+msgid "Two Script instructions let the old output constrain the spending transaction. Each compares a number in the script with a field of the spending transaction. The script’s number must be nonnegative, and both values must use the same unit.\n"
 "\n"
 "- **CHECKLOCKTIMEVERIFY** (CLTV, BIP65) uses §0. It requires the same kind of absolute lock, a high enough value and a nonfinal input.\n"
 "- **CHECKSEQUENCEVERIFY** (CSV, BIP112) uses §1. For an enabled delay it checks the version, disable bit, units and size of the relative lock.\n"
 "\n"
-"Here the script asks for height 200 or a delay of three blocks, respectively. The transaction offers timestamp 600,000,000 or §2. Explain why both fail despite the large numbers."
-msgstr "旧输出可以用两条 Script 指令约束花费交易。两条指令都会先读取一个非负的 Script 数，再比较单位相同的量。\n"
+"Here the script asks for height 200 or a delay of three blocks, respectively. For CLTV the transaction’s locktime is the timestamp 600,000,000. For CSV the input’s sequence is §2, three units of 512 seconds. Explain why both fail despite the large numbers."
+msgstr "旧输出可以用两条 Script 指令约束花费交易。每条指令都把脚本中的一个数与花费交易的某个字段比较。脚本中的数必须非负，两个值也必须使用相同的单位。\n"
 "\n"
 "- **CHECKLOCKTIMEVERIFY**（CLTV，BIP65）使用 §0。它要求绝对锁的类型相同、数值足够大，且输入不是最终值。\n"
 "- **CHECKSEQUENCEVERIFY**（CSV，BIP112）使用 §1。启用延迟时，它检查版本、禁用位、相对锁的单位和大小。\n"
 "\n"
-"这里脚本分别要求高度 200 和等待三个区块。交易给出的分别是时间戳 600,000,000 和 §2。解释为什么数字虽大，两项检查仍然都失败。"
+"这里脚本分别要求高度 200 和等待三个区块。对于 CLTV，交易的锁定时间是时间戳 600,000,000。对于 CSV，输入的序列号是 §2，即三个 512 秒单位。解释为什么数字虽大，两项检查仍然都失败。"
 
 #: Game/Levels/Spending/L03.lean:25
 msgid "Two comparisons remain. One uses exactly 32 bytes and the other uses 21."
@@ -3434,11 +3485,11 @@ msgid "Two nodes must agree on which bytes describe the same payment. **Serializ
 "The basic layout is §0. Each input names an outpoint, carries a short program and has a sequence number. Each output holds an eight-byte amount and a spending program.\n"
 "\n"
 "The newer witness layout can carry additional evidence for each input. You will compare both layouts and see which bytes determine the identifier used by the next payment. All list lengths in these exercises fit an unsigned 64-bit count."
-msgstr "两个节点必须认同哪些字节表示同一笔付款。**序列化**按指定顺序排列交易字段，计数告诉读取器接下来有多少项。\n"
+msgstr "两个节点必须认同哪些字节表示同一笔支付。**序列化**按指定顺序排列交易字段，计数告诉读取器接下来有多少项。\n"
 "\n"
-"基本布局是 §0。每个输入指明一个 outpoint，包含一段短程序和序列号。每个输出包含一个八字节金额和一段花费程序。\n"
+"基本布局是 §0。每个输入指明一个输出点，包含一段短程序和序列号。每个输出包含一个八字节金额和一段花费程序。\n"
 "\n"
-"较新的见证布局可以为每个输入携带额外证据。你将比较这两种布局，看哪些字节决定下一笔付款所用的标识符。练习中所有列表长度都能用 64 位无符号数表示。"
+"较新的见证布局可以为每个输入携带额外证据。你将比较这两种布局，看哪些字节决定下一笔支付所用的标识符。练习中所有列表长度都能用 64 位无符号数表示。"
 
 #. §0: `[1, 2]`
 #. §1: `[1, 2]`
@@ -3473,14 +3524,14 @@ msgid "Two units mean §0 seconds. Add that to the starting median."
 msgstr "两个单位就是 §0 秒。把它加到起始中位数上。"
 
 #: Game/Levels/Histories.lean:11
-msgid "Two valid blocks can name the same parent. Nodes may learn about their descendants in different orders, producing competing branches with a shared past. A node can change its preferred branch when it receives more valid blocks.\n"
+msgid "Two valid blocks can name the same parent. Nodes may learn about their descendants in different orders, producing competing branches with a shared past. A node switches to a competing branch when that branch is valid and has more total work.\n"
 "\n"
 "To compare branches, add the work credited to their headers. We will supply the resulting totals and a verdict about the validity of each history. A chain must pass the relevant checks before its work can make it preferable.\n"
 "\n"
 "Our comparison allows a tie. It does not model which tied branch a particular node keeps or how it restores an earlier coin view when changing branches."
-msgstr "两个有效区块可以指向同一个父区块。节点可能以不同顺序了解到它们的后继区块，于是出现拥有共同过去、彼此竞争的分支。收到更多有效区块后，节点可能改变首选分支。\n"
+msgstr "两个有效区块可以指向同一个父区块。节点可能以不同顺序了解到它们的后继区块，于是出现拥有共同过去、彼此竞争的分支。当竞争分支有效且总工作量更多时，节点就会切换到该分支。\n"
 "\n"
-"比较分支时，把各区块头记入的工作量相加。这里会给出总量和各段历史的有效性判定。链必须先通过相应检查，工作量才可能使它更受优先选择。\n"
+"比较分支时，把各区块头记入的工作量相加。这里会给出总量和各段历史的有效性判定。链必须先通过相应检查，工作量才能让它成为首选。\n"
 "\n"
 "本比较允许并列。模型不规定某个节点保留哪个并列分支，也不描述切换分支时如何恢复之前的币视图。"
 
@@ -3499,7 +3550,7 @@ msgid "Two ways to state a rule should agree on every input. The executable §0 
 "The symbol §2 means **if and only if**. Prove both that acceptance implies all four bounds and that meeting all four bounds implies acceptance.\n"
 "\n"
 "For a single limit the pattern is familiar. Rejecting whenever §3 leaves precisely §4. Start by exposing the two definitions so that Lean can compare all four conditions."
-msgstr "同一条规则的两种表述应当在所有输入上一致。可执行函数 §0 先拒绝重量超限，再拒绝操作成本超限，然后拒绝手续费超限。三项都通过后，它才检查领取额。命题 §1 直接把所需的四个上界合在一起。\n"
+msgstr "同一条规则的两种表述应当在所有输入上一致。可执行函数 §0 先拒绝重量超限，再拒绝操作成本超限，然后拒绝手续费超限。三项都通过后，它才检查申领金额。命题 §1 直接把所需的四个上界合在一起。\n"
 "\n"
 "符号 §2 表示**当且仅当**。证明两个方向，既要证明通过检查意味着满足四个上界，也要证明满足全部四个上界意味着通过检查。\n"
 "\n"
@@ -3524,7 +3575,7 @@ msgstr "用线性算术从方向相反的两个不等式推出等式。"
 
 #: Game/Levels/Connection/L04.lean:18
 msgid "Use linear arithmetic. It handles natural-number subtraction both when fees cover the claim and when they do not."
-msgstr "使用线性算术。不管手续费是否足以覆盖领取额，它都能处理自然数减法。"
+msgstr "使用线性算术。不管手续费是否足以覆盖申领金额，它都能处理自然数减法。"
 
 #: Game/Levels/Machine/L05.lean:18
 msgid "Use the conjunction tactic. The left goal describes a completed execution, the right goal inspects its top item."
@@ -3544,7 +3595,7 @@ msgstr "用 §0 一起验证数字编码和压栈指令的构造。"
 #. §2: `rfl`
 #: Game/Levels/Lengths/L06.lean:26
 msgid "Use §0 on the equality to identify the pair components. The notation §1 applies the next tactic to every resulting goal. Here it leaves just a reflexive equality for §2."
-msgstr "对等式使用 §0，让两个有序对的对应分量合一。记号 §1 会把下一条策略应用到产生的每个目标上。这里仅剩一个两边相同的等式，交给 §2 即可。"
+msgstr "对等式使用 §0，得出两个有序对的对应分量分别相等。记号 §1 会把下一条策略应用到产生的每个目标上。这里仅剩一个两边相同的等式，交给 §2 即可。"
 
 #. §0: `unfold`
 #. §1: `preferred`
@@ -3691,12 +3742,12 @@ msgstr "如果权重为 128 的位只用来表示符号，128 还剩下多少？
 #: Game/Levels/Clocks/L04.lean:8
 msgid "When bit 22 is set, BIP68 measures age in units of **512 seconds**. In §0, the part §1 selects time and the low 16 bits give two units.\n"
 "\n"
-"Time starts at the median just **before** the coin’s block, supplied as §2. The comparison uses the median ending at the candidate’s parent, §3. For example, starting at 1,000 and waiting one unit requires a median of at least 1,512.\n"
+"The wait starts at the median time past of the block just **before** the coin’s block, supplied as §2. The comparison uses the median ending at the candidate’s parent, §3. For example, starting at 1,000 and waiting one unit requires a median of at least 1,512.\n"
 "\n"
 "Here §4 receives birth height 200, starting median 1,000 and candidate height 250. Compare parent medians 2,023 and 2,024 for a two-unit wait. The height difference cannot decide a time-based lock."
-msgstr "第 22 位置位时，BIP68 以 **512 秒**为单位衡量币龄。在 §0 中，§1 这部分选择时间，低 16 位给出两个单位。\n"
+msgstr "从最低位起按 0、1、2 的顺序编号。编号为 22 的位被置为 1 时，BIP68 以 **512 秒**为单位衡量币龄。在 §0 中，§1 这部分选择时间，低 16 位给出两个单位。\n"
 "\n"
-"起点是币所在区块**之前**紧邻的区块对应的中位数，由 §2 提供。比较时使用截至候选区块父区块的中位数 §3。例如从 1,000 起等待一个单位，要求中位数至少为 1,512。\n"
+"等待从币所在区块**之前**紧邻的那个区块的过去时间中位数开始计算，这个值由 §2 提供。比较时使用截至候选区块父区块的中位数 §3。例如从 1,000 起等待一个单位，要求中位数至少为 1,512。\n"
 "\n"
 "这里传给 §4 的创建高度为 200，起始中位数为 1,000，候选高度为 250。等待两个单位时，比较父区块中位数 2,023 和 2,024。高度差无法判定按时间设置的锁。"
 
@@ -3783,38 +3834,41 @@ msgstr "为什么同一个字节既可以表示数，也可以表示命令？这
 "\n"
 "看 §0。第一个字节要求读取一个数据字节，所以 82 是数据。§1 没有这个前缀，同样的 82 就成了命令。我们会先分出各条指令再执行。"
 
-#. §0: `route taprootActive nested version size`
-#. §1: `nested`
-#. §2: `.keyHash`
-#. §3: `.scriptHash`
-#. §4: `.invalidV0`
+#. §0: `OP_0`
+#. §1: `OP_1`
+#. §2: `OP_16`
+#. §3: `route taprootActive nested version size`
+#. §4: `nested`
+#. §5: `.keyHash`
+#. §6: `.scriptHash`
+#. §7: `.invalidV0`
 #: Game/Levels/Spending/L03.lean:8
-msgid "With SegWit active, a recognized **witness program** contains a version and a short data payload. Here the payload is a digest that identifies the key or script the spender must supply. Its length counts bytes, independent of the number of items in the witness.\n"
+msgid "With SegWit active, an output script is a **witness program** if it has exactly two parts. First comes a version opcode: §0 for version 0, or §1 through §2 for versions 1–16. Then comes one push of 2 to 40 bytes, whose opcode is that length. The pushed bytes are the **payload**. For version 0 the payload is a digest that identifies the key or script the spender must supply. Its length counts bytes, independent of the number of items in the witness.\n"
 "\n"
-"§0 chooses which checks to run after recognizing such a program. The first two arguments tell us whether the newer Taproot rules are active and whether the program is wrapped in P2SH. We begin with direct outputs, so §1 is false.\n"
+"§3 chooses which checks to run after recognizing such a program. The first two arguments tell us whether the newer Taproot rules (introduced in the next level) are active and whether the program is wrapped in P2SH. We begin with direct outputs, so §4 is false.\n"
 "\n"
-"For version 0, 20 bytes select a public-key hash (§2) and 32 select a script hash (§3). Other payload sizes are invalid (§4). Verify both recognized sizes and the nearby size 21."
-msgstr "SegWit 生效时，识别出的**见证程序**包含版本和一小段载荷。这里的载荷是一个摘要，标明花费者需要提供的密钥或脚本。长度按字节计，与见证的项数无关。\n"
+"For version 0, 20 bytes select a public-key hash (§5) and 32 select a script hash (§6). Other payload sizes are invalid (§7). Verify both recognized sizes and the nearby size 21."
+msgstr "SegWit 生效时，输出脚本如果恰好由两部分组成，就是**见证程序**。先是一个版本操作码：版本 0 用 §0，版本 1–16 用 §1 到 §2。然后是一次压入 2 到 40 个字节的压栈，其操作码就是这个长度。压入的字节称为**载荷**。对于版本 0，载荷是一个摘要，标明花费者需要提供的密钥或脚本。长度按字节计，与见证的项数无关。\n"
 "\n"
-"识别出程序后，§0 选择要运行的检查。前两个参数分别表示更新的 Taproot 规则是否生效，以及程序是否包在 P2SH 中。先看直接输出，所以 §1 为假。\n"
+"识别出这样的程序后，§3 选择要运行的检查。前两个参数分别表示更新的 Taproot 规则（下一关介绍）是否生效，以及程序是否包在 P2SH 中。先看直接输出，所以 §4 为假。\n"
 "\n"
-"版本为 0 时，20 字节表示公钥哈希（§2），32 字节表示脚本哈希（§3）。其他长度无效（§4）。验证这两种可识别的长度以及邻近的 21。"
+"版本为 0 时，20 字节表示公钥哈希（§5），32 字节表示脚本哈希（§6）。其他长度无效（§7）。验证这两种可识别的长度以及邻近的 21。"
 
 #. §0: `meetsTarget bits digest`
 #. §1: `0x03010000`
 #. §2: `0x010000`
 #. §3: `256 * 256 = 65536`
 #: Game/Levels/Headers/L03.lean:8
-msgid "With a permitted target, the digest check is **inclusive**. §0 decodes nBits and compares the supplied 32-byte digest, interpreted numerically, with the target. It returns false if the target itself is invalid.\n"
+msgid "With a permitted target, the digest check is **inclusive**. §0 decodes nBits and compares the supplied 32-byte digest, interpreted numerically, with the target. It returns false if the target itself is invalid. Bitcoin reads the 32 digest bytes as a little-endian number, as in the Bytes world. This is why block hashes are usually displayed byte-reversed, with the leading zeros first.\n"
 "\n"
 "The field §1 has exponent 3, so its coefficient §2 needs no shift. That is §3.\n"
 "\n"
 "Compare digest values 65,536 and 65,537. One is right on the boundary and the other exceeds it by one."
-msgstr "目标值合法时，哈希检查**包含边界**。§0 解码 nBits，把提供的 32 字节哈希值解释成数并与目标值比较。如果目标值本身无效，就返回 false。\n"
+msgstr "目标值合法时，哈希检查**包含边界**。§0 解码 nBits，把提供的 32 字节哈希值解释成数并与目标值比较。如果目标值本身无效，就返回假。比特币把这 32 个字节当作小端序的数来读，就像“字节”世界中那样。因此区块哈希通常按字节反序显示，前导零在前。\n"
 "\n"
 "字段 §1 的指数为 3，因此其系数 §2 无需移位，其值就是 §3。\n"
 "\n"
-"请比较哈希值 65,536 和 65,537：一个恰好处于边界，另一个超出边界一。"
+"请比较哈希值 65,536 和 65,537：前者恰好等于目标值，后者比目标值大 1。"
 
 #: Game/Levels/Encoding/L04.lean:17
 msgid "Without witness data the full writer chooses the basic layout. Both calls receive the same bytes."
@@ -3913,7 +3967,7 @@ msgstr "§0 对 §1 应用给定的双重 SHA-256 函数。所得标识符用于
 #. §0: `retarget prior elapsed`
 #: Game/Doc/Chain.lean:10
 msgid "§0 bounds the elapsed seconds between one quarter and four times two weeks. It scales the prior target by that fraction of two weeks and caps it at the mainnet limit, before compact rounding."
-msgstr "§0 将经过的秒数限制在两周的四分之一到四倍之间。再将原目标值乘以这段时间与两周的比值，先应用主网上限，再按紧凑格式取整。"
+msgstr "§0 将经过的秒数限制在两周的四分之一到四倍之间。再将原目标值乘以这段时间与两周的比值，然后应用主网上限。返回值尚未按紧凑格式舍入。"
 
 #. §0: `v0Example value`
 #. §1: `old`
@@ -3939,7 +3993,7 @@ msgstr "§0 检查输入的相对延迟。对于启用延迟的版本 2 花费�
 #. §2: `b + 100`
 #: Game/Doc/Transactions.lean:25
 msgid "§0 checks coinbase maturity at a proposed spending height. A coinbase born at §1 first passes at §2. Ordinary coins pass this test immediately."
-msgstr "§0 在拟花费高度检查 coinbase 是否成熟。出生于 §1 的 coinbase 在 §2 首次通过。普通币立即通过该检查。"
+msgstr "§0 在拟花费高度检查 coinbase 是否成熟。在 §1 创建的 coinbase 在 §2 首次通过。普通币立即通过该检查。"
 
 #. §0: `witnessGate active hasWitness comparison reserved`
 #. §1: `none`
@@ -3986,7 +4040,7 @@ msgstr "对于大于零且不超过 §2 的主网目标值，§0 将 nBits 字�
 #. §0: `meetsTarget bits digest`
 #: Game/Doc/Chain.lean:31
 msgid "§0 decodes the target and requires the supplied digest value to be at most that target. Equality passes. The caller separately checks which nBits field to expect."
-msgstr "§0 解码目标值，并要求给定的摘要值不超过它。相等也通过。调用方另行检查预期的 nBits 字段。"
+msgstr "§0 解码目标值，并要求给定的哈希值不超过它。相等也通过。调用方另行检查预期的 nBits 字段。"
 
 #. §0: `exact h`
 #. §1: `h`
@@ -4024,7 +4078,7 @@ msgstr "§0 依次把重量、操作成本、手续费和申领金额的限制�
 #. §1: `h`
 #: Game/Doc/Blocks.lean:37
 msgid "§0 is the initial script instruction required to push height §1 under BIP34. It uses a minimal Script number, including the special small-integer opcodes where applicable."
-msgstr "§0 是 BIP34 要求的第一条脚本指令，用于把高度 §1 压栈。它以最短形式编码脚本数，适用时会用小整数的专门操作码。"
+msgstr "§0 是 BIP34 要求的第一条脚本指令，用于把高度 §1 压栈。它以最短形式编码 Script 数，适用时会用小整数的专门操作码。"
 
 #. §0: `prevouts tx`
 #: Game/Doc/Transactions.lean:46
@@ -4070,7 +4124,7 @@ msgstr "§0 按顺序将相邻叶子配对，把 §1 与自身配对。再用给
 #. §0: `legacyPair unlock lock`
 #: Game/Doc/Script.lean:13
 msgid "§0 passes the first program’s stack to the second, then checks for a true top item. This example only handles ordinary legacy outputs without P2SH or witness processing."
-msgstr "§0 把第一个程序的栈交给第二个程序，再检查栈顶元素是否为真。此例仅处理普通旧式输出，不涉及 P2SH 或见证处理。"
+msgstr "§0 把第一个程序的栈交给第二个程序，再检查栈顶项是否为真。此例仅处理普通传统输出，不涉及 P2SH 或见证处理。"
 
 #. §0: `omega`
 #. §1: `a + b ≤ m`
@@ -4104,7 +4158,7 @@ msgstr "§0 证明 §1。尾部可以接任何列表，包括 §2。"
 #. §1: `[129]`
 #: Game/Doc/Script.lean:37
 msgid "§0 reads a Script number from little-endian bytes with the sign in the highest bit of the last byte. For example, §1 represents −1."
-msgstr "§0 从小端序字节中读取脚本数，符号位在最后一个字节的最高位。例如，§1 表示 −1。"
+msgstr "§0 从小端序字节中读取 Script 数，符号位在最后一个字节的最高位。例如，§1 表示 −1。"
 
 #. §0: `readCount bs`
 #. §1: `some (count, rest)`
@@ -4135,7 +4189,7 @@ msgstr "§0 读取以操作码 §1 开头的指令，并从 §2 取出所需数�
 #. §1: `some (a, tail) = some (b, tail)`
 #: Game/Doc/Tactics.lean:18
 msgid "§0 reasons by the ways a fact could be built. For an equality like §1, both sides must have equal contents. Splitting this equality identifies the two numbers."
-msgstr "§0 按事实的各种构造方式推理。像 §1 这样的等式，两边包含的内容必须相等。分解等式会让两个数合一。"
+msgstr "§0 按事实的各种构造方式推理。像 §1 这样的等式，两边包含的内容必须相等。分解这个等式，就能得出两个数相等。"
 
 #. §0: `doubled`
 #. §1: `payment`
@@ -4161,7 +4215,7 @@ msgstr "§0 指出主网高度 §1 是否已达到 Taproot 的历史激活高度
 #. §1: `truth`
 #: Game/Doc/Script.lean:40
 msgid "§0 requires a successful execution with at least one stack item whose top value passes §1. It does not require exactly one item."
-msgstr "§0 要求执行成功，栈中至少有一个元素，且栈顶值通过 §1。不要求恰好只有一个元素。"
+msgstr "§0 要求执行成功，栈中至少有一项，且栈顶值通过 §1。不要求恰好只有一项。"
 
 #. §0: `basicChecks tx`
 #. §1: `maxMoney`
@@ -4186,14 +4240,14 @@ msgstr "§0 要求 §1 和 §2。父区块的时间中位数和节点当前时�
 #. §2: `h.bits`
 #: Game/Doc/Chain.lean:4
 msgid "§0 requires §1 to match the given parent and §2 to equal the expected compact field. The digest comparison is separate."
-msgstr "§0 要求 §1 与给定的父区块匹配，§2 等于预期的紧凑字段。摘要另行比较。"
+msgstr "§0 要求 §1 与给定的父区块匹配，§2 等于预期的紧凑字段。哈希值另行比较。"
 
 #. §0: `execute code stack`
 #. §1: `.ok stack`
 #. §2: `.error reason`
 #: Game/Doc/Script.lean:10
-msgid "§0 runs one legacy script with the stack top on the left. A successful trace yields §1. An error yields §2. The supplied checker rejects all signature and lock requests in these examples."
-msgstr "§0 执行一个旧式脚本，栈顶在左。执行成功得到 §1，出错得到 §2。在这些示例中，给定的检查器拒绝所有签名和锁定检查请求。"
+msgid "§0 runs one legacy script with the stack top on the left. A successful trace yields §1. An error yields §2. It applies the consensus rules for scripts that are in force today, including NULLDUMMY (BIP147). The supplied checker rejects all signature and lock requests in these examples."
+msgstr "§0 执行一个传统脚本，栈顶在左。执行成功得到 §1，出错得到 §2。它采用当前生效的脚本共识规则，包括 NULLDUMMY（BIP147）。在这些示例中，给定的检查器拒绝所有签名和锁定检查请求。"
 
 #. §0: `preferred a b`
 #. §1: `a`
@@ -4225,13 +4279,14 @@ msgstr "§0 决定是否显式运行 BIP30 覆盖检查。它针对两个确切�
 
 #. §0: `tapMessage c`
 #: Game/Doc/Script.lean:25
-msgid "§0 serializes the 175-byte input to the tagged hash for the default Taproot key path without an annex. It includes the epoch byte, mode, transaction fields, five digests, spend type and input index."
-msgstr "§0 序列化默认 Taproot 密钥路径在没有附录时交给带标签哈希的 175 字节输入。它包括纪元字节、模式、交易字段、五个摘要、花费类型和输入索引。"
+msgid "§0 serializes the 175-byte input to the tagged hash for the default Taproot key path without an annex. It includes the epoch byte, the sighash type, transaction fields, five digests, spend type and input index."
+msgstr "§0 序列化默认 Taproot 密钥路径在没有附录时交给带标签哈希的 175 字节输入。它包括纪元字节、签名哈希类型、交易字段、五个摘要、花费类型和输入索引。"
 
 #. §0: `witnessMessage c`
+#. §1: `SIGHASH_ALL`
 #: Game/Doc/Script.lean:22
-msgid "§0 serializes the selected BIP143 fields for witness version 0 in the mode covering all outputs, with the usual aggregate input digests. The caller supplies those digests and the appropriate script code."
-msgstr "§0 在覆盖所有输出的模式下，连同常规的输入汇总摘要，序列化见证版本 0 选用的 BIP143 字段。调用方提供这些摘要和相应的脚本代码。"
+msgid "§0 serializes the selected BIP143 fields for witness version 0 with sighash type §1, which covers all outputs, and the usual aggregate input digests. The caller supplies those digests and the appropriate script code."
+msgstr "§0 按覆盖所有输出的签名哈希类型 §1，连同常规的输入汇总摘要，序列化见证版本 0 选用的 BIP143 字段。调用方提供这些摘要和相应的脚本代码。"
 
 #. §0: `headerBytes h`
 #: Game/Doc/Blocks.lean:19
@@ -4257,20 +4312,20 @@ msgstr "§0 从输入总额中减去输出总额。先证明 §1，因为自然�
 
 #. §0: `strictEncoding bytes`
 #: Game/Doc/Script.lean:55
-msgid "§0 tests a legacy signature including its mode byte against the strict DER layout. This answers only the format question."
-msgstr "§0 按严格的 DER 布局检查包含模式字节的旧式签名。它只判断格式。"
+msgid "§0 tests a legacy signature including its sighash type byte against the strict DER layout. This answers only the format question."
+msgstr "§0 按严格的 DER 布局检查包含签名哈希类型字节的传统签名。它只判断格式。"
 
 #. §0: `truth bs`
 #. §1: `truth [128] = false`
 #: Game/Doc/Script.lean:7
 msgid "§0 tests a stack item as a Boolean. Empty bytes, all zero bytes and negative zero are false. For example, §1 even though one bit is set."
-msgstr "§0 将一个栈元素解释为布尔值。空字节串、全零字节串和负零都为假。例如，尽管有一位被置位，仍有 §1。"
+msgstr "§0 将一个栈项解释为布尔值。空字节串、全零字节串和负零都为假。例如，尽管有一位被置位，仍有 §1。"
 
 #. §0: `tapIf item`
 #. §1: `[1]`
 #: Game/Doc/Script.lean:52
 msgid "§0 tests one conditional under Tapscript. Only the empty item and §1 are valid conditions. The example assumes Tapscript has already been selected."
-msgstr "§0 检查 Tapscript 中的一个条件。只有空元素和 §1 合法。此例假定已经选定 Tapscript。"
+msgstr "§0 检查 Tapscript 中的一个条件。只有空项和 §1 合法。此例假定已经选定 Tapscript。"
 
 #. §0: `keySpend auth expected msg sig key`
 #. §1: `expected`
@@ -4284,7 +4339,7 @@ msgstr "§0 检查密钥的哈希是否为 §1，以及给定的验证器是否�
 #. §0: `checkBudget b`
 #: Game/Doc/Chain.lean:28
 msgid "§0 tests weight, signature-operation cost, fees and the coinbase claim in order. It returns false as soon as one limit fails."
-msgstr "§0 依次检查重量、签名操作成本、手续费和 coinbase 申领金额。一旦违反任一限制就返回 false。"
+msgstr "§0 依次检查重量、签名操作成本、手续费和 coinbase 申领金额。一旦违反任一限制就返回假。"
 
 #. §0: `wire tx`
 #. §1: `[0, 1]`
@@ -4323,4 +4378,4 @@ msgstr "§0 先写元素个数，再把每个元素写成带长度前缀的字�
 #. §0: `weight base total = 3 * base + total`
 #: Game/Doc/Blocks.lean:25
 msgid "§0. Both sizes include the header. Bytes in the base count four times overall. Additional witness bytes count once."
-msgstr "§0。两种大小都包含区块头。基础部分的每个字节总共计四次，额外的见证字节各计一次。"
+msgstr "§0。两种大小都包含区块头。基础部分的每个字节总共计入四次，额外的见证字节各计入一次。"

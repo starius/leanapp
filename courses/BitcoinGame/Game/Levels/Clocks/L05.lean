@@ -5,12 +5,12 @@ Level 5
 
 Title "Two script requirements"
 
-Introduction "Two Script instructions let the old output constrain the spending transaction. Both compare like units, after a nonnegative script number has been read.
+Introduction "Two Script instructions let the old output constrain the spending transaction. Each compares a number in the script with a field of the spending transaction. The script’s number must be nonnegative, and both values must use the same unit.
 
 - **CHECKLOCKTIMEVERIFY** (CLTV, BIP65) uses `checkLock required lock sequence`. It requires the same kind of absolute lock, a high enough value and a nonfinal input.
 - **CHECKSEQUENCEVERIFY** (CSV, BIP112) uses `checkSequence required version sequence`. For an enabled delay it checks the version, disable bit, units and size of the relative lock.
 
-Here the script asks for height 200 or a delay of three blocks, respectively. The transaction offers timestamp 600,000,000 or `0x400003`. Explain why both fail despite the large numbers."
+Here the script asks for height 200 or a delay of three blocks, respectively. For CLTV the transaction’s locktime is the timestamp 600,000,000. For CSV the input’s sequence is `0x400003`, three units of 512 seconds. Explain why both fail despite the large numbers."
 
 open Bitcoin
 

@@ -9,7 +9,9 @@ Introduction "Header timestamps have two bounds. `timeOK median nodeClock stamp`
 
 Check a candidate with timestamp 8,201 and parent median 900. Compare the result when the supplied local clock reads 1,000 with the result one second later.
 
-The header and the parent are unchanged. This example explains why the local clock must be an explicit input to this check."
+The header and the parent are unchanged. This example explains why the local clock must be an explicit input to this check.
+
+The two bounds differ in kind. A timestamp at or below the median is invalid forever. A timestamp too far ahead is only rejected for now: the node may accept the same header later, once its own clock has caught up."
 
 open Bitcoin
 
