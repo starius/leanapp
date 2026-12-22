@@ -613,15 +613,14 @@ msgstr "从匀速运动入手，探索 Physlib 中形式化的物理学。"
 #: Game.lean:8
 msgid "Explore physics through the definitions and theorems of Physlib.\n"
 "Start with uniform motion: position, displacement and velocity on a straight track.\n"
-"Then explore acceleration, momentum and kinetic energy, or take the thermal branch.\n"
-"A separate thermal branch explores absolute temperature, ideal-gas entropy\n"
-"and isentropic compression.\n"
+"Then explore acceleration, momentum and kinetic energy, or take the separate thermal\n"
+"branch on absolute temperature, ideal-gas entropy and isentropic compression.\n"
 "\n"
-"This game assumes you have completed the Natural Number Game. It introduces\n"
-"additional Lean tools as they become useful for physics."
-msgstr "从 Physlib 的定义和定理入手探索物理学。先研究匀速运动，了解直线上的位置、位移和速度。接着可以学习加速度、动量和动能，也可以进入热力学分支，研究绝对温度、理想气体的熵和等熵压缩。\n"
+"Some experience with Lean helps, for example from the Natural Number Game. Each world\n"
+"introduces the Lean tools it uses as they become useful for physics."
+msgstr "从 Physlib 的定义和定理入手探索物理学。先研究匀速运动，了解直线上的位置、位移和速度。接着可以学习加速度、动量和动能，也可以进入独立的热力学分支，研究绝对温度、理想气体的熵和等熵压缩。\n"
 "\n"
-"本游戏假定你已完成 Natural Number Game。随着物理问题的需要，你将学到更多 Lean 工具。"
+"有一些 Lean 经验会有帮助，例如玩过 Natural Number Game。每个世界都会在物理问题需要时介绍它用到的 Lean 工具。"
 
 #: Game.lean:7
 #: Game.lean:19
@@ -851,12 +850,12 @@ msgid "Meet Physlib's free-particle model, then describe its motion along a stra
 "\n"
 "For uniform motion, equal time intervals give equal displacements. In a chosen coordinate system the position law is §0. We use metres and seconds throughout. The final boss connects interval averages to instantaneous velocity.\n"
 "\n"
-"Start here after the Natural Number Game. We introduce the Lean tools you need, and supply the calculus fact for a straight line. Acceleration will later connect these motions to the zero-force equation of motion."
+"Start here. We introduce the Lean tools you need, and supply the calculus fact for a straight line. Acceleration will later connect these motions to the zero-force equation of motion."
 msgstr "先认识 Physlib 的自由粒子模型，再描述粒子沿直线的运动。模型中存有一个正的质量值，轨迹和运动方程则分别给出。\n"
 "\n"
 "在匀速运动中，相等的时间间隔对应相等的位移。在选定的坐标系下，位置随时间变化的规律是 §0。全程使用米和秒作为单位。最终挑战将区间内的平均速度与瞬时速度联系起来。\n"
 "\n"
-"完成 Natural Number Game 后，请从这里开始。我们会介绍所需的 Lean 工具，并提供关于直线的微积分结论。稍后，在“加速度”世界里，我们将把这些运动与合力为零时的运动方程联系起来。"
+"请从这里开始。我们会介绍所需的 Lean 工具，并提供关于直线的微积分结论。稍后，在“加速度”世界里，我们将把这些运动与合力为零时的运动方程联系起来。"
 
 #: Game/Levels/UniformMotion/L01_FreeParticle.lean:8
 msgid "Meet the free particle"
@@ -1301,10 +1300,10 @@ msgstr "时刻为 4 时，轨迹的位置坐标为 14。"
 #: Game/Levels/UniformMotion/L02_Position.lean:35
 msgid "The trajectory tells us where the object is, rather than only how far it travelled. The coefficient 3 suggests a constant rate of motion; later in this world we will verify it with Physlib's velocity definition.\n"
 "\n"
-"The familiar §0 tactic is also available in this world. A rewrite or calculation may finish a goal without a final §1."
+"The §0 tactic, which proves an equation whose two sides are identical, is also available in this world. A rewrite or calculation may finish a goal without a final §1."
 msgstr "轨迹告诉我们物体在哪里，而不只是它走了多远。系数 3 提示我们，物体可能在做匀速运动。本世界稍后会用 Physlib 对速度的定义验证这一点。\n"
 "\n"
-"在这个世界里也能使用熟悉的 §0 策略。有时重写或计算就能完成证明，无需在最后加上 §1。"
+"在这个世界里也能使用 §0 策略，它能证明两边完全相同的等式。有时重写或计算就能完成证明，无需在最后加上 §1。"
 
 #: Game/Levels/Acceleration/L02_AverageAcceleration.lean:38
 msgid "The velocity intercept cancels. Average acceleration depends on the slope a, not the chosen initial velocity or time origin."
@@ -1596,7 +1595,7 @@ msgstr "即使尚未假设任何物理定律，也能求出一条轨迹的速度
 #. §8: `rw [hpos, htime]`
 #. §9: `norm_num`
 #: Game/Levels/UniformMotion/L02_Position.lean:12
-msgid "Welcome! We begin with an object moving along a straight track at a steady velocity. Describe its position at every instant using Physlib's §0, an abbreviation for §1. A function §2 assigns a position coordinate §3 to an instant §4.\n"
+msgid "Now consider an object moving along a straight track at a steady velocity. Describe its position at every instant using Physlib's §0, an abbreviation for §1. A function §2 assigns a position coordinate §3 to an instant §4.\n"
 "\n"
 "§5\n"
 "\n"
@@ -1604,8 +1603,8 @@ msgid "Welcome! We begin with an object moving along a straight track at a stead
 "\n"
 "The hypothesis §7 says that at every instant the position is 2 plus 3 times the time coordinate. Here 2 is the initial position in metres and 3 is the velocity coefficient in metres per second.\n"
 "\n"
-"Find the position when the time coordinate is 4. §8 replaces the position with the motion law and inserts the time. Then §9 checks the arithmetic. The inventory on the right explains each tactic."
-msgstr "欢迎！先来看一个沿直轨道匀速运动的物体。用 Physlib 中的 §0 描述它在每一时刻的位置。这个类型是 §1 的简写。函数 §2 将时刻 §4 映射到位置坐标 §3。\n"
+"Find the position when the time coordinate is 4. §8 replaces the position with the motion law and inserts the time. Then §9 checks the arithmetic. The inventory explains each tactic."
+msgstr "现在来看一个沿直轨道匀速运动的物体。用 Physlib 中的 §0 描述它在每一时刻的位置。这个类型是 §1 的简写。函数 §2 将时刻 §4 映射到位置坐标 §3。\n"
 "\n"
 "§5\n"
 "\n"
@@ -1832,3 +1831,7 @@ msgstr "§0 是非负的能量，单位为焦耳。"
 #: Game/Doc/MomentumEnergy.lean:3
 msgid "§0; signed momentum, in kg m/s."
 msgstr "§0 是带符号的动量，单位为 kg m/s。"
+
+#: Game.lean:18
+msgid "Motion, energy and entropy"
+msgstr "运动、能量与熵"

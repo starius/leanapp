@@ -1,0 +1,64 @@
+diff --git a/Game.lean b/Game.lean
+--- a/Game.lean
++++ b/Game.lean
+@@ -7,16 +7,15 @@
+ Title "Exploring Physlib"
+ Introduction "Explore physics through the definitions and theorems of Physlib.
+ Start with uniform motion: position, displacement and velocity on a straight track.
+-Then explore acceleration, momentum and kinetic energy, or take the thermal branch.
+-A separate thermal branch explores absolute temperature, ideal-gas entropy
+-and isentropic compression.
++Then explore acceleration, momentum and kinetic energy, or take the separate thermal
++branch on absolute temperature, ideal-gas entropy and isentropic compression.
+ 
+-This game assumes you have completed the Natural Number Game. It introduces
+-additional Lean tools as they become useful for physics."
++Some experience with Lean helps, for example from the Natural Number Game. Each world
++introduces the Lean tools it uses as they become useful for physics."
+ Info "Built with Lean4Game and [Physlib](https://github.com/leanprover-community/physlib).
+ This project is independent of the sibling Quantum Computing Game."
+ Languages "en"
+-CaptionShort "Exploring Physlib"
++CaptionShort "Motion, energy and entropy"
+ CaptionLong "Explore physics formalised in Physlib, starting with uniform motion."
+ 
+ Dependency UniformMotion → Acceleration
+diff --git a/Game/Levels/UniformMotion.lean b/Game/Levels/UniformMotion.lean
+--- a/Game/Levels/UniformMotion.lean
++++ b/Game/Levels/UniformMotion.lean
+@@ -14,4 +14,4 @@
+ 
+ For uniform motion, equal time intervals give equal displacements. In a chosen coordinate system the position law is $x(t)=x_0+vt$. We use metres and seconds throughout. The final boss connects interval averages to instantaneous velocity.
+ 
+-Start here after the Natural Number Game. We introduce the Lean tools you need, and supply the calculus fact for a straight line. Acceleration will later connect these motions to the zero-force equation of motion."
++Start here. We introduce the Lean tools you need, and supply the calculus fact for a straight line. Acceleration will later connect these motions to the zero-force equation of motion."
+diff --git a/Game/Levels/UniformMotion/L02_Position.lean b/Game/Levels/UniformMotion/L02_Position.lean
+--- a/Game/Levels/UniformMotion/L02_Position.lean
++++ b/Game/Levels/UniformMotion/L02_Position.lean
+@@ -9,7 +9,7 @@
+ 
+ namespace PhysicsGame
+ 
+-Introduction "Welcome! We begin with an object moving along a straight track at a steady velocity. Describe its position at every instant using Physlib's `FreeParticle.Trajectory`, an abbreviation for `Time → ℝ`. A function `q` assigns a position coordinate `q t` to an instant `t`.
++Introduction "Now consider an object moving along a straight track at a steady velocity. Describe its position at every instant using Physlib's `FreeParticle.Trajectory`, an abbreviation for `Time → ℝ`. A function `q` assigns a position coordinate `q t` to an instant `t`.
+ 
+ $$
+ x(t)=2+3t,\\qquad x(4)=14.
+@@ -19,7 +19,7 @@
+ 
+ The hypothesis `hpos : ∀ u, q u = 2 + 3 * u.val` says that at every instant the position is 2 plus 3 times the time coordinate. Here 2 is the initial position in metres and 3 is the velocity coefficient in metres per second.
+ 
+-Find the position when the time coordinate is 4. `rw [hpos, htime]` replaces the position with the motion law and inserts the time. Then `norm_num` checks the arithmetic. The inventory on the right explains each tactic."
++Find the position when the time coordinate is 4. `rw [hpos, htime]` replaces the position with the motion law and inserts the time. Then `norm_num` checks the arithmetic. The inventory explains each tactic."
+ 
+ /-- The trajectory reaches position fourteen at time four. -/
+ TheoremDoc PhysicsGame.position_on_a_line as "position_on_a_line" in "Uniform motion"
+@@ -34,7 +34,7 @@
+ 
+ Conclusion "The trajectory tells us where the object is, rather than only how far it travelled. The coefficient 3 suggests a constant rate of motion; later in this world we will verify it with Physlib's velocity definition.
+ 
+-The familiar `rfl` tactic is also available in this world. A rewrite or calculation may finish a goal without a final `rfl`."
++The `rfl` tactic, which proves an equation whose two sides are identical, is also available in this world. A rewrite or calculation may finish a goal without a final `rfl`."
+ 
+ NewTactic rw norm_num rfl
+ NewDefinition Time Time.val ClassicalMechanics.FreeParticle.Trajectory
