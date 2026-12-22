@@ -134,7 +134,7 @@ try {
     }
   }
   assert.deepEqual(requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin), [])
-  assert.deepEqual(workerRequests.failures(), [], 'Some workers could not be observed')
+  assert.deepEqual(await workerRequests.failures(), [], 'Some workers could not be observed')
   console.log(`All ${selected.length} reference cases across ${grouped.size} selected games passed with local files only.`)
 } finally {
   workerRequests?.close()

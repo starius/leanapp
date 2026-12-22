@@ -93,7 +93,7 @@ try {
   assert.equal(result.phase, 'ready'); assert.equal(result.waiting, false)
   const external = requests.filter(request => /^https?:/.test(request) && new URL(request).origin !== new URL(url).origin)
   assert.deepEqual(external, [])
-  assert.deepEqual(workerRequests.failures(), [], 'Some workers could not be observed')
+  assert.deepEqual(await workerRequests.failures(), [], 'Some workers could not be observed')
   console.log('Real browser console: evaluation, definitions across commands, Undo, Stop, reload and explicit Continue passed.')
 } finally {
   workerRequests?.close()

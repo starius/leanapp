@@ -304,8 +304,9 @@ The smoke, catalog, console and course-hint tests open `about:blank`, start reco
 and only then open the bundle. They fail on any request to another origin by the page
 or by a worker that DevTools attaches: dedicated workers (Lean's, its library and
 transport workers, pthreads) and service or shared workers, each paused until its
-requests are recorded (`web/tests/cdp-requests.mjs`). They also fail if a worker that
-kept running could not be observed. Requests outside DevTools' Network domain, such as
+requests are recorded (`web/tests/cdp-requests.mjs`). They also fail if a worker ran
+without being observed, even if it has ended since, or if a DevTools connection of the
+recording closed. Requests outside DevTools' Network domain, such as
 a browser's own update or safe-browsing traffic, are not covered. This recording has
 unit tests against a scripted DevTools endpoint but has not yet run in Chromium; the
 browser results recorded above predate it and observed the page's own requests only.

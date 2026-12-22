@@ -198,7 +198,7 @@ try {
   report.revisit = true
   report.external = requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin)
   assert.deepEqual(report.external, [])
-  report.unobservedWorkers = workerRequests.failures()
+  report.unobservedWorkers = await workerRequests.failures()
   assert.deepEqual(report.unobservedWorkers, [], 'Some workers could not be observed')
   report.status = 'passed'
   console.log('Saved hints and local-only requests passed.')
