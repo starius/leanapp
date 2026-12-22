@@ -104,6 +104,35 @@ class GlueTest(unittest.TestCase):
         # each snippet in a scope of its own, as the patches see one glue file
         self.check_patch(''.join(f'(()=>{{{source}}})();\n' for source in SNIPPETS.values()))
 
+    def test_minified_got_code_is_patched_not_taken_as_patched(self):
+        # Emscripten's own `if(!GOT[symName])` right after the pattern is not the patch
+        minified = GOT.replace(';\n if(!GOT[symName])', ';if(!GOT[symName])')
+        self.assertIn('var value=exports[symName];if(!GOT[symName])', minified)
+        self.check_patch(minified, '--only', 'got')
+
+    def fails(self, source, message, *options):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'glue.js'; script.write_text(source)
+            result = subprocess.run([*PATCH, *options, str(script)], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(message, result.stderr)
+            self.assertEqual(script.read_text(), source)
+
+    def test_symbol_lookup_needs_both_substitutions(self):
+        no_catchup = SYMBOLS.replace('Object.keys(symDict)[symbolIndex]', 'Object.keys(symDict).at(symbolIndex)')
+        self.fails(no_catchup, 'symbols (0 matches', '--only', 'symbols')
+        no_lookup = SYMBOLS.replace('Object.keys(lib.exports).indexOf(symbol)', 'Object.keys(lib.exports).lastIndexOf(symbol)')
+        self.fails(no_lookup, 'symbols (0 matches', '--only', 'symbols')
+
+    def test_a_repeated_or_partly_patched_target_fails(self):
+        self.fails(POOL + POOL.replace('returned', 'again'), 'pool (2 matches', '--only', 'pool')
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'glue.js'; script.write_text(SYMBOLS)
+            subprocess.run([*PATCH, '--only', 'symbols', str(script)], check=True, capture_output=True)
+            patched = script.read_text()
+        # the helper without its call sites, e.g. after an Emscripten update reintroduced them
+        self.fails(patched + "\nfunction later(lib,symbol){return Object.keys(lib.exports).indexOf(symbol)}", 'symbols (partly applied', '--only', 'symbols')
+
     def test_a_patch_that_does_not_apply_fails_and_changes_nothing(self):
         source = ''.join(f'(()=>{{{s}}})();\n' for name, s in SNIPPETS.items() if name != 'pool')
         with tempfile.TemporaryDirectory() as tmp:

@@ -59,6 +59,10 @@ class PatchClientTest(unittest.TestCase):
         twice, again = self.run_on(FIXTURE, runs=2)
         self.assertEqual(twice.returncode, 0, twice.stderr)
         self.assertEqual(again, patched)
+        self.assertIn("layout: 'desktop'", patched['state/preferences-atoms.ts'])
+        self.assertIn('disabled={inputDisabled}\n        disabled={disabled}', patched['Masks/Typewriter/CommandInput.tsx'])
+        self.assertNotIn('sendBeacon', patched['state/proof-atoms.ts'])
+        self.assertIn('in your browser', patched['translations/en.ts'])
 
     def test_engine_group_is_the_webassembly_runtime_in_every_language(self):
         self.assertEqual(sorted(f.split('/')[1][:-3] for f in FIXTURE if f.startswith('translations/')), sorted(LANGUAGES))
@@ -80,6 +84,13 @@ class PatchClientTest(unittest.TestCase):
             result, _ = self.run_on({**FIXTURE, 'state/preferences-atoms.ts': text})
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(f'preferences-atoms.ts: {matches} matches instead of one', result.stderr)
+
+    def test_a_repeated_privacy_text_fails(self):
+        en = FIXTURE['translations/en.ts']
+        network = re.search(r"\n    network:[^\n]*\n(?:      [^\n]*\n)?", en)[0]
+        result, _ = self.run_on({**FIXTURE, 'translations/en.ts': en.replace(network, network + network[1:])})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('en: 2 privacy.network texts instead of one', result.stderr)
 
 
 if __name__ == '__main__':

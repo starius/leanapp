@@ -67,8 +67,9 @@ for language, (phone, browser, network, storage) in texts.items():
     if phone not in s and json.dumps(network, ensure_ascii=False) not in s: sys.exit(f'{language}: {phone!r} is missing')
     s = s.replace(phone, browser)
     for key, value in [('network', network), ('storage', storage)]:
-        s, count = re.subn(rf"(    {key}:)\s*(?:\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'),", lambda m: m[1] + '\n      ' + json.dumps(value, ensure_ascii=False) + ',', s, count=1)
-        assert count == 1, f'Missing privacy.{key} in {language}'
+        text = re.compile(rf"(    {key}:)\s*(?:\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'),")
+        if len(text.findall(s)) != 1: sys.exit(f'{language}: {len(text.findall(s))} privacy.{key} texts instead of one')
+        s = text.sub(lambda m: m[1] + '\n      ' + json.dumps(value, ensure_ascii=False) + ',', s)
     p.write_text(s)
 
 # The About page's "engine" group: in the browser, Lean, GMP and libuv are compiled to
