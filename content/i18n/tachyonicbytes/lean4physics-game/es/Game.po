@@ -188,13 +188,12 @@ msgid "After §0, use §1."
 msgstr "Después de §0, usa §1."
 
 #. §0: `rw [hvel, hvel]`
-#. §1: `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by`
-#. §2: `ring`
-#. §3: `rw [h]`
-#. §4: `exact mul_div_cancel_right₀ a hΔ`
+#. §1: `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by ring`
+#. §2: `rw [h]`
+#. §3: `exact mul_div_cancel_right₀ a hΔ`
 #: Game/Levels/Acceleration/L02_AverageAcceleration.lean:31
-msgid "After §0, write §1 with an indented §2. Then use §3 and §4."
-msgstr "Después de §0, escribe §1 y debajo §2 con sangría. Luego usa §3 y §4."
+msgid "After §0, write §1. Then use §2 and §3."
+msgstr "Después de §0, escribe §1. Luego usa §2 y §3."
 
 #. §0: $c=1$
 #. §1: $U_a=2$
@@ -1130,8 +1129,10 @@ msgstr "Empieza con §0. Usa una viñeta §1 para cada objetivo restante."
 #. §0: $$
 #. v(t)=v_0+at\\quad\\Longrightarrow\\quad \\bar a=a.
 #. $$
-#. §1: `have h : P := by`
-#. §2: `ring`
+#. §1: `P`
+#. §2: `have h : P := by ring`
+#. §3: `P`
+#. §4: `h`
 #: Game/Levels/Acceleration/L02_AverageAcceleration.lean:12
 msgid "Suppose the instantaneous velocity of a trajectory is v₀ + a * t.val at every instant. The coefficient a is the slope of its velocity graph.\n"
 "\n"
@@ -1139,14 +1140,14 @@ msgid "Suppose the instantaneous velocity of a trajectory is v₀ + a * t.val at
 "\n"
 "Prove that every interval with nonzero elapsed time has average acceleration a. First rewrite both velocities using hvel. Then establish the numerator identity with a local fact.\n"
 "\n"
-"The tactic §1 opens a proof of P, then makes the result available as h in the original goal. Indent its proof. Here §2 proves the change-in-velocity identity; the cancellation theorem finishes the quotient."
+"For a polynomial identity §1, the command §2 proves §3 and names the result §4. Enter the whole command on one line. Here the identity gives the change in velocity. The cancellation theorem then finishes the quotient."
 msgstr "Supón que la velocidad instantánea en una trayectoria es v₀ + a * t.val en todo instante. El coeficiente a es la pendiente de la gráfica de la velocidad.\n"
 "\n"
 "§0\n"
 "\n"
 "Demuestra que la aceleración media es a en todo intervalo de duración no nula. Primero reescribe ambas velocidades con hvel. Después demuestra la identidad del numerador como resultado auxiliar.\n"
 "\n"
-"La táctica §1 abre una prueba de P y luego deja el resultado disponible con el nombre h en el objetivo original. Escribe esa prueba con sangría. Aquí §2 demuestra la identidad de la variación de velocidad y el teorema de cancelación resuelve el cociente."
+"Para una identidad polinómica §1, el comando §2 demuestra §3 y da al resultado el nombre §4. Escribe el comando completo en una sola línea. Aquí la identidad expresa la variación de velocidad. Después, aplica el teorema de cancelación para simplificar el cociente."
 
 #: Game/Levels/Thermodynamics.lean:11
 msgid "Temperature and an Ideal Gas"
@@ -1643,14 +1644,12 @@ msgstr "Escribe la ley general del movimiento rectilíneo uniforme como §0. El 
 "\n"
 "Primero usa §5 para reescribir ambas posiciones. La nueva táctica §6 comprueba las operaciones con polinomios sobre los números reales, entre ellas desarrollar paréntesis y cancelar términos opuestos. Es útil cuando en el cálculo aparecen variables además de números."
 
-#. §0: `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by`
-#. §1: `funext u`
-#. §2: `exact PhysicsGame.linear_velocity_at s x₀ v u`
-#. §3: `rw [hv]`
-#. §4: `exact Time.deriv_const v`
+#. §0: `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by funext u; exact PhysicsGame.linear_velocity_at s x₀ v u`
+#. §1: `rw [hv]`
+#. §2: `exact Time.deriv_const v`
 #: Game/Levels/Acceleration/L05_UniformHasZero.lean:30
-msgid "Write §0, followed by indented §1 and §2. Finish with §3 and §4."
-msgstr "Escribe §0 y debajo, con sangría, §1 y §2. Termina con §3 y §4."
+msgid "Write §0. Finish with §1 and §2."
+msgstr "Escribe §0. Termina con §1 y §2."
 
 #: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:36
 msgid "You exhibited a single momentum value that works throughout the motion. The placement of the existential before the universal matters: the conserved value cannot depend on the instant."
@@ -1726,10 +1725,16 @@ msgstr "§0 deduce de §1 que la aceleración es nula, usando que la masa es pos
 msgid "§0 leaves the theorem’s assumptions as goals. Supply arguments as needed; use §1 for separate goals."
 msgstr "§0 deja las hipótesis del teorema como objetivos. Da los argumentos necesarios y usa §1 para separar los objetivos."
 
-#. §0: `have h : P := by`
+#. §0: `have h : P := by ring`
+#. §1: `P`
+#. §2: `h`
+#. §3: `ring`
+#. §4: `;`
 #: Game/Doc/Tactics.lean:33
-msgid "§0 names an intermediate proof. Indent its proof, then return to the original indentation."
-msgstr "§0 da nombre a una prueba intermedia. Sángrala y después vuelve a la sangría original."
+msgid "§0 proves a polynomial identity §1 and names the result §2. For other\n"
+"intermediate facts, replace §3 with the tactics that prove them. Enter the whole command on one\n"
+"line, separating tactics with §4."
+msgstr "§0 demuestra una identidad polinómica §1 y da al resultado el nombre §2. Para otros resultados intermedios, sustituye §3 por las tácticas que los demuestran. Escribe el comando completo en una sola línea, separando las tácticas con §4."
 
 #. §0: `obtain ⟨v, hv⟩ := h`
 #. §1: `h : ∃ v, P v`

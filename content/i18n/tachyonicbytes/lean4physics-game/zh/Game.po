@@ -188,13 +188,12 @@ msgid "After §0, use §1."
 msgstr "在 §0 之后使用 §1。"
 
 #. §0: `rw [hvel, hvel]`
-#. §1: `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by`
-#. §2: `ring`
-#. §3: `rw [h]`
-#. §4: `exact mul_div_cancel_right₀ a hΔ`
+#. §1: `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by ring`
+#. §2: `rw [h]`
+#. §3: `exact mul_div_cancel_right₀ a hΔ`
 #: Game/Levels/Acceleration/L02_AverageAcceleration.lean:31
-msgid "After §0, write §1 with an indented §2. Then use §3 and §4."
-msgstr "在 §0 后写 §1，下一行缩进写 §2。然后使用 §3 和 §4。"
+msgid "After §0, write §1. Then use §2 and §3."
+msgstr "在 §0 后写 §1。然后使用 §2 和 §3。"
 
 #. §0: $c=1$
 #. §1: $U_a=2$
@@ -1130,8 +1129,10 @@ msgstr "先用 §0。为每个剩余目标分别加上 §1 标记。"
 #. §0: $$
 #. v(t)=v_0+at\\quad\\Longrightarrow\\quad \\bar a=a.
 #. $$
-#. §1: `have h : P := by`
-#. §2: `ring`
+#. §1: `P`
+#. §2: `have h : P := by ring`
+#. §3: `P`
+#. §4: `h`
 #: Game/Levels/Acceleration/L02_AverageAcceleration.lean:12
 msgid "Suppose the instantaneous velocity of a trajectory is v₀ + a * t.val at every instant. The coefficient a is the slope of its velocity graph.\n"
 "\n"
@@ -1139,14 +1140,14 @@ msgid "Suppose the instantaneous velocity of a trajectory is v₀ + a * t.val at
 "\n"
 "Prove that every interval with nonzero elapsed time has average acceleration a. First rewrite both velocities using hvel. Then establish the numerator identity with a local fact.\n"
 "\n"
-"The tactic §1 opens a proof of P, then makes the result available as h in the original goal. Indent its proof. Here §2 proves the change-in-velocity identity; the cancellation theorem finishes the quotient."
+"For a polynomial identity §1, the command §2 proves §3 and names the result §4. Enter the whole command on one line. Here the identity gives the change in velocity. The cancellation theorem then finishes the quotient."
 msgstr "假设轨迹上每一时刻的瞬时速度都为 v₀ + a * t.val。系数 a 是速度图像的斜率。\n"
 "\n"
 "§0\n"
 "\n"
 "证明在任意时长非零的区间内，平均加速度都是 a。先用 hvel 重写两个速度，再用一个局部结论证明关于分子的恒等式。\n"
 "\n"
-"策略 §1 开始对 P 的证明，证明完成后，就可以在原目标中用 h 引用结果。证明部分要缩进。这里用 §2 证明速度变化量的恒等式，再用约分定理处理商。"
+"对于多项式恒等式 §1，命令 §2 证明 §3 并把结果命名为 §4。在同一行输入整条命令。这里的恒等式给出速度的变化量。然后用约分定理处理商。"
 
 #: Game/Levels/Thermodynamics.lean:11
 msgid "Temperature and an Ideal Gas"
@@ -1643,14 +1644,12 @@ msgstr "将匀速直线运动的一般规律写成 §0。实数 §1 是时间坐
 "\n"
 "先用 §5 重写两个位置。新策略 §6 可以核对实数上的多项式运算，包括展开括号、消去相同的项等。当算式中除了数字还有变量时，这条策略格外有用。"
 
-#. §0: `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by`
-#. §1: `funext u`
-#. §2: `exact PhysicsGame.linear_velocity_at s x₀ v u`
-#. §3: `rw [hv]`
-#. §4: `exact Time.deriv_const v`
+#. §0: `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by funext u; exact PhysicsGame.linear_velocity_at s x₀ v u`
+#. §1: `rw [hv]`
+#. §2: `exact Time.deriv_const v`
 #: Game/Levels/Acceleration/L05_UniformHasZero.lean:30
-msgid "Write §0, followed by indented §1 and §2. Finish with §3 and §4."
-msgstr "写下 §0，再缩进写 §1 和 §2。最后使用 §3 和 §4。"
+msgid "Write §0. Finish with §1 and §2."
+msgstr "写下 §0。最后使用 §1 和 §2。"
 
 #: Game/Levels/MomentumEnergy/L07_ConstantMomentum.lean:36
 msgid "You exhibited a single momentum value that works throughout the motion. The placement of the existential before the universal matters: the conserved value cannot depend on the instant."
@@ -1726,10 +1725,16 @@ msgstr "§0 利用质量为正这一条件，由 §1 推出加速度为零。"
 msgid "§0 leaves the theorem’s assumptions as goals. Supply arguments as needed; use §1 for separate goals."
 msgstr "§0 将定理的前提留作待证目标。按需给出参数，用 §1 分隔各个目标。"
 
-#. §0: `have h : P := by`
+#. §0: `have h : P := by ring`
+#. §1: `P`
+#. §2: `h`
+#. §3: `ring`
+#. §4: `;`
 #: Game/Doc/Tactics.lean:33
-msgid "§0 names an intermediate proof. Indent its proof, then return to the original indentation."
-msgstr "§0 为中间证明命名。写证明时增加缩进，写完后恢复原来的缩进。"
+msgid "§0 proves a polynomial identity §1 and names the result §2. For other\n"
+"intermediate facts, replace §3 with the tactics that prove them. Enter the whole command on one\n"
+"line, separating tactics with §4."
+msgstr "§0 证明多项式恒等式 §1，并把结果命名为 §2。对于其他中间结论，把 §3 换成能证明它们的策略。在同一行输入整条命令，策略之间用 §4 分隔。"
 
 #. §0: `obtain ⟨v, hv⟩ := h`
 #. §1: `h : ∃ v, P v`

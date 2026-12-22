@@ -23,6 +23,61 @@ diff --git a/Game.lean b/Game.lean
  CaptionLong "Explore physics formalised in Physlib, starting with uniform motion."
  
  Dependency UniformMotion → Acceleration
+diff --git a/Game/Doc/Tactics.lean b/Game/Doc/Tactics.lean
+--- a/Game/Doc/Tactics.lean
++++ b/Game/Doc/Tactics.lean
+@@ -30,7 +30,9 @@
+ /-- `obtain ⟨v, hv⟩ := h` opens `h : ∃ v, P v`, naming its witness v and proof hv. -/
+ TacticDoc obtain
+ 
+-/-- `have h : P := by` names an intermediate proof. Indent its proof, then return to the original indentation. -/
++/-- `have h : P := by ring` proves a polynomial identity `P` and names the result `h`. For other
++intermediate facts, replace `ring` with the tactics that prove them. Enter the whole command on one
++line, separating tactics with `;`. -/
+ TacticDoc «have»
+ 
+ /-- `funext u` reduces function equality `f = g` to `f u = g u` for arbitrary u. -/
+diff --git a/Game/Levels/Acceleration/L02_AverageAcceleration.lean b/Game/Levels/Acceleration/L02_AverageAcceleration.lean
+--- a/Game/Levels/Acceleration/L02_AverageAcceleration.lean
++++ b/Game/Levels/Acceleration/L02_AverageAcceleration.lean
+@@ -17,7 +17,7 @@
+ 
+ Prove that every interval with nonzero elapsed time has average acceleration a. First rewrite both velocities using hvel. Then establish the numerator identity with a local fact.
+ 
+-The tactic `have h : P := by` opens a proof of P, then makes the result available as h in the original goal. Indent its proof. Here `ring` proves the change-in-velocity identity; the cancellation theorem finishes the quotient."
++For a polynomial identity `P`, the command `have h : P := by ring` proves `P` and names the result `h`. Enter the whole command on one line. Here the identity gives the change in velocity. The cancellation theorem then finishes the quotient."
+ 
+ /-- Affine velocity has average acceleration a. -/
+ TheoremDoc PhysicsGame.affine_average_acceleration as "affine_average_acceleration" in "Acceleration"
+@@ -28,10 +28,9 @@
+     (t₁ t₂ : Time) (hΔ : t₂.val - t₁.val ≠ 0) :
+     (s.velocity q t₂ - s.velocity q t₁) / (t₂.val - t₁.val) = a := by
+   Hint "Rewrite the velocity law, use ring for the numerator, and cancel the nonzero elapsed time."
+-  Hint (hidden := true) "After `rw [hvel, hvel]`, write `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by` with an indented `ring`. Then use `rw [h]` and `exact mul_div_cancel_right₀ a hΔ`."
++  Hint (hidden := true) "After `rw [hvel, hvel]`, write `have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by ring`. Then use `rw [h]` and `exact mul_div_cancel_right₀ a hΔ`."
+   rw [hvel, hvel]
+-  have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by
+-    ring
++  have h : (v₀ + a * t₂.val) - (v₀ + a * t₁.val) = a * (t₂.val - t₁.val) := by ring
+   rw [h]
+   exact mul_div_cancel_right₀ a hΔ
+ 
+diff --git a/Game/Levels/Acceleration/L05_UniformHasZero.lean b/Game/Levels/Acceleration/L05_UniformHasZero.lean
+--- a/Game/Levels/Acceleration/L05_UniformHasZero.lean
++++ b/Game/Levels/Acceleration/L05_UniformHasZero.lean
+@@ -27,10 +27,8 @@
+ Statement uniform_motion_zero_acceleration (s : FreeParticle) (x₀ v : ℝ) (t : Time) :
+     Time.deriv (s.velocity (fun u : Time => x₀ + v * u.val)) t = 0 := by
+   Hint "Name a function equality for the constant velocity, rewrite it, then differentiate the constant."
+-  Hint (hidden := true) "Write `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by`, followed by indented `funext u` and `exact PhysicsGame.linear_velocity_at s x₀ v u`. Finish with `rw [hv]` and `exact Time.deriv_const v`."
+-  have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by
+-    funext u
+-    exact PhysicsGame.linear_velocity_at s x₀ v u
++  Hint (hidden := true) "Write `have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by funext u; exact PhysicsGame.linear_velocity_at s x₀ v u`. Finish with `rw [hv]` and `exact Time.deriv_const v`."
++  have hv : s.velocity (fun u : Time => x₀ + v * u.val) = (fun _ : Time => v) := by funext u; exact PhysicsGame.linear_velocity_at s x₀ v u
+   rw [hv]
+   exact Time.deriv_const v
+ 
 diff --git a/Game/Levels/UniformMotion.lean b/Game/Levels/UniformMotion.lean
 --- a/Game/Levels/UniformMotion.lean
 +++ b/Game/Levels/UniformMotion.lean
