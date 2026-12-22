@@ -88,6 +88,8 @@ let
     root = ../.;
     fileset = lib.fileset.unions [ ../web ../engine ../LICENSE ../LICENSES.md ../credits/licenses.py
                                    ../content/games.json ../credits/components.json
+                                   # the client's texts, which web/patch-client.py edits
+                                   ../client/zz-app-texts.patch
                                    # Android's texts, which web/runtime/strings.mjs repeats
                                    (lib.fileset.fileFilter (f: f.name == "strings.xml")
                                      ../android/app/src/main/res) ];

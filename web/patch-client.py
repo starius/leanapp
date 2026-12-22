@@ -64,6 +64,27 @@ for language, (phone, browser, network, storage) in texts.items():
         assert count == 1, f'Missing privacy.{key} in {language}'
     p.write_text(s)
 
+# The About page's "engine" group: in the browser, Lean, GMP and libuv are compiled to
+# WebAssembly and run by Emscripten's runtime, not native libraries
+engine_group = {
+    'en': 'WebAssembly runtime and libraries',
+    'de': 'WebAssembly-Laufzeitumgebung und Bibliotheken',
+    'es': 'Entorno de ejecución WebAssembly y bibliotecas',
+    'fr': 'Environnement d’exécution WebAssembly et bibliothèques',
+    'it': 'Runtime WebAssembly e librerie',
+    'ko': 'WebAssembly 런타임과 라이브러리',
+    'pt-BR': 'Ambiente de execução WebAssembly e bibliotecas',
+    'ru': 'Среда выполнения WebAssembly и библиотеки',
+    'uk': 'Середовище виконання WebAssembly та бібліотеки',
+    'zh': 'WebAssembly 运行时和库',
+}
+for language, title in engine_group.items():
+    p = root / f'client/src/translations/{language}.ts'
+    s, count = re.subn(r"(\n    groups: \{\n(?:      \w+: [^\n]*\n)*?      engine:) '[^'\n]*',",
+                       lambda m: m[1] + ' ' + json.dumps(title, ensure_ascii=False) + ',', p.read_text(), count=1)
+    assert count == 1, f'Missing about.groups.engine in {language}'
+    p.write_text(s)
+
 # The web runtime's own texts (the Copied notice) follow the interface's language
 p = root / 'client/src/i18n.ts'
 s = p.read_text()
