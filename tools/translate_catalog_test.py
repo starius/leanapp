@@ -76,6 +76,17 @@ class ProtectedTextTest(unittest.TestCase):
         row = parts('| State | Amplitude |\n|---|---|\n| |ψ⟩ here | 1 |')
         self.assertIn('|ψ⟩ here', [s for yes, s in row if yes])
 
+    def test_cell_pipe_before_a_pair_is_not_a_ket(self):
+        """a column's pipe followed by ⟨x, y⟩ in the next cell does not start a ket"""
+        text = '| Value | Meaning | Count |\n|---|---|---|\n| 0xCAFE | Point ⟨x, y⟩ | 3 |'
+        chunks = parts(text)
+        self.assertEqual(''.join(s for _, s in chunks), text)
+        self.assertEqual([s for yes, s in chunks if yes], ['Value', 'Meaning', 'Count', 'Point ⟨x, y⟩'])
+        encoded, values = protected('Point ⟨x, y⟩')
+        self.assertEqual(restored(encoded, values), 'Point ⟨x, y⟩')
+        # kets and bras are still notation
+        self.assertNotIn('ψ', protected('the state |ψ⟩ and ⟨φ| here')[0])
+
     def test_hexadecimal_cells_are_not_translated(self):
         text = '| Opcode | Value |\n|---|---|\n| OP_RETURN marker | 0x6a |\n| Magic | 0xCAFE |'
         chunks = parts(text)

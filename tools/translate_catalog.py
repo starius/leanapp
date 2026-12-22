@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'content'))
 import i18n_po
 from i18n_tool import table_spans
 
-RAW_NOTATION = r'\|[^|⟩\n]{1,32}⟩|⟨[^|⟨\n]{1,32}\||\b(?:ket[01]|bra[01]|JointProb|afterRecord|totalWeight|[A-Z][₀-₉]+|[A-Za-z]+=[01]|[a-z0-9]+/[a-z0-9]+)\b|[ℂℝℚℤℕ⊗†]'
+RAW_NOTATION = r'\|[^|⟨⟩\n]{1,32}⟩|⟨[^|⟨⟩\n]{1,32}\||\b(?:ket[01]|bra[01]|JointProb|afterRecord|totalWeight|[A-Z][₀-₉]+|[A-Za-z]+=[01]|[a-z0-9]+/[a-z0-9]+)\b|[ℂℝℚℤℕ⊗†]'
 BARE_IDENTIFIERS = re.compile(
     r'(?<![A-Za-z0-9_])(?:[a-z][A-Za-z0-9]*_[A-Za-z0-9_]+|[a-z]+[A-Z][A-Za-z0-9]*'
     r'|bell|decode|ket0|ket1|bra0|bra1|rcases|simp|rfl|norm_num|H|X|Y|Z)(?![A-Za-z0-9_])')
@@ -39,7 +39,7 @@ PREFIX = re.compile(r'^(\s*(?:#{1,6}\s+|(?:[*+-]|\d+\.)\s+|>\s+))')
 # a table cell of numbers (also hexadecimal: 0xCAFE) and symbols is not translated
 UNTRANSLATED_CELL = re.compile(r'(?:[+-]?0[xX][0-9a-fA-F]+\b|[\s\d.,:;+\-−×·/%=<>≤≥()\[\]])*')
 # a cell's pipes; not the pipe of a ket |ψ⟩ or a bra ⟨ψ| in it, nor an escaped one
-CELL = re.compile(r'(?:\|[^|⟩\n]{1,32}⟩|⟨[^|⟨\n]{1,32}\||\\\||[^|])+|\|')
+CELL = re.compile(r'(?:\|[^|⟨⟩\n]{1,32}⟩|⟨[^|⟨⟩\n]{1,32}\||\\\||[^|])+|\|')
 
 
 def protected(text):
