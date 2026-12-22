@@ -22,11 +22,11 @@ Algebra imports 208 Mathlib modules and QIGame imports 43.
 
 The three games have 27 committed static catalogs: 14,508 entries across German,
 Spanish, French, Italian, Korean, Brazilian Portuguese, Russian, Ukrainian and
-Chinese. NLLB-200 drafts were generated locally, with reviewed titles, terminology
-and selected scientific explanations, plus code/math/markup preservation checks.
-Credits state the translator and Codex's technical review scope; native-speaker
-review remains pending. Model weights and translation dependencies are development
-inputs only, and are absent from normal builds and delivered bundles.
+Chinese. They were first NLLB-200 drafts; in 0.9.2 Claude translated all three anew
+from the English in context, with a glossary per language, and Astra 6.3 Ultra
+reviewed every catalog (its corrections are applied), plus code/math/markup
+preservation checks. Credits name the translator and the technical reviewer;
+native-speaker review remains pending.
 
 `tools/replay_catalog.py` checks every authored reference using packed native Lean
 and the real GameServer API. All 233 new levels passed, along with empty/invalid

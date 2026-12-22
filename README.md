@@ -41,9 +41,8 @@ Nineteen games, 1,354 levels. The app lists them in three groups, easiest first
 Every game is in ten languages: de, en, es, fr, it, ko, pt-BR, ru, uk and zh. Where a game
 had no translation into a language, or only part of one, the app adds its own. The original
 eleven games use translations by Claude and Codex, reviewed by Boris Nagaev. The algebra
-and two quantum courses use local NLLB-200 drafts with code/markup checks and selected corrections by
-Codex and Astra 6.3. Detected damaged symbols or missing Lean names fall back to English.
-The review is partial; native-speaker and full mathematical-language review are pending. A game's Info page names its translators and reviewers.
+and two quantum courses are translated by Claude in context, with technical review of every
+catalog by Astra 6.3 Ultra; native-speaker review is pending. A game's Info page names its translators and reviewers.
 Physics, Three-Valued Semantics and Microeconomics use context-based translations by
 Astra 6.3, with Lean identifier and markup checks and technical review with Codex.
 Native-speaker review of these translations is still pending.

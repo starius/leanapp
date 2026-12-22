@@ -23,10 +23,11 @@ with a translation of the entry must be listed, as well as `en`, so that no lang
 website's text. The catalogs stay as the game's own would be; the overrides are the app's.
 
 The Abstract Algebra Game, The Quantum Computing Game and Quantum Game have static
-catalogs for the nine additional interface languages. Drafts use local NLLB-200
-(`JustFrederik/nllb-200-distilled-600M-ct2-int8`, revision
-`302d78f00e6fdb50a1064059df7c392b735e9d05`), with code/math/markup checks,
-terminology edits and reviewed display titles by Codex. Native-speaker review
+catalogs for the nine additional interface languages. The first versions were local NLLB-200
+drafts (`JustFrederik/nllb-200-distilled-600M-ct2-int8`, revision
+`302d78f00e6fdb50a1064059df7c392b735e9d05`). In 0.9.2 Claude translated them anew from the
+English in context, with a glossary per language and the client's interface words, and
+Astra 6.3 Ultra reviewed every catalog; its corrections are applied. Native-speaker review
 remains useful. The headers record this scope; the credits identify the actual
 translator and technical reviewer, without assigning review to the user.
 
