@@ -4,7 +4,8 @@ import { recordRequests } from './cdp-requests.mjs'
 const url = process.argv[2] && new URL('console/index.html', process.argv[2]).href
 if (!url) throw new Error('usage: node web/tests/browser-console.mjs http://localhost:8000/')
 const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
-const target = await fetch(`${devtools}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' }).then(r => r.json())
+// about:blank first: the bundle is opened once the page's and its workers' requests are recorded
+const target = await fetch(`${devtools}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json())
 const socket = new WebSocket(target.webSocketDebuggerUrl)
 await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject })
 let nextId = 0
@@ -55,8 +56,9 @@ let workerRequests
 try {
   await call('Page.enable')
   await call('Network.enable')
-  workerRequests = await recordRequests(devtools, target, url, requests)
+  workerRequests = await recordRequests(devtools, target, requests)
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
+  await call('Page.navigate', { url })
   await waitFor('window.LeanBridge && document.getElementById("run").textContent', 'console interface')
   await evaluate(`window.LeanBridge.postMessage(JSON.stringify({type:'console',action:'reset',id:-1}))`)
   let result = await run('#eval 2 + 2')
@@ -91,6 +93,7 @@ try {
   assert.equal(result.phase, 'ready'); assert.equal(result.waiting, false)
   const external = requests.filter(request => /^https?:/.test(request) && new URL(request).origin !== new URL(url).origin)
   assert.deepEqual(external, [])
+  assert.deepEqual(workerRequests.failures(), [], 'Some workers could not be observed')
   console.log('Real browser console: evaluation, definitions across commands, Undo, Stop, reload and explicit Continue passed.')
 } finally {
   workerRequests?.close()

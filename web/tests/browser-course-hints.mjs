@@ -6,7 +6,8 @@ const [url, casesPath, output] = process.argv.slice(2)
 if (!output) throw Error('usage: node web/tests/browser-course-hints.mjs BUNDLE_URL CASES.json REPORT.json')
 const cases = JSON.parse(await readFile(casesPath, 'utf8'))
 const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
-const target = await fetch(`${devtools}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' }).then(r => r.json())
+// about:blank first: the bundle is opened once the page's and its workers' requests are recorded
+const target = await fetch(`${devtools}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json())
 const socket = new WebSocket(target.webSocketDebuggerUrl)
 await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject })
 let nextId = 0
@@ -177,8 +178,9 @@ let workerRequests
 try {
   await call('Inspector.enable')
   await call('Network.enable')
-  workerRequests = await recordRequests(devtools, target, url, requests)
+  workerRequests = await recordRequests(devtools, target, requests)
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
+  await call('Page.navigate', { url })
   await waitFor(() => evaluate('crossOriginIsolated && document.body?.innerText?.includes(' + JSON.stringify(cases.find(r => r.catalog_title)?.catalog_title ?? 'Game Theory') + ')'), 'catalog')
   assert.ok(cases.length > 1, 'Pass multiple levels to exercise revisits')
   for (const row of cases) {
@@ -196,6 +198,8 @@ try {
   report.revisit = true
   report.external = requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin)
   assert.deepEqual(report.external, [])
+  report.unobservedWorkers = workerRequests.failures()
+  assert.deepEqual(report.unobservedWorkers, [], 'Some workers could not be observed')
   report.status = 'passed'
   console.log('Saved hints and local-only requests passed.')
 } catch (e) {

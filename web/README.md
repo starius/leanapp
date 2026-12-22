@@ -298,10 +298,15 @@ running with `--remote-debugging-port=9222`, run
 proofs through the browser API, or add `--ui-only` to check the catalog and game page alone. `--ui-proof` also
 submits a tactic through the desktop interface and checks saved progress.
 `node web/tests/browser-console.mjs http://localhost:8000/` exercises the real console.
-The smoke, catalog, console and course-hint tests fail on any request to another
-origin, including those of Lean's workers, pthreads and the service worker
-(`web/tests/cdp-requests.mjs`). The browser results recorded above predate this and
-observed the page's own requests only.
+The smoke, catalog, console and course-hint tests open `about:blank`, start recording,
+and only then open the bundle. They fail on any request to another origin by the page
+or by a worker that DevTools attaches: dedicated workers (Lean's, its library and
+transport workers, pthreads) and service or shared workers, each paused until its
+requests are recorded (`web/tests/cdp-requests.mjs`). They also fail if a worker that
+kept running could not be observed. Requests outside DevTools' Network domain, such as
+a browser's own update or safe-browsing traffic, are not covered. This recording has
+unit tests against a scripted DevTools endpoint but has not yet run in Chromium; the
+browser results recorded above predate it and observed the page's own requests only.
 Add `--clipboard --ui-only` to `browser-smoke.mjs` to check native clipboard writes,
 multiline code, goal text, the brief Copied message and its timer, selection/control
 exclusions and the copy-command fallback.

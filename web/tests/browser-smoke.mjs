@@ -4,7 +4,8 @@ import { recordRequests } from './cdp-requests.mjs'
 const url = process.argv[2]
 if (!url) throw new Error('usage: node web/tests/browser-smoke.mjs http://localhost:8000/ [--ui-only] [--clipboard]')
 const devtools = process.env.LEAN_BROWSER_DEBUG_URL || 'http://localhost:9222'
-const target = await fetch(`${devtools}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' }).then(r => r.json())
+// about:blank first: the bundle is opened once the page's and its workers' requests are recorded
+const target = await fetch(`${devtools}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json())
 const socket = new WebSocket(target.webSocketDebuggerUrl)
 await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject })
 let nextId = 0
@@ -35,8 +36,9 @@ async function evaluate(expression) {
 let workerRequests
 try {
   await call('Network.enable')
-  workerRequests = await recordRequests(devtools, target, url, requests)
+  workerRequests = await recordRequests(devtools, target, requests)
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
+  await call('Page.navigate', { url })
   if (process.argv.includes('--startup-draft')) {
     // This option requires the documented dedicated test profile.
     await call('Page.addScriptToEvaluateOnNewDocument', { source: 'localStorage.removeItem("game_progress")' })
@@ -203,6 +205,7 @@ try {
   }
   const external = requests.filter(request => /^https?:/.test(request) && new URL(request).origin !== new URL(url).origin)
   assert.deepEqual(external, [], 'Application requested an external resource')
+  assert.deepEqual(workerRequests.failures(), [], 'Some workers could not be observed')
   console.log('Desktop catalog, images, subpath links and browser isolation passed.')
 } finally {
   workerRequests?.close()
