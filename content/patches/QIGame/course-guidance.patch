@@ -1,0 +1,874 @@
+diff --git a/Game.lean b/Game.lean
+--- a/Game.lean
++++ b/Game.lean
+@@ -18,9 +18,9 @@
+ 
+ Prove statements of quantum information in Lean, one step at a time.
+ 
+-You begin with a single qubit and four facts about the Pauli operators.
+-Everything else you derive yourself, and each result you prove becomes a tool
+-for the levels that follow.
++You begin with a single qubit and three facts about the Pauli operators, together with a
++few definitions and the usual rules of algebra. Later worlds add the rules they need, for tensor products, traces
++and adjoints, and many of the results you prove become tools for the levels that follow.
+ 
+ No knowledge of Lean is assumed. Start with **Pauli World**.
+ 
+@@ -37,7 +37,7 @@
+ **If you know the earlier material.** The game opens a world only when the worlds before
+ it are finished. Under *Game Rules* in the menu you can change the setting from *regular*
+ to *relaxed* and enter any world. A level still uses results of earlier levels; you find
+-them in the list on the right.
++them in the inventory.
+ 
+ **Work in progress.** The game is still being developed. Levels may be added, changed or
+ reordered, and the progress saved in your browser may then no longer match.
+@@ -49,7 +49,7 @@
+ 
+ Info "
+ A game for the Lean Game Server on quantum information, matrix product states
+-and quantum error correction. Work in progress. The trunk: Pauli World, Logic World, Two-Qubit World, Induction World. Topic worlds: Matrix Product State World I and II, Quantum Circuit World, Stabilizer Code World, Quantum Channel World, Repetition Code World, Measurement World, Probability World.
++and quantum error correction. Work in progress. The trunk: Pauli World, Logic World, Two-Qubit World. Topic worlds: Induction World, Matrix Product State World I and II, Quantum Circuit World, Stabilizer Code World, Quantum Channel World, Repetition Code World, Measurement World, Probability World.
+ 
+ ## Acknowledgments
+ 
+diff --git a/Game/Doc/Definitions.lean b/Game/Doc/Definitions.lean
+--- a/Game/Doc/Definitions.lean
++++ b/Game/Doc/Definitions.lean
+@@ -75,7 +75,7 @@
+ /-- Complex conjugation, of a number or of a matrix entry by entry, without transposing. -/
+ DefinitionDoc QI.conj as "conj" in "Operators"
+ 
+-/-- `∑ s, f s` is the sum of `f s` over all values of the index `s`. Type `∑` as `\\sum`. -/
++/-- `∑ s, f s` is the sum of `f s` over all values of the index `s`. Type `∑` as `\sum`. -/
+ DefinitionDoc QI.finSum as "∑" in "MPS"
+ 
+ /-- `wsum n f` is the sum of `f w` over all configurations `w` of a chain of `n` sites. -/
+@@ -84,7 +84,7 @@
+ /-- `List.replicate n s` is the list in which `s` is repeated `n` times. -/
+ DefinitionDoc List.replicate as "List.replicate" in "MPS"
+ 
+-/-- `A *ᵥ ψ` is the operator `A` applied to the state `ψ`. Type `*ᵥ` as `*\\_v`. -/
++/-- `A *ᵥ ψ` is the operator `A` applied to the state `ψ`. Type `*ᵥ` as `*\_v`. -/
+ DefinitionDoc QI.mulVec as "*ᵥ" in "States"
+ 
+ /--
+@@ -102,7 +102,7 @@
+ /-- `trace A` is the trace of the matrix `A`. -/
+ DefinitionDoc QI.trace as "trace" in "Operators"
+ 
+-/-- `Aᴴ` is the adjoint (conjugate transpose) of `A`. Type `ᴴ` as `\\^H`. -/
++/-- `Aᴴ` is the adjoint (conjugate transpose) of `A`. Type `ᴴ` as `\^H`. -/
+ DefinitionDoc QI.adjoint as "ᴴ" in "Operators"
+ 
+ /--
+@@ -125,7 +125,7 @@
+ 
+ /--
+ `tr₂ A` is the partial trace of `A` over the second factor of a tensor product:
+-`tr₂ (A ⊗ B) = trace B • A`. Type `tr₂` as `tr\\_2`.
++`tr₂ (A ⊗ B) = trace B • A`. Type `tr₂` as `tr\_2`.
+ -/
+ DefinitionDoc QI.ptrace as "tr₂" in "Operators"
+ 
+@@ -162,8 +162,8 @@
+ 
+ /--
+ `⟪u, v⟫` is the inner product of two vectors, the number `⟨u|v⟩`. It is linear in `v`, and a
+-number in front of `u` comes out as its complex conjugate. The brackets are in the Symbols
+-tab; they can also be typed as `\\<<` and `\\>>`.
++number in front of `u` comes out as its complex conjugate. The brackets are typed as `\<<` and
++`\>>`.
+ -/
+ DefinitionDoc QI.inner as "⟪ , ⟫" in "States"
+ 
+diff --git a/Game/Doc/Tactics.lean b/Game/Doc/Tactics.lean
+--- a/Game/Doc/Tactics.lean
++++ b/Game/Doc/Tactics.lean
+@@ -46,23 +46,24 @@
+ TacticDoc «have» insert "have $_ : $+"
+ 
+ /--
+-`induction w with s w ih` proves a statement about every list `w`: first for the empty
+-list `[]`, then for `s :: w`, where the statement for `w` is available as the assumption
+-`ih`. For a number, `induction n with n ih` gives the cases `0` and `n + 1`.
++`induction w with s w ih` lets you prove a statement about every list `w` in two cases:
++first for the empty list `[]`, then for `s :: w`, where the statement for `w` is available
++as the assumption `ih`. For a number, `induction n with n ih` gives the cases `0` and `n + 1`.
+ -/
+ TacticDoc induction insert "induction $_ with $+ $+ $+"
+ 
+ /--
+ `exact h` closes the goal when `h` says exactly what the goal says. `h` can be an
+-assumption or a theorem you own: `exact H_X_H`. A theorem that holds for every operator or
+-vector needs to be told which one, as in `exact prob_eq A`; or use `apply`, which finds
+-them from the goal.
++assumption or a theorem you own: `exact H_X_H`. A theorem that holds for every operator,
++vector or tensor may need to be told which one, as in `exact mul_assoc A B C`; or use
++`apply`, which finds them from the goal.
+ -/
+ TacticDoc exact insert "exact $_"
+ 
+ /--
+-`intro h` proves a goal of the form `P → Q` by assuming `P` under the name `h`. For a goal
+-`∀ A, …` it fixes an arbitrary `A`: `intro A`. Several at once: `intro S E`.
++`intro h` begins the proof of a goal of the form `P → Q` by assuming `P` under the name `h`;
++`Q` remains to be proved. For a goal `∀ A, …` it fixes an arbitrary `A`: `intro A`.
++Several at once: `intro S E`.
+ -/
+ TacticDoc intro insert "intro $+"
+ 
+diff --git a/Game/Doc/Theorems.lean b/Game/Doc/Theorems.lean
+--- a/Game/Doc/Theorems.lean
++++ b/Game/Doc/Theorems.lean
+@@ -343,7 +343,7 @@
+ /-- `inv_mul`: if `A * A = 1 ∧ B * B = 1` then `B * A * (A * B) = 1 ∧ A * B * (B * A) = 1`. -/
+ TheoremDoc QI.inv_mul as "inv_mul" in "Algebra"
+ 
+-/-- `syndrome : S * F = -(F * S) → ∀ ψ, S *ᵥ ψ = ψ → S *ᵥ (F *ᵥ ψ) = -(F *ᵥ ψ)`. An anticommuting error flips the eigenvalue. -/
++/-- `syndrome : S * F = -(F * S) → ∀ ψ, S *ᵥ ψ = ψ → S *ᵥ (F *ᵥ ψ) = -(F *ᵥ ψ)`. An anticommuting error turns a state that `S` fixes into one whose sign `S` changes. -/
+ TheoremDoc QI.syndrome as "syndrome" in "States"
+ 
+ /-- `mulVec_mulVec : A *ᵥ (B *ᵥ ψ) = (A * B) *ᵥ ψ`. -/
+@@ -565,7 +565,7 @@
+ /-- `CNOT_env : CNOT * (ρ ⊗ P0) = (P0 * ρ) ⊗ P0 + (P1 * ρ) ⊗ (P1 * X)`. -/
+ TheoremDoc QI.CNOT_env as "CNOT_env" in "Channels"
+ 
+-/-- `joint`: `CNOT * (ρ ⊗ P0) * CNOT` written as four tensor products, in the order 00, 01, 10, 11. -/
++/-- `joint`: `CNOT * (ρ ⊗ P0) * CNOT` written as a sum of four tensor products, in the order 00, 01, 10, 11. -/
+ TheoremDoc QI.joint as "joint" in "Channels"
+ 
+ /-- `dilation`: there is a pure state `σ` of the environment with `tr₂ (CNOT * (ρ ⊗ σ) * CNOTᴴ) = dephase ρ` for all `ρ`. -/
+diff --git a/Game/Levels/Channel/L02_Kraus.lean b/Game/Levels/Channel/L02_Kraus.lean
+--- a/Game/Levels/Channel/L02_Kraus.lean
++++ b/Game/Levels/Channel/L02_Kraus.lean
+@@ -22,7 +22,7 @@
+ Once the letters are fixed, `rw` replaces every copy of that expression in the goal, not
+ only the first. A different expression of the same shape needs the rule a second time.
+ 
+-Type `ρ` as `\\rho`, or click it in the Symbols tab of the inventory.
++Type `ρ` as `\\rho`.
+ "
+ 
+ namespace QI
+@@ -53,8 +53,8 @@
+ $K$ and $L$ are called Kraus operators. A map of this form sends positive operators to
+ positive operators, and it still does so when it acts on one part of a larger system and
+ leaves the rest alone: it is completely positive. With the condition
+-$K^\\dagger K + L^\\dagger L = 1$ it is a quantum channel. Matrix Product State World treats a sum
+-over any number of operators.
++$K^\\dagger K + L^\\dagger L = 1$ it is a quantum channel. Matrix Product State World I treats a
++sum over any number of operators.
+ "
+ 
+ NewTheorem QI.trace_add QI.unitary_trace
+diff --git a/Game/Levels/Channel/L03_Dephasing.lean b/Game/Levels/Channel/L03_Dephasing.lean
+--- a/Game/Levels/Channel/L03_Dephasing.lean
++++ b/Game/Levels/Channel/L03_Dephasing.lean
+@@ -6,8 +6,8 @@
+ 
+ Introduction "
+ Take one qubit. $P_0$ and $P_1$ are the projectors onto the basis states $|0\\rangle$ and $|1\\rangle$. As
+-$2 \\times 2$ matrices, $P_0$ has a single entry $1$ in the upper left corner and $P_1$ a single
+-entry $1$ in the lower right corner; in bra-ket notation they are $|0\\rangle\\langle 0|$ and $|1\\rangle\\langle 1|$.
++$2 \\times 2$ matrices, $P_0$ has a single nonzero entry $1$ in the upper left corner and $P_1$ a single
++nonzero entry $1$ in the lower right corner; in bra-ket notation they are $|0\\rangle\\langle 0|$ and $|1\\rangle\\langle 1|$.
+ Dephasing is the map $\\rho \\mapsto P_0\\rho P_0 + P_1\\rho P_1$:
+ 
+ `dephase_def : dephase ρ = P0 * ρ * P0 + P1 * ρ * P1`
+diff --git a/Game/Levels/Channel/L04_DephaseTrace.lean b/Game/Levels/Channel/L04_DephaseTrace.lean
+--- a/Game/Levels/Channel/L04_DephaseTrace.lean
++++ b/Game/Levels/Channel/L04_DephaseTrace.lean
+@@ -12,6 +12,9 @@
+ it, take it apart: `cases dephase_kraus with K h` gives you an operator `K` and, as `h`,
+ what is known about it. The same tactic splits an assumption that is an \"and\", as in
+ Logic World.
++
++`∃ K L` means `∃ K, ∃ L`: after the first `cases`, `h` still begins with `∃ L`. Take it apart
++again with `cases h with L h`, then split the \"and\" with `cases h with h1 h2`.
+ "
+ 
+ namespace QI
+@@ -21,7 +24,9 @@
+   Hint (strict := true) "Take the result of level 3 apart: `cases dephase_kraus with K h`."
+   Hint (strict := true) (hidden := true) "Type `cases dephase_kraus with K h`."
+   cases dephase_kraus with K h
++  Hint (hidden := true) "`{h}` still begins with `∃ L`. Type `cases {h} with L h`."
+   cases h with L h
++  Hint (hidden := true) "`{h}` is an \"and\". Type `cases {h} with h1 h2`."
+   cases h with h1 h2
+   Hint (hidden := true) "`{h2}` says that the map with the operators `{K}`, `{L}` is `dephase`. Use it backwards to replace `dephase ρ` in the goal; `rw` finds by itself for which `ρ` to use it."
+   rw [← h2]
+diff --git a/Game/Levels/Channel/L05_Coherence.lean b/Game/Levels/Channel/L05_Coherence.lean
+--- a/Game/Levels/Channel/L05_Coherence.lean
++++ b/Game/Levels/Channel/L05_Coherence.lean
+@@ -62,7 +62,7 @@
+ end QI
+ 
+ Conclusion "
+-In the same way `dephase P1 = P1`, and $Y$ has no diagonal entries either, so
++In the same way `dephase P1 = P1`, and the diagonal entries of $Y$ are zero as well, so
+ `dephase Y = 0`. Now $1$ is $P_0 + P_1$, and $Z$ is $P_0$ minus $P_1$, since $Z$ acts as $+1$ on
+ $|0\\rangle$ and as $-1$ on $|1\\rangle$. Dephasing is linear, so `dephase 1 = 1` and `dephase Z = Z`.
+ (These four cases are said in words; you proved $X$ and $P_0$.) So dephasing sends
+diff --git a/Game/Levels/Channel/L09_Joint.lean b/Game/Levels/Channel/L09_Joint.lean
+--- a/Game/Levels/Channel/L09_Joint.lean
++++ b/Game/Levels/Channel/L09_Joint.lean
+@@ -44,9 +44,9 @@
+ end QI
+ 
+ Conclusion "
+-Read the four terms. The second factors are matrices with a single entry $1$: $P_0$ in the
+-upper left corner, $P_0X$ in the upper right, $P_1X$ in the lower left and $P_1$ in the
+-lower right; in bra-ket notation $|0\\rangle\\langle 0|$, $|0\\rangle\\langle 1|$, $|1\\rangle\\langle 0|$, $|1\\rangle\\langle 1|$. The diagonal blocks
++Read the four terms. The second factors are matrices with a single nonzero entry $1$: for $P_0$ it is in the
++upper left corner, for $P_0X$ in the upper right, for $P_1X$ in the lower left and for $P_1$
++in the lower right; in bra-ket notation $|0\\rangle\\langle 0|$, $|0\\rangle\\langle 1|$, $|1\\rangle\\langle 0|$, $|1\\rangle\\langle 1|$. The diagonal blocks
+ of the qubit, $P_0\\rho P_0$ and $P_1\\rho P_1$, which carry its populations, stand beside
+ the records $|0\\rangle\\langle 0|$ and $|1\\rangle\\langle 1|$ of the environment. The off-diagonal blocks,
+ $P_0\\rho P_1$ and $P_1\\rho P_0$, which carry its coherences, stand beside $|0\\rangle\\langle 1|$ and
+diff --git a/Game/Levels/Channel/L10_Dilation.lean b/Game/Levels/Channel/L10_Dilation.lean
+--- a/Game/Levels/Channel/L10_Dilation.lean
++++ b/Game/Levels/Channel/L10_Dilation.lean
+@@ -13,7 +13,7 @@
+ 
+ `trace_P0_X : trace (P0 * X) = 0` and `trace_P1_X : trace (P1 * X) = 0`
+ 
+-The last two say that the off-diagonal matrices of level 9 have no diagonal entry: the
++The last two say that the off-diagonal matrices of level 9 have trace zero: the
+ two records of the environment, $|0\\rangle$ and $|1\\rangle$, are orthogonal.
+ Factors `1` and `0` in front of operators will appear, and the zero terms they leave.
+ Removing them is routine, the work of `tidy`, as in level 6. By hand the step needs
+@@ -22,8 +22,8 @@
+ 
+ You supply the initial state $\\sigma$ of the environment. The level asks for a pure state:
+ Hermitian, equal to its own square, and of trace one. A Hermitian matrix equal to its own
+-square is a projector, and trace one makes it the projector onto a single normalised
+-vector. These three conditions need no notion of positivity.
++square is a projector, and trace one makes it the projector onto the line of a single
++normalised vector. These three conditions need no notion of positivity.
+ "
+ 
+ namespace QI
+diff --git a/Game/Levels/Circuit/L01_Table.lean b/Game/Levels/Circuit/L01_Table.lean
+--- a/Game/Levels/Circuit/L01_Table.lean
++++ b/Game/Levels/Circuit/L01_Table.lean
+@@ -17,10 +17,10 @@
+ `CNOT_def : CNOT = P0 ⊗ 1 + P1 ⊗ X`
+ 
+ A sum of operators acts term by term, `add_mulVec : (A + B) *ᵥ ψ = A *ᵥ ψ + B *ᵥ ψ`, and a
+-tensor product with the zero state is zero, `zero_kprod : 0 ⊗ᵥ v = 0`. The tool `tidy` of
++tensor product with the zero vector is zero, `zero_kprod : 0 ⊗ᵥ v = 0`. The tool `tidy` of
+ Two-Qubit World knows this rule too.
+ 
+-This level has two halves, one for each state of the control. In each half one term
++This level has two halves, one for each basis state of the control. In each half one term
+ of the gate vanishes. By hand you would remove it with `add_zero : ψ + 0 = ψ` when the
+ control is $|0\\rangle$, and with `zero_add : 0 + ψ = ψ` when it is $|1\\rangle$; `tidy` knows both.
+ 
+@@ -53,7 +53,7 @@
+     Hint (hidden := true) "Type `rw [P1_ket0]`."
+     rw [P1_ket0]
+   rw [P0_ket0, P1_ket0]
+-  Hint "What is left is routine: `1` acting on `v`, a tensor product with the zero state, and a sum with zero."
++  Hint "What is left is routine: `1` acting on `v`, a tensor product with the zero vector, and a sum with zero."
+   tidy
+   Hint "The control is on. Begin as in the first half."
+   rw [CNOT_def, add_mulVec, kron_mulVec, kron_mulVec]
+diff --git a/Game/Levels/Circuit/L04_FlipSpreads.lean b/Game/Levels/Circuit/L04_FlipSpreads.lean
+--- a/Game/Levels/Circuit/L04_FlipSpreads.lean
++++ b/Game/Levels/Circuit/L04_FlipSpreads.lean
+@@ -6,7 +6,8 @@
+ 
+ Introduction "
+ What happens to a bit flip on the control when it meets a controlled-NOT? The flip changes
+-whether the target gets flipped, so behind the gate the target is flipped as well.
++whether the target gets flipped, so behind the gate the target is flipped as well, compared
++with the output without the error.
+ 
+ $X$ exchanges the two projectors, $XP_0 = P_1X$ and $XP_1 = P_0X$:
+ 
+diff --git a/Game/Levels/Induction/L05_Congr.lean b/Game/Levels/Induction/L05_Congr.lean
+--- a/Game/Levels/Induction/L05_Congr.lean
++++ b/Game/Levels/Induction/L05_Congr.lean
+@@ -17,8 +17,7 @@
+ 
+ `trace_finSum : trace (∑ s, f s) = ∑ s, trace (f s)`
+ 
+-In this level you state a fact for every index yourself. Type `∀` as `\\forall`, or click it
+-in the Symbols tab of the inventory. It is followed by the index and a comma: `∀ s, …`.
++In this level you state a fact for every index yourself. Type `∀` as `\\forall`. It is followed by the index and a comma: `∀ s, …`.
+ "
+ 
+ namespace QI
+@@ -45,7 +44,7 @@
+ end QI
+ 
+ Conclusion "
+-This identity returns in Matrix Product State World, for a tensor in canonical form. The
++This identity returns in Matrix Product State World I, for a tensor in canonical form. The
+ same algebra is the reason a quantum channel preserves the trace.
+ 
+ The remaining levels of this world build registers of any number of qubits.
+diff --git a/Game/Levels/Induction/L06_AllSites.lean b/Game/Levels/Induction/L06_AllSites.lean
+--- a/Game/Levels/Induction/L06_AllSites.lean
++++ b/Game/Levels/Induction/L06_AllSites.lean
+@@ -20,7 +20,7 @@
+ 
+ namespace QI
+ 
+-/-- Operators that act on every site multiply site by site. -/
++/-- $A$ on every site times $B$ on every site is $AB$ on every site. -/
+ Statement tpow_mul {k : Nat} (A B : Mat k) (n : Nat) : tpow A n * tpow B n = tpow (A * B) n := by
+   Hint (hidden := true) "Do induction on `n`: first a register of one site, then one site more. Type `induction n with n ih`."
+   induction n with n ih
+diff --git a/Game/Levels/Induction/L07_AllSquare.lean b/Game/Levels/Induction/L07_AllSquare.lean
+--- a/Game/Levels/Induction/L07_AllSquare.lean
++++ b/Game/Levels/Induction/L07_AllSquare.lean
+@@ -12,14 +12,14 @@
+ This rule is handed to you. It is proved by induction, as level 6 was: one site by
+ `tpow_zero`, one site more by `tpow_succ`, the induction hypothesis and `one_kron_one : 1 ⊗ 1 = 1`.
+ 
+-Now suppose an operator $A$ squares to one. Then so does $A$ on every site of a register,
+-whatever its size. The assumption is `h`. No induction is needed: level 6, `tpow_mul`, has
++Now suppose an operator $A$ squares to one. Then so does the operator with $A$ on every site of a
++register, whatever its size. The assumption is `h`. No induction is needed: level 6, `tpow_mul`, has
+ done it.
+ "
+ 
+ namespace QI
+ 
+-/-- If $A$ squares to one, so does $A$ on every site of a register. -/
++/-- If $A$ squares to one, so does the operator with $A$ on every site of a register. -/
+ Statement tpow_sq {k : Nat} (A : Mat k) (h : A * A = 1) (n : Nat) : tpow A n * tpow A n = 1 := by
+   Hint "Use `tpow_mul` to move the square inside `tpow`, replace `A * A` with the assumption, and finish with `tpow_one`."
+   Hint (hidden := true) "Type `rw [tpow_mul, h, tpow_one]`."
+diff --git a/Game/Levels/Induction/L09_ProductStates.lean b/Game/Levels/Induction/L09_ProductStates.lean
+--- a/Game/Levels/Induction/L09_ProductStates.lean
++++ b/Game/Levels/Induction/L09_ProductStates.lean
+@@ -13,12 +13,12 @@
+ 
+ `kpow_succ : kpow v (n + 1) = kpow v n ⊗ᵥ v`
+ 
+-An operator that acts on every site acts on such a state site by site.
++The same operator on every site acts on such a state site by site.
+ "
+ 
+ namespace QI
+ 
+-/-- An operator on every site acts on a product state site by site. -/
++/-- The same operator on every site acts site by site on a product state with the same vector on every site. -/
+ Statement tpow_mulVec {k : Nat} (A : Mat k) (v : Vec k) (n : Nat) : tpow A n *ᵥ kpow v n = kpow (A *ᵥ v) n := by
+   Hint (hidden := true) "Do induction on `n`: first a register of one site, then one site more. Type `induction n with n ih`."
+   induction n with n ih
+diff --git a/Game/Levels/Logic.lean b/Game/Levels/Logic.lean
+--- a/Game/Levels/Logic.lean
++++ b/Game/Levels/Logic.lean
+@@ -13,7 +13,7 @@
+ Title "Logic World"
+ 
+ Introduction "
+-So far every goal was an equation and every step a rewrite. Physics is full of statements
++So far every goal was an equation and almost every step a rewrite. Physics is full of statements
+ of another shape: *if* two operators commute, *then* …; *for every* state …; *there is* an
+ inverse. In this world you learn how Lean writes such statements and the moves that prove
+ them: `exact`, `intro`, `apply`, `constructor`, `cases` and `use`.
+diff --git a/Game/Levels/Logic/L02_BothSides.lean b/Game/Levels/Logic/L02_BothSides.lean
+--- a/Game/Levels/Logic/L02_BothSides.lean
++++ b/Game/Levels/Logic/L02_BothSides.lean
+@@ -19,9 +19,9 @@
+   have h2 : X * (X * A) = X * (X * B)
+   Hint "This follows from `h` by rewriting."
+   rw [h]
+-  Hint "You now have `h2`. Remove the two factors of `X` on each side of it: regroup both sides, then use `X_sq` and `one_mul`, all inside `h2`."
++  Hint "You now have `{h2}`. Remove the two factors of `X` on each side of it: regroup both sides, then use `X_sq` and `one_mul`, all inside `{h2}`."
+   rw [← mul_assoc, ← mul_assoc, X_sq, one_mul, one_mul] at h2
+-  Hint "`h2` is now the goal."
++  Hint "`{h2}` now says exactly what the goal says."
+   exact h2
+ 
+ end QI
+diff --git a/Game/Levels/Logic/L06_States.lean b/Game/Levels/Logic/L06_States.lean
+--- a/Game/Levels/Logic/L06_States.lean
++++ b/Game/Levels/Logic/L06_States.lean
+@@ -15,8 +15,7 @@
+ `one_mulVec : 1 *ᵥ ψ = ψ`
+ 
+ A goal that begins with `∀` is proved like an implication: `intro ψ` fixes an arbitrary
+-state and names it `ψ`. Type `ψ` as `\\psi`, or click it in the Symbols tab of the
+-inventory.
++state and names it `ψ`. Type `ψ` as `\\psi`.
+ "
+ 
+ namespace QI
+diff --git a/Game/Levels/Logic/L07_And.lean b/Game/Levels/Logic/L07_And.lean
+--- a/Game/Levels/Logic/L07_And.lean
++++ b/Game/Levels/Logic/L07_And.lean
+@@ -27,7 +27,7 @@
+   exact H_X_H
+   Hint "For the second part, write `Z` as `H * X * H`: the rule `H_X_H`, read from right to left."
+   rw [← H_X_H]
+-  Hint "The goal is `H * (H * X * H) * H = X`. Cancel the two factors of `H` on the left."
++  Hint "The goal is `H * (H * X * H) * H = X`. Cancel the two factors `H` at the start."
+   rw [← mul_assoc, ← mul_assoc, H_sq, one_mul]
+   rw [mul_assoc, H_sq, mul_one]
+ 
+diff --git a/Game/Levels/Logic/L09_Define.lean b/Game/Levels/Logic/L09_Define.lean
+--- a/Game/Levels/Logic/L09_Define.lean
++++ b/Game/Levels/Logic/L09_Define.lean
+@@ -19,7 +19,7 @@
+ 
+ So prepare before you propose. With `have`, as in level 2, state the conclusion of `inv_mul`
+ for $X$ and $Z$ as one claim `h`: the two equations in the same order, joined by `∧`. Type
+-`∧` as `\\and`, or click it in the Symbols tab of the inventory. Lean asks you to prove
++`∧` as `\\and`. Lean asks you to prove
+ the claim first, and then returns to the goal with `h` among your assumptions. Prove the
+ claim from `inv_mul`, take it apart with `cases`, and then propose the operator. When
+ several goals are open, you work on the first.
+diff --git a/Game/Levels/MPS/L05_GHZ.lean b/Game/Levels/MPS/L05_GHZ.lean
+--- a/Game/Levels/MPS/L05_GHZ.lean
++++ b/Game/Levels/MPS/L05_GHZ.lean
+@@ -24,7 +24,7 @@
+ 
+ namespace QI
+ 
+-/-- In the GHZ state the configuration of all zeros has amplitude one, and a configuration that begins with a zero followed by a one has amplitude zero. -/
++/-- In the unnormalised GHZ state the configuration of all zeros has amplitude one, and a configuration that begins with a zero followed by a one has amplitude zero. -/
+ Statement ghz_amp (n : Nat) (w : List (Fin 2)) :
+     amp ghz (List.replicate (n + 1) 0) = 1 ∧ amp ghz (0 :: 1 :: w) = 0 := by
+   constructor
+diff --git a/Game/Levels/MPS/L09_Transfer.lean b/Game/Levels/MPS/L09_Transfer.lean
+--- a/Game/Levels/MPS/L09_Transfer.lean
++++ b/Game/Levels/MPS/L09_Transfer.lean
+@@ -10,7 +10,7 @@
+ `E_def : E A = ∑ s, A s ⊗ conj (A s)`
+ 
+ `wsum n f` is the sum of `f w` over all configurations `w` of a chain of `n` sites. The
+-empty chain has one configuration: `wsum_zero : wsum 0 f = f []`. You will also need
++empty chain has one configuration, the empty list `[]`, so `wsum_zero : wsum 0 f = f []`. You will also need
+ `conj_one : conj 1 = 1`.
+ 
+ If `f` factorises as (first site) times (rest of the chain), the sum over $n + 1$ sites
+diff --git a/Game/Levels/MPS2/L01_OneQubit.lean b/Game/Levels/MPS2/L01_OneQubit.lean
+--- a/Game/Levels/MPS2/L01_OneQubit.lean
++++ b/Game/Levels/MPS2/L01_OneQubit.lean
+@@ -6,8 +6,8 @@
+ 
+ Introduction "
+ Matrix Product State World I studied the amplitudes on a ring and ended with their squared
+-norm. This world builds the whole state, as a vector of the register of Induction World,
+-for qubits.
++norm. This world builds the whole state for qubits, as a vector of the register of Induction
++World.
+ 
+ Take matrices $A_0$ and $A_1$ of bond dimension $D$ and a matrix $B$ of the same size. On
+ $n + 1$ qubits they define the vector
+diff --git a/Game/Levels/MPS2/L02_SameEnds.lean b/Game/Levels/MPS2/L02_SameEnds.lean
+--- a/Game/Levels/MPS2/L02_SameEnds.lean
++++ b/Game/Levels/MPS2/L02_SameEnds.lean
+@@ -20,8 +20,14 @@
+ 
+ /-- If $P^2 = P$, then $\operatorname{tr}(PBP) = \operatorname{tr}(BP)$. -/
+ Statement trace_same {n : Nat} {P : Mat n} (h : P * P = P) (B : Mat n) : trace (P * B * P) = trace (B * P) := by
++  Hint "Move the `P` at the back to the front with `trace_mul_comm`, so that it meets the other one."
++  Hint (hidden := true) "Type `rw [trace_mul_comm]`."
+   rw [trace_mul_comm]
++  Hint "Regroup with `← mul_assoc` so that `P * P` appears, then replace it with `h`."
++  Hint (hidden := true) "Type `rw [← mul_assoc, h]`."
+   rw [← mul_assoc, h]
++  Hint "The two sides differ only in the order of the two factors under the trace."
++  Hint (hidden := true) "Type `rw [trace_mul_comm]`."
+   rw [trace_mul_comm]
+ 
+ end QI
+diff --git a/Game/Levels/MPS2/L06_Ring.lean b/Game/Levels/MPS2/L06_Ring.lean
+--- a/Game/Levels/MPS2/L06_Ring.lean
++++ b/Game/Levels/MPS2/L06_Ring.lean
+@@ -29,7 +29,7 @@
+ 
+ end QI
+ 
+-Conclusion "Both weights are one. Level 5 of Matrix Product State World I found the same pattern in the amplitudes: one for a uniform configuration, zero across a domain wall. That the coefficients of `mpsVec` are those amplitudes is the reading of level 1, which the game does not prove."
++Conclusion "Both weights are one. Level 5 of Matrix Product State World I found the same pattern in the amplitudes: one for a uniform configuration, zero for a configuration with a domain wall. That the coefficients of `mpsVec` are those amplitudes is the reading of level 1, which the game does not prove."
+ 
+ NewTheorem QI.ghz_vec_boundary QI.trace_P0 QI.trace_P1
+ 
+diff --git a/Game/Levels/MPS2/L07_GHZ.lean b/Game/Levels/MPS2/L07_GHZ.lean
+--- a/Game/Levels/MPS2/L07_GHZ.lean
++++ b/Game/Levels/MPS2/L07_GHZ.lean
+@@ -10,7 +10,7 @@
+ 
+ `ghzState_def : ghzState n = c • (kpow ket0 n + kpow ket1 n)`, with $c = 1/\\sqrt{2}$,
+ 
+-and proved how an operator on every qubit acts on a product state,
++and proved how the same operator on every qubit acts on a product state,
+ 
+ `tpow_mulVec : tpow A n *ᵥ kpow v n = kpow (A *ᵥ v) n`,
+ 
+@@ -35,7 +35,7 @@
+ 
+ end QI
+ 
+-Conclusion "Up to the factor $c$, two matrices of size $2 \\times 2$ describe the GHZ state for every number of qubits. You proved the symmetry on the vector of the register, where the flip exchanges $|00\\cdots0\\rangle$ and $|11\\cdots1\\rangle$. A remark that this world does not prove: in the tensor the flip exchanges the two projectors, and since $XP_0X = P_1$ and $XP_1X = P_0$ this is a conjugation of both matrices with $X$, a change of gauge as in level 3."
++Conclusion "Up to the factor $c$, two matrices of size $2 \\times 2$ describe the GHZ state for every number of qubits. You proved the symmetry on the vector of the register, where the flip exchanges $|00\\cdots0\\rangle$ and $|11\\cdots1\\rangle$. A remark that this world does not prove: in the tensor the flip exchanges the two projectors, and since $XP_0X = P_1$ and $XP_1X = P_0$ this is a conjugation of both matrices with $X$, a change of gauge as in levels 2 and 3 of Matrix Product State World I."
+ 
+ NewTheorem QI.ghz_vec
+ 
+diff --git a/Game/Levels/ManyQubit.lean b/Game/Levels/ManyQubit.lean
+--- a/Game/Levels/ManyQubit.lean
++++ b/Game/Levels/ManyQubit.lean
+@@ -19,10 +19,10 @@
+ located and can be undone; a chain of $n + 1$ qubits corrects up to $n/2$ flips, rounded
+ down. (These counts are said in words. The levels prove the relations they rest on.)
+ 
+-It needs one new object. Induction World ended with a register of $n + 1$ qubits and with
++The code needs one new object. Induction World ended with a register of $n + 1$ qubits and with
+ operators that act on every qubit; the code needs an operator that acts on one chosen
+ qubit. Levels 1 to 3 introduce it. Levels 4 to 9 build the code, and point back to
+-the levels of Stabilizer Code World that they carry to any length.
++the levels of Stabilizer Code World whose results they carry to any length.
+ 
+ The qubits of the register are numbered $0, 1, \\ldots, n$ from the left, so $n$ is the number of
+ the last one. Statements in this world hold for every $n$.
+diff --git a/Game/Levels/ManyQubit/L07_Syndrome.lean b/Game/Levels/ManyQubit/L07_Syndrome.lean
+--- a/Game/Levels/ManyQubit/L07_Syndrome.lean
++++ b/Game/Levels/ManyQubit/L07_Syndrome.lean
+@@ -21,8 +21,7 @@
+ register: $n + 1$ systems of dimension $2$, that is $2^{n+1}$.
+ 
+ When you apply it, two goals remain, in this order: that the check and the error
+-anticommute, and that the check fixes $\\psi$. Type `ψ` as `\\psi`, or click it in the
+-Symbols tab of the inventory.
++anticommute, and that the check fixes $\\psi$. Type `ψ` as `\\psi`.
+ "
+ 
+ namespace QI
+@@ -43,8 +42,8 @@
+ end QI
+ 
+ Conclusion "
+-On a chain of at least two qubits, a bit flip on any qubit is detected by a neighbouring
+-check: by the check to its right, as you proved, or, for the last qubit, by the check to
++On a chain of at least two qubits, a bit flip on any qubit of a code state is detected by
++a neighbouring check: by the check to its right, as you proved, or, for the last qubit, by the check to
+ its left. A chain of one qubit has no checks. On two qubits both single flips give the same sign; from three qubits on, the pattern of signs says which qubit was flipped. A phase flip is not detected by any of
+ these checks, on a chain of any length.
+ "
+diff --git a/Game/Levels/ManyQubit/L08_GHZ.lean b/Game/Levels/ManyQubit/L08_GHZ.lean
+--- a/Game/Levels/ManyQubit/L08_GHZ.lean
++++ b/Game/Levels/ManyQubit/L08_GHZ.lean
+@@ -52,7 +52,7 @@
+ unchanged by every neighbour check and by a flip of all qubits. These operators commute:
+ the checks with one another because they are made of $Z$ alone, and with the flip of all
+ qubits by the next level. The GHZ state is the only state, up to a factor, that all of
+-them fix: the checks allow only $|00\\cdots0\\rangle$ and $|11\\cdots1\\rangle$, and the flip, which exchanges the
++them fix: the checks allow only combinations of $|00\\cdots0\\rangle$ and $|11\\cdots1\\rangle$, and the flip, which exchanges the
+ two, forces equal coefficients. It is a stabilizer state. (The uniqueness is said in
+ words.)
+ "
+diff --git a/Game/Levels/Measurement/L01_Orthogonal.lean b/Game/Levels/Measurement/L01_Orthogonal.lean
+--- a/Game/Levels/Measurement/L01_Orthogonal.lean
++++ b/Game/Levels/Measurement/L01_Orthogonal.lean
+@@ -12,8 +12,7 @@
+ 
+ `inner_ket0_ket1 : ⟪ket0, ket1⟫ = 0` and `inner_ket1_ket0 : ⟪ket1, ket0⟫ = 0`.
+ 
+-The brackets are in the Symbols tab of the inventory; you can also type `⟪` as `\\<<` and
+-`⟫` as `\\>>`.
++Type the brackets `⟪` as `\\<<` and `⟫` as `\\>>`.
+ "
+ 
+ namespace QI
+diff --git a/Game/Levels/Measurement/L03_Superposition.lean b/Game/Levels/Measurement/L03_Superposition.lean
+--- a/Game/Levels/Measurement/L03_Superposition.lean
++++ b/Game/Levels/Measurement/L03_Superposition.lean
+@@ -23,7 +23,7 @@
+ 
+ namespace QI
+ 
+-/-- An equal superposition of two normalised, mutually orthogonal states is normalised. -/
++/-- The equal superposition $c(u + v)$ of two normalised, mutually orthogonal states is normalised. -/
+ Statement super_norm {n : Nat} (u v : Vec n) (hu : ⟪u, u⟫ = 1) (hv : ⟪v, v⟫ = 1)
+     (huv : ⟪u, v⟫ = 0) (hvu : ⟪v, u⟫ = 0) : ⟪c • (u + v), c • (u + v)⟫ = 1 := by
+   Hint "Pull the two numbers out: the right one with `inner_smul_right`, the left one with `inner_smul_left`, which gives `conj c`; and `conj_c` says that this is `c`."
+@@ -54,7 +54,7 @@
+   Hint (hidden := true) "Type `rw [← two_mul]`."
+   rw [← two_mul]
+   tidy
+-  Hint "What remains is `c * (c * 2) = 1`. Move the bracket so that it reads `c * c * 2`, which is `c_norm`."
++  Hint "What remains is `c * (c * 2) = 1`. Move the bracket so that it reads `c * c * 2 = 1`, which is `c_norm`."
+   rw [← mul_assoc, c_norm]
+ 
+ end QI
+diff --git a/Game/Levels/Measurement/L05_TwoOutcomes.lean b/Game/Levels/Measurement/L05_TwoOutcomes.lean
+--- a/Game/Levels/Measurement/L05_TwoOutcomes.lean
++++ b/Game/Levels/Measurement/L05_TwoOutcomes.lean
+@@ -61,7 +61,7 @@
+ 
+ end QI
+ 
+-Conclusion "The first half belongs to the projection postulate: for a projective measurement on a normalised state, whenever the outcome of $P$ occurs, so that $P\\psi$ is not zero, the state afterwards is $P\\psi$ divided by its norm, and the square of that norm is the Born weight. The game states this in words and does not form the normalised vector. The second half says that the two weights add up to one. For a projective measurement they are the probabilities of the two outcomes, which therefore exhaust the possibilities. The identity itself uses only $P + Q = 1$."
++Conclusion "The first half belongs to the projection postulate: for a projective measurement on a normalised state, whenever the outcome of $P$ occurs, so that $P\\psi$ is not zero, the state afterwards is $P\\psi$ divided by its norm, and the square of that norm is the Born weight. The game states this in words and does not form the normalised vector. The second half says that the two weights add up to $\\langle\\psi|\\psi\\rangle$, which is one for a normalised state. For a projective measurement they are the probabilities of the two outcomes, which therefore exhaust the possibilities. The identity itself uses only $P + Q = 1$."
+ 
+ NewTheorem QI.inner_mulVec_left QI.add_mulVec QI.ketp_norm
+ 
+diff --git a/Game/Levels/Measurement/L08_Error.lean b/Game/Levels/Measurement/L08_Error.lean
+--- a/Game/Levels/Measurement/L08_Error.lean
++++ b/Game/Levels/Measurement/L08_Error.lean
+@@ -19,7 +19,7 @@
+ 
+ namespace QI
+ 
+-/-- An error that anticommutes with a Hermitian check makes the state orthogonal to the original. -/
++/-- If a Hermitian check fixes a vector, an error that anticommutes with the check sends that vector to one orthogonal to it. -/
+ Statement error_orth {n : Nat} {S F : Mat n} {ψ : Vec n} (hS : Sᴴ = S)
+     (hSF : S * F = -(F * S)) (hψ : S *ᵥ ψ = ψ) : ⟪ψ, F *ᵥ ψ⟫ = 0 := by
+   Hint "Use level 7 for the states `ψ` and `F *ᵥ ψ`, and tell it which operator is meant."
+diff --git a/Game/Levels/Pauli.lean b/Game/Levels/Pauli.lean
+--- a/Game/Levels/Pauli.lean
++++ b/Game/Levels/Pauli.lean
+@@ -15,8 +15,8 @@
+ Introduction "
+ Welcome. In this world you learn to prove equations between operators on a single qubit.
+ 
+-You are given four facts about the Pauli operators and derive everything else from them
+-by rewriting. You do not need to have used Lean before.
++You are given three facts about the Pauli operators, a few definitions and the usual rules
++of algebra, and you derive everything else by rewriting. You do not need to have used Lean before.
+ "
+ 
+ Conclusion "
+diff --git a/Game/Levels/Pauli/L02_Rw.lean b/Game/Levels/Pauli/L02_Rw.lean
+--- a/Game/Levels/Pauli/L02_Rw.lean
++++ b/Game/Levels/Pauli/L02_Rw.lean
+@@ -12,7 +12,7 @@
+  The tactic `rw [X_sq]` finds `X * X` in the goal
+ and replaces it by `1`.
+ 
+-Your facts are listed on the right. Click one to read its statement.
++Your facts are listed in the inventory. Click one to read its statement.
+ "
+ 
+ namespace QI
+diff --git a/Game/Levels/Probability.lean b/Game/Levels/Probability.lean
+--- a/Game/Levels/Probability.lean
++++ b/Game/Levels/Probability.lean
+@@ -13,7 +13,7 @@
+ Title "Probability World"
+ 
+ Introduction "
+-Every statement so far was an equation. This world proves statements of two other kinds:
++Measurement World focused on equations. This world proves statements of two other kinds:
+ that two things are different, $A \\neq B$, and inequalities between numbers, such as $0 \\le p$
+ and $p \\le 1$.
+ 
+diff --git a/Game/Levels/Probability/L03_Different.lean b/Game/Levels/Probability/L03_Different.lean
+--- a/Game/Levels/Probability/L03_Different.lean
++++ b/Game/Levels/Probability/L03_Different.lean
+@@ -6,11 +6,12 @@
+ 
+ Introduction "
+ The states $|0\\rangle$ and $|1\\rangle$ are orthogonal, and $|0\\rangle$ is normalised. If they were the same
+-vector, the overlaps $\\langle 0|1\\rangle = 0$ and $\\langle 0|0\\rangle = 1$ would be the same number.
++vector, the overlaps $\\langle 0|1\\rangle$ and $\\langle 0|0\\rangle$ would be the same number, but they are $0$ and $1$.
+ 
+-This time work forwards. State the known overlap as a fact with `have`, and change it with
+-`rw … at` until it says `1 = 0`. For a fact named `h1`, the line `rw [ket0_ket1] at h1`
+-rewrites inside `h1` and leaves the goal alone, as in level 1 of Logic World.
++Start with `intro h` to assume `ket0 = ket1`. Then work forwards. State the known overlap
++as a fact with `have`, and change it with `rw … at` until it says `1 = 0`. For a fact named
++`h1`, the line `rw [← h] at h1` rewrites inside `h1` and leaves the goal alone, as in
++level 1 of Logic World.
+ "
+ 
+ namespace QI
+@@ -21,7 +22,10 @@
+   Hint (strict := true) (hidden := true) "State the overlap that is known to be zero, `⟪ket0, ket1⟫ = 0`, as a fact `h1`."
+   Hint (strict := true) (hidden := true) "Type `have h1 : ⟪ket0, ket1⟫ = 0`."
+   have h1 : ⟪ket0, ket1⟫ = 0
++  Hint (hidden := true) "First prove the fact itself: it is the theorem `inner_ket0_ket1`."
+   exact inner_ket0_ket1
++  Hint "The assumption `{h}` says `ket0 = ket1`. Rewrite `{h1}` with `{h}` from right to left, so that it is about `⟪ket0, ket0⟫`, then evaluate that overlap with `inner_ket0_ket0`."
++  Hint (hidden := true) "Type `rw [← {h}, inner_ket0_ket0] at {h1}`."
+   rw [← h, inner_ket0_ket0] at h1
+   Hint "`{h1}` now says `1 = 0`. That is impossible: apply `one_ne_zero`."
+   Hint (hidden := true) "Type `apply one_ne_zero`."
+diff --git a/Game/Levels/Probability/L08_AtMostOne.lean b/Game/Levels/Probability/L08_AtMostOne.lean
+--- a/Game/Levels/Probability/L08_AtMostOne.lean
++++ b/Game/Levels/Probability/L08_AtMostOne.lean
+@@ -22,6 +22,8 @@
+   have e : ⟪ψ, P *ᵥ ψ⟫ + ⟪ψ, Q *ᵥ ψ⟫ = 1
+   Hint "Combine the two inner products into one with `← inner_add_right` and the two actions into one with `← add_mulVec`. Then use `h`: the identity does nothing, and `ψ` is normalised."
+   rw [← inner_add_right, ← add_mulVec, h, one_mulVec, hn]
++  Hint "Now `{e}` is available. Write the `1` on the right of the goal as the sum of the two weights: rewrite with `{e}` from right to left."
++  Hint (hidden := true) "Type `rw [← {e}]`."
+   rw [← e]
+   Hint "The goal has the form `a ≤ a + b`. It holds if `b` is not negative."
+   Hint (hidden := true) "Type `apply le_add_of_nonneg_right`."
+diff --git a/Game/Levels/Probability/L10_NotCommute.lean b/Game/Levels/Probability/L10_NotCommute.lean
+--- a/Game/Levels/Probability/L10_NotCommute.lean
++++ b/Game/Levels/Probability/L10_NotCommute.lean
+@@ -5,7 +5,7 @@
+ Title "X and Z do not commute"
+ 
+ Introduction "
+-Pauli World began with `X_mul_Z : X * Z = -(Z * X)`. By itself this did not say that $X$
++Pauli World gave you `X_mul_Z : X * Z = -(Z * X)`. By itself this did not say that $X$
+ and $Z$ fail to commute: if $ZX$ were zero, both $XZ = -ZX$ and
+ $XZ = ZX$ would hold.
+ 
+@@ -36,11 +36,12 @@
+ end QI
+ 
+ Conclusion "
+-The anticommutation of Pauli World now has its usual meaning: $X$ and $Z$ do not commute.
++The anticommutation of Pauli World now has its usual consequence: $X$ and $Z$ do not commute.
+ Two operators with a common eigenbasis commute, so $X$ and $Z$ have none.
+ 
+ In this world you proved that vectors are different, that a detected error changes a
+-state, and that the two weights of a measurement with two outcomes are probabilities.
++state, and that the two weights of a projective measurement with two outcomes on a normalised state are
++probabilities.
+ "
+ 
+ NewTheorem QI.certain_outcome
+diff --git a/Game/Levels/Stabilizer/L03_Subspace.lean b/Game/Levels/Stabilizer/L03_Subspace.lean
+--- a/Game/Levels/Stabilizer/L03_Subspace.lean
++++ b/Game/Levels/Stabilizer/L03_Subspace.lean
+@@ -13,8 +13,7 @@
+ 
+ `mulVec_add : A *ᵥ (u + v) = A *ᵥ u + A *ᵥ v` and `mulVec_smul : A *ᵥ (z • u) = z • (A *ᵥ u)`.
+ 
+-The assumptions are named `hψ` and `hφ`. Type `ψ` as `\\psi` and `φ` as `\\phi`, or click
+-them in the Symbols tab of the inventory.
++The assumptions are named `hψ` and `hφ`. Type `ψ` as `\\psi` and `φ` as `\\phi`.
+ "
+ 
+ namespace QI
+diff --git a/Game/Levels/Stabilizer/L06_CommFixed.lean b/Game/Levels/Stabilizer/L06_CommFixed.lean
+--- a/Game/Levels/Stabilizer/L06_CommFixed.lean
++++ b/Game/Levels/Stabilizer/L06_CommFixed.lean
+@@ -2,7 +2,7 @@
+ 
+ World "Stabilizer"
+ Level 5
+-Title "Commuting keeps a state fixed"
++Title "Commuting preserves the fixed subspace"
+ 
+ Introduction "
+ In Logic World you proved `syndrome`: if $F$ anticommutes with $S$, and $S$ fixes $\\psi$, then
+@@ -18,8 +18,14 @@
+ /-- If $F$ commutes with $S$ and $S$ fixes $\psi$, then $S$ fixes $F\psi$. -/
+ Statement comm_fixed {n : Nat} : ∀ S F : Mat n, S * F = F * S →
+     ∀ ψ : Vec n, S *ᵥ ψ = ψ → S *ᵥ (F *ᵥ ψ) = F *ᵥ ψ := by
++  Hint "Name what the statement quantifies over and assumes: the two operators, the commutation, the state and the fact that the check fixes it."
++  Hint (hidden := true) "Type `intro S F h ψ hψ`."
+   intro S F h ψ hψ
++  Hint "Combine the two actions into one with `mulVec_mulVec`, then swap the two factors with `{h}`."
++  Hint (hidden := true) "Type `rw [mulVec_mulVec, {h}]`."
+   rw [mulVec_mulVec, h]
++  Hint "Now let `{S}` act first: split the action again with `← mulVec_mulVec`, then use `{hψ}`."
++  Hint (hidden := true) "Type `rw [← mulVec_mulVec, {hψ}]`."
+   rw [← mulVec_mulVec, hψ]
+ 
+ end QI
+diff --git a/Game/Levels/Stabilizer/L08_Recover.lean b/Game/Levels/Stabilizer/L08_Recover.lean
+--- a/Game/Levels/Stabilizer/L08_Recover.lean
++++ b/Game/Levels/Stabilizer/L08_Recover.lean
+@@ -5,7 +5,7 @@
+ Title "Undoing the error"
+ 
+ Introduction "
+-If at most one bit flip occurred, the syndrome $(-1, +1)$ says that the first qubit was
++If the qubits were in a code state and at most one bit flip occurred, the syndrome $(-1, +1)$ says that the first qubit was
+ flipped. The correction is to flip it again. This restores every state of the three
+ qubits, whether it is a code state or not, because $X^2 = 1$.
+ 
+@@ -18,8 +18,13 @@
+ /-- Flipping the first qubit twice restores the state. -/
+ Statement recover (ψ : Vec (2 * 2 * 2)) :
+     (X ⊗ (1 : Op) ⊗ (1 : Op)) *ᵥ ((X ⊗ (1 : Op) ⊗ (1 : Op)) *ᵥ ψ) = ψ := by
++  Hint "Combine the two actions into one with `mulVec_mulVec`, multiply the tensor products factor by factor with `kron_mul`, and use `X_sq`."
++  Hint (hidden := true) "Type `rw [mulVec_mulVec, kron_mul, kron_mul, X_sq]`."
+   rw [mulVec_mulVec, kron_mul, kron_mul, X_sq]
++  Hint (hidden := true) "Remove the factors `1` with `tidy`."
+   tidy
++  Hint "Only identities are left in the tensor product. `tidy` does not merge them: `one_kron_one` does, once for each `⊗`."
++  Hint (hidden := true) "Type `rw [one_kron_one, one_kron_one]`, then `tidy`."
+   rw [one_kron_one, one_kron_one]
+   tidy
+ 
+diff --git a/Game/Levels/Stabilizer/L10_LogicalX.lean b/Game/Levels/Stabilizer/L10_LogicalX.lean
+--- a/Game/Levels/Stabilizer/L10_LogicalX.lean
++++ b/Game/Levels/Stabilizer/L10_LogicalX.lean
+@@ -59,7 +59,7 @@
+ $|111\\rangle$ are different states, and that flipping qubits 2 and 3 together, which gives the
+ same syndrome $(-1, +1)$ as flipping qubit 1, is a different error. The two checks cannot
+ tell these two errors apart; that is why the code corrects only one flip. Applying the
+-correction of level 7 after the second error leaves $X \\otimes X \\otimes X$ in all: the stored qubit
++correction of level 7 after the flip of qubits 2 and 3 leaves $X \\otimes X \\otimes X$ in all: the stored qubit
+ is flipped.
+ "
+ 
+diff --git a/Game/Levels/TwoQubit/L01_MixedProduct.lean b/Game/Levels/TwoQubit/L01_MixedProduct.lean
+--- a/Game/Levels/TwoQubit/L01_MixedProduct.lean
++++ b/Game/Levels/TwoQubit/L01_MixedProduct.lean
+@@ -17,8 +17,8 @@
+ 
+ This level also hands you a tool. Since Pauli World you have removed factors `1` and double
+ minus signs by hand, with `mul_one`, `one_mul` and `neg_neg`. From here on the tactic `tidy`
+-does such routine steps wherever they stand in the goal, and nothing else. In later worlds
+-it also removes zeros. A rule that is in your list stays there, and you may still use it
++does such routine steps wherever they stand in the goal; it also removes zeros, which appear
++in later worlds, and does nothing else. A rule that is in your list stays there, and you may still use it
+ by hand.
+ "
+ 
+diff --git a/Game/Levels/TwoQubit/L04_Trace.lean b/Game/Levels/TwoQubit/L04_Trace.lean
+--- a/Game/Levels/TwoQubit/L04_Trace.lean
++++ b/Game/Levels/TwoQubit/L04_Trace.lean
+@@ -24,7 +24,7 @@
+ 
+ Conclusion "
+ This identity is the reason the squared norm of a translation-invariant matrix product
+-state on a ring is the trace of a power of its transfer matrix, as you will prove in Matrix Product State World.
++state on a ring is the trace of a power of its transfer matrix, as you will prove in Matrix Product State World I.
+ "
+ 
+ NewTheorem QI.trace_kron
+diff --git a/Game/Levels/TwoQubit/L07_Unitary.lean b/Game/Levels/TwoQubit/L07_Unitary.lean
+--- a/Game/Levels/TwoQubit/L07_Unitary.lean
++++ b/Game/Levels/TwoQubit/L07_Unitary.lean
+@@ -37,7 +37,7 @@
+     Hint (hidden := true) "Type `rw [kron_mul]`."
+     rw [kron_mul]
+   rw [adjoint_kron, kron_mul]
+-  Hint (hidden := true) "The sites carry `Uᴴ * U` and `Vᴴ * V`. Two of your four equations say what they are; then both sites carry the identity, which `one_kron_one` turns into `1`."
++  Hint (hidden := true) "The sites carry `Uᴴ * U` and `Vᴴ * V`. Two of your four equations say what they are; then both sites carry the identity, and `one_kron_one` turns `1 ⊗ 1` into `1`."
+   rw [h1, h3, one_kron_one]
+   rw [adjoint_kron, kron_mul]
+   rw [h2, h4, one_kron_one]
+diff --git a/Game/Levels/TwoQubit/L08_Kets.lean b/Game/Levels/TwoQubit/L08_Kets.lean
+--- a/Game/Levels/TwoQubit/L08_Kets.lean
++++ b/Game/Levels/TwoQubit/L08_Kets.lean
+@@ -42,7 +42,7 @@
+ end QI
+ 
+ Conclusion "
+-A product state stays a product state under a product of operators.
++A tensor product of operators sends a product vector to the tensor product of the two output vectors.
+ "
+ 
+ NewDefinition QI.ket0 QI.ket1 QI.kprod
+diff --git a/Game/Levels/TwoQubit/L10_Slide.lean b/Game/Levels/TwoQubit/L10_Slide.lean
+--- a/Game/Levels/TwoQubit/L10_Slide.lean
++++ b/Game/Levels/TwoQubit/L10_Slide.lean
+@@ -15,7 +15,7 @@
+ 
+ namespace QI
+ 
+-/-- A bit flip on one half of the Bell state equals a bit flip on the other half. -/
++/-- On the Bell state, a bit flip on one half has the same effect as a bit flip on the other half. -/
+ Statement slide_X : (X ⊗ 1) *ᵥ Phi = (1 ⊗ X) *ᵥ Phi := by
+   Hint (strict := true) (hidden := true) "State as `h` that flipping both qubits and then the first one again does the same to `Phi` as flipping the second."
+   have h : (X ⊗ 1) *ᵥ ((X ⊗ X) *ᵥ Phi) = (1 ⊗ X) *ᵥ Phi
