@@ -24,6 +24,6 @@ Statement : ¬ obey (fun r c => if r = c then 0 else 1/2) := by
   Hint (hidden := true) "Try `norm_num [meetPay] at {h}`."
   norm_num [meetPay] at h
 
-Conclusion "The second device also correlates the messages, but it makes disobedience profitable. Correlation alone tells us how the messages depend on each other. Incentives tell us whether the device supports an equilibrium."
+Conclusion "The second device also makes the messages depend on each other: they always differ. But it makes disobedience profitable. Correlation alone tells us how the messages depend on each other. Incentives tell us whether the device supports an equilibrium."
 
 NewTactic specialize

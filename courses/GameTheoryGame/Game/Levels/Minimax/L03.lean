@@ -4,7 +4,7 @@ open GT
 
 World "Minimax"
 Level 3
-Title "A finite minimax certificate"
+Title "A saddle-point certificate"
 
 Introduction "A saddle point combines two guarantees. The statement `fairSaddle p q v` first requires valid probabilities `p` and `q`. Then it asks that every column mixture against `p` give the row player at least `v`, and every row mixture against `q` give the row player at most `v`.
 

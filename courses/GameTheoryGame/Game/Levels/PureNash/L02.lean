@@ -13,6 +13,9 @@ Here `strategic dilemma` uses our table as that game. In `profile true true` bot
 /-- A strategic game with two players. Each chooses a Boolean, and the table supplies the utility of each player at the joint profile. -/
 DefinitionDoc GT.strategic as "strategic" insert "strategic"
 
+/-- `IsNashEquilibrium G σ` holds when, for every player `i` and every alternative strategy `s'` of that player, changing only `i`’s strategy to `s'` gives `i` a payoff no larger than at `σ`. -/
+DefinitionDoc IsNashEquilibrium as "IsNashEquilibrium" insert "IsNashEquilibrium"
+
 Statement : IsNashEquilibrium (strategic dilemma) (profile true true) := by
   Hint "A single indexed test should recover the two familiar best-response conditions."
   Hint (hidden := true) "An equivalence can rewrite the goal just like an equality. Use `strategic_iff` to switch descriptions."
@@ -39,5 +42,5 @@ Statement : IsNashEquilibrium (strategic dilemma) (profile true true) := by
   Hint (hidden := true) "Try `cases {b} <;> decide`."
   cases b <;> decide
 
-NewDefinition GT.strategic
+NewDefinition GT.strategic IsNashEquilibrium
 NewTheorem GT.strategic_iff

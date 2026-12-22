@@ -6,7 +6,7 @@ World "Signaling"
 Level 1
 Title "Who wants the credential?"
 
-Introduction "Assume the employer hires exactly the workers with degrees. In `signalPay high degree hired` the three Booleans mean, in order, high productivity, having a degree and getting the job. The result is the worker’s wage minus tuition. The job pays three. Tuition is paid even if the employer refuses to hire.
+Introduction "Assume the employer hires exactly the workers with degrees. In `signalPay high degree hired` the three Booleans mean, in order, high productivity, having a degree and getting the job. The result is the wage minus the worker’s cost of studying. The job pays three. Studying is easier for a high-productivity worker, so the cost is 1 for the high type and 4 for the low type. The cost is paid even if the employer refuses to hire.
 
 | Type | No degree, no job | Degree, job |
 |---|---|---|
@@ -15,7 +15,7 @@ Introduction "Assume the employer hires exactly the workers with degrees. In `si
 
 Show that only the high type wants the credential. The second inequality puts the credential on the left because we expect the low type to prefer going without it."
 
-/-- In `signalPay high degree hired` the worker gets three if hired and zero otherwise. A degree costs a high type one and a low type four regardless of whether the worker is hired. -/
+/-- In `signalPay high degree hired` the worker gets three if hired and zero otherwise. Earning a degree costs a high type one and a low type four in effort, regardless of whether the worker is hired. -/
 DefinitionDoc GT.signalPay as "signalPay" insert "signalPay"
 
 Statement : signalPay true false false < signalPay true true true ∧
@@ -24,11 +24,11 @@ Statement : signalPay true false false < signalPay true true true ∧
   Hint (hidden := true) "Separate the high worker’s comparison from the low worker’s comparison."
   Hint (hidden := true) "Try `constructor`."
   constructor
-  Hint "The high worker pays one for the degree and then earns three."
+  Hint "Studying costs the high worker one unit of effort, and the job then pays three."
   Hint (hidden := true) "Check that the resulting net payoff exceeds zero."
   Hint (hidden := true) "Try `decide`."
   decide
-  Hint "The low worker would have to pay four for the same job."
+  Hint "The low worker would need four units of effort to earn the same degree."
   Hint (hidden := true) "Check that the resulting net payoff is below zero."
   Hint (hidden := true) "Try `decide`."
   decide

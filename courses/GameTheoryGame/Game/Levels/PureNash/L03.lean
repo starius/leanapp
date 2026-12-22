@@ -29,4 +29,4 @@ Statement : ∃ r c, (dilemma true true).1 < (dilemma r c).1 ∧
   Hint (hidden := true) "Try `decide`."
   decide
 
-Conclusion "A stable outcome can leave both players worse off than another outcome. The difficulty is that a player could gain by breaking the agreement to cooperate."
+Conclusion "A stable outcome can be Pareto inefficient: both players would prefer another outcome. The difficulty is that each player could gain by breaking the agreement to cooperate."

@@ -8,7 +8,7 @@ Title "Check the other incentive"
 
 Introduction "Now ask the same question for the column firm. A change by this firm alters the second input of `dilemma`. Its payoff is the second entry of the resulting pair. Keep the row action `r` the same on both sides.
 
-Check that switching from cooperation to defection increases the column firm’s payoff for every row action. A row advantage alone would not establish this."
+Check that switching from cooperation to defection increases the column firm’s payoff for every row action. The previous level says nothing about the column firm, so its payoffs, the second entries, must be checked separately."
 
 Statement : ∀ r, (dilemma r false).2 < (dilemma r true).2 := by
   Hint "What must remain fixed while the column firm compares its actions?"

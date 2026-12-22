@@ -40,4 +40,4 @@ Statement : obey device ∧ obey (fun c r => device r c) := by
   Hint (hidden := true) "Try `cases {c} <;> cases {b} <;> norm_num [device, meetPay]`."
   cases c <;> cases b <;> norm_num [device, meetPay]
 
-Conclusion "The mediator uses two outcomes with positive probability. Each player’s recommendation predicts the other player’s action, even though each individual recommendation is fair."
+Conclusion "The mediator uses two outcomes with positive probability, and each friend’s recommendation predicts the other’s action. Compare independent play: if each friend picks a place by a fair coin, they meet only half the time, so each expects `1/2`. The mediator raises this to `1`. Here the mediator simply chooses between the two pure Nash equilibria. In some versions of Chicken, a game in which each of two drivers wants the other to swerve but a crash is worst for both, private recommendations can give the players a higher total expected payoff than any lottery over pure Nash equilibria."

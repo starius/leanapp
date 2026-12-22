@@ -15,7 +15,7 @@ To compute the potential `congestion a b`, count one for the first user on each 
 | Same | `2` | `2 + 2 = 4` | `1 + 2 = 3` |
 | Different | `1` | `1 + 1 = 2` | `1 + 1 = 2` |
 
-Let only you change from `a` to `alternative`. Prove that new potential minus old potential equals new cost minus old cost. Since costs are natural numbers, the goal moves terms across the equality to avoid subtracting when a value falls."
+Let only you change from `a` to `alternative`. Prove that new potential minus old potential equals new cost minus old cost. Subtraction of natural numbers stops at zero (in ℕ, `1 - 2 = 0`), so the goal avoids it. It states the same identity with additions only: new potential + old cost = old potential + new cost."
 
 /-- If you choose `a` and the other driver chooses `b`, `cost a b` is two on a shared road and one on a road you use alone. Lower cost is better. -/
 DefinitionDoc GT.cost as "cost" insert "cost"

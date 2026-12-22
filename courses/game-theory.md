@@ -23,18 +23,18 @@ method to a concrete next command, using the student's own binder names.
 | Dominance and elimination | Strict/weak comparisons, ties and successive deletion |
 | Mutual best responses | Pure Nash, coordination and welfare |
 | Lotteries | Probability, expected utility and the importance of the utility scale |
-| Mixing | Matching pennies and rock–paper–scissors |
+| Mixing | Matching pennies and the uniform equilibrium of rock–paper–scissors |
 | Minimax | Guaranteed payoffs, upper bounds and the value of a zero-sum game |
 | Trees | Observations, contingent plans and backward induction |
-| Bargaining | Credible continuation behavior and subgame perfection |
-| Information | Chance, information sets and the role of perfect recall |
-| Repetition | Finite horizons, discounting and cooperation incentives |
+| Bargaining | Credible continuation behavior, subgame perfection and an ultimatum game |
+| Information | Chance, information sets and perfect recall (the absent-minded driver) |
+| Repetition | Backward induction over a finite horizon, discounting and cooperation incentives |
 | Bayesian games | Hidden types, beliefs and both players' incentives |
-| Signaling | Education costs, Bayes’ rule and hiring after each signal |
-| Auctions | Second-price payments and truthful bidding under stated rules |
-| Correlation | Joint laws, private recommendations and both-player obedience |
+| Signaling | Education costs, Bayes’ rule and a separating perfect Bayesian equilibrium |
+| Auctions | Second-price (Vickrey) payments and truthful bidding under stated rules |
+| Correlation | Joint laws, recommendations, both-player obedience and the gain over independent fair coin flips |
 | Cooperation and matching | Coalition constraints, marginal contributions and blocking pairs |
-| Congestion and evolution | Potential differences, descent and a neutral-mutant example |
+| Congestion and evolution | Potential differences, descent and a neutral mutant against the ESS test |
 | From a fixed point to Nash | A conditional binary-game capstone connecting fixed points and equilibrium |
 | Finite games | Win/lose strategies and a finite sequential determinacy result |
 | Infinite games | Histories, strategies and prefix certificates for two open payoff sets |

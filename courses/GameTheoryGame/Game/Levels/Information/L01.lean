@@ -6,7 +6,7 @@ World "Information"
 Level 1
 Title "Read a chance node"
 
-Introduction "A machine finishes on time with probability `3/4`. Success earns `8`. Failure incurs a penalty of `4`, so the failure payoff is `-4`. Chance selects the outcome without trying to help either player.
+Introduction "A machine finishes on time with probability `3/4`. Success earns `8`. Failure incurs a penalty of `4`, so the failure payoff is `-4`. Chance is not a strategic player. It simply follows the stated probabilities.
 
 The expression `lottery (3/4) 8 (-4)` weights each payoff by its chance. Find the expected return `v` and compare it with receiving four for sure. This comparison assumes these figures are the utilities used to evaluate risk."
 

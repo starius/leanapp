@@ -6,7 +6,7 @@ World "Information"
 Level 4
 Title "When memory fails"
 
-Introduction "A driver is asked the same yes-or-no question twice but forgets the first visit. The two visits form one information set. A mixed strategy draws a complete pure plan in advance. With probability `p` it always says yes and otherwise always says no. Either plan gives probability zero of two different answers.
+Introduction "A driver is asked the same yes-or-no question twice but forgets the first visit. This is a simple version of what game theorists call the absent-minded driver, after Piccione and Rubinstein. The two visits form one information set. A mixed strategy draws a complete pure plan in advance. With probability `p` it always says yes and otherwise always says no. Either plan gives probability zero of two different answers.
 
 A behavioral strategy randomizes at each visit. Suppose it flips a fresh fair coin each time. Conditional on either first answer, the next answer differs with probability `1/2`. In each lottery below the prizes are themselves probabilities of disagreement. Prove the fresh draws yield a larger chance of disagreement."
 
@@ -24,4 +24,4 @@ Statement (p : ℚ) (hp : prob p) : lottery p 0 0 = 0 ∧ lottery (1/2) (1/2) (1
   Hint (hidden := true) "Try `norm_num [lottery]`."
   norm_num [lottery]
 
-Conclusion "Perfect recall is a key hypothesis in the usual equivalence of mixed and behavioral strategies in finite games. This driver forgets a previous visit."
+Conclusion "Kuhn’s theorem says that in finite games with perfect recall, every mixed strategy has a behavioral strategy with the same distribution over outcomes, and vice versa. This driver lacks perfect recall, and a behavioral strategy achieves something no mixed strategy can."

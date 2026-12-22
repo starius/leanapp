@@ -8,7 +8,7 @@ Title "The value of a signal"
 
 Introduction "A correct guess earns `1` and a wrong guess earns `0`. The states are equally likely. If the state is revealed first, the player can always copy it and earn one. How much is that information worth compared with a fixed guess?
 
-In the lottery, the first outcome is the true state, where a guess of `true` wins. The second is the false state, where a guess of `false` wins. Each `if guess then … else …` gives the reward in one state. Prove that either fixed guess earns strictly less on average than seeing the state first."
+The lottery’s first prize is the reward in state `true`, where guessing `true` wins. Its second prize is the reward in state `false`, where guessing `false` wins. Each `if guess then … else …` gives the reward in one state. Prove that either fixed guess earns strictly less on average than seeing the state first."
 
 Statement (guess : Bool) : lottery (1/2) (if guess then 1 else 0) (if guess then 0 else 1) < 1 := by
   Hint "Whichever fixed guess you choose, how many states does it get right?"

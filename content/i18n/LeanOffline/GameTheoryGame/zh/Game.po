@@ -2,7 +2,7 @@ msgid ""
 msgstr "Project-Id-Version: LeanOffline/GameTheoryGame\n"
 "Language: zh\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"X-Game-Revision: 6478fd2692ecb680fc2e8afb31a241ef37764784361bd979f225d85ed6e6b3dd\n"
+"X-Game-Revision: eae49d564c2afd15d8dcfa533a396bb12130071b123bb39a3a56542256ad67ec\n"
 "Last-Translator: Codex and Astra 6.3 Ultra\n"
 "X-Review-Scope: Reviewed against Lean statements and course context. Native-speaker review pending."
 
@@ -19,7 +19,7 @@ msgid "A Bayesian Nash equilibrium requires each type of buyer to be best respon
 "The function §0 extends §1 to both prices. The standard price saves the buyer one unit per purchase in either performance state, so it adds two to the doubled payoff. The premium price leaves it unchanged.\n"
 "\n"
 "Check §2 with the plan “buy exactly when demand is high” and a premium price. The buyer can change a purchase decision for a known type. The seller can change only the price."
-msgstr "贝叶斯纳什均衡要求每种类型的买家根据自己的信息作最优回应，不知道类型的卖家则按各类型的平均表现作最优回应。双方各自固定对方的策略。\n"
+msgstr "贝叶斯纳什均衡要求每种类型的买家根据自己的信息作出最优反应。卖家不知道买家的类型，因此要对自己在两种类型下的收益取平均，选择使平均收益最大的策略。双方各自固定对方的策略。\n"
 "\n"
 "函数 §0 将 §1 扩展到两种价格。标准价下，无论产品是否正常，每次购买都节省一单位，所以双倍收益增加二。高价下不变。\n"
 "\n"
@@ -47,7 +47,7 @@ msgstr "帕累托改进"
 msgid "A Pareto improvement makes at least one person better off and leaves everyone else at least as well off. Here look for something stronger. Can both firms earn strictly more than the §0 each receives at mutual defection?\n"
 "\n"
 "The two witnesses in §1 choose a new row and a new column. Each inequality compares a single firm’s old and new payoff. Both actions may change together, which the equilibrium test never allowed."
-msgstr "帕累托改进使至少一人受益，同时其他人的状况都不变差。这里请找一个更强的结果。两家企业能否都比双方违约时各得的 §0 严格赚得更多？\n"
+msgstr "帕累托改进使至少一人受益，同时其他人的状况都不变差。这里请找一个更强的结果。双方都背叛时，每家企业的收益都是 §0。能否让两家企业的收益都严格高于这个数？\n"
 "\n"
 "§1 中的两个见证选出新的一行和一列。每个不等式比较同一家企业原先和现在的收益。这里允许双方同时改变行动，而均衡检验只考虑单方改变。"
 
@@ -77,7 +77,7 @@ msgid "A bid is weakly dominant here if it earns at least as much as each altern
 "| No | No | Neither pays |\n"
 "\n"
 "Prove all four in one argument. A tie counts as a win. The test §5 determines the left outcome and §6 independently determines the right outcome."
-msgstr "这里，若对每个对手报价，某个出价的收益都不低于任何其他出价，它就是弱占优的。把左边的偏离报价 §0 与右边的如实报价 §1 比较。有四种可能。\n"
+msgstr "这里，若对每个对手出价，某个出价的收益都不低于任何其他出价，它就是弱占优的。把左边的偏离出价 §0 与右边的如实出价 §1 比较。有四种可能。\n"
 "\n"
 "| §2 赢吗？ | §3 赢吗？ | 比较 |\n"
 "|---|---|---|\n"
@@ -135,21 +135,23 @@ msgid "A contributes two alone and six after B."
 msgstr "A 单独贡献二，在 B 之后加入则贡献六。"
 
 #: Game/Levels/Coalitions/L04.lean:31
-msgid "A core allocation survives outside offers to coalitions. A stable matching survives mutually beneficial offers between a worker and a firm. The possible departures differ, so each test must specify who can leave together and what they can obtain."
-msgstr "核心中的分配经得起对联盟的外部邀约。稳定匹配经得起劳动者和企业之间互利配对的提议。两种情形下，能一起离开的参与者并不相同，因此检验时必须说明谁能一起离开，以及他们能得到什么。"
+msgid "In a core allocation, no coalition can do better on its own. In a stable matching, no worker and firm would both rather be together. The possible departures differ, so each test must say who can leave together and what they can obtain."
+msgstr "在核中的分配下，没有联盟能靠自己做得更好。在稳定匹配下，没有哪一对劳动者和企业都更愿意彼此配对。两种情形下可能的离开方式不同，因此每项检验都必须说明谁能一起离开，以及他们能得到什么。"
 
 #. §0: `1`
 #. §1: `0`
 #. §2: `true`
-#. §3: `false`
-#. §4: `if guess then … else …`
+#. §3: `true`
+#. §4: `false`
+#. §5: `false`
+#. §6: `if guess then … else …`
 #: Game/Levels/Information/L03.lean:9
 msgid "A correct guess earns §0 and a wrong guess earns §1. The states are equally likely. If the state is revealed first, the player can always copy it and earn one. How much is that information worth compared with a fixed guess?\n"
 "\n"
-"In the lottery, the first outcome is the true state, where a guess of §2 wins. The second is the false state, where a guess of §3 wins. Each §4 gives the reward in one state. Prove that either fixed guess earns strictly less on average than seeing the state first."
+"The lottery’s first prize is the reward in state §2, where guessing §3 wins. Its second prize is the reward in state §4, where guessing §5 wins. Each §6 gives the reward in one state. Prove that either fixed guess earns strictly less on average than seeing the state first."
 msgstr "猜对得 §0，猜错得 §1。两种状态等可能。如果先揭晓状态，玩家照着回答就总能得一。与固定猜测相比，这条信息值多少？\n"
 "\n"
-"彩票的第一个结果是真状态，猜 §2 获胜。第二个是假状态，猜 §3 获胜。每个 §4 给出一个状态下的奖励。证明无论固定猜哪一个，平均收益都严格低于先观察状态。"
+"彩票的第一个奖品是状态 §2 下的奖励，此时猜 §3 获胜。第二个奖品是状态 §4 下的奖励，此时猜 §5 获胜。每个 §6 给出一个状态下的奖励。证明无论固定猜哪一个，平均收益都严格低于先观察状态。"
 
 #. §0: `obey`
 #. §1: `device`
@@ -177,10 +179,10 @@ msgstr "决策可以取决于玩家知道什么。机会节点按给定概率选
 #. §0: `p`
 #. §1: `1/2`
 #: Game/Levels/Information/L04.lean:9
-msgid "A driver is asked the same yes-or-no question twice but forgets the first visit. The two visits form one information set. A mixed strategy draws a complete pure plan in advance. With probability §0 it always says yes and otherwise always says no. Either plan gives probability zero of two different answers.\n"
+msgid "A driver is asked the same yes-or-no question twice but forgets the first visit. This is a simple version of what game theorists call the absent-minded driver, after Piccione and Rubinstein. The two visits form one information set. A mixed strategy draws a complete pure plan in advance. With probability §0 it always says yes and otherwise always says no. Either plan gives probability zero of two different answers.\n"
 "\n"
 "A behavioral strategy randomizes at each visit. Suppose it flips a fresh fair coin each time. Conditional on either first answer, the next answer differs with probability §1. In each lottery below the prizes are themselves probabilities of disagreement. Prove the fresh draws yield a larger chance of disagreement."
-msgstr "司机两次遇到同一个是非问题，却忘了第一次来过。这两次访问构成同一个信息集。混合策略预先抽取一个完整的纯计划，以概率 §0 总是回答“是”，否则总是回答“否”。无论抽中哪个计划，两次回答不同的概率都为零。\n"
+msgstr "司机两次遇到同一个是非问题，却忘了第一次来过。这是博弈论中所谓“心不在焉的司机”问题的一个简化版本，该问题源自皮奇奥内（Piccione）和鲁宾斯坦（Rubinstein）。这两次访问构成同一个信息集。混合策略预先抽取一个完整的纯计划，以概率 §0 总是回答“是”，否则总是回答“否”。无论抽中哪个计划，两次回答不同的概率都为零。\n"
 "\n"
 "行为策略在每次访问都随机选择。若每次独立抛一枚公平硬币，无论第一次答什么，下一次回答不同的条件概率都是 §1。下面彩票的奖品本身就是回答不同的概率。证明每次重新抽取会使这一概率更大。"
 
@@ -202,8 +204,8 @@ msgid "A fair row coin gave the lower bound. Which column coin should give the m
 msgstr "行的公平硬币给出下界。列该用怎样的硬币给出相同的上界？"
 
 #: Game/Levels/Minimax/L03.lean:7
-msgid "A finite minimax certificate"
-msgstr "有限博弈的极小极大证书"
+msgid "A saddle-point certificate"
+msgstr "鞍点证书"
 
 #. §0: `n`
 #. §1: `k < n`
@@ -220,7 +222,7 @@ msgid "A finite prefix of length §0 contains the entries at positions §1. A pa
 "In §2, start with a run §3 satisfying §4. Give a length §5. For every other run §6, if §7, prove §8. The length may depend on the original winning run.\n"
 "\n"
 "Prove openness for the rule “the first number is seven.” Here we are checking how much of a run certifies the outcome. No strategy needs to be chosen."
-msgstr "长度为 §0 的有限前缀包含所有位置 §1 上的数。如果每一局获胜的对局都有一个有限前缀，无论之后如何走都已保证获胜，那么获胜集合就是开集。\n"
+msgstr "长度为 §0 的有限前缀包含所有位置 §1 上的数。如果每个获胜对局都有一个有限前缀，只要开头与之相同，无论之后如何走都获胜，那么获胜集合就是开集。\n"
 "\n"
 "在 §2 中，从满足 §4 的对局 §3 出发，给出长度 §5。对任意另一局 §6，假设 §7，证明 §8。长度可以随最初那局获胜的对局而变。\n"
 "\n"
@@ -306,10 +308,10 @@ msgstr "低需求时不买得零，买则平均收益为负。"
 #. §4: `lottery (3/4) 8 (-4)`
 #. §5: `v`
 #: Game/Levels/Information/L01.lean:9
-msgid "A machine finishes on time with probability §0. Success earns §1. Failure incurs a penalty of §2, so the failure payoff is §3. Chance selects the outcome without trying to help either player.\n"
+msgid "A machine finishes on time with probability §0. Success earns §1. Failure incurs a penalty of §2, so the failure payoff is §3. Chance is not a strategic player. It simply follows the stated probabilities.\n"
 "\n"
 "The expression §4 weights each payoff by its chance. Find the expected return §5 and compare it with receiving four for sure. This comparison assumes these figures are the utilities used to evaluate risk."
-msgstr "机器按时完成的概率为 §0。成功得 §1，失败要付罚金 §2，所以失败收益为 §3。机会节点随机决定结果，不偏向任何玩家。\n"
+msgstr "机器按时完成的概率为 §0。成功得 §1，失败要付罚金 §2，所以失败收益为 §3。机会节点不是有策略的玩家，只是按给定的概率产生结果。\n"
 "\n"
 "§4 按各自概率给收益加权。求期望收益 §5，并与确定得到四比较。这里假设这些数值就是评估风险时使用的效用。"
 
@@ -319,12 +321,12 @@ msgid "A marginal probability ignores one person’s message. To find the probab
 "\n"
 "Independence would mean that the probability of both hearing park equals the product of those two marginal probabilities. The left side is one cell, §0. The two parentheses on the right are the row and column sums.\n"
 "\n"
-"Prove they disagree. This shows why two fair recommendations can carry different information from two independent coin flips."
+"Prove they disagree. So two fair recommendations from one shared coin tell each friend about the other’s message. Two independent coin flips would not."
 msgstr "边缘概率忽略其中一人的消息。要求行方收到“公园”建议的概率，就把公园这一行的两个数相加。对于另一人，则把公园这一列相加。\n"
 "\n"
 "如果两条建议独立，两人都收到“公园”的概率就应等于这两个边缘概率的乘积。左边是一个表格单元 §0。右边两对括号中分别是行和与列和。\n"
 "\n"
-"请证明两边并不相等。这说明两条各自公平的建议所传递的信息，可能和独立抛两次硬币不同。"
+"请证明两边并不相等。可见，如果两条公平的建议都取决于同一次抛硬币的结果，每位朋友就能从自己的建议推知对方收到的消息。若分别用两次独立抛硬币的结果给出建议，就无法这样推断。"
 
 #. §0: `fun i => i`
 #. §1: `w`
@@ -343,7 +345,7 @@ msgstr "没有阻挡对的匹配称为稳定匹配。在恒等匹配 §0 中，�
 msgid "A mediator tosses one fair coin and tells both players to take the first action on heads and the second on tails. Each player individually hears “first” half the time. Such an individual probability is called a marginal probability.\n"
 "\n"
 "The joint probability that both hear “first” is also §0 because a single toss decides both. Independent fair coins would give the product of the two marginal probabilities. Prove these figures differ. The symbol §1 means “is not equal to.”"
-msgstr "中介抛一枚公平硬币。正面时建议两人都选第一个行动，反面时都选第二个行动。每人听到“第一个”的概率都是一半。这样的单人概率叫作边缘概率。\n"
+msgstr "中间人抛一枚公平硬币。正面时建议两人都选第一个行动，反面时都选第二个行动。每人听到“第一个”的概率都是一半。这样的单人概率叫作边缘概率。\n"
 "\n"
 "由于一次抛掷同时决定两人的建议，两人都听到“第一个”的联合概率也是 §0。若用独立的公平硬币，则为两个边缘概率的乘积。证明这两个值不同。符号 §1 表示“不等于”。"
 
@@ -377,7 +379,7 @@ msgid "A new firm chooses whether to enter a market. An incumbent is the firm al
 "| Enter, fight | §5 |\n"
 "\n"
 "Start backward induction at the last decision. The goal §6 asks for the incumbent’s best action after entry. Compare the second payoffs, since the incumbent is the column player."
-msgstr "一家新企业决定是否进入市场。在位企业指已经在市场里的公司。若有新企业进入，它可以接纳，也可以发动价格战进行抵抗。在 §0 中，第一个参数为 §1 表示进入，第二个为 §2 表示抵抗。\n"
+msgstr "一家新企业决定是否进入市场。在位企业指已经在市场里的企业。若新企业进入市场，在位企业可以接纳它，也可以发动价格战进行抵抗。在 §0 中，第一个参数为 §1 表示进入，第二个为 §2 表示抵抗。\n"
 "\n"
 "| 结果 | 进入者，在位企业 |\n"
 "|---|---|\n"
@@ -385,18 +387,18 @@ msgstr "一家新企业决定是否进入市场。在位企业指已经在市场
 "| 进入，接纳 | §4 |\n"
 "| 进入，抵抗 | §5 |\n"
 "\n"
-"从最后一个决策开始逆向归纳。目标 §6 要找出进入发生后在位企业的最优行动。它是列玩家，所以要比较每对收益中的第二项。"
+"从最后一个决策开始逆向归纳。目标 §6 要找出新企业进入市场后在位企业的最优行动。它是列玩家，所以要比较每对收益中的第二项。"
 
 #. §0: `(3, 2)`
 #. §1: `(2, 0)`
 #. §2: `survives : r = false`
 #: Game/Levels/Dominance/L05.lean:9
-msgid "A player who always prefers the first row will never choose the second if maximizing payoff. Remove that row. In the smaller game only §0 and §1 remain.\n"
+msgid "The first row always pays the row player strictly more, so a row player who maximizes payoff never chooses the second row. Remove that row. In the smaller game only §0 and §1 remain.\n"
 "\n"
-"The hypothesis §2 records that the row survived deletion. Use it to show that the column firm now strictly prefers its first action. Compare the second entries, keeping the surviving row fixed."
-msgstr "总是偏好第一行的玩家若追求收益最大，就绝不会选第二行。删掉第二行。缩小后的博弈只剩 §0 和 §1。\n"
+"The hypothesis §2 records that the row survived deletion. Use it to show that the column player now strictly prefers its first action. Compare the second entries, keeping the surviving row fixed."
+msgstr "第一行给行玩家的收益总是严格更高，所以追求收益最大的行玩家绝不会选第二行。删掉这一行。缩小后的博弈只剩 §0 和 §1。\n"
 "\n"
-"假设 §2 表示这一行在删除后保留下来。请据此证明列方现在严格偏好第一个行动。固定保留的行，比较两个数对的第二个数。"
+"假设 §2 表示这一行在删除后保留下来。请据此证明列玩家现在严格偏好第一个行动。固定保留的行，比较两个数对的第二个数。"
 
 #. §0: `p`
 #. §1: `lo`
@@ -457,6 +459,7 @@ msgstr "有风险的彩票"
 #. §9: `1 + 1 = 2`
 #. §10: `a`
 #. §11: `alternative`
+#. §12: `1 - 2 = 0`
 #: Game/Levels/Potential/L01.lean:9
 msgid "A road costs each driver the number of drivers using it. In §0 your road is §1 and the other driver’s is §2. The Boolean labels simply distinguish the roads.\n"
 "\n"
@@ -467,7 +470,7 @@ msgid "A road costs each driver the number of drivers using it. In §0 your road
 "| Same | §4 | §5 | §6 |\n"
 "| Different | §7 | §8 | §9 |\n"
 "\n"
-"Let only you change from §10 to §11. Prove that new potential minus old potential equals new cost minus old cost. Since costs are natural numbers, the goal moves terms across the equality to avoid subtracting when a value falls."
+"Let only you change from §10 to §11. Prove that new potential minus old potential equals new cost minus old cost. Subtraction of natural numbers stops at zero (in ℕ, §12), so the goal avoids it. It states the same identity with additions only: new potential + old cost = old potential + new cost."
 msgstr "每名司机的成本就是自己那条路上的司机人数。在 §0 中，你走的路是 §1，另一名司机走的路是 §2。布尔值只是区分两条路的标签。\n"
 "\n"
 "计算势 §3 时，每条路上的第一名使用者计一，若有第二名再计二。这与直接把两名司机当前的成本相加不同。\n"
@@ -477,7 +480,7 @@ msgstr "每名司机的成本就是自己那条路上的司机人数。在 §0 �
 "| 同一路 | §4 | §5 | §6 |\n"
 "| 不同路 | §7 | §8 | §9 |\n"
 "\n"
-"只有你从 §10 换到 §11。证明新势减旧势等于新成本减旧成本。由于成本是自然数，目标将等式中的项移到另一边，以便数值下降时也无须做减法。"
+"只有你从 §10 换到 §11。证明新势减旧势等于新成本减旧成本。自然数的减法最低只到零（在 ℕ 中 §12），所以目标避开了减法，只用加法表述同一个恒等式：新势 + 旧成本 = 旧势 + 新成本。"
 
 #. §0: `x : Run`
 #. §1: `ℕ → ℕ`
@@ -544,8 +547,8 @@ msgid "A stable matching"
 msgstr "稳定匹配"
 
 #: Game/Levels/PureNash/L03.lean:32
-msgid "A stable outcome can leave both players worse off than another outcome. The difficulty is that a player could gain by breaking the agreement to cooperate."
-msgstr "稳定的结果可能让两人都不如在另一种结果下过得好。困难在于，单方违背合作约定就可能获利。"
+msgid "A stable outcome can be Pareto inefficient: both players would prefer another outcome. The difficulty is that each player could gain by breaking the agreement to cooperate."
+msgstr "稳定的结果可能是帕累托无效的：两人都更偏好另一个结果。困难在于，每位玩家都能通过违背合作约定而获利。"
 
 #: Game/Levels/PureNash/L02.lean:13
 msgid "A strategic game with two players. Each chooses a Boolean, and the table supplies the utility of each player at the joint profile."
@@ -627,7 +630,7 @@ msgstr "收益相等也有影响"
 msgid "A truthful bid reports your value, so its gain is §0. A deviation bids some other amount §1. Suppose the price is affordable (§2) but the deviation loses (§3).\n"
 "\n"
 "Prove that losing cannot improve on truthful bidding. Equality is possible if the item costs exactly what it is worth. The challenge in Lean is to turn each comparison into the correct branch of the auction rule."
-msgstr "如实出价就是报出自己的估值，收益为 §0。偏离时改报其他金额 §1。假设价格不超过估值（§2），但偏离的报价会输（§3）。\n"
+msgstr "如实出价就是报出自己的估值，收益为 §0。偏离时改报其他金额 §1。假设价格不超过估值（§2），但偏离的出价会输（§3）。\n"
 "\n"
 "证明落败不会比如实出价更好。若价格恰好等于估值，两者可以相等。在 Lean 中，关键是用每个比较选出拍卖规则的正确分支。"
 
@@ -647,7 +650,7 @@ msgid "A unilateral change means one player changes its choice while everyone el
 "Start from §0. The function §1 makes a new profile by giving the row firm action §2. Its final argument still identifies the player. For example, changing the row action from cooperation to defection leaves a cooperating column firm cooperating. Prove both parts of this rule for any §3, §4 and §5."
 msgstr "单方面改变是指一个玩家改变自己的选择，其他人都保持原来的选择。我们用这种方式检验一位玩家能否仅靠自己改变选择而获益。\n"
 "\n"
-"从 §0 开始。函数 §1 给行企业指定行动 §2，从而构造新的策略组合。它的最后一个参数仍用于指定玩家。例如，把行行动从合作改成违约后，原本合作的列企业仍然合作。请对任意的 §3、§4 和 §5 证明这条规则的两个部分。"
+"从 §0 开始。函数 §1 给行企业指定行动 §2，从而构造新的策略组合。它的最后一个参数仍用于指定玩家。例如，把行行动从合作改成背叛后，原本合作的列企业仍然合作。请对任意的 §3、§4 和 §5 证明这条规则的两个部分。"
 
 #: Game/Levels/PureNash/L05.lean:22
 msgid "A unilateral move away from a meeting causes a mismatch."
@@ -704,12 +707,12 @@ msgstr "以 §0 开局会选中条件表达式的第二个分支。"
 #. §8: `1 - p + b`
 #. §9: `1 + a + b`
 #: Game/Levels/Existence/L03.lean:9
-msgid "Abbreviate the first and second clipped gains by §0 and §1. Both are nonnegative, by §2 and §3. The assumptions §4 and §5 put the old probability §6 in the unit interval.\n"
+msgid "Abbreviate the first and second clipped gains (negative gains replaced by zero) by §0 and §1. Both are nonnegative, by §2 and §3. The assumptions §4 and §5 put the old probability §6 in the unit interval.\n"
 "\n"
 "The new first weight is §7 and the other weight is §8. Their sum is §9. Prove that dividing the first weight by this total gives a number between zero and one. This is the part of the fixed-point argument that keeps each player inside the allowed strategy space."
-msgstr "将截断后的两个增益简记为 §0 和 §1。由 §2 和 §3 可知两者都非负。假设 §4 和 §5 表明原概率 §6 位于单位区间。\n"
+msgstr "将截断后的两个增益（负增益换成零）简记为 §0 和 §1。由 §2 和 §3 可知两者都非负。假设 §4 和 §5 表明原概率 §6 位于单位区间。\n"
 "\n"
-"新的第一个权重是 §7，另一个是 §8，两者之和为 §9。证明第一个权重除以这个总量后介于零和一之间。这是不动点论证中保证各参与者仍处于允许的策略空间内的一步。"
+"新的第一个权重是 §7，另一个是 §8，两者之和为 §9。证明第一个权重除以这个总量后介于零和一之间。这是不动点论证中保证各玩家仍处于允许的策略空间内的一步。"
 
 #: Game/Levels/Bargaining/L03.lean:7
 msgid "Accept either offer?"
@@ -755,11 +758,11 @@ msgstr "收到“公园”后，唯一可能的碰面地点就是公园。"
 
 #: Game/Levels/Repetition/L01.lean:21
 msgid "Against cooperation the row firm can take the one-time gain."
-msgstr "对方合作时，行公司可以拿到一次性好处。"
+msgstr "对方合作时，行企业可以拿到一次性好处。"
 
 #: Game/Levels/Repetition/L01.lean:25
 msgid "Against defection the row firm avoids the worst outcome by defecting."
-msgstr "对方背叛时，行公司也背叛就能避开最差结果。"
+msgstr "对方背叛时，行企业也背叛就能避开最差结果。"
 
 #: Game/Levels/Minimax/L02.lean:30
 msgid "Against row heads and row tails the opponent’s effects are opposite."
@@ -794,7 +797,7 @@ msgstr "只有其他行动都不能带来更多收益时，一个行动才是最
 #. §9: `receiverIC belief hire`
 #. §10: `belief (send t) = t`
 #: Game/Levels/Signaling/L04.lean:9
-msgid "An assessment combines the two strategies and beliefs. The goal asks for three functions in this order.\n"
+msgid "An assessment combines the worker’s strategy, the employer’s strategy and the employer’s beliefs. When each strategy is optimal given the other strategy and the beliefs, and the beliefs follow Bayes’ rule on the messages actually sent, the assessment is a perfect Bayesian equilibrium. The goal asks for three functions in this order.\n"
 "\n"
 "* §0 tells whether worker type §1 gets a degree.\n"
 "* §2 tells whether the employer hires after message §3.\n"
@@ -803,7 +806,7 @@ msgid "An assessment combines the two strategies and beliefs. The goal asks for 
 "For §6, compare each worker’s planned payoff with §7 for every alternative message §8. The employer’s rule stays fixed, so changing the signal may change the hiring decision. For §9, check each employer response as before.\n"
 "\n"
 "Finally §10 requires correct inference for each type. Both types have positive prior probability and the two messages separate them, so neither message is left unused."
-msgstr "评估由双方的策略和信念组成。目标依次要求三个函数。\n"
+msgstr "评估由劳动者的策略、雇主的策略和雇主的信念组成。如果给定另一方的策略和信念时每个策略都是最优的，并且信念在实际发出的消息上遵循贝叶斯法则，这个评估就是完美贝叶斯均衡。目标依次要求三个函数。\n"
 "\n"
 "* §0 表示类型 §1 是否取得学位。\n"
 "* §2 表示雇主看到消息 §3 后是否雇用。\n"
@@ -840,7 +843,7 @@ msgstr "每种信号都应有最优回应。"
 
 #: Game/Levels/Correlation/L05.lean:7
 msgid "An unhelpful mediator"
-msgstr "无助于协调的中介"
+msgstr "无助于协调的中间人"
 
 #. §0: `«{wins}»`
 #. §1: `«{plan}» «{a}»`
@@ -947,7 +950,7 @@ msgstr "假设 §0 满足这个界，证明原来的激励条件。"
 #. §5: `0`
 #. §6: `3 - 4`
 #: Game/Levels/Signaling/L01.lean:9
-msgid "Assume the employer hires exactly the workers with degrees. In §0 the three Booleans mean, in order, high productivity, having a degree and getting the job. The result is the worker’s wage minus tuition. The job pays three. Tuition is paid even if the employer refuses to hire.\n"
+msgid "Assume the employer hires exactly the workers with degrees. In §0 the three Booleans mean, in order, high productivity, having a degree and getting the job. The result is the wage minus the worker’s cost of studying. The job pays three. Studying is easier for a high-productivity worker, so the cost is 1 for the high type and 4 for the low type. The cost is paid even if the employer refuses to hire.\n"
 "\n"
 "| Type | No degree, no job | Degree, job |\n"
 "|---|---|---|\n"
@@ -955,7 +958,7 @@ msgid "Assume the employer hires exactly the workers with degrees. In §0 the th
 "| Low (§4) | §5 | §6 |\n"
 "\n"
 "Show that only the high type wants the credential. The second inequality puts the credential on the left because we expect the low type to prefer going without it."
-msgstr "假设雇主恰好雇用所有有学位的人。§0 中三个布尔值依次表示生产率高、有学位和被雇用。劳动者的收益等于工资减学费。工作支付三，即使不被雇用也要缴学费。\n"
+msgstr "假设雇主雇用所有有学位的人，不雇用没有学位的人。§0 中三个布尔值依次表示生产率高、有学位和被雇用。结果等于工资减去劳动者的学习成本。这份工作的工资为 3。高生产率的劳动者学习起来更容易，所以成本对高类型为 1，对低类型为 4。即使雇主拒绝雇用，这项成本也已经付出。\n"
 "\n"
 "| 类型 | 无学位，无工作 | 有学位，有工作 |\n"
 "|---|---|---|\n"
@@ -992,8 +995,8 @@ msgid "At a fixed point of the adjustment rule, neither pure action improves on 
 msgstr "在调整规则的不动点处，任何纯行动都不能提高当前混合策略的收益。证明利用了一个恒等式，即把负增益截为零之前，各项增益按概率加权之和为零。"
 
 #: Game/Levels/Bargaining/L04.lean:33
-msgid "At either offer, accepting is at least as good as accepting or rejecting."
-msgstr "对任一提议，接受都不比接受或拒绝中的任何选择更差。"
+msgid "At either offer, accepting is at least as good as any response, including accepting itself."
+msgstr "对任一提议，接受都不比任何回应差，包括接受本身。"
 
 #. §0: `typePay high buy good`
 #. §1: `5`
@@ -1062,8 +1065,8 @@ msgid "Beliefs after a degree"
 msgstr "看到学历后的信念"
 
 #: Game/Levels/Auctions/L04.lean:54
-msgid "Bidding your value never loses surplus relative to any other bid, for every rival bid. There can still be many bids with the same payoff against one given rival."
-msgstr "无论对手出价多少，报出自己的估值所得的剩余总不低于任何其他报价。不过面对固定的对手报价，仍可能有很多报价收益相同。"
+msgid "Bidding your value never loses surplus relative to any other bid, for every rival bid. This is why the second-price (Vickrey) auction is called truthful. There can still be many bids with the same payoff against one given rival, which is why the dominance is only weak."
+msgstr "无论对手出价多少，按自己的估值出价所得的剩余总不低于任何其他出价。这正是第二价格（维克里）拍卖被称为“诚实”拍卖的原因。不过面对给定的对手出价，仍可能有很多出价收益相同，因此这种占优只是弱占优。"
 
 #: Game/Levels/InfiniteGames.lean:7
 msgid "Bonus · Infinite play"
@@ -1095,7 +1098,7 @@ msgstr "这一组合满足两个最优反应不等式。每次只有一人改变
 
 #: Game/Levels/Auctions/L04.lean:29
 msgid "Both bids win. What happens to the payment?"
-msgstr "两个报价都赢。支付额会怎样？"
+msgstr "两个出价都赢。支付额会怎样？"
 
 #: Game/Levels/PureNash/L01.lean:7
 msgid "Both defect"
@@ -1122,7 +1125,7 @@ msgstr "两个期望利润相等。"
 msgid "Both firms defect in §0 and earn §1. To test whether that outcome is stable, let one firm at a time consider a different action while the other keeps defecting.\n"
 "\n"
 "The claim §2 joins two tests. In §3, every replacement row §4 must satisfy §5. In §6, every replacement column §7 must satisfy §8. Trying the current action again is allowed, so equality matters."
-msgstr "在 §0 中，两家企业都违约，收益为 §1。要检验这个结果是否稳定，让两家企业依次考虑换个行动，另一家则保持违约。\n"
+msgstr "在 §0 中，两家企业都背叛，收益为 §1。要检验这个结果是否稳定，让两家企业依次考虑换个行动，另一家则保持背叛。\n"
 "\n"
 "命题 §2 包含两项检验。在 §3 中，换成的任意一行 §4 都必须满足 §5。在 §6 中，换成的任意一列 §7 都必须满足 §8。也允许再次选择当前行动，所以要保留等号。"
 
@@ -1204,7 +1207,7 @@ msgid "Can a player choose well without guessing what the other will do? Hold th
 "We say one action weakly dominates another when it pays at least as much in every case. Some books also require a strict gain somewhere. Our investment example satisfies both conventions. A strictly dominated action can be deleted from consideration. That may change the choices left for the other player."
 msgstr "不猜对方会怎么做，也能选好吗？固定对方的行动，比较自己的收益。对方每一种可能的行动都这样比较一次。如果一个行动带来的收益总是严格高于另一个，就说前者严格占优于后者。\n"
 "\n"
-"在这里，如果一个行动在每种情况下的收益都不低于另一个，就说前者弱占优于后者。有些教材还要求至少有一种情况收益严格更高。本课的投资例子符合这两种定义。可以排除被严格支配的行动，这可能改变另一名玩家剩下的选择。"
+"在这里，如果一个行动在每种情况下的收益都不低于另一个，就说前者弱占优于后者。有些教材还要求至少有一种情况收益严格更高。本课的投资例子符合这两种定义。可以排除严格劣势的行动，即被另一个行动严格占优的行动，这可能改变另一名玩家剩下的选择。"
 
 #: Game/Levels/Repetition/L01.lean:17
 msgid "Can anything the other firm does today reverse the comparison?"
@@ -1228,7 +1231,7 @@ msgstr "不进入能在威胁或接纳的计划下通过两项检验吗？"
 #. §1: `r`
 #: Game/Levels/Auctions/L03.lean:14
 msgid "Can the bid §0 meet the winning threshold §1?"
-msgstr "报价 §0 能达到获胜门槛 §1 吗？"
+msgstr "出价 §0 能达到获胜门槛 §1 吗？"
 
 #: Game/Levels/Existence/L02.lean:22
 msgid "Can the clipped gain of an unattractive action ever be negative?"
@@ -1404,7 +1407,7 @@ msgstr "选择相机行事的策略"
 
 #: Game/Levels/Existence/L05.lean:40
 msgid "Choose an arbitrary alternative probability for the column player."
-msgstr "为列参与者选择任意一个替代概率。"
+msgstr "为列玩家选择任意一个替代概率。"
 
 #: Game/Levels/Minimax/L02.lean:15
 msgid "Choose the fair coin. After the witness, leave two holes for its probability bounds and its payoff guarantee."
@@ -1533,17 +1536,18 @@ msgstr "将所得平均值与确定的四比较。"
 msgid "Compare the second entries of the same cells."
 msgstr "比较同一组格子中的第二个数。"
 
+#. §0: `2`
 #: Game/Levels/Lotteries/L02.lean:29
-msgid "Compare the sure equivalent with the benchmark."
-msgstr "把确定性等价值与基准值比较。"
+msgid "Compare the ticket’s average with the sure utility §0."
+msgstr "把这张彩票的平均值与确定效用 §0 比较。"
 
 #: Game/Levels/Information/L04.lean:14
 msgid "Compare the two ways of randomizing by asking when the answers can differ."
 msgstr "考虑回答何时可能不同，比较两种随机化方式。"
 
 #: Game/Levels/Signaling/L04.lean:40
-msgid "Compare the wage net of tuition with the payoff from no degree for each type."
-msgstr "对每种类型，比较工资减学费与没有学位时的收益。"
+msgid "Compare the wage minus the cost of the degree with the payoff from no degree, for each type."
+msgstr "对每种类型，比较工资减去学习成本后的收益与没有学位时的收益。"
 
 #: Game/Levels/Repetition/L01.lean:22
 msgid "Compare three for cooperating with five for defecting."
@@ -1613,9 +1617,9 @@ msgstr "拥塞与演化"
 msgid "Consider a different pair of plans. The entrant stays out and the incumbent would fight if entry occurred. In §0 the threat is never carried out. Staying out pays §1 whatever the incumbent promises.\n"
 "\n"
 "Prove two facts that seem in tension. Neither player can gain by changing its entire plan alone, so the plans form a Nash equilibrium. Yet if entry actually occurred, fighting would pay the incumbent less than accommodation. This is an empty threat."
-msgstr "换一对计划。新企业不进入，在位企业打算一旦发生进入就抵抗。在 §0 中，威胁永远不会执行。无论在位企业如何承诺，不进入的收益都是 §1。\n"
+msgstr "换一对计划。进入者打算留在市场外，而在位企业打算一旦对方进入市场就抵抗。在 §0 中，威胁永远不会执行。无论在位企业如何承诺，不进入的收益都是 §1。\n"
 "\n"
-"证明两个看似矛盾的事实。任何一方单独更改自己的整套计划都无法获利，因此这是纳什均衡。但若真的发生进入，在位企业抵抗所得会低于接纳所得。这是不可置信的威胁。"
+"证明两个看似矛盾的事实。任何一方单独更改自己的整套计划都无法获利，因此这是纳什均衡。但若对方真的进入市场，在位企业抵抗所得会低于接纳所得。这是不可置信的威胁。"
 
 #: Game/Levels/Correlation/L01.lean:27
 msgid "Consider an arbitrary pair of recommendations."
@@ -1636,7 +1640,7 @@ msgstr "分别考虑无学位和有学位。"
 
 #: Game/Levels/Repetition/L02.lean:15
 msgid "Consider the other firm’s two possible actions."
-msgstr "考虑对方公司的两种行动。"
+msgstr "考虑对方企业的两种行动。"
 
 #: Game/Levels/Coalitions/L01.lean:43
 msgid "Conversely, suppose A’s share lies in the stated interval."
@@ -1708,7 +1712,7 @@ msgstr "面对任一行动都选择背叛"
 #. §0: `true`
 #: Game/Levels/Profiles/L04.lean:16
 msgid "Defection is §0. This time the witness is a single action, not a pair of earnings."
-msgstr "违约对应 §0。这次的见证是一个行动，而不是一对收益。"
+msgstr "背叛对应 §0。这次的见证是一个行动，而不是一对收益。"
 
 #: Game/Levels/Minimax/L03.lean:25
 msgid "Defend the row player’s floor against an arbitrary column choice."
@@ -1732,7 +1736,7 @@ msgstr "当部分不超过总量时，除以正的总量所得的值不超过一
 
 #: Game/Levels/Potential/L04.lean:31
 msgid "Do the best-response and resistance tests treat ties alike?"
-msgstr "最佳回应检验与抗突变检验对平局的处理相同吗？"
+msgstr "最优反应检验与抗突变检验对平局的处理相同吗？"
 
 #: Game/Levels/Bargaining/L04.lean:41
 msgid "Does any accepted offer leave the proposer more than four?"
@@ -1799,7 +1803,7 @@ msgstr "每种消息决定了雇主预期的劳动者类型。"
 
 #: Game/Levels/Mixing/L04.lean:32
 msgid "Each player is best responding to the other’s fair coin. This mixed Nash equilibrium exists even though every pure pair let someone improve."
-msgstr "双方都在对对手的公平硬币作最优回应。虽然每个纯策略组合都有人能改善收益，混合策略纳什均衡仍然存在。"
+msgstr "双方都在对对手的公平硬币作出最优反应。虽然每个纯策略组合都有人能改善收益，混合策略纳什均衡仍然存在。"
 
 #. §0: `false`
 #. §1: `false`
@@ -1907,11 +1911,11 @@ msgstr "展开乘积并合并同类项，验证这个恒等式。"
 
 #: Game/Levels/Coalitions/L01.lean:20
 msgid "Expand the core condition to see total value and both minimum payments."
-msgstr "展开核心条件，查看总价值和双方各自的最低所得。"
+msgstr "展开核的条件，查看总价值和双方各自的最低所得。"
 
 #: Game/Levels/Coalitions/L02.lean:40
 msgid "Expand the core test and check the three numerical conditions."
-msgstr "展开核心检验，核对三个数值条件。"
+msgstr "展开对核的检验，核对三个数值条件。"
 
 #: Game/Levels/Mixing/L03.lean:15
 msgid "Expand the definition of the lottery."
@@ -1985,7 +1989,7 @@ msgstr "仅在假设 §1 中展开 §0。"
 
 #: Game/Levels/Trees/L05.lean:19
 msgid "Expose both best-response tests, keeping the other plan fixed in each."
-msgstr "展开两个最优回应检验，每次固定对方的计划。"
+msgstr "展开两个最优反应检验，每次固定对方的计划。"
 
 #: Game/Levels/PureNash/L05.lean:35
 msgid "Expose the alternatives as inequalities."
@@ -1997,7 +2001,7 @@ msgstr "展开嵌套的加权平均。"
 
 #: Game/Levels/Bargaining/L02.lean:15
 msgid "Expose the test at the root and the extra best-response test after entry."
-msgstr "展开根节点的检验和进入后额外的最优回应检验。"
+msgstr "展开根节点的检验和进入后额外的最优反应检验。"
 
 #: Game/Levels/Coalitions/L04.lean:23
 msgid "Expose the two strict comparisons under the negation."
@@ -2009,7 +2013,7 @@ msgstr "展开混合收益中的两项。"
 
 #: Game/Levels/Auctions/L02.lean:19
 msgid "Expose the two tests of whether the bid meets the threshold."
-msgstr "展开两次报价是否达到门槛的检验。"
+msgstr "展开两次出价是否达到门槛的检验。"
 
 #: Game/Levels/Auctions/L03.lean:19
 msgid "Expose the two winning tests before changing them."
@@ -2034,7 +2038,7 @@ msgstr "找出使先手落败的应对"
 
 #: Game/Levels/Existence/L05.lean:19
 msgid "First ask what the unchanged adjustment says about the two pure row actions."
-msgstr "先想一想：调整保持不变，对行参与者的两个纯行动意味着什么？"
+msgstr "先想一想：调整保持不变，对行玩家的两个纯行动意味着什么？"
 
 #: Game/Levels/Signaling/L04.lean:28
 msgid "First ask whether the workers actually want to send the predicted messages."
@@ -2042,7 +2046,7 @@ msgstr "先问劳动者是否真想发送预测中的消息。"
 
 #: Game/Levels/Coalitions/L01.lean:27
 msgid "First assume the division belongs to the core."
-msgstr "先假设分配属于核心。"
+msgstr "先假设分配属于核。"
 
 #: Game/Levels/Coalitions/L01.lean:47
 msgid "First check that the partners distribute exactly the total value."
@@ -2054,7 +2058,7 @@ msgstr "先看看有没有人想单独离开第一处。"
 
 #: Game/Levels/Auctions/L04.lean:21
 msgid "First decide whether the alternative bid wins."
-msgstr "先判断备选报价是否获胜。"
+msgstr "先判断备选出价是否获胜。"
 
 #: Game/Levels/Mixing/L02.lean:14
 msgid "First imagine showing heads every time, then tails every time."
@@ -2111,11 +2115,11 @@ msgid "Fix a candidate profile §0. Against the column player’s §1, the row p
 "Use the proved result §9. It says that at such a fixed point neither row action improves on the current return, giving §10. Its proof uses cancellation of weighted signed gains and the positive normalizing total. The same result applies to the column player with different inputs.\n"
 "\n"
 "Show that neither player can gain even with a mixed deviation. The two halves of the goal let each player separately try any valid replacement probability, holding the opponent fixed."
-msgstr "固定一个候选策略组合 §0。面对列参与者的 §1，行参与者的纯行动收益为 §2；面对行参与者的 §3，列参与者的纯行动收益为 §4。界 §5 和 §6 保证概率合法。方程 §7 和 §8 表示每次调整都保持各自的概率不变。\n"
+msgstr "固定一个候选策略组合 §0。面对列玩家的 §1，行玩家的纯行动收益为 §2；面对行玩家的 §3，列玩家的纯行动收益为 §4。界 §5 和 §6 保证概率合法。方程 §7 和 §8 表示每次调整都保持各自的概率不变。\n"
 "\n"
-"使用已证明的结果 §9。它说明在这种不动点上，行参与者的两个行动都无法提高当前收益，从而得到 §10。其证明使用了加权有符号增益的抵消以及归一化总量为正这一事实。同一结果换用不同输入后也适用于列参与者。\n"
+"使用已证明的结果 §9。它说明在这种不动点上，行玩家的两个行动都无法提高当前收益，从而得到 §10。其证明使用了加权有符号增益的抵消以及归一化总量为正这一事实。同一结果换用不同输入后也适用于列玩家。\n"
 "\n"
-"证明双方即使采用混合偏离也无法获利。目标的两部分分别让每位参与者在对手策略固定时尝试任意合法的替代概率。"
+"证明双方即使采用混合偏离也无法获利。目标的两部分分别让每位玩家在对手策略固定时尝试任意合法的替代概率。"
 
 #: Game/Levels/Bargaining/L04.lean:26
 msgid "Fix an arbitrary offer."
@@ -2381,8 +2385,8 @@ msgid "Hire exactly when a degree indicates a high worker. Use a function return
 msgstr "恰在学位表明高类型时雇用。用一个原样返回所见布尔值的函数。"
 
 #: Game/Levels/Signaling/L04.lean:56
-msgid "Hiring pays only for the type believed to have a degree."
-msgstr "只有雇用被认为有学位的那个类型才有利可图。"
+msgid "Hiring earns 2 if the employer believes the worker is high-productivity and loses 1 otherwise, while not hiring earns 0. Given the employer’s beliefs, after which message is hiring the better choice?"
+msgstr "如果雇主认为劳动者生产率高，雇用得 2，否则亏 1；不雇用得 0。根据雇主的信念，看到哪个消息后雇用是更好的选择？"
 
 #: Game/Levels/Correlation/L04.lean:34
 msgid "Hold that recommendation fixed while testing a different response."
@@ -2390,7 +2394,7 @@ msgstr "检验其他回应时，固定这条建议。"
 
 #: Game/Levels/PureNash/L01.lean:27
 msgid "Hold the column at defection. Test any replacement for the row."
-msgstr "固定列方为违约。检验行方所有可能的选择。"
+msgstr "固定列方为背叛。检验行方所有可能的选择。"
 
 #. §0: `x`
 #. §1: `y`
@@ -2406,7 +2410,7 @@ msgid "Hold the opponent’s strategy fixed. Suppose the two pure actions would 
 "The signed gain from switching to the first pure action is its payoff §5 minus that average. The second action’s gain uses §6 instead. A negative gain means a loss.\n"
 "\n"
 "Prove that the weighted average of the two signed gains is zero. This identity explains why a mixture cannot put positive weight only on actions that beat its own average. The algebra holds for every real §7, even though only values in the unit interval are probabilities."
-msgstr "固定对手的策略。假设两个纯行动的收益是 §0 和 §1，以概率 §2 选择第一个行动时，我们的期望收益是 §3。现在使用记作 §4 的实数，包括非有理数概率。\n"
+msgstr "固定对手的策略。假设两个纯行动的收益是 §0 和 §1，以概率 §2 选择第一个行动时，我们的期望收益是 §3。现在使用记作 §4 的实数，包括无理数概率。\n"
 "\n"
 "改为第一个纯行动的有符号增益，是它的收益 §5 减去这个平均值。第二个行动则使用 §6。负增益表示损失。\n"
 "\n"
@@ -2426,7 +2430,7 @@ msgstr "行玩家怎样才能照选对手的那一面？"
 
 #: Game/Levels/Existence/L05.lean:35
 msgid "How can you extend the row player’s two pure bounds to the proposed mixture?"
-msgstr "如何将行参与者的两个纯收益上界推广到所提出的混合策略？"
+msgstr "如何将行玩家两个纯行动各自的收益上界推广到所提出的混合策略？"
 
 #. §0: `v`
 #: Game/Levels/Existence/L04.lean:21
@@ -2475,8 +2479,8 @@ msgstr "玩家可以抽一张彩票，也可以拿一份确定的奖品，该怎
 "我们给每个结果赋予一个效用值，再按概率加权求平均，用这个称为期望效用的值来评价彩票。这给模型增加了一项假设。只知道一个人更喜欢哪份确定的奖品，还无法看出他如何权衡风险与回报。为了精确计算分数，我们使用有理数，记作 §0。"
 
 #: Game/Levels/Signaling/L04.lean:69
-msgid "If both types sent the same signal, the employer might remain uncertain about productivity. Such pooling can require probabilities between zero and one and a belief after an unused signal. Our Boolean beliefs describe only certainty."
-msgstr "若两种类型发送相同信号，雇主可能仍无法确定生产率。这种混同可能需要介于零和一之间的概率，还要对未使用的信号指定信念。这里的布尔信念只能描述确定的情形。"
+msgid "You have built a separating perfect Bayesian equilibrium: the degree reveals the type. If both types sent the same signal, the employer might remain uncertain about productivity. Such pooling can require probabilities between zero and one and a belief after an unused signal. Our Boolean beliefs describe only certainty."
+msgstr "你构造了一个分离型完美贝叶斯均衡：学位揭示了类型。若两种类型发送相同信号，雇主可能仍无法确定生产率。这种混同可能需要介于零和一之间的概率，还要对未使用的信号指定信念。这里的布尔信念只能描述确定的情形。"
 
 #. §0: `v`
 #. §1: `a`
@@ -2488,14 +2492,15 @@ msgstr "若两种类型发送相同信号，雇主可能仍无法确定生产率
 #. §7: `hy`
 #. §8: `v - x`
 #. §9: `v - y`
-#. §10: `mixed_bound`
+#. §10: `lottery`
+#. §11: `mixed_bound`
 #: Game/Levels/Existence/L04.lean:9
 msgid "If neither pure action can beat the current return §0, could a player profit by changing to another mixture? An alternative uses weight §1 on the payoff §2 and weight §3 on §4. The hypothesis §5 gives both probability bounds, while §6 and §7 bound the returns.\n"
 "\n"
-"The shortfalls §8 and §9 are nonnegative. Weighting them by the alternative probabilities keeps them nonnegative. Show that this rules out any improvement. We name the result §10 for the final level."
-msgstr "如果两个纯行动都不能超过当前收益 §0，参与者能否通过改用另一种混合策略获利？某个替代策略给收益 §2 分配权重 §1，给 §4 分配权重 §3。假设 §5 给出概率的上下界，而 §6 和 §7 给出收益的上界。\n"
+"The shortfalls §8 and §9 are nonnegative. Weighting them by the alternative probabilities keeps them nonnegative. Show that this rules out any improvement. This is the argument you used for §10 in the world on mixed strategies, now with real numbers. The result is saved as §11 so that the final level can use it."
+msgstr "如果两个纯行动都不能超过当前收益 §0，玩家能否通过改用另一种混合策略获利？某个替代策略给收益 §2 分配权重 §1，给 §4 分配权重 §3。假设 §5 给出概率的上下界，而 §6 和 §7 给出收益的上界。\n"
 "\n"
-"差额 §8 和 §9 均非负。用替代概率加权后，它们仍非负。证明这排除了任何改善。我们将此结果命名为 §10，供最后一关使用。"
+"差额 §8 和 §9 均非负。用替代概率加权后，它们仍非负。证明这排除了任何改善。这正是你在“混合策略”世界中对 §10 用过的论证，只是现在换成了实数。结果保存为 §11，供最后一关使用。"
 
 #: Game/Levels/Bayesian/L04.lean:47
 msgid "If the buyer observed the posted price before choosing, the plan would need a price argument. That change in timing would define another game."
@@ -2610,10 +2615,10 @@ msgstr "若 §0，§1 会产生一个取 §2 的目标和一个取 §3 的目标
 #: Game/Levels/Bargaining.lean:8
 msgid "Imagine hearing a threat you suspect the other player would never carry out. How can we test it? A subgame is the part of a game starting at a decision where the history is known, including every continuation from there. In our trees each decision starts such a subgame.\n"
 "\n"
-"A subgame-perfect equilibrium is a profile that is Nash in every subgame. This includes decisions that equilibrium play never reaches. We will use this requirement first to test an entry threat and then to solve a bargaining problem by working back from the responder’s decisions."
+"A subgame-perfect equilibrium is a profile that is Nash in every subgame. This includes decisions that equilibrium play never reaches. We will use this requirement first to test an entry threat and then to solve an ultimatum game, a simple bargaining problem, by working back from the responder’s decisions."
 msgstr "如果怀疑对手绝不会兑现威胁，该如何检验？子博弈从一个历史已知的决策点开始，包含从此出发的所有后续过程。在这里的博弈树中，每个决策点都开始一个子博弈。\n"
 "\n"
-"子博弈精炼均衡是指在每个子博弈中都是纳什均衡的策略组合。这也包括均衡路径上永远不会到达的决策点。先用这个要求检验市场进入威胁，再从回应者的决策往回推，求解一个谈判问题。"
+"子博弈精炼均衡是指在每个子博弈中都是纳什均衡的策略组合。即使某个决策点不在均衡路径上，这一要求也适用于从它开始的子博弈。先用这个要求检验市场进入威胁，再从回应者的决策往回推，求解一个最后通牒博弈，即一个简单的讨价还价问题。"
 
 #: Game/Levels/FiniteGames/L01.lean:23
 msgid "Imagine that both players have guarantees. Can they both hold in their head-to-head match?"
@@ -2662,9 +2667,9 @@ msgstr "新博弈中，对两名玩家而言，§0 都表示第一个行动，§
 msgid "In a sealed-bid auction each bidder submits a bid without seeing the others’ bids. The highest bid wins. Under the second-price rule, the winner pays the highest bid among the other bidders. This creates a gap between the bid that decides who wins and the price the winner pays.\n"
 "\n"
 "Study one bidder with a private value for the item. Assume this bidder wins ties, losing costs nothing, and there are no budgets or effects from which rival wins. We use integer values and bids. By holding the highest rival bid fixed at an arbitrary number, we can compare strategies without guessing its probability distribution."
-msgstr "在密封投标拍卖中，每个人出价时都看不到别人的报价。出价最高者获胜。按第二价格规则，赢家支付其他人中最高的报价。决定谁赢的报价与赢家实际支付的价格因而可能不同。\n"
+msgstr "在密封出价拍卖中，每个人出价时都看不到别人的出价。出价最高者获胜。按第二价格规则，赢家支付其他人中最高的出价。决定谁赢的出价与赢家实际支付的价格因而可能不同。\n"
 "\n"
-"考察一名对物品有私人估值的竞标者。假设同价时他获胜，落败没有成本，没有预算限制，也不在意哪个对手获胜。估值和报价都是整数。将对手最高报价固定为任意一个数，就能在不猜测其概率分布的情况下比较策略。"
+"考察一名对物品有私人估值的竞标者。假设同价时他获胜，落败没有成本，没有预算限制，也不在意哪个对手获胜。估值和出价都是整数。将对手最高出价固定为任意一个数，就能在不猜测其概率分布的情况下比较策略。"
 
 #. §0: `u a b`
 #. §1: `a`
@@ -2683,15 +2688,19 @@ msgid "In a symmetric population game, §0 is the payoff to action §1 against a
 "* Against residents the resident earns strictly more than the mutant.\n"
 "* They tie against residents, but against mutants the resident earns strictly more than the mutant.\n"
 "\n"
+"This is the condition for an evolutionarily stable strategy (ESS), introduced by Maynard Smith and Price, here checked only against pure mutants.\n"
+"\n"
 "In §6 every encounter pays the same number §7. Prove that §8 is a best response to itself but fails this resistance test. A tie in every encounter is exactly what makes the second part fail."
 msgstr "在对称群体博弈中，§0 是行动 §1 对阵行动 §2 时的收益。大多数个体采用常驻行动 §3。少数新加入者采用不同的突变行动 §4。现在又是收益越高越好。\n"
 "\n"
-"对常驻行动的最佳回应可能只与它打平。更强的检验 §5 要求，对于每个不同的纯突变行动，以下两种情况至少有一种成立。\n"
+"对常驻行动的最优反应可能只与它打平。更强的检验 §5 要求，对于每个不同的纯突变行动，以下两种情况至少有一种成立。\n"
 "\n"
 "* 对阵常驻者时，常驻者的收益严格高于突变者。\n"
 "* 对阵常驻者时两者打平，但对阵突变者时，常驻者的收益严格高于突变者。\n"
 "\n"
-"在 §6 中，每次相遇得到的收益都是同一个数 §7。证明 §8 是对自身的最佳回应，却无法通过这项抵抗突变的检验。正是因为每次相遇都打平，第二个条件才不成立。"
+"这就是梅纳德·史密斯（Maynard Smith）和普赖斯（Price）提出的演化稳定策略（ESS）的条件，只不过这里只针对纯突变行动检验。\n"
+"\n"
+"在 §6 中，每次相遇得到的收益都是同一个数 §7。证明 §8 是对自身的最优反应，却无法通过这项抵抗突变的检验。正是因为每次相遇都打平，第二个条件才不成立。"
 
 #: Game/Levels/Minimax.lean:8
 msgid "In a zero-sum game, what can you guarantee without relying on your opponent to play a particular way? The row player wants a high payoff, so looks for a floor that holds against every column choice. The column player wants that same payoff low, so looks for a ceiling that holds against every row choice.\n"
@@ -2699,7 +2708,7 @@ msgid "In a zero-sum game, what can you guarantee without relying on your oppone
 "The best floor is the maximin. The lowest ceiling is the minimax. If a pair of strategies secures the same number from below and above, that number is the value of the game. We will verify both guarantees directly for matching pennies."
 msgstr "零和博弈中，无论对手怎么选，你都能保证什么？行玩家希望收益高，因此寻找对列的所有选择都成立的下界。列玩家想压低这同一个收益，因此寻找对行的所有选择都成立的上界。\n"
 "\n"
-"最高的保底值是最大最小值，最低的上限是最小最大值。如果一对策略能从下方和上方保证同一个数，这个数就是博弈的值。我们直接在猜硬币游戏中验证这两项保证。"
+"最高的保底值是最大最小值，最低的上限是最小最大值（也称极小极大值）。如果一对策略能从下方和上方保证同一个数，这个数就是博弈的值。我们直接在猜硬币游戏中验证这两项保证。"
 
 #. §0: `Hand`
 #. §1: `.rock`
@@ -2750,7 +2759,7 @@ msgstr "本分支的博弈恰有一人获胜，双方都能看到此前的所有
 "\n"
 "例如，假设两个比特不同时 I 获胜。没有哪个开局总能赢，但不管 I 选什么比特，II 都可以照抄。照抄是一种策略，因为它为每种可能的开局规定了回应。\n"
 "\n"
-"获胜策略保证面对所有合法回应都能取胜。若有一名玩家拥有这样的策略，就说博弈是确定的。纳什均衡针对给定的策略组合问的是另一个问题。有没有人可以靠单独改变自己的策略获得更好的结果？"
+"必胜策略保证面对所有合法回应都能取胜。若有一名玩家拥有这样的策略，就说博弈是决定的（具有决定性）。纳什均衡针对给定的策略组合问的是另一个问题。有没有人可以靠单独改变自己的策略获得更好的结果？"
 
 #: Game/Levels/Mixing/L01.lean:39
 msgid "In this case the sides differ. The row player loses."
@@ -2793,8 +2802,8 @@ msgstr "§0 中的两个 §1 相互抵消。"
 
 #. §0: `signalPay high degree hired`
 #: Game/Levels/Signaling/L01.lean:18
-msgid "In §0 the worker gets three if hired and zero otherwise. A degree costs a high type one and a low type four regardless of whether the worker is hired."
-msgstr "在 §0 中，受雇得三，否则得零。无论是否受雇，学位对高类型的成本为一，对低类型为四。"
+msgid "In §0 the worker gets three if hired and zero otherwise. Earning a degree costs a high type one and a low type four in effort, regardless of whether the worker is hired."
+msgstr "在 §0 中，受雇得三，否则得零。取得学位需要付出努力，其成本对高类型为一，对低类型为四，与是否受雇无关。"
 
 #. §0: `neutralGame u a b`
 #. §1: `a`
@@ -2991,9 +3000,10 @@ msgstr "收到两种消息后雇用都能获利吗？"
 msgid "Is punishment credible?"
 msgstr "惩罚可信吗？"
 
+#. §0: `(3, 2)`
 #: Game/Levels/Dominance/L05.lean:23
-msgid "Iterated elimination changes the comparison set. The column player had no strictly dominant action before the first deletion."
-msgstr "迭代剔除会改变比较范围。在第一次剔除前，列玩家没有严格占优的行动。"
+msgid "After the second row is deleted, the column player strictly prefers the first column. Delete the second column too: only the first row with the first column, paying §0, survives. The column player had no strictly dominant action in the original game. Iterated elimination worked only because the first deletion changed which comparisons remained."
+msgstr "删除第二行后，列玩家严格偏好第一列。把第二列也删掉：只剩下收益为 §0 的策略组合（第一行，第一列）。在原博弈中，列玩家没有严格占优的行动。迭代剔除之所以奏效，只是因为第一次剔除改变了剩下的比较。"
 
 #. §0: `0`
 #. §1: `2`
@@ -3073,10 +3083,10 @@ msgstr "让行玩家先展示一面。列玩家看到后希望选不同的一面
 #: Game/Levels/Mixing/L01.lean:9
 msgid "Let §0 and §1 be the two coin faces. They are Booleans, with §2 for heads and §3 for tails. The row player wants a match. The column player wants a mismatch.\n"
 "\n"
-"Read §4 as “or.” The left alternative exhibits a new row choice §5 that matches §6 when the old faces differed. The right exhibits a new column choice §7 that differs from §8 when the old faces matched. Prove that one player can always turn a loss into a win. This rules out every pure Nash equilibrium."
+"Read §4 as “or.” The left alternative exhibits a new row choice §5 that matches §6 when the old faces differed. The right exhibits a new column choice §7 that differs from §8 when the old faces matched. Prove that one player can always turn a loss into a win. Because the row player wins exactly when the faces match, this shows that at every pure pair one player can switch and win. So no pure pair is a Nash equilibrium."
 msgstr "用布尔值 §0 和 §1 表示两枚硬币的朝向，§2 为正面，§3 为反面。行玩家希望两面相同，列玩家希望不同。\n"
 "\n"
-"§4 读作“或”。左边表示原先不同时，行玩家可以改选 §5 使其与 §6 相同。右边表示原先相同时，列玩家可以改选 §7 使其与 §8 不同。证明总有人能反败为胜。这就排除了所有纯策略纳什均衡。"
+"§4 读作“或”。左边表示原先不同时，行玩家可以改选 §5 使其与 §6 相同。右边表示原先相同时，列玩家可以改选 §7 使其与 §8 不同。证明总有人能反败为胜。由于行玩家恰在两面相同时获胜，这说明在每一对纯选择下，都有一名玩家可以改变选择而获胜。所以没有哪一对纯选择是纳什均衡。"
 
 #. §0: `e`
 #. §1: `f`
@@ -3091,7 +3101,7 @@ msgid "Let §0 be the entrant’s decision and §1 the incumbent’s reply if en
 "Show that §5 holds exactly when the entrant enters and the incumbent accommodates. The right side §6 describes both parts of that plan. Checking the equivalence rules out every other plan too."
 msgstr "用 §0 表示进入者的决策，§1 表示进入后在位企业的回应。不进入得 §2，进入且被接纳得 §3，进入且遭抵抗得 §4。\n"
 "\n"
-"证明 §5 成立当且仅当新企业进入且在位企业接纳。右边的 §6 描述了这套计划的两个部分。证明等价也就排除了所有其他计划。"
+"证明 §5 成立当且仅当进入者进入且在位企业接纳。右边的 §6 描述了这套计划的两个部分。证明等价也就排除了所有其他计划。"
 
 #: Game/Levels/Correlation/L03.lean:7
 msgid "Listen to the recommendation"
@@ -3139,7 +3149,7 @@ msgstr "混合策略"
 msgid "Move back one round. Suppose both firms will defect tomorrow after every possible history. The earnings still to come are the continuation payoff. Under this assumption, today’s action cannot change it.\n"
 "\n"
 "The same natural number §0 is therefore added to both options. Show that today’s strict incentive to defect survives for any such amount and for either action §1 of the other firm. This is the step that lets backward induction move to an earlier round."
-msgstr "往前推一轮。假设无论此前发生了什么，两家公司明天都会背叛。未来还能得到的收入叫作延续收益。在此假设下，今天的行动无法改变它。\n"
+msgstr "往前推一轮。假设无论此前发生了什么，两家企业明天都会背叛。未来还能得到的收入叫作延续收益。在此假设下，今天的行动无法改变它。\n"
 "\n"
 "因此两个选项都加上同一自然数 §0。证明无论这笔收入有多少，也无论对方的行动 §1 是什么，今天背叛仍然严格更优。这正是逆向归纳能往前再推一轮的理由。"
 
@@ -3235,7 +3245,7 @@ msgstr "纳什"
 
 #: Game/Levels/Auctions/L04.lean:49
 msgid "Neither bid wins in the last case."
-msgstr "最后一种情况下两个报价都输。"
+msgstr "最后一种情况下两个出价都输。"
 
 #: Game/Levels/PureNash/L05.lean:38
 msgid "Neither friend benefits from missing the other."
@@ -3248,7 +3258,7 @@ msgstr "如果所有收益都等于 §0，两种严格优势就都不可能出�
 
 #: Game.lean:25
 msgid "No prior game theory is needed. Bring basic Lean and arithmetic. We review the proof moves as we go. Open a name in the inventory to read its meaning, and request another hint for a more concrete step. Start with Reading a game. After bargaining, the bonus branch explores winning strategies. The main path ends with the link from a fixed point to equilibrium."
-msgstr "无需预先学过博弈论。掌握基础 Lean 和算术即可。我们会在学习过程中复习证明步骤。打开清单中的名称可查看含义，需要更具体的步骤时可以再要一条提示。从“读懂一个博弈”开始。讨价还价之后的额外分支探讨必胜策略。主线最后介绍不动点与均衡的联系。"
+msgstr "无需预先学过博弈论。掌握基础 Lean 和算术即可。我们会在学习过程中复习证明步骤。打开定理清单中的名称可查看含义，需要更具体的步骤时可以再要一条提示。从“读懂一个博弈”开始。讨价还价之后的额外分支探讨必胜策略。主线最后介绍不动点与均衡的联系。"
 
 #: Game/Levels/Minimax/L01.lean:7
 msgid "No pure guarantee of zero"
@@ -3273,10 +3283,10 @@ msgstr "现在只要任意位置出现七，I 就获胜。§0 中的见证 §1 �
 #: Game/Levels/Dominance/L02.lean:9
 msgid "Now ask the same question for the column firm. A change by this firm alters the second input of §0. Its payoff is the second entry of the resulting pair. Keep the row action §1 the same on both sides.\n"
 "\n"
-"Check that switching from cooperation to defection increases the column firm’s payoff for every row action. A row advantage alone would not establish this."
+"Check that switching from cooperation to defection increases the column firm’s payoff for every row action. The previous level says nothing about the column firm, so its payoffs, the second entries, must be checked separately."
 msgstr "现在对列方提出同一个问题。列方改变行动，变的是 §0 的第二个输入。列方的收益是结果数对的第二个数。两边的行方行动 §1 要保持不变。\n"
 "\n"
-"请验证无论行方采取什么行动，列方从合作改为违约都能提高自己的收益。仅凭行方有利可图还无法得出这一点。"
+"请验证无论行方采取什么行动，列方从合作改为背叛都能提高自己的收益。上一关没有涉及列方，所以必须单独检查列方的收益，即各数对的第二个数。"
 
 #: Game/Levels/Lotteries/L01.lean:37
 msgid "Now check the total probability."
@@ -3307,7 +3317,7 @@ msgstr "现在先不管道路的具体标签。用 §0 和 §1 表示一名司�
 
 #: Game/Levels/PureNash/L01.lean:43
 msgid "Now hold the row at defection and test the column firm’s alternatives."
-msgstr "现在固定行方为违约，检验列方的各个选择。"
+msgstr "现在固定行方为背叛，检验列方的各个选择。"
 
 #: Game/Levels/FiniteGames/L04.lean:35
 msgid "Now inspect one arbitrary row."
@@ -3332,7 +3342,7 @@ msgstr "现在假设进入已经发生。在位企业实际上更喜欢哪种行
 
 #: Game/Levels/Repetition/L03.lean:35
 msgid "Now suppose the firm is at least this patient."
-msgstr "现在假设公司的耐心至少达到这个程度。"
+msgstr "现在假设企业的耐心至少达到这个程度。"
 
 #: Game/Levels/Dominance/L04.lean:44
 msgid "Now switch to the second entries. Does the preferred column change with the row?"
@@ -3370,7 +3380,7 @@ msgid "Now the firms may interact forever. A grim-trigger strategy cooperates un
 "We measure a stream by a normalized average. Today has weight §2 and the continuation has weight §3, so a constant payoff of three every round is worth three. Defecting once while the other cooperates gives five now and one each round thereafter.\n"
 "\n"
 "The condition §4 asks whether §5. Prove that this one-time deviation is unprofitable exactly when §6 is at least one half. A tie counts as no gain."
-msgstr "现在两家公司可能一直互动下去。冷酷触发策略规定，在任何一方首次背叛之前一直合作，之后永远背叛。贴现因子 §0 大于等于零而小于一。§1 越大，未来的权重越高。\n"
+msgstr "现在两家企业可能一直互动下去。冷酷触发策略规定，在任何一方首次背叛之前一直合作，之后永远背叛。贴现因子 §0 大于等于零而小于一。§1 越大，未来的权重越高。\n"
 "\n"
 "用归一化平均衡量收益流。今天的权重是 §2，未来延续收益的权重是 §3，所以每轮都得三的价值是三。对方合作时背叛一次，今天得五，以后每轮得一。\n"
 "\n"
@@ -3421,17 +3431,17 @@ msgstr "在上面一行，列方想选第一列。"
 msgid "Once a defection has occurred, the prescribed punishment is permanent mutual defection. Following it gives a constant one per round, worth one after normalization. If one firm cooperates for a single round instead, it gets zero today, and the punishment still continues tomorrow.\n"
 "\n"
 "Prove that this deviation is strictly worse. The left side weights zero today by §0 and the future payoff of one by §1. The upper bound §2 means the present still matters."
-msgstr "背叛发生后，惩罚规定双方永远背叛。遵守惩罚每轮得一，归一化后也为一。若一家公司改为合作一轮，今天得零，明天惩罚照旧。\n"
+msgstr "背叛发生后，惩罚规定双方永远背叛。遵守惩罚每轮得一，归一化后也为一。若一家企业改为合作一轮，今天得零，明天惩罚照旧。\n"
 "\n"
 "证明这种偏离严格更差。左边给今天的零以权重 §0，未来的一以权重 §1。上界 §2 表示现在仍有分量。"
 
 #: Game/Levels/Trees/L03.lean:23
 msgid "Once the entrant is in, which two outcomes can the incumbent still choose between?"
-msgstr "新企业已经进入后，在位企业还能在什么结果之间选择？"
+msgstr "进入者已经进入后，在位企业还能在什么结果之间选择？"
 
 #: Game/Levels/Profiles/L02.lean:7
 msgid "One action per player"
-msgstr "每个参与者选择一个行动"
+msgstr "每位玩家选择一个行动"
 
 #: Game/Levels/Bayesian/L03.lean:21
 msgid "One buyer type purchases at the standard price."
@@ -3489,7 +3499,7 @@ msgstr "只剩比较了。这两个投影分别取出哪个数？"
 
 #: Game/Levels/Auctions/L04.lean:33
 msgid "Only the deviation wins, so it pays more than the value."
-msgstr "只有偏离报价赢，支付超过估值。"
+msgstr "只有偏离出价赢，支付超过估值。"
 
 #: Game/Levels/Profiles/L04.lean:23
 msgid "Only the first entry matters for the row firm’s incentive."
@@ -3522,17 +3532,17 @@ msgid "Partners A and B earn ten together. Working alone, A can earn two and B c
 "Give A the share §2 and B the remainder §3. Prove an exact description of which shares work. The symbol §4 asks for both directions. A core share lies in the interval from two to six, and every share in the interval gives a core division."
 msgstr "伙伴 A 和 B 合作能挣十。分开时，A 能挣二，B 能挣四。这些保底收益称为外部选项。效用可转移时，两人可将十任意分成两份有理数金额。\n"
 "\n"
-"一个分配方案若分完了全部价值，且没有联盟能单独取得更多，就属于核心。这里更小的联盟只有两个人各自构成的单人联盟。因此 §0 表示 §1。\n"
+"一个分配方案若分完了全部价值，且没有联盟能单独取得更多，就属于核。这里更小的联盟只有两个人各自构成的单人联盟。因此 §0 表示 §1。\n"
 "\n"
-"给 A 分 §2，B 得到余下的 §3。请准确证明哪些份额可行。符号 §4 要求证明两个方向。属于核心时，A 的份额在二到六之间，包含端点。反过来，区间内的任何份额都给出一个属于核心的分配。"
+"给 A 分 §2，B 得到余下的 §3。请准确证明哪些份额可行。符号 §4 要求证明两个方向。属于核时，A 的份额在二到六之间，包含端点。反过来，区间内的任何份额都给出一个属于核的分配。"
 
 #: Game/Levels/Auctions/L03.lean:26
 msgid "Paying the higher price hurts the bidder."
 msgstr "支付较高的价格使竞标者受损。"
 
 #: Game/Levels/Information/L04.lean:27
-msgid "Perfect recall is a key hypothesis in the usual equivalence of mixed and behavioral strategies in finite games. This driver forgets a previous visit."
-msgstr "在有限博弈中，混合策略与行为策略通常等价所需的一项关键假设是完美回忆。这位司机忘了自己先前来过。"
+msgid "Kuhn’s theorem says that in finite games with perfect recall, every mixed strategy has a behavioral strategy with the same distribution over outcomes, and vice versa. This driver lacks perfect recall, and a behavioral strategy achieves something no mixed strategy can."
+msgstr "库恩定理指出，在具有完美回忆的有限博弈中，每个混合策略都有一个在结果上分布相同的行为策略，反之亦然。这位司机不具备完美回忆，于是行为策略做到了任何混合策略都做不到的事。"
 
 #. §0: `false`
 #: Game/Levels/Coalitions/L03.lean:20
@@ -3553,7 +3563,7 @@ msgstr "玩家 I 和 II 无限轮流选择自然数，每一步都看得到此�
 "\n"
 "例如，可以规定第一个数是七时 I 获胜，也可以规定只要某一步出现七，I 就获胜。每条规则都引出两个问题。有没有人能确保自己获胜？能否只看对局开头有限步就确认 I 已经获胜？\n"
 "\n"
-"我们将证明一些具体例子，然后看看，为什么要求每个可能的获胜集合都具有确定性会涉及数学基础问题。"
+"我们将证明一些具体例子，然后看看，为什么要求每个可能的获胜集合都具有决定性会涉及数学基础问题。"
 
 #: Game/Levels/Correlation.lean:8
 msgid "Private recommendations"
@@ -3637,9 +3647,9 @@ msgstr "把 §0 看成一张表，行表示开局，列表示回应，表项是�
 msgid "Read §0 from left to right. The item is worth §1 to you, you bid §2, and the highest rival bid is §3. You win if §4, including a tie. Your surplus, or gain from the transaction, is §5 if you win and zero otherwise.\n"
 "\n"
 "Here the value is nine and the highest rival bid is six. Compare matching that bid with bidding twelve. Show that both bids give the same gain and that the gain is positive. This explains why bidding above your value need not hurt against this particular rival bid."
-msgstr "从左往右读 §0。物品对你价值 §1，你出价 §2，对手最高报价为 §3。若 §4 你就获胜，包括同价。你的剩余，也就是交易带来的净收益，获胜时为 §5，落败为零。\n"
+msgstr "从左往右读 §0。物品对你价值 §1，你出价 §2，对手最高出价为 §3。若 §4 你就获胜，包括同价。你的剩余，也就是交易带来的净收益，获胜时为 §5，落败为零。\n"
 "\n"
-"这里估值为九，对手最高报价为六。比较跟价六与出价十二。证明两者带来的收益相同且为正。这说明面对这个特定的对手报价，出价超过估值未必有害。"
+"这里估值为九，对手最高出价为六。比较出价六（与对手持平）和出价十二。证明两者带来的收益相同且为正。这说明面对这个特定的对手出价，出价超过估值未必有害。"
 
 #: Game/Levels/Profiles.lean:7
 msgid "Reading a game"
@@ -3657,9 +3667,9 @@ msgstr "整理“不超过三”的条件，求出耐心程度的下界。"
 msgid "Recall the entrant who stays out because the incumbent threatens to fight. In §0, the first condition requires Nash equilibrium of the complete plans. The second requires the incumbent to be best responding after entry, even if the entrant plans to stay out.\n"
 "\n"
 "The proposed plan is §1. After entry, fighting pays the incumbent §2 and accommodating pays §3. Use the deviation to accommodation to refute subgame perfection."
-msgstr "还记得因在位企业威胁抵抗而不进入的新企业吗？§0 的第一项要求整套计划构成纳什均衡。第二项要求进入发生后在位企业作最优回应，即使新企业原本打算不进入。\n"
+msgstr "还记得因在位企业威胁抵抗而不进入的进入者吗？§0 的第一项要求整套计划构成纳什均衡。第二项要求在位企业在对方进入市场后作出最优反应，即使进入者原本打算不进入。\n"
 "\n"
-"拟议的计划为 §1。若发生进入，在位企业抵抗得 §2，接纳得 §3。用改为接纳这一偏离，反驳子博弈精炼性。"
+"拟议的计划为 §1。若进入者真的进入市场，在位企业抵抗得 §2，接纳得 §3。利用在位企业可以改为接纳这一点，证明这套计划不是子博弈精炼均衡。"
 
 #: Game/Levels/Existence/L03.lean:16
 msgid "Record the positive denominator first. Both gains are nonnegative and the original probabilities sum to one."
@@ -3667,7 +3677,7 @@ msgstr "先记录分母为正。两个增益均非负，原概率之和为一。
 
 #: Game/Levels/Bargaining/L01.lean:7
 msgid "Reject the threat"
-msgstr "排除威胁"
+msgstr "识破威胁"
 
 #: Game/Levels/Dominance/L04.lean:40
 msgid "Repeat that comparison in the second column."
@@ -3703,9 +3713,9 @@ msgstr "在等式中把每个猜测替换为它据称能猜对的状态。"
 msgid "Return to the two firms. The table §0 gives the row payoff first. Cooperation is §1 and defection is §2. Against a cooperating column firm the row firm gets §3 by cooperating and §4 by defecting. Against a defecting column firm the corresponding payoffs are §5 and §6.\n"
 "\n"
 "Read §7 as “for every possible column action.” Prove that the row firm strictly prefers defection in both cases. This compares two choices by the same firm, so both sides use §8."
-msgstr "回到那两家企业。表 §0 中排在前面的是行方的收益。合作用 §1 表示，违背约定用 §2 表示。若列方合作，行方合作能拿到 §3，违约能拿到 §4。若列方违约，行方相应的收益就是 §5 和 §6。\n"
+msgstr "回到那两家企业。表 §0 中排在前面的是行方的收益。合作用 §1 表示，背叛用 §2 表示。若列方合作，行方合作能拿到 §3，背叛能拿到 §4。若列方背叛，行方相应的收益就是 §5 和 §6。\n"
 "\n"
-"把 §7 读作“对列方的每一种可能行动”。请证明两种情况下行方都严格偏好违约。比较的是同一家企业的两个选择，所以两边都用 §8。"
+"把 §7 读作“对列方的每一种可能行动”。请证明两种情况下行方都严格偏好背叛。比较的是同一家企业的两个选择，所以两边都用 §8。"
 
 #. §0: `«{n}»`
 #: Game/Levels/InfiniteGames/L04.lean:39
@@ -3799,7 +3809,7 @@ msgstr "分别处理行玩家与列玩家的激励条件。"
 
 #: Game/Levels/Existence/L05.lean:24
 msgid "Separate the row player’s deviations from the column player’s."
-msgstr "将行参与者的偏离与列参与者的偏离分开处理。"
+msgstr "将行玩家的偏离与列玩家的偏离分开处理。"
 
 #: Game/Levels/Dominance/L04.lean:24
 msgid "Separate the row player’s dominance test from the two column comparisons."
@@ -3925,7 +3935,7 @@ msgstr "按回应 §0 的结果分情况，也要保留新等式。"
 
 #: Game/Levels/Auctions/L04.lean:26
 msgid "Split on whether the rival bid is affordable."
-msgstr "按对手报价是否超过估值分情况。"
+msgstr "按对手出价是否超过估值分情况。"
 
 #. §0: `«{r}»`
 #: Game/Levels/Trees/L01.lean:23
@@ -4073,11 +4083,11 @@ msgstr "假设你起初走第一条路。对另一名司机可能所在的两条
 #. §2: `(0,0)`
 #: Game/Levels/Trees/L03.lean:19
 msgid "Staying out pays §0. Entry followed by accommodation pays §1 and entry followed by a fight pays §2."
-msgstr "不进入的收益为 §0，进入后被容纳为 §1，遭对抗为 §2。"
+msgstr "不进入的收益为 §0，进入后被接纳为 §1，遭抵抗为 §2。"
 
 #: Game/Levels/PureNash/L01.lean:55
 msgid "Staying with defection leaves the column firm’s payoff unchanged."
-msgstr "继续违约，列方的收益就不变。"
+msgstr "继续背叛，列方的收益就不变。"
 
 #: Game.lean:34
 msgid "Strategies"
@@ -4131,10 +4141,12 @@ msgstr "给出肯定情形下的假设。"
 msgid "Supply the two probabilities and their validity proofs. What remains to establish the value?"
 msgstr "给出两个概率及其有效性证明。还需证明什么才能确定博弈值？"
 
-#. §0: `«{n}» < «{n}»+1`
+#. §0: `omega`
+#. §1: `{n} < {n}+1`
+#. §2: `(by omega)`
 #: Game/Levels/InfiniteGames/L04.lean:43
-msgid "Supply §0 using natural-number arithmetic and rewrite the new entry."
-msgstr "用自然数算术证明 §0，再改写新对局的这一项。"
+msgid "The tactic §0 proves linear facts about natural numbers, such as §1. Supply that fact with §2 and rewrite the new entry."
+msgstr "策略 §0 能证明关于自然数的线性事实，例如 §1。用 §2 提供这个事实，再改写新对局的这一项。"
 
 #. §0: `x`
 #. §1: `y`
@@ -4148,13 +4160,30 @@ msgstr "用自然数算术证明 §0，再改写新对局的这一项。"
 #. §9: `v - y`
 #. §10: `hx`
 #. §11: `hy`
+#. §12: `prob p`
+#. §13: `0 ≤ p ∧ p ≤ 1`
+#. §14: `hp.1 : 0 ≤ p`
+#. §15: `hp.2 : p ≤ 1`
+#. §16: `sub_nonneg`
+#. §17: `0 ≤ a - b ↔ b ≤ a`
+#. §18: `.mpr`
+#. §19: `sub_nonneg.mpr hx : 0 ≤ v - x`
+#. §20: `mul_nonneg h k`
+#. §21: `0 ≤ s`
+#. §22: `0 ≤ t`
+#. §23: `0 ≤ s * t`
+#. §24: `have name := proof`
 #: Game/Levels/Mixing/L03.lean:9
 msgid "Suppose a fixed opponent gives your two pure actions payoffs §0 and §1, both at most §2. Could mixing them somehow beat §3? Prove that §4 whenever §5, including §6 and §7.\n"
 "\n"
-"Look at the shortfalls §8 and §9. They are nonnegative by §10 and §11. Multiplying each by its nonnegative probability and adding gives the shortfall of the whole mixture."
+"Look at the shortfalls §8 and §9. They are nonnegative by §10 and §11. Multiplying each by its nonnegative probability and adding gives the shortfall of the whole mixture.\n"
+"\n"
+"Some tools for this proof: since §12 means §13, §14 and §15. The fact §16 is an equivalence §17, and §18 uses it from right to left, so §19. Finally §20 turns §21 and §22 into §23. The tactic §24 stores such a fact for later."
 msgstr "固定对手的策略，两种纯行动的收益 §0 和 §1 都不超过 §2。混合后能超过 §3 吗？证明只要 §5 就有 §4，包括 §6 和 §7。\n"
 "\n"
-"由 §10 和 §11，差额 §8 和 §9 都非负。各乘以相应的非负概率再相加，就得到整个混合策略距上界的差额。"
+"由 §10 和 §11，差额 §8 和 §9 都非负。各乘以相应的非负概率再相加，就得到整个混合策略距上界的差额。\n"
+"\n"
+"这个证明可以用到的工具：由于 §12 的意思是 §13，所以有 §14 和 §15。事实 §16 是一个等价 §17，§18 从右往左使用它，因此 §19。最后，§20 由 §21 和 §22 得到 §23。策略 §24 把这样的事实存起来供之后使用。"
 
 #: Game/Levels/Potential.lean:8
 msgid "Suppose drivers keep switching roads whenever they can shorten their own travel time. Could the process circle back to an earlier traffic pattern? A useful way to rule out cycles is to find a number, called a potential, that falls every time a driver improves.\n"
@@ -4170,9 +4199,9 @@ msgstr "假设司机们只要能缩短自己的行程时间就换路。交通分
 msgid "Suppose instead that the rival bid exceeds your value (§0). A truthful bid loses. If you bid high enough to win (§1), the auction charges you more than the item is worth to you.\n"
 "\n"
 "Show a strict loss from that change. The comparison keeps both the value and the rival bid fixed. Only your bid differs."
-msgstr "现在假设对手报价超过你的估值（§0）。如实出价会输。若把价格报得足够高而获胜（§1），你支付的价格就超过了物品对你的价值。\n"
+msgstr "现在假设对手出价超过你的估值（§0）。如实出价会输。若把价格报得足够高而获胜（§1），你支付的价格就超过了物品对你的价值。\n"
 "\n"
-"证明这种改动会使收益严格下降。估值与对手报价都固定，只有你的报价不同。"
+"证明这种改动会使收益严格下降。估值与对手出价都固定，只有你的出价不同。"
 
 #. §0: `r`
 #. §1: `a`
@@ -4214,7 +4243,7 @@ msgstr "现在列玩家必须在看到行玩家的选择之前就定好一面 §
 
 #: Game/Levels/Repetition/L03.lean:27
 msgid "Suppose the one-time deviation brings no gain. How patient must the firm be?"
-msgstr "假设偏离一次无利可图，公司必须多有耐心？"
+msgstr "假设偏离一次无利可图，企业必须多有耐心？"
 
 #: Game/Levels/Information/L02.lean:17
 msgid "Suppose the same guess were correct in both states. What would it have to equal?"
@@ -4234,12 +4263,12 @@ msgstr "假设 I 在这一整行都获胜。这说明原表有什么性质？"
 #. §7: `fun i => !i`
 #. §8: `blocking pair w f`
 #: Game/Levels/Coalitions/L03.lean:9
-msgid "Switch to a matching market with two workers and two firms. Each side has one person or firm labeled §0 and one labeled §1. Everyone values a partner with the same label at two and a partner with the other label at one.\n"
+msgid "Switch to a matching market with two workers and two firms. Each side has one member labeled §0 and one labeled §1. Everyone values a partner with the same label at two and a partner with the other label at one.\n"
 "\n"
 "A matching §2 assigns worker §3 to firm §4. In this two-by-two market the only one-to-one assignments are identity and swap. Each undoes itself, so the worker assigned to firm §5 is also given by §6.\n"
 "\n"
 "The crossed matching §7 flips the Boolean and assigns everyone the other label. A blocking pair is a worker and a firm who would both strictly prefer each other to their current partners. Find one such pair and verify both strict comparisons in §8."
-msgstr "转到有两名劳动者和两家企业的匹配市场。每一方都有一个标为 §0 的参与者和一个标为 §1 的参与者。每个人给同标签的伙伴打两分，不同标签的打一分。\n"
+msgstr "转到有两名劳动者和两家企业的匹配市场。每一方都有一个标为 §0 的成员和一个标为 §1 的成员。每个人给同标签的伙伴打两分，不同标签的打一分。\n"
 "\n"
 "匹配 §2 把劳动者 §3 分配给企业 §4。在这个二对二市场上，一一对应只有恒等和交换两种。两者都是自身的逆，所以分给企业 §5 的劳动者也由 §6 给出。\n"
 "\n"
@@ -4256,7 +4285,7 @@ msgstr "试试改去咖啡馆。策略 §0 会先按你的建议、再按你的�
 
 #: Game.lean:29
 msgid "Test a profitable deviation, solve a bargaining game and check the incentives behind auctions and private recommendations."
-msgstr "检验一次有利可图的偏离，求解一个谈判博弈，并考察拍卖与私下建议背后的激励。"
+msgstr "检验一次有利可图的偏离，求解一个讨价还价博弈，并考察拍卖与私下建议背后的激励。"
 
 #: Game/Levels/Bayesian/L02.lean:21
 msgid "Test each type using the information that buyer has."
@@ -4295,7 +4324,7 @@ msgstr "该劳动者可以向两家企业中的任一家提议配对。"
 
 #: Game/Levels/Coalitions/L02.lean:44
 msgid "The Shapley value is in the core of this particular game. The two concepts need not agree in general."
-msgstr "在这个特定博弈中，夏普利值属于核心。一般而言，这两个概念不一定一致。"
+msgstr "在这个特定博弈中，夏普利值属于核。一般而言，这两个概念不一定一致。"
 
 #: Game/Levels/Bayesian/L03.lean:25
 msgid "The alternative here is the premium price itself."
@@ -4303,7 +4332,7 @@ msgstr "这里备选价格就是高价本身。"
 
 #: Game/Levels/Auctions/L04.lean:25
 msgid "The alternative wins. Does a truthful bid win as well?"
-msgstr "备选报价获胜。如实出价也会赢吗？"
+msgstr "备选出价获胜。如实出价也会赢吗？"
 
 #: Game/Levels/Minimax/L02.lean:26
 msgid "The arrow allows us to assume this is a legal choice."
@@ -4371,7 +4400,7 @@ msgstr "列方合作。比较第一列中各数对的第一个数。"
 
 #: Game/Levels/Dominance/L01.lean:26
 msgid "The column firm defects. Compare the first entries in the second column."
-msgstr "列方违约。比较第二列中各数对的第一个数。"
+msgstr "列方背叛。比较第二列中各数对的第一个数。"
 
 #: Game/Levels/Profiles/L03.lean:25
 msgid "The column firm did not make the change."
@@ -4380,8 +4409,8 @@ msgstr "列企业没有做出改变。"
 #. §0: `0`
 #. §1: `2`
 #: Game/Levels/Dominance/L05.lean:19
-msgid "The column firm earns §0 on the right and §1 on the left."
-msgstr "列方选右边得到 §0，选左边得到 §1。"
+msgid "The column player earns §0 on the right and §1 on the left."
+msgstr "列玩家选右边得到 §0，选左边得到 §1。"
 
 #: Game/Levels/PureNash/L03.lean:28
 msgid "The column firm gains too."
@@ -4399,12 +4428,12 @@ msgstr "列方收益从 §0 增至 §1。"
 
 #: Game/Levels/Existence/L05.lean:51
 msgid "The column player also cannot benefit by averaging two bounded returns."
-msgstr "列参与者同样无法通过对两个受限收益取平均而获利。"
+msgstr "列玩家同样无法通过对两个受限收益取平均而获利。"
 
 #. §0: `p`
 #: Game/Levels/Existence/L05.lean:39
 msgid "The column player now considers deviating while the row probability stays §0."
-msgstr "现在列参与者考虑偏离，而行概率保持为 §0。"
+msgstr "现在列玩家考虑偏离，而行概率保持为 §0。"
 
 #. §0: `p + (1-p) = 1`
 #: Game/Levels/Existence/L01.lean:23
@@ -4462,14 +4491,14 @@ msgid "The core allows many divisions. The Shapley value chooses shares by avera
 "| B then A | §2 | §3 |\n"
 "\n"
 "For example, if B is already earning four, A’s arrival raises the value from four to ten. Compute the two averages, supply them as §4 and §5, and verify that the division is also in the core of this game."
-msgstr "核心允许多种分配。夏普利值通过计算边际贡献的平均值来确定份额。一个玩家的边际贡献就是其加入时群体价值的增量。从价值零开始，给两种加入顺序相同的权重。\n"
+msgstr "核允许多种分配。夏普利值通过计算边际贡献的平均值来确定份额。一个玩家的边际贡献就是其加入时群体价值的增量。从价值零开始，给两种加入顺序相同的权重。\n"
 "\n"
 "| 加入顺序 | A 的贡献 | B 的贡献 |\n"
 "|---|---|---|\n"
 "| 先 A 后 B | §0 | §1 |\n"
 "| 先 B 后 A | §2 | §3 |\n"
 "\n"
-"例如，若 B 已经能挣四，A 加入就让价值从四升到十。请计算两个平均值，作为 §4 和 §5 提交，再验证这个分配也属于本博弈的核心。"
+"例如，若 B 已经能挣四，A 加入就让价值从四升到十。请计算两个平均值，作为 §4 和 §5 提交，再验证这个分配也属于本博弈的核。"
 
 #: Game/Levels/Auctions/L03.lean:7
 msgid "The cost of overbidding"
@@ -4530,7 +4559,7 @@ msgstr "无论收到哪种信号，雇主都可以重新考虑雇用决定。"
 
 #: Game/Levels/Trees/L04.lean:18
 msgid "The entrant can stay out or enter. Only the first payoff matters here."
-msgstr "新企业可不进入，也可进入。这里只看第一项收益。"
+msgstr "进入者可不进入，也可进入。这里只看第一项收益。"
 
 #: Game/Levels/Trees/L05.lean:22
 msgid "The entrant would get zero by entering. The incumbent’s choice never takes effect if entry is avoided."
@@ -4598,9 +4627,9 @@ msgstr "无论 §2 是什么，最后的 §0 仍然选取 §1。"
 msgid "The firms are playing their last round. Write §0 for the row firm’s payoff when its own action is §1 and the other firm’s is §2. Cooperation is §3 and defection is §4.\n"
 "\n"
 "Mutual cooperation pays three each, mutual defection one each. A lone defector gets five while the cooperator gets zero. Past earnings are fixed and there is no later punishment. Prove that defection pays the row firm strictly more for either possible action §5."
-msgstr "两家公司正在进行最后一轮。行公司选 §1、对方选 §2 时，行的收益记作 §0。合作是 §3，背叛是 §4。\n"
+msgstr "两家企业正在进行最后一轮。行企业选 §1、对方选 §2 时，行的收益记作 §0。合作是 §3，背叛是 §4。\n"
 "\n"
-"双方合作各得三，双方背叛各得一。单方面背叛者得五，合作者得零。过去的收入已定，之后也没有惩罚。证明无论对方的行动 §5 取哪个值，背叛都让行公司得到严格更高的收益。"
+"双方合作各得三，双方背叛各得一。单方面背叛者得五，合作者得零。过去的收入已定，之后也没有惩罚。证明无论对方的行动 §5 取哪个值，背叛都让行企业得到严格更高的收益。"
 
 #: Game/Levels/Mixing/L04.lean:19
 msgid "The first comparison changes the row coin. The second changes the column coin."
@@ -4700,7 +4729,7 @@ msgstr "目标要求算出平均值，再与确定的选项比较。"
 
 #: Game/Levels/PureNash/L02.lean:21
 msgid "The goal is now the equilibrium test at mutual defection."
-msgstr "现在的目标是检验双方都违约时是否均衡。"
+msgstr "现在的目标是检验双方都背叛时是否均衡。"
 
 #: Game/Levels/Minimax/L02.lean:22
 msgid "The guarantee must work for every column mixture."
@@ -4711,8 +4740,8 @@ msgid "The hidden states belong to the same information set. A legal pure plan c
 msgstr "两个隐藏状态属于同一信息集。合法的纯计划在两种状态下选择相同的行动。"
 
 #: Game/Levels/Signaling/L01.lean:27
-msgid "The high worker pays one for the degree and then earns three."
-msgstr "高类型为学位付一，再赚三。"
+msgid "Studying costs the high worker one unit of effort, and the job then pays three."
+msgstr "高类型在学习上付出一个单位的努力，随后获得三单位工资。"
 
 #. §0: `∀ a, ∃ b, win a b = false`
 #. §1: `secondCan win`
@@ -4781,12 +4810,14 @@ msgid "The losing deviation earns zero while §0 guarantees that the truthful su
 msgstr "偏离落败得零，而 §0 保证如实出价的剩余非负。"
 
 #: Game/Levels/Signaling/L01.lean:31
-msgid "The low worker would have to pay four for the same job."
-msgstr "低类型为同一份工作却得付四。"
+msgid "The low worker would need four units of effort to earn the same degree."
+msgstr "低类型要得到同一份工作，就得在学习上付出四个单位的努力。"
 
+#. §0: `1/2`
+#. §1: `1`
 #: Game/Levels/Correlation/L04.lean:43
-msgid "The mediator uses two outcomes with positive probability. Each player’s recommendation predicts the other player’s action, even though each individual recommendation is fair."
-msgstr "中介让两种结果都以正概率出现。对每个人来说，两条建议等可能，但收到自己的建议后就能预测对方的行动。"
+msgid "The mediator uses two outcomes with positive probability, and each friend’s recommendation predicts the other’s action. Compare independent play: if each friend picks a place by a fair coin, they meet only half the time, so each expects §0. The mediator raises this to §1. Here the mediator simply chooses between the two pure Nash equilibria. In some versions of Chicken, a game in which each of two drivers wants the other to swerve but a crash is worst for both, private recommendations can give the players a higher total expected payoff than any lottery over pure Nash equilibria."
+msgstr "中间人让两种结果都以正概率出现，每位朋友收到的建议都能预测对方的行动。与独立行动比较：如果每位朋友各抛一枚公平硬币选地点，他们只有一半的时候能碰面，因此各自的期望收益是 §0。中间人把它提高到 §1。这里中间人只是在两个纯策略纳什均衡之间进行选择。在某些版本的斗鸡博弈（两名司机都希望对方转向避让，但相撞对双方都是最坏的结果）中，私下给出建议可以提高玩家的期望收益总和。无论以怎样的概率在各个纯策略纳什均衡之间随机选择，都达不到这样的期望收益总和。"
 
 #. §0: `81 / 3`
 #. §1: `9`
@@ -4813,7 +4844,7 @@ msgstr "每一列唯一的正值表项也对应推荐相同的地点。"
 #. §1: `«{a}»`
 #: Game/Levels/PureNash/L02.lean:30
 msgid "The operator §0 runs the tactic on its right on every goal created by the tactic on its left. Use it to check both cases of §1 at once."
-msgstr "运算符 §0 会把右边的策略应用到左边策略产生的每个目标上。用它一次检验 §1 的两种情况。"
+msgstr "运算符 §0 会把右边的证明策略应用到左边证明策略产生的每个目标上。用它一次检验 §1 的两种情况。"
 
 #: Game/Levels/Minimax/L03.lean:29
 msgid "The opponent is allowed every legal probability."
@@ -4839,7 +4870,7 @@ msgstr "另一种结果"
 #. §1: `dilemma`
 #: Game/Levels/Profiles/L01.lean:25
 msgid "The other value of §0. In §1 it means defect. In a player index it names the column firm."
-msgstr "§0 的另一个值。在 §1 中表示违背约定。用作玩家索引时，指选择列的企业。"
+msgstr "§0 的另一个值。在 §1 中表示背叛。用作玩家索引时，指选择列的企业。"
 
 #. §0: `profile r c`
 #. §1: `r`
@@ -4852,10 +4883,10 @@ msgstr "§0 的另一个值。在 §1 中表示违背约定。用作玩家索引
 #. §8: `true`
 #. §9: `r c : Bool`
 #: Game/Levels/Profiles/L02.lean:9
-msgid "The outcome depends on who chose what. A profile stores this assignment. Write §0 for the plan in which the row firm plays §1 and the column firm plays §2. A third argument asks whose action to read. Here §3 names the row firm and §4 names the column firm.\n"
+msgid "The outcome depends on who chose what. A profile stores this assignment. Write §0 for the profile in which the row firm plays §1 and the column firm plays §2. A third argument asks whose action to read. Here §3 names the row firm and §4 names the column firm.\n"
 "\n"
 "For example, §5 returns §6. The final §7 asks about the row firm, and the first §8 was its action. The variables §9 stand for any choices. Prove that both lookups always recover the right actions, even when the actions coincide."
-msgstr "结果取决于谁选择了什么。策略组合保存这种对应关系。§0 表示行企业选择 §1、列企业选择 §2 的计划。第三个参数询问要读取哪位玩家的行动。这里 §3 指行企业，§4 指列企业。\n"
+msgstr "结果取决于谁选择了什么。策略组合保存这种对应关系。§0 表示行企业选择 §1、列企业选择 §2 的策略组合。第三个参数询问要读取哪位玩家的行动。这里 §3 指行企业，§4 指列企业。\n"
 "\n"
 "例如，§5 返回 §6。最后的 §7 询问的是行企业，而第一个 §8 表示它的行动。变量 §9 可以代表任意选择。请证明这两次查询始终返回正确的行动，即使双方的行动相同也是如此。"
 
@@ -4871,8 +4902,8 @@ msgstr "这对数已经选好。现在目标用 §0 连接一个查表结果和�
 #. §4: `(3, 3)`
 #. §5: `(1, 1)`
 #: Game/Levels/Bargaining/L03.lean:13
-msgid "The pair §0 lists the proposer’s share first. Accepting §1 as the offer gives §2 and accepting §3 gives §4. Rejecting either offer gives §5."
-msgstr "§0 中提议者的份额在前。接受 §1 得 §2，接受 §3 得 §4。拒绝任一方案都得 §5。"
+msgid "The pair §0 lists the proposer’s share first. If offer §1 (two for the responder) is accepted, the split is §2. If offer §3 (three) is accepted, it is §4. Rejecting either offer gives §5."
+msgstr "§0 中提议者的份额在前。若提议 §1（给回应者两单位）被接受，分配为 §2。若提议 §3（给三单位）被接受，分配为 §4。拒绝任一提议都得 §5。"
 
 #: Game/Levels/Minimax/L01.lean:18
 msgid "The payoff formula now compares a face with its opposite."
@@ -4949,9 +4980,9 @@ msgstr "剩下的不等式是 §0。"
 msgid "The reply §0 together with §1 proves the existential claim."
 msgstr "回应 §0 和 §1 一起证明存在命题。"
 
-#: Game/Levels/Potential/L04.lean:56
-msgid "The resident action is a Nash best response to itself. A distinct mutant can nevertheless tie the resident against both kinds of opponent, so this population fails even the test against pure mutants."
-msgstr "从纳什条件来看，常驻行动是对自身的最佳回应。但不同的突变行动对阵两类对手都能与它打平，因此这个群体连抵抗纯突变行动的检验都没能通过。"
+#: Game/Levels/Potential/L04.lean:58
+msgid "When both players use the resident action, neither can gain by switching. That makes the pair a symmetric Nash equilibrium. But a distinct pure mutant ties the resident against both kinds of opponent, so the resident is not evolutionarily stable."
+msgstr "当双方都采用常驻行动时，谁也无法通过改变行动获益。因此这对行动构成一个对称纳什均衡。但不同的纯突变行动对阵两类对手都能与常驻行动打平，所以常驻行动不是演化稳定的。"
 
 #: Game/Levels/Bargaining/L03.lean:26
 msgid "The responder gets one on rejection and two on acceptance."
@@ -4967,7 +4998,7 @@ msgstr "另一种开局可能需要不同的应对。"
 
 #: Game/Levels/PureNash/L01.lean:31
 msgid "The row firm can switch to cooperation or keep defecting."
-msgstr "行方可以改为合作，也可以继续违约。"
+msgstr "行方可以改为合作，也可以继续背叛。"
 
 #: Game/Levels/Dominance/L02.lean:22
 msgid "The row firm cooperates. Read across the top row, taking second entries."
@@ -4975,15 +5006,15 @@ msgstr "行方合作。横着看上面一行，读每个数对的第二个数。
 
 #: Game/Levels/Dominance/L02.lean:18
 msgid "The row firm could cooperate or defect."
-msgstr "行企业可以合作，也可以违背约定。"
+msgstr "行企业可以合作，也可以背叛。"
 
 #: Game/Levels/Dominance/L02.lean:26
 msgid "The row firm defects. Read the second entries in the bottom row."
-msgstr "行方违约。读下面一行中每个数对的第二个数。"
+msgstr "行方背叛。读下面一行中每个数对的第二个数。"
 
 #: Game/Levels/Profiles/L01.lean:52
 msgid "The row firm earns more in this cell. To decide whether it wants to defect, we will also need to compare its own payoff across different cells."
-msgstr "在这个格子中，行企业得到更多。要判断它是否愿意违约，还需要比较它自己在不同格子中的收益。"
+msgstr "在这个格子中，行企业得到更多。要判断它是否愿意背叛，还需要比较它自己在不同格子中的收益。"
 
 #: Game/Levels/Profiles/L04.lean:32
 msgid "The row firm gains two units while the other loses three. Their combined earnings fall by one. If the payoffs only ranked outcomes, adding the ranks would not measure a joint gain or loss."
@@ -4991,7 +5022,7 @@ msgstr "行企业增加两个单位的收益，另一家则减少三个单位。
 
 #: Game/Levels/Dominance/L01.lean:31
 msgid "The row firm prefers defection whatever the other firm does. An action that strictly dominates every other action of its player is called strictly dominant."
-msgstr "无论另一家企业怎么做，行方都更愿意违约。若一个行动严格优于该玩家的其他所有行动，就称它为严格占优行动。"
+msgstr "无论另一家企业怎么做，行方都更愿意背叛。若一个行动严格优于该玩家的其他所有行动，就称它为严格占优行动。"
 
 #. §0: `1`
 #. §1: `3`
@@ -5017,13 +5048,14 @@ msgstr "行玩家无法获得正的期望收益。"
 #. §3: `if r = c then (1:ℤ) else -1`
 #. §4: `r`
 #. §5: `c`
+#. §6: `r`
 #: Game/Levels/Minimax/L01.lean:9
 msgid "The row player earns §0 for matching the column face and §1 otherwise. The type §2 includes negative integers. The expression §3 is the payoff from two pure choices.\n"
 "\n"
-"Fix a row face §4. Exhibit a column choice §5 that makes the row payoff strictly negative. This tests each fixed row against a possible reply. Neither player needs to see the other’s coin in an actual simultaneous play."
-msgstr "两面相同行玩家得 §0，否则得 §1。类型 §2 包括负整数。表达式 §3 给出两人都作纯选择时的收益。\n"
+"Fix a row face §4. Exhibit a column choice §5 that makes the row payoff strictly negative. The column face may depend on §6 because we are computing the worst case for each fixed row face. This does not mean the column player sees the coin during actual simultaneous play."
+msgstr "两枚硬币朝向相同时，行玩家得 §0，否则得 §1。类型 §2 包括负整数。表达式 §3 给出两人都作纯选择时的收益。\n"
 "\n"
-"固定行玩家的一面 §4。给出一个列玩家的选择 §5，使行玩家收益严格为负。这里是在为每个固定的行选择找一个可能的回应。实际同时行动时，双方都不必看见对方的硬币。"
+"固定行玩家选择的硬币朝向 §4。给出列玩家的一种选择 §5，使行玩家的收益严格为负。列玩家选择的硬币朝向可以依赖于 §6，因为我们要对行玩家的每一种固定选择分别计算最坏情况。这并不表示在实际同时行动时，列玩家能看见对方的硬币。"
 
 #: Game/Levels/Minimax/L03.lean:45
 msgid "The row probability is assumed valid."
@@ -5064,8 +5096,8 @@ msgid "The second action uses the remaining probability. Why is it nonnegative?"
 msgstr "第二个行动使用剩余的概率。为什么它非负？"
 
 #: Game/Levels/Correlation/L05.lean:27
-msgid "The second device also correlates the messages, but it makes disobedience profitable. Correlation alone tells us how the messages depend on each other. Incentives tell us whether the device supports an equilibrium."
-msgstr "第二个装置也让消息相关，却使不听建议变得有利。相关性只描述消息相互依赖的方式。要判断装置能否支持均衡，还得看激励。"
+msgid "The second device also makes the messages depend on each other: they always differ. But it makes disobedience profitable. Correlation alone tells us how the messages depend on each other. Incentives tell us whether the device supports an equilibrium."
+msgstr "第二个装置也让消息相互依赖：两条消息总是不同。但它使不听建议变得有利。相关性只描述消息相互依赖的方式。要判断装置能否支持均衡，还得看激励。"
 
 #: Game/Levels/Potential/L03.lean:30
 msgid "The second driver also pays the minimum possible cost while alone."
@@ -5111,7 +5143,7 @@ msgstr "未来的阴影"
 
 #: Game/Levels/Coalitions/L02.lean:23
 msgid "The shares must agree with their contribution formulas before we test the core."
-msgstr "检验核心之前，先要确认各份额符合贡献公式。"
+msgstr "检验是否属于核之前，先要确认各份额符合贡献公式。"
 
 #. §0: `0 ≤ x - y`
 #. §1: `y ≤ x`
@@ -5166,7 +5198,7 @@ msgstr "对不可能的等式证明使用策略 §0，即可由矛盾结束证�
 #. §1: `«{c}»`
 #: Game/Levels/Dominance/L01.lean:19
 msgid "The tactic §0 on §1 gives one goal for cooperation and one for defection."
-msgstr "对 §1 使用策略 §0，会得到两个目标，分别对应合作和违约。"
+msgstr "对 §1 使用策略 §0，会得到两个目标，分别对应合作和背叛。"
 
 #. §0: `unfold`
 #: Game/Levels/PureNash/L04.lean:18
@@ -5341,7 +5373,7 @@ msgstr "要反驳一个命题，先假设它成立，再找矛盾。"
 
 #: Game/Levels/FiniteGames/L01.lean:24
 msgid "To prove a negation, assume the existence of II’s winning strategy."
-msgstr "要证明否定命题，先假设 II 有获胜策略。"
+msgstr "要证明否定命题，先假设 II 有必胜策略。"
 
 #. §0: `entrySPE`
 #: Game/Levels/Bargaining/L01.lean:18
@@ -5413,7 +5445,7 @@ msgstr "只有如实出价获胜，且价格不超过估值。"
 
 #: Game/Levels/Auctions/L03.lean:18
 msgid "Truth-telling now earns zero while the higher bid buys the item."
-msgstr "如实出价得零，较高的报价则买下物品。"
+msgstr "如实出价得零，较高的出价则买下物品。"
 
 #: Game/Levels/Auctions/L04.lean:7
 msgid "Truthful bidding is weakly dominant"
@@ -5857,16 +5889,16 @@ msgid "Two firms can cooperate by keeping a shared agreement or defect by breaki
 "The function §8 looks up row §9 and column §10, in that order. For example, §11 gives §12. Now reverse the roles. Only the row firm defects. What does each firm get, and does the row firm earn more?\n"
 "\n"
 "Read §13 as “there is a pair of natural numbers called §14.” Its entries are §15 and §16. The symbol §17 means “and.” Supply the pair, show that it is the table entry, and prove that its first number exceeds its second."
-msgstr "两家企业可以遵守共同约定、相互合作，也可以违背约定。Lean 的类型 §0 有两个值。在这个博弈中，§1 表示合作，§2 表示违约。这两个值本身并不表示选择的好坏。\n"
+msgstr "两家企业可以遵守共同约定、相互合作，也可以违背约定，即背叛。Lean 的类型 §0 有两个值。在这个博弈中，§1 表示合作，§2 表示背叛。这两个值本身并不表示选择的好坏。\n"
 "\n"
 "从左侧读取行企业的行动，从顶部读取列企业的行动。每个格子显示 §3。第一个数是行方收益，第二个数是列方收益。\n"
 "\n"
-"| 行 / 列 | 合作 | 违约 |\n"
+"| 行 / 列 | 合作 | 背叛 |\n"
 "|---|---|---|\n"
 "| 合作 | §4 | §5 |\n"
-"| 违约 | §6 | §7 |\n"
+"| 背叛 | §6 | §7 |\n"
 "\n"
-"函数 §8 依次查询行 §9 和列 §10。例如，§11 得到 §12。现在反过来：只有行企业违约。两家企业各得到多少？行企业是否得到更多？\n"
+"函数 §8 依次查询行 §9 和列 §10。例如，§11 得到 §12。现在反过来：只有行企业背叛。两家企业各得到多少？行企业是否得到更多？\n"
 "\n"
 "§13 可以读作“存在一对名为 §14 的自然数”。它的两个分量是 §15 和 §16。符号 §17 表示“并且”。请给出这对数，证明它对应表中的格子，再证明第一个数大于第二个数。"
 
@@ -5929,16 +5961,16 @@ msgstr "两类决策都必须最优。"
 #. §6: `o`
 #. §7: `false`
 #: Game/Levels/Bargaining/L03.lean:9
-msgid "Two people can split a pie worth six. The proposer moves first. Offering the responder two units, coded §0, proposes §1. Offering three, coded §2, proposes §3. A rejection ends the negotiation with one unit each.\n"
+msgid "Two people can split a pie worth six. The proposer moves first. Offering the responder two units, coded §0, proposes §1. Offering three, coded §2, proposes §3. A rejection ends the negotiation with one unit each. A game in which one player makes a single take-it-or-leave-it offer like this is called an ultimatum game.\n"
 "\n"
 "In §4 the second input is §5 to accept offer §6 and §7 to reject it. The responder earns the second payoff. Is acceptance strictly better at each possible offer, including one the proposer might never make?"
-msgstr "两个人分一块价值为六的蛋糕。提议者先行动。给回应者两单位用 §0 编码，分配方案为 §1。给三单位用 §2 编码，方案为 §3。拒绝则谈判结束，每人得一单位。\n"
+msgstr "两个人分一块价值为六的蛋糕。提议者先行动。给回应者两单位用 §0 编码，分配方案为 §1。给三单位用 §2 编码，方案为 §3。拒绝则谈判结束，每人得一单位。像这样，一方只提一次分配方案，另一方只能接受或拒绝，这种博弈称为最后通牒博弈。\n"
 "\n"
 "在 §4 中，第二个输入为 §5 表示接受提议 §6，为 §7 表示拒绝。回应者获得第二项收益。对于每种可能的提议，包括可能永远不会提出的那个，接受都严格更好吗？"
 
 #: Game/Levels/Existence/L05.lean:7
 msgid "Two players at a fixed point"
-msgstr "两个参与者处于不动点"
+msgstr "两位玩家处于不动点"
 
 #. §0: `p`
 #. §1: `q`
@@ -5946,10 +5978,10 @@ msgstr "两个参与者处于不动点"
 #: Game/Levels/Lotteries/L04.lean:9
 msgid "Two players randomize independently. Knowing one draw tells you nothing about the other, so the probability of a particular pair is the product of the individual probabilities.\n"
 "\n"
-"The first player chooses their first action with probability §0 and the second with probability §1. For example, the chance that only the first player takes the first action is §2. Show that the four possible pairs account for all the probability. The formula is an algebraic identity even without the probability bounds."
-msgstr "两位玩家独立地随机选择。知道一个人的抽取结果并不能提供另一个人的信息，所以某一对结果的概率等于各自概率的乘积。\n"
+"The first player takes their first action with probability §0, and the second player takes their first action with probability §1. For example, the chance that only the first player takes the first action is §2. Show that the four possible pairs account for all the probability. The formula is an algebraic identity even without the probability bounds."
+msgstr "两位玩家独立地随机选择。知道一人的抽取结果并不能提供关于另一人抽取结果的信息，所以某一对结果的概率等于各自概率的乘积。\n"
 "\n"
-"第一位玩家选择自己第一个行动的概率为 §0，第二位为 §1。例如，只有第一位玩家选择第一个行动的概率为 §2。证明四种组合的概率之和为一。这是一个代数恒等式，即使不加概率范围的限制也成立。"
+"第一位玩家以概率 §0 选择自己的第一个行动，第二位玩家以概率 §1 选择自己的第一个行动。例如，只有第一位玩家选择第一个行动的概率为 §2。证明四种组合的概率之和为一。这是一个代数恒等式，即使不加概率范围的限制也成立。"
 
 #: Game/Levels/Bargaining/L02.lean:18
 msgid "Two possible actions at the root leave two response plans each."
@@ -6034,7 +6066,7 @@ msgstr "使用 §0 的另一部分，即 §1。"
 
 #: Game/Levels/Profiles/L02.lean:18
 msgid "Use the same tactic that separated the table check from the payoff comparison."
-msgstr "使用之前把查表检查与收益比较分开的那个策略。"
+msgstr "使用之前把查表检查与收益比较分开的那个证明策略。"
 
 #. §0: `«{hit}»`
 #: Game/Levels/InfiniteGames/L04.lean:47
@@ -6100,15 +6132,13 @@ msgstr "用 §0 组合目标和假设中的线性等式与不等式。还可以�
 msgid "Use §0 to consider two possibilities. The first goal assumes §1. The second assumes §2."
 msgstr "用 §0 讨论两种情况。第一个目标假设 §1，第二个假设 §2。"
 
-#. §0: `left`
+#. §0: `P ∨ Q`
+#. §1: `left`
+#. §2: `P`
 #: Game/Levels/Mixing/L01.lean:13
-msgid "Use §0 to establish the first alternative."
-msgstr "使用 §0 证明第一个分支。"
-
-#. §0: `right`
 #: Game/Levels/Mixing/L01.lean:16
-msgid "Use §0 to establish the second alternative."
-msgstr "使用 §0 证明第二个分支。"
+msgid "For a goal §0, §1 leaves §2 to prove."
+msgstr "对于目标 §0，§1 会留下 §2 待证明。"
 
 #. §0: `norm_num`
 #. §1: `(1/3 : ℚ) * 9`
@@ -6186,11 +6216,11 @@ msgstr "对 §0 使用概率 §1、收益 §2 以及证据 §3 和 §4。"
 #. §0: `mixed_bound`
 #. §1: `«{a}»`
 #. §2: `_`
-#. §3: `«{rowBest}».1`
-#. §4: `«{rowBest}».2`
+#. §3: `«{rowPure}».1`
+#. §4: `«{rowPure}».2`
 #: Game/Levels/Existence/L05.lean:36
 msgid "Use §0 with weight §1. Lean can infer the common bound from the goal at §2. The projections §3 and §4 supply the two pure bounds."
-msgstr "对 §0 使用权重 §1。Lean 可在 §2 处根据目标推断共同上界。投影 §3 和 §4 提供两个纯收益上界。"
+msgstr "对 §0 使用权重 §1。Lean 可在 §2 处根据目标推断共同上界。投影 §3 和 §4 分别给出两个纯行动的收益上界。"
 
 #: Game/Levels/Coalitions/L03.lean:28
 msgid "Verify that each side would raise its value from one to two."
@@ -6214,7 +6244,7 @@ msgid "We expressed equilibrium using one inequality for each firm. A definition
 "Here §0 uses our table as that game. In §1 both actions are defection. The statement §2 says that every player’s replacement earns at most their current payoff. The theorem §3 says this is equivalent to the two tests you just used. Use it to prove the indexed condition."
 msgstr "之前我们为每家企业各写一个不等式来表达均衡。为适用于任意数量的玩家，一般定义每次考虑一个玩家编号和一个可替换的行动。\n"
 "\n"
-"这里 §0 把我们的表变成这样的博弈。在 §1 中，双方都违约。命题 §2 表示每名玩家换成任意行动后，收益都不超过当前收益。定理 §3 指出，这等价于你刚才用过的两项检验。请用它证明带玩家编号的条件。"
+"这里 §0 把我们的表变成这样的博弈。在 §1 中，双方都背叛。命题 §2 表示每名玩家换成任意行动后，收益都不超过当前收益。定理 §3 指出，这等价于你刚才用过的两项检验。请用它证明带玩家编号的条件。"
 
 #: Game/Levels/Repetition/L04.lean:19
 msgid "We have checked one-period deviations while cooperating and while punishing. To rule out every possible change to an entire future strategy, one must also justify a one-shot deviation principle or give another proof."
@@ -6241,10 +6271,10 @@ msgid "We only need a certificate if a seven actually occurs."
 msgstr "只有确实出现七时才需要凭证。"
 
 #: Game/Levels/InfiniteGames/L04.lean:51
-msgid "We proved openness for two examples. A general theorem says that games with open payoff sets are determined. Martin’s theorem extends this to Borel sets, built from open sets by complements and countable unions. These results hold in ordinary set theory with the axiom of choice.\n"
+msgid "We proved openness for two examples. The Gale–Stewart theorem (1953) says that games with open payoff sets are determined. Martin’s theorem extends this to Borel sets, built from open sets by complements and countable unions. These results hold in ordinary set theory with the axiom of choice.\n"
 "\n"
 "The axiom of determinacy goes further. It says that for every subset of all infinite sequences of natural numbers, using that subset as I’s payoff set gives one player a winning strategy. This conflicts with the full axiom of choice. We have used no axiom of determinacy in these examples."
-msgstr "我们证明了两个例子中的获胜集合都是开集。有一条一般定理指出，获胜集合为开集的博弈具有决定性。马丁定理把这一结果推广到从开集出发通过取补集和可数并构造的博雷尔集。这些结果在包含选择公理的通常集合论中都成立。\n"
+msgstr "我们证明了两个例子中的获胜集合都是开集。盖尔–斯图尔特定理（1953）指出，获胜集合为开集的博弈具有决定性。马丁定理把这一结果推广到从开集出发通过取补集和可数并构造的博雷尔集。这些结果在包含选择公理的通常集合论中都成立。\n"
 "\n"
 "决定性公理更进一步。它断言，从所有自然数无穷序列组成的集合中任取一个子集作为 I 的获胜集合，总有一方拥有必胜策略。这与完整的选择公理不相容。我们在这些例子中没有用到决定性公理。"
 
@@ -6388,7 +6418,7 @@ msgstr "哪条假设把对局与 I 选定的策略联系起来？"
 
 #: Game/Levels/Profiles/L01.lean:35
 msgid "Which cell has a defector in the row and a cooperator in the column? Read the row firm’s payoff first."
-msgstr "哪个格子对应行方违约、列方合作？先读取行企业的收益。"
+msgstr "哪个格子对应行方背叛、列方合作？先读取行企业的收益。"
 
 #: Game/Levels/PureNash/L03.lean:15
 msgid "Which cell puts both earnings above one?"
@@ -6396,7 +6426,7 @@ msgstr "哪个格子中双方的收益都大于一？"
 
 #: Game/Levels/Coalitions/L01.lean:35
 msgid "Which core condition gives A’s own outside option?"
-msgstr "核心的哪个条件给出了 A 的外部选项？"
+msgstr "核的哪个条件给出了 A 的外部选项？"
 
 #: Game/Levels/Bayesian/L02.lean:17
 msgid "Which demand type wanted to buy at the premium price?"
@@ -6416,7 +6446,7 @@ msgstr "根据什么可以断定另一局在同一位置也有七？"
 
 #: Game/Levels/Existence/L05.lean:47
 msgid "Which fixed-point equation gives the column player’s two pure bounds?"
-msgstr "哪个不动点方程给出列参与者的两个纯收益上界？"
+msgstr "哪个不动点方程给出列玩家两个纯行动各自的收益上界？"
 
 #: Game/Levels/Bayesian/L01.lean:25
 msgid "Which input describes information the buyer already knows? Keep it fixed when comparing buy and decline."
@@ -6487,8 +6517,8 @@ msgid "Whichever fixed guess you choose, how many states does it get right?"
 msgstr "固定猜一个值，能在几个状态下猜对？"
 
 #: Game/Levels/Coalitions/L03.lean:19
-msgid "Who gets a first choice if the proposed partners have the same label?"
-msgstr "若提议配对的双方标签相同，谁会得到自己的首选？"
+msgid "Under the crossed matching everyone has a partner with the other label. Which worker and firm share a label, so that both would rather be matched with each other?"
+msgstr "在交叉匹配下，每个人的伙伴都与自己标签不同。哪一名劳动者和哪一家企业标签相同，因而都更愿意彼此配对？"
 
 #: Game/Levels/Profiles/L01.lean:7
 msgid "Who gets the five?"
@@ -6516,7 +6546,7 @@ msgid "Why should a finite game have a mixed Nash equilibrium at all? A standard
 "Brouwer’s fixed-point theorem ensures a continuous map from that square to itself has a fixed point. Continuity means that small changes in inputs cause only small changes in outputs. We will study the adjustment formula and prove the incentive conclusion given a fixed point. We do not prove Brouwer’s theorem or construct the point here."
 msgstr "有限博弈为什么一定有混合纳什均衡？一种标准证明先构造规则，把策略稍微移向收益较高的行动。规则的不动点就是规则保持不变的输入。证明既要解释这种点为什么存在，也要解释它为什么是均衡。\n"
 "\n"
-"混合策略是各项非负、总和为一的概率向量，称为概率单纯形中的点。对于两个行动，只须指定一个介于零和一之间的概率 §0。另一个概率是 §1。两个这样的参与者的概率对位于一个正方形内。\n"
+"混合策略是各项非负、总和为一的概率向量，称为概率单纯形中的点。对于两个行动，只须指定一个介于零和一之间的概率 §0。另一个概率是 §1。两位这样的玩家的概率对位于一个正方形内。\n"
 "\n"
 "布劳威尔不动点定理保证：从这个正方形到其自身的连续映射有不动点。连续意味着输入的小变化只会引起输出的小变化。我们将研究调整公式，并在给定不动点的条件下证明关于激励的结论。这里不证明布劳威尔定理，也不构造这个点。"
 
@@ -6547,7 +6577,7 @@ msgstr "有学位时，雇主预计雇用会有利润。"
 #. §2: `5 * (1-d) + d * 1`
 #: Game/Levels/Repetition/L03.lean:15
 msgid "With discount §0, cooperating forever pays a normalized §1. Defecting once then facing perpetual mutual defection pays §2."
-msgstr "折现因子为 §0 时，永远合作的归一化收益为 §1。背叛一次、此后永远相互背叛的收益为 §2。"
+msgstr "贴现因子为 §0 时，永远合作的归一化收益为 §1。背叛一次、此后永远相互背叛的收益为 §2。"
 
 #: Game/Levels/Information/L04.lean:22
 msgid "With fresh draws, averaging over the first answer still leaves a positive chance of disagreement."
@@ -6601,7 +6631,7 @@ msgid "Work back to the entrant’s initial choice. The incumbent’s plan is to
 "The goal §4 says that entering is a best response to this plan. Hold the later decision fixed while comparing the entrant’s alternatives."
 msgstr "回到进入者最初的选择。在位企业计划接纳，这在 §1 的第二个参数中用 §0 表示。此时进入者选择进入得 §2，留在市场外得 §3。\n"
 "\n"
-"目标 §4 表示进入是对此计划的最优回应。比较进入者的选项时，固定后续决策。"
+"目标 §4 表示进入是对此计划的最优反应。比较进入者的选项时，固定后续决策。"
 
 #: Game/Levels/Trees/L04.lean:7
 msgid "Work back to the root"
@@ -6619,7 +6649,7 @@ msgstr "有人宁愿离开吗？十是否都分完了？"
 msgid "Would the two firms still defect if they expected to meet again? In a repeated game the players face the same one-round game many times. Suppose they observe both actions at the end of each round. A strategy specifies what to do after every history, so today’s choice may affect tomorrow’s response.\n"
 "\n"
 "First consider a known final round and work backward. Then remove the fixed ending. We will ask how much a player must care about future payoffs for the threat of a lasting punishment to discourage a one-time deviation."
-msgstr "若两家公司预计还会见面，仍会背叛吗？重复博弈把同一个单轮博弈进行多次。假设每轮结束时双方都看得到两个行动。策略规定每段历史之后该怎么做，所以今天的选择会影响明天的回应。\n"
+msgstr "若两家企业预计还会见面，仍会背叛吗？重复博弈把同一个单轮博弈进行多次。假设每轮结束时双方都看得到两个行动。策略规定每段历史之后该怎么做，所以今天的选择可能影响明天的回应。\n"
 "\n"
 "先从已知的最后一轮往回推，再取消固定的终点。玩家要多重视未来收益，长期惩罚的威胁才足以阻止一次性偏离？"
 
@@ -6643,9 +6673,35 @@ msgstr "无论先手出哪一面，你的函数都必须成功。"
 #. §5: `r ≤ b`
 #: Game/Levels/Auctions/L01.lean:13
 msgid "Your value is §0, your bid is §1 and the highest rival bid is §2. The surplus §3 is §4 if §5 and zero otherwise. This bidder wins ties."
-msgstr "你的估值是 §0，出价是 §1，对手最高报价是 §2。剩余 §3 在 §5 时为 §4，否则为零。同价时你获胜。"
+msgstr "你的估值是 §0，出价是 §1，对手最高出价是 §2。剩余 §3 在 §5 时为 §4，否则为零。同价时你获胜。"
 
 #. §0: `hiringPay high hire`
 #: Game/Levels/Signaling/L03.lean:15
 msgid "§0 gives the employer two for hiring a high worker or negative one for hiring a low worker. Declining always earns zero."
 msgstr "§0 中雇主雇用高类型得二，雇用低类型得负一，拒绝总得零。"
+
+#. §0: `omega`
+#. §1: `apply h`
+#. §2: `h`
+#: Game/Levels/Bargaining/L01.lean:30
+msgid "The threat to fight is not credible. Two more tools are now in your inventory: §0 finishes linear arithmetic on natural numbers and integers, and §1 reduces a goal to the premises of §2. You will use them later."
+msgstr "抵抗的威胁不可信。定理清单中又多了两个工具：§0 能完成自然数和整数上的线性算术推理，§1 把目标归结为 §2 的前提。之后会用到它们。"
+
+#: Game/Levels/Mixing/L05.lean:37
+msgid "Against a uniform opponent every hand earns zero on average, so every mixture earns zero as well. No strategy earns more than the uniform mixture itself, which makes it a best response. The game is symmetric, so the same calculation works for the other player. Hence both players mixing uniformly is a mixed Nash equilibrium of rock–paper–scissors."
+msgstr "对手均匀混合时，每种出法的平均收益都是零，因此每种混合策略的平均收益也都是零。没有策略能比均匀混合本身得到更多，所以均匀混合是一个最优反应。博弈是对称的，同样的计算也适用于另一位玩家。因此，双方都均匀混合是石头剪刀布的一个混合策略纳什均衡。"
+
+#. §0: `IsNashEquilibrium G σ`
+#. §1: `i`
+#. §2: `s'`
+#. §3: `i`
+#. §4: `s'`
+#. §5: `i`
+#. §6: `σ`
+#: Game/Levels/PureNash/L02.lean:16
+msgid "§0 holds when, for every player §1 and every alternative strategy §2 of that player, changing only §3’s strategy to §4 gives §5 a payoff no larger than at §6."
+msgstr "若对每位玩家 §1 及其每个备选策略 §2，只把 §3 的策略改为 §4 后，§5 的收益都不高于在 §6 下的收益，则 §0 成立。"
+
+#: Game/Levels/Repetition/L02.lean:27
+msgid "Apply this step to the last round, then to the round before it, and so on back to the first. In the finitely repeated dilemma with a known final round, subgame perfection requires defection in every round. What changes if the firms know of no final round?"
+msgstr "把这一步先用于最后一轮，再用于倒数第二轮，依此类推，一直推回第一轮。在已知最后一轮的有限次重复困境中，子博弈精炼要求每一轮都背叛。如果两家企业并不知道存在最后一轮，情况会怎样变化？"

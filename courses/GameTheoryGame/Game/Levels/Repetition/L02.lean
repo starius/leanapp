@@ -23,3 +23,5 @@ Statement (b : Bool) (future : ℕ) : stageScore false b + future < stageScore t
   Hint (hidden := true) "Simplify the two entries, then let `omega` handle any remaining comparison."
   Hint (hidden := true) "Try `simp [stageScore, dilemma] <;> omega`."
   simp [stageScore, dilemma] <;> omega
+
+Conclusion "Apply this step to the last round, then to the round before it, and so on back to the first. In the finitely repeated dilemma with a known final round, subgame perfection requires defection in every round. What changes if the firms know of no final round?"

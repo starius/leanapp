@@ -2,7 +2,7 @@ msgid ""
 msgstr "Project-Id-Version: LeanOffline/GameTheoryGame\n"
 "Language: de\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"X-Game-Revision: 6478fd2692ecb680fc2e8afb31a241ef37764784361bd979f225d85ed6e6b3dd\n"
+"X-Game-Revision: eae49d564c2afd15d8dcfa533a396bb12130071b123bb39a3a56542256ad67ec\n"
 "Last-Translator: Codex and Astra 6.3 Ultra\n"
 "X-Review-Scope: Reviewed against Lean statements and course context. Native-speaker review pending."
 
@@ -108,7 +108,7 @@ msgid "A buyer privately knows whether demand is high or low. This private infor
 "The buyer decides whether to purchase at the same time as the seller chooses a premium or standard price. Neither sees the other’s decision first. The product then succeeds or fails with equal probability, independently of demand. The buyer averages over product performance while knowing their own type. The seller averages over the two hidden types.\n"
 "\n"
 "An average of two equally likely numbers is their sum divided by two. We double expected payoffs so that we can compare integer sums without changing anyone’s preference."
-msgstr "Nur der Käufer weiß, ob sein Bedarf hoch oder niedrig ist. Diese private Information ist sein Typ. Der Verkäufer weiß, dass beide Typen gleich wahrscheinlich sind, sieht aber den tatsächlichen Typ nicht. Spiele mit solchen Einschätzungen über private Typen heißen bayessche Spiele.\n"
+msgstr "Nur der Käufer weiß, ob sein Bedarf hoch oder niedrig ist. Diese private Information ist sein Typ. Der Verkäufer weiß, dass beide Typen gleich wahrscheinlich sind, sieht aber den tatsächlichen Typ nicht. Spiele mit solchen Überzeugungen über private Typen heißen bayessche Spiele.\n"
 "\n"
 "Der Käufer entscheidet über den Kauf, während der Verkäufer zwischen Premium- und Standardpreis wählt. Keiner sieht die Entscheidung des anderen zuerst. Danach funktioniert das Produkt oder fällt aus, beides gleich wahrscheinlich und unabhängig vom Bedarf. Der Käufer kennt seinen Typ und mittelt über die Produktleistung, der Verkäufer über die beiden verborgenen Typen.\n"
 "\n"
@@ -135,21 +135,23 @@ msgid "A contributes two alone and six after B."
 msgstr "A trägt allein zwei bei und nach B sechs."
 
 #: Game/Levels/Coalitions/L04.lean:31
-msgid "A core allocation survives outside offers to coalitions. A stable matching survives mutually beneficial offers between a worker and a firm. The possible departures differ, so each test must specify who can leave together and what they can obtain."
-msgstr "Eine Aufteilung im Kern hält externen Angeboten an Koalitionen stand. Ein stabiles Matching hält beiderseits vorteilhaften Angeboten zwischen Arbeitnehmer und Firma stand. Die Austrittsmöglichkeiten unterscheiden sich. Deshalb muss jeder Test angeben, wer gemeinsam gehen kann und was dabei erreichbar ist."
+msgid "In a core allocation, no coalition can do better on its own. In a stable matching, no worker and firm would both rather be together. The possible departures differ, so each test must say who can leave together and what they can obtain."
+msgstr "Bei einer Aufteilung im Kern kann sich keine Koalition aus eigener Kraft besserstellen. Bei einem stabilen Matching gibt es kein Paar aus einem Arbeitnehmer und einer Firma, die beide einander ihren bisherigen Partnern vorziehen würden. Die Austrittsmöglichkeiten unterscheiden sich. Deshalb muss jeder Test angeben, wer gemeinsam gehen kann und was dabei erreichbar ist."
 
 #. §0: `1`
 #. §1: `0`
 #. §2: `true`
-#. §3: `false`
-#. §4: `if guess then … else …`
+#. §3: `true`
+#. §4: `false`
+#. §5: `false`
+#. §6: `if guess then … else …`
 #: Game/Levels/Information/L03.lean:9
 msgid "A correct guess earns §0 and a wrong guess earns §1. The states are equally likely. If the state is revealed first, the player can always copy it and earn one. How much is that information worth compared with a fixed guess?\n"
 "\n"
-"In the lottery, the first outcome is the true state, where a guess of §2 wins. The second is the false state, where a guess of §3 wins. Each §4 gives the reward in one state. Prove that either fixed guess earns strictly less on average than seeing the state first."
+"The lottery’s first prize is the reward in state §2, where guessing §3 wins. Its second prize is the reward in state §4, where guessing §5 wins. Each §6 gives the reward in one state. Prove that either fixed guess earns strictly less on average than seeing the state first."
 msgstr "Ein richtiger Tipp bringt §0, ein falscher §1. Beide Zustände sind gleich wahrscheinlich. Siehst du zuerst den Zustand, kannst du ihn kopieren und sicher eins erhalten. Was ist diese Information gegenüber einem festen Tipp wert?\n"
 "\n"
-"Im ersten Lotteriezustand ist das Bit wahr und der Tipp §2 gewinnt, im zweiten falsch und §3 gewinnt. Jedes §4 gibt die Auszahlung in einem Zustand an. Zeige, dass jeder feste Tipp im Mittel strikt weniger einbringt als die vorherige Beobachtung."
+"Der erste Preis der Lotterie ist die Auszahlung im Zustand §2, in dem der Tipp §3 gewinnt. Ihr zweiter Preis ist die Auszahlung im Zustand §4, in dem der Tipp §5 gewinnt. Jedes §6 gibt die Auszahlung in einem Zustand an. Zeige, dass jeder feste Tipp im Mittel strikt weniger einbringt als die vorherige Beobachtung des Zustands."
 
 #. §0: `obey`
 #. §1: `device`
@@ -177,12 +179,12 @@ msgstr "Welche Entscheidung möglich ist, hängt vom Wissen ab. Ein Zufallsknote
 #. §0: `p`
 #. §1: `1/2`
 #: Game/Levels/Information/L04.lean:9
-msgid "A driver is asked the same yes-or-no question twice but forgets the first visit. The two visits form one information set. A mixed strategy draws a complete pure plan in advance. With probability §0 it always says yes and otherwise always says no. Either plan gives probability zero of two different answers.\n"
+msgid "A driver is asked the same yes-or-no question twice but forgets the first visit. This is a simple version of what game theorists call the absent-minded driver, after Piccione and Rubinstein. The two visits form one information set. A mixed strategy draws a complete pure plan in advance. With probability §0 it always says yes and otherwise always says no. Either plan gives probability zero of two different answers.\n"
 "\n"
 "A behavioral strategy randomizes at each visit. Suppose it flips a fresh fair coin each time. Conditional on either first answer, the next answer differs with probability §1. In each lottery below the prizes are themselves probabilities of disagreement. Prove the fresh draws yield a larger chance of disagreement."
-msgstr "Ein Fahrer hört zweimal dieselbe Ja-Nein-Frage, vergisst aber das erste Mal. Beide Besuche bilden eine Informationsmenge. Eine gemischte Strategie lost vorher einen vollständigen reinen Plan aus. Mit Wahrscheinlichkeit §0 sagt er immer ja, sonst immer nein. Bei jedem Plan ist die Wahrscheinlichkeit verschiedener Antworten null.\n"
+msgstr "Ein Fahrer hört zweimal dieselbe Ja-Nein-Frage, vergisst aber das erste Mal. Das ist eine einfache Version dessen, was Spieltheoretiker nach Piccione und Rubinstein das Problem des vergesslichen Fahrers (absent-minded driver) nennen. Beide Besuche bilden eine Informationsmenge. Eine gemischte Strategie lost vorher einen vollständigen reinen Plan aus. Mit Wahrscheinlichkeit §0 sagt er immer ja, sonst immer nein. Bei jedem Plan ist die Wahrscheinlichkeit verschiedener Antworten null.\n"
 "\n"
-"Eine Verhaltensstrategie lost bei jedem Besuch neu. Wirft der Fahrer jedes Mal eine frische faire Münze, unterscheidet sich die zweite Antwort bei jeder ersten Antwort mit Wahrscheinlichkeit §1. Die Preise der folgenden Lotterien sind selbst Wahrscheinlichkeiten verschiedener Antworten. Zeige, dass frische Würfe diese Wahrscheinlichkeit erhöhen."
+"Eine Verhaltensstrategie lost bei jedem Besuch neu. Nehmen wir an, der Fahrer wirft jedes Mal unabhängig eine faire Münze. Egal, wie die erste Antwort ausfällt, die zweite weicht mit Wahrscheinlichkeit §1 davon ab. Die Preise der folgenden Lotterien sind selbst Wahrscheinlichkeiten verschiedener Antworten. Zeige, dass unabhängige Würfe diese Wahrscheinlichkeit erhöhen."
 
 #. §0: `apart : a ≠ b`
 #. §1: `cost a b`
@@ -202,8 +204,8 @@ msgid "A fair row coin gave the lower bound. Which column coin should give the m
 msgstr "Die faire Zeilenmünze gab die Untergrenze. Welche Spaltenmünze liefert die passende Obergrenze?"
 
 #: Game/Levels/Minimax/L03.lean:7
-msgid "A finite minimax certificate"
-msgstr "Ein Minimax-Nachweis für ein endliches Spiel"
+msgid "A saddle-point certificate"
+msgstr "Ein Sattelpunkt-Nachweis"
 
 #. §0: `n`
 #. §1: `k < n`
@@ -306,12 +308,12 @@ msgstr "Bei niedrigem Bedarf bringt Verzicht null und Kauf im Mittel einen Verlu
 #. §4: `lottery (3/4) 8 (-4)`
 #. §5: `v`
 #: Game/Levels/Information/L01.lean:9
-msgid "A machine finishes on time with probability §0. Success earns §1. Failure incurs a penalty of §2, so the failure payoff is §3. Chance selects the outcome without trying to help either player.\n"
+msgid "A machine finishes on time with probability §0. Success earns §1. Failure incurs a penalty of §2, so the failure payoff is §3. Chance is not a strategic player. It simply follows the stated probabilities.\n"
 "\n"
 "The expression §4 weights each payoff by its chance. Find the expected return §5 and compare it with receiving four for sure. This comparison assumes these figures are the utilities used to evaluate risk."
-msgstr "Eine Maschine wird mit Wahrscheinlichkeit §0 rechtzeitig fertig. Erfolg bringt §1. Bei Misserfolg kostet die Strafe §2, die Auszahlung ist also §3. Der Zufall bevorzugt keinen Spieler.\n"
+msgstr "Eine Maschine wird mit Wahrscheinlichkeit §0 rechtzeitig fertig. Erfolg bringt §1. Bei Misserfolg fällt eine Strafe von §2 an, die Auszahlung beträgt also §3. Der Zufall ist kein strategischer Spieler. Er folgt einfach den angegebenen Wahrscheinlichkeiten.\n"
 "\n"
-"In §4 ist jede Auszahlung mit ihrer Wahrscheinlichkeit gewichtet. Finde den Erwartungswert §5 und vergleiche ihn mit sicheren vier Einheiten. Wir nehmen an, dass diese Zahlen die für die Risikobewertung verwendeten Nutzen sind."
+"In §4 ist jede Auszahlung mit ihrer Wahrscheinlichkeit gewichtet. Finde den Erwartungswert §5 und vergleiche ihn mit sicheren vier Einheiten. Bei diesem Vergleich nehmen wir an, dass diese Zahlen die Nutzenwerte sind, mit denen wir das Risiko bewerten."
 
 #. §0: `device false false`
 #: Game/Levels/Correlation/L02.lean:9
@@ -319,12 +321,12 @@ msgid "A marginal probability ignores one person’s message. To find the probab
 "\n"
 "Independence would mean that the probability of both hearing park equals the product of those two marginal probabilities. The left side is one cell, §0. The two parentheses on the right are the row and column sums.\n"
 "\n"
-"Prove they disagree. This shows why two fair recommendations can carry different information from two independent coin flips."
+"Prove they disagree. So two fair recommendations from one shared coin tell each friend about the other’s message. Two independent coin flips would not."
 msgstr "Eine Randwahrscheinlichkeit lässt die Nachricht einer Person außer Acht. Für die Wahrscheinlichkeit, dass der Zeilenspieler „Park“ hört, addiere die beiden Einträge der Parkzeile. Für den anderen Freund addiere die Parkspalte.\n"
 "\n"
 "Bei Unabhängigkeit wäre die Wahrscheinlichkeit für zweimal „Park“ das Produkt dieser Randwahrscheinlichkeiten. Links steht eine Zelle, §0. Rechts stehen die Zeilen- und die Spaltensumme in Klammern.\n"
 "\n"
-"Zeige, dass die Seiten verschieden sind. So siehst du, warum zwei faire Empfehlungen andere Informationen liefern können als zwei unabhängige Münzwürfe."
+"Zeige, dass die Seiten verschieden sind. Werden beide Empfehlungen durch denselben Wurf einer fairen Münze bestimmt, verrät die eigene Empfehlung jedem Freund etwas über die Nachricht des anderen. Zwei unabhängige Münzwürfe würden das nicht."
 
 #. §0: `fun i => i`
 #. §1: `w`
@@ -391,12 +393,12 @@ msgstr "Eine neue Firma entscheidet über den Markteintritt. Die etablierte Firm
 #. §1: `(2, 0)`
 #. §2: `survives : r = false`
 #: Game/Levels/Dominance/L05.lean:9
-msgid "A player who always prefers the first row will never choose the second if maximizing payoff. Remove that row. In the smaller game only §0 and §1 remain.\n"
+msgid "The first row always pays the row player strictly more, so a row player who maximizes payoff never chooses the second row. Remove that row. In the smaller game only §0 and §1 remain.\n"
 "\n"
-"The hypothesis §2 records that the row survived deletion. Use it to show that the column firm now strictly prefers its first action. Compare the second entries, keeping the surviving row fixed."
-msgstr "Wer immer die erste Zeile vorzieht und die Auszahlung maximiert, wählt nie die zweite. Streiche sie. Im kleineren Spiel bleiben nur §0 und §1.\n"
+"The hypothesis §2 records that the row survived deletion. Use it to show that the column player now strictly prefers its first action. Compare the second entries, keeping the surviving row fixed."
+msgstr "Die erste Zeile bringt dem Zeilenspieler stets strikt mehr. Ein Zeilenspieler, der seine Auszahlung maximiert, wählt daher nie die zweite Zeile. Streiche sie. Im kleineren Spiel bleiben nur §0 und §1.\n"
 "\n"
-"Die Hypothese §2 hält fest, dass die Zeile nicht gestrichen wurde. Zeige damit, dass die Spaltenfirma nun ihre erste Aktion strikt vorzieht. Halte die verbliebene Zeile fest und vergleiche die zweiten Einträge."
+"Die Hypothese §2 hält fest, dass die Zeile nicht gestrichen wurde. Zeige damit, dass der Spaltenspieler nun seine erste Aktion strikt vorzieht. Halte die verbliebene Zeile fest und vergleiche die zweiten Einträge."
 
 #. §0: `p`
 #. §1: `lo`
@@ -457,6 +459,7 @@ msgstr "Ein riskantes Los"
 #. §9: `1 + 1 = 2`
 #. §10: `a`
 #. §11: `alternative`
+#. §12: `1 - 2 = 0`
 #: Game/Levels/Potential/L01.lean:9
 msgid "A road costs each driver the number of drivers using it. In §0 your road is §1 and the other driver’s is §2. The Boolean labels simply distinguish the roads.\n"
 "\n"
@@ -467,7 +470,7 @@ msgid "A road costs each driver the number of drivers using it. In §0 your road
 "| Same | §4 | §5 | §6 |\n"
 "| Different | §7 | §8 | §9 |\n"
 "\n"
-"Let only you change from §10 to §11. Prove that new potential minus old potential equals new cost minus old cost. Since costs are natural numbers, the goal moves terms across the equality to avoid subtracting when a value falls."
+"Let only you change from §10 to §11. Prove that new potential minus old potential equals new cost minus old cost. Subtraction of natural numbers stops at zero (in ℕ, §12), so the goal avoids it. It states the same identity with additions only: new potential + old cost = old potential + new cost."
 msgstr "Die Kosten eines Fahrers sind gleich der Anzahl der Fahrer auf seiner Straße. Bei §0 ist §1 deine Straße und §2 die des anderen Fahrers. Die booleschen Werte dienen nur dazu, die Straßen zu unterscheiden.\n"
 "\n"
 "Zähle für das Potenzial §3 auf jeder Straße eins für den ersten und zwei für einen zweiten Nutzer. Das unterscheidet sich von der Summe der aktuellen Kosten beider Fahrer.\n"
@@ -477,7 +480,7 @@ msgstr "Die Kosten eines Fahrers sind gleich der Anzahl der Fahrer auf seiner St
 "| Dieselbe | §4 | §5 | §6 |\n"
 "| Verschiedene | §7 | §8 | §9 |\n"
 "\n"
-"Nur du wechselst von §10 zu §11. Zeige, dass neues minus altes Potenzial gleich neuen minus alten Kosten ist. Da die Kosten natürliche Zahlen sind, stehen die Terme im Ziel auf beiden Seiten der Gleichung so, dass bei sinkenden Werten keine Subtraktion nötig ist."
+"Nur du wechselst von §10 zu §11. Zeige, dass neues minus altes Potenzial gleich neuen minus alten Kosten ist. Die Subtraktion natürlicher Zahlen bleibt bei null stehen (in ℕ gilt §12), daher vermeidet das Ziel sie. Es formuliert dieselbe Identität nur mit Additionen: neues Potenzial + alte Kosten = altes Potenzial + neue Kosten."
 
 #. §0: `x : Run`
 #. §1: `ℕ → ℕ`
@@ -544,8 +547,8 @@ msgid "A stable matching"
 msgstr "Ein stabiles Matching"
 
 #: Game/Levels/PureNash/L03.lean:32
-msgid "A stable outcome can leave both players worse off than another outcome. The difficulty is that a player could gain by breaking the agreement to cooperate."
-msgstr "Ein stabiles Ergebnis kann für beide schlechter sein als ein anderes. Das Problem ist, dass jeder Spieler durch Bruch der Kooperationsvereinbarung gewinnen könnte."
+msgid "A stable outcome can be Pareto inefficient: both players would prefer another outcome. The difficulty is that each player could gain by breaking the agreement to cooperate."
+msgstr "Ein stabiles Ergebnis kann Pareto-ineffizient sein: Beide Spieler würden ein anderes Ergebnis vorziehen. Das Problem ist, dass jeder Spieler durch Bruch der Kooperationsvereinbarung gewinnen könnte."
 
 #: Game/Levels/PureNash/L02.lean:13
 msgid "A strategic game with two players. Each chooses a Boolean, and the table supplies the utility of each player at the joint profile."
@@ -704,10 +707,10 @@ msgstr "Die Eröffnung §0 wählt den zweiten Zweig des bedingten Ausdrucks."
 #. §8: `1 - p + b`
 #. §9: `1 + a + b`
 #: Game/Levels/Existence/L03.lean:9
-msgid "Abbreviate the first and second clipped gains by §0 and §1. Both are nonnegative, by §2 and §3. The assumptions §4 and §5 put the old probability §6 in the unit interval.\n"
+msgid "Abbreviate the first and second clipped gains (negative gains replaced by zero) by §0 and §1. Both are nonnegative, by §2 and §3. The assumptions §4 and §5 put the old probability §6 in the unit interval.\n"
 "\n"
 "The new first weight is §7 and the other weight is §8. Their sum is §9. Prove that dividing the first weight by this total gives a number between zero and one. This is the part of the fixed-point argument that keeps each player inside the allowed strategy space."
-msgstr "Kürze die beiden abgeschnittenen Gewinne mit §0 und §1 ab. Nach §2 und §3 sind beide nichtnegativ. Die Annahmen §4 und §5 setzen die bisherige Wahrscheinlichkeit §6 ins Einheitsintervall.\n"
+msgstr "Kürze die beiden abgeschnittenen Gewinne (negative Gewinne durch null ersetzt) mit §0 und §1 ab. Nach §2 und §3 sind beide nichtnegativ. Die Annahmen §4 und §5 setzen die bisherige Wahrscheinlichkeit §6 ins Einheitsintervall.\n"
 "\n"
 "Das neue erste Gewicht ist §7, das andere §8. Ihre Summe ist §9. Beweise, dass das erste Gewicht geteilt durch diese Summe zwischen null und eins liegt. Dieser Teil des Fixpunktarguments hält jeden Spieler im zulässigen Strategieraum."
 
@@ -759,7 +762,7 @@ msgstr "Bei Kooperation des Gegners kann die Zeilenfirma den einmaligen Vorteil 
 
 #: Game/Levels/Repetition/L01.lean:25
 msgid "Against defection the row firm avoids the worst outcome by defecting."
-msgstr "Weicht die andere Firma ab, vermeidet die Zeile durch Abweichen das schlechteste Ergebnis."
+msgstr "Bricht die andere Firma die Vereinbarung, vermeidet die Zeilenfirma durch Vertragsbruch das schlechteste Ergebnis."
 
 #: Game/Levels/Minimax/L02.lean:30
 msgid "Against row heads and row tails the opponent’s effects are opposite."
@@ -794,7 +797,7 @@ msgstr "Eine Aktion ist nur dann optimal, wenn keine Alternative mehr bringt."
 #. §9: `receiverIC belief hire`
 #. §10: `belief (send t) = t`
 #: Game/Levels/Signaling/L04.lean:9
-msgid "An assessment combines the two strategies and beliefs. The goal asks for three functions in this order.\n"
+msgid "An assessment combines the worker’s strategy, the employer’s strategy and the employer’s beliefs. When each strategy is optimal given the other strategy and the beliefs, and the beliefs follow Bayes’ rule on the messages actually sent, the assessment is a perfect Bayesian equilibrium. The goal asks for three functions in this order.\n"
 "\n"
 "* §0 tells whether worker type §1 gets a degree.\n"
 "* §2 tells whether the employer hires after message §3.\n"
@@ -803,7 +806,7 @@ msgid "An assessment combines the two strategies and beliefs. The goal asks for 
 "For §6, compare each worker’s planned payoff with §7 for every alternative message §8. The employer’s rule stays fixed, so changing the signal may change the hiring decision. For §9, check each employer response as before.\n"
 "\n"
 "Finally §10 requires correct inference for each type. Both types have positive prior probability and the two messages separate them, so neither message is left unused."
-msgstr "Ein Beurteilungssystem verbindet die beiden Strategien und die Einschätzungen. Gesucht sind drei Funktionen in dieser Reihenfolge.\n"
+msgstr "Ein Assessment verbindet die Strategie der Arbeitskraft, die Strategie des Arbeitgebers und die Überzeugungen des Arbeitgebers. Ist jede Strategie optimal bei gegebener anderer Strategie und gegebenen Überzeugungen, und folgen die Überzeugungen bei tatsächlich gesendeten Botschaften der Bayes-Regel, dann ist das Assessment ein perfektes bayessches Gleichgewicht. Gesucht sind drei Funktionen in dieser Reihenfolge.\n"
 "\n"
 "* §0 sagt, ob Typ §1 einen Abschluss macht.\n"
 "* §2 sagt, ob der Arbeitgeber nach Botschaft §3 einstellt.\n"
@@ -947,7 +950,7 @@ msgstr "Nimm die Schranke für §0 an und zeige die ursprüngliche Anreizbedingu
 #. §5: `0`
 #. §6: `3 - 4`
 #: Game/Levels/Signaling/L01.lean:9
-msgid "Assume the employer hires exactly the workers with degrees. In §0 the three Booleans mean, in order, high productivity, having a degree and getting the job. The result is the worker’s wage minus tuition. The job pays three. Tuition is paid even if the employer refuses to hire.\n"
+msgid "Assume the employer hires exactly the workers with degrees. In §0 the three Booleans mean, in order, high productivity, having a degree and getting the job. The result is the wage minus the worker’s cost of studying. The job pays three. Studying is easier for a high-productivity worker, so the cost is 1 for the high type and 4 for the low type. The cost is paid even if the employer refuses to hire.\n"
 "\n"
 "| Type | No degree, no job | Degree, job |\n"
 "|---|---|---|\n"
@@ -955,7 +958,7 @@ msgid "Assume the employer hires exactly the workers with degrees. In §0 the th
 "| Low (§4) | §5 | §6 |\n"
 "\n"
 "Show that only the high type wants the credential. The second inequality puts the credential on the left because we expect the low type to prefer going without it."
-msgstr "Der Arbeitgeber stellt genau die Personen mit Abschluss ein. Die drei booleschen Werte in §0 bedeuten der Reihe nach hohe Produktivität, Abschluss und Einstellung. Die Auszahlung ist Lohn minus Studiengebühr. Die Stelle bringt drei. Die Gebühr fällt auch ohne Einstellung an.\n"
+msgstr "Der Arbeitgeber stellt genau die Personen mit Abschluss ein. Die drei booleschen Werte in §0 bedeuten der Reihe nach hohe Produktivität, Abschluss und Einstellung. Die Auszahlung ist der Lohn minus die Kosten des Studiums für die Arbeitskraft. Die Stelle bringt drei. Einer Arbeitskraft mit hoher Produktivität fällt das Studium leichter, daher betragen die Kosten 1 für den hohen und 4 für den niedrigen Typ. Die Kosten fallen auch ohne Einstellung an.\n"
 "\n"
 "| Typ | Kein Abschluss, keine Stelle | Abschluss, Stelle |\n"
 "|---|---|---|\n"
@@ -992,8 +995,8 @@ msgid "At a fixed point of the adjustment rule, neither pure action improves on 
 msgstr "An einem Fixpunkt der Anpassungsregel ist keine reine Aktion besser als die aktuelle Mischung. Der Beweis nutzt, dass sich die mit den Wahrscheinlichkeiten gewichteten Zugewinne vor dem Abschneiden zu null summieren."
 
 #: Game/Levels/Bargaining/L04.lean:33
-msgid "At either offer, accepting is at least as good as accepting or rejecting."
-msgstr "Bei beiden Angeboten ist Annehmen mindestens so gut wie jede Wahl zwischen Annahme und Ablehnung."
+msgid "At either offer, accepting is at least as good as any response, including accepting itself."
+msgstr "Bei beiden Angeboten ist Annehmen mindestens so gut wie jede mögliche Reaktion, das Annehmen selbst eingeschlossen."
 
 #. §0: `typePay high buy good`
 #. §1: `5`
@@ -1062,8 +1065,8 @@ msgid "Beliefs after a degree"
 msgstr "Überzeugungen bei einem Abschluss"
 
 #: Game/Levels/Auctions/L04.lean:54
-msgid "Bidding your value never loses surplus relative to any other bid, for every rival bid. There can still be many bids with the same payoff against one given rival."
-msgstr "Bei jedem fremden Gebot bringt ein Gebot in Höhe des eigenen Werts mindestens so viel Überschuss wie jedes andere. Gegen ein bestimmtes Gebot können dennoch viele Gebote denselben Gewinn erzielen."
+msgid "Bidding your value never loses surplus relative to any other bid, for every rival bid. This is why the second-price (Vickrey) auction is called truthful. There can still be many bids with the same payoff against one given rival, which is why the dominance is only weak."
+msgstr "Bei jedem fremden Gebot bringt ein Gebot in Höhe des eigenen Werts mindestens so viel Überschuss wie jedes andere. Deshalb gilt die Zweitpreisauktion (Vickrey-Auktion) als anreizkompatibel: Ehrliches Bieten lohnt sich. Gegen ein bestimmtes Gebot können dennoch viele Gebote dieselbe Auszahlung erzielen. Deshalb ist die Dominanz nur schwach."
 
 #: Game/Levels/InfiniteGames.lean:7
 msgid "Bonus · Infinite play"
@@ -1099,7 +1102,7 @@ msgstr "Beide Gebote gewinnen. Ändert sich die Zahlung?"
 
 #: Game/Levels/PureNash/L01.lean:7
 msgid "Both defect"
-msgstr "Beide kooperieren nicht"
+msgstr "Beide brechen die Vereinbarung"
 
 #: Game/Levels/FiniteGames/L02.lean:33
 msgid "Both entries now say I wins. Which assumption does that contradict?"
@@ -1194,9 +1197,9 @@ msgstr "Kaufe genau bei hohem Bedarf. Die Identitätsfunktion gibt die boolesche
 msgid "Can a degree reveal something the employer cannot observe? A worker knows whether their productivity is high or low. The worker sends a signal by choosing whether to obtain a degree. The employer observes that choice, forms a belief about productivity and decides whether to hire.\n"
 "\n"
 "Education is cheaper for the high type. If the two types choose different messages, the employer can infer the type from the message. This is called separation. We must check that workers want to send those messages, that employers want to act on them, and that the beliefs agree with what the workers actually do."
-msgstr "Kann ein Abschluss etwas enthüllen, das der Arbeitgeber nicht sieht? Die Arbeitskraft kennt ihre hohe oder niedrige Produktivität. Mit der Entscheidung über einen Abschluss sendet sie ein Signal. Der Arbeitgeber beobachtet es, schätzt die Produktivität ein und entscheidet über die Einstellung.\n"
+msgstr "Kann ein Abschluss etwas enthüllen, das der Arbeitgeber nicht sieht? Die Arbeitskraft kennt ihre hohe oder niedrige Produktivität. Mit der Entscheidung über einen Abschluss sendet sie ein Signal. Der Arbeitgeber beobachtet es, bildet sich eine Überzeugung über die Produktivität und entscheidet über die Einstellung.\n"
 "\n"
-"Für den hohen Typ ist Bildung billiger. Wählen beide Typen unterschiedliche Botschaften, erkennt der Arbeitgeber daran den Typ. Das heißt Trennung. Wir prüfen, ob die Arbeitskräfte diese Signale senden wollen, der Arbeitgeber danach handeln will und seine Einschätzungen zum tatsächlichen Verhalten passen."
+"Für den hohen Typ ist das Studium mit weniger Aufwand verbunden. Wählen beide Typen unterschiedliche Botschaften, erkennt der Arbeitgeber daran den Typ. Das heißt Separation. Wir prüfen, ob die Arbeitskräfte diese Signale senden wollen, der Arbeitgeber danach handeln will und seine Überzeugungen zum tatsächlichen Verhalten passen."
 
 #: Game/Levels/Dominance.lean:9
 msgid "Can a player choose well without guessing what the other will do? Hold the opponent’s action fixed and compare your own payoffs. Repeat for every possible opponent action. If one action always pays strictly more than another, it strictly dominates that alternative.\n"
@@ -1400,7 +1403,7 @@ msgstr "Prüfe §0."
 
 #: Game/Levels/Bayesian/L02.lean:7
 msgid "Choose a contingent strategy"
-msgstr "Wähle eine bedingte Strategie"
+msgstr "Eine bedingte Strategie wählen"
 
 #: Game/Levels/Existence/L05.lean:40
 msgid "Choose an arbitrary alternative probability for the column player."
@@ -1450,7 +1453,7 @@ msgstr "Kombiniere die beiden Produktschranken und fasse die Terme zusammen."
 
 #: Game/Levels/Trees/L02.lean:7
 msgid "Commitment removes the advantage"
-msgstr "Vorabbindung beseitigt den Vorteil"
+msgstr "Selbstbindung beseitigt den Vorteil"
 
 #: Game/Levels/Signaling/L04.lean:57
 msgid "Compare both actions after each possible message."
@@ -1504,7 +1507,7 @@ msgstr "Vergleiche die ersten Einträge der alten und der neuen Zelle."
 
 #: Game/Levels/Repetition/L03.lean:19
 msgid "Compare the immediate gain from defection with its future cost."
-msgstr "Vergleiche den sofortigen Vorteil des Abweichens mit den künftigen Kosten."
+msgstr "Vergleiche den sofortigen Vorteil des Vertragsbruchs mit den künftigen Kosten."
 
 #: Game/Levels/Signaling/L03.lean:30
 msgid "Compare the plan with any other hiring decision after that same signal."
@@ -1533,21 +1536,22 @@ msgstr "Vergleiche den Durchschnitt mit sicheren vier Einheiten."
 msgid "Compare the second entries of the same cells."
 msgstr "Vergleiche die zweiten Einträge derselben Zellen."
 
+#. §0: `2`
 #: Game/Levels/Lotteries/L02.lean:29
-msgid "Compare the sure equivalent with the benchmark."
-msgstr "Vergleiche das sichere Äquivalent mit dem Richtwert."
+msgid "Compare the ticket’s average with the sure utility §0."
+msgstr "Vergleiche den Durchschnitt des Loses mit dem sicheren Nutzen §0."
 
 #: Game/Levels/Information/L04.lean:14
 msgid "Compare the two ways of randomizing by asking when the answers can differ."
 msgstr "Vergleiche die beiden Zufallsverfahren danach, wann sich die Antworten unterscheiden können."
 
 #: Game/Levels/Signaling/L04.lean:40
-msgid "Compare the wage net of tuition with the payoff from no degree for each type."
-msgstr "Vergleiche für jeden Typ Lohn minus Studiengebühr mit der Auszahlung ohne Abschluss."
+msgid "Compare the wage minus the cost of the degree with the payoff from no degree, for each type."
+msgstr "Vergleiche für jeden Typ den Lohn minus den Aufwand für das Studium mit der Auszahlung ohne Abschluss."
 
 #: Game/Levels/Repetition/L01.lean:22
 msgid "Compare three for cooperating with five for defecting."
-msgstr "Vergleiche drei für Kooperation mit fünf für Abweichen."
+msgstr "Vergleiche drei für Kooperation mit fünf für Vertragsbruch."
 
 #. §0: `«{o}»`
 #: Game/Levels/Bargaining/L04.lean:42
@@ -1601,7 +1605,7 @@ msgstr "Berechne die Summe §0 anhand derselben Tabelle."
 
 #: Game/Levels/Bayesian/L01.lean:7
 msgid "Condition on your own type"
-msgstr "Bedingt auf den eigenen Typ"
+msgstr "Auf den eigenen Typ bedingen"
 
 #: Game/Levels/Potential.lean:7
 msgid "Congestion and evolution"
@@ -1664,7 +1668,7 @@ msgstr "Wandle §0 in §1 und §2 in §3 um. Multipliziere diese Schranken."
 #. §5: `0`
 #: Game/Levels/Profiles/L01.lean:31
 msgid "Cooperate with §0 or defect with §1. Mutual cooperation pays §2, mutual defection pays §3, and a lone defector gets §4 while the other gets §5."
-msgstr "§0 bedeutet kooperieren, §1 bedeutet nicht kooperieren. Beidseitige Kooperation bringt §2, beidseitige Verweigerung §3. Verweigert nur eine Firma die Kooperation, erhält sie §4 und die andere §5."
+msgstr "§0 bedeutet kooperieren, §1 bedeutet die Vereinbarung brechen. Beidseitige Kooperation bringt §2, beidseitiger Vertragsbruch §3. Bricht nur eine Firma die Vereinbarung, erhält sie §4 und die andere §5."
 
 #: Game/Levels/Coalitions.lean:7
 msgid "Cooperation and matching"
@@ -1703,7 +1707,7 @@ msgstr "Kreuze andersherum. Welche Untergrenze gilt für §0?"
 
 #: Game/Levels/Dominance/L01.lean:7
 msgid "Defect against either action"
-msgstr "Gegen beide Aktionen nicht kooperieren"
+msgstr "Gegen beide Aktionen die Vereinbarung brechen"
 
 #. §0: `true`
 #: Game/Levels/Profiles/L04.lean:16
@@ -1879,7 +1883,7 @@ msgstr "Irgendwann zum Erfolg"
 
 #: Game/Levels/Repetition/L03.lean:39
 msgid "Every increase in patience reduces the appeal of one-time defection."
-msgstr "Mit mehr Geduld wird einmaliges Abweichen weniger attraktiv."
+msgstr "Mit mehr Geduld wird ein einmaliger Vertragsbruch weniger attraktiv."
 
 #: Game/Levels/FiniteGames/L04.lean:8
 msgid "Every two-move table is determined"
@@ -2111,7 +2115,7 @@ msgid "Fix a candidate profile §0. Against the column player’s §1, the row p
 "Use the proved result §9. It says that at such a fixed point neither row action improves on the current return, giving §10. Its proof uses cancellation of weighted signed gains and the positive normalizing total. The same result applies to the column player with different inputs.\n"
 "\n"
 "Show that neither player can gain even with a mixed deviation. The two halves of the goal let each player separately try any valid replacement probability, holding the opponent fixed."
-msgstr "Fixiere ein Kandidatenprofil §0. Gegen §1 des Spaltenspielers hat der Zeilenspieler die reinen Erträge §2. Gegen §3 des Zeilenspielers hat der Spaltenspieler die reinen Erträge §4. Die Schranken §5 und §6 sichern gültige Wahrscheinlichkeiten. Die Gleichungen §7 und §8 besagen, dass jede Anpassung ihre Wahrscheinlichkeit unverändert lässt.\n"
+msgstr "Fixiere ein Kandidatenprofil §0. Gegen §1 des Spaltenspielers hat der Zeilenspieler die reinen Auszahlungen §2. Gegen §3 des Zeilenspielers hat der Spaltenspieler die reinen Auszahlungen §4. Die Schranken §5 und §6 sichern gültige Wahrscheinlichkeiten. Die Gleichungen §7 und §8 besagen, dass jede Anpassung ihre Wahrscheinlichkeit unverändert lässt.\n"
 "\n"
 "Verwende das bewiesene Ergebnis §9. An einem solchen Fixpunkt verbessert keine Zeilenaktion den aktuellen Ertrag; das liefert §10. Sein Beweis verwendet die Aufhebung der gewichteten vorzeichenbehafteten Gewinne und die positive Normierungssumme. Dasselbe Ergebnis gilt mit anderen Eingaben für den Spaltenspieler.\n"
 "\n"
@@ -2170,7 +2174,7 @@ msgstr "Kehre den booleschen Wert mit §0 um. Ein Zeuge darf von einer schon fes
 #. §4: `y`
 #: Game/Levels/Existence/L01.lean:15
 msgid "For a real probability §0, §1 is the expected return §2. The first pure action pays §3 and the other pays §4."
-msgstr "Für eine reelle Wahrscheinlichkeit §0 ist §1 der erwartete Nutzen §2. Die erste reine Aktion liefert §3, die andere §4."
+msgstr "Für eine reelle Wahrscheinlichkeit §0 ist §1 der erwartete Ertrag §2. Die erste reine Aktion liefert §3, die andere §4."
 
 #. §0: `strategic_iff`
 #. §1: `pureNash`
@@ -2222,7 +2226,7 @@ msgstr "Für die Anteile §0 und §1 bedeutet §2 genau §3. Der gesamte Übersc
 
 #: Game/Levels/Existence/L02.lean:30
 msgid "For the second maximum, which payoff and which probability come first?"
-msgstr "Welcher Ertrag und welche Wahrscheinlichkeit stehen beim zweiten Maximum zuerst?"
+msgstr "Welche Auszahlung und welche Wahrscheinlichkeit stehen beim zweiten Maximum zuerst?"
 
 #. §0: `P ∧ Q`
 #. §1: `constructor`
@@ -2243,7 +2247,7 @@ msgstr "Gib bei §0 die Taktik §1 für zwei Ziele ein. Beweise zuerst §2, dann
 #. §7: `Q`
 #: Game/Metadata.lean:8
 msgid "For §0, §1 fixes an arbitrary input named §2. For §3, §4 assumes §5 under the name §6 and leaves §7 to prove."
-msgstr "Bei §0 legt §1 eine beliebige Eingabe namens §2 fest. Bei §3 nimmt §4 die Aussage §5 unter dem Namen §6 an und lässt §7 zu beweisen."
+msgstr "Bei §0 legt §1 eine beliebige Eingabe namens §2 fest. Bei §3 nimmt §4 die Aussage §5 unter dem Namen §6 an; zu beweisen bleibt §7."
 
 #. §0: `h : ∃ x, P x`
 #. §1: `rcases h with ⟨x, hx⟩`
@@ -2314,7 +2318,7 @@ msgid "Given a degree, the employer now believes the worker is high. Without a d
 "The employer’s payoff §3 is two for hiring a high type, negative one for hiring a low type and zero for declining. A hiring rule maps a message to a yes or no decision. The condition §4 asks whether the employer can gain by choosing a different response after any message. The letters IC stand for incentive compatibility.\n"
 "\n"
 "Find a rule that passes both tests. The employer can use only the observed message."
-msgstr "Mit Abschluss hält der Arbeitgeber die Person für den hohen, ohne für den niedrigen Typ. Eine Einschätzung ist hier eine Funktion von der Botschaft zum sicher angenommenen Typ. §0 liest §1 als hoch und §2 als niedrig.\n"
+msgstr "Hat die Arbeitskraft einen Abschluss, ordnet der Arbeitgeber sie dem hohen Typ zu, sonst dem niedrigen. Eine Überzeugung ist hier eine Funktion von der Botschaft zum sicher angenommenen Typ. §0 liest §1 als hoch und §2 als niedrig.\n"
 "\n"
 "Die Arbeitgeberauszahlung §3 ist zwei bei Einstellung eines hohen Typs, minus eins bei einem niedrigen und null bei Ablehnung. Eine Einstellungsregel ordnet jeder Botschaft Ja oder Nein zu. §4 prüft, ob sich nach irgendeiner Botschaft eine andere Reaktion lohnt. IC steht für Anreizkompatibilität.\n"
 "\n"
@@ -2381,8 +2385,8 @@ msgid "Hire exactly when a degree indicates a high worker. Use a function return
 msgstr "Stelle genau bei einem Abschluss ein, der den hohen Typ signalisiert. Gib den beobachteten booleschen Wert unverändert zurück."
 
 #: Game/Levels/Signaling/L04.lean:56
-msgid "Hiring pays only for the type believed to have a degree."
-msgstr "Die Einstellung lohnt nur bei dem Typ, dem man einen Abschluss zuschreibt."
+msgid "Hiring earns 2 if the employer believes the worker is high-productivity and loses 1 otherwise, while not hiring earns 0. Given the employer’s beliefs, after which message is hiring the better choice?"
+msgstr "Eine Einstellung bringt 2, wenn der Arbeitgeber die Arbeitskraft für hochproduktiv hält, und kostet sonst 1; keine Einstellung bringt 0. Nach welcher Botschaft ist die Einstellung bei diesen Überzeugungen des Arbeitgebers die bessere Wahl?"
 
 #: Game/Levels/Correlation/L04.lean:34
 msgid "Hold that recommendation fixed while testing a different response."
@@ -2406,11 +2410,11 @@ msgid "Hold the opponent’s strategy fixed. Suppose the two pure actions would 
 "The signed gain from switching to the first pure action is its payoff §5 minus that average. The second action’s gain uses §6 instead. A negative gain means a loss.\n"
 "\n"
 "Prove that the weighted average of the two signed gains is zero. This identity explains why a mixture cannot put positive weight only on actions that beat its own average. The algebra holds for every real §7, even though only values in the unit interval are probabilities."
-msgstr "Halte die Strategie des Gegners fest. Die beiden reinen Aktionen liefern §0 und §1. Bei Wahrscheinlichkeit §2 für die erste Aktion ist unser erwarteter Nutzen §3. Wir verwenden nun reelle Zahlen, geschrieben §4, auch für nicht rationale Wahrscheinlichkeiten.\n"
+msgstr "Halte die Strategie des Gegners fest. Die beiden reinen Aktionen liefern §0 und §1. Bei Wahrscheinlichkeit §2 für die erste Aktion ist unsere erwartete Auszahlung §3. Wir verwenden nun reelle Zahlen, geschrieben §4, auch für nicht rationale Wahrscheinlichkeiten.\n"
 "\n"
-"Der vorzeichenbehaftete Gewinn durch den Wechsel zur ersten reinen Aktion ist ihr Nutzen §5 minus dieser Durchschnitt. Für die zweite Aktion steht stattdessen §6. Ein negativer Gewinn bedeutet einen Verlust.\n"
+"Der vorzeichenbehaftete Gewinn durch den Wechsel zur ersten reinen Aktion ist ihre Auszahlung §5 minus dieser Durchschnitt. Für die zweite Aktion steht stattdessen §6. Ein negativer Gewinn bedeutet einen Verlust.\n"
 "\n"
-"Beweise, dass der gewichtete Durchschnitt der beiden vorzeichenbehafteten Gewinne null ist. Das erklärt, warum eine Mischung nicht ausschließlich Aktionen positiv gewichten kann, die ihren eigenen Durchschnitt übertreffen. Die algebraische Aussage gilt für jedes reelle §7, obwohl nur Werte im Einheitsintervall Wahrscheinlichkeiten sind."
+"Beweise, dass der gewichtete Durchschnitt der beiden vorzeichenbehafteten Gewinne null ist. Das erklärt, warum eine Mischung nicht ausschließlich solchen Aktionen positives Gewicht geben kann, deren Auszahlungen den Durchschnitt der Mischung übertreffen. Die algebraische Aussage gilt für jedes reelle §7, obwohl nur Werte im Einheitsintervall Wahrscheinlichkeiten sind."
 
 #: Game/Levels/Bayesian/L04.lean:26
 msgid "Hold the premium price fixed and consider one type of buyer."
@@ -2475,8 +2479,8 @@ msgstr "Wie vergleicht man ein Los mit einem sicheren Preis? Eine Lotterie ordne
 "Wir ordnen jedem Ergebnis einen Nutzen zu. Der mit den Wahrscheinlichkeiten gewichtete Durchschnitt heißt Erwartungsnutzen. Eine Lotterie danach zu bewerten ist eine zusätzliche Modellannahme. Wer einen sicheren Preis einem anderen vorzieht, hat damit noch nichts darüber gesagt, wie er Risiko und Ertrag abwägt. Wir rechnen mit rationalen Zahlen, geschrieben §0, damit Brüche exakt bleiben."
 
 #: Game/Levels/Signaling/L04.lean:69
-msgid "If both types sent the same signal, the employer might remain uncertain about productivity. Such pooling can require probabilities between zero and one and a belief after an unused signal. Our Boolean beliefs describe only certainty."
-msgstr "Würden beide Typen dasselbe Signal senden, könnte der Arbeitgeber unsicher bleiben. Bei solchem Pooling braucht man mitunter Wahrscheinlichkeiten zwischen null und eins sowie eine Einschätzung nach einem ungenutzten Signal. Unsere booleschen Einschätzungen beschreiben nur Gewissheit."
+msgid "You have built a separating perfect Bayesian equilibrium: the degree reveals the type. If both types sent the same signal, the employer might remain uncertain about productivity. Such pooling can require probabilities between zero and one and a belief after an unused signal. Our Boolean beliefs describe only certainty."
+msgstr "Du hast ein separierendes perfektes bayessches Gleichgewicht konstruiert: Der Abschluss verrät den Typ. Würden beide Typen dasselbe Signal senden, könnte der Arbeitgeber über die Produktivität unsicher bleiben. Bei solchem Pooling braucht man mitunter Wahrscheinlichkeiten zwischen null und eins sowie eine Überzeugung nach einem ungenutzten Signal. Unsere booleschen Überzeugungen beschreiben nur Gewissheit."
 
 #. §0: `v`
 #. §1: `a`
@@ -2488,14 +2492,15 @@ msgstr "Würden beide Typen dasselbe Signal senden, könnte der Arbeitgeber unsi
 #. §7: `hy`
 #. §8: `v - x`
 #. §9: `v - y`
-#. §10: `mixed_bound`
+#. §10: `lottery`
+#. §11: `mixed_bound`
 #: Game/Levels/Existence/L04.lean:9
 msgid "If neither pure action can beat the current return §0, could a player profit by changing to another mixture? An alternative uses weight §1 on the payoff §2 and weight §3 on §4. The hypothesis §5 gives both probability bounds, while §6 and §7 bound the returns.\n"
 "\n"
-"The shortfalls §8 and §9 are nonnegative. Weighting them by the alternative probabilities keeps them nonnegative. Show that this rules out any improvement. We name the result §10 for the final level."
-msgstr "Wenn keine reine Aktion den aktuellen Nutzen §0 übertrifft, könnte sich ein Wechsel zu einer anderen Mischung lohnen? Eine Alternative gewichtet den Ertrag §2 mit §1 und §4 mit §3. Die Hypothese §5 gibt beide Wahrscheinlichkeitsschranken an; §6 und §7 beschränken die Erträge.\n"
+"The shortfalls §8 and §9 are nonnegative. Weighting them by the alternative probabilities keeps them nonnegative. Show that this rules out any improvement. This is the argument you used for §10 in the world on mixed strategies, now with real numbers. The result is saved as §11 so that the final level can use it."
+msgstr "Wenn keine reine Aktion den aktuellen Ertrag §0 übertrifft, könnte sich dann ein Wechsel zu einer anderen Mischung lohnen? Eine Alternative gewichtet die Auszahlung §2 mit §1 und §4 mit §3. Die Hypothese §5 gibt beide Wahrscheinlichkeitsschranken an; §6 und §7 beschränken die Erträge.\n"
 "\n"
-"Die Fehlbeträge §8 und §9 sind nichtnegativ. Auch nach Gewichtung mit den alternativen Wahrscheinlichkeiten bleiben sie nichtnegativ. Zeige, dass das jede Verbesserung ausschließt. Das Ergebnis heißt §10 und wird im letzten Level benötigt."
+"Die Fehlbeträge §8 und §9 sind nichtnegativ. Auch nach Gewichtung mit den alternativen Wahrscheinlichkeiten bleiben sie nichtnegativ. Zeige, dass das jede Verbesserung ausschließt. Dieses Argument hast du in der Welt „Gemischte Strategien“ schon für §10 verwendet, jetzt mit reellen Zahlen. Das Ergebnis wird als §11 gespeichert, damit das letzte Level es verwenden kann."
 
 #: Game/Levels/Bayesian/L04.lean:47
 msgid "If the buyer observed the posted price before choosing, the plan would need a price argument. That change in timing would define another game."
@@ -2610,10 +2615,10 @@ msgstr "Bei §0 erzeugt §1 ein Ziel mit §2 und eines mit §3. Der Ausdruck §4
 #: Game/Levels/Bargaining.lean:8
 msgid "Imagine hearing a threat you suspect the other player would never carry out. How can we test it? A subgame is the part of a game starting at a decision where the history is known, including every continuation from there. In our trees each decision starts such a subgame.\n"
 "\n"
-"A subgame-perfect equilibrium is a profile that is Nash in every subgame. This includes decisions that equilibrium play never reaches. We will use this requirement first to test an entry threat and then to solve a bargaining problem by working back from the responder’s decisions."
+"A subgame-perfect equilibrium is a profile that is Nash in every subgame. This includes decisions that equilibrium play never reaches. We will use this requirement first to test an entry threat and then to solve an ultimatum game, a simple bargaining problem, by working back from the responder’s decisions."
 msgstr "Wie prüft man eine Drohung, die der andere vermutlich nie wahr machen würde? Ein Teilspiel beginnt bei einer Entscheidung mit bekannter Vorgeschichte und enthält alle Fortsetzungen ab dort. In unseren Bäumen beginnt an jedem Entscheidungspunkt ein solches Teilspiel.\n"
 "\n"
-"Ein teilspielperfektes Gleichgewicht ist ein Profil, das in jedem Teilspiel ein Nash-Gleichgewicht ist. Das umfasst Entscheidungen, die im Gleichgewicht nie erreicht werden. Damit prüfen wir erst eine Drohung beim Markteintritt und lösen dann eine Verhandlung rückwärts von den Antworten auf die Angebote her."
+"Ein teilspielperfektes Gleichgewicht ist ein Profil, das in jedem Teilspiel ein Nash-Gleichgewicht ist. Das umfasst Entscheidungen, die im Gleichgewicht nie erreicht werden. Damit prüfen wir erst eine Drohung beim Markteintritt und lösen dann ein Ultimatumspiel, ein einfaches Verhandlungsproblem, rückwärts von den Antworten auf die Angebote her."
 
 #: Game/Levels/FiniteGames/L01.lean:23
 msgid "Imagine that both players have guarantees. Can they both hold in their head-to-head match?"
@@ -2664,7 +2669,7 @@ msgid "In a sealed-bid auction each bidder submits a bid without seeing the othe
 "Study one bidder with a private value for the item. Assume this bidder wins ties, losing costs nothing, and there are no budgets or effects from which rival wins. We use integer values and bids. By holding the highest rival bid fixed at an arbitrary number, we can compare strategies without guessing its probability distribution."
 msgstr "Bei einer verdeckten Auktion bietet jeder, ohne die anderen Gebote zu sehen. Das höchste Gebot gewinnt. Bei der Zweitpreisregel zahlt der Gewinner das höchste fremde Gebot. Das Gebot, das über den Zuschlag entscheidet, kann also vom gezahlten Preis abweichen.\n"
 "\n"
-"Betrachte einen Bieter mit privater Bewertung des Gegenstands. Er gewinnt Gleichstände, zahlt bei Niederlage nichts, hat keine Budgetgrenze und ist gleichgültig, welcher Rivale gewinnt. Werte und Gebote sind ganzzahlig. Halten wir das höchste fremde Gebot beliebig, aber fest, können wir Strategien ohne Annahme über seine Verteilung vergleichen."
+"Betrachte einen Bieter mit privater Bewertung des Gegenstands. Er gewinnt bei Gleichstand, zahlt bei einer Niederlage nichts und hat keine Budgetgrenze. Welcher Rivale gewinnt, ist ihm gleichgültig. Werte und Gebote sind ganzzahlig. Wir wählen das höchste fremde Gebot beliebig und halten es dann fest. So können wir Strategien vergleichen, ohne eine Verteilung für dieses Gebot anzunehmen."
 
 #. §0: `u a b`
 #. §1: `a`
@@ -2683,6 +2688,8 @@ msgid "In a symmetric population game, §0 is the payoff to action §1 against a
 "* Against residents the resident earns strictly more than the mutant.\n"
 "* They tie against residents, but against mutants the resident earns strictly more than the mutant.\n"
 "\n"
+"This is the condition for an evolutionarily stable strategy (ESS), introduced by Maynard Smith and Price, here checked only against pure mutants.\n"
+"\n"
 "In §6 every encounter pays the same number §7. Prove that §8 is a best response to itself but fails this resistance test. A tie in every encounter is exactly what makes the second part fail."
 msgstr "In einem symmetrischen Populationsspiel ist §0 die Auszahlung der Aktion §1 gegen die Aktion §2. Die meisten Individuen nutzen die etablierte Aktion §3. Einige Neuankömmlinge nutzen eine andere, mutierte Aktion §4. Jetzt sind wieder höhere Auszahlungen besser.\n"
 "\n"
@@ -2690,6 +2697,8 @@ msgstr "In einem symmetrischen Populationsspiel ist §0 die Auszahlung der Aktio
 "\n"
 "* Gegen die etablierte Aktion erzielt diese selbst strikt mehr als die Mutantenaktion.\n"
 "* Gegen die etablierte Aktion herrscht Gleichstand, aber gegen die Mutantenaktion erzielt die etablierte Aktion strikt mehr als die Mutantenaktion.\n"
+"\n"
+"Das ist die Bedingung für eine evolutionär stabile Strategie (ESS), wie sie Maynard Smith und Price eingeführt haben. Hier prüfen wir sie nur gegen reine Mutanten.\n"
 "\n"
 "In §6 bringt jede Begegnung dieselbe Zahl §7 ein. Beweise, dass §8 eine beste Antwort auf sich selbst ist, den Widerstandstest aber nicht besteht. Gerade der Gleichstand bei jeder Begegnung lässt den zweiten Teil scheitern."
 
@@ -2793,8 +2802,8 @@ msgstr "In §0 heben sich die beiden Vorkommen von §1 auf."
 
 #. §0: `signalPay high degree hired`
 #: Game/Levels/Signaling/L01.lean:18
-msgid "In §0 the worker gets three if hired and zero otherwise. A degree costs a high type one and a low type four regardless of whether the worker is hired."
-msgstr "In §0 erhält man bei Einstellung drei, sonst null. Der Abschluss kostet den hohen Typ eins und den niedrigen vier, unabhängig von der Einstellung."
+msgid "In §0 the worker gets three if hired and zero otherwise. Earning a degree costs a high type one and a low type four in effort, regardless of whether the worker is hired."
+msgstr "In §0 erhält man bei Einstellung drei, sonst null. Für den Abschluss muss der hohe Typ eine Einheit Aufwand aufbringen, der niedrige Typ vier. Das gilt auch dann, wenn die Arbeitskraft nicht eingestellt wird."
 
 #. §0: `neutralGame u a b`
 #. §1: `a`
@@ -2991,9 +3000,10 @@ msgstr "Lohnt sich die Einstellung nach beiden Botschaften?"
 msgid "Is punishment credible?"
 msgstr "Ist die Strafe glaubwürdig?"
 
+#. §0: `(3, 2)`
 #: Game/Levels/Dominance/L05.lean:23
-msgid "Iterated elimination changes the comparison set. The column player had no strictly dominant action before the first deletion."
-msgstr "Bei wiederholter Elimination ändert sich die Vergleichsmenge. Vor der ersten Streichung hatte der Spaltenspieler keine strikt dominante Aktion."
+msgid "After the second row is deleted, the column player strictly prefers the first column. Delete the second column too: only the first row with the first column, paying §0, survives. The column player had no strictly dominant action in the original game. Iterated elimination worked only because the first deletion changed which comparisons remained."
+msgstr "Nach dem Streichen der zweiten Zeile zieht der Spaltenspieler die erste Spalte strikt vor. Streiche auch die zweite Spalte: Nur das Profil (erste Zeile, erste Spalte) mit der Auszahlung §0 bleibt übrig. Im ursprünglichen Spiel hatte der Spaltenspieler keine strikt dominante Aktion. Die wiederholte Elimination gelang nur, weil die erste Streichung verändert hat, welche Vergleiche übrig bleiben."
 
 #. §0: `0`
 #. §1: `2`
@@ -3073,10 +3083,10 @@ msgstr "Die Zeile zeigt zuerst eine Seite. Die Spalte sieht sie und will eine an
 #: Game/Levels/Mixing/L01.lean:9
 msgid "Let §0 and §1 be the two coin faces. They are Booleans, with §2 for heads and §3 for tails. The row player wants a match. The column player wants a mismatch.\n"
 "\n"
-"Read §4 as “or.” The left alternative exhibits a new row choice §5 that matches §6 when the old faces differed. The right exhibits a new column choice §7 that differs from §8 when the old faces matched. Prove that one player can always turn a loss into a win. This rules out every pure Nash equilibrium."
+"Read §4 as “or.” The left alternative exhibits a new row choice §5 that matches §6 when the old faces differed. The right exhibits a new column choice §7 that differs from §8 when the old faces matched. Prove that one player can always turn a loss into a win. Because the row player wins exactly when the faces match, this shows that at every pure pair one player can switch and win. So no pure pair is a Nash equilibrium."
 msgstr "Die Münzseiten §0 und §1 sind boolesche Werte. §2 steht für Kopf und §3 für Zahl. Der Zeilenspieler will gleiche Seiten, der Spaltenspieler verschiedene.\n"
 "\n"
-"Lies §4 als „oder“. Links gleicht die neue Zeilenwahl §5 der Seite §6, wenn zuvor die Seiten verschieden waren. Rechts unterscheidet sich die neue Spaltenwahl §7 von §8, wenn die Seiten zuvor gleich waren. Zeige, dass stets jemand eine Niederlage in einen Sieg verwandeln kann. Das schließt jedes reine Nash-Gleichgewicht aus."
+"Lies §4 als „oder“. Links gleicht die neue Zeilenwahl §5 der Seite §6, wenn zuvor die Seiten verschieden waren. Rechts unterscheidet sich die neue Spaltenwahl §7 von §8, wenn die Seiten zuvor gleich waren. Zeige, dass stets jemand eine Niederlage in einen Sieg verwandeln kann. Da der Zeilenspieler genau bei gleichen Seiten gewinnt, zeigt das: Bei jedem reinen Paar kann ein Spieler wechseln und gewinnen. Also ist kein reines Paar ein Nash-Gleichgewicht."
 
 #. §0: `e`
 #. §1: `f`
@@ -3127,7 +3137,7 @@ msgstr "Erstelle für jeden Auszahlungsvergleich ein Ziel."
 
 #: Game/Levels/Mixing/L02.lean:7
 msgid "Make the opponent indifferent"
-msgstr "Mache den Gegner indifferent"
+msgstr "Den Gegner indifferent machen"
 
 #: Game/Levels/Mixing.lean:8
 msgid "Mixed strategies"
@@ -3139,9 +3149,9 @@ msgstr "Gemischte Strategien"
 msgid "Move back one round. Suppose both firms will defect tomorrow after every possible history. The earnings still to come are the continuation payoff. Under this assumption, today’s action cannot change it.\n"
 "\n"
 "The same natural number §0 is therefore added to both options. Show that today’s strict incentive to defect survives for any such amount and for either action §1 of the other firm. This is the step that lets backward induction move to an earlier round."
-msgstr "Gehe eine Runde zurück. Angenommen, beide Firmen weichen morgen nach jeder Vorgeschichte ab. Die noch ausstehenden Erträge heißen Fortsetzungsauszahlung. Unter dieser Annahme kann die heutige Aktion sie nicht ändern.\n"
+msgstr "Gehe eine Runde zurück. Angenommen, beide Firmen brechen morgen nach jeder Vorgeschichte die Vereinbarung. Die noch ausstehenden Erträge heißen Fortsetzungsauszahlung. Unter dieser Annahme kann die heutige Aktion sie nicht ändern.\n"
 "\n"
-"Daher wird zu beiden Möglichkeiten dieselbe natürliche Zahl §0 addiert. Zeige, dass der strikte Anreiz zum Abweichen für jeden solchen Betrag und beide Aktionen §1 der anderen Firma bleibt. So gelangt die Rückwärtsinduktion zur vorigen Runde."
+"Daher wird zu beiden Möglichkeiten dieselbe natürliche Zahl §0 addiert. Zeige, dass der strikte Anreiz zum Vertragsbruch für jeden solchen Betrag und beide Aktionen §1 der anderen Firma bleibt. So gelangt die Rückwärtsinduktion zur vorigen Runde."
 
 #: Game/Levels/Trees.lean:8
 msgid "Moving second"
@@ -3273,10 +3283,10 @@ msgstr "Jetzt gewinnt I, wenn irgendwo eine Sieben vorkommt. In §0 gibt der Zeu
 #: Game/Levels/Dominance/L02.lean:9
 msgid "Now ask the same question for the column firm. A change by this firm alters the second input of §0. Its payoff is the second entry of the resulting pair. Keep the row action §1 the same on both sides.\n"
 "\n"
-"Check that switching from cooperation to defection increases the column firm’s payoff for every row action. A row advantage alone would not establish this."
+"Check that switching from cooperation to defection increases the column firm’s payoff for every row action. The previous level says nothing about the column firm, so its payoffs, the second entries, must be checked separately."
 msgstr "Stelle nun dieselbe Frage für die Spaltenfirma. Ändert sie ihre Wahl, ändert sich die zweite Eingabe von §0. Ihre Auszahlung ist der zweite Eintrag im Ergebnispaar. Halte die Zeilenaktion §1 auf beiden Seiten gleich.\n"
 "\n"
-"Prüfe für jede Zeilenaktion, dass ein Wechsel von Kooperation zu Vertragsbruch die Auszahlung der Spaltenfirma erhöht. Der Vorteil der Zeilenfirma allein beweist das noch nicht."
+"Prüfe für jede Zeilenaktion, dass ein Wechsel von Kooperation zu Vertragsbruch die Auszahlung der Spaltenfirma erhöht. Das vorige Level sagt nichts über die Spaltenfirma aus. Ihre Auszahlungen, die zweiten Einträge, müssen daher eigens geprüft werden."
 
 #: Game/Levels/Lotteries/L01.lean:37
 msgid "Now check the total probability."
@@ -3370,9 +3380,9 @@ msgid "Now the firms may interact forever. A grim-trigger strategy cooperates un
 "We measure a stream by a normalized average. Today has weight §2 and the continuation has weight §3, so a constant payoff of three every round is worth three. Defecting once while the other cooperates gives five now and one each round thereafter.\n"
 "\n"
 "The condition §4 asks whether §5. Prove that this one-time deviation is unprofitable exactly when §6 is at least one half. A tie counts as no gain."
-msgstr "Nun kann das Spiel ewig dauern. Die Grim-Trigger-Strategie kooperiert bis zum ersten Vertragsbruch einer der Firmen. Danach verweigert sie für immer die Kooperation. Der Diskontfaktor §0 liegt zwischen null und eins, ohne eins. Ein höheres §1 gibt der Zukunft mehr Gewicht.\n"
+msgstr "Nun kann das Spiel ewig dauern. Die Grim-Trigger-Strategie kooperiert bis zum ersten Vertragsbruch einer der Firmen. Danach bricht sie die Vereinbarung für immer. Der Diskontfaktor §0 liegt zwischen null und eins, ohne eins. Ein höheres §1 gibt der Zukunft mehr Gewicht.\n"
 "\n"
-"Wir verwenden einen normierten Durchschnitt. Heute zählt mit Gewicht §2, die Fortsetzung mit §3. Drei in jeder Runde sind also drei wert. Einmaliges Abweichen bei Kooperation der anderen Firma bringt heute fünf und danach jede Runde eins.\n"
+"Wir verwenden einen normierten Durchschnitt. Heute zählt mit Gewicht §2, die Fortsetzung mit §3. Drei in jeder Runde sind also drei wert. Ein einmaliger Vertragsbruch bei Kooperation der anderen Firma bringt heute fünf und danach jede Runde eins.\n"
 "\n"
 "§4 fragt, ob §5 gilt. Zeige, dass die einmalige Abweichung genau dann keinen Vorteil bringt, wenn §6 mindestens ein Halb ist. Gleichstand zählt als kein Vorteil."
 
@@ -3388,7 +3398,7 @@ msgstr "Nun empfiehlt der Vermittler immer verschiedene Orte. Die neue Regel §0
 
 #: Game/Levels/Repetition/L02.lean:22
 msgid "Now the other firm defects. Both sides still include the identical future payoff."
-msgstr "Jetzt weicht die andere Firma ab. Beide Seiten enthalten weiterhin dieselbe künftige Auszahlung."
+msgstr "Jetzt bricht die andere Firma die Vereinbarung. Beide Seiten enthalten weiterhin dieselbe künftige Auszahlung."
 
 #. §0: `pennies p q`
 #. §1: `p`
@@ -3421,7 +3431,7 @@ msgstr "In der oberen Zeile will der Spaltenspieler die erste Spalte."
 msgid "Once a defection has occurred, the prescribed punishment is permanent mutual defection. Following it gives a constant one per round, worth one after normalization. If one firm cooperates for a single round instead, it gets zero today, and the punishment still continues tomorrow.\n"
 "\n"
 "Prove that this deviation is strictly worse. The left side weights zero today by §0 and the future payoff of one by §1. The upper bound §2 means the present still matters."
-msgstr "Nach einem Vertragsbruch besteht die Strafe in dauerhafter beidseitiger Verweigerung der Kooperation. Das bringt pro Runde eins, normiert also eins. Kooperiert eine Firma stattdessen einmal, erhält sie heute null und morgen läuft die Strafe weiter.\n"
+msgstr "Nach einem Vertragsbruch besteht die Strafe in dauerhaftem beidseitigem Vertragsbruch. Das bringt pro Runde eins, normiert also eins. Kooperiert eine Firma stattdessen einmal, erhält sie heute null und morgen läuft die Strafe weiter.\n"
 "\n"
 "Zeige, dass diese Abweichung strikt schlechter ist. Links wird die heutige Null mit §0 gewichtet und die künftige Eins mit §1. Wegen §2 hat die Gegenwart noch Gewicht."
 
@@ -3531,8 +3541,8 @@ msgid "Paying the higher price hurts the bidder."
 msgstr "Der höhere Preis schadet dem Bieter."
 
 #: Game/Levels/Information/L04.lean:27
-msgid "Perfect recall is a key hypothesis in the usual equivalence of mixed and behavioral strategies in finite games. This driver forgets a previous visit."
-msgstr "Perfekte Erinnerung ist eine zentrale Voraussetzung für die übliche Äquivalenz von gemischten und Verhaltensstrategien in endlichen Spielen. Dieser Fahrer vergisst einen früheren Besuch."
+msgid "Kuhn’s theorem says that in finite games with perfect recall, every mixed strategy has a behavioral strategy with the same distribution over outcomes, and vice versa. This driver lacks perfect recall, and a behavioral strategy achieves something no mixed strategy can."
+msgstr "Der Satz von Kuhn besagt: In endlichen Spielen mit perfekter Erinnerung gibt es zu jeder gemischten Strategie eine Verhaltensstrategie mit derselben Verteilung über die Ergebnisse und umgekehrt. Diesem Fahrer fehlt die perfekte Erinnerung, und eine Verhaltensstrategie erreicht hier etwas, das keine gemischte Strategie erreichen kann."
 
 #. §0: `false`
 #: Game/Levels/Coalitions/L03.lean:20
@@ -3639,7 +3649,7 @@ msgid "Read §0 from left to right. The item is worth §1 to you, you bid §2, a
 "Here the value is nine and the highest rival bid is six. Compare matching that bid with bidding twelve. Show that both bids give the same gain and that the gain is positive. This explains why bidding above your value need not hurt against this particular rival bid."
 msgstr "Lies §0 von links nach rechts. Dein Wert ist §1, dein Gebot §2 und das höchste fremde Gebot §3. Du gewinnst bei §4, auch bei Gleichstand. Dein Überschuss aus dem Geschäft ist bei Zuschlag §5, sonst null.\n"
 "\n"
-"Der Wert ist neun, das höchste fremde Gebot sechs. Vergleiche Mitbieten bei sechs mit einem Gebot von zwölf. Zeige, dass beide denselben positiven Überschuss liefern. Gegen dieses Gebot muss Überbieten des eigenen Werts also nicht schaden."
+"Der Wert ist neun, das höchste fremde Gebot sechs. Vergleiche ein Gebot von genau sechs mit einem Gebot von zwölf. Zeige, dass beide denselben positiven Überschuss liefern. Gegen dieses Gebot muss Überbieten des eigenen Werts also nicht schaden."
 
 #: Game/Levels/Profiles.lean:7
 msgid "Reading a game"
@@ -3743,7 +3753,7 @@ msgstr "Zweitpreisauktionen"
 
 #: Game/Levels/Minimax.lean:7
 msgid "Security and minimax"
-msgstr "Sicherung und Minimax"
+msgstr "Garantien und Minimax"
 
 #: Game/Levels/Trees/L01.lean:7
 msgid "See the coin first"
@@ -3775,7 +3785,7 @@ msgstr "Trenne die Budgetgleichung von den Mindestzahlungen."
 
 #: Game/Levels/Repetition/L01.lean:18
 msgid "Separate the cases where the other firm cooperates and where it defects."
-msgstr "Trenne Kooperation und Abweichen der anderen Firma."
+msgstr "Trenne die Fälle, in denen die andere Firma kooperiert, von denen, in denen sie die Vereinbarung bricht."
 
 #: Game/Levels/Lotteries/L02.lean:22
 msgid "Separate the equality from the inequality."
@@ -4131,10 +4141,12 @@ msgstr "Gib die Annahme des positiven Falls an."
 msgid "Supply the two probabilities and their validity proofs. What remains to establish the value?"
 msgstr "Gib beide Wahrscheinlichkeiten und ihre Gültigkeitsbeweise an. Was fehlt noch für den Spielwert?"
 
-#. §0: `«{n}» < «{n}»+1`
+#. §0: `omega`
+#. §1: `{n} < {n}+1`
+#. §2: `(by omega)`
 #: Game/Levels/InfiniteGames/L04.lean:43
-msgid "Supply §0 using natural-number arithmetic and rewrite the new entry."
-msgstr "Beweise §0 mit Arithmetik auf natürlichen Zahlen und schreibe den neuen Eintrag um."
+msgid "The tactic §0 proves linear facts about natural numbers, such as §1. Supply that fact with §2 and rewrite the new entry."
+msgstr "Die Taktik §0 beweist lineare Aussagen über natürliche Zahlen, etwa §1. Liefere diese Aussage mit §2 und schreibe den neuen Eintrag um."
 
 #. §0: `x`
 #. §1: `y`
@@ -4148,13 +4160,30 @@ msgstr "Beweise §0 mit Arithmetik auf natürlichen Zahlen und schreibe den neue
 #. §9: `v - y`
 #. §10: `hx`
 #. §11: `hy`
+#. §12: `prob p`
+#. §13: `0 ≤ p ∧ p ≤ 1`
+#. §14: `hp.1 : 0 ≤ p`
+#. §15: `hp.2 : p ≤ 1`
+#. §16: `sub_nonneg`
+#. §17: `0 ≤ a - b ↔ b ≤ a`
+#. §18: `.mpr`
+#. §19: `sub_nonneg.mpr hx : 0 ≤ v - x`
+#. §20: `mul_nonneg h k`
+#. §21: `0 ≤ s`
+#. §22: `0 ≤ t`
+#. §23: `0 ≤ s * t`
+#. §24: `have name := proof`
 #: Game/Levels/Mixing/L03.lean:9
 msgid "Suppose a fixed opponent gives your two pure actions payoffs §0 and §1, both at most §2. Could mixing them somehow beat §3? Prove that §4 whenever §5, including §6 and §7.\n"
 "\n"
-"Look at the shortfalls §8 and §9. They are nonnegative by §10 and §11. Multiplying each by its nonnegative probability and adding gives the shortfall of the whole mixture."
+"Look at the shortfalls §8 and §9. They are nonnegative by §10 and §11. Multiplying each by its nonnegative probability and adding gives the shortfall of the whole mixture.\n"
+"\n"
+"Some tools for this proof: since §12 means §13, §14 and §15. The fact §16 is an equivalence §17, and §18 uses it from right to left, so §19. Finally §20 turns §21 and §22 into §23. The tactic §24 stores such a fact for later."
 msgstr "Bei festem Gegner liefern deine reinen Aktionen §0 und §1, beide höchstens §2. Kann eine Mischung §3 übertreffen? Zeige §4 unter der Annahme §5, auch für §6 und §7.\n"
 "\n"
-"Die Abstände §8 und §9 sind wegen §10 und §11 nichtnegativ. Multipliziere jeden mit seiner nichtnegativen Wahrscheinlichkeit und addiere. Das ergibt den Abstand der gesamten Mischung."
+"Die Abstände §8 und §9 sind wegen §10 und §11 nichtnegativ. Multipliziere jeden mit seiner nichtnegativen Wahrscheinlichkeit und addiere. Das ergibt den Abstand der gesamten Mischung.\n"
+"\n"
+"Einige Werkzeuge für diesen Beweis: Da §12 dasselbe bedeutet wie §13, hast du §14 und §15. Die Aussage §16 ist eine Äquivalenz §17, und §18 verwendet sie von rechts nach links, also §19. Schließlich macht §20 aus §21 und §22 die Aussage §23. Die Taktik §24 speichert eine solche Aussage für später."
 
 #: Game/Levels/Potential.lean:8
 msgid "Suppose drivers keep switching roads whenever they can shorten their own travel time. Could the process circle back to an earlier traffic pattern? A useful way to rule out cycles is to find a number, called a potential, that falls every time a driver improves.\n"
@@ -4234,7 +4263,7 @@ msgstr "Angenommen, I würde in der ganzen Zeile gewinnen. Was würde daraus fü
 #. §7: `fun i => !i`
 #. §8: `blocking pair w f`
 #: Game/Levels/Coalitions/L03.lean:9
-msgid "Switch to a matching market with two workers and two firms. Each side has one person or firm labeled §0 and one labeled §1. Everyone values a partner with the same label at two and a partner with the other label at one.\n"
+msgid "Switch to a matching market with two workers and two firms. Each side has one member labeled §0 and one labeled §1. Everyone values a partner with the same label at two and a partner with the other label at one.\n"
 "\n"
 "A matching §2 assigns worker §3 to firm §4. In this two-by-two market the only one-to-one assignments are identity and swap. Each undoes itself, so the worker assigned to firm §5 is also given by §6.\n"
 "\n"
@@ -4380,8 +4409,8 @@ msgstr "Die Spaltenfirma hat ihre Aktion nicht geändert."
 #. §0: `0`
 #. §1: `2`
 #: Game/Levels/Dominance/L05.lean:19
-msgid "The column firm earns §0 on the right and §1 on the left."
-msgstr "Die Spaltenfirma erhält rechts §0 und links §1."
+msgid "The column player earns §0 on the right and §1 on the left."
+msgstr "Der Spaltenspieler erhält in der rechten Spalte der Tabelle §0 und in der linken §1."
 
 #: Game/Levels/PureNash/L03.lean:28
 msgid "The column firm gains too."
@@ -4598,9 +4627,9 @@ msgstr "Das abschließende §0 wählt weiterhin §1 aus, unabhängig von §2."
 msgid "The firms are playing their last round. Write §0 for the row firm’s payoff when its own action is §1 and the other firm’s is §2. Cooperation is §3 and defection is §4.\n"
 "\n"
 "Mutual cooperation pays three each, mutual defection one each. A lone defector gets five while the cooperator gets zero. Past earnings are fixed and there is no later punishment. Prove that defection pays the row firm strictly more for either possible action §5."
-msgstr "Die Firmen spielen die letzte Runde. §0 bezeichnet die Auszahlung der Zeilenfirma bei eigener Aktion §1 und gegnerischer Aktion §2. Kooperation ist §3, Abweichen §4.\n"
+msgstr "Die Firmen spielen die letzte Runde. §0 bezeichnet die Auszahlung der Zeilenfirma bei eigener Aktion §1 und gegnerischer Aktion §2. Kooperation ist §3, Vertragsbruch §4.\n"
 "\n"
-"Beidseitige Kooperation bringt jedem drei, beidseitiges Abweichen eins. Beim einseitigen Abweichen erhält der Abweichler fünf, der andere null. Vergangene Erträge stehen fest und es gibt keine spätere Strafe. Zeige, dass sich Abweichen für die Zeilenfirma bei beiden Aktionen §5 des Gegners strikt mehr lohnt."
+"Beidseitige Kooperation bringt jedem drei, beidseitiger Vertragsbruch eins. Bricht nur eine Firma die Vereinbarung, erhält sie fünf, die andere null. Vergangene Erträge stehen fest und es gibt keine spätere Strafe. Zeige, dass sich der Vertragsbruch für die Zeilenfirma bei beiden Aktionen §5 des Gegners strikt mehr lohnt."
 
 #: Game/Levels/Mixing/L04.lean:19
 msgid "The first comparison changes the row coin. The second changes the column coin."
@@ -4659,7 +4688,7 @@ msgstr "Bei der ersten Antwort gewinnt I. Nur eine Spalte bleibt zu prüfen."
 #. §4: `true`
 #: Game/Levels/Repetition/L01.lean:13
 msgid "The function §0 gives the first component of §1 in one round. The row player chooses §2 and its opponent chooses §3. Defection is §4."
-msgstr "§0 gibt in einer Runde die erste Komponente von §1. Die Zeile wählt §2, der Gegner §3. Abweichen ist §4."
+msgstr "§0 gibt in einer Runde die erste Komponente von §1. Die Zeile wählt §2, der Gegner §3. Vertragsbruch ist §4."
 
 #. §0: `device r c`
 #. §1: `r`
@@ -4711,8 +4740,8 @@ msgid "The hidden states belong to the same information set. A legal pure plan c
 msgstr "Die verborgenen Zustände gehören zur selben Informationsmenge. Ein zulässiger reiner Plan wählt in beiden dieselbe Aktion."
 
 #: Game/Levels/Signaling/L01.lean:27
-msgid "The high worker pays one for the degree and then earns three."
-msgstr "Der hohe Typ zahlt eins für den Abschluss und verdient dann drei."
+msgid "Studying costs the high worker one unit of effort, and the job then pays three."
+msgstr "Für den hohen Typ kostet das Studium eine Einheit an Aufwand. Danach verdient er drei."
 
 #. §0: `∀ a, ∃ b, win a b = false`
 #. §1: `secondCan win`
@@ -4781,12 +4810,14 @@ msgid "The losing deviation earns zero while §0 guarantees that the truthful su
 msgstr "Die verlorene Abweichung bringt null. Wegen §0 ist der ehrliche Überschuss nichtnegativ."
 
 #: Game/Levels/Signaling/L01.lean:31
-msgid "The low worker would have to pay four for the same job."
-msgstr "Der niedrige Typ müsste für dieselbe Stelle vier zahlen."
+msgid "The low worker would need four units of effort to earn the same degree."
+msgstr "Um dieselbe Stelle zu bekommen, müsste der niedrige Typ vier Einheiten an Aufwand ins Studium investieren."
 
+#. §0: `1/2`
+#. §1: `1`
 #: Game/Levels/Correlation/L04.lean:43
-msgid "The mediator uses two outcomes with positive probability. Each player’s recommendation predicts the other player’s action, even though each individual recommendation is fair."
-msgstr "Der Vermittler verwendet zwei Ergebnisse mit positiver Wahrscheinlichkeit. Jeder Spieler kann aus seiner Empfehlung die Aktion des anderen vorhersagen, obwohl für ihn allein beide Empfehlungen gleich wahrscheinlich sind."
+msgid "The mediator uses two outcomes with positive probability, and each friend’s recommendation predicts the other’s action. Compare independent play: if each friend picks a place by a fair coin, they meet only half the time, so each expects §0. The mediator raises this to §1. Here the mediator simply chooses between the two pure Nash equilibria. In some versions of Chicken, a game in which each of two drivers wants the other to swerve but a crash is worst for both, private recommendations can give the players a higher total expected payoff than any lottery over pure Nash equilibria."
+msgstr "Der Vermittler verwendet zwei Ergebnisse mit positiver Wahrscheinlichkeit, und jeder Freund kann aus der Empfehlung, die er erhält, die Aktion des anderen vorhersagen. Vergleiche das mit unabhängigem Spiel: Wählt jeder Freund seinen Ort mit einer fairen Münze, treffen sie sich nur in der Hälfte der Fälle, und jeder erwartet §0. Der Vermittler erhöht das auf §1. Hier wählt der Vermittler einfach zwischen den beiden reinen Nash-Gleichgewichten. Im Chicken-Spiel wollen beide Fahrer, dass jeweils der andere ausweicht. Für beide ist ein Zusammenstoß das schlimmste Ergebnis. In manchen Varianten dieses Spiels können vertrauliche Empfehlungen den Spielern eine höhere erwartete Gesamtauszahlung bringen als jede Lotterie über reine Nash-Gleichgewichte."
 
 #. §0: `81 / 3`
 #. §1: `9`
@@ -4852,10 +4883,10 @@ msgstr "Der andere Wert von §0. In §1 bedeutet er die Vereinbarung brechen. Al
 #. §8: `true`
 #. §9: `r c : Bool`
 #: Game/Levels/Profiles/L02.lean:9
-msgid "The outcome depends on who chose what. A profile stores this assignment. Write §0 for the plan in which the row firm plays §1 and the column firm plays §2. A third argument asks whose action to read. Here §3 names the row firm and §4 names the column firm.\n"
+msgid "The outcome depends on who chose what. A profile stores this assignment. Write §0 for the profile in which the row firm plays §1 and the column firm plays §2. A third argument asks whose action to read. Here §3 names the row firm and §4 names the column firm.\n"
 "\n"
 "For example, §5 returns §6. The final §7 asks about the row firm, and the first §8 was its action. The variables §9 stand for any choices. Prove that both lookups always recover the right actions, even when the actions coincide."
-msgstr "Das Ergebnis hängt davon ab, wer was gewählt hat. Ein Profil speichert diese Zuordnung. Schreibe §0 für den Plan, in dem die Zeilenfirma §1 und die Spaltenfirma §2 spielt. Eine dritte Eingabe fragt, wessen Aktion gelesen werden soll. Hier bezeichnet §3 die Zeilenfirma und §4 die Spaltenfirma.\n"
+msgstr "Das Ergebnis hängt davon ab, wer was gewählt hat. Ein Profil speichert diese Zuordnung. Schreibe §0 für das Profil, in dem die Zeilenfirma §1 und die Spaltenfirma §2 spielt. Eine dritte Eingabe fragt, wessen Aktion gelesen werden soll. Hier bezeichnet §3 die Zeilenfirma und §4 die Spaltenfirma.\n"
 "\n"
 "Zum Beispiel liefert §5 den Wert §6. Das abschließende §7 fragt nach der Zeilenfirma, während das erste §8 ihre Aktion war. Die Variablen §9 stehen für beliebige Entscheidungen. Zeige, dass beide Abfragen stets die richtigen Aktionen liefern, auch wenn die Aktionen übereinstimmen."
 
@@ -4871,8 +4902,8 @@ msgstr "Das Paar ist gewählt. Das Ziel verbindet nun einen Tabelleneintrag und 
 #. §4: `(3, 3)`
 #. §5: `(1, 1)`
 #: Game/Levels/Bargaining/L03.lean:13
-msgid "The pair §0 lists the proposer’s share first. Accepting §1 as the offer gives §2 and accepting §3 gives §4. Rejecting either offer gives §5."
-msgstr "In §0 steht der Anteil der anbietenden Person zuerst. Nimmt die andere §1 an, ergibt sich §2, bei §3 ergibt sich §4. Ablehnen ergibt stets §5."
+msgid "The pair §0 lists the proposer’s share first. If offer §1 (two for the responder) is accepted, the split is §2. If offer §3 (three) is accepted, it is §4. Rejecting either offer gives §5."
+msgstr "In §0 steht der Anteil der anbietenden Person zuerst. Wird das Angebot §1 (zwei für die antwortende Person) angenommen, ergibt sich die Aufteilung §2. Wird das Angebot §3 (drei) angenommen, ist sie §4. Die Ablehnung eines der beiden Angebote ergibt §5."
 
 #: Game/Levels/Minimax/L01.lean:18
 msgid "The payoff formula now compares a face with its opposite."
@@ -4949,9 +4980,9 @@ msgstr "Die verbleibende Ungleichung ist §0."
 msgid "The reply §0 together with §1 proves the existential claim."
 msgstr "Die Antwort §0 zusammen mit §1 beweist die Existenzaussage."
 
-#: Game/Levels/Potential/L04.lean:56
-msgid "The resident action is a Nash best response to itself. A distinct mutant can nevertheless tie the resident against both kinds of opponent, so this population fails even the test against pure mutants."
-msgstr "Die etablierte Aktion ist im Sinne von Nash eine beste Antwort auf sich selbst. Eine abweichende Mutantenaktion kann aber gegen beide Arten von Gegnern genauso gut abschneiden. Damit scheitert die Population schon am Test gegen reine Mutantenaktionen."
+#: Game/Levels/Potential/L04.lean:58
+msgid "When both players use the resident action, neither can gain by switching. That makes the pair a symmetric Nash equilibrium. But a distinct pure mutant ties the resident against both kinds of opponent, so the resident is not evolutionarily stable."
+msgstr "Wenn beide Spieler die etablierte Aktion verwenden, kann sich keiner durch einen Wechsel verbessern. Damit ist das Paar ein symmetrisches Nash-Gleichgewicht. Eine abweichende reine Mutantenaktion schneidet aber gegen beide Arten von Gegnern genauso gut ab wie die etablierte Aktion. Daher ist die etablierte Aktion nicht evolutionär stabil."
 
 #: Game/Levels/Bargaining/L03.lean:26
 msgid "The responder gets one on rejection and two on acceptance."
@@ -5017,13 +5048,14 @@ msgstr "Die Zeile kann keinen positiven Erwartungswert erreichen."
 #. §3: `if r = c then (1:ℤ) else -1`
 #. §4: `r`
 #. §5: `c`
+#. §6: `r`
 #: Game/Levels/Minimax/L01.lean:9
 msgid "The row player earns §0 for matching the column face and §1 otherwise. The type §2 includes negative integers. The expression §3 is the payoff from two pure choices.\n"
 "\n"
-"Fix a row face §4. Exhibit a column choice §5 that makes the row payoff strictly negative. This tests each fixed row against a possible reply. Neither player needs to see the other’s coin in an actual simultaneous play."
+"Fix a row face §4. Exhibit a column choice §5 that makes the row payoff strictly negative. The column face may depend on §6 because we are computing the worst case for each fixed row face. This does not mean the column player sees the coin during actual simultaneous play."
 msgstr "Die Zeile erhält bei gleichen Seiten §0, sonst §1. Der Typ §2 enthält auch negative ganze Zahlen. §3 gibt die Auszahlung bei zwei reinen Entscheidungen an.\n"
 "\n"
-"Fixiere die Zeilenseite §4. Gib eine Spaltenwahl §5 an, bei der die Zeile eine strikt negative Auszahlung erhält. Damit testen wir jede feste Zeile gegen eine mögliche Antwort. Beim gleichzeitigen Spiel muss niemand die andere Münze sehen."
+"Fixiere die Zeilenseite §4. Gib eine Spaltenwahl §5 an, bei der die Zeile eine strikt negative Auszahlung erhält. Die Spaltenseite darf von §6 abhängen, weil wir für jede feste Zeilenseite den ungünstigsten Fall berechnen. Das heißt nicht, dass der Spaltenspieler im tatsächlichen gleichzeitigen Spiel die Münze sieht."
 
 #: Game/Levels/Minimax/L03.lean:45
 msgid "The row probability is assumed valid."
@@ -5064,8 +5096,8 @@ msgid "The second action uses the remaining probability. Why is it nonnegative?"
 msgstr "Die zweite Aktion verwendet die übrige Wahrscheinlichkeit. Warum ist diese nichtnegativ?"
 
 #: Game/Levels/Correlation/L05.lean:27
-msgid "The second device also correlates the messages, but it makes disobedience profitable. Correlation alone tells us how the messages depend on each other. Incentives tell us whether the device supports an equilibrium."
-msgstr "Auch der zweite Mechanismus korreliert die Nachrichten, doch hier lohnt sich das Abweichen. Korrelation allein beschreibt ihre Abhängigkeit. Die Anreize zeigen, ob der Mechanismus ein Gleichgewicht ermöglicht."
+msgid "The second device also makes the messages depend on each other: they always differ. But it makes disobedience profitable. Correlation alone tells us how the messages depend on each other. Incentives tell us whether the device supports an equilibrium."
+msgstr "Auch beim zweiten Mechanismus hängen die Nachrichten voneinander ab: Sie sind stets verschieden. Doch hier lohnt sich das Abweichen von der Empfehlung. Korrelation allein beschreibt, wie die Nachrichten voneinander abhängen. Die Anreize zeigen, ob der Mechanismus ein Gleichgewicht ermöglicht."
 
 #: Game/Levels/Potential/L03.lean:30
 msgid "The second driver also pays the minimum possible cost while alone."
@@ -5383,7 +5415,7 @@ msgid "To shift weight toward better actions, keep only positive gains. The maxi
 "Add each gain to the corresponding probability. Since the original probabilities sum to one, the new total weight is §6. The rule §7 divides the first updated weight by this total to recover a probability.\n"
 "\n"
 "Prove that the denominator is strictly positive. This must hold even when neither action offers any improvement."
-msgstr "Um Gewicht zu besseren Aktionen zu verschieben, behalte nur positive Gewinne. Das Maximum §0 ist §1, wenn §2 positiv ist, andernfalls null. Definiere §3. Für den Gewinn der zweiten Aktion vertausche die Erträge und verwende ihre Wahrscheinlichkeit §4; das ergibt §5.\n"
+msgstr "Um Gewicht zu besseren Aktionen zu verschieben, behalte nur positive Gewinne. Das Maximum §0 ist §1, wenn §2 positiv ist, andernfalls null. Definiere §3. Für den Gewinn der zweiten Aktion vertausche die Auszahlungen und verwende ihre Wahrscheinlichkeit §4; das ergibt §5.\n"
 "\n"
 "Addiere jeden Gewinn zur jeweiligen Wahrscheinlichkeit. Da die ursprünglichen Wahrscheinlichkeiten Summe eins haben, ist das neue Gesamtgewicht §6. Die Regel §7 teilt das erste aktualisierte Gewicht durch diese Summe, um wieder eine Wahrscheinlichkeit zu erhalten.\n"
 "\n"
@@ -5417,7 +5449,7 @@ msgstr "Ehrliches Bieten bringt null, das höhere Gebot kauft den Gegenstand."
 
 #: Game/Levels/Auctions/L04.lean:7
 msgid "Truthful bidding is weakly dominant"
-msgstr "Wahrheitsgemäßes Bieten ist schwach dominant"
+msgstr "Ehrliches Bieten ist schwach dominant"
 
 #. §0: `refine ⟨(5, 0), ?_⟩`
 #: Game/Levels/Profiles/L01.lean:37
@@ -5857,7 +5889,7 @@ msgid "Two firms can cooperate by keeping a shared agreement or defect by breaki
 "The function §8 looks up row §9 and column §10, in that order. For example, §11 gives §12. Now reverse the roles. Only the row firm defects. What does each firm get, and does the row firm earn more?\n"
 "\n"
 "Read §13 as “there is a pair of natural numbers called §14.” Its entries are §15 and §16. The symbol §17 means “and.” Supply the pair, show that it is the table entry, and prove that its first number exceeds its second."
-msgstr "Zwei Firmen können kooperieren, indem sie eine gemeinsame Vereinbarung einhalten, oder sie brechen. Leans Typ §0 hat zwei Werte. In diesem Spiel bedeutet §1 kooperieren und §2 die Vereinbarung brechen. Keiner der Werte sagt, ob eine Wahl gut ist.\n"
+msgstr "Zwei Firmen können kooperieren, indem sie eine gemeinsame Vereinbarung einhalten, oder die Vereinbarung brechen. Leans Typ §0 hat zwei Werte. In diesem Spiel bedeutet §1 kooperieren und §2 die Vereinbarung brechen. Keiner der Werte sagt, ob eine Wahl gut ist.\n"
 "\n"
 "Links steht die Aktion der Zeilenfirma, oben die der Spaltenfirma. Jede Zelle zeigt §3. Zuerst kommt die Auszahlung der Zeilenfirma, dann die der Spaltenfirma.\n"
 "\n"
@@ -5929,10 +5961,10 @@ msgstr "Beide Arten von Entscheidungen müssen optimal sein."
 #. §6: `o`
 #. §7: `false`
 #: Game/Levels/Bargaining/L03.lean:9
-msgid "Two people can split a pie worth six. The proposer moves first. Offering the responder two units, coded §0, proposes §1. Offering three, coded §2, proposes §3. A rejection ends the negotiation with one unit each.\n"
+msgid "Two people can split a pie worth six. The proposer moves first. Offering the responder two units, coded §0, proposes §1. Offering three, coded §2, proposes §3. A rejection ends the negotiation with one unit each. A game in which one player makes a single take-it-or-leave-it offer like this is called an ultimatum game.\n"
 "\n"
 "In §4 the second input is §5 to accept offer §6 and §7 to reject it. The responder earns the second payoff. Is acceptance strictly better at each possible offer, including one the proposer might never make?"
-msgstr "Zwei Personen teilen einen Kuchen im Wert von sechs. Die erste macht ein Angebot. Bietet sie der zweiten zwei Einheiten an, codiert als §0, schlägt sie §1 vor. Drei Einheiten, codiert als §2, bedeuten §3. Bei Ablehnung endet die Verhandlung mit einer Einheit für jeden.\n"
+msgstr "Zwei Personen teilen einen Kuchen im Wert von sechs. Die erste macht ein Angebot. Bietet sie der zweiten zwei Einheiten an, codiert als §0, schlägt sie §1 vor. Drei Einheiten, codiert als §2, bedeuten §3. Bei Ablehnung endet die Verhandlung mit einer Einheit für jeden. Ein Spiel, in dem eine Person nur ein Angebot macht und die andere es nur annehmen oder ablehnen kann, heißt Ultimatumspiel.\n"
 "\n"
 "In §4 bedeutet das zweite Argument §5, dass das Angebot §6 angenommen wird, und §7, dass es abgelehnt wird. Die zweite Person erhält die zweite Auszahlung. Ist Annehmen bei jedem Angebot strikt besser, auch bei einem, das vielleicht nie gemacht wird?"
 
@@ -5946,10 +5978,10 @@ msgstr "Zwei Spieler an einem Fixpunkt"
 #: Game/Levels/Lotteries/L04.lean:9
 msgid "Two players randomize independently. Knowing one draw tells you nothing about the other, so the probability of a particular pair is the product of the individual probabilities.\n"
 "\n"
-"The first player chooses their first action with probability §0 and the second with probability §1. For example, the chance that only the first player takes the first action is §2. Show that the four possible pairs account for all the probability. The formula is an algebraic identity even without the probability bounds."
+"The first player takes their first action with probability §0, and the second player takes their first action with probability §1. For example, the chance that only the first player takes the first action is §2. Show that the four possible pairs account for all the probability. The formula is an algebraic identity even without the probability bounds."
 msgstr "Zwei Spieler losen unabhängig. Ein Ergebnis verrät nichts über das andere. Die Wahrscheinlichkeit eines Paars ist daher das Produkt der Einzelwahrscheinlichkeiten.\n"
 "\n"
-"Spieler eins wählt seine erste Aktion mit Wahrscheinlichkeit §0, Spieler zwei mit §1. Dass nur Spieler eins die erste Aktion wählt, hat etwa die Wahrscheinlichkeit §2. Zeige, dass die vier möglichen Paare die gesamte Wahrscheinlichkeit abdecken. Die algebraische Identität gilt auch ohne die Wahrscheinlichkeitsschranken."
+"Spieler eins wählt seine erste Aktion mit Wahrscheinlichkeit §0, Spieler zwei wählt seine erste Aktion mit Wahrscheinlichkeit §1. Dass nur Spieler eins die erste Aktion wählt, hat etwa die Wahrscheinlichkeit §2. Zeige, dass die vier möglichen Paare die gesamte Wahrscheinlichkeit abdecken. Die algebraische Identität gilt auch ohne die Wahrscheinlichkeitsschranken."
 
 #: Game/Levels/Bargaining/L02.lean:18
 msgid "Two possible actions at the root leave two response plans each."
@@ -5957,11 +5989,11 @@ msgstr "Zu jeder der beiden Aktionen an der Wurzel gibt es zwei Antwortpläne."
 
 #: Game/Levels/Signaling/L04.lean:44
 msgid "Two questions remain. Is hiring optimal, and are the employer’s beliefs accurate?"
-msgstr "Zwei Fragen bleiben. Ist die Einstellung optimal, und stimmen die Einschätzungen des Arbeitgebers?"
+msgstr "Zwei Fragen bleiben. Ist die Einstellung optimal, und stimmen die Überzeugungen des Arbeitgebers?"
 
 #: Game/Levels/Lotteries/L05.lean:19
 msgid "Two systems can give each player the very same individual chances while producing quite different pairs. We return to this distinction in the world on private recommendations."
-msgstr "Zwei Verfahren können jedem Spieler dieselben Einzelchancen geben und doch ganz andere Paare erzeugen. Bei den privaten Empfehlungen greifen wir diesen Unterschied wieder auf."
+msgstr "Zwei Verfahren können jedem Spieler dieselben Einzelchancen geben und doch ganz andere Paare erzeugen. In der Welt „Vertrauliche Empfehlungen“ greifen wir diesen Unterschied wieder auf."
 
 #: Game/Levels/Minimax/L04.lean:19
 msgid "Unpack it in the same order, choosing fresh names."
@@ -6062,7 +6094,7 @@ msgstr "Zeige mit §0 und §1, dass der Zähler den Nenner nicht übersteigt."
 #. §2: `3`
 #: Game/Metadata.lean:4
 msgid "Use §0 for an equality whose two sides compute to the same thing. For example, §1 holds because taking the first entry returns §2."
-msgstr "Verwende §0 für eine Gleichheit, deren Seiten zum selben Wert ausrechnen. So gilt §1, weil die erste Komponente §2 ist."
+msgstr "Verwende §0 für eine Gleichheit, deren beide Seiten denselben Wert ergeben. So gilt §1, weil die erste Komponente §2 ist."
 
 #. §0: `nlinarith`
 #: Game/Metadata.lean:40
@@ -6100,15 +6132,13 @@ msgstr "Kombiniere mit §0 lineare Gleichungen und Ungleichungen aus Ziel und An
 msgid "Use §0 to consider two possibilities. The first goal assumes §1. The second assumes §2."
 msgstr "Unterscheide mit §0 zwei Fälle. Im ersten Ziel gilt §1, im zweiten §2 als Annahme."
 
-#. §0: `left`
+#. §0: `P ∨ Q`
+#. §1: `left`
+#. §2: `P`
 #: Game/Levels/Mixing/L01.lean:13
-msgid "Use §0 to establish the first alternative."
-msgstr "Verwende §0, um die erste Alternative zu beweisen."
-
-#. §0: `right`
 #: Game/Levels/Mixing/L01.lean:16
-msgid "Use §0 to establish the second alternative."
-msgstr "Verwende §0, um die zweite Alternative zu beweisen."
+msgid "For a goal §0, §1 leaves §2 to prove."
+msgstr "Bei einem Ziel §0 bleibt nach §1 noch §2 zu beweisen."
 
 #. §0: `norm_num`
 #. §1: `(1/3 : ℚ) * 9`
@@ -6186,8 +6216,8 @@ msgstr "Verwende §0 mit Wahrscheinlichkeit §1, Erträgen §2 sowie den Belegen
 #. §0: `mixed_bound`
 #. §1: `«{a}»`
 #. §2: `_`
-#. §3: `«{rowBest}».1`
-#. §4: `«{rowBest}».2`
+#. §3: `«{rowPure}».1`
+#. §4: `«{rowPure}».2`
 #: Game/Levels/Existence/L05.lean:36
 msgid "Use §0 with weight §1. Lean can infer the common bound from the goal at §2. The projections §3 and §4 supply the two pure bounds."
 msgstr "Verwende §0 mit Gewicht §1. Lean kann die gemeinsame Schranke aus dem Ziel bei §2 erschließen. Die Projektionen §3 und §4 liefern die beiden reinen Schranken."
@@ -6241,10 +6271,10 @@ msgid "We only need a certificate if a seven actually occurs."
 msgstr "Wir brauchen nur dann einen Nachweis, wenn wirklich eine Sieben vorkommt."
 
 #: Game/Levels/InfiniteGames/L04.lean:51
-msgid "We proved openness for two examples. A general theorem says that games with open payoff sets are determined. Martin’s theorem extends this to Borel sets, built from open sets by complements and countable unions. These results hold in ordinary set theory with the axiom of choice.\n"
+msgid "We proved openness for two examples. The Gale–Stewart theorem (1953) says that games with open payoff sets are determined. Martin’s theorem extends this to Borel sets, built from open sets by complements and countable unions. These results hold in ordinary set theory with the axiom of choice.\n"
 "\n"
 "The axiom of determinacy goes further. It says that for every subset of all infinite sequences of natural numbers, using that subset as I’s payoff set gives one player a winning strategy. This conflicts with the full axiom of choice. We have used no axiom of determinacy in these examples."
-msgstr "Wir haben die Offenheit für zwei Beispiele bewiesen. Ein allgemeiner Satz besagt, dass Spiele mit offenen Gewinnmengen determiniert sind. Martins Satz erweitert dies auf Borelmengen, die sich aus offenen Mengen durch Komplemente und abzählbare Vereinigungen bilden lassen. Diese Ergebnisse gelten in der üblichen Mengenlehre mit Auswahlaxiom.\n"
+msgstr "Wir haben die Offenheit für zwei Beispiele bewiesen. Der Satz von Gale und Stewart (1953) besagt, dass Spiele mit offenen Gewinnmengen determiniert sind. Martins Satz erweitert dies auf Borelmengen, die sich aus offenen Mengen durch Komplemente und abzählbare Vereinigungen bilden lassen. Diese Ergebnisse gelten in der üblichen Mengenlehre mit Auswahlaxiom.\n"
 "\n"
 "Das Determiniertheitsaxiom geht weiter. Für jede Teilmenge der Menge aller unendlichen Folgen natürlicher Zahlen gilt ihm zufolge, dass einer der Spieler eine Gewinnstrategie hat, wenn diese Teilmenge die Gewinnmenge von I ist. Das widerspricht dem vollen Auswahlaxiom. In diesen Beispielen haben wir kein Determiniertheitsaxiom verwendet."
 
@@ -6476,19 +6506,19 @@ msgstr "Welche drei Zeichen decken alle reinen Möglichkeiten ab?"
 
 #: Game/Levels/Signaling/L04.lean:24
 msgid "Which three rules describe separation when a degree means high productivity and leads to hiring?"
-msgstr "Welche drei Regeln beschreiben Trennung, wenn ein Abschluss hohe Produktivität signalisiert und zur Einstellung führt?"
+msgstr "Welche drei Regeln beschreiben Separation, wenn ein Abschluss hohe Produktivität signalisiert und zur Einstellung führt?"
 
 #: Game/Levels/Existence/L04.lean:17
 msgid "Which two weighted payoffs would the proposed deviation earn on average?"
-msgstr "Welche beiden gewichteten Erträge würde die vorgeschlagene Abweichung im Durchschnitt liefern?"
+msgstr "Welche beiden gewichteten Auszahlungen würde die vorgeschlagene Abweichung im Durchschnitt liefern?"
 
 #: Game/Levels/Information/L03.lean:14
 msgid "Whichever fixed guess you choose, how many states does it get right?"
 msgstr "In wie vielen Zuständen stimmt ein fester Tipp?"
 
 #: Game/Levels/Coalitions/L03.lean:19
-msgid "Who gets a first choice if the proposed partners have the same label?"
-msgstr "Wer erhält die erste Wahl, wenn das vorgeschlagene Paar dieselbe Kennung hat?"
+msgid "Under the crossed matching everyone has a partner with the other label. Which worker and firm share a label, so that both would rather be matched with each other?"
+msgstr "Beim gekreuzten Matching hat jeder einen Partner mit der anderen Kennung. Welcher Arbeitnehmer und welche Firma haben dieselbe Kennung und würden daher beide eine Zuordnung zueinander vorziehen?"
 
 #: Game/Levels/Profiles/L01.lean:7
 msgid "Who gets the five?"
@@ -6514,7 +6544,7 @@ msgid "Why should a finite game have a mixed Nash equilibrium at all? A standard
 "A mixed strategy is a vector of nonnegative probabilities adding to one, called a point of the probability simplex. For two actions it is enough to specify one probability §0 in the interval from zero to one. The other probability is §1. With two such players the pair of probabilities lies in a square.\n"
 "\n"
 "Brouwer’s fixed-point theorem ensures a continuous map from that square to itself has a fixed point. Continuity means that small changes in inputs cause only small changes in outputs. We will study the adjustment formula and prove the incentive conclusion given a fixed point. We do not prove Brouwer’s theorem or construct the point here."
-msgstr "Warum besitzt ein endliches Spiel überhaupt ein gemischtes Nash-Gleichgewicht? Ein üblicher Beweis konstruiert eine Regel, die eine Strategie etwas zu Aktionen mit höherem Nutzen verschiebt. Ein Fixpunkt einer Regel ist eine Eingabe, die sie unverändert lässt. Der Beweis muss erklären, warum ein solcher Punkt existiert und warum er ein Gleichgewicht ist.\n"
+msgstr "Warum besitzt ein endliches Spiel überhaupt ein gemischtes Nash-Gleichgewicht? Ein üblicher Beweis konstruiert eine Regel, die eine Strategie etwas zu Aktionen mit höheren Auszahlungen verschiebt. Ein Fixpunkt einer Regel ist eine Eingabe, die sie unverändert lässt. Der Beweis muss erklären, warum ein solcher Punkt existiert und warum er ein Gleichgewicht ist.\n"
 "\n"
 "Eine gemischte Strategie ist ein Vektor nichtnegativer Wahrscheinlichkeiten mit Summe eins, ein Punkt des Wahrscheinlichkeitssimplex. Bei zwei Aktionen genügt eine Wahrscheinlichkeit §0 zwischen null und eins. Die andere ist §1. Bei zwei solchen Spielern liegt das Wahrscheinlichkeitspaar in einem Quadrat.\n"
 "\n"
@@ -6547,7 +6577,7 @@ msgstr "Bei einem Abschluss erwartet der Arbeitgeber Gewinn durch Einstellung."
 #. §2: `5 * (1-d) + d * 1`
 #: Game/Levels/Repetition/L03.lean:15
 msgid "With discount §0, cooperating forever pays a normalized §1. Defecting once then facing perpetual mutual defection pays §2."
-msgstr "Bei Diskontfaktor §0 bringt dauerhafte Kooperation normiert §1. Einmalige Verweigerung der Kooperation mit anschließendem dauerhaftem beidseitigem Verzicht auf Kooperation bringt §2."
+msgstr "Bei Diskontfaktor §0 bringt dauerhafte Kooperation normiert §1. Ein einmaliger Vertragsbruch mit anschließendem dauerhaftem beidseitigem Vertragsbruch bringt §2."
 
 #: Game/Levels/Information/L04.lean:22
 msgid "With fresh draws, averaging over the first answer still leaves a positive chance of disagreement."
@@ -6619,7 +6649,7 @@ msgstr "Würde einer lieber gehen? Haben wir alle zehn verteilt?"
 msgid "Would the two firms still defect if they expected to meet again? In a repeated game the players face the same one-round game many times. Suppose they observe both actions at the end of each round. A strategy specifies what to do after every history, so today’s choice may affect tomorrow’s response.\n"
 "\n"
 "First consider a known final round and work backward. Then remove the fixed ending. We will ask how much a player must care about future payoffs for the threat of a lasting punishment to discourage a one-time deviation."
-msgstr "Würden die Firmen noch abweichen, wenn sie mit einem Wiedersehen rechnen? In einem wiederholten Spiel spielen sie dasselbe Grundspiel viele Male. Nach jeder Runde sehen beide die zwei Aktionen. Eine Strategie legt für jede Vorgeschichte fest, wie man handelt. Die heutige Wahl kann also die morgige Antwort verändern.\n"
+msgstr "Würden die Firmen die Vereinbarung noch brechen, wenn sie mit einem Wiedersehen rechnen? In einem wiederholten Spiel spielen sie dasselbe Grundspiel viele Male. Nach jeder Runde sehen beide die zwei Aktionen. Eine Strategie legt für jede Vorgeschichte fest, wie man handelt. Die heutige Wahl kann also die morgige Antwort verändern.\n"
 "\n"
 "Zuerst gehen wir von einer bekannten letzten Runde rückwärts. Dann entfällt das feste Ende. Wie wichtig müssen künftige Auszahlungen sein, damit eine dauerhafte Strafe von einer einmaligen Abweichung abhält?"
 
@@ -6643,9 +6673,35 @@ msgstr "Deine Funktion muss nach beiden Eröffnungen gewinnen."
 #. §5: `r ≤ b`
 #: Game/Levels/Auctions/L01.lean:13
 msgid "Your value is §0, your bid is §1 and the highest rival bid is §2. The surplus §3 is §4 if §5 and zero otherwise. This bidder wins ties."
-msgstr "Dein Wert ist §0, dein Gebot §1 und das höchste fremde Gebot §2. Der Überschuss §3 ist bei §5 gleich §4, sonst null. Du gewinnst Gleichstände."
+msgstr "Dein Wert ist §0, dein Gebot §1 und das höchste fremde Gebot §2. Der Überschuss §3 ist bei §5 gleich §4, sonst null. Bei Gleichstand gewinnst du."
 
 #. §0: `hiringPay high hire`
 #: Game/Levels/Signaling/L03.lean:15
 msgid "§0 gives the employer two for hiring a high worker or negative one for hiring a low worker. Declining always earns zero."
 msgstr "§0 bringt dem Arbeitgeber bei Einstellung eines hohen Typs zwei und bei einem niedrigen minus eins. Ablehnung bringt null."
+
+#. §0: `omega`
+#. §1: `apply h`
+#. §2: `h`
+#: Game/Levels/Bargaining/L01.lean:30
+msgid "The threat to fight is not credible. Two more tools are now in your inventory: §0 finishes linear arithmetic on natural numbers and integers, and §1 reduces a goal to the premises of §2. You will use them later."
+msgstr "Die Kampfdrohung ist nicht glaubwürdig. In deinem Inventar liegen nun zwei weitere Werkzeuge: §0 erledigt lineare Arithmetik mit natürlichen und ganzen Zahlen, und §1 führt ein Ziel auf die Voraussetzungen von §2 zurück. Du wirst sie später verwenden."
+
+#: Game/Levels/Mixing/L05.lean:37
+msgid "Against a uniform opponent every hand earns zero on average, so every mixture earns zero as well. No strategy earns more than the uniform mixture itself, which makes it a best response. The game is symmetric, so the same calculation works for the other player. Hence both players mixing uniformly is a mixed Nash equilibrium of rock–paper–scissors."
+msgstr "Gegen einen gleichverteilt mischenden Gegner bringt jede Hand im Mittel null, also bringt auch jede Mischung null. Keine Strategie bringt mehr als die gleichverteilte Mischung selbst, daher ist sie eine beste Antwort. Das Spiel ist symmetrisch, also gilt dieselbe Rechnung für den anderen Spieler. Dass beide Spieler gleichverteilt mischen, ist somit ein gemischtes Nash-Gleichgewicht von Schere, Stein, Papier."
+
+#. §0: `IsNashEquilibrium G σ`
+#. §1: `i`
+#. §2: `s'`
+#. §3: `i`
+#. §4: `s'`
+#. §5: `i`
+#. §6: `σ`
+#: Game/Levels/PureNash/L02.lean:16
+msgid "§0 holds when, for every player §1 and every alternative strategy §2 of that player, changing only §3’s strategy to §4 gives §5 a payoff no larger than at §6."
+msgstr "§0 gilt, wenn für jeden Spieler §1 und jede alternative Strategie §2 dieses Spielers gilt: Ändert nur §3 seine Strategie zu §4, erhält §5 keine höhere Auszahlung als bei §6."
+
+#: Game/Levels/Repetition/L02.lean:27
+msgid "Apply this step to the last round, then to the round before it, and so on back to the first. In the finitely repeated dilemma with a known final round, subgame perfection requires defection in every round. What changes if the firms know of no final round?"
+msgstr "Wende diesen Schritt auf die letzte Runde an, dann auf die vorletzte und so weiter zurück bis zur ersten. Im endlich oft wiederholten Dilemma mit bekannter letzter Runde verlangt Teilspielperfektion in jeder Runde den Vertragsbruch. Was ändert sich, wenn die Firmen keine letzte Runde kennen?"

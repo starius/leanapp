@@ -10,7 +10,7 @@ Introduction "A marginal probability ignores one person’s message. To find the
 
 Independence would mean that the probability of both hearing park equals the product of those two marginal probabilities. The left side is one cell, `device false false`. The two parentheses on the right are the row and column sums.
 
-Prove they disagree. This shows why two fair recommendations can carry different information from two independent coin flips."
+Prove they disagree. So two fair recommendations from one shared coin tell each friend about the other’s message. Two independent coin flips would not."
 
 Statement : device false false ≠ (device false false + device false true) *
     (device false false + device true false) := by

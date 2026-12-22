@@ -6,7 +6,7 @@ World "Profiles"
 Level 2
 Title "One action per player"
 
-Introduction "The outcome depends on who chose what. A profile stores this assignment. Write `profile r c` for the plan in which the row firm plays `r` and the column firm plays `c`. A third argument asks whose action to read. Here `false` names the row firm and `true` names the column firm.
+Introduction "The outcome depends on who chose what. A profile stores this assignment. Write `profile r c` for the profile in which the row firm plays `r` and the column firm plays `c`. A third argument asks whose action to read. Here `false` names the row firm and `true` names the column firm.
 
 For example, `profile true false false` returns `true`. The final `false` asks about the row firm, and the first `true` was its action. The variables `r c : Bool` stand for any choices. Prove that both lookups always recover the right actions, even when the actions coincide."
 

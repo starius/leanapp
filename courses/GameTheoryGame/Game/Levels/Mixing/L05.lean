@@ -34,4 +34,6 @@ Statement (a : Hand) : handScore a .rock + handScore a .paper + handScore a .sci
   Hint (hidden := true) "Try `decide`."
   decide
 
+Conclusion "Against a uniform opponent every hand earns zero on average, so every mixture earns zero as well. No strategy earns more than the uniform mixture itself, which makes it a best response. The game is symmetric, so the same calculation works for the other player. Hence both players mixing uniformly is a mixed Nash equilibrium of rock–paper–scissors."
+
 NewDefinition GT.Hand GT.handScore

@@ -6,7 +6,7 @@ World "Coalitions"
 Level 3
 Title "Find a blocking pair"
 
-Introduction "Switch to a matching market with two workers and two firms. Each side has one person or firm labeled `false` and one labeled `true`. Everyone values a partner with the same label at two and a partner with the other label at one.
+Introduction "Switch to a matching market with two workers and two firms. Each side has one member labeled `false` and one labeled `true`. Everyone values a partner with the same label at two and a partner with the other label at one.
 
 A matching `pair` assigns worker `w` to firm `pair w`. In this two-by-two market the only one-to-one assignments are identity and swap. Each undoes itself, so the worker assigned to firm `f` is also given by `pair f`.
 
@@ -16,7 +16,7 @@ The crossed matching `fun i => !i` flips the Boolean and assigns everyone the ot
 DefinitionDoc GT.blocking as "blocking" insert "blocking"
 
 Statement : ∃ w f, blocking (fun i => !i) w f := by
-  Hint "Who gets a first choice if the proposed partners have the same label?"
+  Hint "Under the crossed matching everyone has a partner with the other label. Which worker and firm share a label, so that both would rather be matched with each other?"
   Hint (hidden := true) "Pick the worker with label `false` and the firm with that same label."
   Hint (hidden := true) "Try `refine ⟨false, false, ?_⟩`."
   refine ⟨false, false, ?_⟩

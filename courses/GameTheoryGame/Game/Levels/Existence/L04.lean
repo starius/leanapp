@@ -8,7 +8,7 @@ Title "A mixed deviation cannot help"
 
 Introduction "If neither pure action can beat the current return `v`, could a player profit by changing to another mixture? An alternative uses weight `a` on the payoff `x` and weight `1-a` on `y`. The hypothesis `ha` gives both probability bounds, while `hx` and `hy` bound the returns.
 
-The shortfalls `v - x` and `v - y` are nonnegative. Weighting them by the alternative probabilities keeps them nonnegative. Show that this rules out any improvement. We name the result `mixed_bound` for the final level."
+The shortfalls `v - x` and `v - y` are nonnegative. Weighting them by the alternative probabilities keeps them nonnegative. Show that this rules out any improvement. This is the argument you used for `lottery` in the world on mixed strategies, now with real numbers. The result is saved as `mixed_bound` so that the final level can use it."
 
 /-- Use `mixed_bound a x y v ha hx hy` to show `blend a x y ≤ v`. Here `ha` bounds the weight `a` between zero and one, while `hx` and `hy` bound the two pure returns by `v`. -/
 TheoremDoc mixed_bound as "mixed_bound" in "Nash"

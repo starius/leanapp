@@ -28,4 +28,4 @@ Statement : ∀ w f, ¬ blocking (fun i => i) w f := by
   Hint (hidden := true) "Try `cases {w} <;> cases {f} <;> decide`."
   cases w <;> cases f <;> decide
 
-Conclusion "A core allocation survives outside offers to coalitions. A stable matching survives mutually beneficial offers between a worker and a firm. The possible departures differ, so each test must specify who can leave together and what they can obtain."
+Conclusion "In a core allocation, no coalition can do better on its own. In a stable matching, no worker and firm would both rather be together. The possible departures differ, so each test must say who can leave together and what they can obtain."

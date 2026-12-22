@@ -6,7 +6,7 @@ World "Signaling"
 Level 4
 Title "Put the assessment together"
 
-Introduction "An assessment combines the two strategies and beliefs. The goal asks for three functions in this order.
+Introduction "An assessment combines the worker’s strategy, the employer’s strategy and the employer’s beliefs. When each strategy is optimal given the other strategy and the beliefs, and the beliefs follow Bayes’ rule on the messages actually sent, the assessment is a perfect Bayesian equilibrium. The goal asks for three functions in this order.
 
 * `send t` tells whether worker type `t` gets a degree.
 * `hire m` tells whether the employer hires after message `m`.
@@ -37,7 +37,7 @@ Statement : ∃ send hire belief : Bool → Bool, senderIC send hire ∧ receive
   Hint (hidden := true) "Introduce a possible message."
   Hint (hidden := true) "Try `intro m`."
   intro m
-  Hint "Compare the wage net of tuition with the payoff from no degree for each type."
+  Hint "Compare the wage minus the cost of the degree with the payoff from no degree, for each type."
   Hint (hidden := true) "Check the four combinations of type and message."
   Hint (hidden := true) "Try `cases {t} <;> cases {m} <;> decide`."
   cases t <;> cases m <;> decide
@@ -53,7 +53,7 @@ Statement : ∃ send hire belief : Bool → Bool, senderIC send hire ∧ receive
   Hint (hidden := true) "Name an alternative action."
   Hint (hidden := true) "Try `intro a`."
   intro a
-  Hint "Hiring pays only for the type believed to have a degree."
+  Hint "Hiring earns 2 if the employer believes the worker is high-productivity and loses 1 otherwise, while not hiring earns 0. Given the employer’s beliefs, after which message is hiring the better choice?"
   Hint (hidden := true) "Compare both actions after each possible message."
   Hint (hidden := true) "Try `cases {m} <;> cases {a} <;> decide`."
   cases m <;> cases a <;> decide
@@ -66,6 +66,6 @@ Statement : ∃ send hire belief : Bool → Bool, senderIC send hire ∧ receive
   Hint (hidden := true) "Try `rfl`."
   rfl
 
-Conclusion "If both types sent the same signal, the employer might remain uncertain about productivity. Such pooling can require probabilities between zero and one and a belief after an unused signal. Our Boolean beliefs describe only certainty."
+Conclusion "You have built a separating perfect Bayesian equilibrium: the degree reveals the type. If both types sent the same signal, the employer might remain uncertain about productivity. Such pooling can require probabilities between zero and one and a belief after an unused signal. Our Boolean beliefs describe only certainty."
 
 NewDefinition GT.senderIC

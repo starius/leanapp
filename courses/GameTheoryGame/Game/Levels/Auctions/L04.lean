@@ -51,4 +51,4 @@ Statement (v b r : ℤ) : bidGain v b r ≤ bidGain v v r := by
   Hint (hidden := true) "Try `simp [bidGain, {hb}, {hv}]`."
   simp [bidGain, hb, hv]
 
-Conclusion "Bidding your value never loses surplus relative to any other bid, for every rival bid. There can still be many bids with the same payoff against one given rival."
+Conclusion "Bidding your value never loses surplus relative to any other bid, for every rival bid. This is why the second-price (Vickrey) auction is called truthful. There can still be many bids with the same payoff against one given rival, which is why the dominance is only weak."

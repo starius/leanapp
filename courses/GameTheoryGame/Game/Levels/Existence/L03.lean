@@ -6,7 +6,7 @@ World "Existence"
 Level 3
 Title "The update stays in the interval"
 
-Introduction "Abbreviate the first and second clipped gains by `a` and `b`. Both are nonnegative, by `ha` and `hb`. The assumptions `lo` and `hi` put the old probability `p` in the unit interval.
+Introduction "Abbreviate the first and second clipped gains (negative gains replaced by zero) by `a` and `b`. Both are nonnegative, by `ha` and `hb`. The assumptions `lo` and `hi` put the old probability `p` in the unit interval.
 
 The new first weight is `p + a` and the other weight is `1 - p + b`. Their sum is `1 + a + b`. Prove that dividing the first weight by this total gives a number between zero and one. This is the part of the fixed-point argument that keeps each player inside the allowed strategy space."
 

@@ -30,7 +30,7 @@ Statement : ∃ offer plan, bargaining offer plan := by
   Hint (hidden := true) "Name a candidate alternative response."
   Hint (hidden := true) "Try `intro a`."
   intro a
-  Hint "At either offer, accepting is at least as good as accepting or rejecting."
+  Hint "At either offer, accepting is at least as good as any response, including accepting itself."
   Hint (hidden := true) "Split on both the observed offer and the alternative response. Each of the four comparisons is numerical."
   Hint (hidden := true) "Try `cases {o} <;> cases {a} <;> decide`."
   cases o <;> cases a <;> decide

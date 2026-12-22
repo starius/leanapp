@@ -8,16 +8,13 @@ Title "No safe pure pair"
 
 Introduction "Let `r` and `c` be the two coin faces. They are Booleans, with `false` for heads and `true` for tails. The row player wants a match. The column player wants a mismatch.
 
-Read `∨` as “or.” The left alternative exhibits a new row choice `a` that matches `c` when the old faces differed. The right exhibits a new column choice `b` that differs from `r` when the old faces matched. Prove that one player can always turn a loss into a win. This rules out every pure Nash equilibrium."
+Read `∨` as “or.” The left alternative exhibits a new row choice `a` that matches `c` when the old faces differed. The right exhibits a new column choice `b` that differs from `r` when the old faces matched. Prove that one player can always turn a loss into a win. Because the row player wins exactly when the faces match, this shows that at every pure pair one player can switch and win. So no pure pair is a Nash equilibrium."
 
-/-- Use `left` to establish the first alternative. -/
+/-- For a goal `P ∨ Q`, `left` leaves `P` to prove. -/
 TacticDoc left
 
-/-- Use `right` to establish the second alternative. -/
+/-- For a goal `P ∨ Q`, `right` leaves `Q` to prove. -/
 TacticDoc right
-
-/-- The expected row payoff `pennies p q` uses probability `p` of row heads and `q` of column heads. The row player earns `1` on a match and `-1` otherwise. Average over the column coin first, then over the row coin. -/
-DefinitionDoc GT.pennies as "pennies" insert "pennies"
 
 Statement (r c : Bool) : (∃ a, a = c ∧ r ≠ c) ∨ (∃ b, r ≠ b ∧ r = c) := by
   Hint (strict := true) "The identity of the losing player depends only on whether the faces agree."
@@ -46,4 +43,3 @@ Statement (r c : Bool) : (∃ a, a = c ∧ r ≠ c) ∨ (∃ b, r ≠ b ∧ r = 
   exact ⟨c, rfl, h⟩
 
 NewTactic by_cases exact left right
-NewDefinition GT.pennies

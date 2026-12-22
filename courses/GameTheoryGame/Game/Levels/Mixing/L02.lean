@@ -10,6 +10,9 @@ Introduction "Now `pennies p q` denotes the row player’s expected payoff. The 
 
 For a fixed row face, average the match payoff `1` and the mismatch payoff `-1` over the column draw. Prove both pure row choices have expected payoff zero. Equal payoffs make the row player indifferent between them."
 
+/-- The expected row payoff `pennies p q` uses probability `p` of row heads and `q` of column heads. The row player earns `1` on a match and `-1` otherwise. Average over the column coin first, then over the row coin. -/
+DefinitionDoc GT.pennies as "pennies" insert "pennies"
+
 Statement : pennies 1 (1/2) = 0 ∧ pennies 0 (1/2) = 0 := by
   Hint "First imagine showing heads every time, then tails every time."
   Hint (hidden := true) "Separate the two pure choices."
@@ -23,3 +26,5 @@ Statement : pennies 1 (1/2) = 0 ∧ pennies 0 (1/2) = 0 := by
   Hint (hidden := true) "Evaluate the same averages with row probability zero."
   Hint (hidden := true) "Try `norm_num [pennies, lottery]`."
   norm_num [pennies, lottery]
+
+NewDefinition GT.pennies

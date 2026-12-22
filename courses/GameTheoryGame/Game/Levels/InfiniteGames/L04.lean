@@ -40,7 +40,7 @@ Statement : openPayoff (fun x => ∃ n, x n = 7) := by
   Hint (hidden := true) "Try `refine ⟨{n}, ?_⟩`."
   refine ⟨n, ?_⟩
   Hint "Why does the agreement condition apply at this index?"
-  Hint (hidden := true) "Supply `{n} < {n}+1` using natural-number arithmetic and rewrite the new entry."
+  Hint (hidden := true) "The tactic `omega` proves linear facts about natural numbers, such as `{n} < {n}+1`. Supply that fact with `(by omega)` and rewrite the new entry."
   Hint (hidden := true) "Try `rw [{agree} {n} (by omega)]`."
   rw [agree n (by omega)]
   Hint "The original run contains seven at precisely this index."
@@ -48,6 +48,6 @@ Statement : openPayoff (fun x => ∃ n, x n = 7) := by
   Hint (hidden := true) "Try `exact {hit}`."
   exact hit
 
-Conclusion "We proved openness for two examples. A general theorem says that games with open payoff sets are determined. Martin’s theorem extends this to Borel sets, built from open sets by complements and countable unions. These results hold in ordinary set theory with the axiom of choice.
+Conclusion "We proved openness for two examples. The Gale–Stewart theorem (1953) says that games with open payoff sets are determined. Martin’s theorem extends this to Borel sets, built from open sets by complements and countable unions. These results hold in ordinary set theory with the axiom of choice.
 
 The axiom of determinacy goes further. It says that for every subset of all infinite sequences of natural numbers, using that subset as I’s payoff set gives one player a winning strategy. This conflicts with the full axiom of choice. We have used no axiom of determinacy in these examples."

@@ -13,6 +13,8 @@ A best reply to the resident may merely tie it. The stronger test `resistsPure u
 * Against residents the resident earns strictly more than the mutant.
 * They tie against residents, but against mutants the resident earns strictly more than the mutant.
 
+This is the condition for an evolutionarily stable strategy (ESS), introduced by Maynard Smith and Price, here checked only against pure mutants.
+
 In `neutralGame u` every encounter pays the same number `u`. Prove that `false` is a best response to itself but fails this resistance test. A tie in every encounter is exactly what makes the second part fail."
 
 def GT.resistsPure (u : Bool → Bool → ℚ) (r : Bool) : Prop :=
@@ -53,6 +55,6 @@ Statement (u : ℚ) : (∀ a, neutralGame u a false ≤ neutralGame u false fals
   Hint (hidden := true) "Try `simp [neutralGame] at {bad}`."
   simp [neutralGame] at bad
 
-Conclusion "The resident action is a Nash best response to itself. A distinct mutant can nevertheless tie the resident against both kinds of opponent, so this population fails even the test against pure mutants."
+Conclusion "When both players use the resident action, neither can gain by switching. That makes the pair a symmetric Nash equilibrium. But a distinct pure mutant ties the resident against both kinds of opponent, so the resident is not evolutionarily stable."
 
 NewDefinition GT.resistsPure GT.neutralGame

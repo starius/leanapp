@@ -8,7 +8,9 @@ Title "All mixtures, including the edges"
 
 Introduction "Suppose a fixed opponent gives your two pure actions payoffs `x` and `y`, both at most `v`. Could mixing them somehow beat `v`? Prove that `lottery p x y ≤ v` whenever `hp : prob p`, including `p = 0` and `p = 1`.
 
-Look at the shortfalls `v - x` and `v - y`. They are nonnegative by `hx` and `hy`. Multiplying each by its nonnegative probability and adding gives the shortfall of the whole mixture."
+Look at the shortfalls `v - x` and `v - y`. They are nonnegative by `hx` and `hy`. Multiplying each by its nonnegative probability and adding gives the shortfall of the whole mixture.
+
+Some tools for this proof: since `prob p` means `0 ≤ p ∧ p ≤ 1`, `hp.1 : 0 ≤ p` and `hp.2 : p ≤ 1`. The fact `sub_nonneg` is an equivalence `0 ≤ a - b ↔ b ≤ a`, and `.mpr` uses it from right to left, so `sub_nonneg.mpr hx : 0 ≤ v - x`. Finally `mul_nonneg h k` turns `0 ≤ s` and `0 ≤ t` into `0 ≤ s * t`. The tactic `have name := proof` stores such a fact for later."
 
 Statement (p x y v : ℚ) (hp : prob p) (hx : x ≤ v) (hy : y ≤ v) : lottery p x y ≤ v := by
   Hint "Put the weighted sum into view so you can compare it with the bound."

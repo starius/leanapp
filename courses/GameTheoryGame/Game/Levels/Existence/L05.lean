@@ -18,8 +18,8 @@ Statement (p q x y z w : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤
     (∀ b, 0 ≤ b ∧ b ≤ 1 → blend b z w ≤ blend q z w) := by
   Hint (strict := true) "First ask what the unchanged adjustment says about the two pure row actions."
   Hint (strict := true) (hidden := true) "Give `fixedBest` the row probability, both returns, its probability bounds and its fixed-point equation, in that order."
-  Hint (strict := true) (hidden := true) "Try `have rowBest := fixedBest p x y hp row`."
-  have rowBest := fixedBest p x y hp row
+  Hint (strict := true) (hidden := true) "Try `have rowPure := fixedBest p x y hp row`."
+  have rowPure := fixedBest p x y hp row
   Hint "A Nash equilibrium requires both players to be best responding."
   Hint (hidden := true) "Separate the row player’s deviations from the column player’s."
   Hint (hidden := true) "Try `constructor`."
@@ -33,9 +33,9 @@ Statement (p q x y z w : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤
   Hint (strict := true) (hidden := true) "Try `intro ha`."
   intro ha
   Hint (strict := true) "How can you extend the row player’s two pure bounds to the proposed mixture?"
-  Hint (strict := true) (hidden := true) "Use `mixed_bound` with weight `{a}`. Lean can infer the common bound from the goal at `_`. The projections `{rowBest}.1` and `{rowBest}.2` supply the two pure bounds."
-  Hint (strict := true) (hidden := true) "Try `exact mixed_bound {a} x y _ {ha} {rowBest}.1 {rowBest}.2`."
-  exact mixed_bound a x y _ ha rowBest.1 rowBest.2
+  Hint (strict := true) (hidden := true) "Use `mixed_bound` with weight `{a}`. Lean can infer the common bound from the goal at `_`. The projections `{rowPure}.1` and `{rowPure}.2` supply the two pure bounds."
+  Hint (strict := true) (hidden := true) "Try `exact mixed_bound {a} x y _ {ha} {rowPure}.1 {rowPure}.2`."
+  exact mixed_bound a x y _ ha rowPure.1 rowPure.2
   Hint (strict := true) "The column player now considers deviating while the row probability stays `p`."
   Hint (strict := true) (hidden := true) "Choose an arbitrary alternative probability for the column player."
   Hint (strict := true) (hidden := true) "Try `intro b`."

@@ -27,5 +27,7 @@ Statement : ¬ entrySPE false true := by
   Hint (hidden := true) "Try `simp [entry] at {bad}`."
   simp [entry] at bad
 
+Conclusion "The threat to fight is not credible. Two more tools are now in your inventory: `omega` finishes linear arithmetic on natural numbers and integers, and `apply h` reduces a goal to the premises of `h`. You will use them later."
+
 NewTactic simp omega apply
 NewDefinition GT.entrySPE

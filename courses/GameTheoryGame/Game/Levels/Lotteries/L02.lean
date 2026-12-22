@@ -26,7 +26,7 @@ Statement : ∃ v : ℚ, lottery (1/3) 9 0 = v ∧ 2 < v := by
   Hint (hidden := true) "The tactic `norm_num` evaluates fractions. List `lottery` in brackets to expose its formula first."
   Hint (hidden := true) "Try `norm_num [lottery]`."
   norm_num [lottery]
-  Hint "Compare the sure equivalent with the benchmark."
+  Hint "Compare the ticket’s average with the sure utility `2`."
   Hint (hidden := true) "The remaining comparison is between two explicit rational numbers."
   Hint (hidden := true) "Try `norm_num`."
   norm_num
