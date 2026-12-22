@@ -263,7 +263,16 @@ Progress and console history are stored in the browser's storage for that origin
 Keep the same hostname and port to keep using that progress, or export it before
 switching origins. The library disk cache belongs to the same origin; clearing site
 data deletes both progress and cached libraries. The cache is rebuilt from the
-bundle when needed. Saved console commands require
+bundle when needed.
+
+Known limitation: this release does not prune old library packs. The disk cache
+(`lean-library-cache-v1` in the origin's private file system) keeps every
+decompressed pack ever loaded, and all bundles served from one origin share it, so it
+grows with each release that changes a game, the toolchain or a library (about
+1.1 GB for NNG alone). Reclaiming the space means clearing the site's data, which also
+deletes progress: export progress first.
+
+Saved console commands require
 Continue before running again, because commands can execute code.
 
 ## Static hosting later
