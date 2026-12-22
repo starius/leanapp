@@ -117,3 +117,24 @@ diff --git a/Game/Levels/UniformMotion/L02_Position.lean b/Game/Levels/UniformMo
  
  NewTactic rw norm_num rfl
  NewDefinition Time Time.val ClassicalMechanics.FreeParticle.Trajectory
+diff --git a/Game/Levels/UniformMotion/L04_AverageVelocity.lean b/Game/Levels/UniformMotion/L04_AverageVelocity.lean
+--- a/Game/Levels/UniformMotion/L04_AverageVelocity.lean
++++ b/Game/Levels/UniformMotion/L04_AverageVelocity.lean
+@@ -15,7 +15,7 @@
+ \\bar v=\\frac{x(t_2)-x(t_1)}{t_2-t_1}=v,\\qquad t_2\\ne t_1.
+ $$
+ 
+-We will prove this in two steps. The tactic `apply` works backwards from a theorem to its assumptions. Use `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))` to choose a middle expression. This creates two equality goals. Start each proof with an indented `·` bullet; Lean shows which goal you are working on.
++We will prove this in two steps. The tactic `apply` works backwards from a theorem to its assumptions. Use `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))` to choose a middle expression. This creates two equality goals. Start each proof with a `·` bullet followed by its tactic on the same line; Lean shows which goal you are working on.
+ 
+ Reuse your result, `PhysicsGame.affine_displacement q x₀ v hpos t₁ t₂`, to replace the numerator. Then cancel the elapsed time using the inventory theorem `mul_div_cancel_right₀`.
+ 
+@@ -30,7 +30,7 @@
+     (htime : t₂.val - t₁.val ≠ 0) :
+     (q t₂ - q t₁) / (t₂.val - t₁.val) = v := by
+   Hint "Choose the displayed middle quotient with Eq.trans. Solve the displacement rewrite and cancellation as two separate goals."
+-  Hint (hidden := true) "Start with `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`. Use a `·` bullet for each remaining goal."
++  Hint (hidden := true) "Start with `apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))`. Put a `·` bullet before the tactic of each remaining goal."
+   apply Eq.trans (b := v * (t₂.val - t₁.val) / (t₂.val - t₁.val))
+   ·
+     Hint "First connect the original quotient to the middle expression by rewriting its displacement."
