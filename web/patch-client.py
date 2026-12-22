@@ -85,12 +85,13 @@ engine_group = {
     'uk': 'Середовище виконання WebAssembly та бібліотеки',
     'zh': 'WebAssembly 运行时和库',
 }
+# the client's single-quoted heading, or the JSON string of an earlier run
+engine_heading = re.compile(r"""(\n    groups: \{\n(?:      \w+: [^\n]*\n)*?      engine:) (?:'[^'\n]*'|"(?:\\.|[^"\\\n])*"),""")
 for language, title in engine_group.items():
     p = root / f'client/src/translations/{language}.ts'
-    s, count = re.subn(r"(\n    groups: \{\n(?:      \w+: [^\n]*\n)*?      engine:) '[^'\n]*',",
-                       lambda m: m[1] + ' ' + json.dumps(title, ensure_ascii=False) + ',', p.read_text(), count=1)
-    assert count == 1, f'Missing about.groups.engine in {language}'
-    p.write_text(s)
+    s = p.read_text()
+    if len(engine_heading.findall(s)) != 1: sys.exit(f'{language}: {len(engine_heading.findall(s))} about.groups.engine headings instead of one')
+    p.write_text(engine_heading.sub(lambda m: m[1] + ' ' + json.dumps(title, ensure_ascii=False) + ',', s))
 
 # The web runtime's own texts (the Copied notice) follow the interface's language
 patch('i18n.ts', 'export default i18n', '''/** The interface's language as the document's, for the web runtime's own texts */

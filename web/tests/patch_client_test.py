@@ -42,15 +42,23 @@ FIXTURE = {
 
 
 class PatchClientTest(unittest.TestCase):
-    def run_on(self, files):
-        """Runs the script on `files`: its result and the files after it"""
+    def run_on(self, files, runs=1):
+        """Runs the script `runs` times on `files`: the last result and the files after it"""
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / 'client/src'
             for name, text in files.items():
                 (src / name).parent.mkdir(parents=True, exist_ok=True)
                 (src / name).write_text(text)
-            result = subprocess.run([sys.executable, str(PATCH), tmp], capture_output=True, text=True)
+            for _ in range(runs):
+                result = subprocess.run([sys.executable, str(PATCH), tmp], capture_output=True, text=True)
             return result, {name: (src / name).read_text() for name in files}
+
+    def test_a_second_run_succeeds_and_changes_nothing(self):
+        once, patched = self.run_on(FIXTURE)
+        self.assertEqual(once.returncode, 0, once.stderr)
+        twice, again = self.run_on(FIXTURE, runs=2)
+        self.assertEqual(twice.returncode, 0, twice.stderr)
+        self.assertEqual(again, patched)
 
     def test_engine_group_is_the_webassembly_runtime_in_every_language(self):
         self.assertEqual(sorted(f.split('/')[1][:-3] for f in FIXTURE if f.startswith('translations/')), sorted(LANGUAGES))
