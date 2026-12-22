@@ -24,15 +24,17 @@ msgstr "유한집합에 원소가 하나도 없을 필요충분조건은 그 집
 msgid "A maximizer belongs to the menu."
 msgstr "극대 원소는 선택지 집합에 속합니다."
 
-#. §0: `x`
-#. §1: `S`
+#. §0: `S`
+#. §1: `x ∈ S`
 #. §2: `y ∈ S`
 #. §3: `y ≻ x`
+#. §4: `isMaximizer p S x`
+#. §5: `x ∈ S ∧ ∀ y ∈ S, ¬ y ≻ x`
 #: Game/Levels/Choice/L01_MaximizerMem.lean:14
-msgid "A menu is a finite set of available options. A maximizer §0 belongs to the menu §1, and no §2 satisfies §3.\n"
+msgid "A menu is a finite set of available options. A maximizer of a menu §0 is an option §1 such that no §2 satisfies §3. In Lean, §4 is the conjunction §5.\n"
 "\n"
 "Extract the membership proof from the first part of the definition."
-msgstr "선택지 집합은 선택할 수 있는 대안들로 이루어진 유한집합입니다. 극대 원소 §0는 선택지 집합 §1에 속하며, §3를 만족하는 §2는 존재하지 않습니다.\n"
+msgstr "선택지 집합은 선택할 수 있는 대안들로 이루어진 유한집합입니다. 선택지 집합 §0의 극대 원소는 §3 관계를 만족하는 §2 대안이 하나도 없는 대안 §1입니다. Lean에서 §4 명제는 논리곱 §5입니다.\n"
 "\n"
 "정의의 첫 번째 부분에서 집합에 속한다는 증명을 꺼내세요."
 
@@ -70,11 +72,14 @@ msgstr "효용 함수는 각 대안에 실수 하나를 대응시킵니다. 이 
 msgid "After rewriting, each strict preference contains a negation of the reverse relation."
 msgstr "다시 쓰고 나면 각 강선호에는 반대 방향 약선호의 부정이 들어 있습니다."
 
-#. §0: `constructor`
-#. §1: `cases h y x`
+#. §0: `complete`
+#. §1: `h`
+#. §2: `x`
+#. §3: `y`
+#. §4: `hxy`
 #: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:28
-msgid "After §0, split the first goal using §1. One case gives the comparison you need. The other contradicts your hypothesis."
-msgstr "§0 다음에 §1로 첫 번째 목표를 두 경우로 나누세요. 한 경우에는 원하는 비교가 바로 나오고, 다른 경우에는 가정과 모순됩니다."
+msgid "Unfold §0 in §1, then introduce §2, §3 and the hypothesis §4."
+msgstr "§1 가정에서 §0 정의를 펼친 다음, §2, §3 대안과 §4 가정을 도입하세요."
 
 #: Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean:14
 msgid "An indifference hypothesis gives two weak preferences. What happens if you swap them?"
@@ -226,10 +231,6 @@ msgstr "완비성이 있는 선호에서 §0가 성립하지 않는다는 것은
 msgid "For complete, transitive weak preferences, every nonempty finite menu has a maximizer."
 msgstr "약선호가 완비성과 추이성을 가지면 공집합이 아닌 모든 유한한 선택지 집합에 극대 원소가 존재합니다."
 
-#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:26
-msgid "For the reverse direction, unfold strict preference and use the negation in its second component."
-msgstr "역방향을 증명할 때는 강선호를 펼치고 두 번째 성분에 있는 부정을 사용하세요."
-
 #: Game/Levels/Choice/L03_SingletonMaximizer.lean:22
 #: Game/Levels/Choice/L03_SingletonMaximizer.lean:37
 msgid "For the strict part of any weak relation, the sole available option is a maximizer."
@@ -277,7 +278,7 @@ msgstr "선호는 선택에 어떤 영향을 줄까요? 유한한 선택지 집�
 #. §3: `Bottle.x'''`
 #. §4: `let L1 : Finset Bottle := {Bottle.x, Bottle.x', Bottle.x''}`
 #: Game/Levels/Choice/L06_KrepsNotCoherent.lean:51
-msgid "If a menu chooses one bottle and rejects another, coherence requires the second bottle to stay rejected on every menu containing both.\n"
+msgid "If the rule chooses one bottle from a menu and rejects another bottle on that menu, coherence requires the rejected bottle to stay unchosen on every menu containing both.\n"
 "\n"
 "Kreps’s rule first keeps the region with more bottles, choosing France in a tie. Among those bottles, if reds outnumber whites, it picks the most expensive red. Otherwise it picks the cheapest white.\n"
 "\n"
@@ -287,7 +288,7 @@ msgid "If a menu chooses one bottle and rejects another, coherence requires the 
 "- §3 is a French red costing 30.\n"
 "\n"
 "Find two menus that violate coherence. Use finite sets such as §4."
-msgstr "한 와인 목록에서 한 병을 선택하고 다른 한 병을 제외했다면, 선택이 일관되려면 두 병을 모두 포함하는 어떤 목록에서도 두 번째 병을 제외해야 합니다.\n"
+msgstr "규칙이 한 와인 목록에서 한 병을 선택하고 그 목록의 다른 한 병을 제외했다면, 선택이 일관되려면 두 병을 모두 포함하는 어떤 목록에서도 제외된 병이 선택되지 않아야 합니다.\n"
 "\n"
 "크렙스의 규칙은 먼저 병 수가 더 많은 산지를 선택하며, 동수이면 프랑스를 선택합니다. 그 산지의 와인 중 레드가 화이트보다 많으면 가장 비싼 레드를 고릅니다. 그렇지 않으면 가장 저렴한 화이트를 고릅니다.\n"
 "\n"
@@ -492,16 +493,20 @@ msgstr "약선호가 추이성을 가지며 §0가 그 강선호 부분이라고
 #. §1: `y ∼ z`
 #. §2: `x ∼ z`
 #. §3: `apply`
-#. §4: `w x z`
-#. §5: `apply h x y z`
-#. §6: `y`
+#. §4: `x ≽ z`
+#. §5: `w x z`
+#. §6: `x ≽ z`
+#. §7: `transitive`
+#. §8: `h`
+#. §9: `apply h x y z`
+#. §10: `y`
 #: Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean:14
 msgid "Suppose §0 and §1. Use transitivity of weak preference to prove §2.\n"
 "\n"
-"The tactic §3 works backwards. To prove §4, try §5. The new goal asks for both comparisons through §6."
-msgstr "§0와 §1을 가정하세요. 약선호의 추이성을 이용해 §2를 증명하세요.\n"
+"The tactic §3 works backwards. Here §4 is notation for §5. To prove §6, unfold §7 in §8 and then try §9. The new goal asks for both comparisons through §10."
+msgstr "§0 관계와 §1 관계를 가정하세요. 약선호의 추이성을 이용해 §2 관계를 증명하세요.\n"
 "\n"
-"전략 §3는 목표에서 거꾸로 추론합니다. §4를 증명하려면 §5를 시도하세요. 새 목표는 §6를 거치는 두 비교를 모두 요구합니다."
+"§3 전략은 목표에서 거꾸로 추론합니다. 여기서 §4 표기는 §5 식을 뜻합니다. §6 목표를 증명하려면 §8 가정에서 §7 정의를 펼친 뒤 §9 전략을 시도하세요. 새 목표는 §10 대안을 거치는 두 비교를 모두 요구합니다."
 
 #: Game/Levels/Choice/L06_KrepsNotCoherent.lean:105
 msgid "The four bottles available for the wine lists."
@@ -562,11 +567,12 @@ msgstr "약선호가 추이성을 가지면 같은 선택지 집합에서 서로
 
 #. §0: `transitive`
 #. §1: `h`
-#. §2: `rw [hp, strictPart] at hxy ⊢`
-#. §3: `constructor`
+#. §2: `intro x y z hxy hyz`
+#. §3: `rw [hp, strictPart] at hxy ⊢`
+#. §4: `constructor`
 #: Game/Levels/PreferenceBasics/L05_StrictThenWeak.lean:23
-msgid "Unfold §0 in §1 and introduce the variables and hypotheses. Use §2, then §3."
-msgstr "§1에서 §0를 펼치고 변수와 가정을 도입하세요. §2 다음에 §3을 사용하세요."
+msgid "Unfold §0 in §1, then introduce the elements and hypotheses with §2. Use §3, then §4."
+msgstr "§1 가정에서 §0 정의를 펼친 다음, §2 전략으로 원소들과 가정들을 도입하세요. 이어서 §3 전략을 쓰고, 그다음 §4 전략을 쓰세요."
 
 #. §0: `reflexive`
 #. §1: `x`
@@ -590,14 +596,6 @@ msgstr "§0를 펼치고 §1를 도입한 뒤 §2를 사용하세요."
 #: Game/Levels/Utility/L05_IndifferentIffUtilityEq.lean:26
 msgid "Unfold §0. In one direction use the theorem §1; in the other use the equality to prove both weak preferences. The tactic §2 is a quick way to simplify with that equality."
 msgstr "§0를 펼치세요. 한 방향에서는 정리 §1을 사용하고, 다른 방향에서는 등식을 이용해 두 방향의 약선호를 모두 증명하세요. 전략 §2를 사용하면 그 등식으로 빠르게 단순화할 수 있습니다."
-
-#. §0: `x`
-#. §1: `y`
-#. §2: `by_cases`
-#. §3: `not_weak_then_strict`
-#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:24
-msgid "Use completeness on §0 and §1. Split on the reverse comparison with §2 and use §3 when it fails."
-msgstr "§0와 §1에 완비성을 적용하세요. §2로 반대 방향의 비교가 성립하는지에 따라 경우를 나누고, 성립하지 않으면 §3를 사용하세요."
 
 #. §0: `¬ y ≻ x`
 #. §1: `x ≽ y`
@@ -643,16 +641,18 @@ msgstr "§0를 사용해 논리곱의 두 부분이나 동치의 양방향을 �
 msgid "Use §0, then §1. Use §2 and supply the facts in reverse order."
 msgstr "§0 다음에 §1을 사용하세요. §2를 적용하고 두 사실을 역순으로 제시하세요."
 
-#. §0: `induction S using Finset.induction_on`
+#. §0: `classical`
+#. §1: `induction S using Finset.induction_on`
 #: Game/Levels/Choice/L04_ExistsMaximizer.lean:39
-msgid "Use §0. If the smaller menu is nonempty, compare the new option with its maximizer."
-msgstr "§0를 사용하세요. 더 작은 선택지 집합이 공집합이 아니라면 새 대안을 그 집합의 극대 원소와 비교하세요."
+msgid "Start with §0, which lets Lean decide whether two options are equal. Then use §1: prove the claim for the empty menu, then for a menu with one more option."
+msgstr "먼저 §0 전략을 쓰세요. 이 전략을 쓰면 Lean이 두 대안이 같은지 판정할 수 있습니다. 그런 다음 §1 전략을 사용하세요: 공집합인 선택지 집합에 대해 명제를 증명한 뒤, 대안이 하나 더 있는 선택지 집합에 대해 증명합니다."
 
-#. §0: `trichotomy (w := w) (p := p) h hp x y`
-#. §1: `y ≽ x`
+#. §0: `x`
+#. §1: `y`
+#. §2: `constructor`
 #: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:23
-msgid "Use §0. The first case contradicts the hypothesis. Both remaining cases give §1."
-msgstr "§0를 사용하세요. 첫 번째 경우는 가정과 모순됩니다. 나머지 두 경우에는 모두 §1을 얻습니다."
+msgid "Introduce §0 and §1, then split the equivalence with §2."
+msgstr "§0 대안과 §1 대안을 도입한 다음, §2 전략으로 동치를 두 방향으로 나누세요."
 
 #. §0: `constructor`
 #. §1: `¬ x ≻ x`
@@ -757,9 +757,11 @@ msgid "§0 names the next variable or assumption."
 msgstr "§0는 다음 변수나 가정에 이름을 붙입니다."
 
 #. §0: `rcases h with hx | hy`
+#. §1: `rcases h with ⟨x, hx⟩`
+#. §2: `rfl`
 #: Game/Metadata.lean:37
-msgid "§0 names the two cases of a disjunction."
-msgstr "§0는 논리합의 두 경우에 각각 이름을 붙입니다."
+msgid "§0 names the two cases of a disjunction. §1 unpacks an existential or a conjunction, and the pattern §2 substitutes an equation."
+msgstr "§0는 논리합의 두 경우에 각각 이름을 붙입니다. §1 꼴은 존재 명제나 논리곱을 풀어내고, §2 패턴은 등식을 이용해 대입합니다."
 
 #. §0: `decide`
 #: Game/Metadata.lean:67
@@ -836,3 +838,221 @@ msgstr "§0는 등식을 이용해 변수를 제거합니다."
 #: Game/Metadata.lean:31
 msgid "§0 uses the conclusion of §1 to match the goal and asks you to prove its premises."
 msgstr "§0는 §1의 결론을 목표에 맞추고 그 전제들을 증명하도록 요구합니다."
+
+#. §0: `h`
+#. §1: `h.1`
+#: Game/Levels/Choice/L01_MaximizerMem.lean:42
+msgid "The hypothesis §0 is a conjunction. §1 is its first part."
+msgstr "§0 가정은 논리곱입니다. 그 첫 번째 부분이 §1입니다."
+
+#. §0: `exact h.1`
+#: Game/Levels/Choice/L01_MaximizerMem.lean:43
+msgid "Type §0."
+msgstr "다음을 입력하세요: §0."
+
+#. §0: `rcases hS with ⟨x, hx⟩`
+#. §1: `hx : x ∈ ∅`
+#. §2: `simp at hx`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:43
+msgid "The empty menu has no element: §0 gives §1, and §2 closes the goal."
+msgstr "빈 선택지 집합에는 원소가 없습니다: §0 전략으로 원소와 함께 §1 사실을 얻으면, §2 전략이 목표를 해결합니다."
+
+#. §0: `«{T}»`
+#. §1: `by_cases hT : «{T}».Nonempty`
+#. §2: `«{T}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:47
+msgid "Is the smaller menu §0 nonempty? Split with §1. If it is, the induction hypothesis gives a maximizer of §2."
+msgstr "더 작은 선택지 집합 §0 쪽은 공집합이 아닐까요? §1 전략으로 경우를 나누세요. 공집합이 아니라면 귀납 가정이 §2 집합의 극대 원소를 줍니다."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{m}»`
+#. §3: `by_cases ham : «{a}» ≻ «{m}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:50
+msgid "If the new option §0 beats §1, it is a maximizer of the larger menu; otherwise §2 still is. Split with §3."
+msgstr "새 대안 §0 쪽이 §1 대안보다 강하게 선호되면, 새 대안이 더 큰 선택지 집합의 극대 원소입니다. 그렇지 않으면 여전히 §2 대안이 극대 원소입니다. §3 전략으로 경우를 나누세요."
+
+#. §0: `rw [complete] at h`
+#. §1: `intro x y hxy`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:29
+msgid "Type §0, then §1."
+msgstr "§0 줄을 입력한 다음 §1 줄을 입력하세요."
+
+#. §0: `rw [hp, strictPart]`
+#. §1: `constructor`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:32
+msgid "Unfold strict preference with §0, then split the conjunction with §1."
+msgstr "§0 전략으로 강선호를 펼친 다음, §1 전략으로 논리곱을 나누세요."
+
+#. §0: `«{y}»`
+#. §1: `«{x}»`
+#. §2: `rcases h «{y}» «{x}» with hyx | hxy'`
+#. §3: `«{hxy}»`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:35
+msgid "Completeness compares §0 and §1. §2 splits it into two named cases: one gives the comparison you need, the other contradicts §3."
+msgstr "완비성은 §0 대안과 §1 대안을 비교합니다. §2 전략은 이를 이름이 붙은 두 경우로 나눕니다: 한 경우에는 필요한 비교가 바로 나오고, 다른 경우는 §3 가정과 모순됩니다."
+
+#. §0: `«{hxy}»`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:39
+msgid "The second part is your hypothesis §0."
+msgstr "두 번째 부분은 바로 §0 가정입니다."
+
+#. §0: `hyx`
+#. §1: `hxy`
+#. §2: `hxy`
+#. §3: `rw [hp, strictPart] at hxy`
+#. §4: `hyx`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:39
+msgid "Reverse direction: introduce §0 and §1, then unfold strict preference in §2 with §3. Its second component contradicts §4."
+msgstr "역방향: §0 가정과 §1 가정을 도입한 다음, §3 전략으로 §2 가정의 강선호를 펼치세요. 그 두 번째 성분은 §4 가정과 모순됩니다."
+
+#. §0: `induction S using Finset.induction_on with`
+#. §1: `| empty =>`
+#. §2: `| @insert a T ha ih =>`
+#. §3: `a`
+#. §4: `T`
+#. §5: `ha : a ∉ T`
+#. §6: `ih`
+#. §7: `T`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
+msgid "Name the two cases of the induction, so that you can refer to their variables: write §0, then on the next lines §1 followed by the proof for the empty menu, and §2 followed by the proof for the larger menu. In the second case §3 is the new option, §4 the smaller menu, §5, and §6 says that §7 has a maximizer if it is nonempty."
+msgstr "귀납법의 두 경우에 이름을 붙여서 그 변수들을 가리킬 수 있게 하세요: §0 줄을 쓰고, 그 아래 줄들에 §1 다음에 빈 선택지 집합에 대한 증명을, §2 다음에 더 큰 선택지 집합에 대한 증명을 쓰세요. 두 번째 경우에서 §3 원소는 새 대안이고, §4 집합은 더 작은 선택지 집합이며, §5 가정이 주어지고, §6 가정은 §7 집합이 공집합이 아니면 극대 원소를 가진다는 뜻입니다."
+
+#. §0: `«{T}»`
+#. §1: `«{ih}»`
+#. §2: `«{hT}»`
+#. §3: `«{T}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:50
+msgid "The smaller menu §0 is nonempty, so the induction hypothesis §1 applies to §2 and gives a maximizer of §3."
+msgstr "더 작은 선택지 집합 §0 쪽은 공집합이 아니므로, 귀납 가정(§1)을 §2 가정에 적용하면 §3 집합의 극대 원소를 얻습니다."
+
+#. §0: `«{T}»`
+#. §1: `«{a}»`
+#. §2: `Finset.not_nonempty_iff_eq_empty.mp «{hT}»`
+#. §3: `«{T}» = ∅`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:68
+msgid "The smaller menu §0 is empty, so the larger menu has the single option §1. §2 says §3; rewrite the goal with it."
+msgstr "더 작은 선택지 집합 §0 쪽은 공집합이므로, 더 큰 선택지 집합에는 대안 §1 하나만 있습니다. §2 식은 §3 등식을 뜻합니다. 이것으로 목표를 다시 쓰세요."
+
+#. §0: `insert «{a}» ∅`
+#. §1: `«{a}»`
+#. §2: `maximizer_singleton`
+#. §3: `«{a}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:71
+msgid "The menu §0 has the single option §1. Level 3, §2, says that §3 is its maximizer."
+msgstr "§0 선택지 집합에는 대안 §1 하나만 있습니다. 3단계의 §2 정리에 따르면 §3 대안이 그 극대 원소입니다."
+
+#. §0: `complete`
+#. §1: `h`
+#. §2: `x`
+#. §3: `y`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:24
+msgid "First unfold §0 in §1, then introduce the two options §2 and §3."
+msgstr "먼저 §1 가정에서 §0 정의를 펼친 다음, §2, §3 두 대안을 도입하세요."
+
+#. §0: `intro x y`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:27
+msgid "Now introduce the two options with §0."
+msgstr "이제 §0 줄로 두 대안을 도입하세요."
+
+#. §0: `«{x}» ≽ «{y}»`
+#. §1: `«{y}» ≽ «{x}»`
+#. §2: `rcases h «{x}» «{y}» with hxy | hyx`
+#. §3: `by_cases`
+#. §4: `not_weak_then_strict`
+#. §5: `A ∨ B ∨ C`
+#. §6: `A ∨ (B ∨ C)`
+#. §7: `left`
+#. §8: `«{x}» ≻ «{y}»`
+#. §9: `right`
+#. §10: `left`
+#. §11: `«{x}» ∼ «{y}»`
+#. §12: `right`
+#. §13: `«{y}» ≻ «{x}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:29
+msgid "Completeness gives §0 or §1: split these two cases with §2. In each case, split on the reverse comparison with §3 and use §4 when it fails. The goal §5 means §6: §7 chooses §8, §9 followed by §10 chooses §11, and §12 twice chooses §13."
+msgstr "완비성에 따르면 §0 관계나 §1 관계가 성립합니다: §2 줄로 이 두 경우를 나누세요. 각 경우에 §3 전략으로 반대 방향의 비교가 성립하는지에 따라 경우를 나누고, 성립하지 않으면 §4 정리를 사용하세요. 목표 §5 식은 §6 식을 뜻합니다: §7 전략은 §8 쪽을 고르고, §9 다음에 §10 전략을 쓰면 §11 쪽을, §12 전략을 두 번 쓰면 §13 쪽을 고릅니다."
+
+#. §0: `«{hxy}» : «{x}» ≽ «{y}»`
+#. §1: `by_cases hyx : «{y}» ≽ «{x}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:32
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:47
+msgid "Here §0. Split on the reverse comparison with §1."
+msgstr "여기서는 §0입니다. §1 줄로 반대 방향의 비교가 성립하는지에 따라 경우를 나누세요."
+
+#. §0: `«{hxy}» : «{x}» ≽ «{y}»`
+#. §1: `«{hyx}» : «{y}» ≽ «{x}»`
+#. §2: `«{x}» ∼ «{y}»`
+#. §3: `right`
+#. §4: `left`
+#. §5: `indifferent`
+#. §6: `constructor`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:34
+msgid "Both §0 and §1 hold, so §2. Choose it with §3 and then §4, unfold §5, and prove both parts with §6."
+msgstr "§0, §1 둘 다 성립하므로 §2입니다. §3 다음에 §4 전략을 써서 이 경우를 고르고, §5 정의를 펼친 다음, §6 전략으로 두 부분을 모두 증명하세요."
+
+#. §0: `right`
+#. §1: `left`
+#. §2: `rw [indifferent]`
+#. §3: `constructor`
+#. §4: `exact «{hxy}»`
+#. §5: `exact «{hyx}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:35
+msgid "Type §0, §1, §2 and §3. Then §4 and §5."
+msgstr "§0, §1, §2, §3 줄을 차례로 입력하세요. 그다음 §4 줄과 §5 줄을 입력하세요."
+
+#. §0: `«{hyx}»`
+#. §1: `«{y}» ≽ «{x}»`
+#. §2: `not_weak_then_strict`
+#. §3: `«{x}» ≻ «{y}»`
+#. §4: `left`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:42
+msgid "§0 says that §1 fails, so §2 gives §3. Choose it with §4."
+msgstr "§0 가정은 §1 관계가 성립하지 않는다는 뜻이므로, §2 정리로 §3 관계를 얻습니다. §4 전략으로 이 경우를 고르세요."
+
+#. §0: `«{hxy}»`
+#. §1: `«{x}» ≽ «{y}»`
+#. §2: `not_weak_then_strict`
+#. §3: `«{y}» ≻ «{x}»`
+#. §4: `right`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:55
+msgid "§0 says that §1 fails, so §2 gives §3. Choose it with §4 twice."
+msgstr "§0 가정은 §1 관계가 성립하지 않는다는 뜻이므로, §2 정리로 §3 관계를 얻습니다. §4 전략을 두 번 써서 이 경우를 고르세요."
+
+#. §0: `right`
+#. §1: `right`
+#. §2: `exact (not_weak_then_strict (w := w) (p := p) h hp) «{hxy}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:56
+msgid "Type §0, §1, then §2."
+msgstr "§0, §1 줄을 입력한 다음 §2 줄을 입력하세요."
+
+#. §0: `hxy`
+#. §1: `rcases trichotomy (w := w) (p := p) h hp «{x}» «{y}» with hs | hi | hr`
+#. §2: `hxy`
+#. §3: `hi`
+#. §4: `hr`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:26
+msgid "Introduce §0, then use §1. The first case contradicts §2. In the second, use the reverse comparison in §3. In the third, unfold strict preference in §4 and use its first component."
+msgstr "§0 가정을 도입한 다음 §1 줄을 사용하세요. 첫 번째 경우는 §2 가정과 모순됩니다. 두 번째 경우에는 §3 가정에 있는 반대 방향의 비교를 사용하세요. 세 번째 경우에는 §4 가정의 강선호를 펼치고 그 첫 번째 성분을 사용하세요."
+
+#. §0: `«{hs}»`
+#. §1: `«{hxy}»`
+#. §2: `contradiction`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:30
+msgid "§0 contradicts §1: type §2."
+msgstr "§0 가정은 §1 가정과 모순됩니다: §2 전략을 입력하세요."
+
+#. §0: `indifferent`
+#. §1: `«{hi}»`
+#. §2: `rw [indifferent] at «{hi}»`
+#. §3: `«{hi}».2`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:32
+msgid "Unfold §0 in §1 with §2. Its second component §3 is the reverse comparison."
+msgstr "§2 줄로 §1 가정에서 §0 정의를 펼치세요. 그 두 번째 성분 §3 식이 반대 방향의 비교입니다."
+
+#. §0: `«{hr}»`
+#. §1: `rw [hp, strictPart] at «{hr}»`
+#. §2: `«{hr}».1`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:35
+msgid "Unfold strict preference in §0 with §1. Its first component §2 is the goal."
+msgstr "§1 줄로 §0 가정의 강선호를 펼치세요. 그 첫 번째 성분 §2 식이 바로 목표입니다."

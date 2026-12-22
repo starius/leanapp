@@ -24,15 +24,17 @@ msgstr "有限集合不含任何元素，当且仅当它等于 §0。"
 msgid "A maximizer belongs to the menu."
 msgstr "极大元属于备选集合。"
 
-#. §0: `x`
-#. §1: `S`
+#. §0: `S`
+#. §1: `x ∈ S`
 #. §2: `y ∈ S`
 #. §3: `y ≻ x`
+#. §4: `isMaximizer p S x`
+#. §5: `x ∈ S ∧ ∀ y ∈ S, ¬ y ≻ x`
 #: Game/Levels/Choice/L01_MaximizerMem.lean:14
-msgid "A menu is a finite set of available options. A maximizer §0 belongs to the menu §1, and no §2 satisfies §3.\n"
+msgid "A menu is a finite set of available options. A maximizer of a menu §0 is an option §1 such that no §2 satisfies §3. In Lean, §4 is the conjunction §5.\n"
 "\n"
 "Extract the membership proof from the first part of the definition."
-msgstr "备选集合是由可选方案组成的有限集合。极大元 §0 属于备选集合 §1，并且不存在满足 §3 的 §2。\n"
+msgstr "备选集合是由可选方案组成的有限集合。备选集合 §0 的极大元是这样一个选项 §1：不存在满足 §3 的 §2。在 Lean 中，§4 是合取命题 §5。\n"
 "\n"
 "从定义的第一部分取出集合成员关系的证明。"
 
@@ -70,11 +72,14 @@ msgstr "效用函数为每个选项赋予一个实数。如果这些数能准确
 msgid "After rewriting, each strict preference contains a negation of the reverse relation."
 msgstr "改写后，每个严格偏好都包含对反向弱偏好的否定。"
 
-#. §0: `constructor`
-#. §1: `cases h y x`
+#. §0: `complete`
+#. §1: `h`
+#. §2: `x`
+#. §3: `y`
+#. §4: `hxy`
 #: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:28
-msgid "After §0, split the first goal using §1. One case gives the comparison you need. The other contradicts your hypothesis."
-msgstr "使用 §0 后，用 §1 对第一个目标分情况讨论。一种情况直接给出所需的比较，另一种与假设矛盾。"
+msgid "Unfold §0 in §1, then introduce §2, §3 and the hypothesis §4."
+msgstr "在 §1 中展开 §0，然后引入 §2、§3 和假设 §4。"
 
 #: Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean:14
 msgid "An indifference hypothesis gives two weak preferences. What happens if you swap them?"
@@ -226,10 +231,6 @@ msgstr "对于完备的偏好，§0 不成立等价于 §1 成立。"
 msgid "For complete, transitive weak preferences, every nonempty finite menu has a maximizer."
 msgstr "若弱偏好具有完备性和传递性，则每个非空有限备选集合都有极大元。"
 
-#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:26
-msgid "For the reverse direction, unfold strict preference and use the negation in its second component."
-msgstr "证明反向蕴含时，展开严格偏好，使用第二个分量中的否定命题。"
-
 #: Game/Levels/Choice/L03_SingletonMaximizer.lean:22
 #: Game/Levels/Choice/L03_SingletonMaximizer.lean:37
 msgid "For the strict part of any weak relation, the sole available option is a maximizer."
@@ -277,7 +278,7 @@ msgstr "偏好如何影响选择？从有限的备选集合中找出最优选项
 #. §3: `Bottle.x'''`
 #. §4: `let L1 : Finset Bottle := {Bottle.x, Bottle.x', Bottle.x''}`
 #: Game/Levels/Choice/L06_KrepsNotCoherent.lean:51
-msgid "If a menu chooses one bottle and rejects another, coherence requires the second bottle to stay rejected on every menu containing both.\n"
+msgid "If the rule chooses one bottle from a menu and rejects another bottle on that menu, coherence requires the rejected bottle to stay unchosen on every menu containing both.\n"
 "\n"
 "Kreps’s rule first keeps the region with more bottles, choosing France in a tie. Among those bottles, if reds outnumber whites, it picks the most expensive red. Otherwise it picks the cheapest white.\n"
 "\n"
@@ -287,7 +288,7 @@ msgid "If a menu chooses one bottle and rejects another, coherence requires the 
 "- §3 is a French red costing 30.\n"
 "\n"
 "Find two menus that violate coherence. Use finite sets such as §4."
-msgstr "如果从一份酒单中选中一瓶酒而排除另一瓶，那么根据选择一致性，只要一份酒单同时列出这两瓶酒，第二瓶就仍应被排除。\n"
+msgstr "如果规则从一份酒单中选中一瓶酒，并排除这份酒单上的另一瓶，那么根据选择一致性，只要一份酒单同时列出这两瓶酒，被排除的那瓶就不能被选中。\n"
 "\n"
 "克雷普斯的规则先选出酒瓶数较多的产区，数量相同时选法国。在选定的产区中，如果红葡萄酒比白葡萄酒多，就选最贵的红葡萄酒，否则选最便宜的白葡萄酒。\n"
 "\n"
@@ -492,16 +493,20 @@ msgstr "假设弱偏好具有传递性，§0 是它的严格部分。证明由 �
 #. §1: `y ∼ z`
 #. §2: `x ∼ z`
 #. §3: `apply`
-#. §4: `w x z`
-#. §5: `apply h x y z`
-#. §6: `y`
+#. §4: `x ≽ z`
+#. §5: `w x z`
+#. §6: `x ≽ z`
+#. §7: `transitive`
+#. §8: `h`
+#. §9: `apply h x y z`
+#. §10: `y`
 #: Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean:14
 msgid "Suppose §0 and §1. Use transitivity of weak preference to prove §2.\n"
 "\n"
-"The tactic §3 works backwards. To prove §4, try §5. The new goal asks for both comparisons through §6."
+"The tactic §3 works backwards. Here §4 is notation for §5. To prove §6, unfold §7 in §8 and then try §9. The new goal asks for both comparisons through §10."
 msgstr "假设 §0 和 §1。利用弱偏好的传递性证明 §2。\n"
 "\n"
-"策略 §3 从目标反向推理。要证明 §4，可以试试 §5。新目标要求证明以 §6 为中间项的两个比较。"
+"策略 §3 从目标反向推理。这里 §4 是 §5 的记号。要证明 §6，先在 §8 中展开 §7，再试试 §9。新目标要求证明以 §10 为中间项的两个比较。"
 
 #: Game/Levels/Choice/L06_KrepsNotCoherent.lean:105
 msgid "The four bottles available for the wine lists."
@@ -562,11 +567,12 @@ msgstr "在传递性假设下，同一备选集合中无差异的两个选项要
 
 #. §0: `transitive`
 #. §1: `h`
-#. §2: `rw [hp, strictPart] at hxy ⊢`
-#. §3: `constructor`
+#. §2: `intro x y z hxy hyz`
+#. §3: `rw [hp, strictPart] at hxy ⊢`
+#. §4: `constructor`
 #: Game/Levels/PreferenceBasics/L05_StrictThenWeak.lean:23
-msgid "Unfold §0 in §1 and introduce the variables and hypotheses. Use §2, then §3."
-msgstr "在 §1 中展开 §0，并引入变量和假设。先用 §2，再用 §3。"
+msgid "Unfold §0 in §1, then introduce the elements and hypotheses with §2. Use §3, then §4."
+msgstr "在 §1 中展开 §0，然后用 §2 引入元素和假设。接着先用 §3，再用 §4。"
 
 #. §0: `reflexive`
 #. §1: `x`
@@ -590,14 +596,6 @@ msgstr "展开 §0，引入 §1，然后使用 §2。"
 #: Game/Levels/Utility/L05_IndifferentIffUtilityEq.lean:26
 msgid "Unfold §0. In one direction use the theorem §1; in the other use the equality to prove both weak preferences. The tactic §2 is a quick way to simplify with that equality."
 msgstr "展开 §0。一个方向使用定理 §1，另一个方向利用等式证明两个方向的弱偏好。策略 §2 可利用该等式快速化简。"
-
-#. §0: `x`
-#. §1: `y`
-#. §2: `by_cases`
-#. §3: `not_weak_then_strict`
-#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:24
-msgid "Use completeness on §0 and §1. Split on the reverse comparison with §2 and use §3 when it fails."
-msgstr "对 §0 和 §1 使用完备性。用 §2 按反向比较是否成立分情况讨论，若不成立就用 §3。"
 
 #. §0: `¬ y ≻ x`
 #. §1: `x ≽ y`
@@ -643,16 +641,18 @@ msgstr "用 §0 分别证明合取命题的两部分，或等价命题的两个�
 msgid "Use §0, then §1. Use §2 and supply the facts in reverse order."
 msgstr "先用 §0，再用 §1。应用 §2 并按相反顺序给出两个事实。"
 
-#. §0: `induction S using Finset.induction_on`
+#. §0: `classical`
+#. §1: `induction S using Finset.induction_on`
 #: Game/Levels/Choice/L04_ExistsMaximizer.lean:39
-msgid "Use §0. If the smaller menu is nonempty, compare the new option with its maximizer."
-msgstr "使用 §0。如果较小的备选集合非空，就比较新选项和该集合的极大元。"
+msgid "Start with §0, which lets Lean decide whether two options are equal. Then use §1: prove the claim for the empty menu, then for a menu with one more option."
+msgstr "先用 §0，它让 Lean 能够判定两个选项是否相等。然后使用 §1：先对空备选集合证明这个结论，再对多一个选项的备选集合证明。"
 
-#. §0: `trichotomy (w := w) (p := p) h hp x y`
-#. §1: `y ≽ x`
+#. §0: `x`
+#. §1: `y`
+#. §2: `constructor`
 #: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:23
-msgid "Use §0. The first case contradicts the hypothesis. Both remaining cases give §1."
-msgstr "使用 §0。第一种情况与假设矛盾，其余两种都能推出 §1。"
+msgid "Introduce §0 and §1, then split the equivalence with §2."
+msgstr "引入 §0 和 §1，然后用 §2 把等价命题拆成两个方向。"
 
 #. §0: `constructor`
 #. §1: `¬ x ≻ x`
@@ -757,9 +757,11 @@ msgid "§0 names the next variable or assumption."
 msgstr "§0 为下一个变量或假设命名。"
 
 #. §0: `rcases h with hx | hy`
+#. §1: `rcases h with ⟨x, hx⟩`
+#. §2: `rfl`
 #: Game/Metadata.lean:37
-msgid "§0 names the two cases of a disjunction."
-msgstr "§0 为析取命题的两种情况分别命名。"
+msgid "§0 names the two cases of a disjunction. §1 unpacks an existential or a conjunction, and the pattern §2 substitutes an equation."
+msgstr "§0 为析取命题的两种情况分别命名。§1 拆开存在命题或合取命题，而模式 §2 会利用等式进行替换。"
 
 #. §0: `decide`
 #: Game/Metadata.lean:67
@@ -836,3 +838,221 @@ msgstr "§0 利用等式消去一个变量。"
 #: Game/Metadata.lean:31
 msgid "§0 uses the conclusion of §1 to match the goal and asks you to prove its premises."
 msgstr "§0 将 §1 的结论与目标匹配，并要求你证明相应的前提。"
+
+#. §0: `h`
+#. §1: `h.1`
+#: Game/Levels/Choice/L01_MaximizerMem.lean:42
+msgid "The hypothesis §0 is a conjunction. §1 is its first part."
+msgstr "假设 §0 是一个合取命题。§1 是它的第一部分。"
+
+#. §0: `exact h.1`
+#: Game/Levels/Choice/L01_MaximizerMem.lean:43
+msgid "Type §0."
+msgstr "输入 §0。"
+
+#. §0: `rcases hS with ⟨x, hx⟩`
+#. §1: `hx : x ∈ ∅`
+#. §2: `simp at hx`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:43
+msgid "The empty menu has no element: §0 gives §1, and §2 closes the goal."
+msgstr "空备选集合没有任何元素。用 §0 得到假设 §1，再用 §2 完成目标。"
+
+#. §0: `«{T}»`
+#. §1: `by_cases hT : «{T}».Nonempty`
+#. §2: `«{T}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:47
+msgid "Is the smaller menu §0 nonempty? Split with §1. If it is, the induction hypothesis gives a maximizer of §2."
+msgstr "较小的备选集合 §0 非空吗？用 §1 分情况讨论。如果非空，归纳假设会给出 §2 的一个极大元。"
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{m}»`
+#. §3: `by_cases ham : «{a}» ≻ «{m}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:50
+msgid "If the new option §0 beats §1, it is a maximizer of the larger menu; otherwise §2 still is. Split with §3."
+msgstr "如果新选项 §0 比 §1 严格更受偏好，它就是较大备选集合的极大元；否则 §2 仍然是。用 §3 分情况讨论。"
+
+#. §0: `rw [complete] at h`
+#. §1: `intro x y hxy`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:29
+msgid "Type §0, then §1."
+msgstr "输入 §0，然后输入 §1。"
+
+#. §0: `rw [hp, strictPart]`
+#. §1: `constructor`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:32
+msgid "Unfold strict preference with §0, then split the conjunction with §1."
+msgstr "用 §0 展开严格偏好，然后用 §1 分别证明合取命题的两部分。"
+
+#. §0: `«{y}»`
+#. §1: `«{x}»`
+#. §2: `rcases h «{y}» «{x}» with hyx | hxy'`
+#. §3: `«{hxy}»`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:35
+msgid "Completeness compares §0 and §1. §2 splits it into two named cases: one gives the comparison you need, the other contradicts §3."
+msgstr "完备性比较 §0 和 §1。§2 把它拆成两种有名字的情况：一种给出你需要的比较，另一种与 §3 矛盾。"
+
+#. §0: `«{hxy}»`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:39
+msgid "The second part is your hypothesis §0."
+msgstr "第二部分就是你的假设 §0。"
+
+#. §0: `hyx`
+#. §1: `hxy`
+#. §2: `hxy`
+#. §3: `rw [hp, strictPart] at hxy`
+#. §4: `hyx`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:39
+msgid "Reverse direction: introduce §0 and §1, then unfold strict preference in §2 with §3. Its second component contradicts §4."
+msgstr "证明反向蕴含时：引入 §0 和 §1，然后用 §3 在 §2 中展开严格偏好。它的第二个分量与 §4 矛盾。"
+
+#. §0: `induction S using Finset.induction_on with`
+#. §1: `| empty =>`
+#. §2: `| @insert a T ha ih =>`
+#. §3: `a`
+#. §4: `T`
+#. §5: `ha : a ∉ T`
+#. §6: `ih`
+#. §7: `T`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
+msgid "Name the two cases of the induction, so that you can refer to their variables: write §0, then on the next lines §1 followed by the proof for the empty menu, and §2 followed by the proof for the larger menu. In the second case §3 is the new option, §4 the smaller menu, §5, and §6 says that §7 has a maximizer if it is nonempty."
+msgstr "给归纳的两种情况命名，以便引用其中的变量：写 §0，然后在接下来的几行中写 §1，后接空备选集合情况的证明，再写 §2，后接较大备选集合情况的证明。在第二种情况中，§3 是新选项，§4 是较小的备选集合，§5，而 §6 表明：若 §7 非空，则它有极大元。"
+
+#. §0: `«{T}»`
+#. §1: `«{ih}»`
+#. §2: `«{hT}»`
+#. §3: `«{T}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:50
+msgid "The smaller menu §0 is nonempty, so the induction hypothesis §1 applies to §2 and gives a maximizer of §3."
+msgstr "较小的备选集合 §0 非空，所以归纳假设 §1 可以应用于 §2，给出 §3 的一个极大元。"
+
+#. §0: `«{T}»`
+#. §1: `«{a}»`
+#. §2: `Finset.not_nonempty_iff_eq_empty.mp «{hT}»`
+#. §3: `«{T}» = ∅`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:68
+msgid "The smaller menu §0 is empty, so the larger menu has the single option §1. §2 says §3; rewrite the goal with it."
+msgstr "较小的备选集合 §0 为空，所以较大的备选集合只有一个选项 §1。§2 表明 §3；用它重写目标。"
+
+#. §0: `insert «{a}» ∅`
+#. §1: `«{a}»`
+#. §2: `maximizer_singleton`
+#. §3: `«{a}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:71
+msgid "The menu §0 has the single option §1. Level 3, §2, says that §3 is its maximizer."
+msgstr "备选集合 §0 只有一个选项 §1。第 3 关的 §2 表明 §3 是它的极大元。"
+
+#. §0: `complete`
+#. §1: `h`
+#. §2: `x`
+#. §3: `y`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:24
+msgid "First unfold §0 in §1, then introduce the two options §2 and §3."
+msgstr "先在 §1 中展开 §0，然后引入两个选项 §2 和 §3。"
+
+#. §0: `intro x y`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:27
+msgid "Now introduce the two options with §0."
+msgstr "现在用 §0 引入这两个选项。"
+
+#. §0: `«{x}» ≽ «{y}»`
+#. §1: `«{y}» ≽ «{x}»`
+#. §2: `rcases h «{x}» «{y}» with hxy | hyx`
+#. §3: `by_cases`
+#. §4: `not_weak_then_strict`
+#. §5: `A ∨ B ∨ C`
+#. §6: `A ∨ (B ∨ C)`
+#. §7: `left`
+#. §8: `«{x}» ≻ «{y}»`
+#. §9: `right`
+#. §10: `left`
+#. §11: `«{x}» ∼ «{y}»`
+#. §12: `right`
+#. §13: `«{y}» ≻ «{x}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:29
+msgid "Completeness gives §0 or §1: split these two cases with §2. In each case, split on the reverse comparison with §3 and use §4 when it fails. The goal §5 means §6: §7 chooses §8, §9 followed by §10 chooses §11, and §12 twice chooses §13."
+msgstr "完备性给出 §0 或 §1：用 §2 分出这两种情况。在每种情况中，用 §3 按反向比较是否成立分情况讨论，若不成立就用 §4。目标 §5 的意思是 §6：§7 选择 §8，先 §9 再 §10 选择 §11，两次 §12 选择 §13。"
+
+#. §0: `«{hxy}» : «{x}» ≽ «{y}»`
+#. §1: `by_cases hyx : «{y}» ≽ «{x}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:32
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:47
+msgid "Here §0. Split on the reverse comparison with §1."
+msgstr "这里有 §0。用 §1 按反向比较是否成立分情况讨论。"
+
+#. §0: `«{hxy}» : «{x}» ≽ «{y}»`
+#. §1: `«{hyx}» : «{y}» ≽ «{x}»`
+#. §2: `«{x}» ∼ «{y}»`
+#. §3: `right`
+#. §4: `left`
+#. §5: `indifferent`
+#. §6: `constructor`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:34
+msgid "Both §0 and §1 hold, so §2. Choose it with §3 and then §4, unfold §5, and prove both parts with §6."
+msgstr "§0 和 §1 都成立，所以 §2。先用 §3 再用 §4 选择这一项，展开 §5，并用 §6 证明两个部分。"
+
+#. §0: `right`
+#. §1: `left`
+#. §2: `rw [indifferent]`
+#. §3: `constructor`
+#. §4: `exact «{hxy}»`
+#. §5: `exact «{hyx}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:35
+msgid "Type §0, §1, §2 and §3. Then §4 and §5."
+msgstr "输入 §0、§1、§2 和 §3。然后输入 §4 和 §5。"
+
+#. §0: `«{hyx}»`
+#. §1: `«{y}» ≽ «{x}»`
+#. §2: `not_weak_then_strict`
+#. §3: `«{x}» ≻ «{y}»`
+#. §4: `left`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:42
+msgid "§0 says that §1 fails, so §2 gives §3. Choose it with §4."
+msgstr "§0 表明 §1 不成立，所以 §2 给出 §3。用 §4 选择这一项。"
+
+#. §0: `«{hxy}»`
+#. §1: `«{x}» ≽ «{y}»`
+#. §2: `not_weak_then_strict`
+#. §3: `«{y}» ≻ «{x}»`
+#. §4: `right`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:55
+msgid "§0 says that §1 fails, so §2 gives §3. Choose it with §4 twice."
+msgstr "§0 表明 §1 不成立，所以 §2 给出 §3。用两次 §4 选择这一项。"
+
+#. §0: `right`
+#. §1: `right`
+#. §2: `exact (not_weak_then_strict (w := w) (p := p) h hp) «{hxy}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:56
+msgid "Type §0, §1, then §2."
+msgstr "输入 §0、§1，然后输入 §2。"
+
+#. §0: `hxy`
+#. §1: `rcases trichotomy (w := w) (p := p) h hp «{x}» «{y}» with hs | hi | hr`
+#. §2: `hxy`
+#. §3: `hi`
+#. §4: `hr`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:26
+msgid "Introduce §0, then use §1. The first case contradicts §2. In the second, use the reverse comparison in §3. In the third, unfold strict preference in §4 and use its first component."
+msgstr "引入 §0，然后使用 §1。第一种情况与 §2 矛盾。第二种情况中，使用 §3 所含的反向比较。第三种情况中，在 §4 中展开严格偏好，并使用它的第一个分量。"
+
+#. §0: `«{hs}»`
+#. §1: `«{hxy}»`
+#. §2: `contradiction`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:30
+msgid "§0 contradicts §1: type §2."
+msgstr "§0 与 §1 矛盾：输入 §2。"
+
+#. §0: `indifferent`
+#. §1: `«{hi}»`
+#. §2: `rw [indifferent] at «{hi}»`
+#. §3: `«{hi}».2`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:32
+msgid "Unfold §0 in §1 with §2. Its second component §3 is the reverse comparison."
+msgstr "用 §2 在 §1 中展开 §0。它的第二个分量 §3 就是反向比较。"
+
+#. §0: `«{hr}»`
+#. §1: `rw [hp, strictPart] at «{hr}»`
+#. §2: `«{hr}».1`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:35
+msgid "Unfold strict preference in §0 with §1. Its first component §2 is the goal."
+msgstr "用 §1 在 §0 中展开严格偏好。它的第一个分量 §2 就是目标。"

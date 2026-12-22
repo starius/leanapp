@@ -24,15 +24,17 @@ msgstr "Скінченна множина не містить елементів
 msgid "A maximizer belongs to the menu."
 msgstr "Максимальний елемент належить меню."
 
-#. §0: `x`
-#. §1: `S`
+#. §0: `S`
+#. §1: `x ∈ S`
 #. §2: `y ∈ S`
 #. §3: `y ≻ x`
+#. §4: `isMaximizer p S x`
+#. §5: `x ∈ S ∧ ∀ y ∈ S, ¬ y ≻ x`
 #: Game/Levels/Choice/L01_MaximizerMem.lean:14
-msgid "A menu is a finite set of available options. A maximizer §0 belongs to the menu §1, and no §2 satisfies §3.\n"
+msgid "A menu is a finite set of available options. A maximizer of a menu §0 is an option §1 such that no §2 satisfies §3. In Lean, §4 is the conjunction §5.\n"
 "\n"
 "Extract the membership proof from the first part of the definition."
-msgstr "Меню — скінченна множина доступних альтернатив. Максимальний елемент §0 належить меню §1, і для жодного §2 не виконується §3.\n"
+msgstr "Меню — скінченна множина доступних альтернатив. Максимальний елемент меню §0 — це альтернатива §1, така що для жодного §2 не виконується §3. У Lean §4 — це кон’юнкція §5.\n"
 "\n"
 "Отримайте доведення належності з першої частини означення."
 
@@ -70,11 +72,14 @@ msgstr "Функція корисності ставить у відповідн
 msgid "After rewriting, each strict preference contains a negation of the reverse relation."
 msgstr "Після переписування кожна строга перевага містить заперечення слабкої переваги у зворотному напрямку."
 
-#. §0: `constructor`
-#. §1: `cases h y x`
+#. §0: `complete`
+#. §1: `h`
+#. §2: `x`
+#. §3: `y`
+#. §4: `hxy`
 #: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:28
-msgid "After §0, split the first goal using §1. One case gives the comparison you need. The other contradicts your hypothesis."
-msgstr "Після §0 розберіть першу ціль за випадками за допомогою §1. В одному випадку ви отримаєте потрібне порівняння. Інший суперечить вашій гіпотезі."
+msgid "Unfold §0 in §1, then introduce §2, §3 and the hypothesis §4."
+msgstr "Розкрийте означення §0 у §1, потім уведіть §2, §3 і гіпотезу §4."
 
 #: Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean:14
 msgid "An indifference hypothesis gives two weak preferences. What happens if you swap them?"
@@ -226,10 +231,6 @@ msgstr "Для повних переваг заперечення §0 рівно
 msgid "For complete, transitive weak preferences, every nonempty finite menu has a maximizer."
 msgstr "Якщо відношення слабкої переваги повне й транзитивне, то в кожному непорожньому скінченному меню є максимальний елемент."
 
-#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:26
-msgid "For the reverse direction, unfold strict preference and use the negation in its second component."
-msgstr "Для зворотного напрямку розкрийте означення строгої переваги та скористайтеся запереченням у другій частині."
-
 #: Game/Levels/Choice/L03_SingletonMaximizer.lean:22
 #: Game/Levels/Choice/L03_SingletonMaximizer.lean:37
 msgid "For the strict part of any weak relation, the sole available option is a maximizer."
@@ -277,7 +278,7 @@ msgstr "Як переваги впливають на вибір? Знайдіт
 #. §3: `Bottle.x'''`
 #. §4: `let L1 : Finset Bottle := {Bottle.x, Bottle.x', Bottle.x''}`
 #: Game/Levels/Choice/L06_KrepsNotCoherent.lean:51
-msgid "If a menu chooses one bottle and rejects another, coherence requires the second bottle to stay rejected on every menu containing both.\n"
+msgid "If the rule chooses one bottle from a menu and rejects another bottle on that menu, coherence requires the rejected bottle to stay unchosen on every menu containing both.\n"
 "\n"
 "Kreps’s rule first keeps the region with more bottles, choosing France in a tie. Among those bottles, if reds outnumber whites, it picks the most expensive red. Otherwise it picks the cheapest white.\n"
 "\n"
@@ -287,7 +288,7 @@ msgid "If a menu chooses one bottle and rejects another, coherence requires the 
 "- §3 is a French red costing 30.\n"
 "\n"
 "Find two menus that violate coherence. Use finite sets such as §4."
-msgstr "Якщо з винної карти обрали одну пляшку й відхилили іншу, то для узгодженості вибору другу пляшку треба відхиляти в кожній карті, що містить обидві.\n"
+msgstr "Якщо правило обирає з винної карти одну пляшку й відхиляє іншу пляшку з цієї карти, то для узгодженості вибору відхилену пляшку не можна обирати в жодній карті, що містить обидві.\n"
 "\n"
 "За правилом Крепса спочатку залишають вина з регіону з більшою кількістю пляшок, а за однакової кількості обирають Францію. Якщо серед цих вин червоних більше, ніж білих, обирають найдорожче червоне. В іншому разі обирають найдешевше біле.\n"
 "\n"
@@ -492,16 +493,20 @@ msgstr "Нехай відношення слабкої переваги тран
 #. §1: `y ∼ z`
 #. §2: `x ∼ z`
 #. §3: `apply`
-#. §4: `w x z`
-#. §5: `apply h x y z`
-#. §6: `y`
+#. §4: `x ≽ z`
+#. §5: `w x z`
+#. §6: `x ≽ z`
+#. §7: `transitive`
+#. §8: `h`
+#. §9: `apply h x y z`
+#. §10: `y`
 #: Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean:14
 msgid "Suppose §0 and §1. Use transitivity of weak preference to prove §2.\n"
 "\n"
-"The tactic §3 works backwards. To prove §4, try §5. The new goal asks for both comparisons through §6."
+"The tactic §3 works backwards. Here §4 is notation for §5. To prove §6, unfold §7 in §8 and then try §9. The new goal asks for both comparisons through §10."
 msgstr "Нехай §0 і §1. Доведіть §2 за допомогою транзитивності слабкої переваги.\n"
 "\n"
-"Тактика §3 рухається від цілі до передумов. Щоб довести §4, спробуйте §5. Нова ціль вимагає довести обидва порівняння з проміжною альтернативою §6."
+"Тактика §3 рухається від цілі до передумов. Тут §4 — позначення для §5. Щоб довести §6, розкрийте означення §7 у §8, а потім спробуйте §9. Нова ціль вимагає довести обидва порівняння з проміжною альтернативою §10."
 
 #: Game/Levels/Choice/L06_KrepsNotCoherent.lean:105
 msgid "The four bottles available for the wine lists."
@@ -562,11 +567,12 @@ msgstr "За умови транзитивності дві рівноцінні
 
 #. §0: `transitive`
 #. §1: `h`
-#. §2: `rw [hp, strictPart] at hxy ⊢`
-#. §3: `constructor`
+#. §2: `intro x y z hxy hyz`
+#. §3: `rw [hp, strictPart] at hxy ⊢`
+#. §4: `constructor`
 #: Game/Levels/PreferenceBasics/L05_StrictThenWeak.lean:23
-msgid "Unfold §0 in §1 and introduce the variables and hypotheses. Use §2, then §3."
-msgstr "Розкрийте означення §0 у §1 і введіть змінні й гіпотези. Застосуйте §2, потім §3."
+msgid "Unfold §0 in §1, then introduce the elements and hypotheses with §2. Use §3, then §4."
+msgstr "Розкрийте означення §0 у §1, потім уведіть елементи й гіпотези за допомогою §2. Далі застосуйте §3, потім §4."
 
 #. §0: `reflexive`
 #. §1: `x`
@@ -590,14 +596,6 @@ msgstr "Розкрийте означення §0, уведіть §1 і зас�
 #: Game/Levels/Utility/L05_IndifferentIffUtilityEq.lean:26
 msgid "Unfold §0. In one direction use the theorem §1; in the other use the equality to prove both weak preferences. The tactic §2 is a quick way to simplify with that equality."
 msgstr "Розкрийте означення §0. В одному напрямку застосуйте теорему §1. В іншому за допомогою рівності доведіть обидві слабкі переваги. Тактика §2 дає змогу швидко спростити ціль з урахуванням цієї рівності."
-
-#. §0: `x`
-#. §1: `y`
-#. §2: `by_cases`
-#. §3: `not_weak_then_strict`
-#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:24
-msgid "Use completeness on §0 and §1. Split on the reverse comparison with §2 and use §3 when it fails."
-msgstr "Застосуйте повноту до §0 і §1. За допомогою §2 розгляньте випадки залежно від того, чи виконується зворотне порівняння. Якщо ні, застосуйте §3."
 
 #. §0: `¬ y ≻ x`
 #. §1: `x ≽ y`
@@ -643,16 +641,18 @@ msgstr "Застосуйте §0, щоб довести обидві части�
 msgid "Use §0, then §1. Use §2 and supply the facts in reverse order."
 msgstr "Застосуйте §0, потім §1. Скористайтеся §2 і наведіть два факти у зворотному порядку."
 
-#. §0: `induction S using Finset.induction_on`
+#. §0: `classical`
+#. §1: `induction S using Finset.induction_on`
 #: Game/Levels/Choice/L04_ExistsMaximizer.lean:39
-msgid "Use §0. If the smaller menu is nonempty, compare the new option with its maximizer."
-msgstr "Застосуйте §0. Якщо менше меню непорожнє, порівняйте нову альтернативу з максимальним елементом цього меню."
+msgid "Start with §0, which lets Lean decide whether two options are equal. Then use §1: prove the claim for the empty menu, then for a menu with one more option."
+msgstr "Почніть із §0: так Lean зможе вирішувати, чи рівні дві альтернативи. Потім застосуйте §1: доведіть твердження для порожнього меню, а тоді для меню з ще однією альтернативою."
 
-#. §0: `trichotomy (w := w) (p := p) h hp x y`
-#. §1: `y ≽ x`
+#. §0: `x`
+#. §1: `y`
+#. §2: `constructor`
 #: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:23
-msgid "Use §0. The first case contradicts the hypothesis. Both remaining cases give §1."
-msgstr "Застосуйте §0. Перший випадок суперечить гіпотезі. Обидва інші дають §1."
+msgid "Introduce §0 and §1, then split the equivalence with §2."
+msgstr "Уведіть §0 і §1, потім розділіть еквівалентність за допомогою §2."
 
 #. §0: `constructor`
 #. §1: `¬ x ≻ x`
@@ -757,9 +757,11 @@ msgid "§0 names the next variable or assumption."
 msgstr "Тактика §0 дає ім’я наступній змінній або гіпотезі."
 
 #. §0: `rcases h with hx | hy`
+#. §1: `rcases h with ⟨x, hx⟩`
+#. §2: `rfl`
 #: Game/Metadata.lean:37
-msgid "§0 names the two cases of a disjunction."
-msgstr "Тактика §0 дає імена двом випадкам диз’юнкції."
+msgid "§0 names the two cases of a disjunction. §1 unpacks an existential or a conjunction, and the pattern §2 substitutes an equation."
+msgstr "Тактика §0 дає імена двом випадкам диз’юнкції. §1 розбирає твердження з квантором існування або кон’юнкцію, а шаблон §2 виконує підстановку за рівністю."
 
 #. §0: `decide`
 #: Game/Metadata.lean:67
@@ -836,3 +838,221 @@ msgstr "Тактика §0 використовує рівність, щоб у�
 #: Game/Metadata.lean:31
 msgid "§0 uses the conclusion of §1 to match the goal and asks you to prove its premises."
 msgstr "Тактика §0 зіставляє висновок §1 із ціллю і пропонує довести передумови."
+
+#. §0: `h`
+#. §1: `h.1`
+#: Game/Levels/Choice/L01_MaximizerMem.lean:42
+msgid "The hypothesis §0 is a conjunction. §1 is its first part."
+msgstr "Гіпотеза §0 — кон’юнкція. §1 — її перша частина."
+
+#. §0: `exact h.1`
+#: Game/Levels/Choice/L01_MaximizerMem.lean:43
+msgid "Type §0."
+msgstr "Введіть §0."
+
+#. §0: `rcases hS with ⟨x, hx⟩`
+#. §1: `hx : x ∈ ∅`
+#. §2: `simp at hx`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:43
+msgid "The empty menu has no element: §0 gives §1, and §2 closes the goal."
+msgstr "У порожньому меню немає елементів. Команда §0 дає гіпотезу §1, а §2 закриває ціль."
+
+#. §0: `«{T}»`
+#. §1: `by_cases hT : «{T}».Nonempty`
+#. §2: `«{T}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:47
+msgid "Is the smaller menu §0 nonempty? Split with §1. If it is, the induction hypothesis gives a maximizer of §2."
+msgstr "Чи непорожнє менше меню §0? Розгляньте обидва випадки за допомогою §1. Якщо так, припущення індукції дає максимальний елемент меню §2."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{m}»`
+#. §3: `by_cases ham : «{a}» ≻ «{m}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:50
+msgid "If the new option §0 beats §1, it is a maximizer of the larger menu; otherwise §2 still is. Split with §3."
+msgstr "Якщо нова альтернатива §0 має строгу перевагу над §1, то вона — максимальний елемент більшого меню; інакше ним і далі є §2. Розгляньте обидва випадки за допомогою §3."
+
+#. §0: `rw [complete] at h`
+#. §1: `intro x y hxy`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:29
+msgid "Type §0, then §1."
+msgstr "Введіть §0, потім §1."
+
+#. §0: `rw [hp, strictPart]`
+#. §1: `constructor`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:32
+msgid "Unfold strict preference with §0, then split the conjunction with §1."
+msgstr "Розкрийте означення строгої переваги за допомогою §0, потім розділіть кон’юнкцію за допомогою §1."
+
+#. §0: `«{y}»`
+#. §1: `«{x}»`
+#. §2: `rcases h «{y}» «{x}» with hyx | hxy'`
+#. §3: `«{hxy}»`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:35
+msgid "Completeness compares §0 and §1. §2 splits it into two named cases: one gives the comparison you need, the other contradicts §3."
+msgstr "Повнота порівнює §0 з §1. §2 розділяє це на два випадки з іменами: один дає потрібне порівняння, інший суперечить §3."
+
+#. §0: `«{hxy}»`
+#: Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean:39
+msgid "The second part is your hypothesis §0."
+msgstr "Друга частина — це ваша гіпотеза §0."
+
+#. §0: `hyx`
+#. §1: `hxy`
+#. §2: `hxy`
+#. §3: `rw [hp, strictPart] at hxy`
+#. §4: `hyx`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:39
+msgid "Reverse direction: introduce §0 and §1, then unfold strict preference in §2 with §3. Its second component contradicts §4."
+msgstr "Зворотний напрямок: уведіть §0 і §1, потім розкрийте означення строгої переваги в §2 за допомогою §3. Її друга частина суперечить §4."
+
+#. §0: `induction S using Finset.induction_on with`
+#. §1: `| empty =>`
+#. §2: `| @insert a T ha ih =>`
+#. §3: `a`
+#. §4: `T`
+#. §5: `ha : a ∉ T`
+#. §6: `ih`
+#. §7: `T`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
+msgid "Name the two cases of the induction, so that you can refer to their variables: write §0, then on the next lines §1 followed by the proof for the empty menu, and §2 followed by the proof for the larger menu. In the second case §3 is the new option, §4 the smaller menu, §5, and §6 says that §7 has a maximizer if it is nonempty."
+msgstr "Дайте назви двом випадкам індукції, щоб можна було посилатися на їхні змінні: напишіть §0, потім на наступних рядках §1, а після нього доведення для порожнього меню, і §2, а після нього доведення для більшого меню. У другому випадку §3 — нова альтернатива, §4 — менше меню, §5, а §6 стверджує, що меню §7 має максимальний елемент, якщо воно непорожнє."
+
+#. §0: `«{T}»`
+#. §1: `«{ih}»`
+#. §2: `«{hT}»`
+#. §3: `«{T}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:50
+msgid "The smaller menu §0 is nonempty, so the induction hypothesis §1 applies to §2 and gives a maximizer of §3."
+msgstr "Менше меню §0 непорожнє, тож припущення індукції §1 можна застосувати до §2, і воно дає максимальний елемент меню §3."
+
+#. §0: `«{T}»`
+#. §1: `«{a}»`
+#. §2: `Finset.not_nonempty_iff_eq_empty.mp «{hT}»`
+#. §3: `«{T}» = ∅`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:68
+msgid "The smaller menu §0 is empty, so the larger menu has the single option §1. §2 says §3; rewrite the goal with it."
+msgstr "Менше меню §0 порожнє, тож більше меню має єдину альтернативу §1. §2 стверджує §3; перепишіть ціль за його допомогою."
+
+#. §0: `insert «{a}» ∅`
+#. §1: `«{a}»`
+#. §2: `maximizer_singleton`
+#. §3: `«{a}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:71
+msgid "The menu §0 has the single option §1. Level 3, §2, says that §3 is its maximizer."
+msgstr "Меню §0 має єдину альтернативу §1. Рівень 3, §2, стверджує, що §3 — його максимальний елемент."
+
+#. §0: `complete`
+#. §1: `h`
+#. §2: `x`
+#. §3: `y`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:24
+msgid "First unfold §0 in §1, then introduce the two options §2 and §3."
+msgstr "Спершу розкрийте означення §0 у §1, потім уведіть дві альтернативи §2 і §3."
+
+#. §0: `intro x y`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:27
+msgid "Now introduce the two options with §0."
+msgstr "Тепер уведіть дві альтернативи за допомогою §0."
+
+#. §0: `«{x}» ≽ «{y}»`
+#. §1: `«{y}» ≽ «{x}»`
+#. §2: `rcases h «{x}» «{y}» with hxy | hyx`
+#. §3: `by_cases`
+#. §4: `not_weak_then_strict`
+#. §5: `A ∨ B ∨ C`
+#. §6: `A ∨ (B ∨ C)`
+#. §7: `left`
+#. §8: `«{x}» ≻ «{y}»`
+#. §9: `right`
+#. §10: `left`
+#. §11: `«{x}» ∼ «{y}»`
+#. §12: `right`
+#. §13: `«{y}» ≻ «{x}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:29
+msgid "Completeness gives §0 or §1: split these two cases with §2. In each case, split on the reverse comparison with §3 and use §4 when it fails. The goal §5 means §6: §7 chooses §8, §9 followed by §10 chooses §11, and §12 twice chooses §13."
+msgstr "Повнота дає §0 або §1: розгляньте ці два випадки за допомогою §2. У кожному випадку за допомогою §3 розгляньте випадки залежно від того, чи виконується зворотне порівняння, а якщо воно не виконується, застосуйте §4. Ціль §5 означає §6: §7 обирає §8, послідовність §9 і §10 обирає §11, а §12 двічі обирає §13."
+
+#. §0: `«{hxy}» : «{x}» ≽ «{y}»`
+#. §1: `by_cases hyx : «{y}» ≽ «{x}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:32
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:47
+msgid "Here §0. Split on the reverse comparison with §1."
+msgstr "Тут §0. За допомогою §1 розгляньте випадки залежно від того, чи виконується зворотне порівняння."
+
+#. §0: `«{hxy}» : «{x}» ≽ «{y}»`
+#. §1: `«{hyx}» : «{y}» ≽ «{x}»`
+#. §2: `«{x}» ∼ «{y}»`
+#. §3: `right`
+#. §4: `left`
+#. §5: `indifferent`
+#. §6: `constructor`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:34
+msgid "Both §0 and §1 hold, so §2. Choose it with §3 and then §4, unfold §5, and prove both parts with §6."
+msgstr "Виконуються і §0, і §1, тож §2. Оберіть цей варіант за допомогою §3, а потім §4, розкрийте означення §5 і доведіть обидві частини за допомогою §6."
+
+#. §0: `right`
+#. §1: `left`
+#. §2: `rw [indifferent]`
+#. §3: `constructor`
+#. §4: `exact «{hxy}»`
+#. §5: `exact «{hyx}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:35
+msgid "Type §0, §1, §2 and §3. Then §4 and §5."
+msgstr "Введіть §0, §1, §2 і §3. Потім §4 і §5."
+
+#. §0: `«{hyx}»`
+#. §1: `«{y}» ≽ «{x}»`
+#. §2: `not_weak_then_strict`
+#. §3: `«{x}» ≻ «{y}»`
+#. §4: `left`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:42
+msgid "§0 says that §1 fails, so §2 gives §3. Choose it with §4."
+msgstr "§0 стверджує, що §1 не виконується, тож §2 дає §3. Оберіть цей варіант за допомогою §4."
+
+#. §0: `«{hxy}»`
+#. §1: `«{x}» ≽ «{y}»`
+#. §2: `not_weak_then_strict`
+#. §3: `«{y}» ≻ «{x}»`
+#. §4: `right`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:55
+msgid "§0 says that §1 fails, so §2 gives §3. Choose it with §4 twice."
+msgstr "§0 стверджує, що §1 не виконується, тож §2 дає §3. Оберіть цей варіант, двічі застосувавши §4."
+
+#. §0: `right`
+#. §1: `right`
+#. §2: `exact (not_weak_then_strict (w := w) (p := p) h hp) «{hxy}»`
+#: Game/Levels/PreferenceBasics/L08_Trichotomy.lean:56
+msgid "Type §0, §1, then §2."
+msgstr "Введіть §0, §1, потім §2."
+
+#. §0: `hxy`
+#. §1: `rcases trichotomy (w := w) (p := p) h hp «{x}» «{y}» with hs | hi | hr`
+#. §2: `hxy`
+#. §3: `hi`
+#. §4: `hr`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:26
+msgid "Introduce §0, then use §1. The first case contradicts §2. In the second, use the reverse comparison in §3. In the third, unfold strict preference in §4 and use its first component."
+msgstr "Уведіть §0, потім скористайтеся §1. Перший випадок суперечить §2. У другому скористайтеся зворотним порівнянням із §3. У третьому розкрийте означення строгої переваги в §4 і скористайтеся її першою частиною."
+
+#. §0: `«{hs}»`
+#. §1: `«{hxy}»`
+#. §2: `contradiction`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:30
+msgid "§0 contradicts §1: type §2."
+msgstr "§0 суперечить §1: введіть §2."
+
+#. §0: `indifferent`
+#. §1: `«{hi}»`
+#. §2: `rw [indifferent] at «{hi}»`
+#. §3: `«{hi}».2`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:32
+msgid "Unfold §0 in §1 with §2. Its second component §3 is the reverse comparison."
+msgstr "Розкрийте означення §0 у §1 за допомогою §2. Друга частина, §3, — це зворотне порівняння."
+
+#. §0: `«{hr}»`
+#. §1: `rw [hp, strictPart] at «{hr}»`
+#. §2: `«{hr}».1`
+#: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:35
+msgid "Unfold strict preference in §0 with §1. Its first component §2 is the goal."
+msgstr "Розкрийте означення строгої переваги в §0 за допомогою §1. Її перша частина §2 — це ціль."
