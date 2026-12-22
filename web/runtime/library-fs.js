@@ -21,7 +21,7 @@ async function leanInstallLibraries(FS, base, packs, indexPath, childWorker) {
   io.onmessage = ({ data }) => { if (data.type === 'stats') self.leanWebLibraryStats = data.stats }
   const decoder = new TextDecoder()
   let cachedPack, cachedOffset = 0, cachedSize = 0
-  // the storage worker's crash: later reads fail at once instead of waiting for it
+  // the storage worker's crash or a timed-out read: later reads fail at once
   let failure
   io.onerror = event => {
     failure = event.message || 'Library storage worker failed'
@@ -55,7 +55,11 @@ async function leanInstallLibraries(FS, base, packs, indexPath, childWorker) {
       io.postMessage({ type: 'read', pack, offset: offset + done, length: count })
       while (Atomics.load(control, 0) === 1) {
         const status = Atomics.wait(control, 0, 1, 120000)
-        if (status === 'timed-out') fail(`Timed out loading Lean library ${pack}`)
+        if (status === 'timed-out') {
+          // A late answer would later pass for another request's: the channel stays failed.
+          failure = `Timed out loading Lean library ${pack}`
+          fail(failure)
+        }
       }
       const size = Atomics.load(control, 1)
       if (Atomics.load(control, 0) === 3) fail(decoder.decode(bytes.subarray(0, size)))

@@ -99,3 +99,43 @@ test('library read errors are EIO and never leave error text in the read-ahead c
   assert.equal(requests.length, count + 1)
   assert.match(errors.at(-1), /worker crashed/)
 })
+
+test('after a timed-out read, a late answer cannot serve a later read', async () => {
+  const packed = Uint8Array.from({ length: 4096 }, (_, i) => i % 251)
+  const nodes = new Map(), requests = []
+  let worker
+  class Worker {
+    constructor() { worker = this }
+    postMessage(data) {
+      if (data.type === 'init') {
+        this.control = new Int32Array(data.buffer, 0, 4)
+        this.output = new Uint8Array(data.buffer, 16)
+        queueMicrotask(() => this.onmessage({ data: { type: 'ready' } }))
+      } else requests.push(data)
+    }
+    answer({ offset, length }) {
+      this.output.set(packed.subarray(offset, offset + length))
+      Atomics.store(this.control, 1, length); Atomics.store(this.control, 0, 2)
+    }
+  }
+  class ErrnoError extends Error { constructor(errno) { super('FS error'); this.errno = errno } }
+  const FS = {
+    ErrnoError, mkdirTree() {},
+    createDataFile(dir, name) { nodes.set(dir + '/' + name, { stream_ops: {} }) },
+    lookupPath(path) { return { node: nodes.get(path) } },
+  }
+  // the 120 s wait without waiting: this worker only answers when the test says so
+  const atomics = { load: Atomics.load, store: Atomics.store, notify: Atomics.notify, wait: () => 'timed-out' }
+  const context = vm.createContext({ URL, Worker, SharedArrayBuffer, Int32Array, Uint8Array, Atomics: atomics, TextDecoder, TextEncoder,
+    console: { error() {} },
+    fetch: async () => ({ ok: true, json: async () => ({ version: 1, packs: { p: {}, q: {} }, files: { 'a.olean': ['p', 0, 2048], 'b.olean': ['q', 0, 2048] } }) }), self: {},
+  })
+  vm.runInContext(await readFile(new URL('../runtime/library-fs.js', import.meta.url), 'utf8'), context)
+  await context.leanInstallLibraries(FS, 'http://localhost/', ['p', 'q'], 'index.json', (...args) => new Worker(...args))
+  const target = new Uint8Array(64)
+  assert.throws(() => nodes.get('/content/a.olean').stream_ops.read({}, target, 0, 64, 0), error => error.errno === 29)
+  // pack p's answer arrives after the timeout
+  worker.answer(requests[0])
+  assert.throws(() => nodes.get('/content/b.olean').stream_ops.read({}, target, 0, 64, 0), error => error.errno === 29)
+  assert.equal(requests.length, 1, 'no request after the channel failed')
+})
