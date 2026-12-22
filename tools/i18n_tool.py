@@ -150,34 +150,42 @@ SYMBOLS = "⊗†⟨⟩∀∃→↔≠≤≥∧∨¬∈∉⊆∘ℕℤℚℝℂ�
 REPLACEMENT_GLYPHS = "\u2047\ufffd"
 
 
-def markdown_tables(text):
-    """Table shapes and integer cells, excluding protected code/math blocks."""
-    def cells(line):
-        parts = re.split(r"(?<!\\)\|", line.strip())
-        if len(parts) < 2:
-            return None
-        if not parts[0].strip():
-            parts.pop(0)
-        if parts and not parts[-1].strip():
-            parts.pop()
-        return [part.strip() for part in parts]
+def table_cells(line):
+    """The cells of a line as a Markdown table row (outer pipes optional), or None"""
+    parts = re.split(r"(?<!\\)\|", line.strip())
+    if len(parts) < 2:
+        return None
+    if not parts[0].strip():
+        parts.pop(0)
+    if parts and not parts[-1].strip():
+        parts.pop()
+    return [part.strip() for part in parts]
 
-    lines, tables, index = text.splitlines(), [], 1
+
+def table_spans(lines):
+    """[(first, end)] line ranges of the Markdown tables among `lines`: a header row, a
+    separator row (at first + 1) and the rows up to the first line without a pipe"""
+    spans, index = [], 1
     while index < len(lines):
-        separator = cells(lines[index])
-        header = cells(lines[index - 1])
+        separator = table_cells(lines[index])
+        header = table_cells(lines[index - 1])
         if not (header and separator and len(separator) >= 2
                 and all(re.fullmatch(r":?-{3,}:?", cell) for cell in separator)):
             index += 1
             continue
-        rows = [header, separator]
+        first = index - 1
         index += 1
-        while index < len(lines):
-            row = cells(lines[index])
-            if row is None:
-                break
-            rows.append(row)
+        while index < len(lines) and table_cells(lines[index]) is not None:
             index += 1
+        spans.append((first, index))
+    return spans
+
+
+def markdown_tables(text):
+    """Table shapes and integer cells, excluding protected code/math blocks."""
+    lines, tables = text.splitlines(), []
+    for first, end in table_spans(lines):
+        rows = [table_cells(line) for line in lines[first:end]]
         numbers = {(r, c): cell for r, row in enumerate(rows) for c, cell in enumerate(row)
                    if re.fullmatch(r"[+-]?(?:[0-9]+|0x[0-9a-fA-F]+)", cell)}
         tables.append(([len(row) for row in rows], numbers))

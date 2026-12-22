@@ -24,6 +24,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'content'))
 import i18n_po
+from i18n_tool import table_spans
 
 RAW_NOTATION = r'\|[^|⟩\n]{1,32}⟩|⟨[^|⟨\n]{1,32}\||\b(?:ket[01]|bra[01]|JointProb|afterRecord|totalWeight|[A-Z][₀-₉]+|[A-Za-z]+=[01]|[a-z0-9]+/[a-z0-9]+)\b|[ℂℝℚℤℕ⊗†]'
 BARE_IDENTIFIERS = re.compile(
@@ -35,9 +36,10 @@ IMMUTABLE = re.compile(
     + '|' + BARE_IDENTIFIERS.pattern)
 SENTENCE = re.compile(r'(?<=[.!?])\s+(?=[A-Z«§])')
 PREFIX = re.compile(r'^(\s*(?:#{1,6}\s+|(?:[*+-]|\d+\.)\s+|>\s+))')
-TABLE_ROW = re.compile(r'^\s*\|')
-TABLE_SEPARATOR = re.compile(r'^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$')
-UNTRANSLATED_CELL = re.compile(r'[\s\d.,:;+\-−×·/%=<>≤≥()\[\]]*')
+# a table cell of numbers (also hexadecimal: 0xCAFE) and symbols is not translated
+UNTRANSLATED_CELL = re.compile(r'(?:[+-]?0[xX][0-9a-fA-F]+\b|[\s\d.,:;+\-−×·/%=<>≤≥()\[\]])*')
+# a cell's pipes; not the pipe of a ket |ψ⟩ or a bra ⟨ψ| in it, nor an escaped one
+CELL = re.compile(r'(?:\|[^|⟩\n]{1,32}⟩|⟨[^|⟨\n]{1,32}\||\\\||[^|])+|\|')
 
 
 def protected(text):
@@ -59,13 +61,11 @@ def restored(text, values):
 
 
 def table_row(line):
-    """A Markdown table row: its pipes, separator rows and numeric cells fixed, the text of
-    the other cells to translate."""
-    if TABLE_SEPARATOR.match(line):
-        return [(False, line)]
+    """A Markdown table row (outer pipes optional): its pipes and numeric cells fixed, the text
+    of the other cells to translate."""
     out = []
-    for i, cell in enumerate(re.split(r'(?<!\\)(\|)', line)):
-        if i % 2 or UNTRANSLATED_CELL.fullmatch(cell):
+    for cell in CELL.findall(line):
+        if cell == '|' or UNTRANSLATED_CELL.fullmatch(cell):
             out.append((False, cell))
             continue
         text = cell.strip()
@@ -77,14 +77,19 @@ def table_row(line):
 
 def parts(text):
     """Paragraphs/sentences and fixed whitespace/Markdown prefixes, in order; a table's
-    structure is fixed and only its cells' text is translated."""
+    structure is fixed and only its cells' text is translated. Tables are found as
+    i18n_tool's check finds them: a header row followed by a separator row."""
     out = []
     for paragraph in re.split(r'(\n[ \t]*\n)', text.replace('\\\\', '\\')):
         if not paragraph.strip():
             out.append((False, paragraph))
             continue
         lines = paragraph.strip().splitlines()
-        markdown = any(PREFIX.match(line) or TABLE_ROW.match(line) for line in lines)
+        rows, separators = set(), set()
+        for first, end in table_spans(lines):
+            rows.update(range(first, end))
+            separators.add(first + 1)
+        markdown = bool(rows) or any(PREFIX.match(line) for line in lines)
         blocks = lines if markdown else [' '.join(line.strip() for line in lines)]
         leading = re.match(r'^\s*', paragraph)[0]
         trailing = re.search(r'\s*$', paragraph)[0]
@@ -93,7 +98,10 @@ def parts(text):
             if i:
                 out.append((False, '\n'))
             block = block.strip()
-            if TABLE_ROW.match(block):
+            if i in separators:
+                out.append((False, block))
+                continue
+            if i in rows:
                 out.extend(table_row(block))
                 continue
             prefix = PREFIX.match(block)

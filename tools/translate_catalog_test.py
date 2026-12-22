@@ -55,6 +55,34 @@ class ProtectedTextTest(unittest.TestCase):
         self.assertEqual(drafted.splitlines()[2:6],
                          ['| SENT | WEIGHT |', '|---|:---:|', '| FIRST OUTPUT | 1 |', '| `A \\| B` | 2.5 |'])
 
+    def test_table_without_outer_pipes(self):
+        text = 'Sent | Weight\n--- | ---:\nFirst output | 1'
+        chunks = parts(text)
+        self.assertEqual(''.join(s for _, s in chunks), text)
+        self.assertEqual([s for yes, s in chunks if yes], ['Sent', 'Weight', 'First output'])
+        self.assertIn((False, '--- | ---:'), chunks)
+
+    def test_kets_outside_tables_keep_their_protection(self):
+        text = '|ψ⟩ is a state. It is normalized.\n|0⟩ and |1⟩ span the space.'
+        chunks = parts(text)
+        self.assertEqual(''.join(s for _, s in chunks).replace('\n', ' '), text.replace('\n', ' '))
+        translatable = [s for yes, s in chunks if yes]
+        self.assertEqual(translatable[0], '|ψ⟩ is a state.')
+        self.assertIn('|0⟩ and |1⟩ span the space.', translatable[1])
+        encoded, values = protected(translatable[0])
+        self.assertNotIn('ψ', encoded)
+        self.assertEqual(restored(encoded, values), translatable[0])
+        # in a table cell, a ket's pipe is not a column
+        row = parts('| State | Amplitude |\n|---|---|\n| |ψ⟩ here | 1 |')
+        self.assertIn('|ψ⟩ here', [s for yes, s in row if yes])
+
+    def test_hexadecimal_cells_are_not_translated(self):
+        text = '| Opcode | Value |\n|---|---|\n| OP_RETURN marker | 0x6a |\n| Magic | 0xCAFE |'
+        chunks = parts(text)
+        self.assertEqual(''.join(s for _, s in chunks), text)
+        translatable = [s for yes, s in chunks if yes]
+        self.assertEqual(translatable, ['Opcode', 'Value', 'OP_RETURN marker', 'Magic'])
+
 
 if __name__ == '__main__':
     unittest.main()
