@@ -56,6 +56,23 @@ class NoticesTest(unittest.TestCase):
             self.assertNotEqual(failed.returncode, 0)
             self.assertIn('Missing game manifest', failed.stderr)
 
+    def test_lake_package_without_license_files_fails(self):
+        """a package without license texts is reported, whether it has an entry or not"""
+        for name in ['GameServer', 'unknown']:
+            with self.subTest(package=name), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                command = fixture(root)
+                package = root / 'games/alice__quantum/game/.lake/packages' / name
+                package.mkdir(exist_ok=True)
+                (package / 'LICENSE').unlink(missing_ok=True)
+                (package / 'README.md').write_text('no license here')
+                failed = subprocess.run(command, capture_output=True, text=True)
+                self.assertNotEqual(failed.returncode, 0)
+                expected = ('Missing license texts for GameServer' if name == 'GameServer'
+                            else 'Lake package unknown: neither an entry')
+                self.assertIn(expected, failed.stderr)
+                self.assertFalse((root / 'out/notices.txt').exists())
+
     def test_licenses_md_and_components(self):
         """As the APK's notices: LICENSES.md, then the texts; the credits by the groups of
         credits/components.json, with the attribution of the CC BY illustrations"""

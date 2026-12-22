@@ -92,7 +92,7 @@ for game in json.loads(a.games_config.read_text())['games']:
     # the games' credits come from content/games.json (web/package.py)
     tree(f"{game['owner']}/{game['repo']}", directory, listed=False)
     for dependency in sorted((workspace / '.lake/packages').iterdir()):
-        if not (dependency.is_dir() and license_files(dependency)):
+        if not dependency.is_dir():
             continue
         # as the APK's credits: a Lake package has an entry, or only builds the content (its
         # notice, as its source is distributed, but no entry on the About page)
