@@ -1,0 +1,468 @@
+diff --git a/game/Game.lean b/game/Game.lean
+--- a/game/Game.lean
++++ b/game/Game.lean
+@@ -24,7 +24,7 @@
+ states are unnormalised, so every concrete fact can be computed exactly."
+ 
+ Languages "en"
+-CaptionShort "Quantum Computing Game"
++CaptionShort "Interference, measurement and quantum protocols"
+ CaptionLong "Learn quantum computing by proving it. Explore interference, measurement, BB84 and superdense coding through 74 exercises that build on earlier results. We introduce Lean tactics and exact complex arithmetic as we need them."
+ Prerequisites "No prior quantum computing or Lean experience required. Familiarity with basic algebra is helpful."
+ 
+diff --git a/game/Game/Doc/Definitions.lean b/game/Game/Doc/Definitions.lean
+--- a/game/Game/Doc/Definitions.lean
++++ b/game/Game/Doc/Definitions.lean
+@@ -173,7 +173,8 @@
+ /-- Measuring in `Z` with outcome `1`: delete `α`, keep `β`. -/
+ DefinitionDoc Game.Quantum.collapse1 as "collapse1" in "Measurement"
+ 
+-/-- A fraction `num/den` (denominators are always positive in this game). -/
++/-- A fraction `num/den`. We require `den > 0` when interpreting it as a probability. The
++type itself does not enforce this. -/
+ DefinitionDoc Game.Quantum.Frac as "Frac" in "BB84"
+ 
+ /-- Division of fractions. -/
+@@ -210,8 +211,8 @@
+ /-- The output a perfect copy would need: `q ⊗ q`. -/
+ DefinitionDoc Game.Quantum.perfectCopy as "perfectCopy" in "BB84"
+ 
+-/-- Two two-qubit states lie on the same ray (are equal up to a scalar):
+-all 2×2 cross products of their amplitudes agree. -/
++/-- Two nonzero two-qubit states lie on the same ray (are equal up to a scalar) exactly when,
++for every pair of components, the two cross products of their amplitudes agree. -/
+ DefinitionDoc Game.Quantum.SameRay as "SameRay" in "BB84"
+ 
+ /-- The `Z` basis `{|0⟩, |1⟩}`. -/
+diff --git a/game/Game/Doc/Tactics.lean b/game/Game/Doc/Tactics.lean
+--- a/game/Game/Doc/Tactics.lean
++++ b/game/Game/Doc/Tactics.lean
+@@ -4,7 +4,7 @@
+ `NewTactic` / `OnlyTactic` needs a `TacticDoc` entry here (or a docstring of its own),
+ otherwise the build reports it as undocumented. -/
+ 
+-/-- Closes a goal `a = a` (or any goal true by definitional/computational
++/-- Closes a goal `a = a` (or any equality whose sides agree by definitional/computational
+ unfolding) by checking both sides reduce to the same normal form.
+ 
+ Example: `H ket0 = plus` is closed by `rfl`, because both sides compute to `⟨1, 1⟩`. -/
+@@ -79,7 +79,7 @@
+ TacticDoc refine
+ 
+ /-- `ext` proves an equality of structures (qubits, amplitudes, …) by proving that
+-all the components are equal. For two qubits it produces four goals:
++corresponding components are equal. For two qubits it produces four goals:
+ the real and imaginary parts of `α` and of `β`.
+ 
+ The combinator `t₁ <;> t₂` runs `t₂` on *every* goal produced by `t₁`, so
+diff --git a/game/Game/Levels/Amplitudes/L04_INeOne.lean b/game/Game/Levels/Amplitudes/L04_INeOne.lean
+--- a/game/Game/Levels/Amplitudes/L04_INeOne.lean
++++ b/game/Game/Levels/Amplitudes/L04_INeOne.lean
+@@ -10,10 +10,10 @@
+ `i` has weight `1`, just like `1` and `−1`. But it is not a real sign: `i · i` is not
+ `1`.
+ 
+-`a ≠ b` means `¬ (a = b)`, *it is not the case that `a = b`*. `rfl` only proves
+-equalities, so it cannot help here.
++`a ≠ b` means `¬ (a = b)`, *it is not the case that `a = b`*. `rfl` proves
++equalities, not their negations, so it cannot help here.
+ 
+-The tactic `decide` evaluates a statement without variables to `true` or `false`
++The tactic `decide` evaluates a decidable statement without variables to `true` or `false`
+ and closes the goal if the answer is `true`. It works for `=`, `≠`, `∧`, `∨`, `<`, …
+ on concrete values.
+ "
+diff --git a/game/Game/Levels/Amplitudes/L05_Phases.lean b/game/Game/Levels/Amplitudes/L05_Phases.lean
+--- a/game/Game/Levels/Amplitudes/L05_Phases.lean
++++ b/game/Game/Levels/Amplitudes/L05_Phases.lean
+@@ -8,7 +8,7 @@
+ 
+ Introduction "
+ An amplitude `c` with `|c|² = 1` is called a **phase**. Multiplying by a phase
+-changes an amplitude but not its weight. The four phases among the Gaussian integers
++may change an amplitude, but never its weight. The four phases among the Gaussian integers
+ are `1`, `−1`, `i` and `−i`.
+ 
+ The goal `∀ c ∈ [1, -1, I, -I], normSq c = 1` reads *for every `c` in the list
+diff --git a/game/Game/Levels/Amplitudes/L09_MulConj.lean b/game/Game/Levels/Amplitudes/L09_MulConj.lean
+--- a/game/Game/Levels/Amplitudes/L09_MulConj.lean
++++ b/game/Game/Levels/Amplitudes/L09_MulConj.lean
+@@ -27,8 +27,8 @@
+   ext <;> simp <;> grind
+ 
+ Conclusion "
+-Remember this one. When we measure qubits, the *bra* `⟨φ|` will be the conjugate of the
+-*ket* `|φ⟩` for exactly this reason.
++Remember this one. When we measure qubits, the *bra* `⟨φ|` will use the conjugates of the
++amplitudes of the *ket* `|φ⟩` for exactly this reason.
+ "
+ 
+ end Game.Quantum
+diff --git a/game/Game/Levels/BB84/L06_NoCloningRay.lean b/game/Game/Levels/BB84/L06_NoCloningRay.lean
+--- a/game/Game/Levels/BB84/L06_NoCloningRay.lean
++++ b/game/Game/Levels/BB84/L06_NoCloningRay.lean
+@@ -8,8 +8,8 @@
+ 
+ Introduction "
+ Maybe the cloner is right *up to a scalar*, which would be physically the same state?
+-`SameRay s t` says that `s` and `t` are multiples of each other: all 2×2 cross products of
+-their amplitudes agree.
++`SameRay s t` says that `s` and `t` are multiples of each other (for nonzero states): for
++every pair of components, the two cross products of their amplitudes agree.
+ 
+ Show that the cloner fails even in this weak sense, for `|+⟩` and for `|−⟩`.
+ "
+diff --git a/game/Game/Levels/BB84/L08_EveWrongBasis.lean b/game/Game/Levels/BB84/L08_EveWrongBasis.lean
+--- a/game/Game/Levels/BB84/L08_EveWrongBasis.lean
++++ b/game/Game/Levels/BB84/L08_EveWrongBasis.lean
+@@ -2,7 +2,7 @@
+ 
+ World "BB84"
+ Level 8
+-Title "Build Eve’s error from the Born rule"
++Title "Build the error Eve causes from the Born rule"
+ 
+ namespace Game.Quantum
+ 
+@@ -10,10 +10,10 @@
+ 
+ This level practises reusing measurement theorems, so decide is disabled. Save the probability facts with have, then unfold Prob and simplify the fraction bookkeeping before using grind. Fractions keep their raw numerators and denominators, so Frac.Eqv compares them by cross multiplication. Optional hints give the longer simplification commands."
+ 
+-/-- Build Eve’s error from the Born rule. -/
++/-- Build the error Eve causes from the Born rule. -/
+ TheoremDoc Game.Quantum.eve_basis_errors as "eve_basis_errors" in "BB84"
+ 
+-/-- Build Eve’s error from the Born rule. -/
++/-- Build the error Eve causes from the Born rule. -/
+ Statement eve_basis_errors (basis : Basis) (bit : Bool) :
+     Frac.Eqv (errorGiven (basisState basis bit) (basisState basis (!bit))
+       (basisVectors basis)) ⟨0, 1⟩ ∧
+diff --git a/game/Game/Levels/BB84/L09_TwentyFive.lean b/game/Game/Levels/BB84/L09_TwentyFive.lean
+--- a/game/Game/Levels/BB84/L09_TwentyFive.lean
++++ b/game/Game/Levels/BB84/L09_TwentyFive.lean
+@@ -2,7 +2,7 @@
+ 
+ World "BB84"
+ Level 9
+-Title "Average the disturbance we proved"
++Title "Average the error rates we proved"
+ 
+ namespace Game.Quantum
+ 
+@@ -10,10 +10,10 @@
+ 
+ As in the previous exercise, decide is disabled so that we practise theorem reuse. Fraction operations still need simplification: unfold alone leaves nested numerators and denominators that grind cannot compute. Use simp on both the saved result and the goal before grind."
+ 
+-/-- Average the disturbance we proved. -/
++/-- Average the error rates we proved. -/
+ TheoremDoc Game.Quantum.eve_25_percent as "eve_25_percent" in "BB84"
+ 
+-/-- Average the disturbance we proved. -/
++/-- Average the error rates we proved. -/
+ Statement eve_25_percent (basis : Basis) (bit : Bool) :
+     Frac.Eqv (eveError (basisState basis bit) (basisState basis (!bit))) ⟨1, 4⟩ := by
+   Hint "Save both conditional error results: `have h := eve_basis_errors basis bit`."
+diff --git a/game/Game/Levels/BB84/L10_AnyMix.lean b/game/Game/Levels/BB84/L10_AnyMix.lean
+--- a/game/Game/Levels/BB84/L10_AnyMix.lean
++++ b/game/Game/Levels/BB84/L10_AnyMix.lean
+@@ -42,8 +42,8 @@
+   grind
+ 
+ Conclusion "
+-Whatever strategy Eve picks, intercept-resend costs her a 25% error rate. She cannot
+-hide.
++However Eve mixes the two bases, Bob's error probability on a sifted bit is 25% when
++averaged over Alice's two equally likely bases.
+ "
+ 
+ end Game.Quantum
+diff --git a/game/Game/Levels/BB84/L11_CatchingEve.lean b/game/Game/Levels/BB84/L11_CatchingEve.lean
+--- a/game/Game/Levels/BB84/L11_CatchingEve.lean
++++ b/game/Game/Levels/BB84/L11_CatchingEve.lean
+@@ -31,10 +31,10 @@
+ We have progressed from `rfl` to the Helstrom bound and from `|+⟩` to quantum key distribution:
+ 
+ * superposition is not ignorance, and relative phase is physical,
+-* which-path records destroy interference through entanglement,
++* complete which-path records destroy interference through entanglement,
+ * non-orthogonal states cannot be read reliably, or copied,
+-* so any eavesdropper on BB84 leaves a fingerprint, and 49 checked bits are enough to
+-  catch intercept-resend with probability above 99.9999%.
++* so an intercept-resend eavesdropper on BB84 leaves a fingerprint, and 49 independently
++  checked bits are enough to catch her with probability above 99.9999%.
+ "
+ 
+ NewDefinition Game.Quantum.survive
+diff --git a/game/Game/Levels/Entanglement/L02_Bell.lean b/game/Game/Levels/Entanglement/L02_Bell.lean
+--- a/game/Game/Levels/Entanglement/L02_Bell.lean
++++ b/game/Game/Levels/Entanglement/L02_Bell.lean
+@@ -6,7 +6,7 @@
+ 
+ namespace Game.Quantum
+ 
+-Introduction "The state |00⟩ + |11⟩ is a Bell pair. Its two amplitudes are 1 in our unnormalised model; each joint outcome will therefore have probability 1/2. We have already prepared this state: it is the which-path record afterRecord. We now interpret that earlier result as a resource for quantum communication."
++Introduction "The state |00⟩ + |11⟩ is a Bell pair. Its two nonzero amplitudes are 1 in our unnormalised model; each of the joint outcomes 00 and 11 will therefore have probability 1/2. We have already prepared this state: it is the which-path record afterRecord. We now interpret that earlier result as a resource for quantum communication."
+ 
+ /-- Meet a familiar Bell pair. -/
+ TheoremDoc Game.Quantum.bell_amplitudes as "bell_amplitudes" in "Entanglement"
+diff --git a/game/Game/Levels/Entanglement/L03_Correlations.lean b/game/Game/Levels/Entanglement/L03_Correlations.lean
+--- a/game/Game/Levels/Entanglement/L03_Correlations.lean
++++ b/game/Game/Levels/Entanglement/L03_Correlations.lean
+@@ -6,7 +6,7 @@
+ 
+ namespace Game.Quantum
+ 
+-Introduction "Alice and Bob each see a random bit, but their results agree. JointProb divides an outcome weight by the total weight, expressed by cross multiplication. Prove that 00 and 11 each have probability 1/2, while 01 and 10 are impossible. Use our Bell-amplitude theorem instead of expanding how the state was prepared."
++Introduction "Alice and Bob each see a random bit, but their results agree. JointProb says that an outcome's probability is its weight divided by the total weight, written by cross multiplication. Prove that 00 and 11 each have probability 1/2, while 01 and 10 are impossible. Use our Bell-amplitude theorem instead of expanding how the state was prepared."
+ 
+ /-- Random, but together. -/
+ TheoremDoc Game.Quantum.bell_correlations as "bell_correlations" in "Entanglement"
+diff --git a/game/Game/Levels/Entanglement/L05_AliceFlip.lean b/game/Game/Levels/Entanglement/L05_AliceFlip.lean
+--- a/game/Game/Levels/Entanglement/L05_AliceFlip.lean
++++ b/game/Game/Levels/Entanglement/L05_AliceFlip.lean
+@@ -6,7 +6,7 @@
+ 
+ namespace Game.Quantum
+ 
+-Introduction "Alice acts on her half only. X₁ exchanges her 0 and 1 amplitudes, turning |00⟩ + |11⟩ into |10⟩ + |01⟩. This will encode the flip bit of a two-bit message."
++Introduction "Alice acts on her half only. X₁ flips her bit in every joint basis state: for each value of Bob's bit, it exchanges the amplitudes of her 0 and her 1, turning |00⟩ + |11⟩ into |10⟩ + |01⟩. This will encode the flip bit of a two-bit message."
+ 
+ /-- Alice flips her qubit. -/
+ TheoremDoc Game.Quantum.alice_flip as "alice_flip" in "Entanglement"
+diff --git a/game/Game/Levels/Interferometer/L10_NotProduct.lean b/game/Game/Levels/Interferometer/L10_NotProduct.lean
+--- a/game/Game/Levels/Interferometer/L10_NotProduct.lean
++++ b/game/Game/Levels/Interferometer/L10_NotProduct.lean
+@@ -2,7 +2,7 @@
+ 
+ World "Interferometer"
+ Level 10
+-Title "No photon state, no chip state"
++Title "No pure photon or chip state"
+ 
+ namespace Game.Quantum
+ 
+diff --git a/game/Game/Levels/Interferometer/L13_OceanBoth.lean b/game/Game/Levels/Interferometer/L13_OceanBoth.lean
+--- a/game/Game/Levels/Interferometer/L13_OceanBoth.lean
++++ b/game/Game/Levels/Interferometer/L13_OceanBoth.lean
+@@ -7,7 +7,7 @@
+ namespace Game.Quantum
+ 
+ Introduction "
+-Combine both: phase-kick the chip, then flip it. The `D1` rate is still unchanged.
++Combine both: first the phase kick on the chip, then the bit flip. The `D1` rate is still unchanged.
+ 
+ No unfolding needed: `rw` with the two previous theorems, in the right order.
+ "
+diff --git a/game/Game/Levels/Interferometer/L14_SloppyExtremes.lean b/game/Game/Levels/Interferometer/L14_SloppyExtremes.lean
+--- a/game/Game/Levels/Interferometer/L14_SloppyExtremes.lean
++++ b/game/Game/Levels/Interferometer/L14_SloppyExtremes.lean
+@@ -14,7 +14,7 @@
+ * `sD0 u v = ‖u + v‖²` is the `D0` weight,
+ * `sD1 u v = ‖u − v‖²` is the `D1` weight,
+ 
+-where `normSqV u = w0 u + w1 u` is the squared length, built from `vadd` and `vsub`.
++where `normSqV u = w0 u + w1 u` is the squared length, and `vadd` and `vsub` add and subtract the chip states.
+ `overlapRe u v` is the real part of the inner product `⟨u|v⟩`.
+ 
+ Check the two extremes: no record at all (`u = v`) keeps `D1` dark; a perfect record
+diff --git a/game/Game/Levels/Interferometer/L16_Visibility.lean b/game/Game/Levels/Interferometer/L16_Visibility.lean
+--- a/game/Game/Levels/Interferometer/L16_Visibility.lean
++++ b/game/Game/Levels/Interferometer/L16_Visibility.lean
+@@ -2,31 +2,36 @@
+ 
+ World "Interferometer"
+ Level 16
+-Title "Visibility equals overlap"
++Title "Visibility and overlap"
+ 
+ namespace Game.Quantum
+ 
+ Introduction "
+ **Boss.** For *any* chip states `u` and `v`:
+ 
+-* `D0 − D1 = 4 · Re⟨u|v⟩`: the interference signal is exactly the overlap of the two
+-  records,
++* `D0 − D1 = 4 · Re⟨u|v⟩`: the interference signal is four times the real part of the
++  overlap of the two records,
+ * `D0 + D1 = 2 · (‖u‖² + ‖v‖²)`: the total does not depend on the overlap at all.
+ 
+-The more information the record gives us about the path (the smaller the overlap),
+-the less interference we observe.
++For normalised records, `‖u‖ = ‖v‖ = 1`, the signed detector contrast
++`(D0 − D1) / (D0 + D1)` equals `Re⟨u|v⟩` at this phase setting. In the usual experiment,
++varying the relative phase gives fringe visibility `|⟨u|v⟩|`. More distinguishable records
++give lower visibility.
+ 
+-Recipe: unfold *everything* down to `normSq`, `simp`, then split and `grind`.
++Unfold the definitions down to and including `normSq`. Run `simp`, split the goal with
++`constructor`, and use `grind` on each half.
+ "
+ 
+ /-- `visibility_eq_overlap`
+ 
+-Interference visibility equals record overlap. -/
++The detector difference is four times the real part of the record overlap, and the total
++does not depend on the overlap. -/
+ TheoremDoc Game.Quantum.visibility_eq_overlap as "visibility_eq_overlap" in "Interferometer"
+ 
+ /-- `visibility_eq_overlap`
+ 
+-Interference visibility equals record overlap. -/
++The detector difference is four times the real part of the record overlap, and the total
++does not depend on the overlap. -/
+ Statement visibility_eq_overlap (u v : Qubit) :
+     sD0 u v - sD1 u v = 4 * overlapRe u v ∧
+     sD0 u v + sD1 u v = 2 * (normSqV u + normSqV v) := by
+diff --git a/game/Game/Levels/Measurement/L01_Bracket.lean b/game/Game/Levels/Measurement/L01_Bracket.lean
+--- a/game/Game/Levels/Measurement/L01_Bracket.lean
++++ b/game/Game/Levels/Measurement/L01_Bracket.lean
+@@ -7,13 +7,13 @@
+ namespace Game.Quantum
+ 
+ Introduction "
+-A general measurement asks a state `ψ` the question *are you `φ`?*. The answer is
+-governed by the **bracket**
++Here we ask whether the state `ψ` passes the test for `φ`. The answer is governed by
++the **bracket**
+ 
+ `⟨φ|ψ⟩ = conj(φ.α)·ψ.α + conj(φ.β)·ψ.β`,
+ 
+-where `conj` is complex conjugation (`bracket φ ψ` in Lean). The probability of
+-the answer *yes* is the Born rule
++where `conj` is complex conjugation. In Lean the bracket is `bracket φ ψ`. For nonzero
++`φ` and `ψ`, the Born rule gives the probability of the answer *yes*:
+ 
+ `P(φ | ψ) = |⟨φ|ψ⟩|² / (‖φ‖² · ‖ψ‖²)`.
+ 
+diff --git a/game/Game/Levels/Measurement/L04_SwapExample.lean b/game/Game/Levels/Measurement/L04_SwapExample.lean
+--- a/game/Game/Levels/Measurement/L04_SwapExample.lean
++++ b/game/Game/Levels/Measurement/L04_SwapExample.lean
+@@ -2,7 +2,7 @@
+ 
+ World "Measurement"
+ Level 4
+-Title "Swapping bra and ket"
++Title "Swapping bra and ket: an example"
+ 
+ namespace Game.Quantum
+ 
+diff --git a/game/Game/Levels/Measurement/L05_BracketSwap.lean b/game/Game/Levels/Measurement/L05_BracketSwap.lean
+--- a/game/Game/Levels/Measurement/L05_BracketSwap.lean
++++ b/game/Game/Levels/Measurement/L05_BracketSwap.lean
+@@ -2,7 +2,7 @@
+ 
+ World "Measurement"
+ Level 5
+-Title "Swapping bra and ket"
++Title "Swapping bra and ket gives the conjugate"
+ 
+ namespace Game.Quantum
+ 
+diff --git a/game/Game/Levels/Measurement/L13_InfoDestroyed.lean b/game/Game/Levels/Measurement/L13_InfoDestroyed.lean
+--- a/game/Game/Levels/Measurement/L13_InfoDestroyed.lean
++++ b/game/Game/Levels/Measurement/L13_InfoDestroyed.lean
+@@ -14,8 +14,8 @@
+ 
+ `collapse1 minus = scale (-1) (collapse1 plus)`.
+ 
+-So no later measurement can tell them apart. We can prove it with our theorem from the
+-Superposition world:
++So no later measurement can tell them apart. For the computational-basis weights we can
++prove it with our theorem from the Superposition world:
+ 
+ `global_phase_invisible (c : GInt) (hc : normSq c = 1) (q : Qubit) :
+ w0 (scale c q) = w0 q ∧ w1 (scale c q) = w1 q`.
+diff --git a/game/Game/Levels/Superposition/L04_PlusNeKet0.lean b/game/Game/Levels/Superposition/L04_PlusNeKet0.lean
+--- a/game/Game/Levels/Superposition/L04_PlusNeKet0.lean
++++ b/game/Game/Levels/Superposition/L04_PlusNeKet0.lean
+@@ -9,8 +9,8 @@
+ Introduction "
+ Is `|+⟩` just `|0⟩` in disguise? No: the goal `plus ≠ ket0` says they are different.
+ 
+-Remember: `rfl` only proves equalities, while `decide` evaluates any concrete
+-statement, including `≠`.
++Remember: `rfl` proves equalities whose two sides compute to the same value, while
++`decide` evaluates any concrete decidable statement, including `≠`.
+ "
+ 
+ /-- `plus_ne_ket0 : plus ≠ ket0` -/
+diff --git a/game/Game/Levels/Superposition/L08_HiddenCoin.lean b/game/Game/Levels/Superposition/L08_HiddenCoin.lean
+--- a/game/Game/Levels/Superposition/L08_HiddenCoin.lean
++++ b/game/Game/Levels/Superposition/L08_HiddenCoin.lean
+@@ -8,12 +8,12 @@
+ 
+ Introduction "
+ The skeptic says: *a qubit in `|+⟩` is secretly `|0⟩` or `|1⟩`, we just don't know
+-which.* If so, each hidden value would have to behave like `|+⟩`. But both of them give
++which.* If so, each hidden value would have to avoid every outcome that `|+⟩` never gives. But both of them give
+ outcome `−` in the `X` basis with nonzero weight, while `|+⟩` never does.
+ 
+ The goal `∀ q ∈ [ket0, ket1], w1X q ≠ 0` reads *for every `q` in the list
+ `[ket0, ket1]`, …*. `decide` could check it; here we write out the argument, using
+-two new tactics:
++two new tactics, `intro` and `rcases`, and `simp` on a hypothesis:
+ 
+ * `intro q hq` introduces the state `q` and the hypothesis `hq : q ∈ [ket0, ket1]`.
+ * `simp at hq` simplifies the hypothesis into `hq : q = ket0 ∨ q = ket1`
+@@ -26,12 +26,14 @@
+ 
+ /-- `classical_branches : ∀ q ∈ [ket0, ket1], w1X q ≠ 0`
+ 
+-Each classical branch of the hidden coin gives outcome `−` in the `X` basis. -/
++Each classical branch of the hidden coin gives outcome `−` in the `X` basis with nonzero
++weight. -/
+ TheoremDoc Game.Quantum.classical_branches as "classical_branches" in "Superposition"
+ 
+ /-- `classical_branches : ∀ q ∈ [ket0, ket1], w1X q ≠ 0`
+ 
+-Each classical branch of the hidden coin gives outcome `−` in the `X` basis. -/
++Each classical branch of the hidden coin gives outcome `−` in the `X` basis with nonzero
++weight. -/
+ Statement classical_branches : ∀ q ∈ [ket0, ket1], w1X q ≠ 0 := by
+   Hint "Start with `intro q hq`."
+   intro q hq
+@@ -51,7 +53,7 @@
+ We have proved the statement by case analysis.
+ 
+ The step-by-step proof shows the structure of the argument, and `intro` and `rcases`
+-work for any goal, not only for computable ones.
++also work for statements that cannot be checked by computation.
+ "
+ 
+ NewTactic intro rcases
+diff --git a/game/Game/Levels/Superposition/L16_HH.lean b/game/Game/Levels/Superposition/L16_HH.lean
+--- a/game/Game/Levels/Superposition/L16_HH.lean
++++ b/game/Game/Levels/Superposition/L16_HH.lean
+@@ -2,7 +2,7 @@
+ 
+ World "Superposition"
+ Level 16
+-Title "H undoes itself"
++Title "H undoes itself, up to a factor 2"
+ 
+ namespace Game.Quantum
+ 
+diff --git a/game/Game/Support/Quantum.lean b/game/Game/Support/Quantum.lean
+--- a/game/Game/Support/Quantum.lean
++++ b/game/Game/Support/Quantum.lean
+@@ -264,7 +264,8 @@
+ 
+ /-! ## Fractions -/
+ 
+-/-- A fraction `num/den` (denominators are always positive in this game). -/
++/-- A fraction `num/den`. We require `den > 0` when interpreting it as a probability. The
++type itself does not enforce this. -/
+ @[pp_using_anonymous_constructor] structure Frac where
+   num : Int
+   den : Int
+@@ -315,8 +316,8 @@
+ /-- The output a perfect copy would need: `q ⊗ q`. -/
+ def perfectCopy (q : Qubit) : Two := tensor q q
+ 
+-/-- Two two-qubit states lie on the same ray (are equal up to a scalar):
+-all 2×2 cross products of their amplitudes agree. -/
++/-- Two nonzero two-qubit states lie on the same ray (are equal up to a scalar) exactly when,
++for every pair of components, the two cross products of their amplitudes agree. -/
+ def SameRay (s t : Two) : Prop :=
+   s.a00 * t.a01 = s.a01 * t.a00 ∧ s.a00 * t.a10 = s.a10 * t.a00 ∧
+   s.a00 * t.a11 = s.a11 * t.a00 ∧ s.a01 * t.a10 = s.a10 * t.a01 ∧

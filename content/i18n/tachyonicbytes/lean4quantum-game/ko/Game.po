@@ -54,33 +54,6 @@ msgstr "**보스 단계, 2부.** 우리의 아다마르 게이트에는 보통 �
 "§4 전략은 큐비트에도 통합니다: 성분마다, 즉 §5, §6 성분의 실수부와\n"
 "허수부마다 목표를 하나씩 만들므로 목표는 넷입니다. §7 조합자를 쓰면 네 목표 모두에 같은 전략을 적용할 수 있습니다."
 
-#. §0: `u`
-#. §1: `v`
-#. §2: `D0 − D1 = 4 · Re⟨u|v⟩`
-#. §3: `D0 + D1 = 2 · (‖u‖² + ‖v‖²)`
-#. §4: `normSq`
-#. §5: `simp`
-#. §6: `grind`
-#: Game/Levels/Interferometer/L16_Visibility.lean:9
-msgid "**Boss.** For *any* chip states §0 and §1:\n"
-"\n"
-"* §2: the interference signal is exactly the overlap of the two\n"
-"  records,\n"
-"* §3: the total does not depend on the overlap at all.\n"
-"\n"
-"The more information the record gives us about the path (the smaller the overlap),\n"
-"the less interference we observe.\n"
-"\n"
-"Recipe: unfold *everything* down to §4, §5, then split and §6."
-msgstr "**보스 단계.** *임의의* 칩 상태 §0, §1에 대해:\n"
-"\n"
-"* §2: 간섭 신호는 두 칩 상태의 내적의 실수부를 네 배 한 값입니다.\n"
-"* §3: 합은 겹침과 전혀 무관합니다.\n"
-"\n"
-"두 칩 상태의 노름이 각각 일정할 때, 경로를 더 잘 구별할 수 있을수록 겹침의 절댓값이 작아지고 가능한 최대 간섭 신호도 작아집니다.\n"
-"\n"
-"방법: §4 정의까지 *모든 것*을 펼치고 §5 전략을 쓴 다음, 목표를 나누어 §6 전략을 쓰세요."
-
 #. §0: `s = |⟨0|+⟩|² = 1/2`
 #. §1: `P* = ½(1 + √(1 − s)) ≈ 85.36%`
 #. §2: `m = (a, b)`
@@ -425,59 +398,6 @@ msgstr "가중치에 관한 첫 번째 사실: §0.\n"
 "§5, §6 꼴로 바꾸지만, 그다음 §7 꼴에서 막힙니다. §8 전략에는 대괄호 안에\n"
 "추가 규칙을 줄 수 있습니다: §9 전략은 §10 정리도 사용합니다."
 
-#. §0: `num/den`
-#: Game/Doc/Definitions.lean:176
-msgid "A fraction §0 (denominators are always positive in this game)."
-msgstr "분수 §0. 분수로 계산할 때는 분모가 양수라고 가정하지만, 타입 자체가 이 조건을 강제하지는 않습니다."
-
-#. §0: `ψ`
-#. §1: `φ`
-#. §2: `⟨φ|ψ⟩ = conj(φ.α)·ψ.α + conj(φ.β)·ψ.β`
-#. §3: `conj`
-#. §4: `bracket φ ψ`
-#. §5: `P(φ | ψ) = |⟨φ|ψ⟩|² / (‖φ‖² · ‖ψ‖²)`
-#. §6: `born φ ψ = normSq (bracket φ ψ)`
-#. §7: `Prob φ ψ num den`
-#. §8: `P(φ | ψ) = num/den`
-#. §9: `den * born φ ψ = num * (normSqV φ * normSqV ψ)`
-#. §10: `⟨1|+⟩`
-#. §11: `1`
-#. §12: `1/√2`
-#. §13: `1/2`
-#: Game/Levels/Measurement/L01_Bracket.lean:9
-msgid "A general measurement asks a state §0 the question *are you §1?*. The answer is\n"
-"governed by the **bracket**\n"
-"\n"
-"§2,\n"
-"\n"
-"where §3 is complex conjugation (§4 in Lean). The probability of\n"
-"the answer *yes* is the Born rule\n"
-"\n"
-"§5.\n"
-"\n"
-"The numerator is §6. To stay in the integers,\n"
-"§7 states §8 cross-multiplied:\n"
-"§9.\n"
-"\n"
-"Show that §10 is §11 (really §12 before we dropped the normalisation), and that\n"
-"the probability is §13. Note that the amplitude is not the probability!"
-msgstr "일반적인 측정은 상태 §0에게 *§1 상태입니까?*라는 질문을 던집니다. 그 답을\n"
-"좌우하는 것은 다음 **브라켓**(Lean에서는 §4)입니다:\n"
-"\n"
-"§2,\n"
-"\n"
-"여기서 §3 함수는 켤레 복소수를 취합니다. *예*라는 답의\n"
-"확률은 보른 규칙으로 주어집니다:\n"
-"\n"
-"§5.\n"
-"\n"
-"분자는 §6입니다. 정수 범위에 머물기 위해\n"
-"§7 명제는 §8 식을 분모를 교차해 곱한 꼴로 나타냅니다:\n"
-"§9.\n"
-"\n"
-"§10 값이 §11임을(정규화를 없애기 전에는 사실 §12), 그리고\n"
-"확률이 §13임을 보이세요. 진폭은 확률이 아니라는 점에 주의하세요!"
-
 #. §0: `0 ≤ x * x`
 #. §1: `x`
 #. §2: `grind`
@@ -594,7 +514,7 @@ msgid "A real detector may be *sloppy*: the upper path writes some chip state §
 "* §3 is the §4 weight,\n"
 "* §5 is the §6 weight,\n"
 "\n"
-"where §7 is the squared length, built from §8 and §9.\n"
+"where §7 is the squared length, and §8 and §9 add and subtract the chip states.\n"
 "§10 is the real part of the inner product §11.\n"
 "\n"
 "Check the two extremes: no record at all (§12) keeps §13 dark; a perfect record\n"
@@ -606,7 +526,7 @@ msgstr "실제 검출기는 *엉성할* 수 있습니다: 위쪽 경로는 칩 �
 "* §3 값은 §4 검출기의 가중치이고,\n"
 "* §5 값은 §6 검출기의 가중치입니다.\n"
 "\n"
-"여기서 §7은 길이의 제곱입니다. 위의 두 가중치를 구할 때는 각각 §8로 합을, §9로 차를 계산합니다.\n"
+"여기서 §7 식은 길이의 제곱이고, §8 함수와 §9 함수는 각각 칩 상태를 더하고 뺍니다.\n"
 "§10 값은 내적 §11의 실수부입니다.\n"
 "\n"
 "두 극단을 확인하세요: 기록이 전혀 없으면(§12) §13 검출기는 계속 어둡고, 완벽한 기록이 있으면\n"
@@ -701,11 +621,11 @@ msgid "Again, use the earned amplitude theorem before computing the local gate."
 msgstr "이번에도 국소 게이트를 계산하기 전에, 앞에서 얻은 진폭 정리를 쓰세요."
 
 #: Game/Levels/Entanglement/L05_AliceFlip.lean:9
-msgid "Alice acts on her half only. X₁ exchanges her 0 and 1 amplitudes, turning |00⟩ + |11⟩ into |10⟩ + |01⟩. This will encode the flip bit of a two-bit message."
-msgstr "앨리스는 자기 몫의 큐비트에만 작용합니다. X₁ 게이트는 두 번째 비트의 각 값에 대해 첫 번째 비트가 0인 경우와 1인 경우의 진폭을 맞바꾸어 |00⟩ + |11⟩ 상태를 |10⟩ + |01⟩ 상태로 바꿉니다. 이것으로 두 비트 메시지의 반전 비트를 부호화합니다."
+msgid "Alice acts on her half only. X₁ flips her bit in every joint basis state: for each value of Bob's bit, it exchanges the amplitudes of her 0 and her 1, turning |00⟩ + |11⟩ into |10⟩ + |01⟩. This will encode the flip bit of a two-bit message."
+msgstr "앨리스는 자기 몫의 큐비트에만 작용합니다. X₁ 게이트는 모든 결합 기저 상태에서 앨리스의 비트를 뒤집습니다: 밥의 비트의 각 값에 대해 앨리스의 비트가 0인 경우와 1인 경우의 진폭을 맞바꾸어 |00⟩ + |11⟩ 상태를 |10⟩ + |01⟩ 상태로 바꿉니다. 이것으로 두 비트 메시지의 반전 비트를 부호화합니다."
 
 #: Game/Levels/Entanglement/L03_Correlations.lean:9
-msgid "Alice and Bob each see a random bit, but their results agree. JointProb divides an outcome weight by the total weight, expressed by cross multiplication. Prove that 00 and 11 each have probability 1/2, while 01 and 10 are impossible. Use our Bell-amplitude theorem instead of expanding how the state was prepared."
+msgid "Alice and Bob each see a random bit, but their results agree. JointProb says that an outcome's probability is its weight divided by the total weight, written by cross multiplication. Prove that 00 and 11 each have probability 1/2, while 01 and 10 are impossible. Use our Bell-amplitude theorem instead of expanding how the state was prepared."
 msgstr "앨리스와 밥은 각자 무작위 비트를 보지만, 두 결과는 일치합니다. JointProb 명제는 한 결과의 확률이 그 결과의 가중치를 전체 가중치로 나눈 값과 같다는 것을 교차 곱셈으로 나타냅니다. 00과 11은 각각 확률이 1/2이고, 01과 10은 불가능함을 증명하세요. 상태를 준비한 과정을 전개하는 대신 앞에서 증명한 벨 진폭 정리를 쓰세요."
 
 #: Game/Levels/BB84/L07_NoEve.lean:9
@@ -816,7 +736,7 @@ msgstr "진폭"
 #. §9: `decide`
 #: Game/Levels/Amplitudes/L05_Phases.lean:9
 msgid "An amplitude §0 with §1 is called a **phase**. Multiplying by a phase\n"
-"changes an amplitude but not its weight. The four phases among the Gaussian integers\n"
+"may change an amplitude, but never its weight. The four phases among the Gaussian integers\n"
 "are §2, §3, §4 and §5.\n"
 "\n"
 "The goal §6 reads *for every §7 in the list\n"
@@ -840,12 +760,12 @@ msgid "And on outcome §0? Next level."
 msgstr "그러면 결과가 §0일 때는 어떨까요? 다음 단계에서 알아봅니다."
 
 #: Game/Levels/BB84/L09_TwentyFive.lean:5
-msgid "Average the disturbance we proved"
+msgid "Average the error rates we proved"
 msgstr "앞에서 구한 오류 확률의 평균 계산하기"
 
 #: Game/Levels/BB84/L09_TwentyFive.lean:13
 #: Game/Levels/BB84/L09_TwentyFive.lean:16
-msgid "Average the disturbance we proved."
+msgid "Average the error rates we proved."
 msgstr "앞에서 구한 오류 확률의 평균 계산하기."
 
 #: Game/Levels/BB84.lean:14
@@ -984,12 +904,12 @@ msgid "Bras and kets"
 msgstr "브라와 켓"
 
 #: Game/Levels/BB84/L08_EveWrongBasis.lean:5
-msgid "Build Eve’s error from the Born rule"
+msgid "Build the error Eve causes from the Born rule"
 msgstr "보른 규칙으로 이브가 유발하는 오류의 확률 구하기"
 
 #: Game/Levels/BB84/L08_EveWrongBasis.lean:13
 #: Game/Levels/BB84/L08_EveWrongBasis.lean:16
-msgid "Build Eve’s error from the Born rule."
+msgid "Build the error Eve causes from the Born rule."
 msgstr "보른 규칙으로 이브가 유발하는 오류의 확률 구하기."
 
 #. §0: `X₂`
@@ -1029,7 +949,7 @@ msgstr "이브 잡아내기"
 #. §2: `rfl`
 #. §3: `⟨1, 1⟩`
 #: Game/Doc/Tactics.lean:7
-msgid "Closes a goal §0 (or any goal true by definitional/computational\n"
+msgid "Closes a goal §0 (or any equality whose sides agree by definitional/computational\n"
 "unfolding) by checking both sides reduce to the same normal form.\n"
 "\n"
 "Example: §1 is closed by §2, because both sides compute to §3."
@@ -1058,10 +978,10 @@ msgstr "반대 방향도 모으세요: §0, §1, §2, §3. 이 여덟 가지 사
 #. §0: `D1`
 #. §1: `rw`
 #: Game/Levels/Interferometer/L13_OceanBoth.lean:9
-msgid "Combine both: phase-kick the chip, then flip it. The §0 rate is still unchanged.\n"
+msgid "Combine both: first the phase kick on the chip, then the bit flip. The §0 rate is still unchanged.\n"
 "\n"
 "No unfolding needed: §1 with the two previous theorems, in the right order."
-msgstr "둘을 합쳐 봅시다: 칩에 위상 반전을 적용한 다음 비트 반전을 적용합니다. §0 검출기의 반응률은 여전히 바뀌지 않습니다.\n"
+msgstr "둘을 합쳐 봅시다: 먼저 칩에 위상 킥을 적용하고, 그다음 비트 반전을 적용합니다. §0 검출기의 반응률은 여전히 바뀌지 않습니다.\n"
 "\n"
 "펼칠 필요는 없습니다: 앞의 두 정리로 올바른 순서에 따라 §1 전략을 쓰세요."
 
@@ -1339,8 +1259,8 @@ msgid "Global phase is not physical"
 msgstr "전역 위상은 물리적 의미가 없다"
 
 #: Game/Levels/Superposition/L16_HH.lean:5
-msgid "H undoes itself"
-msgstr "정규화된 H 게이트는 자기 자신의 역게이트다"
+msgid "H undoes itself, up to a factor 2"
+msgstr "H는 인자 2를 제외하면 자기 자신을 되돌린다"
 
 #: Game/Levels/Superposition/L01_HKet0.lean:5
 msgid "Hadamard makes |+⟩"
@@ -1391,11 +1311,11 @@ msgstr "Z 기저에서는 보이지 않는다"
 #: Game/Levels/Superposition/L04_PlusNeKet0.lean:9
 msgid "Is §0 just §1 in disguise? No: the goal §2 says they are different.\n"
 "\n"
-"Remember: §3 only proves equalities, while §4 evaluates any concrete\n"
-"statement, including §5."
+"Remember: §3 proves equalities whose two sides compute to the same value, while\n"
+"§4 evaluates any concrete decidable statement, including §5."
 msgstr "§0 상태는 §1 상태가 변장한 것에 불과할까요? 아닙니다: 목표 §2 명제는 둘이 다르다는 뜻입니다.\n"
 "\n"
-"기억하세요. §3 전략은 양변이 정의상 같은 등식을 증명합니다. §4 전략으로는 §5 꼴의 명제를 포함해 구체적이고 판정 가능한 명제를 계산할 수 있습니다."
+"기억하세요. §3 전략은 양변을 계산한 값이 같은 등식을 증명합니다. §4 전략으로는 §5 꼴의 명제를 포함해 구체적이고 결정 가능한 명제를 계산할 수 있습니다."
 
 #: Game/Doc/Definitions.lean:267
 msgid "JointProb s a b n d means d times the outcome weight equals n times total weight. For a nonzero state and positive d, this is probability n/d."
@@ -1437,8 +1357,8 @@ msgstr "기저가 일치하면 비트를 되찾는다."
 #. §4: `|−⟩`
 #: Game/Levels/BB84/L06_NoCloningRay.lean:9
 msgid "Maybe the cloner is right *up to a scalar*, which would be physically the same state?\n"
-"§0 says that §1 and §2 are multiples of each other: all 2×2 cross products of\n"
-"their amplitudes agree.\n"
+"§0 says that §1 and §2 are multiples of each other (for nonzero states): for\n"
+"every pair of components, the two cross products of their amplitudes agree.\n"
 "\n"
 "Show that the cloner fails even in this weak sense, for §3 and for §4."
 msgstr "어쩌면 복제기가 *스칼라배 차이를 무시하면* 옳을지도 모릅니다. 그렇다면 물리적으로는 같은 상태일 텐데요?\n"
@@ -1559,8 +1479,8 @@ msgid "Measuring in §0 with outcome §1 keeps only §2: that is §3.\n"
 "\n"
 "§10.\n"
 "\n"
-"So no later measurement can tell them apart. We can prove it with our theorem from the\n"
-"Superposition world:\n"
+"So no later measurement can tell them apart. For the computational-basis weights we can\n"
+"prove it with our theorem from the Superposition world:\n"
 "\n"
 "§11.\n"
 "\n"
@@ -1649,7 +1569,7 @@ msgstr "어떤 측정도 §0 상태와 §1 상태를 확실하게 구별하지 �
 "따라서 이브는 직교하지 않는 상태를 확실하게 *읽을* 수 없습니다. 그렇다면 *복사*할 수는 있을까요?"
 
 #: Game/Levels/Interferometer/L10_NotProduct.lean:5
-msgid "No photon state, no chip state"
+msgid "No pure photon or chip state"
 msgstr "광자도 칩도 따로 보면 순수 상태가 아니다"
 
 #: Game.lean:29
@@ -1911,8 +1831,8 @@ msgstr "앞의 두 단계를 합치세요: §0 상태는 곱 상태가 **아닙�
 "   §15 명제를 내놓는 함수입니다. 따라서 §16."
 
 #: Game.lean:27
-msgid "Quantum Computing Game"
-msgstr "양자 컴퓨팅 게임"
+msgid "Interference, measurement and quantum protocols"
+msgstr "간섭, 측정, 양자 프로토콜"
 
 #: Game/Levels/BB84.lean:16
 msgid "Quantum key distribution. Alice sends qubits, Bob measures them, and an eavesdropper\n"
@@ -1953,10 +1873,10 @@ msgstr "상대 위상은 물리적 의미가 있다"
 #. §0: `⟨φ|`
 #. §1: `|φ⟩`
 #: Game/Levels/Amplitudes/L09_MulConj.lean:29
-msgid "Remember this one. When we measure qubits, the *bra* §0 will be the conjugate of the\n"
-"*ket* §1 for exactly this reason."
-msgstr "이것을 기억해 두세요. 큐비트를 측정할 때, 바로 이 이유로 *켓* §1에 켤레전치를 적용한 것이\n"
-"*브라* §0입니다."
+msgid "Remember this one. When we measure qubits, the *bra* §0 will use the conjugates of the\n"
+"amplitudes of the *ket* §1 for exactly this reason."
+msgstr "이것을 기억해 두세요. 큐비트를 측정할 때, 바로 이 이유로 *브라* §0에는 *켓* §1의\n"
+"진폭들의 켤레를 씁니다."
 
 #: Game/Levels/Entanglement/L04_Entangled.lean:5
 msgid "Reuse the entanglement test"
@@ -2187,9 +2107,8 @@ msgid "Superposition"
 msgstr "중첩"
 
 #: Game/Levels/Measurement/L04_SwapExample.lean:5
-#: Game/Levels/Measurement/L05_BracketSwap.lean:5
-msgid "Swapping bra and ket"
-msgstr "브라와 켓 맞바꾸기"
+msgid "Swapping bra and ket: an example"
+msgstr "브라와 켓 맞바꾸기: 예제"
 
 #. §0: `⟨φ|ψ⟩ = conj ⟨ψ|φ⟩`
 #. §1: `ext`
@@ -2547,43 +2466,46 @@ msgstr "이브가 없으면 선별된 키에는 (이상적인 경우) 오류가 
 #. §8: `q`
 #. §9: `[ket0, ket1]`
 #. §10: `decide`
-#. §11: `intro q hq`
-#. §12: `q`
-#. §13: `hq : q ∈ [ket0, ket1]`
-#. §14: `simp at hq`
-#. §15: `hq : q = ket0 ∨ q = ket1`
-#. §16: `simp`
-#. §17: `rcases hq with h | h`
-#. §18: `·`
+#. §11: `intro`
+#. §12: `rcases`
+#. §13: `simp`
+#. §14: `intro q hq`
+#. §15: `q`
+#. §16: `hq : q ∈ [ket0, ket1]`
+#. §17: `simp at hq`
+#. §18: `hq : q = ket0 ∨ q = ket1`
+#. §19: `simp`
+#. §20: `rcases hq with h | h`
+#. §21: `·`
 #: Game/Levels/Superposition/L08_HiddenCoin.lean:9
 msgid "The skeptic says: *a qubit in §0 is secretly §1 or §2, we just don't know\n"
-"which.* If so, each hidden value would have to behave like §3. But both of them give\n"
+"which.* If so, each hidden value would have to avoid every outcome that §3 never gives. But both of them give\n"
 "outcome §4 in the §5 basis with nonzero weight, while §6 never does.\n"
 "\n"
 "The goal §7 reads *for every §8 in the list\n"
 "§9, …*. §10 could check it; here we write out the argument, using\n"
-"two new tactics:\n"
+"two new tactics, §11 and §12, and §13 on a hypothesis:\n"
 "\n"
-"* §11 introduces the state §12 and the hypothesis §13.\n"
-"* §14 simplifies the hypothesis into §15\n"
-"  (§16 works on hypotheses too).\n"
-"* §17 splits an *or* into two cases.\n"
+"* §14 introduces the state §15 and the hypothesis §16.\n"
+"* §17 simplifies the hypothesis into §18\n"
+"  (§19 works on hypotheses too).\n"
+"* §20 splits an *or* into two cases.\n"
 "\n"
-"Finish the first goal before working on the second. In the code editor, each §18\n"
+"Finish the first goal before working on the second. In the code editor, each §21\n"
 "starts a branch: indent all the steps for that branch beneath it."
-msgstr "회의론자는 말합니다: *§0 상태의 큐비트는 실제로는 §1 또는 §2 상태이며, 우리가 어느 쪽인지 모를 뿐이다.* §3 상태의 측정 통계를 설명하려면 두 숨은 상태 중 어느 쪽에서도 §5 기저로 측정했을 때 §4 결과가 나와서는 안 됩니다. 하지만 이 결과의 가중치는 두 상태에서 모두 0이 아니고 §6 상태에서는 0입니다.\n"
+msgstr "회의론자는 말합니다: *§0 상태의 큐비트는 실제로는 §1 또는 §2 상태이며, 우리가 어느 쪽인지 모를 뿐이다.* 그렇다면 각 숨은 값은 §3 상태에서 결코 나오지 않는 결과를 하나도 내서는 안 됩니다. 하지만 두 값 모두 §5 기저에서 §4 결과를 0이 아닌 가중치로 내는 반면, §6 상태에서는 이 결과가 결코 나오지 않습니다.\n"
 "\n"
 "목표 §7 명제는 *목록\n"
-"§9의 모든 §8에 대해, …*라고 읽습니다. §10 전략으로 확인할 수도 있지만, 여기서는 논증을 풀어 쓰며\n"
-"새 전략 두 가지를 씁니다:\n"
+"§9의 모든 §8에 대해, …*라고 읽습니다. §10 전략으로 확인할 수도 있지만, 여기서는 새 전략 §11, §12 두 가지와\n"
+"가정에 쓰는 §13 전략으로 논증을 풀어 씁니다:\n"
 "\n"
-"* §11 전략은 상태(§12)와 가정(§13)을 도입합니다.\n"
-"* §14 전략은 가정을 §15 꼴로 단순화합니다\n"
-"  (§16 전략은 가정에도 쓸 수 있습니다).\n"
-"* §17 전략은 *또는* 꼴의 명제를 두 경우로 나눕니다.\n"
+"* §14 전략은 상태(§15)와 가정(§16)을 도입합니다.\n"
+"* §17 전략은 가정을 §18 꼴로 단순화합니다\n"
+"  (§19 전략은 가정에도 쓸 수 있습니다).\n"
+"* §20 전략은 *또는* 꼴의 명제를 두 경우로 나눕니다.\n"
 "\n"
-"두 번째 목표를 다루기 전에 첫 번째 목표를 끝내세요. “소스 코드” 모드에서는 각 §18 기호가\n"
-"갈래 하나를 시작합니다: 그 갈래의 모든 단계는 그 아래에 들여 쓰세요."
+"두 번째 목표를 다루기 전에 첫 번째 목표를 끝내세요. “소스 코드” 모드에서는 각 §21 기호가\n"
+"갈래 하나를 시작합니다: 그 갈래에 속한 줄은 모두 그 아래에 들여 쓰세요."
 
 #. §0: `|0⟩`
 #. §1: `|1⟩`
@@ -2637,7 +2559,7 @@ msgid "The state right after the which-path detector has written its record."
 msgstr "경로 검출기가 기록을 남긴 직후의 상태."
 
 #: Game/Levels/Entanglement/L02_Bell.lean:9
-msgid "The state |00⟩ + |11⟩ is a Bell pair. Its two amplitudes are 1 in our unnormalised model; each joint outcome will therefore have probability 1/2. We have already prepared this state: it is the which-path record afterRecord. We now interpret that earlier result as a resource for quantum communication."
+msgid "The state |00⟩ + |11⟩ is a Bell pair. Its two nonzero amplitudes are 1 in our unnormalised model; each of the joint outcomes 00 and 11 will therefore have probability 1/2. We have already prepared this state: it is the which-path record afterRecord. We now interpret that earlier result as a resource for quantum communication."
 msgstr "|00⟩ + |11⟩ 상태는 벨 쌍입니다. 우리의 정규화되지 않은 모형에서는 0이 아닌 두 진폭이 모두 1이므로, 이에 해당하는 두 결합 결과의 확률은 각각 1/2입니다. 이 상태는 이미 준비한 적이 있습니다: 경로 기록인 afterRecord 상태가 바로 이 상태입니다. 이제 그 앞의 결과를 양자 통신의 자원으로 해석합니다."
 
 #. §0: `|+⟩ ∝ |0⟩ + |1⟩`
@@ -2927,11 +2849,12 @@ msgstr "큐비트 둘, 결과 넷"
 msgid "Two qubits, four outcomes."
 msgstr "큐비트 둘, 결과 넷."
 
-#: Game/Doc/Definitions.lean:213
-msgid "Two two-qubit states lie on the same ray (are equal up to a scalar):\n"
-"all 2×2 cross products of their amplitudes agree."
-msgstr "영벡터가 아닌 두 2큐비트 상태가 같은 선(ray) 위에 있다는 것은 두 상태가 서로의 스칼라배라는 뜻입니다.\n"
-"어느 두 성분을 골라도 두 상태의 해당 진폭을 한 행씩 써서 만든 2×2 행렬에서 두 대각선 위의 원소들의 곱이 서로 같습니다."
+#: Game/Doc/Definitions.lean:214
+#: Game/Support/Quantum.lean:319
+msgid "Two nonzero two-qubit states lie on the same ray (are equal up to a scalar) exactly when,\n"
+"for every pair of components, the two cross products of their amplitudes agree."
+msgstr "영벡터가 아닌 두 2큐비트 상태가 같은 선(ray) 위에 있을(서로의 스칼라배일) 필요충분조건은,\n"
+"어느 두 성분을 골라도 두 상태의 진폭으로 만든 두 교차곱이 서로 같은 것입니다."
 
 #. §0: `rfl`
 #: Game/Levels/Amplitudes/L01_ExplicitISq.lean:39
@@ -3004,8 +2927,8 @@ msgid "Use §0."
 msgstr "§0 전략을 쓰세요."
 
 #: Game/Levels/Interferometer/L16_Visibility.lean:5
-msgid "Visibility equals overlap"
-msgstr "간섭과 겹침"
+msgid "Visibility and overlap"
+msgstr "가시도와 겹침"
 
 #. §0: `unfold afterRecord record H₁ start tensor ket0`
 #: Game/Levels/Interferometer/L06_Record.lean:28
@@ -3029,10 +2952,10 @@ msgid "We have completed the BB84 world.\n"
 "We have progressed from §0 to the Helstrom bound and from §1 to quantum key distribution:\n"
 "\n"
 "* superposition is not ignorance, and relative phase is physical,\n"
-"* which-path records destroy interference through entanglement,\n"
+"* complete which-path records destroy interference through entanglement,\n"
 "* non-orthogonal states cannot be read reliably, or copied,\n"
-"* so any eavesdropper on BB84 leaves a fingerprint, and 49 checked bits are enough to\n"
-"  catch intercept-resend with probability above 99.9999%."
+"* so an intercept-resend eavesdropper on BB84 leaves a fingerprint, and 49 independently\n"
+"  checked bits are enough to catch her with probability above 99.9999%."
 msgstr "BB84 세계를 마쳤습니다.\n"
 "\n"
 "우리는 §0 전략에서 헬스트롬 한계까지, §1 상태에서 양자 키 분배까지 왔습니다:\n"
@@ -3103,14 +3026,14 @@ msgstr "네 메시지가 모두 올바르게 복호화됨을 증명했습니다.
 
 #. §0: `intro`
 #. §1: `rcases`
-#: Game/Levels/Superposition/L08_HiddenCoin.lean:50
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:52
 msgid "We have proved the statement by case analysis.\n"
 "\n"
 "The step-by-step proof shows the structure of the argument, and §0 and §1\n"
-"work for any goal, not only for computable ones."
+"also work for statements that cannot be checked by computation."
 msgstr "경우 나누기로 명제를 증명했습니다.\n"
 "\n"
-"단계별 증명은 논증의 구조를 보여 줍니다. 목표를 계산만으로 해결할 수 없을 때도 §0 전략과 §1 전략을 활용할 수 있습니다."
+"한 걸음씩 풀어 쓴 증명은 논증의 구조를 보여 줍니다. 목표를 계산만으로 해결할 수 없을 때도 §0 전략과 §1 전략을 활용할 수 있습니다."
 
 #: Game/Levels/BB84/L02_Tilted.lean:25
 msgid "We next prove an upper bound on the success probability."
@@ -3321,11 +3244,6 @@ msgid "Whatever happens to the chip afterwards, the photon's statistics stay the
 msgstr "그 뒤에 칩에 무슨 일이 일어나든 광자의 통계는 그대로입니다.\n"
 "간섭은 돌아오지 않습니다. (광자와 칩에 함께 작용하는 *양자 지우개*를 쓰면 간섭이 돌아올 *수도* 있지만,\n"
 "그것은 또 다른 이야기입니다.)"
-
-#: Game/Levels/BB84/L10_AnyMix.lean:44
-msgid "Whatever strategy Eve picks, intercept-resend costs her a 25% error rate. She cannot\n"
-"hide."
-msgstr "여기서 다룬 가로채기-재전송 모형에서는 이브가 두 기저를 각각 어떤 확률로 선택하든 밥의 오류율은 25%입니다."
 
 #. §0: `pD1 (H₁ (X₂ ?))`
 #. §1: `pD1 (H₁ (Z₂ ?))`
@@ -3601,13 +3519,14 @@ msgstr "§0\n"
 #. §1: `−`
 #. §2: `X`
 #: Game/Levels/Superposition/L08_HiddenCoin.lean:27
-#: Game/Levels/Superposition/L08_HiddenCoin.lean:32
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:33
 msgid "§0\n"
 "\n"
-"Each classical branch of the hidden coin gives outcome §1 in the §2 basis."
+"Each classical branch of the hidden coin gives outcome §1 in the §2 basis with nonzero\n"
+"weight."
 msgstr "§0\n"
 "\n"
-"숨은 동전의 어느 고전적 갈래에서든 §2 기저로 측정하면 §1 결과가 나올 확률이 0보다 큽니다."
+"숨은 동전의 각 고전적 갈래에서 §2 기저로 측정할 때 결과 §1의 가중치는 0이 아닙니다."
 
 #. §0: `tensor_detZero : detZero (tensor p c)`
 #: Game/Levels/Interferometer/L09_TensorDetZero.lean:18
@@ -3632,14 +3551,16 @@ msgstr "§0\n"
 "§2 게이트의 모든 §1 고유 상태는 두 진폭이 같습니다."
 
 #. §0: `visibility_eq_overlap`
-#: Game/Levels/Interferometer/L16_Visibility.lean:22
-#: Game/Levels/Interferometer/L16_Visibility.lean:27
+#: Game/Levels/Interferometer/L16_Visibility.lean:23
+#: Game/Levels/Interferometer/L16_Visibility.lean:29
 msgid "§0\n"
 "\n"
-"Interference visibility equals record overlap."
+"The detector difference is four times the real part of the record overlap, and the total\n"
+"does not depend on the overlap."
 msgstr "§0\n"
 "\n"
-"두 검출기의 가중치 차이는 두 칩 상태의 내적의 실수부를 네 배 한 값입니다."
+"두 검출기의 가중치 차이는 기록의 겹침의 실수부를 네 배 한 값이고, 합은\n"
+"겹침과 무관합니다."
 
 #. §0: `plus_Z_fifty_fifty : w0 plus = w1 plus`
 #. §1: `Z`
@@ -3962,18 +3883,18 @@ msgstr "§0 게이트는 §1 성분을 건드리지 않습니다. 이는 정의�
 msgid "§0 has weight §1, just like §2 and §3. But it is not a real sign: §4 is not\n"
 "§5.\n"
 "\n"
-"§6 means §7, *it is not the case that §8*. §9 only proves\n"
-"equalities, so it cannot help here.\n"
+"§6 means §7, *it is not the case that §8*. §9 proves\n"
+"equalities, not their negations, so it cannot help here.\n"
 "\n"
-"The tactic §10 evaluates a statement without variables to §11 or §12\n"
+"The tactic §10 evaluates a decidable statement without variables to §11 or §12\n"
 "and closes the goal if the answer is §13. It works for §14, §15, §16, §17, §18, …\n"
 "on concrete values."
 msgstr "§0의 가중치는 §1입니다. §2, §3의 가중치와 마찬가지입니다. 하지만 이것은 실수 부호가 아닙니다: §4 값은\n"
 "§5 값이 아닙니다.\n"
 "\n"
-"§6 식은 §7, 즉 *§8인 것은 아니다*라는 뜻입니다. 여기서는 두 값이 다르다는 것을 증명해야 하므로 §9 전략으로는 해결할 수 없습니다.\n"
+"§6 식은 §7, 즉 *§8인 것은 아니다*라는 뜻입니다. §9 전략은 등식을 증명할 뿐 등식의 부정은 증명하지 못하므로, 여기서는 도움이 되지 않습니다.\n"
 "\n"
-"§10 전략은 변수가 없는 판정 가능한 명제를 §11 또는 §12 값으로 평가하고,\n"
+"§10 전략은 변수가 없는 결정 가능한 명제를 §11 또는 §12 값으로 평가하고,\n"
 "답이 §13이면 목표를 해결합니다. 구체적인 값에 대한 §14, §15, §16, §17, §18, …에\n"
 "쓸 수 있습니다."
 
@@ -4068,7 +3989,7 @@ msgstr "§0 전략은 x의 생성자 각각을 따져서 명제를 증명합니�
 #. §6: `ext <;> simp <;> grind`
 #: Game/Doc/Tactics.lean:81
 msgid "§0 proves an equality of structures (qubits, amplitudes, …) by proving that\n"
-"all the components are equal. For two qubits it produces four goals:\n"
+"corresponding components are equal. For two qubits it produces four goals:\n"
 "the real and imaginary parts of §1 and of §2.\n"
 "\n"
 "The combinator §3 runs §4 on *every* goal produced by §5, so\n"
@@ -4340,3 +4261,109 @@ msgstr "…보른 가중치는 대칭입니다: §0.\n"
 "\n"
 "§1 상태가 §2 상태에 대한 판정을 통과할 확률은 §3 상태가\n"
 "§4 상태에 대한 판정을 통과할 확률과 같습니다. 다시 쓰기 두 번이면 됩니다."
+
+#: Game/Levels/Measurement/L05_BracketSwap.lean:5
+msgid "Swapping bra and ket gives the conjugate"
+msgstr "브라와 켓을 맞바꾸면 켤레가 된다"
+
+#. §0: `num/den`
+#. §1: `den > 0`
+#: Game/Doc/Definitions.lean:176
+#: Game/Support/Quantum.lean:267
+msgid "A fraction §0. We require §1 when interpreting it as a probability. The\n"
+"type itself does not enforce this."
+msgstr "분수 §0. 이를 확률로 해석할 때는 §1 조건을 요구합니다. 타입 자체가 이 조건을 강제하지는 않습니다."
+
+#: Game/Levels/BB84/L10_AnyMix.lean:44
+msgid "However Eve mixes the two bases, Bob's error probability on a sifted bit is 25% when\n"
+"averaged over Alice's two equally likely bases."
+msgstr "이브가 두 기저를 어떻게 섞든, 앨리스가 같은 확률로 고르는 두 기저에 대해 평균하면 선별된 비트 하나에서 밥의 측정 결과가 앨리스의 비트와 다를 확률은 25%입니다."
+
+#. §0: `u`
+#. §1: `v`
+#. §2: `D0 − D1 = 4 · Re⟨u|v⟩`
+#. §3: `D0 + D1 = 2 · (‖u‖² + ‖v‖²)`
+#. §4: `‖u‖ = ‖v‖ = 1`
+#. §5: `(D0 − D1) / (D0 + D1)`
+#. §6: `Re⟨u|v⟩`
+#. §7: `|⟨u|v⟩|`
+#. §8: `normSq`
+#. §9: `simp`
+#. §10: `constructor`
+#. §11: `grind`
+#: Game/Levels/Interferometer/L16_Visibility.lean:9
+msgid "**Boss.** For *any* chip states §0 and §1:\n"
+"\n"
+"* §2: the interference signal is four times the real part of the\n"
+"  overlap of the two records,\n"
+"* §3: the total does not depend on the overlap at all.\n"
+"\n"
+"For normalised records, §4, the signed detector contrast\n"
+"§5 equals §6 at this phase setting. In the usual experiment,\n"
+"varying the relative phase gives fringe visibility §7. More distinguishable records\n"
+"give lower visibility.\n"
+"\n"
+"Unfold the definitions down to and including §8. Run §9, split the goal with\n"
+"§10, and use §11 on each half."
+msgstr "**보스 단계.** *임의의* 칩 상태 §0, §1에 대해:\n"
+"\n"
+"* §2: 간섭 신호는 두 기록의 겹침의 실수부를 네 배 한 값입니다.\n"
+"* §3: 합은 겹침과 전혀 무관합니다.\n"
+"\n"
+"정규화된 기록(§4)에서는 이 위상 설정에서 부호 있는 검출기 대비\n"
+"§5 값이 §6 값과 같습니다. 일반적인 실험에서는 상대 위상을 바꾸어 가며\n"
+"간섭무늬의 가시도 §7 값을 얻습니다. 기록을 더 잘 구별할 수 있을수록\n"
+"가시도는 낮아집니다.\n"
+"\n"
+"§8 정의까지 포함해 정의들을 펼치세요. §9 전략을 실행하고, §10 전략으로 목표를 나눈 다음,\n"
+"각 절반에 §11 전략을 쓰세요."
+
+#. §0: `ψ`
+#. §1: `φ`
+#. §2: `⟨φ|ψ⟩ = conj(φ.α)·ψ.α + conj(φ.β)·ψ.β`
+#. §3: `conj`
+#. §4: `bracket φ ψ`
+#. §5: `φ`
+#. §6: `ψ`
+#. §7: `P(φ | ψ) = |⟨φ|ψ⟩|² / (‖φ‖² · ‖ψ‖²)`
+#. §8: `born φ ψ = normSq (bracket φ ψ)`
+#. §9: `Prob φ ψ num den`
+#. §10: `P(φ | ψ) = num/den`
+#. §11: `den * born φ ψ = num * (normSqV φ * normSqV ψ)`
+#. §12: `⟨1|+⟩`
+#. §13: `1`
+#. §14: `1/√2`
+#. §15: `1/2`
+#: Game/Levels/Measurement/L01_Bracket.lean:9
+msgid "Here we ask whether the state §0 passes the test for §1. The answer is governed by\n"
+"the **bracket**\n"
+"\n"
+"§2,\n"
+"\n"
+"where §3 is complex conjugation. In Lean the bracket is §4. For nonzero\n"
+"§5 and §6, the Born rule gives the probability of the answer *yes*:\n"
+"\n"
+"§7.\n"
+"\n"
+"The numerator is §8. To stay in the integers,\n"
+"§9 states §10 cross-multiplied:\n"
+"§11.\n"
+"\n"
+"Show that §12 is §13 (really §14 before we dropped the normalisation), and that\n"
+"the probability is §15. Note that the amplitude is not the probability!"
+msgstr "여기서는 §0 상태가 §1 상태에 대한 검사를 통과하는지 묻습니다. 그 답을\n"
+"좌우하는 것은 다음 **브라켓**입니다:\n"
+"\n"
+"§2,\n"
+"\n"
+"여기서 §3 함수는 켤레 복소수를 취합니다. Lean에서 브라켓은 §4입니다. 0이 아닌\n"
+"§5, §6에 대해 보른 규칙은 *예*라는 답의 확률을 다음과 같이 줍니다:\n"
+"\n"
+"§7.\n"
+"\n"
+"분자는 §8입니다. 정수 범위에 머물기 위해\n"
+"§9 명제는 §10 식을 분모를 교차해 곱한 꼴로 나타냅니다:\n"
+"§11.\n"
+"\n"
+"§12 값이 §13임을(정규화를 없애기 전에는 사실 §14), 그리고\n"
+"확률이 §15임을 보이세요. 진폭은 확률이 아니라는 점에 주의하세요!"

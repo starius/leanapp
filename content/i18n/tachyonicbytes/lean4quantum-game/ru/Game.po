@@ -54,33 +54,6 @@ msgstr "**Босс, часть 2.** Наш вентиль Адамара опу�
 "§4 работает и для кубитов: она создаёт по цели на каждую компоненту — действительные и\n"
 "мнимые части §5 и §6, то есть четыре цели. §7 позволяет применить одни и те же тактики ко всем четырём целям."
 
-#. §0: `u`
-#. §1: `v`
-#. §2: `D0 − D1 = 4 · Re⟨u|v⟩`
-#. §3: `D0 + D1 = 2 · (‖u‖² + ‖v‖²)`
-#. §4: `normSq`
-#. §5: `simp`
-#. §6: `grind`
-#: Game/Levels/Interferometer/L16_Visibility.lean:9
-msgid "**Boss.** For *any* chip states §0 and §1:\n"
-"\n"
-"* §2: the interference signal is exactly the overlap of the two\n"
-"  records,\n"
-"* §3: the total does not depend on the overlap at all.\n"
-"\n"
-"The more information the record gives us about the path (the smaller the overlap),\n"
-"the less interference we observe.\n"
-"\n"
-"Recipe: unfold *everything* down to §4, §5, then split and §6."
-msgstr "**Босс.** Для *любых* состояний чипа §0 и §1:\n"
-"\n"
-"* §2: Интерференционный сигнал равен учетверённой действительной части скалярного произведения двух состояний чипа.\n"
-"* §3: Сумма вообще не зависит от перекрытия.\n"
-"\n"
-"Пусть нормы состояний чипа фиксированы. Чем лучше можно различить пути, тем меньше модуль перекрытия и тем слабее максимально возможный интерференционный сигнал.\n"
-"\n"
-"Рецепт: разверните *всё* вплоть до §4, примените §5, затем разбейте цель и примените §6."
-
 #. §0: `s = |⟨0|+⟩|² = 1/2`
 #. §1: `P* = ½(1 + √(1 − s)) ≈ 85.36%`
 #. §2: `m = (a, b)`
@@ -427,58 +400,6 @@ msgstr "Первый факт о весах: §0.\n"
 "§5 и §6, но затем застревает на §7. Тактике §8 можно дать дополнительные правила в\n"
 "квадратных скобках: §9 использует ещё и §10."
 
-#. §0: `num/den`
-#: Game/Doc/Definitions.lean:176
-msgid "A fraction §0 (denominators are always positive in this game)."
-msgstr "Дробь §0. При вычислениях с дробями мы считаем знаменатели положительными, хотя сам тип этого не требует."
-
-#. §0: `ψ`
-#. §1: `φ`
-#. §2: `⟨φ|ψ⟩ = conj(φ.α)·ψ.α + conj(φ.β)·ψ.β`
-#. §3: `conj`
-#. §4: `bracket φ ψ`
-#. §5: `P(φ | ψ) = |⟨φ|ψ⟩|² / (‖φ‖² · ‖ψ‖²)`
-#. §6: `born φ ψ = normSq (bracket φ ψ)`
-#. §7: `Prob φ ψ num den`
-#. §8: `P(φ | ψ) = num/den`
-#. §9: `den * born φ ψ = num * (normSqV φ * normSqV ψ)`
-#. §10: `⟨1|+⟩`
-#. §11: `1`
-#. §12: `1/√2`
-#. §13: `1/2`
-#: Game/Levels/Measurement/L01_Bracket.lean:9
-msgid "A general measurement asks a state §0 the question *are you §1?*. The answer is\n"
-"governed by the **bracket**\n"
-"\n"
-"§2,\n"
-"\n"
-"where §3 is complex conjugation (§4 in Lean). The probability of\n"
-"the answer *yes* is the Born rule\n"
-"\n"
-"§5.\n"
-"\n"
-"The numerator is §6. To stay in the integers,\n"
-"§7 states §8 cross-multiplied:\n"
-"§9.\n"
-"\n"
-"Show that §10 is §11 (really §12 before we dropped the normalisation), and that\n"
-"the probability is §13. Note that the amplitude is not the probability!"
-msgstr "Общее измерение задаёт состоянию §0 вопрос *ты — §1?*. Ответ зависит от **скалярного произведения**, которое мы будем называть «скобкой»\n"
-"\n"
-"§2,\n"
-"\n"
-"где §3 — комплексное сопряжение (саму скобку в Lean записывают как §4). Вероятность\n"
-"ответа *да* даёт правило Борна\n"
-"\n"
-"§5.\n"
-"\n"
-"Числитель — это §6. Чтобы оставаться в целых числах,\n"
-"§7 записывает §8 с перемножением крест-накрест:\n"
-"§9.\n"
-"\n"
-"Покажите, что §10 равно §11 (на самом деле §12, пока мы не отбросили нормировку) и что\n"
-"вероятность равна §13. Заметьте, что амплитуда — это не вероятность!"
-
 #. §0: `0 ≤ x * x`
 #. §1: `x`
 #. §2: `grind`
@@ -595,7 +516,7 @@ msgid "A real detector may be *sloppy*: the upper path writes some chip state §
 "* §3 is the §4 weight,\n"
 "* §5 is the §6 weight,\n"
 "\n"
-"where §7 is the squared length, built from §8 and §9.\n"
+"where §7 is the squared length, and §8 and §9 add and subtract the chip states.\n"
 "§10 is the real part of the inner product §11.\n"
 "\n"
 "Check the two extremes: no record at all (§12) keeps §13 dark; a perfect record\n"
@@ -607,7 +528,7 @@ msgstr "Реальный детектор может быть *неаккура�
 "* §3 — вес §4,\n"
 "* §5 — вес §6,\n"
 "\n"
-"где §7 — квадрат длины вектора. Сумму и разность векторов вычисляют с помощью §8 и §9 соответственно.\n"
+"где §7 — квадрат длины вектора, а §8 и §9 складывают и вычитают состояния чипа.\n"
 "§10 — действительная часть скалярного произведения §11.\n"
 "\n"
 "Проверьте два крайних случая: при полном отсутствии записи (§12) §13 остаётся тёмным; идеальная запись\n"
@@ -702,11 +623,11 @@ msgid "Again, use the earned amplitude theorem before computing the local gate."
 msgstr "Снова примените уже доказанную теорему об амплитудах, а затем вычислите результат действия локального вентиля."
 
 #: Game/Levels/Entanglement/L05_AliceFlip.lean:9
-msgid "Alice acts on her half only. X₁ exchanges her 0 and 1 amplitudes, turning |00⟩ + |11⟩ into |10⟩ + |01⟩. This will encode the flip bit of a two-bit message."
-msgstr "Алиса действует только на свою половину. Для каждого значения второго бита X₁ меняет местами амплитуды, соответствующие значениям 0 и 1 первого бита, превращая |00⟩ + |11⟩ в |10⟩ + |01⟩. Так будет кодироваться бит инверсии двухбитового сообщения."
+msgid "Alice acts on her half only. X₁ flips her bit in every joint basis state: for each value of Bob's bit, it exchanges the amplitudes of her 0 and her 1, turning |00⟩ + |11⟩ into |10⟩ + |01⟩. This will encode the flip bit of a two-bit message."
+msgstr "Алиса действует только на свою половину. X₁ инвертирует её бит в каждом совместном базисном состоянии: при каждом значении бита Боба он меняет местами амплитуды её 0 и её 1, превращая |00⟩ + |11⟩ в |10⟩ + |01⟩. Так будет кодироваться бит инверсии двухбитового сообщения."
 
 #: Game/Levels/Entanglement/L03_Correlations.lean:9
-msgid "Alice and Bob each see a random bit, but their results agree. JointProb divides an outcome weight by the total weight, expressed by cross multiplication. Prove that 00 and 11 each have probability 1/2, while 01 and 10 are impossible. Use our Bell-amplitude theorem instead of expanding how the state was prepared."
+msgid "Alice and Bob each see a random bit, but their results agree. JointProb says that an outcome's probability is its weight divided by the total weight, written by cross multiplication. Prove that 00 and 11 each have probability 1/2, while 01 and 10 are impossible. Use our Bell-amplitude theorem instead of expanding how the state was prepared."
 msgstr "Алиса и Боб видят по случайному биту, но их результаты совпадают. В JointProb с помощью умножения крест-накрест записано, что вероятность исхода равна отношению его веса к полному весу. Докажите, что исходы 00 и 11 имеют вероятность 1/2 каждый, а 01 и 10 невозможны. Используйте нашу теорему об амплитудах состояния Белла, а не раскрывайте, как это состояние было приготовлено."
 
 #: Game/Levels/BB84/L07_NoEve.lean:9
@@ -817,7 +738,7 @@ msgstr "Амплитуды"
 #. §9: `decide`
 #: Game/Levels/Amplitudes/L05_Phases.lean:9
 msgid "An amplitude §0 with §1 is called a **phase**. Multiplying by a phase\n"
-"changes an amplitude but not its weight. The four phases among the Gaussian integers\n"
+"may change an amplitude, but never its weight. The four phases among the Gaussian integers\n"
 "are §2, §3, §4 and §5.\n"
 "\n"
 "The goal §6 reads *for every §7 in the list\n"
@@ -841,13 +762,13 @@ msgid "And on outcome §0? Next level."
 msgstr "А при исходе §0? На следующем уровне."
 
 #: Game/Levels/BB84/L09_TwentyFive.lean:5
-msgid "Average the disturbance we proved"
-msgstr "Находим среднее ранее полученных вероятностей ошибки"
+msgid "Average the error rates we proved"
+msgstr "Усредняем доказанные доли ошибок"
 
 #: Game/Levels/BB84/L09_TwentyFive.lean:13
 #: Game/Levels/BB84/L09_TwentyFive.lean:16
-msgid "Average the disturbance we proved."
-msgstr "Находим среднее ранее полученных вероятностей ошибки."
+msgid "Average the error rates we proved."
+msgstr "Усредняем доказанные доли ошибок."
 
 #: Game/Levels/BB84.lean:14
 msgid "BB84"
@@ -985,12 +906,12 @@ msgid "Bras and kets"
 msgstr "Бра и кеты"
 
 #: Game/Levels/BB84/L08_EveWrongBasis.lean:5
-msgid "Build Eve’s error from the Born rule"
+msgid "Build the error Eve causes from the Born rule"
 msgstr "Выводим из правила Борна вероятность ошибки Боба из-за вмешательства Евы"
 
 #: Game/Levels/BB84/L08_EveWrongBasis.lean:13
 #: Game/Levels/BB84/L08_EveWrongBasis.lean:16
-msgid "Build Eve’s error from the Born rule."
+msgid "Build the error Eve causes from the Born rule."
 msgstr "Выводим из правила Борна вероятность ошибки Боба из-за вмешательства Евы."
 
 #. §0: `X₂`
@@ -1030,7 +951,7 @@ msgstr "Ловим Еву"
 #. §2: `rfl`
 #. §3: `⟨1, 1⟩`
 #: Game/Doc/Tactics.lean:7
-msgid "Closes a goal §0 (or any goal true by definitional/computational\n"
+msgid "Closes a goal §0 (or any equality whose sides agree by definitional/computational\n"
 "unfolding) by checking both sides reduce to the same normal form.\n"
 "\n"
 "Example: §1 is closed by §2, because both sides compute to §3."
@@ -1059,10 +980,10 @@ msgstr "Соберите и обратное направление: §0, §1, �
 #. §0: `D1`
 #. §1: `rw`
 #: Game/Levels/Interferometer/L13_OceanBoth.lean:9
-msgid "Combine both: phase-kick the chip, then flip it. The §0 rate is still unchanged.\n"
+msgid "Combine both: first the phase kick on the chip, then the bit flip. The §0 rate is still unchanged.\n"
 "\n"
 "No unfolding needed: §1 with the two previous theorems, in the right order."
-msgstr "Объедините оба эффекта: сначала примените к чипу инверсию фазы, затем инверсию бита. Частота срабатываний §0 по-прежнему не меняется.\n"
+msgstr "Объедините оба эффекта: сначала фазовый толчок для чипа, затем инверсия бита. Частота срабатываний §0 по-прежнему не меняется.\n"
 "\n"
 "Развёртывание не нужно: §1 с двумя предыдущими теоремами в правильном порядке."
 
@@ -1341,8 +1262,8 @@ msgid "Global phase is not physical"
 msgstr "Глобальная фаза физически незначима"
 
 #: Game/Levels/Superposition/L16_HH.lean:5
-msgid "H undoes itself"
-msgstr "Нормированный вентиль H сам себе обратен"
+msgid "H undoes itself, up to a factor 2"
+msgstr "H сам себе обратен с точностью до множителя 2"
 
 #: Game/Levels/Superposition/L01_HKet0.lean:5
 msgid "Hadamard makes |+⟩"
@@ -1393,11 +1314,12 @@ msgstr "Невидимо в Z"
 #: Game/Levels/Superposition/L04_PlusNeKet0.lean:9
 msgid "Is §0 just §1 in disguise? No: the goal §2 says they are different.\n"
 "\n"
-"Remember: §3 only proves equalities, while §4 evaluates any concrete\n"
-"statement, including §5."
+"Remember: §3 proves equalities whose two sides compute to the same value, while\n"
+"§4 evaluates any concrete decidable statement, including §5."
 msgstr "Может, §0 — это просто замаскированное §1? Нет: цель §2 утверждает, что они различны.\n"
 "\n"
-"Напомним: §3 доказывает равенство, если его части равны по определению. С помощью §4 можно проверять конкретные разрешимые утверждения, в том числе с §5."
+"Напомним: §3 доказывает равенства, обе части которых вычисляются в одно и то же значение, а\n"
+"§4 вычисляет любое конкретное разрешимое утверждение, в том числе с §5."
 
 #: Game/Doc/Definitions.lean:267
 msgid "JointProb s a b n d means d times the outcome weight equals n times total weight. For a nonzero state and positive d, this is probability n/d."
@@ -1439,12 +1361,13 @@ msgstr "Совпадающие базисы восстанавливают би�
 #. §4: `|−⟩`
 #: Game/Levels/BB84/L06_NoCloningRay.lean:9
 msgid "Maybe the cloner is right *up to a scalar*, which would be physically the same state?\n"
-"§0 says that §1 and §2 are multiples of each other: all 2×2 cross products of\n"
-"their amplitudes agree.\n"
+"§0 says that §1 and §2 are multiples of each other (for nonzero states): for\n"
+"every pair of components, the two cross products of their amplitudes agree.\n"
 "\n"
 "Show that the cloner fails even in this weak sense, for §3 and for §4."
 msgstr "Может быть, клонирующее устройство даёт верный результат *с точностью до скаляра* — физически это было бы то же самое состояние?\n"
-"Для ненулевых векторов состояния §1 и §2 условие §0 означает, что они пропорциональны. Если записать амплитуды этих состояний в две строки, то в каждой подматрице 2×2 произведения элементов на двух диагоналях равны.\n"
+"§0 означает, что §1 и §2 пропорциональны (для ненулевых состояний): для\n"
+"каждой пары компонент два перекрёстных произведения их амплитуд совпадают.\n"
 "\n"
 "Покажите, что клонирующее устройство не справляется даже в этом слабом смысле — ни для §3, ни для §4."
 
@@ -1561,8 +1484,8 @@ msgid "Measuring in §0 with outcome §1 keeps only §2: that is §3.\n"
 "\n"
 "§10.\n"
 "\n"
-"So no later measurement can tell them apart. We can prove it with our theorem from the\n"
-"Superposition world:\n"
+"So no later measurement can tell them apart. For the computational-basis weights we can\n"
+"prove it with our theorem from the Superposition world:\n"
 "\n"
 "§11.\n"
 "\n"
@@ -1651,7 +1574,7 @@ msgstr "Никакое измерение не отличает §0 от §1 с 
 "Итак, Ева не может надёжно *прочитать* неортогональные состояния. А может ли она их *скопировать*?"
 
 #: Game/Levels/Interferometer/L10_NotProduct.lean:5
-msgid "No photon state, no chip state"
+msgid "No pure photon or chip state"
 msgstr "У фотона и чипа нет отдельных чистых состояний"
 
 #: Game.lean:29
@@ -1915,8 +1838,8 @@ msgstr "Сведите вместе два последних уровня: §0 
 "   §14 и выдаёт §15. Поэтому §16."
 
 #: Game.lean:27
-msgid "Quantum Computing Game"
-msgstr "Игра по квантовым вычислениям"
+msgid "Interference, measurement and quantum protocols"
+msgstr "Интерференция, измерение и квантовые протоколы"
 
 #: Game/Levels/BB84.lean:16
 msgid "Quantum key distribution. Alice sends qubits, Bob measures them, and an eavesdropper\n"
@@ -1957,9 +1880,10 @@ msgstr "Относительная фаза физически значима"
 #. §0: `⟨φ|`
 #. §1: `|φ⟩`
 #: Game/Levels/Amplitudes/L09_MulConj.lean:29
-msgid "Remember this one. When we measure qubits, the *bra* §0 will be the conjugate of the\n"
-"*ket* §1 for exactly this reason."
-msgstr "Запомните этот факт. Когда мы будем измерять кубиты, именно по этой причине мы будем получать *бра* §0 из *кета* §1 эрмитовым сопряжением (транспонированием и комплексным сопряжением)."
+msgid "Remember this one. When we measure qubits, the *bra* §0 will use the conjugates of the\n"
+"amplitudes of the *ket* §1 for exactly this reason."
+msgstr "Запомните этот факт. Когда мы будем измерять кубиты, именно по этой причине в *бра* §0 будут стоять\n"
+"комплексно сопряжённые амплитуды *кета* §1."
 
 #: Game/Levels/Entanglement/L04_Entangled.lean:5
 msgid "Reuse the entanglement test"
@@ -2190,9 +2114,8 @@ msgid "Superposition"
 msgstr "Суперпозиция"
 
 #: Game/Levels/Measurement/L04_SwapExample.lean:5
-#: Game/Levels/Measurement/L05_BracketSwap.lean:5
-msgid "Swapping bra and ket"
-msgstr "Меняем местами бра и кет"
+msgid "Swapping bra and ket: an example"
+msgstr "Меняем местами бра и кет: пример"
 
 #. §0: `⟨φ|ψ⟩ = conj ⟨ψ|φ⟩`
 #. §1: `ext`
@@ -2550,42 +2473,46 @@ msgstr "Без Евы в просеянном ключе в идеальном �
 #. §8: `q`
 #. §9: `[ket0, ket1]`
 #. §10: `decide`
-#. §11: `intro q hq`
-#. §12: `q`
-#. §13: `hq : q ∈ [ket0, ket1]`
-#. §14: `simp at hq`
-#. §15: `hq : q = ket0 ∨ q = ket1`
-#. §16: `simp`
-#. §17: `rcases hq with h | h`
-#. §18: `·`
+#. §11: `intro`
+#. §12: `rcases`
+#. §13: `simp`
+#. §14: `intro q hq`
+#. §15: `q`
+#. §16: `hq : q ∈ [ket0, ket1]`
+#. §17: `simp at hq`
+#. §18: `hq : q = ket0 ∨ q = ket1`
+#. §19: `simp`
+#. §20: `rcases hq with h | h`
+#. §21: `·`
 #: Game/Levels/Superposition/L08_HiddenCoin.lean:9
 msgid "The skeptic says: *a qubit in §0 is secretly §1 or §2, we just don't know\n"
-"which.* If so, each hidden value would have to behave like §3. But both of them give\n"
+"which.* If so, each hidden value would have to avoid every outcome that §3 never gives. But both of them give\n"
 "outcome §4 in the §5 basis with nonzero weight, while §6 never does.\n"
 "\n"
 "The goal §7 reads *for every §8 in the list\n"
 "§9, …*. §10 could check it; here we write out the argument, using\n"
-"two new tactics:\n"
+"two new tactics, §11 and §12, and §13 on a hypothesis:\n"
 "\n"
-"* §11 introduces the state §12 and the hypothesis §13.\n"
-"* §14 simplifies the hypothesis into §15\n"
-"  (§16 works on hypotheses too).\n"
-"* §17 splits an *or* into two cases.\n"
+"* §14 introduces the state §15 and the hypothesis §16.\n"
+"* §17 simplifies the hypothesis into §18\n"
+"  (§19 works on hypotheses too).\n"
+"* §20 splits an *or* into two cases.\n"
 "\n"
-"Finish the first goal before working on the second. In the code editor, each §18\n"
+"Finish the first goal before working on the second. In the code editor, each §21\n"
 "starts a branch: indent all the steps for that branch beneath it."
-msgstr "Скептик говорит: *кубит в состоянии §0 на самом деле находится в состоянии §1 или §2, мы просто не знаем, в каком именно.* Чтобы объяснить статистику измерений §3, нужно, чтобы ни одно из двух скрытых состояний не давало исхода §4 в базисе §5. Но в обоих состояниях вес этого исхода отличен от нуля, а в состоянии §6 он равен нулю.\n"
+msgstr "Скептик говорит: *кубит в состоянии §0 на самом деле находится в состоянии §1 или §2, мы просто не знаем, в каком именно.* Если так, то каждое скрытое значение должно избегать всех исходов, которых никогда не даёт §3. Но оба они дают\n"
+"исход §4 в базисе §5 с ненулевым весом, а §6 — никогда.\n"
 "\n"
 "Цель §7 читается так: *для каждого §8 из списка\n"
 "§9, …*. Её могла бы проверить §10; здесь же мы распишем рассуждение, используя\n"
-"две новые тактики:\n"
+"две новые тактики, §11 и §12, а также §13 для гипотезы:\n"
 "\n"
-"* §11 вводит состояние §12 и гипотезу §13.\n"
-"* §14 упрощает гипотезу до §15\n"
-"  (§16 работает и с гипотезами).\n"
-"* §17 разбирает *дизъюнкцию* по случаям.\n"
+"* §14 вводит состояние §15 и гипотезу §16.\n"
+"* §17 упрощает гипотезу до §18\n"
+"  (§19 работает и с гипотезами).\n"
+"* §20 разбирает *дизъюнкцию* по случаям.\n"
 "\n"
-"Закончите первую цель, прежде чем браться за вторую. В редакторе кода каждый §18\n"
+"Закончите первую цель, прежде чем браться за вторую. В редакторе кода каждый §21\n"
 "начинает ветвь: пишите все шаги этой ветви под ним с отступом."
 
 #. §0: `|0⟩`
@@ -2640,7 +2567,7 @@ msgid "The state right after the which-path detector has written its record."
 msgstr "Состояние сразу после того, как детектор пути сделал свою запись."
 
 #: Game/Levels/Entanglement/L02_Bell.lean:9
-msgid "The state |00⟩ + |11⟩ is a Bell pair. Its two amplitudes are 1 in our unnormalised model; each joint outcome will therefore have probability 1/2. We have already prepared this state: it is the which-path record afterRecord. We now interpret that earlier result as a resource for quantum communication."
+msgid "The state |00⟩ + |11⟩ is a Bell pair. Its two nonzero amplitudes are 1 in our unnormalised model; each of the joint outcomes 00 and 11 will therefore have probability 1/2. We have already prepared this state: it is the which-path record afterRecord. We now interpret that earlier result as a resource for quantum communication."
 msgstr "Состояние |00⟩ + |11⟩ — это пара Белла. В нашей ненормированной модели обе его ненулевые амплитуды равны 1, поэтому каждый из совместных исходов 00 и 11 будет иметь вероятность 1/2. Мы уже готовили это состояние: это запись о пути afterRecord. Теперь мы истолкуем тот прежний результат как ресурс для квантовой связи."
 
 #. §0: `|+⟩ ∝ |0⟩ + |1⟩`
@@ -2930,11 +2857,12 @@ msgstr "Два кубита, четыре исхода"
 msgid "Two qubits, four outcomes."
 msgstr "Два кубита, четыре исхода."
 
-#: Game/Doc/Definitions.lean:213
-msgid "Two two-qubit states lie on the same ray (are equal up to a scalar):\n"
-"all 2×2 cross products of their amplitudes agree."
-msgstr "Два ненулевых вектора состояния двух кубитов лежат на одном луче, если они пропорциональны.\n"
-"Если записать амплитуды этих состояний в две строки, то в каждой подматрице 2×2 произведения элементов на двух диагоналях равны."
+#: Game/Doc/Definitions.lean:214
+#: Game/Support/Quantum.lean:319
+msgid "Two nonzero two-qubit states lie on the same ray (are equal up to a scalar) exactly when,\n"
+"for every pair of components, the two cross products of their amplitudes agree."
+msgstr "Два ненулевых двухкубитных состояния лежат на одном луче (равны с точностью до скаляра) тогда и только тогда, когда\n"
+"для каждой пары компонент два перекрёстных произведения их амплитуд совпадают."
 
 #. §0: `rfl`
 #: Game/Levels/Amplitudes/L01_ExplicitISq.lean:39
@@ -3007,8 +2935,8 @@ msgid "Use §0."
 msgstr "Используйте §0."
 
 #: Game/Levels/Interferometer/L16_Visibility.lean:5
-msgid "Visibility equals overlap"
-msgstr "Интерференция и перекрытие"
+msgid "Visibility and overlap"
+msgstr "Видность и перекрытие"
 
 #. §0: `unfold afterRecord record H₁ start tensor ket0`
 #: Game/Levels/Interferometer/L06_Record.lean:28
@@ -3032,10 +2960,10 @@ msgid "We have completed the BB84 world.\n"
 "We have progressed from §0 to the Helstrom bound and from §1 to quantum key distribution:\n"
 "\n"
 "* superposition is not ignorance, and relative phase is physical,\n"
-"* which-path records destroy interference through entanglement,\n"
+"* complete which-path records destroy interference through entanglement,\n"
 "* non-orthogonal states cannot be read reliably, or copied,\n"
-"* so any eavesdropper on BB84 leaves a fingerprint, and 49 checked bits are enough to\n"
-"  catch intercept-resend with probability above 99.9999%."
+"* so an intercept-resend eavesdropper on BB84 leaves a fingerprint, and 49 independently\n"
+"  checked bits are enough to catch her with probability above 99.9999%."
 msgstr "Мы прошли мир BB84.\n"
 "\n"
 "Мы продвинулись от §0 до границы Хелстрома и от §1 до квантового распределения ключей:\n"
@@ -3106,14 +3034,14 @@ msgstr "Мы доказали, что все четыре сообщения д�
 
 #. §0: `intro`
 #. §1: `rcases`
-#: Game/Levels/Superposition/L08_HiddenCoin.lean:50
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:52
 msgid "We have proved the statement by case analysis.\n"
 "\n"
 "The step-by-step proof shows the structure of the argument, and §0 and §1\n"
-"work for any goal, not only for computable ones."
+"also work for statements that cannot be checked by computation."
 msgstr "Мы доказали утверждение разбором случаев.\n"
 "\n"
-"Пошаговое доказательство показывает структуру рассуждения. Тактики §0 и §1 можно применять и тогда, когда цель нельзя доказать одним вычислением."
+"Пошаговое доказательство показывает структуру рассуждения. Тактики §0 и §1 работают и для утверждений, которые нельзя проверить вычислением."
 
 #: Game/Levels/BB84/L02_Tilted.lean:25
 msgid "We next prove an upper bound on the success probability."
@@ -3323,11 +3251,6 @@ msgid "Whatever happens to the chip afterwards, the photon's statistics stay the
 msgstr "Что бы ни случилось с чипом потом, статистика фотона остаётся прежней.\n"
 "Интерференция не возвращается. (Она *может* вернуться с помощью *квантового ластика*, который\n"
 "действует на фотон и чип вместе, но это уже другая история.)"
-
-#: Game/Levels/BB84/L10_AnyMix.lean:44
-msgid "Whatever strategy Eve picks, intercept-resend costs her a 25% error rate. She cannot\n"
-"hide."
-msgstr "В рассмотренной модели перехвата с повторной отправкой доля ошибок у Боба составляет 25% независимо от того, с какими вероятностями Ева выбирает каждый из двух базисов."
 
 #. §0: `pD1 (H₁ (X₂ ?))`
 #. §1: `pD1 (H₁ (Z₂ ?))`
@@ -3603,10 +3526,11 @@ msgstr "§0\n"
 #. §1: `−`
 #. §2: `X`
 #: Game/Levels/Superposition/L08_HiddenCoin.lean:27
-#: Game/Levels/Superposition/L08_HiddenCoin.lean:32
+#: Game/Levels/Superposition/L08_HiddenCoin.lean:33
 msgid "§0\n"
 "\n"
-"Each classical branch of the hidden coin gives outcome §1 in the §2 basis."
+"Each classical branch of the hidden coin gives outcome §1 in the §2 basis with nonzero\n"
+"weight."
 msgstr "§0\n"
 "\n"
 "В каждой классической ветви скрытой монеты исход §1 в базисе §2 имеет ненулевой вес."
@@ -3634,14 +3558,16 @@ msgstr "§0\n"
 "Любое собственное состояние §2 с собственным значением §1 имеет равные амплитуды."
 
 #. §0: `visibility_eq_overlap`
-#: Game/Levels/Interferometer/L16_Visibility.lean:22
-#: Game/Levels/Interferometer/L16_Visibility.lean:27
+#: Game/Levels/Interferometer/L16_Visibility.lean:23
+#: Game/Levels/Interferometer/L16_Visibility.lean:29
 msgid "§0\n"
 "\n"
-"Interference visibility equals record overlap."
+"The detector difference is four times the real part of the record overlap, and the total\n"
+"does not depend on the overlap."
 msgstr "§0\n"
 "\n"
-"Разность весов двух детекторов равна учетверённой действительной части скалярного произведения состояний чипа."
+"Разность весов двух детекторов равна учетверённой действительной части перекрытия записей, а сумма\n"
+"от перекрытия не зависит."
 
 #. §0: `plus_Z_fifty_fifty : w0 plus = w1 plus`
 #. §1: `Z`
@@ -3963,16 +3889,17 @@ msgstr "§0 не трогает §1. Это верно по определени
 msgid "§0 has weight §1, just like §2 and §3. But it is not a real sign: §4 is not\n"
 "§5.\n"
 "\n"
-"§6 means §7, *it is not the case that §8*. §9 only proves\n"
-"equalities, so it cannot help here.\n"
+"§6 means §7, *it is not the case that §8*. §9 proves\n"
+"equalities, not their negations, so it cannot help here.\n"
 "\n"
-"The tactic §10 evaluates a statement without variables to §11 or §12\n"
+"The tactic §10 evaluates a decidable statement without variables to §11 or §12\n"
 "and closes the goal if the answer is §13. It works for §14, §15, §16, §17, §18, …\n"
 "on concrete values."
 msgstr "§0 имеет вес §1, как §2 и §3. Но это не просто знак плюс или минус: §4 не равно\n"
 "§5.\n"
 "\n"
-"§6 означает §7, *неверно, что §8*. Здесь §9 не поможет, потому что требуется доказать, что два значения различны.\n"
+"§6 означает §7, *неверно, что §8*. §9 доказывает\n"
+"равенства, а не их отрицания, поэтому здесь она не поможет.\n"
 "\n"
 "Тактика §10 проверяет разрешимое утверждение без переменных, получает §11 или §12\n"
 "и закрывает цель, если ответ — §13. Она работает для §14, §15, §16, §17, §18, …\n"
@@ -4070,7 +3997,7 @@ msgstr "§0 доказывает утверждение, разбирая каж
 #. §6: `ext <;> simp <;> grind`
 #: Game/Doc/Tactics.lean:81
 msgid "§0 proves an equality of structures (qubits, amplitudes, …) by proving that\n"
-"all the components are equal. For two qubits it produces four goals:\n"
+"corresponding components are equal. For two qubits it produces four goals:\n"
 "the real and imaginary parts of §1 and of §2.\n"
 "\n"
 "The combinator §3 runs §4 on *every* goal produced by §5, so\n"
@@ -4342,3 +4269,110 @@ msgstr "…борновский вес симметричен: §0.\n"
 "\n"
 "Вероятность того, что §1 пройдёт тест на §2, равна вероятности того, что §3\n"
 "пройдёт тест на §4. Хватит двух переписываний."
+
+#: Game/Levels/Measurement/L05_BracketSwap.lean:5
+msgid "Swapping bra and ket gives the conjugate"
+msgstr "При перестановке бра и кета скобка сопрягается"
+
+#. §0: `num/den`
+#. §1: `den > 0`
+#: Game/Doc/Definitions.lean:176
+#: Game/Support/Quantum.lean:267
+msgid "A fraction §0. We require §1 when interpreting it as a probability. The\n"
+"type itself does not enforce this."
+msgstr "Дробь §0. Понимая её как вероятность, мы требуем §1. Сам тип этого не гарантирует."
+
+#: Game/Levels/BB84/L10_AnyMix.lean:44
+msgid "However Eve mixes the two bases, Bob's error probability on a sifted bit is 25% when\n"
+"averaged over Alice's two equally likely bases."
+msgstr "Как бы Ева ни смешивала два базиса, вероятность ошибки Боба в бите просеянного ключа, усреднённая по двум равновероятным базисам Алисы, равна 25%."
+
+#. §0: `u`
+#. §1: `v`
+#. §2: `D0 − D1 = 4 · Re⟨u|v⟩`
+#. §3: `D0 + D1 = 2 · (‖u‖² + ‖v‖²)`
+#. §4: `‖u‖ = ‖v‖ = 1`
+#. §5: `(D0 − D1) / (D0 + D1)`
+#. §6: `Re⟨u|v⟩`
+#. §7: `|⟨u|v⟩|`
+#. §8: `normSq`
+#. §9: `simp`
+#. §10: `constructor`
+#. §11: `grind`
+#: Game/Levels/Interferometer/L16_Visibility.lean:9
+msgid "**Boss.** For *any* chip states §0 and §1:\n"
+"\n"
+"* §2: the interference signal is four times the real part of the\n"
+"  overlap of the two records,\n"
+"* §3: the total does not depend on the overlap at all.\n"
+"\n"
+"For normalised records, §4, the signed detector contrast\n"
+"§5 equals §6 at this phase setting. In the usual experiment,\n"
+"varying the relative phase gives fringe visibility §7. More distinguishable records\n"
+"give lower visibility.\n"
+"\n"
+"Unfold the definitions down to and including §8. Run §9, split the goal with\n"
+"§10, and use §11 on each half."
+msgstr "**Босс.** Для *любых* состояний чипа §0 и §1:\n"
+"\n"
+"* §2: интерференционный сигнал равен учетверённой действительной части\n"
+"  перекрытия двух записей,\n"
+"* §3: сумма вообще не зависит от перекрытия.\n"
+"\n"
+"Для нормированных записей, §4, контраст показаний детекторов со знаком\n"
+"§5 при этой настройке фазы равен §6. В обычном эксперименте\n"
+"изменение относительной фазы даёт видность интерференционных полос §7. Чем лучше различимы записи,\n"
+"тем ниже видность.\n"
+"\n"
+"Разверните определения вплоть до §8 включительно. Выполните §9, разбейте цель с помощью\n"
+"§10 и примените §11 к каждой половине."
+
+#. §0: `ψ`
+#. §1: `φ`
+#. §2: `⟨φ|ψ⟩ = conj(φ.α)·ψ.α + conj(φ.β)·ψ.β`
+#. §3: `conj`
+#. §4: `bracket φ ψ`
+#. §5: `φ`
+#. §6: `ψ`
+#. §7: `P(φ | ψ) = |⟨φ|ψ⟩|² / (‖φ‖² · ‖ψ‖²)`
+#. §8: `born φ ψ = normSq (bracket φ ψ)`
+#. §9: `Prob φ ψ num den`
+#. §10: `P(φ | ψ) = num/den`
+#. §11: `den * born φ ψ = num * (normSqV φ * normSqV ψ)`
+#. §12: `⟨1|+⟩`
+#. §13: `1`
+#. §14: `1/√2`
+#. §15: `1/2`
+#: Game/Levels/Measurement/L01_Bracket.lean:9
+msgid "Here we ask whether the state §0 passes the test for §1. The answer is governed by\n"
+"the **bracket**\n"
+"\n"
+"§2,\n"
+"\n"
+"where §3 is complex conjugation. In Lean the bracket is §4. For nonzero\n"
+"§5 and §6, the Born rule gives the probability of the answer *yes*:\n"
+"\n"
+"§7.\n"
+"\n"
+"The numerator is §8. To stay in the integers,\n"
+"§9 states §10 cross-multiplied:\n"
+"§11.\n"
+"\n"
+"Show that §12 is §13 (really §14 before we dropped the normalisation), and that\n"
+"the probability is §15. Note that the amplitude is not the probability!"
+msgstr "Здесь мы спрашиваем, проходит ли состояние §0 проверку на §1. Ответ определяется\n"
+"**скобкой** (скалярным произведением)\n"
+"\n"
+"§2,\n"
+"\n"
+"где §3 — комплексное сопряжение. В Lean скобка записывается как §4. Для ненулевых\n"
+"§5 и §6 правило Борна даёт вероятность ответа *да*:\n"
+"\n"
+"§7.\n"
+"\n"
+"Числитель — это §8. Чтобы оставаться в целых числах,\n"
+"§9 записывает §10 с перемножением крест-накрест:\n"
+"§11.\n"
+"\n"
+"Покажите, что §12 равно §13 (на самом деле §14, пока мы не отбросили нормировку) и что\n"
+"вероятность равна §15. Заметьте, что амплитуда — это не вероятность!"
