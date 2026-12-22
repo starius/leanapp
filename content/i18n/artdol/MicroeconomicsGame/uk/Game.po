@@ -641,11 +641,10 @@ msgstr "Застосуйте §0, щоб довести обидві части�
 msgid "Use §0, then §1. Use §2 and supply the facts in reverse order."
 msgstr "Застосуйте §0, потім §1. Скористайтеся §2 і наведіть два факти у зворотному порядку."
 
-#. §0: `classical`
-#. §1: `induction S using Finset.induction_on`
-#: Game/Levels/Choice/L04_ExistsMaximizer.lean:39
-msgid "Start with §0, which lets Lean decide whether two options are equal. Then use §1: prove the claim for the empty menu, then for a menu with one more option."
-msgstr "Почніть із §0: так Lean зможе вирішувати, чи рівні дві альтернативи. Потім застосуйте §1: доведіть твердження для порожнього меню, а тоді для меню з ще однією альтернативою."
+#. §0: `hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
+msgid "Prove the claim by induction on the menu. We want the induction hypothesis to say that the smaller menu has a maximizer if it is nonempty. Move §0 back into the goal so that nonemptiness is part of the claim."
+msgstr "Доведіть твердження індукцією за меню. Потрібно, щоб припущення індукції стверджувало: менше меню має максимальний елемент, якщо воно непорожнє. Поверніть §0 у ціль, щоб непорожність стала частиною твердження."
 
 #. §0: `x`
 #. §1: `y`
@@ -906,18 +905,6 @@ msgstr "Друга частина — це ваша гіпотеза §0."
 msgid "Reverse direction: introduce §0 and §1, then unfold strict preference in §2 with §3. Its second component contradicts §4."
 msgstr "Зворотний напрямок: уведіть §0 і §1, потім розкрийте означення строгої переваги в §2 за допомогою §3. Її друга частина суперечить §4."
 
-#. §0: `induction S using Finset.induction_on with`
-#. §1: `| empty =>`
-#. §2: `| @insert a T ha ih =>`
-#. §3: `a`
-#. §4: `T`
-#. §5: `ha : a ∉ T`
-#. §6: `ih`
-#. §7: `T`
-#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
-msgid "Name the two cases of the induction, so that you can refer to their variables: write §0, then on the next lines §1 followed by the proof for the empty menu, and §2 followed by the proof for the larger menu. In the second case §3 is the new option, §4 the smaller menu, §5, and §6 says that §7 has a maximizer if it is nonempty."
-msgstr "Дайте назви двом випадкам індукції, щоб можна було посилатися на їхні змінні: напишіть §0, потім на наступних рядках §1, а після нього доведення для порожнього меню, і §2, а після нього доведення для більшого меню. У другому випадку §3 — нова альтернатива, §4 — менше меню, §5, а §6 стверджує, що меню §7 має максимальний елемент, якщо воно непорожнє."
-
 #. §0: `«{T}»`
 #. §1: `«{ih}»`
 #. §2: `«{hT}»`
@@ -1056,3 +1043,103 @@ msgstr "Розкрийте означення §0 у §1 за допомогою
 #: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:35
 msgid "Unfold strict preference in §0 with §1. Its first component §2 is the goal."
 msgstr "Розкрийте означення строгої переваги в §0 за допомогою §1. Її перша частина §2 — це ціль."
+
+#. §0: `Finset.induction_on S`
+#. §1: `S`
+#. §2: `insert a T`
+#. §3: `a`
+#. §4: `T`
+#. §5: `refine Finset.induction_on S ?_ ?_`
+#. §6: `?_`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:44
+msgid "§0 proves a property of §1 from two cases: the empty menu, and a menu §2 that adds a new option §3 to a smaller menu §4 which already has the property. Type §5: each §6 becomes one of the two cases."
+msgstr "Теорема §0 доводить властивість меню §1 на підставі двох випадків: порожнього меню та меню §2, яке додає нову альтернативу §3 до меншого меню §4, що вже має цю властивість. Введіть §5: кожен §6 стане одним із двох випадків."
+
+#. §0: `intro hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:46
+msgid "First the empty menu. Introduce the assumption that it is nonempty with §0."
+msgstr "Спочатку порожнє меню. Уведіть гіпотезу про те, що воно непорожнє, за допомогою §0."
+
+#. §0: `intro a T ha ih hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:51
+msgid "Now the larger menu. Introduce the new option, the smaller menu, the fact that the option is new, the induction hypothesis and the assumption that the larger menu is nonempty: §0."
+msgstr "Тепер більше меню. Уведіть нову альтернативу, менше меню, факт, що альтернатива нова, припущення індукції та гіпотезу про те, що більше меню непорожнє: §0."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{a}»`
+#. §3: `refine ⟨«{a}», by simp, ?_⟩`
+#. §4: `«{a}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:60
+msgid "§0 beats §1, so propose §2. §3 names it and proves that it is on the menu; it remains to show that no option on the menu beats §4."
+msgstr "Альтернатива §0 має строгу перевагу над §1, тож запропонуйте як максимальний елемент §2. Команда §3 вказує цю альтернативу й доводить, що вона належить меню; залишається показати, що жодна альтернатива меню не має строгої переваги над §4."
+
+#. §0: `y`
+#. §1: `intro y hy`
+#. §2: `Finset.mem_insert.mp hy`
+#. §3: `y = «{a}»`
+#. §4: `y ∈ «{T}»`
+#. §5: `rcases Finset.mem_insert.mp hy with rfl | hyT`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:62
+msgid "Take an option §0 on the larger menu with §1. Then §2 says that §3 or §4; split the two cases with §5."
+msgstr "Візьміть альтернативу §0 з більшого меню за допомогою §1. Тоді §2 означає, що §3 або §4; розгляньте обидва випадки за допомогою §5."
+
+#. §0: `strict_irrefl`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:65
+msgid "In this case the option is the new option itself, and no option is strictly preferred to itself: this is §0, from Preference Basics."
+msgstr "У цьому випадку взята альтернатива і є новою, а жодна альтернатива не має строгої переваги над самою собою: це теорема §0 зі світу «Основи теорії переваг»."
+
+#. §0: `«{y}»`
+#. §1: `«{y}»`
+#. §2: `«{a}»`
+#. §3: `«{a}» ≽ «{m}»`
+#. §4: `«{m}»`
+#. §5: `«{m}»`
+#. §6: `«{T}»`
+#. §7: `«{ham}»`
+#. §8: `rw [hp, strictPart] at «{ham}»`
+#. §9: `«{y}» ≻ «{a}»`
+#. §10: `intro hya`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:68
+msgid "Here §0 is on the smaller menu. If §1 beat §2, then together with §3 it would beat §4, but §5 is a maximizer of §6. Unfold §7 with §8, then suppose §9 with §10."
+msgstr "Тут альтернатива §0 належить меншому меню. Якби §1 мала строгу перевагу над §2, то з §3 випливало б, що вона має строгу перевагу над §4. Але §5 — максимальний елемент меню §6. Розкрийте означення в гіпотезі §7 за допомогою §8, потім припустіть §9 за допомогою §10."
+
+#. §0: `«{hm}».2 «{y}» «{hyT}»`
+#. §1: `«{y}»`
+#. §2: `«{m}»`
+#. §3: `apply «{hm}».2 «{y}» «{hyT}»`
+#. §4: `«{y}»`
+#. §5: `«{m}»`
+#. §6: `strict_then_weak`
+#. §7: `«{hya}»`
+#. §8: `«{ham}».1`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:71
+msgid "§0 says that §1 does not beat §2. §3 leaves you to prove that §4 beats §5; §6 combines §7 with §8."
+msgstr "§0 стверджує, що §1 не має строгої переваги над §2. Після §3 залишиться довести, що §4 має строгу перевагу над §5; теорема §6 поєднує §7 з §8."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{m}»`
+#. §3: `refine ⟨«{m}», by simp [«{hm}».1], ?_⟩`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:75
+msgid "§0 does not beat §1, so §2 is still a maximizer. §3 names it and proves that it is on the larger menu."
+msgstr "Альтернатива §0 не має строгої переваги над §1, тож §2 і далі є максимальним елементом. Команда §3 вказує цю альтернативу й доводить, що вона належить більшому меню."
+
+#. §0: `y`
+#. §1: `intro y hy`
+#. §2: `rcases Finset.mem_insert.mp hy with rfl | hyT`
+#. §3: `«{ham}»`
+#. §4: `«{T}»`
+#. §5: `«{hm}».2`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:77
+msgid "Take an option §0 on the larger menu with §1 and split with §2: the new option is handled by §3, an option of §4 by §5."
+msgstr "Візьміть альтернативу §0 з більшого меню за допомогою §1 і розгляньте випадки за допомогою §2: випадок нової альтернативи закриває §3, а випадок альтернативи з меню §4 — §5."
+
+#. §0: `h : Q`
+#. §1: `P`
+#. §2: `revert h`
+#. §3: `Q → P`
+#: Game/Metadata.lean:61
+msgid "If §0 is a hypothesis and the goal is §1, then §2 changes the goal to §3. Use it\n"
+"before induction when the hypothesis depends on the object you are inducting on."
+msgstr "Якщо §0 — гіпотеза, а ціль — §1, то тактика §2 замінює ціль на §3. Використовуйте її перед індукцією, коли гіпотеза залежить від об’єкта, за яким ведеться індукція."

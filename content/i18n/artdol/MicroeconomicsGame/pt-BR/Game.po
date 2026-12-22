@@ -641,11 +641,10 @@ msgstr "Use §0 para provar as duas partes de uma conjunção ou os dois sentido
 msgid "Use §0, then §1. Use §2 and supply the facts in reverse order."
 msgstr "Use §0 e depois §1. Aplique §2 e apresente os dois fatos na ordem inversa."
 
-#. §0: `classical`
-#. §1: `induction S using Finset.induction_on`
-#: Game/Levels/Choice/L04_ExistsMaximizer.lean:39
-msgid "Start with §0, which lets Lean decide whether two options are equal. Then use §1: prove the claim for the empty menu, then for a menu with one more option."
-msgstr "Comece com §0, que permite ao Lean decidir se duas opções são iguais. Depois use §1: prove a afirmação para o menu vazio e depois para um menu com uma opção a mais."
+#. §0: `hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
+msgid "Prove the claim by induction on the menu. We want the induction hypothesis to say that the smaller menu has a maximizer if it is nonempty. Move §0 back into the goal so that nonemptiness is part of the claim."
+msgstr "Prove a afirmação por indução sobre o menu. Queremos que a hipótese de indução diga que o menu menor tem um elemento maximal se for não vazio. Devolva §0 ao objetivo para que a condição de o menu ser não vazio faça parte da afirmação."
 
 #. §0: `x`
 #. §1: `y`
@@ -906,18 +905,6 @@ msgstr "A segunda parte é a sua hipótese §0."
 msgid "Reverse direction: introduce §0 and §1, then unfold strict preference in §2 with §3. Its second component contradicts §4."
 msgstr "Sentido inverso: introduza §0 e §1 e depois expanda a preferência estrita em §2 com §3. O segundo componente dela contradiz §4."
 
-#. §0: `induction S using Finset.induction_on with`
-#. §1: `| empty =>`
-#. §2: `| @insert a T ha ih =>`
-#. §3: `a`
-#. §4: `T`
-#. §5: `ha : a ∉ T`
-#. §6: `ih`
-#. §7: `T`
-#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
-msgid "Name the two cases of the induction, so that you can refer to their variables: write §0, then on the next lines §1 followed by the proof for the empty menu, and §2 followed by the proof for the larger menu. In the second case §3 is the new option, §4 the smaller menu, §5, and §6 says that §7 has a maximizer if it is nonempty."
-msgstr "Dê nomes aos dois casos da indução, para poder se referir às variáveis deles: escreva §0 e, nas linhas seguintes, §1 seguido da prova para o menu vazio e §2 seguido da prova para o menu maior. No segundo caso, §3 é a nova opção, §4 é o menu menor, §5, e §6 diz que §7 tem um elemento maximal se for não vazio."
-
 #. §0: `«{T}»`
 #. §1: `«{ih}»`
 #. §2: `«{hT}»`
@@ -1056,3 +1043,103 @@ msgstr "Expanda §0 em §1 com §2. O segundo componente dela, §3, é a compara
 #: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:35
 msgid "Unfold strict preference in §0 with §1. Its first component §2 is the goal."
 msgstr "Expanda a preferência estrita em §0 com §1. O primeiro componente dela, §2, é o objetivo."
+
+#. §0: `Finset.induction_on S`
+#. §1: `S`
+#. §2: `insert a T`
+#. §3: `a`
+#. §4: `T`
+#. §5: `refine Finset.induction_on S ?_ ?_`
+#. §6: `?_`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:44
+msgid "§0 proves a property of §1 from two cases: the empty menu, and a menu §2 that adds a new option §3 to a smaller menu §4 which already has the property. Type §5: each §6 becomes one of the two cases."
+msgstr "§0 prova uma propriedade de §1 a partir de dois casos: o menu vazio e um menu §2 que acrescenta uma nova opção §3 a um menu menor §4 que já tem a propriedade. Digite §5: cada §6 se torna um dos dois casos."
+
+#. §0: `intro hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:46
+msgid "First the empty menu. Introduce the assumption that it is nonempty with §0."
+msgstr "Primeiro, o menu vazio. Introduza com §0 a hipótese de que ele é não vazio."
+
+#. §0: `intro a T ha ih hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:51
+msgid "Now the larger menu. Introduce the new option, the smaller menu, the fact that the option is new, the induction hypothesis and the assumption that the larger menu is nonempty: §0."
+msgstr "Agora, o menu maior. Introduza a nova opção, o menu menor, o fato de que a opção é nova, a hipótese de indução e a hipótese de que o menu maior é não vazio: §0."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{a}»`
+#. §3: `refine ⟨«{a}», by simp, ?_⟩`
+#. §4: `«{a}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:60
+msgid "§0 beats §1, so propose §2. §3 names it and proves that it is on the menu; it remains to show that no option on the menu beats §4."
+msgstr "§0 é estritamente preferida a §1, então proponha §2. §3 escolhe essa opção e prova que ela está no menu; resta mostrar que nenhuma opção do menu é estritamente preferida a §4."
+
+#. §0: `y`
+#. §1: `intro y hy`
+#. §2: `Finset.mem_insert.mp hy`
+#. §3: `y = «{a}»`
+#. §4: `y ∈ «{T}»`
+#. §5: `rcases Finset.mem_insert.mp hy with rfl | hyT`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:62
+msgid "Take an option §0 on the larger menu with §1. Then §2 says that §3 or §4; split the two cases with §5."
+msgstr "Tome com §1 uma opção §0 do menu maior. Então §2 diz que vale §3 ou §4; separe os dois casos com §5."
+
+#. §0: `strict_irrefl`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:65
+msgid "In this case the option is the new option itself, and no option is strictly preferred to itself: this is §0, from Preference Basics."
+msgstr "Neste caso, a opção é a própria opção nova, e nenhuma opção é estritamente preferida a si mesma: isso é §0, do mundo Fundamentos das preferências."
+
+#. §0: `«{y}»`
+#. §1: `«{y}»`
+#. §2: `«{a}»`
+#. §3: `«{a}» ≽ «{m}»`
+#. §4: `«{m}»`
+#. §5: `«{m}»`
+#. §6: `«{T}»`
+#. §7: `«{ham}»`
+#. §8: `rw [hp, strictPart] at «{ham}»`
+#. §9: `«{y}» ≻ «{a}»`
+#. §10: `intro hya`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:68
+msgid "Here §0 is on the smaller menu. If §1 beat §2, then together with §3 it would beat §4, but §5 is a maximizer of §6. Unfold §7 with §8, then suppose §9 with §10."
+msgstr "Aqui §0 está no menu menor. Se §1 fosse estritamente preferida a §2, então, junto com §3, seria estritamente preferida a §4, mas §5 é um elemento maximal de §6. Expanda §7 com §8 e depois suponha §9 com §10."
+
+#. §0: `«{hm}».2 «{y}» «{hyT}»`
+#. §1: `«{y}»`
+#. §2: `«{m}»`
+#. §3: `apply «{hm}».2 «{y}» «{hyT}»`
+#. §4: `«{y}»`
+#. §5: `«{m}»`
+#. §6: `strict_then_weak`
+#. §7: `«{hya}»`
+#. §8: `«{ham}».1`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:71
+msgid "§0 says that §1 does not beat §2. §3 leaves you to prove that §4 beats §5; §6 combines §7 with §8."
+msgstr "§0 diz que §1 não é estritamente preferida a §2. Depois de §3, resta provar que §4 é estritamente preferida a §5; §6 combina §7 com §8."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{m}»`
+#. §3: `refine ⟨«{m}», by simp [«{hm}».1], ?_⟩`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:75
+msgid "§0 does not beat §1, so §2 is still a maximizer. §3 names it and proves that it is on the larger menu."
+msgstr "§0 não é estritamente preferida a §1, então §2 continua sendo um elemento maximal. §3 escolhe essa opção e prova que ela está no menu maior."
+
+#. §0: `y`
+#. §1: `intro y hy`
+#. §2: `rcases Finset.mem_insert.mp hy with rfl | hyT`
+#. §3: `«{ham}»`
+#. §4: `«{T}»`
+#. §5: `«{hm}».2`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:77
+msgid "Take an option §0 on the larger menu with §1 and split with §2: the new option is handled by §3, an option of §4 by §5."
+msgstr "Tome com §1 uma opção §0 do menu maior e separe os casos com §2: a nova opção é tratada com §3, e uma opção de §4, com §5."
+
+#. §0: `h : Q`
+#. §1: `P`
+#. §2: `revert h`
+#. §3: `Q → P`
+#: Game/Metadata.lean:61
+msgid "If §0 is a hypothesis and the goal is §1, then §2 changes the goal to §3. Use it\n"
+"before induction when the hypothesis depends on the object you are inducting on."
+msgstr "Se §0 é uma hipótese e o objetivo é §1, então §2 transforma o objetivo em §3. Use-a antes de uma indução quando a hipótese depende do objeto sobre o qual se faz a indução."

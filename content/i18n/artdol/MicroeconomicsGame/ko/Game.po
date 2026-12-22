@@ -641,11 +641,10 @@ msgstr "§0를 사용해 논리곱의 두 부분이나 동치의 양방향을 �
 msgid "Use §0, then §1. Use §2 and supply the facts in reverse order."
 msgstr "§0 다음에 §1을 사용하세요. §2를 적용하고 두 사실을 역순으로 제시하세요."
 
-#. §0: `classical`
-#. §1: `induction S using Finset.induction_on`
-#: Game/Levels/Choice/L04_ExistsMaximizer.lean:39
-msgid "Start with §0, which lets Lean decide whether two options are equal. Then use §1: prove the claim for the empty menu, then for a menu with one more option."
-msgstr "먼저 §0 전략을 쓰세요. 이 전략을 쓰면 Lean이 두 대안이 같은지 판정할 수 있습니다. 그런 다음 §1 전략을 사용하세요: 공집합인 선택지 집합에 대해 명제를 증명한 뒤, 대안이 하나 더 있는 선택지 집합에 대해 증명합니다."
+#. §0: `hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
+msgid "Prove the claim by induction on the menu. We want the induction hypothesis to say that the smaller menu has a maximizer if it is nonempty. Move §0 back into the goal so that nonemptiness is part of the claim."
+msgstr "선택지 집합에 대한 귀납법으로 명제를 증명하세요. 귀납 가정은 더 작은 선택지 집합이 공집합이 아니면 극대 원소를 가진다는 내용이어야 합니다. 공집합이 아니라는 조건이 명제의 일부가 되도록 §0 가정을 목표로 되돌리세요."
 
 #. §0: `x`
 #. §1: `y`
@@ -906,18 +905,6 @@ msgstr "두 번째 부분은 바로 §0 가정입니다."
 msgid "Reverse direction: introduce §0 and §1, then unfold strict preference in §2 with §3. Its second component contradicts §4."
 msgstr "역방향: §0 가정과 §1 가정을 도입한 다음, §3 전략으로 §2 가정의 강선호를 펼치세요. 그 두 번째 성분은 §4 가정과 모순됩니다."
 
-#. §0: `induction S using Finset.induction_on with`
-#. §1: `| empty =>`
-#. §2: `| @insert a T ha ih =>`
-#. §3: `a`
-#. §4: `T`
-#. §5: `ha : a ∉ T`
-#. §6: `ih`
-#. §7: `T`
-#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
-msgid "Name the two cases of the induction, so that you can refer to their variables: write §0, then on the next lines §1 followed by the proof for the empty menu, and §2 followed by the proof for the larger menu. In the second case §3 is the new option, §4 the smaller menu, §5, and §6 says that §7 has a maximizer if it is nonempty."
-msgstr "귀납법의 두 경우에 이름을 붙여서 그 변수들을 가리킬 수 있게 하세요: §0 줄을 쓰고, 그 아래 줄들에 §1 다음에 빈 선택지 집합에 대한 증명을, §2 다음에 더 큰 선택지 집합에 대한 증명을 쓰세요. 두 번째 경우에서 §3 원소는 새 대안이고, §4 집합은 더 작은 선택지 집합이며, §5 가정이 주어지고, §6 가정은 §7 집합이 공집합이 아니면 극대 원소를 가진다는 뜻입니다."
-
 #. §0: `«{T}»`
 #. §1: `«{ih}»`
 #. §2: `«{hT}»`
@@ -1056,3 +1043,103 @@ msgstr "§2 줄로 §1 가정에서 §0 정의를 펼치세요. 그 두 번째 �
 #: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:35
 msgid "Unfold strict preference in §0 with §1. Its first component §2 is the goal."
 msgstr "§1 줄로 §0 가정의 강선호를 펼치세요. 그 첫 번째 성분 §2 식이 바로 목표입니다."
+
+#. §0: `Finset.induction_on S`
+#. §1: `S`
+#. §2: `insert a T`
+#. §3: `a`
+#. §4: `T`
+#. §5: `refine Finset.induction_on S ?_ ?_`
+#. §6: `?_`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:44
+msgid "§0 proves a property of §1 from two cases: the empty menu, and a menu §2 that adds a new option §3 to a smaller menu §4 which already has the property. Type §5: each §6 becomes one of the two cases."
+msgstr "§0 정리로 §1 집합의 성질을 증명하려면 두 경우를 다룹니다. 하나는 빈 선택지 집합이고, 다른 하나는 이미 그 성질을 가진 더 작은 선택지 집합 §4에 §3 대안을 새로 추가한 선택지 집합 §2입니다. §5 명령을 입력하세요. 각 §6 자리가 두 경우 중 하나에 해당합니다."
+
+#. §0: `intro hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:46
+msgid "First the empty menu. Introduce the assumption that it is nonempty with §0."
+msgstr "먼저 빈 선택지 집합입니다. §0 전략으로 이 집합이 공집합이 아니라는 가정을 도입하세요."
+
+#. §0: `intro a T ha ih hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:51
+msgid "Now the larger menu. Introduce the new option, the smaller menu, the fact that the option is new, the induction hypothesis and the assumption that the larger menu is nonempty: §0."
+msgstr "이제 더 큰 선택지 집합입니다. 새 대안, 더 작은 선택지 집합, 새 대안이 더 작은 선택지 집합에 없다는 사실, 귀납 가정, 그리고 더 큰 선택지 집합이 공집합이 아니라는 가정을 도입하세요: §0."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{a}»`
+#. §3: `refine ⟨«{a}», by simp, ?_⟩`
+#. §4: `«{a}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:60
+msgid "§0 beats §1, so propose §2. §3 names it and proves that it is on the menu; it remains to show that no option on the menu beats §4."
+msgstr "§0 대안이 §1 대안보다 강하게 선호되므로 §2 대안을 극대 원소로 제시하세요. §3 전략은 이 대안을 지정하고 선택지 집합에 속함을 증명합니다. 이제 선택지 집합의 어떤 대안도 §4 대안보다 강하게 선호되지 않음을 보이면 됩니다."
+
+#. §0: `y`
+#. §1: `intro y hy`
+#. §2: `Finset.mem_insert.mp hy`
+#. §3: `y = «{a}»`
+#. §4: `y ∈ «{T}»`
+#. §5: `rcases Finset.mem_insert.mp hy with rfl | hyT`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:62
+msgid "Take an option §0 on the larger menu with §1. Then §2 says that §3 or §4; split the two cases with §5."
+msgstr "§1 전략으로 더 큰 선택지 집합에 속한 대안 §0 하나를 잡으세요. 그러면 §2 식은 §3 또는 §4가 성립한다는 뜻입니다. §5 전략으로 두 경우를 나누세요."
+
+#. §0: `strict_irrefl`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:65
+msgid "In this case the option is the new option itself, and no option is strictly preferred to itself: this is §0, from Preference Basics."
+msgstr "이 경우에는 새로 추가한 대안 자체를 살펴봅니다. 어떤 대안도 자기 자신보다 강하게 선호되지 않습니다. 이것이 ‘선호의 기초’ 세계에서 배운 §0 정리입니다."
+
+#. §0: `«{y}»`
+#. §1: `«{y}»`
+#. §2: `«{a}»`
+#. §3: `«{a}» ≽ «{m}»`
+#. §4: `«{m}»`
+#. §5: `«{m}»`
+#. §6: `«{T}»`
+#. §7: `«{ham}»`
+#. §8: `rw [hp, strictPart] at «{ham}»`
+#. §9: `«{y}» ≻ «{a}»`
+#. §10: `intro hya`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:68
+msgid "Here §0 is on the smaller menu. If §1 beat §2, then together with §3 it would beat §4, but §5 is a maximizer of §6. Unfold §7 with §8, then suppose §9 with §10."
+msgstr "여기서 §0 대안은 더 작은 선택지 집합에 속합니다. 만약 §1 대안이 §2 대안보다 강하게 선호된다면, §3 사실과 합쳐서 §4 대안보다도 강하게 선호될 것입니다. 그런데 §5 대안은 §6 집합의 극대 원소입니다. §8 전략으로 §7 가정을 펼친 다음, §10 전략으로 §9 가정을 도입하세요."
+
+#. §0: `«{hm}».2 «{y}» «{hyT}»`
+#. §1: `«{y}»`
+#. §2: `«{m}»`
+#. §3: `apply «{hm}».2 «{y}» «{hyT}»`
+#. §4: `«{y}»`
+#. §5: `«{m}»`
+#. §6: `strict_then_weak`
+#. §7: `«{hya}»`
+#. §8: `«{ham}».1`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:71
+msgid "§0 says that §1 does not beat §2. §3 leaves you to prove that §4 beats §5; §6 combines §7 with §8."
+msgstr "§0 식은 §1 대안이 §2 대안보다 강하게 선호되지 않는다는 뜻입니다. §3 전략을 쓰면 §4 대안이 §5 대안보다 강하게 선호됨을 증명하는 일이 남습니다. §6 정리는 §7 가정과 §8 사실을 결합합니다."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{m}»`
+#. §3: `refine ⟨«{m}», by simp [«{hm}».1], ?_⟩`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:75
+msgid "§0 does not beat §1, so §2 is still a maximizer. §3 names it and proves that it is on the larger menu."
+msgstr "§0 대안이 §1 대안보다 강하게 선호되지 않으므로, §2 대안은 여전히 극대 원소입니다. §3 전략은 이 대안을 지정하고 더 큰 선택지 집합에 속함을 증명합니다."
+
+#. §0: `y`
+#. §1: `intro y hy`
+#. §2: `rcases Finset.mem_insert.mp hy with rfl | hyT`
+#. §3: `«{ham}»`
+#. §4: `«{T}»`
+#. §5: `«{hm}».2`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:77
+msgid "Take an option §0 on the larger menu with §1 and split with §2: the new option is handled by §3, an option of §4 by §5."
+msgstr "§1 전략으로 더 큰 선택지 집합에 속한 대안 §0 하나를 잡고 §2 전략으로 경우를 나누세요: 새 대안인 경우는 §3 가정으로, §4 집합의 대안인 경우는 §5 사실로 처리합니다."
+
+#. §0: `h : Q`
+#. §1: `P`
+#. §2: `revert h`
+#. §3: `Q → P`
+#: Game/Metadata.lean:61
+msgid "If §0 is a hypothesis and the goal is §1, then §2 changes the goal to §3. Use it\n"
+"before induction when the hypothesis depends on the object you are inducting on."
+msgstr "§0 가정이 있고 목표가 §1이면, §2 전략으로 목표를 §3 형태로 바꿀 수 있습니다. 가정이 귀납법을 적용할 대상에 의존한다면 귀납법을 쓰기 전에 이 전략을 사용하세요."

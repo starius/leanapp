@@ -641,11 +641,10 @@ msgstr "Usa §0 para demostrar las dos partes de una conjunción o los dos senti
 msgid "Use §0, then §1. Use §2 and supply the facts in reverse order."
 msgstr "Usa §0 y luego §1. Aplica §2 y proporciona los dos hechos en orden inverso."
 
-#. §0: `classical`
-#. §1: `induction S using Finset.induction_on`
-#: Game/Levels/Choice/L04_ExistsMaximizer.lean:39
-msgid "Start with §0, which lets Lean decide whether two options are equal. Then use §1: prove the claim for the empty menu, then for a menu with one more option."
-msgstr "Empieza con §0, que permite a Lean decidir si dos opciones son iguales. Después usa §1: demuestra la afirmación para el menú vacío y luego para un menú con una opción más."
+#. §0: `hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
+msgid "Prove the claim by induction on the menu. We want the induction hypothesis to say that the smaller menu has a maximizer if it is nonempty. Move §0 back into the goal so that nonemptiness is part of the claim."
+msgstr "Demuestra la afirmación por inducción sobre el menú. Queremos que la hipótesis de inducción diga que el menú más pequeño tiene un elemento maximal si es no vacío. Devuelve §0 al objetivo para que la condición de ser no vacío forme parte de la afirmación."
 
 #. §0: `x`
 #. §1: `y`
@@ -906,18 +905,6 @@ msgstr "La segunda parte es tu hipótesis §0."
 msgid "Reverse direction: introduce §0 and §1, then unfold strict preference in §2 with §3. Its second component contradicts §4."
 msgstr "Implicación inversa: introduce §0 y §1 y después despliega la preferencia estricta en §2 con §3. Su segunda componente contradice §4."
 
-#. §0: `induction S using Finset.induction_on with`
-#. §1: `| empty =>`
-#. §2: `| @insert a T ha ih =>`
-#. §3: `a`
-#. §4: `T`
-#. §5: `ha : a ∉ T`
-#. §6: `ih`
-#. §7: `T`
-#: Game/Levels/Choice/L04_ExistsMaximizer.lean:41
-msgid "Name the two cases of the induction, so that you can refer to their variables: write §0, then on the next lines §1 followed by the proof for the empty menu, and §2 followed by the proof for the larger menu. In the second case §3 is the new option, §4 the smaller menu, §5, and §6 says that §7 has a maximizer if it is nonempty."
-msgstr "Pon nombre a los dos casos de la inducción para poder referirte a sus variables: escribe §0 y, en las líneas siguientes, §1 seguido de la demostración para el menú vacío y §2 seguido de la demostración para el menú más grande. En el segundo caso, §3 es la opción nueva, §4 es el menú más pequeño, §5, y §6 dice que §7 tiene un elemento maximal si es no vacío."
-
 #. §0: `«{T}»`
 #. §1: `«{ih}»`
 #. §2: `«{hT}»`
@@ -1056,3 +1043,103 @@ msgstr "Despliega §0 en §1 con §2. Su segunda componente, §3, es la comparac
 #: Game/Levels/PreferenceBasics/L09_NotStrictIffWeak.lean:35
 msgid "Unfold strict preference in §0 with §1. Its first component §2 is the goal."
 msgstr "Despliega la preferencia estricta en §0 con §1. Su primera componente, §2, es el objetivo."
+
+#. §0: `Finset.induction_on S`
+#. §1: `S`
+#. §2: `insert a T`
+#. §3: `a`
+#. §4: `T`
+#. §5: `refine Finset.induction_on S ?_ ?_`
+#. §6: `?_`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:44
+msgid "§0 proves a property of §1 from two cases: the empty menu, and a menu §2 that adds a new option §3 to a smaller menu §4 which already has the property. Type §5: each §6 becomes one of the two cases."
+msgstr "§0 demuestra una propiedad de §1 a partir de dos casos: el menú vacío y un menú §2 que añade una opción nueva §3 a un menú más pequeño §4 que ya tiene la propiedad. Escribe §5: cada §6 se convierte en uno de los dos casos."
+
+#. §0: `intro hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:46
+msgid "First the empty menu. Introduce the assumption that it is nonempty with §0."
+msgstr "Primero, el menú vacío. Introduce con §0 la hipótesis de que es no vacío."
+
+#. §0: `intro a T ha ih hS`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:51
+msgid "Now the larger menu. Introduce the new option, the smaller menu, the fact that the option is new, the induction hypothesis and the assumption that the larger menu is nonempty: §0."
+msgstr "Ahora, el menú más grande. Introduce con §0 la opción nueva, el menú más pequeño, el hecho de que la opción es nueva, la hipótesis de inducción y la hipótesis de que el menú más grande es no vacío."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{a}»`
+#. §3: `refine ⟨«{a}», by simp, ?_⟩`
+#. §4: `«{a}»`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:60
+msgid "§0 beats §1, so propose §2. §3 names it and proves that it is on the menu; it remains to show that no option on the menu beats §4."
+msgstr "§0 se prefiere estrictamente a §1, así que propón §2. §3 elige esa opción y demuestra que está en el menú. Queda por demostrar que ninguna opción del menú se prefiere estrictamente a §4."
+
+#. §0: `y`
+#. §1: `intro y hy`
+#. §2: `Finset.mem_insert.mp hy`
+#. §3: `y = «{a}»`
+#. §4: `y ∈ «{T}»`
+#. §5: `rcases Finset.mem_insert.mp hy with rfl | hyT`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:62
+msgid "Take an option §0 on the larger menu with §1. Then §2 says that §3 or §4; split the two cases with §5."
+msgstr "Toma con §1 una opción §0 del menú más grande. Entonces §2 dice que se cumple §3 o §4; separa los dos casos con §5."
+
+#. §0: `strict_irrefl`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:65
+msgid "In this case the option is the new option itself, and no option is strictly preferred to itself: this is §0, from Preference Basics."
+msgstr "En este caso, la opción es la propia opción nueva, y ninguna opción se prefiere estrictamente a sí misma: es §0, del mundo «Fundamentos de las preferencias»."
+
+#. §0: `«{y}»`
+#. §1: `«{y}»`
+#. §2: `«{a}»`
+#. §3: `«{a}» ≽ «{m}»`
+#. §4: `«{m}»`
+#. §5: `«{m}»`
+#. §6: `«{T}»`
+#. §7: `«{ham}»`
+#. §8: `rw [hp, strictPart] at «{ham}»`
+#. §9: `«{y}» ≻ «{a}»`
+#. §10: `intro hya`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:68
+msgid "Here §0 is on the smaller menu. If §1 beat §2, then together with §3 it would beat §4, but §5 is a maximizer of §6. Unfold §7 with §8, then suppose §9 with §10."
+msgstr "Aquí §0 está en el menú más pequeño. Si §1 se prefiriera estrictamente a §2, entonces, junto con §3, también se preferiría estrictamente a §4, pero §5 es un elemento maximal de §6. Despliega §7 con §8 y luego supón §9 con §10."
+
+#. §0: `«{hm}».2 «{y}» «{hyT}»`
+#. §1: `«{y}»`
+#. §2: `«{m}»`
+#. §3: `apply «{hm}».2 «{y}» «{hyT}»`
+#. §4: `«{y}»`
+#. §5: `«{m}»`
+#. §6: `strict_then_weak`
+#. §7: `«{hya}»`
+#. §8: `«{ham}».1`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:71
+msgid "§0 says that §1 does not beat §2. §3 leaves you to prove that §4 beats §5; §6 combines §7 with §8."
+msgstr "§0 dice que §1 no se prefiere estrictamente a §2. Tras §3 queda por demostrar que §4 se prefiere estrictamente a §5; §6 combina §7 con §8."
+
+#. §0: `«{a}»`
+#. §1: `«{m}»`
+#. §2: `«{m}»`
+#. §3: `refine ⟨«{m}», by simp [«{hm}».1], ?_⟩`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:75
+msgid "§0 does not beat §1, so §2 is still a maximizer. §3 names it and proves that it is on the larger menu."
+msgstr "§0 no se prefiere estrictamente a §1, así que §2 sigue siendo un elemento maximal. §3 elige esa opción y demuestra que está en el menú más grande."
+
+#. §0: `y`
+#. §1: `intro y hy`
+#. §2: `rcases Finset.mem_insert.mp hy with rfl | hyT`
+#. §3: `«{ham}»`
+#. §4: `«{T}»`
+#. §5: `«{hm}».2`
+#: Game/Levels/Choice/L04_ExistsMaximizer.lean:77
+msgid "Take an option §0 on the larger menu with §1 and split with §2: the new option is handled by §3, an option of §4 by §5."
+msgstr "Toma con §1 una opción §0 del menú más grande y separa los casos con §2: la opción nueva se resuelve con §3 y una opción de §4, con §5."
+
+#. §0: `h : Q`
+#. §1: `P`
+#. §2: `revert h`
+#. §3: `Q → P`
+#: Game/Metadata.lean:61
+msgid "If §0 is a hypothesis and the goal is §1, then §2 changes the goal to §3. Use it\n"
+"before induction when the hypothesis depends on the object you are inducting on."
+msgstr "Si §0 es una hipótesis y el objetivo es §1, entonces §2 cambia el objetivo a §3. Úsala antes de una inducción cuando la hipótesis dependa del objeto sobre el que haces la inducción."

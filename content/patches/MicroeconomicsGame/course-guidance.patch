@@ -168,7 +168,7 @@ diff --git a/Game/Levels/Choice/L03_SingletonMaximizer.lean b/Game/Levels/Choice
 diff --git a/Game/Levels/Choice/L04_ExistsMaximizer.lean b/Game/Levels/Choice/L04_ExistsMaximizer.lean
 --- a/Game/Levels/Choice/L04_ExistsMaximizer.lean
 +++ b/Game/Levels/Choice/L04_ExistsMaximizer.lean
-@@ -9,52 +9,74 @@
+@@ -9,52 +9,88 @@
  World "Choice"
  Level 4
  
@@ -183,7 +183,9 @@ diff --git a/Game/Levels/Choice/L04_ExistsMaximizer.lean b/Game/Levels/Choice/L0
  "
  
  open Finset
- 
++-- `Finset.induction_on` and `insert` test whether two options are equal
++open Classical
++
 +/-- Prove the empty case, then show that inserting a new element preserves the property. -/
 +TheoremDoc Finset.induction_on as "Finset.induction_on" in "Finset"
 +
@@ -198,27 +200,19 @@ diff --git a/Game/Levels/Choice/L04_ExistsMaximizer.lean b/Game/Levels/Choice/L0
 +
 +/-- For complete, transitive weak preferences, every nonempty finite menu has a maximizer. -/
 +TheoremDoc exists_maximizer as "exists_maximizer" in "Finset"
-+
+ 
  Statement exists_maximizer (htrans : transitive w) (hcomplete : complete w) (hp : p = strictPart w)
      (S : Finset β) (hS : S.Nonempty) : ∃ x, isMaximizer p S x := by
 -  Hint "Proceed by induction on the `Finset`. In the inductive step, compare the new element with the old maximizer."
-+  Hint "Start with `classical`, which lets Lean decide whether two options are equal. Then use `induction S using Finset.induction_on`: prove the claim for the empty menu, then for a menu with one more option."
-   classical
-+  Hint (hidden := true) "Name the two cases of the induction, so that you can refer to their variables: write `induction S using Finset.induction_on with`, then on the next lines `| empty =>` followed by the proof for the empty menu, and `| @insert a T ha ih =>` followed by the proof for the larger menu. In the second case `a` is the new option, `T` the smaller menu, `ha : a ∉ T`, and `ih` says that `T` has a maximizer if it is nonempty."
-   induction S using Finset.induction_on with
-   | empty =>
-+      Hint "The empty menu has no element: `rcases hS with ⟨x, hx⟩` gives `hx : x ∈ ∅`, and `simp at hx` closes the goal."
-       rcases hS with ⟨x, hx⟩
-       simp at hx
-   | @insert a T ha ih =>
-+      Hint (strict := true) "Is the smaller menu `{T}` nonempty? Split with `by_cases hT : {T}.Nonempty`. If it is, the induction hypothesis gives a maximizer of `{T}`."
-       by_cases hT : T.Nonempty
+-  classical
+-  induction S using Finset.induction_on with
+-  | empty =>
+-      rcases hS with ⟨x, hx⟩
+-      simp at hx
+-  | @insert a T ha ih =>
+-      by_cases hT : T.Nonempty
 -      · rcases ih hT with ⟨m, hm⟩
-+      · Hint (strict := true) "The smaller menu `{T}` is nonempty, so the induction hypothesis `{ih}` applies to `{hT}` and gives a maximizer of `{T}`."
-+        Hint (strict := true) (hidden := true) "Type `rcases {ih} {hT} with ⟨m, hm⟩`."
-+        rcases ih hT with ⟨m, hm⟩
-+        Hint (strict := true) "If the new option `{a}` beats `{m}`, it is a maximizer of the larger menu; otherwise `{m}` still is. Split with `by_cases ham : {a} ≻ {m}`."
-         by_cases ham : a ≻ m
+-        by_cases ham : a ≻ m
 -        · refine ⟨a, ?_⟩
 -          refine ⟨by simp, ?_⟩
 -          intro y hy
@@ -234,38 +228,69 @@ diff --git a/Game/Levels/Choice/L04_ExistsMaximizer.lean b/Game/Levels/Choice/L0
 -            exact hm.2 y hyT hym
 -        · refine ⟨m, ?_⟩
 -          refine ⟨by simp [hm.1], ?_⟩
-+        · refine ⟨a, by simp, ?_⟩
-           intro y hy
-           rcases Finset.mem_insert.mp hy with rfl | hyT
+-          intro y hy
+-          rcases Finset.mem_insert.mp hy with rfl | hyT
 -          · exact ham
 -          · exact hm.2 y hyT
 -      · have hT' : T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hT
 -        subst hT'
 -        exact ⟨a, maximizer_singleton (w := w) (p := p) hp a⟩
-+          · exact strict_irrefl (w := w) (p := p) hp _
-+          rw [hp, strictPart] at ham
-+          intro hya
-+          apply hm.2 y hyT
-+          exact strict_then_weak (w := w) (p := p) htrans hp hya ham.1
-+        refine ⟨m, by simp [hm.1], ?_⟩
-+        intro y hy
-+        rcases Finset.mem_insert.mp hy with rfl | hyT
-+        · exact ham
-+        exact hm.2 y hyT
-+      Hint "The smaller menu `{T}` is empty, so the larger menu has the single option `{a}`. `Finset.not_nonempty_iff_eq_empty.mp {hT}` says `{T} = ∅`; rewrite the goal with it."
-+      Hint (hidden := true) "Type `rw [Finset.not_nonempty_iff_eq_empty.mp {hT}]`."
-+      rw [Finset.not_nonempty_iff_eq_empty.mp hT]
-+      Hint "The menu `insert {a} ∅` has the single option `{a}`. Level 3, `maximizer_singleton`, says that `{a}` is its maximizer."
-+      Hint (hidden := true) "Type `exact ⟨{a}, maximizer_singleton (w := w) (p := p) hp {a}⟩`."
-+      exact ⟨a, maximizer_singleton (w := w) (p := p) hp a⟩
++  Hint "Prove the claim by induction on the menu. We want the induction hypothesis to say that the smaller menu has a maximizer if it is nonempty. Move `hS` back into the goal so that nonemptiness is part of the claim."
++  Hint (hidden := true) "Type `revert hS`."
++  revert hS
++  Hint "`Finset.induction_on S` proves a property of `S` from two cases: the empty menu, and a menu `insert a T` that adds a new option `a` to a smaller menu `T` which already has the property. Type `refine Finset.induction_on S ?_ ?_`: each `?_` becomes one of the two cases."
++  refine Finset.induction_on S ?_ ?_
++  Hint "First the empty menu. Introduce the assumption that it is nonempty with `intro hS`."
++  intro hS
++  Hint "The empty menu has no element: `rcases {hS} with ⟨x, hx⟩` gives `hx : x ∈ ∅`, and `simp at hx` closes the goal."
++  rcases hS with ⟨x, hx⟩
++  simp at hx
++  Hint "Now the larger menu. Introduce the new option, the smaller menu, the fact that the option is new, the induction hypothesis and the assumption that the larger menu is nonempty: `intro a T ha ih hS`."
++  intro a T ha ih hS
++  Hint (strict := true) "Is the smaller menu `{T}` nonempty? Split with `by_cases hT : {T}.Nonempty`. If it is, the induction hypothesis gives a maximizer of `{T}`."
++  by_cases hT : T.Nonempty
++  · Hint (strict := true) "The smaller menu `{T}` is nonempty, so the induction hypothesis `{ih}` applies to `{hT}` and gives a maximizer of `{T}`."
++    Hint (strict := true) (hidden := true) "Type `rcases {ih} {hT} with ⟨m, hm⟩`."
++    rcases ih hT with ⟨m, hm⟩
++    Hint (strict := true) "If the new option `{a}` beats `{m}`, it is a maximizer of the larger menu; otherwise `{m}` still is. Split with `by_cases ham : {a} ≻ {m}`."
++    by_cases ham : a ≻ m
++    · Hint (strict := true) "`{a}` beats `{m}`, so propose `{a}`. `refine ⟨{a}, by simp, ?_⟩` names it and proves that it is on the menu; it remains to show that no option on the menu beats `{a}`."
++      refine ⟨a, by simp, ?_⟩
++      Hint (strict := true) "Take an option `y` on the larger menu with `intro y hy`. Then `Finset.mem_insert.mp hy` says that `y = {a}` or `y ∈ {T}`; split the two cases with `rcases Finset.mem_insert.mp hy with rfl | hyT`."
++      intro y hy
++      rcases Finset.mem_insert.mp hy with rfl | hyT
++      · Hint (strict := true) "In this case the option is the new option itself, and no option is strictly preferred to itself: this is `strict_irrefl`, from Preference Basics."
++        Hint (strict := true) (hidden := true) "Type `exact strict_irrefl (w := w) (p := p) hp _`."
++        exact strict_irrefl (w := w) (p := p) hp _
++      Hint (strict := true) "Here `{y}` is on the smaller menu. If `{y}` beat `{a}`, then together with `{a} ≽ {m}` it would beat `{m}`, but `{m}` is a maximizer of `{T}`. Unfold `{ham}` with `rw [hp, strictPart] at {ham}`, then suppose `{y} ≻ {a}` with `intro hya`."
++      rw [hp, strictPart] at ham
++      intro hya
++      Hint (strict := true) "`{hm}.2 {y} {hyT}` says that `{y}` does not beat `{m}`. `apply {hm}.2 {y} {hyT}` leaves you to prove that `{y}` beats `{m}`; `strict_then_weak` combines `{hya}` with `{ham}.1`."
++      Hint (strict := true) (hidden := true) "Type `apply {hm}.2 {y} {hyT}`, then `exact strict_then_weak (w := w) (p := p) htrans hp {hya} {ham}.1`."
++      apply hm.2 y hyT
++      exact strict_then_weak (w := w) (p := p) htrans hp hya ham.1
++    Hint (strict := true) "`{a}` does not beat `{m}`, so `{m}` is still a maximizer. `refine ⟨{m}, by simp [{hm}.1], ?_⟩` names it and proves that it is on the larger menu."
++    refine ⟨m, by simp [hm.1], ?_⟩
++    Hint (strict := true) "Take an option `y` on the larger menu with `intro y hy` and split with `rcases Finset.mem_insert.mp hy with rfl | hyT`: the new option is handled by `{ham}`, an option of `{T}` by `{hm}.2`."
++    intro y hy
++    rcases Finset.mem_insert.mp hy with rfl | hyT
++    · exact ham
++    exact hm.2 y hyT
++  Hint "The smaller menu `{T}` is empty, so the larger menu has the single option `{a}`. `Finset.not_nonempty_iff_eq_empty.mp {hT}` says `{T} = ∅`; rewrite the goal with it."
++  Hint (hidden := true) "Type `rw [Finset.not_nonempty_iff_eq_empty.mp {hT}]`."
++  rw [Finset.not_nonempty_iff_eq_empty.mp hT]
++  Hint "The menu `insert {a} ∅` has the single option `{a}`. Level 3, `maximizer_singleton`, says that `{a}` is its maximizer."
++  Hint (hidden := true) "Type `exact ⟨{a}, maximizer_singleton (w := w) (p := p) hp {a}⟩`."
++  exact ⟨a, maximizer_singleton (w := w) (p := p) hp a⟩
  
  Conclusion "
 -Finite complete preference menus always contain at least one maximizer.
 +For complete, transitive weak preferences, every nonempty finite menu has a maximizer.
  "
  
- NewTactic classical induction refine
+-NewTactic classical induction refine
 -NewTheorem maximizer_singleton strict_then_weak
++NewTactic revert refine
 +NewTheorem Finset.induction_on Finset.mem_insert Finset.not_nonempty_iff_eq_empty maximizer_singleton strict_then_weak
 +
 +NewDefinition Insert.insert
@@ -968,7 +993,7 @@ diff --git a/Game/Levels/Utility/L05_IndifferentIffUtilityEq.lean b/Game/Levels/
 diff --git a/Game/Metadata.lean b/Game/Metadata.lean
 --- a/Game/Metadata.lean
 +++ b/Game/Metadata.lean
-@@ -1,40 +1,71 @@
+@@ -1,40 +1,75 @@
  import GameApi
  import Game.Tactic.Have
 --- import Mathlib.Tactic.Common
@@ -1050,6 +1075,10 @@ diff --git a/Game/Metadata.lean b/Game/Metadata.lean
 +
 +/-- `induction` reduces a proof to base cases and inductive steps. -/
 +TacticDoc induction
++
++/-- If `h : Q` is a hypothesis and the goal is `P`, then `revert h` changes the goal to `Q → P`. Use it
++before induction when the hypothesis depends on the object you are inducting on. -/
++TacticDoc revert
 +
 +/-- `refine ⟨x, ?_⟩` supplies a witness and leaves its required property as a goal. -/
 +TacticDoc refine
