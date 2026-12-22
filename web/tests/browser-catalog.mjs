@@ -83,15 +83,27 @@ try {
     assert.equal(game.actual, game.expected, 'Catalog group: ' + game.game)
     assert.equal(game.columns, 2, 'Desktop columns: ' + game.game)
   }
+  // The covers as the interface rendered them: bundle files of this page's release, not /api/ routes
   const images = await evaluate(`(async()=>{
     const games=await fetch('/api/games').then(r=>r.json());
-    for(const game of games)if(!game.tile?.image)throw Error('Missing game cover: '+game.repo);
+    const manifest=await fetch(new URL('runtime.json',document.baseURI),{cache:'no-cache'}).then(r=>r.json());
     return Promise.all(games.map(async g=>{
-      const image=new Image();image.src='/api/data/'+g.owner+'/'+g.repo+'/'+g.tile.image;
-      await image.decode();return {game:g.repo,width:image.naturalWidth};
+      if(!g.tile?.image)throw Error('Missing game cover: '+g.repo);
+      const hash='#/g/'+(g.owner+'/'+g.repo).toLowerCase();
+      const tile=[...document.links].find(a=>new URL(a.href).hash.toLowerCase()===hash)?.closest('article');
+      const rendered=tile?[...tile.querySelectorAll('img')]:[];
+      if(rendered.length!==1)throw Error(rendered.length+' cover images in the tile of '+g.repo);
+      const image=rendered[0];await image.decode();
+      const dir=manifest.games.find(m=>m.owner===g.owner&&m.repo===g.repo).dir;
+      const expected=new URL('content/'+dir+'/.lake/gamedata/'+g.tile.image,document.baseURI);
+      expected.searchParams.set('v',manifest.contentVersion);
+      return {game:g.repo,width:image.naturalWidth,src:image.currentSrc,expected:expected.href};
     }));
   })()`)
-  assert.ok(images.every(i => i.width > 0))
+  for (const image of images) {
+    assert.ok(image.width > 0, 'Cover not decoded: ' + image.game)
+    assert.equal(image.src, image.expected, 'Cover URL: ' + image.game)
+  }
   // Keep one instance while replaying a game's levels, as the real UI does.
   // This also exercises document reuse without paying engine startup per case.
   const grouped = Map.groupBy(selected, c => c.game)

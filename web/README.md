@@ -288,9 +288,12 @@ levels, sources, images, credits and the docs index) to the URLs of these files 
 the About page's notices link, as library packs carry their digests and the engine
 its directory. The interface builds the URLs of game images (covers, world images,
 Markdown images) from the manifest that its page read, so a tab of an earlier release
-keeps its versions after another tab loads a new one, also when the service worker
-restarts in between. For other `/api/` files the service worker uses the manifest
-that the requesting page read, while it runs, and otherwise its latest one. Static runtime
+keeps requesting the URLs of its release after another tab loads a new one, also when
+the service worker restarts in between. That keeps cached copies apart; it cannot
+bring back a file that the host has since replaced or removed, which a browser that
+has not cached it receives in its new form or as a 404. For other `/api/` files the
+service worker uses the manifest that the requesting page read, while it runs, and
+otherwise its latest one. Static runtime
 scripts (`boot.mjs`, `runtime/`) and `index.html` have no version yet.
 A `.nojekyll` file is included for GitHub Pages. No deployment is configured or run.
 The current `lean.wasm` is about 131 MiB. Check per-file and total-site limits and

@@ -104,7 +104,9 @@ test('each page keeps requesting files of the release it loaded, whatever other 
   assert.equal(await image('A'), 'v2')
 })
 
-test('an old page keeps its images after the worker restarts with a newer manifest without its game', async () => {
+// The simulated host serves every requested file: this shows which URL the old page requests (its
+// release's, past the restarted worker), not that a replaced or removed file is still served.
+test('after a restart with a manifest without its game, an old page still requests its release\'s image URLs', async () => {
   const old = { games: [{ owner: 'alice', repo: 'test', dir: 'games/alice/test' }], contentVersion: 'v1' }
   const image = staticUrl(old, base, '/api/data/alice/test/images/cover.png')
   // a fresh worker (a new module instance) whose manifest no longer lists the game
