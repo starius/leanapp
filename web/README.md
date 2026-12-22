@@ -275,8 +275,11 @@ as from `serve.py`, pass unchanged. It answers `/api/` paths that are not bundle
 files itself, so no proof-API request reaches the host. The first visit reloads once.
 Hosts such as GitHub Pages let browsers cache files for minutes. `runtime.json` is
 therefore always revalidated, and the runtime adds its `contentVersion` (a digest of
-levels, sources, images, credits and the docs index) to the URLs of these files, as
-library packs carry their digests and the engine its directory. Static runtime
+levels, sources, images, credits and the docs index) to the URLs of these files and
+the About page's notices link, as library packs carry their digests and the engine
+its directory. The service worker maps a page's image requests with the manifest that
+this page read, so a tab of an earlier release keeps its versions after another tab
+loads a new one. Static runtime
 scripts (`boot.mjs`, `runtime/`) and `index.html` have no version yet.
 A `.nojekyll` file is included for GitHub Pages. No deployment is configured or run.
 The current `lean.wasm` is about 131 MiB. Check per-file and total-site limits and

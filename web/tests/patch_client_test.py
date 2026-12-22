@@ -63,6 +63,7 @@ class PatchClientTest(unittest.TestCase):
         self.assertIn('disabled={inputDisabled}\n        disabled={disabled}', patched['Masks/Typewriter/CommandInput.tsx'])
         self.assertNotIn('sendBeacon', patched['state/proof-atoms.ts'])
         self.assertIn('in your browser', patched['translations/en.ts'])
+        self.assertIn('"notices.txt?v=" + (document.documentElement.dataset.contentVersion', patched['pages/AboutPage.tsx'])
 
     def test_engine_group_is_the_webassembly_runtime_in_every_language(self):
         self.assertEqual(sorted(f.split('/')[1][:-3] for f in FIXTURE if f.startswith('translations/')), sorted(LANGUAGES))

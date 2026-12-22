@@ -3,9 +3,10 @@ import assert from 'node:assert/strict'
 
 // The worker's base is this file's directory: requests are file: URLs of the same (null) origin.
 const handlers = {}
-globalThis.self = { addEventListener: (type, handler) => { handlers[type] = handler }, skipWaiting() {}, clients: { claim: async () => {} } }
+let openClients = []
+globalThis.self = { addEventListener: (type, handler) => { handlers[type] = handler }, skipWaiting() {}, clients: { claim: async () => {}, matchAll: async () => openClients.map(id => ({ id })) } }
 const base = new URL('../', import.meta.url)
-const manifest = { games: [{ owner: 'alice', repo: 'test', dir: 'games/alice/test' }], contentVersion: 'c0ffee' }
+let manifest = { games: [{ owner: 'alice', repo: 'test', dir: 'games/alice/test' }], contentVersion: 'c0ffee' }
 const ISOLATION = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp', 'Cross-Origin-Resource-Policy': 'same-origin' }
 const fetched = [], served = []
 let hostHeaders = {}
@@ -20,9 +21,9 @@ globalThis.fetch = async (resource, init) => {
 await import('../service-worker.mjs')
 const runtimeJson = () => fetched.filter(url => url.endsWith('/runtime.json')).length
 
-async function respond(path, init) {
+async function respond(path, init, clientId = '') {
   let answer
-  handlers.fetch({ request: new Request(new URL(path, 'file:///'), init), respondWith: p => { answer = p } })
+  handlers.fetch({ request: new Request(new URL(path, 'file:///'), init), clientId, respondWith: p => { answer = p } })
   return answer
 }
 
@@ -70,4 +71,34 @@ test('responses that carry the isolation headers pass unchanged; others get them
   assert.notEqual(wrapped, served[0])
   assert.equal(wrapped.headers.get('Content-Type'), 'application/wasm')
   for (const [name, value] of Object.entries(ISOLATION)) assert.equal(wrapped.headers.get(name), value)
+})
+
+test('each page keeps requesting files of the release it loaded, whatever other tabs load', async () => {
+  const release = v => ({ games: [{ owner: 'alice', repo: 'test', dir: 'games/alice/test' }], contentVersion: v })
+  const image = async client => {
+    fetched.length = 0
+    assert.equal((await respond('/api/data/alice/test/images/cover.png', undefined, client)).status, 200)
+    return new URL(fetched.find(url => url.includes('/images/'))).searchParams.get('v')
+  }
+  const runtime = new URL('runtime.json', base).href
+  openClients = ['A', 'B']
+  manifest = release('v1')
+  await (await respond(runtime, undefined, 'A')).json()
+  // a new release, loaded by another tab, which also refreshes the worker's own manifest
+  manifest = release('v2')
+  const navigation = new Request(new URL('/index.html', 'file:///'))
+  Object.defineProperty(navigation, 'mode', { value: 'navigate' })
+  let answer
+  handlers.fetch({ request: navigation, clientId: '', resultingClientId: 'B', respondWith: p => { answer = p } })
+  await answer
+  await (await respond(runtime, undefined, 'B')).json()
+  assert.equal(await image('A'), 'v1')
+  assert.equal(await image('B'), 'v2')
+  assert.equal(await image('A'), 'v1')
+  assert.equal(await image('C'), 'v2', 'a page that read no manifest gets the latest')
+  // a closed page is forgotten when another page reads its manifest
+  openClients = ['B']
+  await (await respond(runtime, undefined, 'B')).json()
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(await image('A'), 'v2')
 })

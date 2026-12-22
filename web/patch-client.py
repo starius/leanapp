@@ -111,4 +111,5 @@ patch('state/proof-atoms.ts', '''  for (const id of startedInstances) {
   }
 ''', '  // the web runtime stops Lean itself (web/runtime/api.mjs)\n')
 
-patch('pages/AboutPage.tsx', 'href="/api/notices"', 'href={new URL("notices.txt", document.baseURI).href}')
+# with the bundle's content version (boot.mjs), as the runtime's own requests
+patch('pages/AboutPage.tsx', 'href="/api/notices"', 'href={new URL("notices.txt?v=" + (document.documentElement.dataset.contentVersion ?? ""), document.baseURI).href}')

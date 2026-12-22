@@ -10,6 +10,8 @@ try {
     const response = await fetch(new URL('runtime.json', base), { cache: 'no-cache' })
     if (!response.ok) throw new Error('The standalone bundle is incomplete: runtime.json is missing.')
     const manifest = await response.json()
+    // for links that the interface builds to bundle files (the About page's notices)
+    document.documentElement.dataset.contentVersion = manifest.contentVersion ?? ''
     installApi(base, manifest)
     installTapToCopy()
     if (manifest.hasDocs) {
