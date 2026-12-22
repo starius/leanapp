@@ -23,7 +23,7 @@ msgid "A free particle follows a straight-line trajectory. Show that its average
 "§0\n"
 "\n"
 "This challenge brings together your displacement, average-velocity and instantaneous-velocity results. Decide which earlier results connect the two sides. All the tools you need are already in your inventory. Optional hints are available if you get stuck."
-msgstr "Ein freies Teilchen bewegt sich auf einer Geraden. Zeige, dass seine mittlere Geschwindigkeit über jedes Zeitintervall mit von null verschiedener Zeitdifferenz mit der Momentangeschwindigkeit zu Beginn dieses Intervalls übereinstimmt.\n"
+msgstr "Ein freies Teilchen bewegt sich auf einer Geraden. Zeige, dass seine mittlere Geschwindigkeit auf jedem Zeitintervall von null verschiedener Länge mit der Momentangeschwindigkeit zu Beginn dieses Intervalls übereinstimmt.\n"
 "\n"
 "§0\n"
 "\n"
@@ -43,13 +43,13 @@ msgid "A free particle is an idealised object with zero net force acting on it. 
 "Your first proof is to retrieve that condition. The tactic §4 finishes a goal when h already proves it. Here the proof is stored inside the particle itself.\n"
 "\n"
 "A particle is not its motion. Physlib supplies trajectories separately, and the zero-force equation of motion is a separate proposition. Merely choosing a §5 and a trajectory does not prove that the trajectory obeys that equation. We will first study straight-line motions, then connect them to Newton's law in Acceleration."
-msgstr "Ein freies Teilchen ist ein idealisiertes Objekt, auf das eine resultierende Kraft von null wirkt. Seine Masse ist positiv. Wir betrachten die Bewegung auf einer Geraden und vernachlässigen dabei die Ausdehnung und den inneren Aufbau des Teilchens.\n"
+msgstr "Ein freies Teilchen ist ein idealisiertes Objekt, auf das insgesamt keine Kraft wirkt: Die Gesamtkraft verschwindet. Seine Masse ist positiv. Wir betrachten die Bewegung auf einer Geraden und vernachlässigen dabei die Ausdehnung und den inneren Aufbau des Teilchens.\n"
 "\n"
 "In Physlib steht §0 für das Teilchen. Diese Struktur hat zwei Felder. §1 ist eine reelle Zahl und §2 ein Beweis dafür, dass die Masse positiv ist. Die physikalische Bedingung lautet §3.\n"
 "\n"
 "Rufe für deinen ersten Beweis diese Bedingung ab. Die Taktik §4 schließt ein Ziel, wenn h es bereits beweist. Hier ist der Beweis im Teilchen selbst gespeichert.\n"
 "\n"
-"Teilchen und Bewegung sind verschiedene Dinge. In Physlib gibt man die Bahnkurve gesondert an. Auch die Bewegungsgleichung für verschwindende resultierende Kraft bildet eine eigene Aussage. Wenn du ein §5 und eine Bahnkurve wählst, ist damit noch nicht bewiesen, dass die Bahnkurve diese Gleichung erfüllt. Wir untersuchen zunächst geradlinige Bewegungen und stellen dann in der Welt „Beschleunigung“ den Bezug zum Newtonschen Gesetz her."
+"Teilchen und Bewegung sind verschiedene Dinge. In Physlib gibt man die Bahnkurve gesondert an. Auch die Bewegungsgleichung bei verschwindender Gesamtkraft bildet eine eigene Aussage. Wenn du ein §5 und eine Bahnkurve wählst, ist damit noch nicht bewiesen, dass die Bahnkurve diese Gleichung erfüllt. Wir untersuchen zunächst geradlinige Bewegungen und stellen dann in der Welt „Beschleunigung“ den Bezug zum Newtonschen Gesetz her."
 
 #. §0: $v_0$
 #. §1: $v(t)=v_0$
@@ -159,7 +159,7 @@ msgstr "Bei affinem Ortsverlauf stimmen mittlere und momentane Geschwindigkeit a
 #: Game/Levels/UniformMotion/L03_Displacement.lean:22
 #: Game/Levels/UniformMotion/L03_Displacement.lean:25
 msgid "Affine displacement equals velocity times elapsed time."
-msgstr "Bei affinem Ortsverlauf ist die Verschiebung gleich Geschwindigkeit mal Zeitdifferenz."
+msgstr "Bei affinem Ortsverlauf ist die Ortsänderung gleich Geschwindigkeit mal Zeitdifferenz."
 
 #: Game/Levels/UniformMotion/L06_LinearVelocity.lean:24
 #: Game/Levels/UniformMotion/L06_LinearVelocity.lean:27
@@ -403,7 +403,7 @@ msgstr "Wir verwenden durchgehend Sekunden und Meter als Koordinateneinheiten. D
 
 #: Game/Levels/UniformMotion/L04_AverageVelocity.lean:32
 msgid "Choose the displayed middle quotient with Eq.trans. Solve the displacement rewrite and cancellation as two separate goals."
-msgstr "Wähle mit Eq.trans den angegebenen Quotienten als Zwischenausdruck. Schreibe im ersten Ziel die Verschiebung um und kürze im zweiten."
+msgstr "Wähle mit Eq.trans den angegebenen Quotienten als Zwischenausdruck. Schreibe im ersten Ziel die Ortsänderung um und kürze im zweiten."
 
 #: Game/Levels/UniformMotion/L08_RestIsUniform.lean:28
 msgid "Choose zero as the witness, introduce the arbitrary time, and reuse your stationary-velocity theorem."
@@ -619,7 +619,7 @@ msgid "Explore physics through the definitions and theorems of Physlib.\n"
 "\n"
 "This game assumes you have completed the Natural Number Game. It introduces\n"
 "additional Lean tools as they become useful for physics."
-msgstr "Entdecke die Physik anhand der Definitionen und Sätze von Physlib. Beginne mit der gleichförmigen Bewegung auf einer Geraden und untersuche Ort, Verschiebung und Geschwindigkeit. Danach kannst du dich mit Beschleunigung, Impuls und kinetischer Energie befassen oder der Thermodynamik folgen. Dort geht es um absolute Temperatur, die Entropie eines idealen Gases und isentrope Kompression.\n"
+msgstr "Entdecke die Physik anhand der Definitionen und Sätze von Physlib. Beginne mit der gleichförmigen Bewegung auf einer Geraden und untersuche Ort, Ortsänderung und Geschwindigkeit. Danach kannst du dich mit Beschleunigung, Impuls und kinetischer Energie befassen oder der Thermodynamik folgen. Dort geht es um absolute Temperatur, die Entropie eines idealen Gases und isentrope Kompression.\n"
 "\n"
 "Das Spiel setzt voraus, dass du das Natural Number Game abgeschlossen hast. Weitere Lean-Werkzeuge lernst du kennen, sobald du sie für die Physik brauchst."
 
@@ -646,7 +646,7 @@ msgstr "Finde den Satz, der aus der Bewegungsgleichung des freien Teilchens die 
 
 #: Game/Levels/UniformMotion/L04_AverageVelocity.lean:36
 msgid "First connect the original quotient to the middle expression by rewriting its displacement."
-msgstr "Schreibe zunächst die Verschiebung im ursprünglichen Quotienten um, um den Zwischenausdruck zu erhalten."
+msgstr "Schreibe zunächst die Ortsänderung im ursprünglichen Quotienten um, um den Zwischenausdruck zu erhalten."
 
 #: Game/Doc/UniformMotion.lean:37
 msgid "Fixed, strictly positive mass; kilograms in these lessons."
@@ -856,7 +856,7 @@ msgstr "Lerne das Modell eines freien Teilchens in Physlib kennen und beschreibe
 "\n"
 "Bei gleichförmiger Bewegung ergeben sich in gleich langen Zeitintervallen gleiche Ortsänderungen. In einem gewählten Koordinatensystem lautet das Ortsgesetz §0. Wir verwenden durchgehend Meter und Sekunden. Die letzte Aufgabe verbindet die mittlere Geschwindigkeit auf einem Intervall mit der Momentangeschwindigkeit.\n"
 "\n"
-"Beginne hier, wenn du das Natural Number Game abgeschlossen hast. Wir führen die nötigen Lean-Werkzeuge ein und stellen den Satz über die Ableitung einer Geraden bereit. In der Welt „Beschleunigung“ stellen wir später den Zusammenhang zwischen diesen Bewegungen und der Bewegungsgleichung bei verschwindender resultierender Kraft her."
+"Beginne hier, wenn du das Natural Number Game abgeschlossen hast. Wir führen die nötigen Lean-Werkzeuge ein und stellen den Satz über die Ableitung einer Geraden bereit. In der Welt „Beschleunigung“ stellen wir später den Zusammenhang zwischen diesen Bewegungen und der Bewegungsgleichung bei verschwindender Gesamtkraft her."
 
 #: Game/Levels/UniformMotion/L01_FreeParticle.lean:8
 msgid "Meet the free particle"
