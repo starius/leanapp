@@ -19,8 +19,8 @@ def input_limitations(path, report):
     searches = report.get('searches', [])
     if (any(s.get('kind') == 'code' for s in searches) or report.get('skipped_code_queries')) \
             and not report.get('code_search_verified', False):
-        notes.append(f'{path.name}: code search was unverified (its positive control found no '
-                     'usable match); zero code results there do not establish absence.')
+        notes.append(f'{path.name}: its code searches are not marked as verified by a positive '
+                     'control; zero code results there do not establish absence.')
     if report.get('run_finished') is False:
         notes.append(f'{path.name}: the run did not finish.')
     for search in searches:
