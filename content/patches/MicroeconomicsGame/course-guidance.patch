@@ -463,7 +463,7 @@ diff --git a/Game/Levels/PreferenceBasics/L01_IndifferentRefl.lean b/Game/Levels
 diff --git a/Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean b/Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean
 --- a/Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean
 +++ b/Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean
-@@ -12,13 +12,14 @@
+@@ -12,23 +12,24 @@
  Title "Indifference Is Symmetric"
  
  Introduction "
@@ -478,19 +478,27 @@ diff --git a/Game/Levels/PreferenceBasics/L02_IndifferentSymm.lean b/Game/Levels
 +
  Statement indiff_symm {x y : β} (h : x ∼ y) : y ∼ x := by
 -  Hint "Unfold `indifferent`. Then use `cases h` to split the conjunction into its two parts, and finish with `constructor`. You can also use `cases with | intro hxy hyx` to give the two hypotheses more telling names."
-+  Hint "Use `rw [indifferent] at h ⊢`, then `cases h with | intro hxy hyx =>`. Use `constructor` and supply the facts in reverse order."
++  Hint "Unfold `indifferent` in `h` and in the goal. Both are conjunctions. How does the order of the two comparisons change?"
++  Hint (hidden := true) "Type `rw [indifferent] at h ⊢`, then `rcases h with ⟨hxy, hyx⟩` to name the two comparisons. Use `constructor` and supply the facts in reverse order."
    rw [indifferent] at h ⊢
-   cases h with
-   | intro hxy hyx =>
-@@ -27,7 +28,7 @@
-     · exact hxy
+-  cases h with
+-  | intro hxy hyx =>
+-    constructor
+-    · exact hyx
+-    · exact hxy
++  rcases h with ⟨hxy, hyx⟩
++  constructor
++  · exact hyx
++  · exact hxy
  
  Conclusion "
 -Indifference behaves symmetrically, exactly as we expect.
 +Indifference is symmetric for any weak preference relation.
  "
  
- NewTactic cases
+-NewTactic cases
++NewTactic rcases
+ NewTheorem indiff_refl
 diff --git a/Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean b/Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean
 --- a/Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean
 +++ b/Game/Levels/PreferenceBasics/L03_IndifferentTrans.lean
@@ -547,7 +555,7 @@ diff --git a/Game/Levels/PreferenceBasics/L04_StrictIrrefl.lean b/Game/Levels/Pr
  "
  
  def strictPart (r : β → β → Prop) : β → β → Prop :=
-@@ -25,21 +25,24 @@
+@@ -25,21 +25,23 @@
  /-- Defined as `∀ x, ¬ r x x`. -/
  DefinitionDoc irreflexive as "irreflexive"
  
@@ -563,9 +571,11 @@ diff --git a/Game/Levels/PreferenceBasics/L04_StrictIrrefl.lean b/Game/Levels/Pr
 -  Hint "Now introduce the hypothesis and use `cases h with | intro hxx hnxx => ...` to split the conjunction. Then the context contains one statement and its negation, so `contradiction` closes the goal."
 +  Hint "Introduce the conjunction, split it with `cases` and look for a contradiction."
    intro h
-   cases h with
-   | intro hxx hnxx =>
-     contradiction
+-  cases h with
+-  | intro hxx hnxx =>
+-    contradiction
++  cases h
++  contradiction
  
  Conclusion "
 -Nothing can be strictly preferred to itself.
@@ -573,7 +583,7 @@ diff --git a/Game/Levels/PreferenceBasics/L04_StrictIrrefl.lean b/Game/Levels/Pr
  "
  
 -NewTactic contradiction cases
-+NewTactic contradiction
++NewTactic cases contradiction
  NewDefinition strictPart irreflexive
  NewTheorem indiff_trans
 diff --git a/Game/Levels/PreferenceBasics/L05_StrictThenWeak.lean b/Game/Levels/PreferenceBasics/L05_StrictThenWeak.lean
@@ -647,7 +657,7 @@ diff --git a/Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean b/Game/Leve
  "
  
  def complete (r : β → β → Prop) : Prop :=
-@@ -20,22 +20,28 @@
+@@ -20,22 +20,27 @@
  /-- Defined as `∀ x y, r x y ∨ r y x`. -/
  DefinitionDoc complete as "complete"
  
@@ -682,12 +692,11 @@ diff --git a/Game/Levels/PreferenceBasics/L07_NotWeakThenStrict.lean b/Game/Leve
  "
  
 -NewTactic rw intro intros rcases contradiction exact «have»
-+NewTactic rcases
  NewDefinition complete
 diff --git a/Game/Levels/PreferenceBasics/L08_Trichotomy.lean b/Game/Levels/PreferenceBasics/L08_Trichotomy.lean
 --- a/Game/Levels/PreferenceBasics/L08_Trichotomy.lean
 +++ b/Game/Levels/PreferenceBasics/L08_Trichotomy.lean
-@@ -13,28 +13,38 @@
+@@ -13,28 +13,36 @@
  Title "Trichotomy"
  
  Introduction "
@@ -708,10 +717,11 @@ diff --git a/Game/Levels/PreferenceBasics/L08_Trichotomy.lean b/Game/Levels/Pref
    rw [complete] at h
 +  Hint "Now introduce the two options with `intro x y`."
    intro x y
+-  cases h x y with
+-  | inl hxy =>
 +  Hint (strict := true) "Completeness gives `{x} ≽ {y}` or `{y} ≽ {x}`: split these two cases with `rcases h {x} {y} with hxy | hyx`. In each case, split on the reverse comparison with `by_cases` and use `not_weak_then_strict` when it fails. The goal `A ∨ B ∨ C` means `A ∨ (B ∨ C)`: `left` chooses `{x} ≻ {y}`, `right` followed by `left` chooses `{x} ∼ {y}`, and `right` twice chooses `{y} ≻ {x}`."
-   cases h x y with
-   | inl hxy =>
-+    Hint (strict := true) "Here `{hxy} : {x} ≽ {y}`. Split on the reverse comparison with `by_cases hyx : {y} ≽ {x}`."
++  rcases h x y with hxy | hyx
++  · Hint (strict := true) "Here `{hxy} : {x} ≽ {y}`. Split on the reverse comparison with `by_cases hyx : {y} ≽ {x}`."
      by_cases hyx : y ≽ x
 -    · right
 +    · Hint "Both `{hxy} : {x} ≽ {y}` and `{hyx} : {y} ≽ {x}` hold, so `{x} ∼ {y}`. Choose it with `right` and then `left`, unfold `indifferent`, and prove both parts with `constructor`."
@@ -727,12 +737,12 @@ diff --git a/Game/Levels/PreferenceBasics/L08_Trichotomy.lean b/Game/Levels/Pref
 +      Hint (hidden := true) "Type `left`, then `exact (not_weak_then_strict (w := w) (p := p) h hp) {hyx}`."
 +      left
        exact (not_weak_then_strict (w := w) (p := p) h hp) hyx
-   | inr hyx =>
-+    Hint (strict := true) "Here `{hyx} : {y} ≽ {x}`. Split on the reverse comparison with `by_cases hxy : {x} ≽ {y}`."
+-  | inr hyx =>
++  · Hint (strict := true) "Here `{hyx} : {y} ≽ {x}`. Split on the reverse comparison with `by_cases hxy : {x} ≽ {y}`."
      by_cases hxy : x ≽ y
      · right
        left
-@@ -42,12 +52,14 @@
+@@ -42,12 +50,14 @@
        constructor
        · exact hxy
        · exact hyx
