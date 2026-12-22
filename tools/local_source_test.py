@@ -165,6 +165,20 @@ class GitCheckoutTest(unittest.TestCase):
         shutil.copytree(self.course, copy, dirs_exist_ok=True)
         self.assertEqual(source_pin(copy), tracked)
 
+    def test_reused_workspace_in_a_git_checkout_is_checked_whole(self):
+        """an untracked file in the workspace would be packed (Game/**/*.lean): it must not
+        hide behind git's file list"""
+        pin, _ = self.pin()
+        workspace = self.root / 'workspace'
+        prepare_local_game(self.course, workspace, pin['rev'])
+        self.git('add', 'workspace')
+        extra = workspace / 'Game' / 'Extra.lean'
+        extra.parent.mkdir()
+        extra.write_text('theorem extra : True := trivial\n')
+        with self.assertRaisesRegex(ValueError, 'fresh --src'):
+            prepare_local_game(self.course, workspace, pin['rev'])
+        self.assertTrue(extra.exists())
+
     def test_untracked_course_and_ignored_workspace(self):
         new = self.root / 'courses' / 'New'
         new.mkdir()

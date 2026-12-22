@@ -79,6 +79,38 @@ class SourcePinsTest(unittest.TestCase):
             self.assertEqual(output.read_bytes(), before_output)
             self.assertEqual(config.read_bytes(), before_config)
 
+    def test_local_manifest_must_be_a_source_file(self):
+        """Nix copies only tracked files: an untracked lake-manifest.json must not pin packages"""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            course = root / 'courses' / 'Example'
+            course.mkdir(parents=True)
+            (course / 'lake-manifest.json').write_text('{"packages":[]}\n')
+            (course / 'Game.lean').write_text('import GameServer\n')
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            subprocess.run(['git', 'add', 'courses/Example/Game.lean'], cwd=root, check=True)
+            (root / 'content').mkdir()
+            (root / 'nix').mkdir()
+            pins = {'lean': {'version': update.LEAN_VERSION}, 'lean4game': {'rev': update.LEAN4GAME[2]},
+                    'games': [], 'lake': {}, 'docgen': {}}
+            catalog = {'games': [{'owner': 'Local', 'repo': 'Example', 'commit': 'stale',
+                                  'url': 'https://github.com/example/app/tree/main/courses/Example',
+                                  'local_source': 'courses/Example'}]}
+            config, output = root / 'content/games.json', root / 'nix/sources.json'
+            config.write_text(json.dumps(catalog))
+            output.write_text(json.dumps(pins))
+            before_config, before_output = config.read_bytes(), output.read_bytes()
+            errors = io.StringIO()
+            with patch.object(update, 'ROOT', root), patch.object(update, 'OUT', output), \
+                    patch('sys.argv', ['update-sources.py', '--local-games-only']), \
+                    patch.object(update, 'get', side_effect=AssertionError('network')), \
+                    patch.object(update, 'github', side_effect=AssertionError('fetch')), \
+                    contextlib.redirect_stderr(errors), self.assertRaises(SystemExit):
+                update.main()
+            self.assertIn('lake-manifest.json is not among the course\'s source files', errors.getvalue())
+            self.assertEqual(config.read_bytes(), before_config)
+            self.assertEqual(output.read_bytes(), before_output)
+
     def test_game_refresh_drops_obsolete_libraries_and_retains_docgen_pins(self):
         pins = {'games': [{'packages': ['mathlib@new', 'shared']}],
                 'docgen': {'doc-gen4': {'packages': ['doc-helper', 'shared']}},

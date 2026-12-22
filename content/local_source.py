@@ -75,13 +75,14 @@ def tracked_files(directory):
     return sorted({name.decode('utf-8') for name in listed.stdout.split(b'\0') if name})
 
 
-def source_files(directory):
+def source_files(directory, git=True):
     """The course's authored files: inside a git checkout the tracked ones (Nix copies only
     those from the flake), otherwise every file; without generated Lake/template files. Warns
-    about files that a git checkout has but does not track."""
+    about files that a git checkout has but does not track. git=False: every file, also in a git
+    checkout (to check that a copy, e.g. a build workspace, has no other files)."""
     directory = Path(directory)
     files = walked_files(directory)
-    tracked = tracked_files(directory)
+    tracked = tracked_files(directory) if git else None
     if tracked:
         untracked = sorted(set(files) - set(tracked))
         files = []
@@ -103,8 +104,8 @@ def source_files(directory):
     return files
 
 
-def source_pin(directory):
-    files = source_files(directory)
+def source_pin(directory, git=True):
+    files = source_files(directory, git)
     digest = hashlib.sha256(b'lean-offline-local-source-v1\n')
     for relative in files:
         name = relative.encode('utf-8')

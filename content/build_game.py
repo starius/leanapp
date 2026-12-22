@@ -71,7 +71,7 @@ def prepare_local_game(original, destination, expected):
     pin = source_pin(original)
     if pin['rev'] != expected:
         raise ValueError('Local source changed; refresh its source pin')
-    if destination.exists() and any(destination.iterdir()) and source_pin(destination) != pin:
+    if destination.exists() and any(destination.iterdir()) and source_pin(destination, git=False) != pin:
         raise ValueError(f'Local build workspace differs from its pin; use a fresh --src: {destination}')
     for relative in pin['source_files']:
         target = destination / relative

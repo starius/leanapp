@@ -144,6 +144,9 @@ def main():
                 parser.error(error)
             directory = source_directory(ROOT, g['local_source'])
             pin = source_pin(directory)
+            if manifest_path not in pin['source_files']:
+                parser.error(f"{gid}: {g['local_source']}/{manifest_path} is not among the course's "
+                             'source files (untracked by git, or missing); git add it first')
             if g.get('commit') != pin['rev']:
                 g['commit'] = pin['rev']
                 catalog_changed = True
