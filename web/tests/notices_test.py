@@ -13,7 +13,7 @@ def fixture(root):
     """A minimal set of build sources with one nested game; the command that collects them"""
     client, engine, sdk, games, out = [root / p for p in ('client', 'engine', 'sdk', 'games', 'out')]
     for relative in ['client', 'engine/lean4', 'engine/gmp-6.3.0', 'sdk',
-                     'games/alice__quantum', 'games/alice__quantum/game/.lake/packages/dep',
+                     'games/alice__quantum', 'games/alice__quantum/game/.lake/packages/Cli',
                      'games/alice__quantum/game/.lake/packages/GameServer']:
         d = root / relative
         d.mkdir(parents=True, exist_ok=True)
@@ -36,9 +36,21 @@ class NoticesTest(unittest.TestCase):
             subprocess.run(command, check=True, capture_output=True)
             groups = json.loads((root / 'out/credits.json').read_text())['groups']
             names = [e['name'] for g in groups for e in g['entries']]
-            self.assertIn('dep', names)
             self.assertNotIn('alice/quantum', names)  # web/package.py adds the games
-            self.assertIn('License notice for games/alice__quantum', (root / 'out/notices.txt').read_text())
+            notices = (root / 'out/notices.txt').read_text()
+            self.assertIn('License notice for games/alice__quantum\n', notices)
+            # a build-only Lake package: its notice, but no entry (without a link) on the About page
+            self.assertNotIn('Cli', names)
+            self.assertIn('License notice for games/alice__quantum/game/.lake/packages/Cli', notices)
+            self.assertTrue(all(e['url'] for g in groups for e in g['entries']))
+            unknown = root / 'games/alice__quantum/game/.lake/packages/unknown'
+            unknown.mkdir()
+            (unknown / 'LICENSE').write_text('unknown')
+            failed = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn('Lake package unknown: neither an entry', failed.stderr)
+            unknown.joinpath('LICENSE').unlink()
+            unknown.rmdir()
             (root / 'games/alice__quantum/game/lake-manifest.json').unlink()
             failed = subprocess.run(command, capture_output=True, text=True)
             self.assertNotEqual(failed.returncode, 0)

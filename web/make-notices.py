@@ -92,8 +92,15 @@ for game in json.loads(a.games_config.read_text())['games']:
     # the games' credits come from content/games.json (web/package.py)
     tree(f"{game['owner']}/{game['repo']}", directory, listed=False)
     for dependency in sorted((workspace / '.lake/packages').iterdir()):
-        if dependency.is_dir() and license_files(dependency):
-            tree(dependency.name, dependency, comp=by_key.get(('lake', dependency.name)), group='lean')
+        if not (dependency.is_dir() and license_files(dependency)):
+            continue
+        # as the APK's credits: a Lake package has an entry, or only builds the content (its
+        # notice, as its source is distributed, but no entry on the About page)
+        comp = by_key.get(('lake', dependency.name))
+        if comp is None and dependency.name not in table['buildOnly']:
+            parser.error(f'Lake package {dependency.name}: neither an entry of credits/components.json '
+                         'nor buildOnly')
+        tree(dependency.name, dependency, comp=comp, listed=False)
 # licenses that ask for an attribution instead of their text (CC BY: Robo's illustrations, which
 # the client and some games show)
 for c in comps.values():
