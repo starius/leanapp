@@ -29,12 +29,10 @@ game's title, which the tile already shows above it. The root element's viewBox,
 height are replaced; nothing else of the image changes.
 
 Optional `cover_image` filenames in GAMES_JSON select app-owned art from `--covers`
-(default: content/covers). Images and tile references are shared by APK and web. The game's
-own cover image is then removed, unless the game's data or translations name it elsewhere
-(e.g. a world's image or a Markdown image in a text). A game has `cover_image` or
-`cover_crop`, not both: the crop applies to the game's own SVG cover.
-Only translations, game metadata and covers (installed, cropped or the replaced one removed)
-change; every other file is checked to stay byte-identical.
+(default: content/covers). Images and tile references are shared by APK and web. A game has
+`cover_image` or `cover_crop`, not both: the crop applies to the game's own SVG cover.
+Only translations, game metadata and configured covers change; every other file
+is checked to stay byte-identical.
 """
 import argparse
 import hashlib
@@ -42,7 +40,6 @@ import json
 import re
 import shutil
 import sys
-import urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -57,25 +54,6 @@ def digests(tree):
 
 def fail(msg):
     sys.exit(f"finalize_content.py: {msg}")
-
-
-def drop_unused_image(tree, gd_dir, relative, allowed, gid):
-    """Remove the game's replaced cover image unless something the client reads names it: the
-    client loads a game's images only by the paths in its data (.lake/gamedata/*.json: the tile,
-    the worlds' images, Markdown images in texts) and in its translations (.i18n/*/Game.json).
-    Any mention of the file's name, with or without its directory, keeps it."""
-    f = gd_dir / relative
-    if not f.is_file() or f.is_symlink() or not f.resolve().is_relative_to(gd_dir.resolve()):
-        return
-    names = {f.name, urllib.parse.quote(f.name)}
-    pattern = re.compile(r"(?<![\w.%-])(?:" + "|".join(map(re.escape, names)) + r")(?![\w.-])")
-    texts = list(gd_dir.rglob("*.json")) + list((gd_dir.parent.parent / ".i18n").glob("*/Game.json"))
-    if any(pattern.search(t.read_text(errors="replace")) for t in texts if t.is_file()):
-        print(f"{gid}: its own cover {relative} is still referenced, kept")
-        return
-    f.unlink()
-    allowed.add(str(f.relative_to(tree)))
-    print(f"{gid}: its own cover {relative}, now unused, removed")
 
 
 def main():
@@ -204,13 +182,10 @@ def main():
         allowed.add(str(target.relative_to(tree)))
         gd_file = gd_dir / "game.json"
         gd = json.loads(gd_file.read_text())
-        replaced = gd.setdefault("tile", {}).get("image")
-        gd["tile"]["image"] = image
+        gd.setdefault("tile", {})["image"] = image
         gd_file.write_text(json.dumps(gd, ensure_ascii=False))
         allowed.add(str(gd_file.relative_to(tree)))
         print(f"{gid}: app cover {filename} installed")
-        if replaced and replaced != image:
-            drop_unused_image(tree, gd_dir, replaced, allowed, gid)
 
     # covers shown in part
     for g in games:
