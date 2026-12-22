@@ -61,7 +61,7 @@ try {
   await call('Page.navigate', { url })
   for (let i = 0; i < 120; i++) {
     let ready = false
-    try { ready = await evaluate('crossOriginIsolated && document.body.innerText.includes("Natural Number Game")') }
+    try { ready = await evaluate('crossOriginIsolated && document.body?.innerText.includes("Natural Number Game")') }
     catch (error) { if (!/execution context|context was destroyed/i.test(error.message)) throw error }
     if (ready) break
     await new Promise(r => setTimeout(r, 500))

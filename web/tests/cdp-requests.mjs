@@ -2,8 +2,13 @@
 // pthread workers and the service worker are CDP targets of their own, whose requests the page's
 // Network domain does not report. The tests record the page's own requests themselves, and start
 // this on about:blank before they navigate to the bundle, so that no worker starts unobserved.
-const ATTACH = { autoAttach: true, waitForDebuggerOnStart: true, flatten: true }
-// The browser target attaches service and shared workers, which page auto-attach does not include.
+// Page auto-attach can also include service workers. Route service/shared workers exclusively
+// through the browser connection: pausing the same target on both connections can deadlock
+// Network.enable until its timeout, leaving the first requests unobserved.
+const ATTACH = {
+  autoAttach: true, waitForDebuggerOnStart: true, flatten: true,
+  filter: [{ type: 'service_worker', exclude: true }, { type: 'shared_worker', exclude: true }, {}],
+}
 const BROWSER_ATTACH = { ...ATTACH, filter: [{ type: 'service_worker' }, { type: 'shared_worker' }, { exclude: true }] }
 
 // A command that has no answer by then fails, so that failures() never waits for good.

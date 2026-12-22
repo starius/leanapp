@@ -42,6 +42,13 @@ test('worker and service-worker requests are recorded from their start', async (
   assert.deepEqual(autoAttach.map(m => m.address), ['ws://page', 'ws://browser'])
   assert.ok(autoAttach.every(m => m.params.flatten && m.params.waitForDebuggerOnStart))
   assert.deepEqual(autoAttach[1].params.filter, [{ type: 'service_worker' }, { type: 'shared_worker' }, { exclude: true }])
+  // Every worker family has exactly one owner. Overlapping page/browser subscriptions can
+  // pause a real service worker twice and deadlock Network.enable before it starts.
+  const accepts = (params, type) => !params.filter.find(entry => !entry.type || entry.type === type)?.exclude
+  for (const type of ['worker', 'service_worker', 'shared_worker']) {
+    const owners = autoAttach.filter(m => accepts(m.params, type)).map(m => m.address)
+    assert.deepEqual(owners, [type === 'worker' ? 'ws://page' : 'ws://browser'], type)
+  }
   attach(page, 'lean', 'lean-worker.js')
   browser.event('Target.attachedToTarget', { sessionId: 'sw', waitingForDebugger: true, targetInfo: { type: 'service_worker', url: 'service-worker.mjs' } })
   await tick()
@@ -50,6 +57,10 @@ test('worker and service-worker requests are recorded from their start', async (
   browser.event('Network.requestWillBeSent', { request: { url: 'http://localhost:8000/nested/runtime.json' } }, 'sw')
   await tick()
   for (const session of ['lean', 'pthread', 'sw']) assert.deepEqual(methods(session), ['Network.enable', 'Target.setAutoAttach', 'Runtime.runIfWaitingForDebugger'])
+  for (const m of sent.filter(m => m.method === 'Target.setAutoAttach' && m.sessionId)) {
+    assert.ok(accepts(m.params, 'worker'))
+    assert.ok(!accepts(m.params, 'service_worker') && !accepts(m.params, 'shared_worker'))
+  }
   assert.deepEqual(requests, ['http://localhost:8000/nested/packs/a.pack.gz', 'http://localhost:8000/nested/runtime.json'])
   assert.deepEqual(await recorder.failures(), [])
   recorder.close()
