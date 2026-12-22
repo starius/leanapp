@@ -2188,6 +2188,37 @@ does not allow, and no hint was given for it. `last-step-hint.patch` ends the pr
 the other levels the hints point to a step that works (Knights and Knaves' DSL 4 says to type
 `∨`, Set Theory 9 suggests `knight_or_knave`), or there are none for the step.
 
+## Reviewed texts and hints of five games (v0.9.2)
+
+The three games with machine-drafted catalogs (Abstract Algebra, The Quantum Computing Game,
+Quantum Game) are translated anew from the English, in context and with a glossary per
+language; Astra 6.3 Ultra reviewed every catalog. Its reviews also found English that says more
+than the Lean statements prove, and levels without any hint. Upstream texts are not edited in
+the catalogs: each of five games has an app patch, `content/patches/REPO/course-guidance.patch`
+(Physics: after `app-integration.patch`; Microeconomics: one patch after `lean-4.36.patch`), so
+the corrected English becomes the translation key and every language follows it.
+
+- Quantum Game: a theorem that does not exist (Probability 3), doubled backslashes in doc
+  comments, a Symbols tab the app's client does not have, the zero vector called |0⟩,
+  assumptions of syndromes and recovery, and hints in Probability 8, MPS II 2, Stabilizer 6
+  and 8.
+- The Quantum Computing Game: 39 texts, among them Interferometer 16 (the detector difference
+  is four times Re⟨u|v⟩; fringe visibility is |⟨u|v⟩|) and BB84's error rate.
+- Abstract Algebra: hints in the 29 levels that had none and between the steps of long proofs.
+  In Inverse Semigroup 8 the two goals are equal up to swapping `a` and `b`; the matcher shows
+  one branch's hints in both, so one shared sequence with interpolated names serves both.
+- Physics: the subtitle, the introduction, and Uniform Motion 2; the patch replaces the app
+  override of its inventory sentence.
+- Microeconomics: three wrong hints (PB7, PB9, Choice 4), staged hints in PB8 and Choice 4,
+  strict hints before `by_cases`. Only PB7's and PB9's reference proofs change, in their case
+  splitting.
+
+A changed text is a new key. The previous translation of its old text was the starting point,
+and the reviews checked that a kept wording says what the new English says. Hints after a
+named fact interpolate the player's name (`{h}`); a hint that should stop showing once the
+proof state changes is `(strict := true)`. These are checks by reading the sources and
+GameServer's matcher; replay of the hints in the games is still to be done.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).
