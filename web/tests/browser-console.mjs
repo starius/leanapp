@@ -91,9 +91,10 @@ try {
   assert.equal(result.error, null)
   assert.ok(result.commands.at(-1).answer.some(m => m.text === '43'))
   assert.equal(result.phase, 'ready'); assert.equal(result.waiting, false)
+  // first every worker's setup, whose requests may still arrive
+  assert.deepEqual(await workerRequests.failures(), [], 'Some workers could not be observed')
   const external = requests.filter(request => /^https?:/.test(request) && new URL(request).origin !== new URL(url).origin)
   assert.deepEqual(external, [])
-  assert.deepEqual(await workerRequests.failures(), [], 'Some workers could not be observed')
   console.log('Real browser console: evaluation, definitions across commands, Undo, Stop, reload and explicit Continue passed.')
 } finally {
   workerRequests?.close()

@@ -3,16 +3,21 @@ import assert from 'node:assert/strict'
 import { recordRequests } from './cdp-requests.mjs'
 
 // A scripted DevTools endpoint: `failing` sessions reject Network.enable, `slow` ones answer late,
-// and a method in `refuse` fails at the top level.
-function endpoint({ failing = [], slow = [], refuse = [] } = {}) {
+// `silent` ones never, `stuck` ones reject their resume, `late` ones report a request just before
+// their auto-attach answer, and a method in `refuse` fails at the top level.
+function endpoint({ failing = [], slow = [], silent = [], stuck = [], late = {}, refuse = [] } = {}) {
   const sent = [], sockets = {}
   globalThis.WebSocket = class {
     constructor(address) { this.address = address; sockets[address] = this; queueMicrotask(() => this.onopen()) }
     send(data) {
       const m = JSON.parse(data); sent.push({ ...m, address: this.address })
+      if (silent.includes(m.sessionId)) return
       const answer = () => {
         if (this.closed) return
-        if ((failing.includes(m.sessionId) && m.method === 'Network.enable') || (!m.sessionId && refuse.includes(this.address + ' ' + m.method)))
+        if (late[m.sessionId] && m.method === 'Target.setAutoAttach')
+          this.event('Network.requestWillBeSent', { request: { url: late[m.sessionId] } }, m.sessionId)
+        if ((failing.includes(m.sessionId) && m.method === 'Network.enable') || (stuck.includes(m.sessionId) && m.method === 'Runtime.runIfWaitingForDebugger') ||
+            (!m.sessionId && refuse.includes(this.address + ' ' + m.method)))
           this.onmessage({ data: JSON.stringify({ id: m.id, error: { message: 'No session' } }) })
         else this.onmessage({ data: JSON.stringify({ id: m.id, result: {} }) })
       }
@@ -85,4 +90,40 @@ test('a failed start closes every connection', async () => {
   const { sockets } = endpoint({ refuse: ['ws://browser Target.setAutoAttach'] })
   await assert.rejects(recordRequests('http://localhost:9222', { webSocketDebuggerUrl: 'ws://page' }, []), /setAutoAttach/)
   assert.ok(sockets['ws://page'].closed && sockets['ws://browser'].closed)
+})
+
+test('a request during the setup of a worker is recorded before failures() answers', async () => {
+  const { sockets } = endpoint({ slow: ['slow'], late: { slow: 'https://elsewhere.example/tracker.js' } })
+  const requests = []
+  const recorder = await recordRequests('http://localhost:9222', { webSocketDebuggerUrl: 'ws://page' }, requests)
+  attach(sockets['ws://page'], 'slow', 'slow.js')
+  assert.deepEqual(requests, [], 'not yet: the browser tests inspect requests only after failures()')
+  assert.deepEqual(await recorder.failures(), [])
+  assert.deepEqual(requests, ['https://elsewhere.example/tracker.js'])
+  recorder.close()
+})
+
+test('a failed resume of a running worker is reported; an ended one is not', async () => {
+  const { sockets } = endpoint({ stuck: ['stuck', 'gone'] })
+  const recorder = await recordRequests('http://localhost:9222', { webSocketDebuggerUrl: 'ws://page' }, [])
+  const page = sockets['ws://page']
+  attach(page, 'stuck', 'stuck.js')
+  attach(page, 'gone', 'gone.js')
+  page.event('Target.detachedFromTarget', { sessionId: 'gone' })
+  assert.deepEqual(await recorder.failures(), ['worker stuck.js: Runtime.runIfWaitingForDebugger: No session'])
+  recorder.close()
+})
+
+test('a session that never answers cannot hold failures() for good', { timeout: 5000 }, async () => {
+  const { sockets } = endpoint({ silent: ['ended', 'hung'] })
+  const recorder = await recordRequests('http://localhost:9222', { webSocketDebuggerUrl: 'ws://page' }, [], { timeout: 50 })
+  const page = sockets['ws://page']
+  attach(page, 'ended', 'ended.js')
+  attach(page, 'hung', 'hung.js')
+  // detached while its Network.enable waits for an answer: it never ran
+  page.event('Target.detachedFromTarget', { sessionId: 'ended' })
+  const started = Date.now()
+  assert.deepEqual(await recorder.failures(), ['worker hung.js: Network.enable: no answer within 50 ms', 'worker hung.js: Runtime.runIfWaitingForDebugger: no answer within 50 ms'])
+  assert.ok(Date.now() - started < 1000)
+  recorder.close()
 })

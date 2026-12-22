@@ -145,8 +145,9 @@ try {
       await evaluate(`fetch('/api/lean/instances/'+${JSON.stringify(id)},{method:'DELETE'})`)
     }
   }
-  assert.deepEqual(requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin), [])
+  // first every worker's setup, whose requests may still arrive
   assert.deepEqual(await workerRequests.failures(), [], 'Some workers could not be observed')
+  assert.deepEqual(requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin), [])
   console.log(`All ${selected.length} reference cases across ${grouped.size} selected games passed with local files only.`)
 } finally {
   workerRequests?.close()

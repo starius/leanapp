@@ -203,9 +203,10 @@ try {
     assert.deepEqual(progress.proof, ['rfl'])
     console.log('Desktop proof input, completion rendering and saved progress passed.')
   }
+  // first every worker's setup, whose requests may still arrive
+  assert.deepEqual(await workerRequests.failures(), [], 'Some workers could not be observed')
   const external = requests.filter(request => /^https?:/.test(request) && new URL(request).origin !== new URL(url).origin)
   assert.deepEqual(external, [], 'Application requested an external resource')
-  assert.deepEqual(await workerRequests.failures(), [], 'Some workers could not be observed')
   console.log('Desktop catalog, images, subpath links and browser isolation passed.')
 } finally {
   workerRequests?.close()

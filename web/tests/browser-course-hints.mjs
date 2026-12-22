@@ -196,10 +196,11 @@ try {
     return state.text.includes(labels.completed) && count(state.text, first.steps[0].hidden[0]) > 0
   }, 'first level and saved hints on revisit', 360000)
   report.revisit = true
-  report.external = requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin)
-  assert.deepEqual(report.external, [])
+  // first every worker's setup, whose requests may still arrive
   report.unobservedWorkers = await workerRequests.failures()
   assert.deepEqual(report.unobservedWorkers, [], 'Some workers could not be observed')
+  report.external = requests.filter(r => /^https?:/.test(r) && new URL(r).origin !== new URL(url).origin)
+  assert.deepEqual(report.external, [])
   report.status = 'passed'
   console.log('Saved hints and local-only requests passed.')
 } catch (e) {
