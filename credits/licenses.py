@@ -23,13 +23,28 @@ def npm_packages(lock):
     can be bundled into the client: not only development dependencies, not native binaries for
     a platform (`os`/`cpu`: build tools), not shipped inside another package's tarball."""
     seen = {}
+    for path, p in bundled_entries(lock):
+        name = path.rpartition("node_modules/")[2]
+        seen[(name, p["version"])] = (name, p["version"], p["resolved"], p["integrity"])
+    return sorted(seen.values())
+
+
+def bundled_entries(lock):
+    """(install path, entry) of the packages of package-lock.json that npm_packages lists"""
     for path, p in json.loads(lock.read_text())["packages"].items():
         if "node_modules/" not in path or p.get("dev") or p.get("devOptional") or p.get("link") \
                 or p.get("inBundle") or "os" in p or "cpu" in p:
             continue
-        name = path.rpartition("node_modules/")[2]
-        seen[(name, p["version"])] = (name, p["version"], p["resolved"], p["integrity"])
-    return sorted(seen.values())
+        yield path, p
+
+
+def npm_installations(lock):
+    """{(name, version): install path} of npm_packages, relative to the lock's directory: a
+    version nested in another package's node_modules is at its own path, not the top-level one"""
+    found = {}
+    for path, p in bundled_entries(lock):
+        found.setdefault((path.rpartition("node_modules/")[2], p["version"]), path)
+    return found
 
 
 def top_level(m):

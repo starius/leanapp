@@ -14,7 +14,7 @@ import sys
 import tarfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'credits'))
-from licenses import Notices, license_files, npm_packages
+from licenses import Notices, license_files, npm_installations, npm_packages
 
 BROWSER_NOTE = '''Lean Offline browser distribution
 
@@ -116,8 +116,10 @@ if a.docgen:
         notices.add('MathJax', t.extractfile('package/LICENSE').read().decode())
     component(comps['mathjax'], tarballs[0].name.removeprefix('mathjax-').removesuffix('.tgz'))
 npm = {}
+installed = npm_installations(a.client / 'package-lock.json')
 for name, version, _, _ in npm_packages(a.client / 'package-lock.json'):
-    directory = a.client / 'node_modules' / name
+    # each version from its own installation (a nested one too), with its own license
+    directory = a.client / installed[(name, version)]
     if not directory.is_dir(): continue  # npm omits platform-specific optional dependencies.
     files = license_files(directory)
     pkg = json.loads((directory / 'package.json').read_text())

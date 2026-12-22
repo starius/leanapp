@@ -81,6 +81,35 @@ class NoticesTest(unittest.TestCase):
             self.assertNotIn('docs', groups)
             self.assertIn('This bundle has no offline documentation', notices)
 
+    def test_nested_npm_versions_have_their_own_license(self):
+        """two versions of a package: the nested one is read from its own directory"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            command = fixture(root)
+            client = root / 'client'
+            packages = {'node_modules/runtime': ('runtime', '7.0.0', 'MIT'),
+                        'node_modules/user': ('user', '1.0.0', 'MIT'),
+                        'node_modules/user/node_modules/runtime': ('runtime', '8.0.0', 'Apache-2.0')}
+            lock = {'packages': {'': {}}}
+            for path, (name, version, license) in packages.items():
+                lock['packages'][path] = {'version': version, 'resolved': f'https://example.org/{name}-{version}.tgz',
+                                          'integrity': 'sha512-x', 'license': license}
+                d = client / path
+                d.mkdir(parents=True)
+                (d / 'package.json').write_text(json.dumps({'name': name, 'version': version,
+                    'license': license, 'homepage': f'https://example.org/{name}/{version}'}))
+                (d / 'LICENSE').write_text(f'{license} text of {name} {version}')
+            (client / 'package-lock.json').write_text(json.dumps(lock))
+            subprocess.run(command, check=True, capture_output=True)
+            notices = (root / 'out/notices.txt').read_text()
+            self.assertIn('For: runtime@7.0.0\n' + '-' * 78 + '\n\nMIT text of runtime 7.0.0', notices)
+            self.assertIn('For: runtime@8.0.0\n' + '-' * 78 + '\n\nApache-2.0 text of runtime 8.0.0', notices)
+            npm = {(e['name'], e['version']): e for g in json.loads((root / 'out/credits.json').read_text())['groups']
+                   if g['id'] == 'npm' for e in g['entries']}
+            self.assertEqual(npm[('runtime', '8.0.0')]['license'], 'Apache-2.0')
+            self.assertEqual(npm[('runtime', '8.0.0')]['url'], 'https://example.org/runtime/8.0.0')
+            self.assertEqual(npm[('runtime', '7.0.0')]['license'], 'MIT')
+
     def test_documentation(self):
         """A bundle with the offline documentation (web-with-docs): doc-gen4's and MathJax's
         notices and credits, as in the APK"""
