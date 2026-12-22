@@ -6,8 +6,10 @@ catalogs of all new games in nine languages. Many intermediate commits were supe
 review read the end state, not each commit. Separate reviews by area (web, build tools,
 Bitcoin, Game Theory, upstream games, European translations, ru/uk/ko/zh translations) found
 the problems; every fix went through Astra 6.3 Ultra (Codex, reasoning "ultra") as a gate, and
-was changed until approved. All checks were source inspection, unit tests and, for catalogs,
-`tools/i18n_tool.py`; nothing was compiled, built with Nix or run in a browser or on a device.
+was changed until approved. Most checks were source inspection, unit tests and, for catalogs,
+`tools/i18n_tool.py`. Afterwards the catalog tests, the web tests and the content (every game)
+were built with Nix, and the hints of the patched games were replayed with native Lean; nothing
+was run in a browser or on a device.
 
 ## What changed
 
@@ -38,6 +40,31 @@ was changed until approved. All checks were source inspection, unit tests and, f
   read errors, versioned content URLs built from each page's own manifest, request recording
   that covers workers and service workers.
 
+## Hint replay
+
+The five patched games and both authored courses were replayed through `Game.checkProof` with
+native Lean on Nix-built content. At every unfinished prefix of the extracted reference steps,
+the tool recorded the first goal's hints and tried single-line code spans beginning with a
+recognized tactic, in order within each hint. Some reference steps contain entire branches.
+Across the initial replay and the repeat after rebuilding Microeconomics and Physics, all 451
+references completed. The automatic suggestion checks also produced false positives from bare
+tactic names, omitted prerequisites and alternatives run in sequence.
+
+The typewriter source shows that plain Enter submits the input and a failed command stays
+there. Its newline shortcuts may be unavailable on a phone keyboard. In Lean 4.36, `classical`
+alone, an unfinished `cases h with | intro … =>` and a lone `·` failed in the probes. The old
+Choice 4 induction returned errors and no inner hints for the incomplete branches tested. The
+revised commands were checked through the native proof API. No client, browser or device was
+run. Fixes, each approved by Astra and verified on the rebuilt content: Microeconomics Choice 4
+proves its induction with `revert hS`, `refine Finset.induction_on S ?_ ?_` and named `intro`s
+under a hidden `open Classical`, with hints at each main decision, including both comparison
+branches; Preference Basics 2 splits with `rcases` (introduced there; `cases` moved to level
+4); the Physics hints give one-line `have … := by …` commands and put each Uniform Motion 4
+bullet and its tactic on one line. Command-by-command checks confirmed Abstract Algebra
+Tutorial 11, Microeconomics PB8's `rcases` path, and both branches of Abstract Algebra Inverse
+Semigroup 8: the second branch shows the first branch's hints with `a` and `b` swapped, from
+its opening hint through its last step.
+
 ## Decisions
 
 - **No pruning of old library packs in this release.** Two designs (per-worker locks, then
@@ -51,13 +78,13 @@ was changed until approved. All checks were source inspection, unit tests and, f
 
 ## Open
 
-- Replay of all new and changed hints in the real games (proof API and client), first the
-  swapped hints of Abstract Algebra Inverse Semigroup 8, Microeconomics PB8 via `rcases`, and
-  Choice 4's hint after `classical`; compile the patched games, including PB7's and PB9's
-  changed reference proofs.
+- Unhinted reference prefixes remain, mostly routine steps after a hint that names the plan
+  (Quantum Game 191, Abstract Algebra 72, Microeconomics 61, Quantum Computing 42, Physics 30).
+  The authored courses have none. These counts use the extracted reference steps. Hints were
+  checked through the proof API, with client verification still pending.
 - Nix builds: the strict glue patches against the real `lean.js` (a GOT patch that used to be
-  skipped silently would now apply or fail), the patched client (TypeScript of `staticUrl`),
-  web notices and web tests.
+  skipped silently would now apply or fail) and the patched client (TypeScript of `staticUrl`).
+- Build the web notices (`web-credits`) with Nix.
 - Chromium: request recording of workers, versioned image URLs after a service-worker restart,
   EIO paths with real OPFS.
 - Native-speaker review of all retranslated catalogs and of the web heading "WebAssembly

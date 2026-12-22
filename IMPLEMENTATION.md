@@ -2208,16 +2208,34 @@ the corrected English becomes the translation key and every language follows it.
   In Inverse Semigroup 8 the two goals are equal up to swapping `a` and `b`; the matcher shows
   one branch's hints in both, so one shared sequence with interpolated names serves both.
 - Physics: the subtitle, the introduction, and Uniform Motion 2; the patch replaces the app
-  override of its inventory sentence.
-- Microeconomics: three wrong hints (PB7, PB9, Choice 4), staged hints in PB8 and Choice 4,
-  strict hints before `by_cases`. Only PB7's and PB9's reference proofs change, in their case
-  splitting.
+  override of its inventory sentence. The hints give one-line `have` commands and explain how
+  to put each Uniform Motion 4 bullet and its tactic on the same line.
+- Microeconomics: three wrong hints (PB7, PB9, Choice 4), staged hints in PB8, strict hints
+  before `by_cases`. PB7's and PB9's reference proofs change in their case splitting. PB2
+  splits with `rcases` (introduced there; `cases` in PB4), and PB8 follows its hinted
+  `rcases` path. Choice 4 opens `Classical` in the level file and proves the induction with
+  `revert hS`, `refine Finset.induction_on S ?_ ?_` and named `intro`s, with hints at each main
+  decision, including both comparison branches.
 
 A changed text is a new key. The previous translation of its old text was the starting point,
 and the reviews checked that a kept wording says what the new English says. Hints after a
 named fact interpolate the player's name (`{h}`); a hint that should stop showing once the
-proof state changes is `(strict := true)`. These are checks by reading the sources and
-GameServer's matcher; replay of the hints in the games is still to be done.
+proof state changes is `(strict := true)`.
+
+The five patched games and both authored courses were replayed through `Game.checkProof` with
+native Lean on Nix-built content. At every unfinished prefix of the extracted reference steps,
+the tool recorded the first goal's hints and tried single-line code spans beginning with a
+recognized tactic, in order within each hint. Some reference steps contain entire branches.
+Across the initial replay and the repeat after rebuilding Microeconomics and Physics, all 451
+references completed. The automatic suggestion checks also produced false positives from bare
+tactic names, omitted prerequisites and alternatives run in sequence.
+
+The typewriter source shows that plain Enter submits the input and a failed command stays
+there. Its newline shortcuts may be unavailable on a phone keyboard. In Lean 4.36, `classical`
+alone, an unfinished `cases h with | intro … =>` and a lone `·` failed in the probes. The old
+Choice 4 induction returned errors and no inner hints for the incomplete branches tested. The
+revised commands were checked through the native proof API. No client, browser or device was
+run.
 
 ## Milestones
 
