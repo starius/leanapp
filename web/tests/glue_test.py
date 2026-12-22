@@ -131,7 +131,27 @@ class GlueTest(unittest.TestCase):
             subprocess.run([*PATCH, '--only', 'symbols', str(script)], check=True, capture_output=True)
             patched = script.read_text()
         # the helper without its call sites, e.g. after an Emscripten update reintroduced them
-        self.fails(patched + "\nfunction later(lib,symbol){return Object.keys(lib.exports).indexOf(symbol)}", 'symbols (partly applied', '--only', 'symbols')
+        self.fails(patched + "\nfunction later(lib,symbol){return Object.keys(lib.exports).indexOf(symbol)}", 'symbols (1 matches and 1 results', '--only', 'symbols')
+
+    def patched(self, source, name):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'glue.js'; script.write_text(source)
+            subprocess.run([*PATCH, '--only', name, str(script)], check=True, capture_output=True)
+            return script.read_text()
+
+    def test_a_result_beside_an_unpatched_target_fails(self):
+        # the GOT result contains its own pattern; a second, unpatched loop is still found
+        got = self.patched(GOT, 'got')
+        self.fails(got + GOT.replace('function update', 'function update2'), 'got (1 matches and 1 results', '--only', 'got')
+        pool = self.patched(POOL, 'pool')
+        self.fails(pool + POOL.replace('returned', 'again'), 'pool (1 matches and 1 results', '--only', 'pool')
+
+    def test_a_repeated_result_or_helper_fails(self):
+        pool = self.patched(POOL, 'pool')
+        self.fails(pool + pool.replace('returned', 'again'), 'pool (0 matches and 2 results', '--only', 'pool')
+        symbols = self.patched(SYMBOLS, 'symbols')
+        helper = symbols[:symbols.index('\nfunction lookup')]
+        self.fails(helper + symbols, 'symbols (2 helper prefixes', '--only', 'symbols')
 
     def test_a_patch_that_does_not_apply_fails_and_changes_nothing(self):
         source = ''.join(f'(()=>{{{s}}})();\n' for name, s in SNIPPETS.items() if name != 'pool')

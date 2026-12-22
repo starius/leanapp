@@ -12,10 +12,14 @@ import sys
 root = Path(sys.argv[1]).resolve()
 
 def patch(path, old, new):
+    """Replaces `old`, which must occur once, unless the file holds `new` once and no `old` outside
+    it (some replacements contain their target); a mix of both, or either twice, fails."""
     p = root / 'client/src' / path
     s = p.read_text()
-    if new in s: return
-    if s.count(old) != 1: sys.exit(f'{path}: {s.count(old)} matches instead of one for {old!r}')
+    results, matches = s.count(new), s.replace(new, '\0').count(old)
+    if results == 1 and matches == 0: return
+    if results: sys.exit(f'{path}: {results} results and {matches} other matches for {old!r}')
+    if matches != 1: sys.exit(f'{path}: {matches} matches instead of one for {old!r}')
     p.write_text(s.replace(old, new))
 
 patch('state/preferences-atoms.ts', "layout: 'mobile',", "layout: 'desktop',")

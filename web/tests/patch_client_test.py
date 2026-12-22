@@ -86,6 +86,20 @@ class PatchClientTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(f'preferences-atoms.ts: {matches} matches instead of one', result.stderr)
 
+    def test_a_result_beside_its_target_or_twice_fails(self):
+        for text, message in [("  layout: 'desktop',\n  layout: 'mobile',\n", '1 results and 1 other matches'),
+                              ("  layout: 'desktop',\n  layout: 'desktop',\n", '2 results and 0 other matches')]:
+            result, _ = self.run_on({**FIXTURE, 'state/preferences-atoms.ts': text})
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('preferences-atoms.ts: ' + message, result.stderr)
+        # a replacement that contains its target: the second run does not count the target in it
+        twice, patched = self.run_on(FIXTURE, runs=2)
+        self.assertEqual(twice.returncode, 0, twice.stderr)
+        self.assertIn('  disabled,\n  inputDisabled = disabled,\n', patched['Masks/Typewriter/CommandInput.tsx'])
+        command = patched['Masks/Typewriter/CommandInput.tsx'].replace('}: {', '  disabled,\n}: {')
+        result, _ = self.run_on({**FIXTURE, 'Masks/Typewriter/CommandInput.tsx': command})
+        self.assertIn('CommandInput.tsx: 1 results and 1 other matches', result.stderr)
+
     def test_a_repeated_privacy_text_fails(self):
         en = FIXTURE['translations/en.ts']
         network = re.search(r"\n    network:[^\n]*\n(?:      [^\n]*\n)?", en)[0]

@@ -17,8 +17,9 @@ def patch(name, message, substitutions, prefix=''):
     """Registers a patch: `substitutions` are (pattern, replacement, how) with how 'one' (the
     pattern must occur exactly once) or 'all' (at least once, every occurrence replaced); a
     pattern is text or a compiled regular expression. `prefix` is code put before the glue.
-    The glue counts as patched only when it holds every replacement (each 'one' exactly once,
-    and no 'all' pattern is left) and the prefix, never because of some similar text."""
+    The glue counts as patched only when it holds each replacement ('one': exactly once), no
+    pattern outside the replacements, and the prefix once, at its start; never because of some
+    similar text."""
     PATCHES.append((name, message, substitutions, prefix))
 
 
@@ -26,23 +27,33 @@ def occurrences(pattern, s):
     return len(pattern.findall(s)) if isinstance(pattern, re.Pattern) else s.count(pattern)
 
 
+def describe(pattern):
+    return repr(getattr(pattern, 'pattern', pattern))
+
+
 def applied(substitutions, prefix, s):
-    """True if patched, False if not at all; a partly patched glue is an error."""
-    # an 'all' pattern must be gone everywhere; its replacements do not contain it
-    found = [s.count(new) == 1 if how == 'one' else new in s and not occurrences(old, s)
-             for old, new, how in substitutions]
-    if prefix: found.append(s.startswith(prefix))
-    if all(found): return True
-    if any(s.count(new) for _, new, _ in substitutions) or (prefix and prefix in s):
-        raise ValueError('partly applied or applied twice')
-    return False
+    """True if patched, False if not at all; any other state is an error."""
+    done = []
+    for old, new, how in substitutions:
+        results = s.count(new)
+        # some replacements contain their pattern: count the pattern outside them
+        matches = occurrences(old, s.replace(new, '\0'))
+        if results == 0 and (matches == 1 or how == 'all' and matches > 1): done.append(False)
+        elif (results == 1 or how == 'all' and results > 1) and matches == 0: done.append(True)
+        else: raise ValueError(f'{matches} matches and {results} results for {describe(old)}')
+    if prefix:
+        count = s.count(prefix)
+        if count > 1 or count == 1 and not s.startswith(prefix):
+            raise ValueError(f'{count} helper prefixes, or not at the start')
+        done.append(count == 1)
+    if all(done): return True
+    if not any(done): return False
+    raise ValueError('partly applied')
 
 
 def apply(substitutions, prefix, s):
+    """The patched glue; `applied` has found it unpatched."""
     for pattern, new, how in substitutions:
-        count = occurrences(pattern, s)
-        if count == 0 or (how == 'one' and count > 1):
-            raise ValueError(f'{count} matches for {getattr(pattern, "pattern", pattern)!r}')
         if isinstance(pattern, re.Pattern): s = pattern.sub(lambda m: new, s)
         else: s = s.replace(pattern, new)
     return prefix + s
