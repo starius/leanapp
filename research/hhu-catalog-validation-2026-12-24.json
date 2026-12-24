@@ -5,7 +5,9 @@
   "checks": [
     "tools/replay_catalog.py --negative-every-level",
     "tools/i18n_tool.py check --complete",
-    "research/check_real_analysis_hints.py"
+    "research/check_real_analysis_hints.py",
+    "research/CompactHintsEquivalence.lean",
+    "research/compare_real_analysis_sample.py"
   ],
   "games": [
     {
@@ -68,10 +70,11 @@
       },
       "templateSha256": "c44b1448827b820347756d3073d38526518bdc58cae175097cca980fd5f70c01",
       "patches": {
-        "content/patches/VerboseReintroductionToProofs/omit-testing-axiom.patch": "9436d6a4a3d211a94032ba32718c9266794ecfdbb4be0d3b06ef58285bc9b4b2"
+        "content/patches/VerboseReintroductionToProofs/omit-testing-axiom.patch": "9436d6a4a3d211a94032ba32718c9266794ecfdbb4be0d3b06ef58285bc9b4b2",
+        "content/patches/VerboseReintroductionToProofs/wasm-single-value.patch": "d55e636036b1c72dd9f35a99286aa3e0b7caaa5e0154a0c5707b06d19f2a959a"
       },
       "revision": "f2147dee31b151c68b98d41bcad3ba01c4ab04ac",
-      "pack": "Local packed proof sources, before the final hint and inventory wording corrections.",
+      "pack": "Nix-built Verbose game after correcting the import of singleton environment extensions.",
       "native": {
         "world_negative_cases": 17,
         "level_negative_cases": 158,
@@ -303,7 +306,7 @@
         "content/patches/probability-game/offline-game.patch": "fd493dcb88383fb283c1a1d216aab0863c37d11a482418c7e4c0eb5e982b47c2"
       },
       "revision": "a2d7427fa50479c4537e157672bdca14cf921034",
-      "pack": "Nix-built game.",
+      "pack": "Nix-built Probability game. The later rebuild follows the Verbose fix in build order.",
       "native": {
         "world_negative_cases": 8,
         "level_negative_cases": 121,
@@ -439,66 +442,66 @@
       "game": "AlexKontorovich/RealAnalysisGame",
       "translations": {
         "de": {
-          "translated": 914,
-          "total": 914,
+          "translated": 936,
+          "total": 936,
           "errors": 0,
           "warnings": 0
         },
         "es": {
-          "translated": 914,
-          "total": 914,
+          "translated": 936,
+          "total": 936,
           "errors": 0,
           "warnings": 0
         },
         "fr": {
-          "translated": 914,
-          "total": 914,
+          "translated": 936,
+          "total": 936,
           "errors": 0,
           "warnings": 0
         },
         "it": {
-          "translated": 914,
-          "total": 914,
+          "translated": 936,
+          "total": 936,
           "errors": 0,
           "warnings": 0
         },
         "ko": {
-          "translated": 914,
-          "total": 914,
+          "translated": 936,
+          "total": 936,
           "errors": 0,
           "warnings": 0
         },
         "pt-BR": {
-          "translated": 914,
-          "total": 914,
+          "translated": 936,
+          "total": 936,
           "errors": 0,
           "warnings": 0
         },
         "ru": {
-          "translated": 914,
-          "total": 914,
+          "translated": 936,
+          "total": 936,
           "errors": 0,
           "warnings": 0
         },
         "uk": {
-          "translated": 914,
-          "total": 914,
+          "translated": 936,
+          "total": 936,
           "errors": 0,
           "warnings": 0
         },
         "zh": {
-          "translated": 914,
-          "total": 914,
+          "translated": 936,
+          "total": 936,
           "errors": 0,
           "warnings": 0
         }
       },
-      "templateSha256": "7bfb57cb0b889bada7dc9d8eec3fe46c14cd3f2c5ce42d032d2d13d76654a03f",
+      "templateSha256": "7eb364dd69a2532853a4a0046efa79ad2e4fa4d69de04a0895697f9cdffb9245",
       "patches": {
-        "content/patches/RealAnalysisGame/complete-course.patch": "3e5ea9e4e1e185d51c62fc85215a49fc20df1516b1cee28a20b8dc1671be12e9"
+        "content/patches/RealAnalysisGame/complete-course.patch": "23aad9131bcd9a01ea17d918c53a7a68f2520c21c368f5c9d7b6b0e44e1dce07"
       },
       "revision": "ec73ebcb9fb08c8e6dfe9ee9db01aaf4802690c4",
-      "pack": "Local packed game from the patched Lean sources, checked in two concurrent sessions.",
+      "pack": "Final Nix game with all seven browser-driven revisions. The same level IDs also completed on the earlier local pack.",
       "native": {
         "passed": true,
         "level_negative_cases": 139,
@@ -645,7 +648,9 @@
           "RealAnalysisStory/7",
           "RealAnalysisStory/8",
           "RealAnalysisStory/9"
-        ]
+        ],
+        "nixOutput": "qi5576bmflpgaaycxlnm2qiv7zssrg9s-game-realanalysisgame-ec73ebcb9fb0",
+        "sequenceProofAndHintEquivalence": true
       },
       "partialProofs": [
         {
@@ -659,6 +664,7 @@
           "openingIdea": true,
           "openingOptionalHint": true,
           "matched": true,
+          "optionalMessages": 1,
           "nextStepAccepted": true,
           "passed": true
         },
@@ -673,6 +679,7 @@
           "openingIdea": true,
           "openingOptionalHint": true,
           "matched": true,
+          "optionalMessages": 1,
           "nextStepAccepted": true,
           "passed": true
         },
@@ -686,6 +693,7 @@
           "openingIdea": true,
           "openingOptionalHint": true,
           "matched": true,
+          "optionalMessages": 1,
           "nextStepAccepted": true,
           "passed": true
         },
@@ -700,6 +708,7 @@
           "openingIdea": true,
           "openingOptionalHint": true,
           "matched": true,
+          "optionalMessages": 1,
           "nextStepAccepted": true,
           "passed": true
         },
@@ -714,6 +723,7 @@
           "openingIdea": true,
           "openingOptionalHint": true,
           "matched": true,
+          "optionalMessages": 1,
           "nextStepAccepted": true,
           "passed": true
         },
@@ -728,6 +738,7 @@
           "openingIdea": true,
           "openingOptionalHint": true,
           "matched": true,
+          "optionalMessages": 1,
           "nextStepAccepted": true,
           "passed": true
         },
@@ -743,13 +754,14 @@
           "openingIdea": true,
           "openingOptionalHint": true,
           "matched": true,
+          "optionalMessages": 1,
           "nextStepAccepted": true,
           "passed": true
         },
         {
           "world": "Lecture25",
           "level": 1,
-          "steps": 5,
+          "steps": 2,
           "renamed": {
             "ε": "tol",
             "hε": "tolPos"
@@ -757,6 +769,7 @@
           "openingIdea": true,
           "openingOptionalHint": true,
           "matched": true,
+          "optionalMessages": 1,
           "nextStepAccepted": true,
           "passed": true
         },
@@ -770,6 +783,375 @@
           "openingIdea": true,
           "openingOptionalHint": true,
           "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "L4Pset",
+          "level": 1,
+          "steps": 5,
+          "renamed": {
+            "N": "cutoff",
+            "hN": "close",
+            "large": "above"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "L4Pset",
+          "level": 1,
+          "steps": 8,
+          "renamed": {
+            "evenNear": "evenClose",
+            "oddNear": "oddClose"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "L4Pset",
+          "level": 1,
+          "steps": 11,
+          "renamed": {
+            "close": "nearby",
+            "far": "separated"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture15",
+          "level": 1,
+          "steps": 6,
+          "renamed": {
+            "y": "sample",
+            "near": "close",
+            "hy": "isCauchy"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture23",
+          "level": 2,
+          "steps": 16,
+          "renamed": {
+            "n": "firstCount",
+            "m": "lastCount"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture23",
+          "level": 3,
+          "steps": 23,
+          "renamed": {
+            "hxxi": "leftHalf",
+            "hxy'": "rightHalf",
+            "via": "triangle"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture24",
+          "level": 4,
+          "steps": 7,
+          "renamed": {
+            "hi": "containsLeft"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture24",
+          "level": 4,
+          "steps": 18,
+          "renamed": {
+            "s": "point",
+            "hs": "mem",
+            "hgt": "greater"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture24",
+          "level": 4,
+          "steps": 21,
+          "renamed": {
+            "hJ": "covered",
+            "ht'": "insideBall"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture24",
+          "level": 4,
+          "steps": 26,
+          "renamed": {
+            "hi": "containsCut",
+            "h": "belowRight"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture24",
+          "level": 4,
+          "steps": 28,
+          "renamed": {
+            "extend": "addBall",
+            "u": "witness",
+            "hur": "belowEdge"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 7,
+          "renamed": {
+            "hM": "empty",
+            "hε": "positive"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 8,
+          "renamed": {
+            "hM": "nonempty",
+            "hN": "uniform"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 17,
+          "renamed": {
+            "M1": "first",
+            "M2": "second"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 18,
+          "renamed": {
+            "M": "mesh",
+            "meshSum": "meshRule"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 29,
+          "renamed": {
+            "N1": "early",
+            "N2": "later"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 30,
+          "renamed": {
+            "N": "sample",
+            "indexSum": "sampleRule"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 22,
+          "renamed": {
+            "m": "later",
+            "n": "earlier",
+            "M": "mesh"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 39,
+          "renamed": {
+            "N": "index",
+            "M": "count",
+            "L": "limit"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 35,
+          "renamed": {
+            "Mmax": "threshold"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 37,
+          "renamed": {
+            "N": "sample",
+            "M": "mesh",
+            "hMmax": "integralBound"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 1,
+          "steps": 42,
+          "renamed": {
+            "meshClose": "meshEstimate",
+            "uniformClose": "uniformEstimate"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 2,
+          "steps": 8,
+          "renamed": {
+            "c": "cut",
+            "hc": "least",
+            "fc_lt": "below"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
+          "nextStepAccepted": true,
+          "passed": true
+        },
+        {
+          "world": "Lecture25",
+          "level": 2,
+          "steps": 13,
+          "renamed": {
+            "c": "cut",
+            "hc": "least",
+            "fc_gt": "above"
+          },
+          "openingIdea": true,
+          "openingOptionalHint": true,
+          "matched": true,
+          "optionalMessages": 1,
           "nextStepAccepted": true,
           "passed": true
         },
@@ -794,7 +1176,20 @@
         "remainingNonzeroFlags": 0,
         "scope": "Standalone hints under 210 characters containing tolerance or nonzero, plus contextual edits in longer introductions."
       },
-      "nixComparison": {
+      "secondSession": {
+        "order": "Last 70 IDs in reverse order",
+        "accepted": 70,
+        "emptyWithGoals": 70,
+        "rejected": 70,
+        "revisited": "RealAnalysisStory/9",
+        "revisit_passed": true,
+        "scope": "Earlier baseline before the seven revisions."
+      },
+      "baselinePatches": {
+        "content/patches/RealAnalysisGame/complete-course.patch": "3e5ea9e4e1e185d51c62fc85215a49fc20df1516b1cee28a20b8dc1671be12e9"
+      },
+      "baselineTemplateSha256": "7bfb57cb0b889bada7dc9d8eec3fe46c14cd3f2c5ce42d032d2d13d76654a03f",
+      "baselineNixComparison": {
         "identicalLeanFiles": 201,
         "identicalLevelDocuments": 139,
         "identicalPackedTemplate": true,
@@ -804,15 +1199,229 @@
         "remainingRemoteThumbnails": 0,
         "keynoteSourcesExported": 0
       },
-      "secondSession": {
-        "order": "Last 70 IDs in reverse order",
-        "accepted": 70,
-        "emptyWithGoals": 70,
-        "rejected": 70,
-        "revisited": "RealAnalysisStory/9",
-        "revisit_passed": true
+      "revisedCourse": {
+        "source": "nix",
+        "originalStatementsCompared": 139,
+        "levelInventoriesChecked": 139,
+        "unchangedStatements": 139,
+        "worlds": 44,
+        "acyclic": true,
+        "activeModules": 194,
+        "admittedProofs": 0,
+        "axiomCheckedGameTheorems": 67,
+        "axiomCheckedExtraLemmas": [
+          "DiagonalCauchy",
+          "DiagonalLimit",
+          "RealAnalysisGame.beyondCutoff",
+          "RealAnalysisGame.emptyMesh",
+          "RealAnalysisGame.extendByBall",
+          "RealAnalysisGame.fourDistances",
+          "RealAnalysisGame.fourQuarters",
+          "RealAnalysisGame.halfDistances",
+          "RealAnalysisGame.interiorEndpoint",
+          "RealAnalysisGame.meshError",
+          "RealAnalysisGame.negativePointRight",
+          "RealAnalysisGame.quarterGap",
+          "RealAnalysisGame.reciprocalQuarter",
+          "RealAnalysisGame.singletonCover",
+          "RealAnalysisGame.smallerUpperBound",
+          "RealAnalysisGame.threeThirds"
+        ],
+        "usedAxioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "inventoryFindings": [],
+        "changedLevels": {
+          "L4Pset/1": {
+            "statementSha256": "3712b586c5f37f44e6a6b2a9ab1702e8ac792791eb3ae9da98f5a364bb9dff63",
+            "levelSourceSha256": "f2a4de54b3547b940e663cafcb82b4a857f67881fb8c87fc8fef7c1000d15683",
+            "studentCommands": 12,
+            "emptyWithGoal": true,
+            "badRejected": true,
+            "referenceAccepted": true
+          },
+          "Lecture15/1": {
+            "statementSha256": "4aa306d880fc76fa36e254391a7fa64533ba43fb365af11d75fa94e19df8aa96",
+            "levelSourceSha256": "e97844871cba3f3315cc4a6cbae3f8494aca0cd21d717dab9789c2d37a7365d4",
+            "studentCommands": 9,
+            "emptyWithGoal": true,
+            "badRejected": true,
+            "referenceAccepted": true
+          },
+          "Lecture23/2": {
+            "statementSha256": "535f595a3111ebfe7a987b52f20899c718d4da3d81e68658bbbab1c49dc98cb0",
+            "levelSourceSha256": "0b2af64e95c2fc72ec84f15bad608f59d6acf9917efc67afc4a6e07cd837f6ba",
+            "studentCommands": 24,
+            "emptyWithGoal": true,
+            "badRejected": true,
+            "referenceAccepted": true
+          },
+          "Lecture23/3": {
+            "statementSha256": "ad36d3080574e44c56f4c8fbaf93eef1e55ce476990daad03a02d096b15a414d",
+            "levelSourceSha256": "8fa3aa4bbd1fb262f00381f347d504eebe48b0bec5fc4623207251b9024e0753",
+            "studentCommands": 29,
+            "emptyWithGoal": true,
+            "badRejected": true,
+            "referenceAccepted": true
+          },
+          "Lecture24/4": {
+            "statementSha256": "7bbf1df0b329db5f3fb8613868afdc325d3d8af342bee14d42b01b85d947e3fd",
+            "levelSourceSha256": "3bf4e2a7e99f76ff3fb2a201405b0921e602e0a230c9d338e8663dc48a50d474",
+            "studentCommands": 31,
+            "emptyWithGoal": true,
+            "badRejected": true,
+            "referenceAccepted": true
+          },
+          "Lecture25/1": {
+            "statementSha256": "a83219209d7dad3a5a67700e47c16aebb35489a7715d56e7dc0bc90929c184c5",
+            "levelSourceSha256": "487c71b5c2754bcc55c52578e91905b6cd70f038ad773a04d6933113a934663b",
+            "studentCommands": 43,
+            "emptyWithGoal": true,
+            "badRejected": true,
+            "referenceAccepted": true
+          },
+          "Lecture25/2": {
+            "statementSha256": "2116bb69ea0bf57957add09a76031a7b1757209b1e16a6d7561b6bd7c68246d6",
+            "levelSourceSha256": "b4333e36f79aea098490ca34675b49350617515f4c78b251457286d6b644ec20",
+            "studentCommands": 22,
+            "emptyWithGoal": true,
+            "badRejected": true,
+            "referenceAccepted": true
+          }
+        },
+        "upstreamSignatures": {
+          "gameStatements": 138,
+          "priorLemma": "L24Pset/2",
+          "lemma": "IsOpen_of_Ball (x : ℝ) (r : ℝ) : IsOpen (Ball x r)",
+          "previouslyPlayable": false
+        },
+        "inventoriesEnlarged": 114,
+        "additionalAvailableRules": [
+          "DiagonalCauchy",
+          "DiagonalLimit",
+          "Nat.le_add_left",
+          "Nat.le_add_right",
+          "Nat.le_trans",
+          "RealAnalysisGame.beyondCutoff",
+          "RealAnalysisGame.emptyMesh",
+          "RealAnalysisGame.extendByBall",
+          "RealAnalysisGame.fourDistances",
+          "RealAnalysisGame.fourQuarters",
+          "RealAnalysisGame.halfDistances",
+          "RealAnalysisGame.interiorEndpoint",
+          "RealAnalysisGame.meshError",
+          "RealAnalysisGame.negativePointRight",
+          "RealAnalysisGame.quarterGap",
+          "RealAnalysisGame.reciprocalQuarter",
+          "RealAnalysisGame.singletonCover",
+          "RealAnalysisGame.smallerUpperBound",
+          "RealAnalysisGame.threeThirds",
+          "abs_sub_le",
+          "div_pos",
+          "zero_lt_four",
+          "zero_lt_three"
+        ],
+        "intermediateValueBranches": {
+          "7": {
+            "goals": 1,
+            "nextHint": "For the next step try `by_cases fc_lt : f c < 0`."
+          },
+          "8": {
+            "goals": 2,
+            "nextHint": "For the next step try `obtain ⟨x, hx⟩ := negativePointRight hf a_le_c c_le_b hfb fc_lt`."
+          },
+          "9": {
+            "goals": 2,
+            "nextHint": "For the next step try `have hxc := hc.1 x hx.2`."
+          },
+          "10": {
+            "goals": 2,
+            "nextHint": "For the next step try `exfalso`."
+          },
+          "11": {
+            "goals": 2,
+            "nextHint": "For the next step try `exact (not_le.mpr hx.1) hxc`."
+          },
+          "12": {
+            "goals": 1,
+            "nextHint": "For the next step try `by_cases fc_gt : 0 < f c`."
+          },
+          "13": {
+            "goals": 2,
+            "nextHint": "For the next step try `obtain ⟨d, hd⟩ := smallerUpperBound (a := a) (b := b) hf hc.1 fc_gt`."
+          },
+          "14": {
+            "goals": 2,
+            "nextHint": "For the next step try `have hcd := hc.2 d hd.2`."
+          }
+        },
+        "templateDifferenceFromLocal": "Only the Project-Id-Version header changes from project v4.36.0 to Game v4.36.0.",
+        "exerciseSourceMatchesLocal": 139,
+        "revisited": "Lecture15/1",
+        "changedReferencePack": "Final Nix game"
+      },
+      "hintElaboration": {
+        "test": "CompactHintsEquivalence.lean",
+        "ordinaryBindings": [
+          4,
+          4,
+          5
+        ],
+        "scopedBindings": [
+          0,
+          2,
+          2
+        ],
+        "directBindings": [
+          0,
+          0,
+          0
+        ],
+        "checks": [
+          "plain text",
+          "interpolated variables",
+          "shadowing",
+          "strict triggers",
+          "hidden hints",
+          "scope restoration",
+          "ordinary sequence fallback",
+          "two constructor branches",
+          "per-command optional hints around the common mesh and common index"
+        ],
+        "sampleSequence": {
+          "test": "compare_real_analysis_sample.py",
+          "exercise": "Lecture25/1",
+          "sampleTactics": 43,
+          "sourceHints": 51,
+          "sameProofAndHints": true,
+          "comparison": {
+            "expressions": {
+              "bytes": 3706479,
+              "sha256": "5ff9f88ed51c1179048f24c260b6dfd13a62a6e1df1a131a2122a2704e1fd369"
+            },
+            "hints": {
+              "bytes": 5224,
+              "sha256": "6c164d1b960f485081fd9df328976ac9d3aa972af9879eac700a68632f78ea6a"
+            }
+          },
+          "theoremAxioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "passageOverrides": {
+        "file": "content/i18n/AlexKontorovich/RealAnalysisGame/app-overrides.json",
+        "appliedPerLanguage": 7,
+        "checkedExpansions": 70,
+        "sha256": "6223c67c878719132007a25dcb414aa39f36f9e9f92f0cae6b398321dd0d5acd"
       }
     }
   ],
-  "levelChecks": "Every listed ID retained a goal on the empty proof, rejected exact lean_offline_missing_name and accepted the authored proof with its level inventory. Lists omit repeated IDs."
+  "levelChecks": "Every listed ID retained a goal on the empty proof, rejected exact lean_offline_missing_name and accepted the authored proof with its level inventory. Lists omit repeated IDs.",
+  "scope": "The native results, patch hashes, template hashes and catalogs in games describe the final game assemblies. Baseline comparisons and the reverse-order session explicitly refer to earlier versions.",
+  "browserRecord": "hhu-catalog-browser-2026-12-24.json"
 }

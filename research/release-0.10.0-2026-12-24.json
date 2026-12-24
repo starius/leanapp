@@ -1,0 +1,673 @@
+{
+  "version": "0.10.0",
+  "versionCode": 23,
+  "date": "2026-12-24",
+  "sourceCommit": "9f431a462b3b9c226db6af7500101b7c33ea4aa0",
+  "nixOutputs": {
+    "web": "/nix/store/14v8qf8llp2r81wvyzi8b3j5wsa341w1-lean-offline-web",
+    "apk": "/nix/store/a7nin4hdhy49fj0hgsrxd1rnzmz59l6p-lean-offline-0.10.0",
+    "sign": "/nix/store/p6fks4jhj6rk0fdvsm1bxcghazpxh4ba-lean-offline-sign",
+    "catalogTests": "/nix/store/70gjbnqx4d5qwkikv4nqaf4ch4rkjr4j-lean-offline-catalog-tests",
+    "webTests": "/nix/store/a2crbvymgp3ib8spakd6i0aq56qapb73-lean-offline-web-tests"
+  },
+  "nixBuild": {
+    "command": [
+      "nix",
+      "build",
+      ".#web",
+      ".#apk",
+      ".#sign",
+      ".#catalog-tests",
+      ".#web-tests",
+      "--max-jobs",
+      "2",
+      "--cores",
+      "3",
+      "-L",
+      "--out-link",
+      "/home/user/leanapp/build/release-0.10.0/result"
+    ],
+    "exit_code": 0,
+    "seconds": 2585.69
+  },
+  "artifacts": {
+    "web": "/nix/store/14v8qf8llp2r81wvyzi8b3j5wsa341w1-lean-offline-web",
+    "apk": "/nix/store/a7nin4hdhy49fj0hgsrxd1rnzmz59l6p-lean-offline-0.10.0",
+    "artifacts": [
+      {
+        "path": "/home/user/leanapp/build/lean-offline-0.10.0-unsigned.apk",
+        "bytes": 622557307,
+        "sha256": "6f1778b9d358ba43b693bb4bcda3ee4fc020e09c7a831dfe15e41f95798eb4fb"
+      },
+      {
+        "path": "/home/user/leanapp/build/lean-offline-0.10.0.apk",
+        "bytes": 622562875,
+        "sha256": "8796c0c6e399523e112882c5458b9db5ff15e0d660b3088924420b989d128f0d"
+      },
+      {
+        "path": "/home/user/leanapp/build/lean-offline-desktop-0.10.0.zip",
+        "bytes": 1199972911,
+        "sha256": "c6eb68ab7597e4a6513583f26f533dc94e42b6fa798c7f2a002be39286b46091"
+      },
+      {
+        "path": "/home/user/leanapp/build/lean-offline-0.10.0-notices.txt",
+        "bytes": 827098,
+        "sha256": "aa56a9955b7541684fc228e7e4968467fab04369457476a7eff906a02dff632a"
+      }
+    ],
+    "zip_files": 8030,
+    "zip_crc": "passed",
+    "certificate_sha256": "99ae6eb4ce37628d8eb8cf07ef1962bba41b5deb36da082d2a1297ede2ab2b31",
+    "signature_alignment_and_unsigned_comparison": "passed",
+    "parity": "22 catalog entries match in order, groups, pins, options, libraries and credits; 7677 JSON/source/image files match across 22 games.\n13 shared reader assets match byte-for-byte, including course and locales."
+  },
+  "apkMetadata": {
+    "path": "/home/user/leanapp/build/lean-offline-0.10.0.apk",
+    "metadata": [
+      "package: name='app.leanoffline' versionCode='23' versionName='0.10.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+      "minSdkVersion:'29'",
+      "targetSdkVersion:'36'",
+      "native-code: 'arm64-v8a'"
+    ]
+  },
+  "content": {
+    "games": 22,
+    "gameLevels": 1772,
+    "addedGames": {
+      "verboseReintroductionToProofs": 158,
+      "probability": 121,
+      "realAnalysis": 139
+    },
+    "sharedReaderAssets": 13,
+    "readerLessons": 48,
+    "readerCoreLessons": 44,
+    "readerOptionalLessons": 4,
+    "readerExercises": 93,
+    "readerInventoryTerms": 56,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ko",
+      "pt-BR",
+      "ru",
+      "uk",
+      "zh"
+    ]
+  },
+  "checks": {
+    "catalogTests": 93,
+    "webJavaScriptTests": 45,
+    "webPythonTests": 30,
+    "androidUnitTestTask": "testReleaseUnitTest passed",
+    "androidAssembleRelease": "passed",
+    "nativeNewGameReferences": 418,
+    "nativeNewGameEmptyAndInvalidEveryLevel": "passed",
+    "analysisFinalNative": {
+      "hintEquivalence": {
+        "command": [
+          "/nix/store/psavqc9nbz7vgb8rrskj97h1013n7dl3-lean-toolchain-4.36.0/bin/lean",
+          "/home/user/leanapp/research/CompactHintsEquivalence.lean"
+        ],
+        "pid": 937990,
+        "started": "2026-12-24T20:14:08.166295+00:00",
+        "ended": "2026-12-24T20:14:12.176144+00:00",
+        "nixGame": "/nix/store/qi5576bmflpgaaycxlnm2qiv7zssrg9s-game-realanalysisgame-ec73ebcb9fb0",
+        "exitCode": 0,
+        "seconds": 4.01,
+        "sourceSha256": "69ec42bf3bf8a92d5077c08e176a1b0eab0cf0deb65cb768ac423c5ca84dfd0e",
+        "output": "Interpolation bindings [4, 4, 5] → [0, 2, 2] → [0, 0, 0]",
+        "passed": true
+      },
+      "replay": {
+        "command": [
+          "/usr/bin/python3",
+          "-u",
+          "/home/user/leanapp/tools/replay_catalog.py",
+          "--content",
+          "/nix/store/qi5576bmflpgaaycxlnm2qiv7zssrg9s-game-realanalysisgame-ec73ebcb9fb0",
+          "--lean",
+          "/nix/store/psavqc9nbz7vgb8rrskj97h1013n7dl3-lean-toolchain-4.36.0/bin/lean",
+          "--game",
+          "alexkontorovich/realanalysisgame",
+          "--output",
+          "/home/user/leanapp/build/release-0.10.0/browser/analysis-final/native.json",
+          "--negative-every-level"
+        ],
+        "pid": 938125,
+        "started": "2026-12-24T20:14:12.177883+00:00",
+        "ended": "2026-12-24T20:32:22.704254+00:00",
+        "nixGame": "/nix/store/qi5576bmflpgaaycxlnm2qiv7zssrg9s-game-realanalysisgame-ec73ebcb9fb0",
+        "exitCode": 0,
+        "seconds": 1090.526,
+        "levels": 139,
+        "completed": 139,
+        "testedLevels": 139,
+        "testedWorlds": 44,
+        "revisit": true,
+        "testPassed": true,
+        "resultSha256": "45ef29feeddf71bea36e1001faef01975c00037b530af8237c0b06aa16ea9637",
+        "passed": true
+      },
+      "passed": true
+    },
+    "analysisCanonicalBrowserReferences": 7,
+    "analysisCanonicalBrowserUiPaths": 5,
+    "analysisCanonicalBrowserUiCommands": 46,
+    "analysisCanonicalBrowserIndividualReveals": 49,
+    "analysisSeparateLongCapstoneCommands": 43,
+    "analysisSeparateLongCapstoneIndividualReveals": 44,
+    "analysisDistinctBrowserReferencesAcrossRecordedRuns": 24,
+    "analysisNewOrRepairedObjectivesExercisedInBrowser": 17,
+    "verboseBrowserReferences": 34,
+    "verboseBrowserWorlds": 17,
+    "verboseBrowserUiPaths": 4,
+    "verboseBrowserUiCommands": 25,
+    "probabilityBrowserReferences": 16,
+    "probabilityBrowserUiPaths": 4,
+    "probabilityBrowserUiCommands": 15,
+    "readerAcceptedQuestionLanguagePairs": 930,
+    "readerAssetsSHA256": {
+      "APACHE-LICENSE.txt": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "Examples.lean": "883404132462c921d1632f887bdfc4b3b150e0756f2a36943a40bc95eb94087d",
+      "NOTICES.txt": "59557bcd196c322adcb7da0894514167e5802dc00c5986aaf6efab9ca1e7c940",
+      "ORIGINAL-MIT-LICENSE.txt": "401fccc98b8ffbce2cd7b2ff6620db2649ffc2addff205a9ebeb43a6ee74916b",
+      "app.js": "f4b74e8341232ce0e7be548d9a6957178fb031d8a3b21edbb6582b6b32830a0e",
+      "course.json": "43836d5f0ee2811ed526583c5c743fcbb233544a12ec4ab2c60780df86ea3325",
+      "fonts/DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+      "fonts/LICENSE.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "fonts/NOTO-OFL.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "fonts/reader-ko.woff2": "4473f2bc64d8812ef6e6f8148231d9940bc3c508ff644a50c53a9f8641556836",
+      "fonts/reader-zh.woff2": "9b77f6c62c7d13d4ef781becfbfb120df29236867f6dd6e95dea8797ef84ac84",
+      "index.html": "1932bf0350ff6077a5be103b8c3d437e0c4985ed7065ccbcc3b23e3fd387503c",
+      "style.css": "6dc08de0661694720e2afdac306072264ea17e460d189c2be999cc4f38ddcaaf"
+    },
+    "readerRuntimeSHA256": "1d4638d5b3d633fca4c0c9c6cb69cb0556d0ebd8f0f62883ba12b98fc4809b73",
+    "readerRootAndHeaderlessSubpath": "passed",
+    "readerClipboardBackupFontsAndSimulatedBridge": "passed",
+    "readerDoesNotStartEngine": "passed",
+    "packagedMathPassageLanguageExpansions": 70,
+    "apkWebParity": "22 catalog entries match in order, groups, pins, options, libraries and credits; 7677 JSON/source/image files match across 22 games.\n13 shared reader assets match byte-for-byte, including course and locales.",
+    "zipCrc": "passed"
+  },
+  "additionalPageOnlyObservation": {
+    "web": "/nix/store/14v8qf8llp2r81wvyzi8b3j5wsa341w1-lean-offline-web",
+    "contentVersion": "f5b6df0ae2e2598f",
+    "frontend": "assets/index-DcUbLjb0.js",
+    "enginePath": "engine/98ba49e3b3b52017fe3b0050fb6ccf81cfea46de50826cbd7fa0b2d1d0ccf26c/",
+    "runtimeEngineSha256": "ce0f573ca6c11d8fe8b8b1c85345642784f8f66ba9094096eee0e47c3317361c",
+    "uiTransition": {
+      "seconds": 196.778,
+      "clientExitCode": 0,
+      "browser": "Chrome/159.0.8154.58",
+      "memory": {
+        "totalSamples": 211,
+        "completeSamples": 211,
+        "firstSample": "2026-12-24T20:38:59.789+00:00",
+        "lastSample": "2026-12-24T20:42:16.615+00:00",
+        "medianIntervalSeconds": 0.9055,
+        "maxIntervalSeconds": 1.276,
+        "pssMinimumMiB": 60.71,
+        "pssPeakMiB": 5793.17,
+        "pssPeakAt": "2026-12-24T20:42:00.933+00:00",
+        "rssMinimumMiB": 63.77,
+        "rssPeakMiB": 6459.23,
+        "rssPeakAt": "2026-12-24T20:42:00.933+00:00"
+      },
+      "packs": {
+        "totalFetchedPacks": 90,
+        "gamePacks": [
+          [
+            "20:40:33",
+            "packs/593e36a65d0d2c35-006.pack.gz"
+          ],
+          [
+            "20:41:46",
+            "packs/593e36a65d0d2c35-001.pack.gz"
+          ],
+          [
+            "20:41:46",
+            "packs/593e36a65d0d2c35-005.pack.gz"
+          ],
+          [
+            "20:41:46",
+            "packs/593e36a65d0d2c35-003.pack.gz"
+          ],
+          [
+            "20:41:47",
+            "packs/593e36a65d0d2c35-002.pack.gz"
+          ],
+          [
+            "20:41:47",
+            "packs/593e36a65d0d2c35-004.pack.gz"
+          ]
+        ]
+      },
+      "uiLog": "/home/user/leanapp/build/release-0.10.0/browser/verbose-page-ui/verbose-references.log",
+      "profile": "/home/user/leanapp/build/release-0.10.0/browser/verbose-page-ui/verbose-references-profile",
+      "intervals": {
+        "TypeWorldFirstLevel": {
+          "start": "2026-12-24T20:39:39.126000+00:00",
+          "end": "2026-12-24T20:41:11.600000+00:00",
+          "seconds": 92.474,
+          "n": 98,
+          "pssMiB": [
+            804.02,
+            4066.77
+          ],
+          "rssMiB": [
+            1471.14,
+            4728.81
+          ]
+        },
+        "QuantifierWorldFirstLevel": {
+          "start": "2026-12-24T20:41:14.516000+00:00",
+          "end": "2026-12-24T20:42:16.354000+00:00",
+          "seconds": 61.838,
+          "n": 65,
+          "pssMiB": [
+            2793.13,
+            5793.17
+          ],
+          "rssMiB": [
+            3463.0,
+            6459.23
+          ]
+        }
+      },
+      "timing": "Session duration uses host monotonic time from Chromium process creation through the Node client exit. It includes initial page load and diagnostic pauses. Level intervals use the first logged visible level screen (sampled about one second after navigation) through confirmation of saved progress. The external sampler started just after process creation and stopped on result publication.",
+      "passed": true,
+      "states": {
+        "map": {
+          "time": "2026-12-24T20:39:04.420Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs",
+          "visible": "visible",
+          "title": [
+            "Reintroduction to Proofs (Verbose Lean edition)",
+            "en"
+          ]
+        },
+        "TypeWorld": {
+          "time": "2026-12-24T20:39:20.283Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs/typeworld",
+          "visible": "visible",
+          "title": [
+            "Type World",
+            "en"
+          ]
+        },
+        "TypeWorld1opening": {
+          "time": "2026-12-24T20:39:39.126Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs/typeworld/1",
+          "visible": "visible",
+          "title": [
+            "Type World",
+            "1/7: Elements"
+          ]
+        },
+        "TypeWorld1ready": {
+          "time": "2026-12-24T20:41:03.253Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs/typeworld/1",
+          "visible": "visible",
+          "title": [
+            "Type World",
+            "1/7: Elements"
+          ]
+        },
+        "TypeWorld1completed": {
+          "time": "2026-12-24T20:41:11.600Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs/typeworld/1",
+          "visible": "visible",
+          "title": [
+            "Type World",
+            "1/7: Elements"
+          ]
+        },
+        "MapAfterType": {
+          "time": "2026-12-24T20:41:12.775Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs",
+          "visible": "visible",
+          "title": [
+            "Reintroduction to Proofs (Verbose Lean edition)",
+            "en"
+          ]
+        },
+        "QuantifierWorld": {
+          "time": "2026-12-24T20:41:13.436Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs/quantifierworld",
+          "visible": "visible",
+          "title": [
+            "Quantifier World",
+            "en"
+          ]
+        },
+        "QuantifierWorld1opening": {
+          "time": "2026-12-24T20:41:14.516Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs/quantifierworld/1",
+          "visible": "visible",
+          "title": [
+            "Quantifier World",
+            "1/10: Universal Truth"
+          ]
+        },
+        "QuantifierWorld1ready0": {
+          "time": "2026-12-24T20:42:05.896Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs/quantifierworld/1",
+          "visible": "visible",
+          "title": [
+            "Quantifier World",
+            "1/10: Universal Truth"
+          ]
+        },
+        "QuantifierWorld1ready1": {
+          "time": "2026-12-24T20:42:12.309Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs/quantifierworld/1",
+          "visible": "visible",
+          "title": [
+            "Quantifier World",
+            "1/10: Universal Truth"
+          ]
+        },
+        "QuantifierWorld1completed": {
+          "time": "2026-12-24T20:42:16.354Z",
+          "hash": "#/g/emilyriehl/verbosereintroductiontoproofs/quantifierworld/1",
+          "visible": "visible",
+          "title": [
+            "Quantifier World",
+            "1/10: Universal Truth"
+          ]
+        }
+      },
+      "proofs": [
+        {
+          "proof": [
+            "Let's use an assumption"
+          ],
+          "selections": [],
+          "completed": true,
+          "help": []
+        },
+        {
+          "proof": [
+            "Fix a : A",
+            "We conclude by rfl"
+          ],
+          "selections": [],
+          "completed": true,
+          "help": []
+        }
+      ],
+      "returnedProofStates": [
+        {
+          "world": "TypeWorld",
+          "level": 1,
+          "steps": [],
+          "goals": [
+            1
+          ],
+          "completed": false
+        },
+        {
+          "world": "TypeWorld",
+          "level": 1,
+          "steps": [
+            1
+          ],
+          "goals": [
+            1,
+            0
+          ],
+          "completed": true
+        },
+        {
+          "world": "QuantifierWorld",
+          "level": 1,
+          "steps": [],
+          "goals": [
+            1
+          ],
+          "completed": false
+        },
+        {
+          "world": "QuantifierWorld",
+          "level": 1,
+          "steps": [
+            1
+          ],
+          "goals": [
+            1,
+            1
+          ],
+          "completed": false
+        },
+        {
+          "world": "QuantifierWorld",
+          "level": 1,
+          "steps": [
+            1,
+            1
+          ],
+          "goals": [
+            1,
+            1,
+            0
+          ],
+          "completed": true
+        }
+      ],
+      "observedCalls": [
+        "PAGE 2026-12-24T20:39:48.027Z LSP-NOTIFY textDocument/didOpen file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean 1 import GameServer import Game.Metadata  World \"TypeWorld\" Runner \"MyGame\" \"TypeWorld\" 1 (difficulty := 2) (inventory := []) := by",
+        "PAGE 2026-12-24T20:39:48.033Z LSP-REQUEST textDocument/waitForDiagnostics file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean   ",
+        "PAGE 2026-12-24T20:40:04.132Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean 1 []",
+        "PAGE 2026-12-24T20:40:07.592Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean 1 []",
+        "PAGE 2026-12-24T20:40:59.450Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean 1 [{\"fullRange\":{\"end\":{\"character\":0,\"line\":204},\"start\":{\"character\":0,\"line\":204}},\"leanTags\":[1],\"message\":\"unsolved goals\\nA : Type\\na : A\\n⊢ A\",\"range\":{\"end\":{\"character\":0,\"line\":204},\"start\":{\"character\":0,\"line\":204}},\"severity\":1,\"source\":\"Lean 4\"}]",
+        "PAGE 2026-12-24T20:40:59.566Z LSP-REQUEST $/lean/rpc/connect file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean   ",
+        "PAGE 2026-12-24T20:40:59.605Z LSP-REQUEST $/lean/rpc/call file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean Game.checkProof TypeWorld 1",
+        "PAGE 2026-12-24T20:41:03.151Z LEAN-RESPONSE {\"world\":\"TypeWorld\",\"level\":1,\"steps\":[],\"goals\":[1],\"completed\":false}",
+        "PAGE 2026-12-24T20:41:03.366Z LSP-NOTIFY textDocument/didChange file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean 2 import GameServer import Game.Metadata  World \"TypeWorld\" Runner \"MyGame\" \"TypeWorld\" 1 (difficulty := 2) (inventory := []) := by",
+        "PAGE 2026-12-24T20:41:03.367Z LSP-REQUEST textDocument/waitForDiagnostics file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean   ",
+        "PAGE 2026-12-24T20:41:08.606Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean 2 []",
+        "PAGE 2026-12-24T20:41:08.606Z LSP-REQUEST $/lean/rpc/connect file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean   ",
+        "PAGE 2026-12-24T20:41:08.646Z LSP-REQUEST $/lean/rpc/call file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/TypeWorld/L01_Elements.lean Game.checkProof TypeWorld 1",
+        "PAGE 2026-12-24T20:41:11.266Z LEAN-RESPONSE {\"world\":\"TypeWorld\",\"level\":1,\"steps\":[1],\"goals\":[1,0],\"completed\":true}",
+        "PAGE 2026-12-24T20:41:18.539Z LSP-NOTIFY textDocument/didOpen file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean 1 import GameServer import Game.Levels.BooleanWorld import Game.Levels.ClassicalWorld  Runner \"MyGame\" \"QuantifierWorld\" 1 (difficulty := 1) (inventory := [\"Calc?\",\"Let's\",\"Prop\",\"Sort\",\"Type\",\"all",
+        "PAGE 2026-12-24T20:41:18.539Z LSP-REQUEST textDocument/waitForDiagnostics file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean   ",
+        "PAGE 2026-12-24T20:41:29.718Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean 1 []",
+        "PAGE 2026-12-24T20:41:29.718Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean 1 []",
+        "PAGE 2026-12-24T20:42:01.178Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean 1 [{\"fullRange\":{\"end\":{\"character\":0,\"line\":41},\"start\":{\"character\":0,\"line\":41}},\"leanTags\":[1],\"message\":\"unsolved goals\\nA : Type\\n⊢ ∀ (a : A), a = a\",\"range\":{\"end\":{\"character\":0,\"line\":41},\"start\":{\"character\":0,\"line\":41}},\"severity\":1,\"source\":\"Lean 4\"}]",
+        "PAGE 2026-12-24T20:42:04.103Z LSP-REQUEST $/lean/rpc/connect file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean   ",
+        "PAGE 2026-12-24T20:42:04.143Z LSP-REQUEST $/lean/rpc/call file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean Game.checkProof QuantifierWorld 1",
+        "PAGE 2026-12-24T20:42:05.740Z LEAN-RESPONSE {\"world\":\"QuantifierWorld\",\"level\":1,\"steps\":[],\"goals\":[1],\"completed\":false}",
+        "PAGE 2026-12-24T20:42:06.034Z LSP-NOTIFY textDocument/didChange file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean 2 import GameServer import Game.Levels.BooleanWorld import Game.Levels.ClassicalWorld  Runner \"MyGame\" \"QuantifierWorld\" 1 (difficulty := 1) (inventory := [\"Calc?\",\"Let's\",\"Prop\",\"Sort\",\"Type\",\"all",
+        "PAGE 2026-12-24T20:42:06.035Z LSP-REQUEST textDocument/waitForDiagnostics file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean   ",
+        "PAGE 2026-12-24T20:42:09.182Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean 2 []",
+        "PAGE 2026-12-24T20:42:09.182Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean 2 [{\"fullRange\":{\"end\":{\"character\":11,\"line\":41},\"start\":{\"character\":11,\"line\":41}},\"leanTags\":[1],\"message\":\"unsolved goals\\nA : Type\\na : A\\n⊢ a = a\",\"range\":{\"end\":{\"character\":11,\"line\":41},\"start\":{\"character\":11,\"line\":41}},\"severity\":1,\"source\":\"Lean 4\"}]",
+        "PAGE 2026-12-24T20:42:09.500Z LSP-REQUEST $/lean/rpc/connect file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean   ",
+        "PAGE 2026-12-24T20:42:09.539Z LSP-REQUEST $/lean/rpc/call file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean Game.checkProof QuantifierWorld 1",
+        "PAGE 2026-12-24T20:42:12.162Z LEAN-RESPONSE {\"world\":\"QuantifierWorld\",\"level\":1,\"steps\":[1],\"goals\":[1,1],\"completed\":false}",
+        "PAGE 2026-12-24T20:42:12.505Z LSP-NOTIFY textDocument/didChange file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean 3 import GameServer import Game.Levels.BooleanWorld import Game.Levels.ClassicalWorld  Runner \"MyGame\" \"QuantifierWorld\" 1 (difficulty := 1) (inventory := [\"Calc?\",\"Let's\",\"Prop\",\"Sort\",\"Type\",\"all",
+        "PAGE 2026-12-24T20:42:12.505Z LSP-REQUEST textDocument/waitForDiagnostics file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean   ",
+        "PAGE 2026-12-24T20:42:14.361Z LSP-DIAG file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean 3 []",
+        "PAGE 2026-12-24T20:42:14.381Z LSP-REQUEST $/lean/rpc/connect file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean   ",
+        "PAGE 2026-12-24T20:42:14.418Z LSP-REQUEST $/lean/rpc/call file:///content/games/emilyriehl/verbosereintroductiontoproofs/Game/Levels/QuantifierWorld/L01_UniversalTruth.lean Game.checkProof QuantifierWorld 1",
+        "PAGE 2026-12-24T20:42:16.280Z LEAN-RESPONSE {\"world\":\"QuantifierWorld\",\"level\":1,\"steps\":[1,1],\"goals\":[1,1,0],\"completed\":true}"
+      ],
+      "policy": "Regular rules for TypeWorld 1, then visible Game Rules → relaxed to permit skipping unfinished prerequisites to QuantifierWorld 1.",
+      "inspection": "Real local catalog tile, map and start links, textarea and form submissions. Before entering each command the page had the intended hash, level title, enabled input and a matching Game.checkProof response with a live goal. Persisted progress was read, never set by the test. CDP page Runtime console enabled, with page-side LSP calls/notifications mirrored to console and real request results observed. No worker auto-attachment, network interception, forced collection or edits to bundle files."
+    },
+    "earlierApiObservation": {
+      "seconds": 268.165,
+      "clientExitCode": 1,
+      "browser": "Chrome/159.0.8154.58",
+      "memory": {
+        "totalSamples": 292,
+        "completeSamples": 292,
+        "firstSample": "2026-12-24T20:31:36.405+00:00",
+        "lastSample": "2026-12-24T20:36:05.085+00:00",
+        "medianIntervalSeconds": 0.889,
+        "maxIntervalSeconds": 1.401,
+        "pssMinimumMiB": 16.71,
+        "pssPeakMiB": 3788.99,
+        "pssPeakAt": "2026-12-24T20:33:12.886+00:00",
+        "rssMinimumMiB": 17.93,
+        "rssPeakMiB": 4513.84,
+        "rssPeakAt": "2026-12-24T20:33:12.886+00:00"
+      },
+      "packs": {
+        "totalFetchedPacks": 87,
+        "gamePacks": [
+          [
+            "20:32:33",
+            "packs/593e36a65d0d2c35-006.pack.gz"
+          ],
+          [
+            "20:33:56",
+            "packs/593e36a65d0d2c35-001.pack.gz"
+          ],
+          [
+            "20:33:57",
+            "packs/593e36a65d0d2c35-005.pack.gz"
+          ]
+        ]
+      },
+      "uiLog": "/home/user/leanapp/build/release-0.10.0/browser/verbose-page-only/verbose-references.log",
+      "profile": "/home/user/leanapp/build/release-0.10.0/browser/verbose-page-only/verbose-references-profile",
+      "passed": false,
+      "scope": "Direct in-page proof API, one application instance, page CDP only, no Runtime or Network event collection and no worker attachment. TypeWorld/1 empty, incorrect and reference passed. QuantifierWorld/1 initial empty check failed. Four-world observation therefore incomplete.",
+      "error": "No RPC method 'Game.checkProof' found",
+      "cause": "Undetermined. The next QuantifierWorld game packs were not requested after 001 and 005. Two minutes elapsed before the error. The library reader has a 120 s timeout, but this run did not capture worker diagnostics proving a timeout or its cause."
+    },
+    "interruptedRetry": "Canceled the API-only diagnostic before the first proof completed to prioritize the actual UI transition.",
+    "memoryLimits": "External profile-specific Chromium process tree samples use /proc status and smaps_rollup only when all identified processes were readable. PSS apportions shared pages. Summed RSS double-counts shared pages. Startup, concurrent Nix release work and different workloads affect timing and memory. These short page-only sessions cannot explain or replace the earlier 17-world 10.67 GiB PSS observation, establish a memory optimization, or prove absence of an intermittent failure."
+  },
+  "memoryAndTimingLimits": [
+    "Browser Lean remains memory-heavy; no lower RAM claim.",
+    "Long Verbose session with CDP network tracking and temporary Runtime/Log inspection sampled up to 10931.02 MiB PSS; old worker targets were visible.",
+    "Late long Analysis capstone samples were 4.64–4.83 GiB PSS across its dedicated Chromium process tree.",
+    "The additional short genuine UI run had page-level CDP and no worker inspector; its 211 complete samples reached 5793.17 MiB PSS.",
+    "Different workloads and sampling do not establish a cause, an uninstrumented maximum, or the absence/presence of a memory leak.",
+    "Cold reference measurements combine loading and multiple proof requests. UI durations include navigation, instrumentation pauses and submissions, under concurrent Nix work. They are not single Lean startup timings."
+  ],
+  "limits": [
+    "Browser proof coverage is selective, not all 1772 game levels.",
+    "No Android hardware or emulator execution; bridge exercise was simulated in Chromium.",
+    "Independent native-speaker and classroom review remain pending; some long translated narration is still machine drafted.",
+    "Probability draggable boards and separate quiz scoring are adapted into worked examples and proof exercises; proof targets can expose quiz choices.",
+    "Real Analysis HasIntegral models convergence of equal-width right-endpoint sums, not the full arbitrary-tagged-partition criterion; all ten introductions explain the limitation.",
+    "One extra direct API memory probe stalled at a library read before the second world and returned missing Game.checkProof. A fresh genuine UI path passed both selected levels without that error. Cause remains unresolved; no product defect or instrumentation cause is asserted.",
+    "The earlier Microeconomics Choice/4 browser stack limitation from release-0.9.2-2026-12-22.json was not fixed or revalidated here.",
+    "No push, deployment or publication performed."
+  ],
+  "research": [
+    "research/hhu-catalog-2026-12-24.md",
+    "research/hhu-catalog-validation-2026-12-24.json",
+    "research/hhu-catalog-browser-2026-12-24.json",
+    "research/hhu-translation-review-2026-12-24.md",
+    "research/lean-reading-course-2026-12-24.md"
+  ],
+  "evidence": [
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/artifacts.json",
+      "sha256": "57e4fc984d1a6a634c8c29ac08131c3ce8f96e369027285ead38c3126dcc2351",
+      "bytes": 1367
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/apk-metadata.json",
+      "sha256": "9cefce9f6a56bcd0b1ac7630fce6ecaa57b819189e34d2445cdf10349f2647ed",
+      "bytes": 363
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/build-result.json",
+      "sha256": "c7193796aba88fba813a4da42faa1f8fa696aa1314064fecb7e66b8d676a7912",
+      "bytes": 301
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/parity.log",
+      "sha256": "1c52c057715b7c9b5628c634b42e111973ed607ddb811c2da92f42f71e1e5b45",
+      "bytes": 208
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/reader-final/summary.json",
+      "sha256": "2d95d1bb2863f3f284480f6987030348c22ab9688f30ebcae2cc699983af77c8",
+      "bytes": 9413
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/reader-final/supplemental.json",
+      "sha256": "36a9c5ee6607dcc31986258a0fcc30cd82f7759ee824ed8a7696f265c2d85336",
+      "bytes": 3603
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/reader-final/production-link.json",
+      "sha256": "736be2339420a72cc793d7507cf775a94c28aeb6d1332406ad53a2339448458f",
+      "bytes": 456
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/reader-final/rag-override-review.json",
+      "sha256": "d3b74164fb2c5de31cc63c5cb483e713a5ed8ca1a8f892ecdbf4bac50e28cfa5",
+      "bytes": 6257
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/reader-final/registered-content-review.json",
+      "sha256": "9b8b453341afc0dd9d5000d7115339f366d4715b0cca32dc36fb16eb88d372fd",
+      "bytes": 6261
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/analysis-final/native-summary.json",
+      "sha256": "917918bbd48b588b198e0fad9b9a7599f1c5cf28f333aeecbb4b4717471c676b",
+      "bytes": 1696
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/analysis-final/native-iterator-parity.json",
+      "sha256": "c6f5ba101262c754047fa83c0d6205468b09ebc7903e9f4615b8085433703b90",
+      "bytes": 1649
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/verbose-fixed/native.json",
+      "sha256": "06dcabd68e1674b65b7dbd714532988e31f3a3218cc009913d89cfae961e889d",
+      "bytes": 18826
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/verbose-fixed/observations.json",
+      "sha256": "6536c116cc54c1955d687c754f813ab681e9a3422ef0ff5eec3dbaa525a2f9fd",
+      "bytes": 9439
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/verbose-fixed/slice-byte-comparison.json",
+      "sha256": "5d74d8224d6c8a1582979761a92f3a9b6388457b05567d17ed3edf7d98c88a25",
+      "bytes": 846
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/verbose-fixed/closure-comparison.json",
+      "sha256": "4a3c6bbfdb981dd2b83b6e41731a3a3a25f1330ec95c9efed4e94679d453edbf",
+      "bytes": 1086
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/verbose-fixed/aggregate-result.json",
+      "sha256": "9a501ce9fa38d52824a2073920173b9fa3813292b26d789779151c4e093319bb",
+      "bytes": 175
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/verbose-page-ui/observations.json",
+      "sha256": "8c9ddf6e9370d1ebc28788ecd5af3acc35876a898956fecc977e951d219195ac",
+      "bytes": 18387
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/prob-results.json",
+      "sha256": "fba1877987c41b53b07fb41df18d5503005f923196439608674078d4465c7997",
+      "bytes": 707
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/prob-hints-report.json",
+      "sha256": "1337dbd15226005b1b7ec24af4ffe1af78c00e5f00de99efe062f78bc515e3bb",
+      "bytes": 6436
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.0/browser/probability-rebuild-comparison.json",
+      "sha256": "66740de10c33ffa400938097c8f16077cc14e1dc7ab0325f1b8b00cdbfece186",
+      "bytes": 476
+    }
+  ],
+  "documentationEditsPreserveNixOutputPaths": true
+}

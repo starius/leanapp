@@ -124,7 +124,7 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
 ## Using the app
 
 - Requires Android 10 or newer on a 64-bit ARM device (arm64-v8a).
-- Storage: the APK is about 490 MB. The first launch unpacks Lean, the libraries every game
+- Storage: the APK is about 623 MB. The first launch unpacks Lean, the libraries every game
   uses and each game's own levels and modules (about 1.5 GB, in 10 to 20 seconds). The first
   time you open a game, the other libraries it needs are unpacked. With every game opened,
   the app takes about 3 GB.
