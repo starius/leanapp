@@ -1,8 +1,19 @@
 diff --git a/Game.lean b/Game.lean
-index 13aed69..5c4838f 100644
+index 13aed69..ee6f2fe 100644
 --- a/Game.lean
 +++ b/Game.lean
-@@ -174,3 +174,10 @@ set_option lean4game.showDependencyReasons true
+@@ -51,6 +51,10 @@ Dependency NewtonsCalculationOfPi → Lecture3
+
+ Dependency L2Pset → Lecture4
+
++Dependency Lecture4 → L4Pset
++
++Dependency L3Pset → L4Pset
++
+ Dependency Lecture4 → Lecture5
+
+ Dependency Lecture5 → Lecture6
+@@ -174,3 +178,10 @@ set_option lean4game.showDependencyReasons true
 
  /-! Build the game. Show's warnings if it found a problem with your game. -/
  MakeGame
@@ -901,7 +912,7 @@ index 5f326ad..e651f1b 100644
  Now let's keep playing.
  "
 diff --git a/Game/Levels/L15Levels/L01_check.lean b/Game/Levels/L15Levels/L01_check.lean
-index 193d93d..c556ee1 100644
+index 193d93d..a76bf33 100644
 --- a/Game/Levels/L15Levels/L01_check.lean
 +++ b/Game/Levels/L15Levels/L01_check.lean
 @@ -1,4 +1,4 @@
@@ -933,8 +944,14 @@ index 193d93d..c556ee1 100644
 
  ---
 
-@@ -127,10 +127,6 @@ The proof involves careful bookkeeping with multiple `N` values (from the Cauchy
- Good luck! This is the capstone result that shows the reals are truly complete.
+@@ -122,15 +122,9 @@ This will require:
+ 2. **Proving `y` is Cauchy:** Use a triangle inequality argument splitting `|yₘ - yₙ|` into three manageable pieces
+ 3. **Proving convergence:** Show `|xₙ - Real_of_CauSeq hy|` gets arbitrarily small
+
+-The proof involves careful bookkeeping with multiple `N` values (from the Cauchy property of `x`, from the Archimedean property, and from the convergence of `y`), all orchestrated via triangle inequalities and the `linarith` tactic.
+-
+-Good luck! This is the capstone result that shows the reals are truly complete.
++Two estimates handle the index bounds. For `DiagonalCauchy`, compare two samples through the two real terms. The two sampling errors and the distance between the real terms can each be made less than a third of the allowed error. For `DiagonalLimit`, split the error in half between the distance to a sample and the distance from that sample to the limit. Both estimates need the bound `|y n - x n| < 1/(n+1)`.
  "
 
 -theorem Conv_of_IsCauchy {a : ℕ → ℚ} (ha : IsCauchy a) : SeqConv (a ·) := by
@@ -944,7 +961,7 @@ index 193d93d..c556ee1 100644
  /-- `{a : ℕ → ℚ} (ha : IsCauchy a) : ℝ`
 
  A sequence `a : ℕ → ℚ` that is Cauchy converges to a real number; this *is* that real number. -/
-@@ -150,72 +146,140 @@ Classical.choose_spec (Conv_of_IsCauchy ha)
+@@ -150,73 +144,53 @@ Classical.choose_spec (Conv_of_IsCauchy ha)
  to the real number defined in `Real_of_CauSeq`. -/
  TheoremDoc SeqLim_of_Real_of_Cau as "SeqLim_of_Real_of_Cau" in "aₙ"
 
@@ -952,7 +969,13 @@ index 193d93d..c556ee1 100644
 +/-- A Cauchy sequence of rational numbers converges in the real numbers. Its limit need not be rational. -/
 +TheoremDoc Conv_of_IsCauchy as "Conv_of_IsCauchy" in "Theorems"
 +
-+NewTheorem SeqLim_of_Real_of_Cau Conv_of_IsCauchy
++/-- If `x` is Cauchy and the rational samples `y n` differ from `x n` by less than `1/(n+1)`, then `y` is Cauchy. -/
++TheoremDoc DiagonalCauchy as "DiagonalCauchy" in "aₙ"
++
++/-- If the rational samples `y n` differ from `x n` by less than `1/(n+1)` and converge to `L`, then `x` converges to `L`. -/
++TheoremDoc DiagonalLimit as "DiagonalLimit" in "aₙ"
++
++NewTheorem SeqLim_of_Real_of_Cau Conv_of_IsCauchy DiagonalCauchy DiagonalLimit
 
  /-- The real numbers are complete; Cauchy sequences in the reals converge to a real number. -/
  TheoremDoc Reals_are_Complete as "Reals_are_Complete" in "aₙ"
@@ -966,129 +989,87 @@ index 193d93d..c556ee1 100644
    (hx : ∀ n, x n = Real_of_CauSeq (hq n))
    (hxCau : IsCauchy x) :
    ∃ (y : ℕ → ℚ) (hy : IsCauchy y), SeqLim x (Real_of_CauSeq hy) := by
-+  Hint "Approximate the real term at each index by a rational from its own row. Choose the error bound to tend to zero."
-+  Hint (hidden := true) "Try `choose N hN using fun (n : ℕ) ↦ SeqLim_of_Real_of_Cau (hq n) (1 / (n + 1)) (by bound)`."
++  Hint (strict := true) "Approximate the real term at each index by a rational from its own row. Choose the error bound to tend to zero."
++  Hint (hidden := true) (strict := true) "Try `choose N hN using fun (n : ℕ) ↦ SeqLim_of_Real_of_Cau (hq n) (1 / (n + 1)) (by bound)`."
    choose N hN using fun (n : ℕ) ↦ SeqLim_of_Real_of_Cau (hq n) (1 / (n + 1)) (by bound)
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have hN : ∀ n, ∀ m ≥ {N} n, |(q n m) - x n| < 1 / (n + 1) := by intro n m hm; rewrite [hx n]; apply {hN} n m hm`."
-   have hN : ∀ n, ∀ m ≥ N n, |(q n m) - x n| < 1 / (n + 1) := by intro n m hm; rewrite [hx n]; apply hN n m hm
-+  Hint (hidden := true) "Try `let y := fun n ↦ q n ({N} n)`."
+-  have hN : ∀ n, ∀ m ≥ N n, |(q n m) - x n| < 1 / (n + 1) := by intro n m hm; rewrite [hx n]; apply hN n m hm
++  Hint (strict := true) "Prove the intermediate claim separately. Once established, it is available in the context."
++  Hint (hidden := true) (strict := true) "Try `have rowBound : ∀ n, ∀ m ≥ {N} n, |(q n m) - x n| < 1 / (n + 1) := by intro n m hm; rewrite [hx n]; apply {hN} n m hm`."
++  have rowBound : ∀ n, ∀ m ≥ N n, |(q n m) - x n| < 1 / (n + 1) := by intro n m hm; rewrite [hx n]; apply hN n m hm
++  Hint (hidden := true) (strict := true) "Try `let y := fun n ↦ q n ({N} n)`."
    let y := fun n ↦ q n (N n)
-+  Hint (hidden := true) "Try `use {y}`."
++  Hint (hidden := true) (strict := true) "Try `use {y}`."
    use y
-+  Hint "Show your chosen sequence is Cauchy. Insert the two real terms between the sampled rational values and give each of the three differences a third of the tolerance."
-+  Hint (hidden := true) "Begin an indented subproof with `have hy : IsCauchy {y} := by`."
-   have hy : IsCauchy y := by
-+    Hint (hidden := true) "Try `intro ε hε`."
-     intro ε hε
-+    Hint (hidden := true) "Try `have hε' : (0 : ℝ) < {ε} := by exact_mod_cast {hε}`."
-     have hε' : (0 : ℝ) < ε := by exact_mod_cast hε
-+    Hint "Use the Cauchy property for the middle difference. The reciprocal estimate from the Archimedean property controls both outer differences."
-+    Hint (hidden := true) "Try `choose N1 hN1 using hxCau ({ε} / 3) (by norm_num; bound)`."
-     choose N1 hN1 using hxCau (ε / 3) (by norm_num; bound)
-+    Hint (hidden := true) "Try `choose N2 hN2 using ArchProp (show (0 : ℝ) < {ε} / 3 by norm_num; bound)`."
-     choose N2 hN2 using ArchProp (show (0 : ℝ) < ε / 3 by norm_num; bound)
-+    Hint (hidden := true) "Try `use {N1} + {N2}`."
-     use N1 + N2
-+    Hint (hidden := true) "Try `intro n hn m hm`."
-     intro n hn m hm
-+    Hint (hidden := true) "Try `change |(q {m} ({N} {m})) - q {n} ({N} {n})| < {ε}`."
-     change |(q m (N m)) - q n (N n)| < ε
-+    Hint (hidden := true) "Try `specialize {hN1} {n} (by bound) {m} {hm}`."
-     specialize hN1 n (by bound) m hm
-+    Hint (hidden := true) "Try `have qnBnd := {hN} {n} ({N} {n}) (by bound)`."
-     have qnBnd := hN n (N n) (by bound)
-+    Hint (hidden := true) "Try `have qmBnd := {hN} {m} ({N} {m}) (by bound)`."
-     have qmBnd := hN m (N m) (by bound)
-+    Hint "Write the difference as a sum through the two real terms. Apply the triangle inequality twice, reversing one difference by symmetry."
-+    Hint (hidden := true) "Try `have f1 : |(q {m} ({N} {m}) : ℝ) - q {n} ({N} {n})| = |(q {m} ({N} {m}) - x {m}) + ((x {n} - q {n} ({N} {n})) + (x {m} - x {n}))| := by ring_nf`."
-     have f1 : |(q m (N m) : ℝ) - q n (N n)| = |(q m (N m) - x m) + ((x n - q n (N n)) + (x m - x n))| := by ring_nf
-+    Hint (hidden := true) "Try `have f2 : |(q {m} ({N} {m}) - x {m}) + ((x {n} - q {n} ({N} {n})) + (x {m} - x {n}))| ≤\n      |(q {m} ({N} {m}) - x {m})| + |(x {n} - q {n} ({N} {n})) + (x {m} - x {n})| := by apply abs_add_le`."
-     have f2 : |(q m (N m) - x m) + ((x n - q n (N n)) + (x m - x n))| ≤
-       |(q m (N m) - x m)| + |(x n - q n (N n)) + (x m - x n)| := by apply abs_add_le
-+    Hint (hidden := true) "Try `have f3 : |(x {n} - q {n} ({N} {n})) + (x {m} - x {n})| ≤ |(x {n} - q {n} ({N} {n}))| + |(x {m} - x {n})| := by apply abs_add_le`."
-     have f3 : |(x n - q n (N n)) + (x m - x n)| ≤ |(x n - q n (N n))| + |(x m - x n)| := by apply abs_add_le
-+    Hint (hidden := true) "Try `have f3' : |(x {n} - q {n} ({N} {n}))| = |q {n} ({N} {n}) - x {n}| := by apply abs_sub_comm`."
-     have f3' : |(x n - q n (N n))| = |q n (N n) - x n| := by apply abs_sub_comm
-+    Hint "Clear the denominator in the bound on the threshold, then compare the two indices with that threshold in the reals."
-+    Hint (hidden := true) "Try `field_simp at {hN2}`."
-     field_simp at hN2
-+    Hint (hidden := true) "Try `have hn' : ({N1} : ℝ) + {N2} ≤ {n} := by exact_mod_cast {hn}`."
-     have hn' : (N1 : ℝ) + N2 ≤ n := by exact_mod_cast hn
-+    Hint (hidden := true) "Try `have hm' : ({n} : ℝ) ≤ {m} := by exact_mod_cast {hm}`."
-     have hm' : (n : ℝ) ≤ m := by exact_mod_cast hm
-+    Hint (hidden := true) "Try `have f4' : ({N2} : ℝ) ≤ {n} := by bound`."
-     have f4' : (N2 : ℝ) ≤ n := by bound
-+    Hint (hidden := true) "Try `have f4'' : ({N2} : ℝ) * {ε} ≤ {n} * {ε} := by bound`."
-     have f4'' : (N2 : ℝ) * ε ≤ n * ε := by bound
+-  have hy : IsCauchy y := by
+-    intro ε hε
+-    have hε' : (0 : ℝ) < ε := by exact_mod_cast hε
+-    choose N1 hN1 using hxCau (ε / 3) (by norm_num; bound)
+-    choose N2 hN2 using ArchProp (show (0 : ℝ) < ε / 3 by norm_num; bound)
+-    use N1 + N2
+-    intro n hn m hm
+-    change |(q m (N m)) - q n (N n)| < ε
+-    specialize hN1 n (by bound) m hm
+-    have qnBnd := hN n (N n) (by bound)
+-    have qmBnd := hN m (N m) (by bound)
+-    have f1 : |(q m (N m) : ℝ) - q n (N n)| = |(q m (N m) - x m) + ((x n - q n (N n)) + (x m - x n))| := by ring_nf
+-    have f2 : |(q m (N m) - x m) + ((x n - q n (N n)) + (x m - x n))| ≤
+-      |(q m (N m) - x m)| + |(x n - q n (N n)) + (x m - x n)| := by apply abs_add_le
+-    have f3 : |(x n - q n (N n)) + (x m - x n)| ≤ |(x n - q n (N n))| + |(x m - x n)| := by apply abs_add_le
+-    have f3' : |(x n - q n (N n))| = |q n (N n) - x n| := by apply abs_sub_comm
+-    field_simp at hN2
+-    have hn' : (N1 : ℝ) + N2 ≤ n := by exact_mod_cast hn
+-    have hm' : (n : ℝ) ≤ m := by exact_mod_cast hm
+-    have f4' : (N2 : ℝ) ≤ n := by bound
+-    have f4'' : (N2 : ℝ) * ε ≤ n * ε := by bound
 -    have f4 : (1 : ℝ) / (n + 1) < ε / 3 := by field_simp; grind -- TODO
-+    Hint (hidden := true) "Try `have f4 : (1 : ℝ) / ({n} + 1) < {ε} / 3 := by field_simp; grind`."
-+    have f4 : (1 : ℝ) / (n + 1) < ε / 3 := by field_simp; grind
-+    Hint (hidden := true) "Try `have f5' : ({N2} : ℝ) ≤ {m} := by bound`."
-     have f5' : (N2 : ℝ) ≤ m := by bound
-+    Hint (hidden := true) "Try `have f5'' : ({N2} : ℝ) * {ε} ≤ {m} * {ε} := by bound`."
-     have f5'' : (N2 : ℝ) * ε ≤ m * ε := by bound
+-    have f5' : (N2 : ℝ) ≤ m := by bound
+-    have f5'' : (N2 : ℝ) * ε ≤ m * ε := by bound
 -    have f5 : (1 : ℝ) / (m + 1) < ε / 3 := by field_simp; grind -- TODO
-+    Hint (hidden := true) "Try `have f5 : (1 : ℝ) / ({m} + 1) < {ε} / 3 := by field_simp; grind`."
-+    have f5 : (1 : ℝ) / (m + 1) < ε / 3 := by field_simp; grind
-+    Hint "Add the three strict estimates and cast the resulting inequality back to the rational numbers."
-+    Hint (hidden := true) "Try `have f6 : |(q {m} ({N} {m}) : ℝ) - q {n} ({N} {n})| < {ε} := by linarith [{f1}, {f2}, {f3}, {f4}, {f5}, {qnBnd}, {qmBnd}, {hN1}, {f3'}]`."
-     have f6 : |(q m (N m) : ℝ) - q n (N n)| < ε := by linarith [f1, f2, f3, f4, f5, qnBnd, qmBnd, hN1, f3']
-+    Hint (hidden := true) "Try `exact_mod_cast {f6}`."
-     exact_mod_cast f6
-+  Hint (hidden := true) "Try `use {hy}`."
+-    have f6 : |(q m (N m) : ℝ) - q n (N n)| < ε := by linarith [f1, f2, f3, f4, f5, qnBnd, qmBnd, hN1, f3']
+-    exact_mod_cast f6
++  Hint (strict := true) "Use the estimate for each row at the very index you selected."
++  Hint (hidden := true) (strict := true) "Try `have near : ∀ n, |({y} n : ℝ) - x n| < 1 / (n + 1) := by intro n; apply {rowBound} n ({N} n) (by bound)`."
++  have near : ∀ n, |(y n : ℝ) - x n| < 1 / (n + 1) := by intro n; apply rowBound n (N n) (by bound)
++  Hint (strict := true) "Combine the Cauchy property of the real sequence with your sampling estimate."
++  Hint (hidden := true) (strict := true) "Try `have hy : IsCauchy {y} := DiagonalCauchy hxCau {near}`."
++  have hy : IsCauchy y := DiagonalCauchy hxCau near
++  Hint (hidden := true) (strict := true) "Try `use {hy}`."
    use hy
-
-+  Hint (hidden := true) "Try `intro ε hε`."
-   intro ε hε
-+  Hint (hidden := true) "Try `choose N1 hN1 using hxCau ({ε} / 2) (by norm_num; bound)`."
-   choose N1 hN1 using hxCau (ε / 2) (by norm_num; bound)
-+  Hint (hidden := true) "Try `choose N2 hN2 using ArchProp (show (0 : ℝ) < {ε} / 2 by norm_num; bound)`."
-   choose N2 hN2 using ArchProp (show (0 : ℝ) < ε / 2 by norm_num; bound)
-+  Hint (hidden := true) "Try `choose N3 hN3 using SeqLim_of_Real_of_Cau {hy} ({ε} / 2) (by norm_num; bound)`."
-   choose N3 hN3 using SeqLim_of_Real_of_Cau hy (ε / 2) (by norm_num; bound)
-+  Hint (hidden := true) "Try `use {N1} + {N2} + {N3}`."
-   use N1 + N2 + N3
-+  Hint (hidden := true) "Try `intro n hn`."
-   intro n hn
-
-+  Hint (hidden := true) "Try `let L := Real_of_CauSeq {hy}`."
-   let L := Real_of_CauSeq hy
-+  Hint (hidden := true) "Try `change |x {n} - {L}| < {ε}`."
-   change |x n - L| < ε
-+  Hint (hidden := true) "Try `change ∀ {n} ≥ {N3}, |{y} {n} - {L}| < {ε} / 2 at {hN3}`."
-   change ∀ n ≥ N3, |y n - L| < ε / 2 at hN3
-
-+  Hint (hidden := true) "Try `rewrite [show |x {n} - {L}| = |(x {n} - {y} {n}) + ({y} {n} - {L})| by ring_nf]`."
-   rewrite [show |x n - L| = |(x n - y n) + (y n - L)| by ring_nf]
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f1 : |(x {n} - {y} {n}) + ({y} {n} - {L})| ≤ |(x {n} - {y} {n})| + |({y} {n} - {L})| := by apply abs_add_le`."
-   have f1 : |(x n - y n) + (y n - L)| ≤ |(x n - y n)| + |(y n - L)| := by apply abs_add_le
-+  Hint (hidden := true) "Try `specialize {hN} {n} ({N} {n}) (by bound)`."
-   specialize hN n (N n) (by bound)
-+  Hint (hidden := true) "Try `change |{y} {n} - x {n}| < 1 / ({n} + 1) at {hN}`."
-   change |y n - x n| < 1 / (n + 1) at hN
-+  Hint (hidden := true) "Try `rewrite [show |{y} {n} - x {n}| = |x {n} - {y} {n}| by apply abs_sub_comm] at {hN}`."
-   rewrite [show |y n - x n| = |x n - y n| by apply abs_sub_comm] at hN
-+  Hint (hidden := true) "Try `specialize {hN3} {n} (by bound)`."
-   specialize hN3 n (by bound)
-
-+  Hint (hidden := true) "Try `field_simp at {hN2}`."
-   field_simp at hN2
-+  Hint (hidden := true) "Try `have hn' : ({N1} : ℝ) + {N2} + {N3} ≤ {n} := by norm_cast`."
-   have hn' : (N1 : ℝ) + N2 + N3 ≤ n := by norm_cast
-+  Hint (hidden := true) "Try `have f2' : ({N2} : ℝ) ≤ {n} := by bound`."
-   have f2' : (N2 : ℝ) ≤ n := by bound
-+  Hint (hidden := true) "Try `have f2'' : ({N2} : ℝ) * {ε} ≤ {n} * {ε} := by bound`."
-   have f2'' : (N2 : ℝ) * ε ≤ n * ε := by bound
+-
+-  intro ε hε
+-  choose N1 hN1 using hxCau (ε / 2) (by norm_num; bound)
+-  choose N2 hN2 using ArchProp (show (0 : ℝ) < ε / 2 by norm_num; bound)
+-  choose N3 hN3 using SeqLim_of_Real_of_Cau hy (ε / 2) (by norm_num; bound)
+-  use N1 + N2 + N3
+-  intro n hn
+-
+-  let L := Real_of_CauSeq hy
+-  change |x n - L| < ε
+-  change ∀ n ≥ N3, |y n - L| < ε / 2 at hN3
+-
+-  rewrite [show |x n - L| = |(x n - y n) + (y n - L)| by ring_nf]
+-  have f1 : |(x n - y n) + (y n - L)| ≤ |(x n - y n)| + |(y n - L)| := by apply abs_add_le
+-  specialize hN n (N n) (by bound)
+-  change |y n - x n| < 1 / (n + 1) at hN
+-  rewrite [show |y n - x n| = |x n - y n| by apply abs_sub_comm] at hN
+-  specialize hN3 n (by bound)
+-
+-  field_simp at hN2
+-  have hn' : (N1 : ℝ) + N2 + N3 ≤ n := by norm_cast
+-  have f2' : (N2 : ℝ) ≤ n := by bound
+-  have f2'' : (N2 : ℝ) * ε ≤ n * ε := by bound
 -  have f2 : (1 : ℝ) / (n + 1) < ε / 2 := by field_simp; grind -- TODO
-+  Hint (hidden := true) "Try `have f2 : (1 : ℝ) / ({n} + 1) < {ε} / 2 := by field_simp; grind`."
-+  have f2 : (1 : ℝ) / (n + 1) < ε / 2 := by field_simp; grind
-
-+  Hint (hidden := true) "Try `linarith [{f1}, {f2}, {hN}, {hN3}]`."
-   linarith [f1, f2, hN, hN3]
+-
+-  linarith [f1, f2, hN, hN3]
++  Hint (strict := true) "Transfer the limit of the rational samples to the real sequence."
++  Hint (hidden := true) (strict := true) "Try `apply DiagonalLimit {near}`."
++  apply DiagonalLimit near
++  Hint (strict := true) "A rational Cauchy sequence converges to its represented real number."
++  Hint (hidden := true) (strict := true) "Try `apply SeqLim_of_Real_of_Cau {hy}`."
++  apply SeqLim_of_Real_of_Cau hy
 
  Conclusion "
+ # Conclusion: The Reals Are Complete
 diff --git a/Game/Levels/L15Levels/L01_completenessAlt.lean b/Game/Levels/L15Levels/L01_completenessAlt.lean
 deleted file mode 100644
 index 25a8862..0000000
@@ -3943,10 +3924,21 @@ index db67653..9888383 100644
  Conclusion "
  # What You've Just Proved
 diff --git a/Game/Levels/L23Levels/L02.lean b/Game/Levels/L23Levels/L02.lean
-index db6d1ed..59af8d7 100644
+index db6d1ed..521ce26 100644
 --- a/Game/Levels/L23Levels/L02.lean
 +++ b/Game/Levels/L23Levels/L02.lean
-@@ -43,36 +43,80 @@ If a function `f` is uniformly continuous on `[a,b]`, then the Riemann sums of `
+@@ -1,7 +1,10 @@
++import Game.CompactHints
+ import Game.Levels.L23Levels.L01
+
+ open Finset Set
+
++open scoped RealAnalysisCompactHints
++
+ World "Lecture23"
+ Level 2
+ Title "Integration Converges!"
+@@ -43,36 +46,79 @@ If a function `f` is uniformly continuous on `[a,b]`, then the Riemann sums of `
  -/
  TheoremDoc HasIntegral_of_UnifContOn as "HasIntegral_of_UnifContOn" in "∫f"
 
@@ -3959,81 +3951,99 @@ index db6d1ed..59af8d7 100644
 +/-- Taking the reciprocal of a quotient interchanges numerator and denominator. -/
 +TheoremDoc one_div_div as "one_div_div" in "Theorems"
 +
-+NewTheorem div_lt_iff₀ mul_comm one_div_div
++/-- To bound a distance insert an intermediate point and add the resulting distances. -/
++TheoremDoc abs_sub_le as "abs_sub_le" in "Theorems"
++
++NewTheorem div_lt_iff₀ mul_comm one_div_div abs_sub_le
 +
  Statement HasIntegral_of_UnifContOn (f : ℝ → ℝ) (a b : ℝ) (hab : a < b) (hf : UnifContOn f (Icc a b)) :
      IntegrableOn f a b := by
-+  Hint "Compare two partitions through a common refinement. The sequence of Riemann sums only needs to be Cauchy."
-+  Hint (hidden := true) "Try `apply SeqConv_of_IsCauchy` and introduce the tolerance."
++  Hint (strict := true) "Compare two partitions through a common refinement. The sequence of Riemann sums only needs to be Cauchy."
++  Hint (hidden := true) (strict := true) "Try `apply SeqConv_of_IsCauchy` and introduce the tolerance."
    apply SeqConv_of_IsCauchy
-+  Hint (hidden := true) "For the next step try `intro ε hε`."
++  Hint (hidden := true) (strict := true) "For the next step try `intro ε hε`."
    intro ε hε
-+  Hint (hidden := true) "For the next step try `choose δ hδ₁ hδ₂ using hf ({ε} / (2 * (b - a))) (by bound)`."
++  Hint (hidden := true) (strict := true) "For the next step try `choose δ hδ₁ hδ₂ using hf ({ε} / (2 * (b - a))) (by bound)`."
    choose δ hδ₁ hδ₂ using hf (ε / (2 * (b - a))) (by bound)
-+  Hint (hidden := true) "For the next step try `choose N hN using ArchProp (show 0 < {δ} / (2 * (b - a)) by bound)`."
++  Hint (hidden := true) (strict := true) "For the next step try `choose N hN using ArchProp (show 0 < {δ} / (2 * (b - a)) by bound)`."
    choose N hN using ArchProp (show 0 < δ / (2 * (b - a)) by bound)
-+  Hint (hidden := true) "For the next step try `use {N}`."
++  Hint (hidden := true) (strict := true) "For the next step try `use {N}`."
    use N
-+  Hint (hidden := true) "For the next step try `intro n hn m hnm`."
++  Hint (hidden := true) (strict := true) "For the next step try `intro n hn m hnm`."
    intro n hn m hnm
-+  Hint (hidden := true) "For the next step try `have pos1 : 0 < 1 / ({δ} / (2 * (b - a))) := by bound`."
++  Hint (hidden := true) (strict := true) "For the next step try `have pos1 : 0 < 1 / ({δ} / (2 * (b - a))) := by bound`."
    have pos1 : 0 < 1 / (δ / (2 * (b - a))) := by bound
-+  Hint (hidden := true) "For the next step try `have NposR : (0 : ℝ) < {N} := by linarith [{hN}, {pos1}]`."
++  Hint (hidden := true) (strict := true) "For the next step try `have NposR : (0 : ℝ) < {N} := by linarith [{hN}, {pos1}]`."
    have NposR : (0 : ℝ) < N := by linarith [hN, pos1]
-+  Hint (hidden := true) "For the next step try `have Npos : 0 < {N} := by exact_mod_cast {NposR}`."
++  Hint (hidden := true) (strict := true) "For the next step try `have Npos : 0 < {N} := by exact_mod_cast {NposR}`."
    have Npos : 0 < N := by exact_mod_cast NposR
-+  Hint (hidden := true) "For the next step try `have npos : 0 < {n} := by bound`."
++  Hint (hidden := true) (strict := true) "For the next step try `have npos : 0 < {n} := by bound`."
    have npos : 0 < n := by bound
-+  Hint (hidden := true) "For the next step try `have mpos : 0 < {m} := by bound`."
++  Hint (hidden := true) (strict := true) "For the next step try `have mpos : 0 < {m} := by bound`."
    have mpos : 0 < m := by bound
-+  Hint (hidden := true) "For the next step try `change |RiemannSum f a b {m} - RiemannSum f a b {n}| < {ε}`."
++  Hint (hidden := true) (strict := true) "For the next step try `change |RiemannSum f a b {m} - RiemannSum f a b {n}| < {ε}`."
    change |RiemannSum f a b m - RiemannSum f a b n| < ε
 -  have hn_small : 2 * (b - a) / n < δ := by sorry
 -  have hm_small : 2 * (b - a) / m < δ := by sorry
-+  Hint "The Archimedean bound on `{N}` controls every sufficiently fine mesh. Clear the two positive denominators."
-+  Hint (hidden := true) "For the next step try `rw [one_div_div] at {hN}`."
+-  have f1 : |RiemannSum f a b m - RiemannSum f a b n| ≤
+-      |RiemannSum f a b m - RiemannSum f a b (m * n)| + |RiemannSum f a b (n * m) - RiemannSum f a b n| := by
+-    rewrite [show RiemannSum f a b m - RiemannSum f a b n =
+-        (RiemannSum f a b m - RiemannSum f a b (m * n)) +
+-        (RiemannSum f a b (n * m) - RiemannSum f a b n) by ring_nf]
+-    apply abs_add_le
++  Hint (strict := true) "The Archimedean bound on `{N}` controls every sufficiently fine mesh. Clear the two positive denominators."
++  Hint (hidden := true) (strict := true) "For the next step try `rw [one_div_div] at {hN}`."
 +  rw [one_div_div] at hN
-+  Hint (hidden := true) "For the next step try `have fine : ∀ i : ℕ, {N} ≤ i → 2 * (b - a) / i < {δ} := by\{n}  intro i hi\{n}  have hi' : ({N} : ℝ) ≤ i := by exact_mod_cast hi\{n}  have hip : (0 : ℝ) < i := {NposR}.trans_le hi'\{n}  rw [div_lt_iff₀ hip, mul_comm {δ} (i : ℝ)]\{n}  exact (div_lt_iff₀ {hδ₁}).mp ({hN}.trans_le hi')`."
++  Hint (hidden := true) (strict := true) "For the next step try `have fine : ∀ i : ℕ, {N} ≤ i → 2 * (b - a) / i < {δ} := by\n  intro i hi\n  have hi' : ({N} : ℝ) ≤ i := by exact_mod_cast hi\n  have hip : (0 : ℝ) < i := {NposR}.trans_le hi'\n  rw [div_lt_iff₀ hip, mul_comm {δ} (i : ℝ)]\n  exact (div_lt_iff₀ {hδ₁}).mp ({hN}.trans_le hi')`."
 +  have fine : ∀ i : ℕ, N ≤ i → 2 * (b - a) / i < δ := by
 +    intro i hi
 +    have hi' : (N : ℝ) ≤ i := by exact_mod_cast hi
 +    have hip : (0 : ℝ) < i := NposR.trans_le hi'
 +    rw [div_lt_iff₀ hip, mul_comm δ (i : ℝ)]
 +    exact (div_lt_iff₀ hδ₁).mp (hN.trans_le hi')
-+  Hint (hidden := true) "For the next step try `have hn_small := {fine} {n} {hn}`."
++  Hint (hidden := true) (strict := true) "For the next step try `have hn_small := {fine} {n} {hn}`."
 +  have hn_small := fine n hn
-+  Hint (hidden := true) "For the next step try `have hm_small := {fine} {m} ({hn}.trans {hnm})`."
++  Hint (hidden := true) (strict := true) "For the next step try `have hm_small := {fine} {m} ({hn}.trans {hnm})`."
 +  have hm_small := fine m (hn.trans hnm)
-+  Hint "Insert the sum with `{m} * {n}` subintervals and use the triangle inequality. Each term costs at most half the tolerance."
-+  Hint (hidden := true) "For the next step try `have f1 : |RiemannSum f a b {m} - RiemannSum f a b {n}| ≤\{n}    |RiemannSum f a b {m} - RiemannSum f a b ({m} * {n})| + |RiemannSum f a b ({n} * {m}) - RiemannSum f a b {n}| := by\{n}  rewrite [show RiemannSum f a b {m} - RiemannSum f a b {n} =\{n}      (RiemannSum f a b {m} - RiemannSum f a b ({m} * {n})) +\{n}      (RiemannSum f a b ({n} * {m}) - RiemannSum f a b {n}) by ring_nf]\{n}  apply abs_add_le`."
-   have f1 : |RiemannSum f a b m - RiemannSum f a b n| ≤
-       |RiemannSum f a b m - RiemannSum f a b (m * n)| + |RiemannSum f a b (n * m) - RiemannSum f a b n| := by
-     rewrite [show RiemannSum f a b m - RiemannSum f a b n =
-         (RiemannSum f a b m - RiemannSum f a b (m * n)) +
-         (RiemannSum f a b (n * m) - RiemannSum f a b n) by ring_nf]
-     apply abs_add_le
-+  Hint (hidden := true) "For the next step try `have hfn := RiemannSumRefinement f hab (show {n} ≠ 0 by bound) (show {m} ≠ 0 by bound) (show 0 < {ε} / (2 * (b - a)) by bound)\{n}    (show 0 < {δ} by bound) {hδ₂} {hn_small}`."
++  Hint (strict := true) "Insert the sum with `{m} * {n}` subintervals and use the triangle inequality. Each term costs at most half the tolerance."
++  Hint (hidden := true) (strict := true) "For the next step try `have f1 := abs_sub_le (RiemannSum f a b {m}) (RiemannSum f a b ({m} * {n})) (RiemannSum f a b {n})`."
++  have f1 := abs_sub_le (RiemannSum f a b m) (RiemannSum f a b (m * n)) (RiemannSum f a b n)
++  Hint (hidden := true) (strict := true) "For the next step try `have hfn := RiemannSumRefinement f hab (show {n} ≠ 0 by bound) (show {m} ≠ 0 by bound) (show 0 < {ε} / (2 * (b - a)) by bound)\n    (show 0 < {δ} by bound) {hδ₂} {hn_small}`."
    have hfn := RiemannSumRefinement f hab (show n ≠ 0 by bound) (show m ≠ 0 by bound) (show 0 < ε / (2 * (b - a)) by bound)
        (show 0 < δ by bound) hδ₂ hn_small
-+  Hint (hidden := true) "For the next step try `have hfm := RiemannSumRefinement f hab (show {m} ≠ 0 by bound) (show {n} ≠ 0 by bound) (show 0 < {ε} / (2 * (b - a)) by bound)\{n}    (show 0 < {δ} by bound) {hδ₂} {hm_small}`."
++  Hint (hidden := true) (strict := true) "For the next step try `have hfm := RiemannSumRefinement f hab (show {m} ≠ 0 by bound) (show {n} ≠ 0 by bound) (show 0 < {ε} / (2 * (b - a)) by bound)\n    (show 0 < {δ} by bound) {hδ₂} {hm_small}`."
    have hfm := RiemannSumRefinement f hab (show m ≠ 0 by bound) (show n ≠ 0 by bound) (show 0 < ε / (2 * (b - a)) by bound)
        (show 0 < δ by bound) hδ₂ hm_small
-+  Hint (hidden := true) "For the next step try `rewrite [show |RiemannSum f a b ({m} * {n}) - RiemannSum f a b {m}| =\{n}    |RiemannSum f a b {m} - RiemannSum f a b ({m} * {n})| by apply abs_sub_comm] at {hfm}`."
-   rewrite [show |RiemannSum f a b (m * n) - RiemannSum f a b m| =
-       |RiemannSum f a b m - RiemannSum f a b (m * n)| by apply abs_sub_comm] at hfm
-+  Hint (hidden := true) "For the next step try `have bapos : 0 < b - a := by linarith [hab]`."
+-  rewrite [show |RiemannSum f a b (m * n) - RiemannSum f a b m| =
+-      |RiemannSum f a b m - RiemannSum f a b (m * n)| by apply abs_sub_comm] at hfm
++  Hint (hidden := true) (strict := true) "For the next step try `rw [show {n} * {m} = {m} * {n} by ring_nf] at {hfn}`."
++  rw [show n * m = m * n by ring_nf] at hfn
++  Hint (hidden := true) (strict := true) "For the next step try `rw [abs_sub_comm] at {hfm}`."
++  rw [abs_sub_comm] at hfm
++  Hint (hidden := true) (strict := true) "For the next step try `have bapos : 0 < b - a := by linarith [hab]`."
    have bapos : 0 < b - a := by linarith [hab]
-+  Hint (hidden := true) "For the next step try `rewrite [show (b - a) * ({ε} / (2 * (b - a))) = {ε} / 2 by field_simp] at {hfn} {hfm}`."
++  Hint (hidden := true) (strict := true) "For the next step try `rewrite [show (b - a) * ({ε} / (2 * (b - a))) = {ε} / 2 by field_simp] at {hfn} {hfm}`."
    rewrite [show (b - a) * (ε / (2 * (b - a))) = ε / 2 by field_simp] at hfn hfm
-+  Hint (hidden := true) "For the next step try `linarith [{f1}, {hfn}, {hfm}]`."
++  Hint (hidden := true) (strict := true) "For the next step try `linarith [{f1}, {hfn}, {hfm}]`."
    linarith [f1, hfn, hfm]
 
  Conclusion "
 diff --git a/Game/Levels/L23Levels/L03.lean b/Game/Levels/L23Levels/L03.lean
-index 3efe83d..d48a3fe 100644
+index 3efe83d..a7eda1e 100644
 --- a/Game/Levels/L23Levels/L03.lean
 +++ b/Game/Levels/L23Levels/L03.lean
-@@ -10,7 +10,7 @@ Introduction "
+@@ -1,7 +1,10 @@
++import Game.CompactHints
+ import Game.Levels.L23Levels.L02
+
+ open Finset Set
+
++open scoped RealAnalysisCompactHints
++
+ World "Lecture23"
+ Level 3
+ Title "Compactness"
+@@ -10,7 +13,7 @@ Introduction "
 
  **The Final Puzzle Piece**: We've shown that uniformly continuous functions are integrable. But when is a continuous function *uniformly* continuous? The beautiful answer involves one of mathematics' most elegant concepts: **compactness**.
 
@@ -4042,7 +4052,7 @@ index 3efe83d..d48a3fe 100644
 
  **What Is Compactness?**: Intuitively, a set is compact if it's \"small enough\" that any covering by open balls can be reduced to a finite covering. Here's the key insight for uniform continuity:
 
-@@ -61,7 +61,8 @@ TheoremDoc RealAnalysisGame.mem_Union as "mem_Union" in "x∈U"
+@@ -61,7 +64,8 @@ TheoremDoc RealAnalysisGame.mem_Union as "mem_Union" in "x∈U"
  lemma FinMinPos (ι : Type) (V : Finset ι) (δs : ι → ℝ) (hδs : ∀ i, δs i > 0) :
      ∃ δ > 0, ∀ i ∈ V, δ ≤ δs i := by
    by_cases h_nonempty : V.Nonempty
@@ -4052,7 +4062,7 @@ index 3efe83d..d48a3fe 100644
    use 1, by bound
    intro i hi
    exfalso
-@@ -74,7 +75,16 @@ Given an indexing type `ι`, a finite subset `V` of `ι`, and a function `δs :
+@@ -74,7 +78,16 @@ Given an indexing type `ι`, a finite subset `V` of `ι`, and a function `δs :
  -/
  TheoremDoc RealAnalysisGame.FinMinPos as "FinMinPos" in "Theorems"
 
@@ -4070,7 +4080,7 @@ index 3efe83d..d48a3fe 100644
 
  def IsCompact (S : Set ℝ) : Prop :=
    ∀ (ι : Type) (xs : ι → ℝ) (rs : ι → ℝ), (∀ i, 0 < rs i) → (S ⊆ ⋃ i, Ball (xs i) (rs i)) →
-@@ -100,24 +110,40 @@ A continuous function on a compact set is uniformly continuous on that set.
+@@ -100,24 +113,40 @@ A continuous function on a compact set is uniformly continuous on that set.
  -/
  TheoremDoc RealAnalysisGame.UnifContOn_of_Compact as "UnifContOn_of_Compact" in "f(x)"
 
@@ -4080,10 +4090,10 @@ index 3efe83d..d48a3fe 100644
 +NewTactic «constructor»
 +
  Statement UnifContOn_of_Compact (f : ℝ → ℝ) (hf : FunCont f) (S : Set ℝ) (hS : IsCompact S) : UnifContOn f S := by
-+  Hint "Cover the set by balls of half the local continuity radii. A finite subcover gives a positive minimum."
-+  Hint (hidden := true) "Begin with `intro ε hε` and apply continuity with tolerance `ε / 2` at each point."
++  Hint (strict := true) "Cover the set by balls of half the local continuity radii. A finite subcover gives a positive minimum."
++  Hint (hidden := true) (strict := true) "Begin with `intro ε hε` and apply continuity with tolerance `ε / 2` at each point."
    intro ε hε
-+  Hint (hidden := true) "For the next step try `have h1 : ∀ x ∈ S, ∃ δ > 0, ∀ y ∈ S, |y - x| < δ → |f y - f x| < {ε} / 2 := by\n  intro x hx\n  choose δ δpos hδ using hf x ({ε} / 2) (by bound)\n  use δ, δpos\n  intro y hy hxy\n  apply hδ y hxy`."
++  Hint (hidden := true) (strict := true) "For the next step try `have h1 : ∀ x ∈ S, ∃ δ > 0, ∀ y ∈ S, |y - x| < δ → |f y - f x| < {ε} / 2 := by\n  intro x hx\n  choose δ δpos hδ using hf x ({ε} / 2) (by bound)\n  use δ, δpos\n  intro y hy hxy\n  apply hδ y hxy`."
    have h1 : ∀ x ∈ S, ∃ δ > 0, ∀ y ∈ S, |y - x| < δ → |f y - f x| < ε / 2 := by
      intro x hx
 +    Hint "Fix the centre first. Pointwise continuity with tolerance `ε / 2` supplies the radius."
@@ -4091,84 +4101,96 @@ index 3efe83d..d48a3fe 100644
      use δ, δpos
      intro y hy hxy
      apply hδ y hxy
-+  Hint (hidden := true) "For the next step try `choose δs δspos hδs using {h1}`."
++  Hint (hidden := true) (strict := true) "For the next step try `choose δs δspos hδs using {h1}`."
    choose δs δspos hδs using h1
-+  Hint (hidden := true) "For the next step try `let ι : Type := S`."
++  Hint (hidden := true) (strict := true) "For the next step try `let ι : Type := S`."
    let ι : Type := S
-+  Hint (hidden := true) "For the next step try `let xs : {ι} → ℝ := fun i ↦ i`."
++  Hint (hidden := true) (strict := true) "For the next step try `let xs : {ι} → ℝ := fun i ↦ i`."
    let xs : ι → ℝ := fun i ↦ i
-+  Hint (hidden := true) "For the next step try `let δ's : {ι} → ℝ := fun i ↦ ({δs} ({xs} i) i.2 / 2)`."
++  Hint (hidden := true) (strict := true) "For the next step try `let δ's : {ι} → ℝ := fun i ↦ ({δs} ({xs} i) i.2 / 2)`."
    let δ's : ι → ℝ := fun i ↦ (δs (xs i) i.2 / 2)
-+  Hint (hidden := true) "For the next step try `have δ'spos : ∀ i, 0 < {δ's} i := by\n  intro i\n  change 0 < {δs} ({xs} i) i.2 / 2\n  linarith [{δspos} i.1 i.2]`."
++  Hint (hidden := true) (strict := true) "For the next step try `have δ'spos : ∀ i, 0 < {δ's} i := by\n  intro i\n  change 0 < {δs} ({xs} i) i.2 / 2\n  linarith [{δspos} i.1 i.2]`."
    have δ'spos : ∀ i, 0 < δ's i := by
      intro i
      change 0 < δs (xs i) i.2 / 2
      linarith [δspos i.1 i.2]
-+  Hint (hidden := true) "For the next step try `have hScover : S ⊆ ⋃ i, Ball ({xs} i) ({δ's} i) := by\n  intro x hx\n  rewrite [mem_Union]\n  use ⟨x, hx⟩\n  change x ∈ Ioo (x - ({δs} x hx) / 2) (x + ({δs} x hx) / 2)\n  rewrite [Set.mem_Ioo]\n  split_ands\n  linarith [({δspos} x hx)]\n  linarith [({δspos} x hx)]`."
++  Hint (hidden := true) (strict := true) "For the next step try `have hScover : S ⊆ ⋃ i, Ball ({xs} i) ({δ's} i) := by\n  intro x hx\n  rewrite [mem_Union]\n  use ⟨x, hx⟩\n  change x ∈ Ioo (x - ({δs} x hx) / 2) (x + ({δs} x hx) / 2)\n  rewrite [Set.mem_Ioo]\n  split_ands\n  linarith [({δspos} x hx)]\n  linarith [({δspos} x hx)]`."
    have hScover : S ⊆ ⋃ i, Ball (xs i) (δ's i) := by
      intro x hx
 +    Hint "Use the point itself as the centre of a covering ball. It lies strictly inside because the radius is positive."
      rewrite [mem_Union]
      use ⟨x, hx⟩
      change x ∈ Ioo (x - (δs x hx) / 2) (x + (δs x hx) / 2)
-@@ -125,30 +151,52 @@ Statement UnifContOn_of_Compact (f : ℝ → ℝ) (hf : FunCont f) (S : Set ℝ)
+@@ -125,31 +154,52 @@ Statement UnifContOn_of_Compact (f : ℝ → ℝ) (hf : FunCont f) (S : Set ℝ)
      split_ands
      linarith [(δspos x hx)]
      linarith [(δspos x hx)]
-+  Hint (hidden := true) "For the next step try `choose V hV using hS {ι} {xs} {δ's} {δ'spos} {hScover}`."
++  Hint (hidden := true) (strict := true) "For the next step try `choose V hV using hS {ι} {xs} {δ's} {δ'spos} {hScover}`."
    choose V hV using hS ι xs δ's δ'spos hScover
-+  Hint (hidden := true) "For the next step try `choose δ δpos hδ using FinMinPos {ι} {V} {δ's} {δ'spos}`."
++  Hint (hidden := true) (strict := true) "For the next step try `choose δ δpos hδ using FinMinPos {ι} {V} {δ's} {δ'spos}`."
    choose δ δpos hδ using FinMinPos ι V δ's δ'spos
-+  Hint (hidden := true) "For the next step try `use {δ}, {δpos}`."
++  Hint (hidden := true) (strict := true) "For the next step try `use {δ}, {δpos}`."
    use δ, δpos
-+  Hint (hidden := true) "For the next step try `intro x hx y hy hxy`."
++  Hint (hidden := true) (strict := true) "For the next step try `intro x hx y hy hxy`."
    intro x hx y hy hxy
-+  Hint (hidden := true) "For the next step try `have hx1 := {hV} {hx}`."
++  Hint (hidden := true) (strict := true) "For the next step try `have hx1 := {hV} {hx}`."
    have hx1 := hV hx
-+  Hint (hidden := true) "For the next step try `have hx1' : ∃ i ∈ {V}, {x} ∈ Ball ({xs} i) ({δ's} i) := by\n  obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp {hx1}\n  exact ⟨i, hi, hxi⟩`."
++  Hint (hidden := true) (strict := true) "For the next step try `have hx1' : ∃ i ∈ {V}, {x} ∈ Ball ({xs} i) ({δ's} i) := by\n  obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp {hx1}\n  exact ⟨i, hi, hxi⟩`."
    have hx1' : ∃ i ∈ V, x ∈ Ball (xs i) (δ's i) := by
 -    sorry
 +    Hint "Open both indices in the finite union with `Set.mem_iUnion₂.mp`."
 +    obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp hx1
 +    exact ⟨i, hi, hxi⟩
-+  Hint (hidden := true) "For the next step try `choose i i_in_V x_in_Ball using {hx1'}`."
++  Hint (hidden := true) (strict := true) "For the next step try `choose i i_in_V x_in_Ball using {hx1'}`."
    choose i i_in_V x_in_Ball using hx1'
-+  Hint (hidden := true) "For the next step try `have hxxi : |{x} - {xs} {i}| < ({δs} ({xs} {i}) {i}.2) / 2 := by\n  change {xs} {i} - {δs} ({xs} {i}) {i}.2 / 2 < {x} ∧ {x} < {xs} {i} + {δs} ({xs} {i}) {i}.2 / 2 at {x_in_Ball}\n  rw [abs_lt]\n  constructor <;> linarith [{x_in_Ball}]`."
-   have hxxi : |x - xs i| < (δs (xs i) i.2) / 2 := by
+-  have hxxi : |x - xs i| < (δs (xs i) i.2) / 2 := by
 -    sorry
-+    change xs i - δs (xs i) i.2 / 2 < x ∧ x < xs i + δs (xs i) i.2 / 2 at x_in_Ball
-+    rw [abs_lt]
-+    constructor <;> linarith [x_in_Ball]
-+  Hint (hidden := true) "For the next step try `have hxxi' : |{x} - {xs} {i}| < ({δs} ({xs} {i}) {i}.2) := by\n  linarith [{hxxi}, {δspos} ({xs} {i}) {i}.2]`."
-   have hxxi' : |x - xs i| < (δs (xs i) i.2) := by
+-  have hxxi' : |x - xs i| < (δs (xs i) i.2) := by
 -    sorry
-+    linarith [hxxi, δspos (xs i) i.2]
-+  Hint (hidden := true) "For the next step try `have hxy' : |{y} - {x}| < ({δs} {i} {i}.2) / 2 := by\n  exact lt_of_lt_of_le {hxy} ({hδ} {i} {i_in_V})`."
-   have hxy' : |y - x| < (δs i i.2) / 2 := by
+-  have hxy' : |y - x| < (δs i i.2) / 2 := by
 -    sorry
-+    exact lt_of_lt_of_le hxy (hδ i i_in_V)
-+  Hint "Both points lie in the original ball. Compare each function value with the value at the centre."
-+  Hint (hidden := true) "For the next step try `have hyxi : |{y} - {xs} {i}| < ({δs} {i} {i}.2) := by\n  rewrite [show {y} - {xs} {i} = ({y} - {x}) + ({x} - {xs} {i}) by ring_nf]\n  have h1 : |({y} - {x}) + ({x} - {xs} {i})| ≤ |{y} - {x}| + |{x} - {xs} {i}| := by apply abs_add_le\n  have h2 : |{x} - {xs} {i}| = |{xs} {i} - {x}| := by apply abs_sub_comm\n  linarith [{hxy'}, {hxxi}, h1, h2]`."
-   have hyxi : |y - xs i| < (δs i i.2) := by
-     rewrite [show y - xs i = (y - x) + (x - xs i) by ring_nf]
-     have h1 : |(y - x) + (x - xs i)| ≤ |y - x| + |x - xs i| := by apply abs_add_le
-     have h2 : |x - xs i| = |xs i - x| := by apply abs_sub_comm
-     linarith [hxy', hxxi, h1, h2]
-+  Hint (hidden := true) "For the next step try `have fyfxi := {hδs} ({xs} {i}) {i}.2 {y} {hy} {hyxi}`."
+-  have hyxi : |y - xs i| < (δs i i.2) := by
+-    rewrite [show y - xs i = (y - x) + (x - xs i) by ring_nf]
+-    have h1 : |(y - x) + (x - xs i)| ≤ |y - x| + |x - xs i| := by apply abs_add_le
+-    have h2 : |x - xs i| = |xs i - x| := by apply abs_sub_comm
+-    linarith [hxy', hxxi, h1, h2]
++  Hint (hidden := true) (strict := true) "For the next step try `rw [Ball, Set.mem_Ioo] at {x_in_Ball}`."
++  rw [Ball, Set.mem_Ioo] at x_in_Ball
++  Hint (hidden := true) (strict := true) "For the next step try `have hxxi : |{x} - {xs} {i}| < {δ's} {i} := by rw [abs_lt]; constructor <;> linarith [{x_in_Ball}]`."
++  have hxxi : |x - xs i| < δ's i := by rw [abs_lt]; constructor <;> linarith [x_in_Ball]
++  Hint (hidden := true) (strict := true) "For the next step try `change |{x} - {xs} {i}| < {δs} {i} {i}.2 / 2 at {hxxi}`."
++  change |x - xs i| < δs i i.2 / 2 at hxxi
++  Hint (hidden := true) (strict := true) "For the next step try `have radiusPos := {δspos} {i} {i}.2`."
++  have radiusPos := δspos i i.2
++  Hint (hidden := true) (strict := true) "For the next step try `have hxxi' : |{x} - {xs} {i}| < {δs} {i} {i}.2 := by linarith [{hxxi}, {radiusPos}]`."
++  have hxxi' : |x - xs i| < δs i i.2 := by linarith [hxxi, radiusPos]
++  Hint (hidden := true) (strict := true) "For the next step try `have hxy' := lt_of_lt_of_le {hxy} ({hδ} {i} {i_in_V})`."
++  have hxy' := lt_of_lt_of_le hxy (hδ i i_in_V)
++  Hint (hidden := true) (strict := true) "For the next step try `change |{y} - {x}| < {δs} {i} {i}.2 / 2 at {hxy'}`."
++  change |y - x| < δs i i.2 / 2 at hxy'
++  Hint (strict := true) "Both points lie in the original ball. Compare each function value with the value at the centre."
++  Hint (hidden := true) (strict := true) "For the next step try `have via := abs_sub_le {y} {x} ({xs} {i})`."
++  have via := abs_sub_le y x (xs i)
++  Hint (hidden := true) (strict := true) "For the next step try `have hyxi : |{y} - {xs} {i}| < {δs} {i} {i}.2 := by linarith [{hxy'}, {hxxi}, {via}]`."
++  have hyxi : |y - xs i| < δs i i.2 := by linarith [hxy', hxxi, via]
++  Hint (hidden := true) (strict := true) "For the next step try `have fyfxi := {hδs} ({xs} {i}) {i}.2 {y} {hy} {hyxi}`."
    have fyfxi := hδs (xs i) i.2 y hy hyxi
-+  Hint (hidden := true) "For the next step try `have fxix := {hδs} ({xs} {i}) {i}.2 {x} {hx} {hxxi'}`."
++  Hint (hidden := true) (strict := true) "For the next step try `have fxix := {hδs} ({xs} {i}) {i}.2 {x} {hx} {hxxi'}`."
    have fxix := hδs (xs i) i.2 x hx hxxi'
-+  Hint (hidden := true) "For the next step try `rewrite [show f {y} - f {x} = (f {y} - f ({xs} {i})) + (f ({xs} {i}) - f {x}) by ring_nf]`."
-   rewrite [show f y - f x = (f y - f (xs i)) + (f (xs i) - f x) by ring_nf]
-+  Hint (hidden := true) "For the next step try `have h1 : |(f {y} - f ({xs} {i})) + (f ({xs} {i}) - f {x})| ≤ |f {y} - f ({xs} {i})| + |f ({xs} {i}) - f {x}| := by apply abs_add_le`."
-   have h1 : |(f y - f (xs i)) + (f (xs i) - f x)| ≤ |f y - f (xs i)| + |f (xs i) - f x| := by apply abs_add_le
-+  Hint (hidden := true) "For the next step try `rewrite [show |f ({xs} {i}) - f {x}| = |f {x} - f ({xs} {i})| by apply abs_sub_comm] at {h1}`."
-   rewrite [show |f (xs i) - f x| = |f x - f (xs i)| by apply abs_sub_comm] at h1
-+  Hint (hidden := true) "For the next step try `linarith [{fyfxi}, {fxix}, {h1}]`."
-   linarith [fyfxi, fxix, h1]
+-  rewrite [show f y - f x = (f y - f (xs i)) + (f (xs i) - f x) by ring_nf]
+-  have h1 : |(f y - f (xs i)) + (f (xs i) - f x)| ≤ |f y - f (xs i)| + |f (xs i) - f x| := by apply abs_add_le
+-  rewrite [show |f (xs i) - f x| = |f x - f (xs i)| by apply abs_sub_comm] at h1
+-  linarith [fyfxi, fxix, h1]
++  Hint (hidden := true) (strict := true) "For the next step try `rw [abs_sub_comm] at {fxix}`."
++  rw [abs_sub_comm] at fxix
++  Hint (hidden := true) (strict := true) "For the next step try `have total := abs_sub_le (f {y}) (f ({xs} {i})) (f {x})`."
++  have total := abs_sub_le (f y) (f (xs i)) (f x)
++  Hint (hidden := true) (strict := true) "For the next step try `linarith [{fyfxi}, {fxix}, {total}]`."
++  linarith [fyfxi, fxix, total]
 
    end RealAnalysisGame
-@@ -174,7 +222,7 @@ You've just completed one of the most beautiful proofs in mathematics! You've sh
+
+@@ -174,7 +224,7 @@ You've just completed one of the most beautiful proofs in mathematics! You've sh
  - **Heine-Borel** (1890s-1900s) finally clarified compactness
  - **Lebesgue** (1900s) built on these foundations for modern integration theory
 
@@ -4710,10 +4732,22 @@ index ec12229..b2dfddc 100644
 +The rational numbers illustrate why completeness matters. The set of positive rational numbers whose squares are below two has an upper bound but no rational supremum. In the next level the supremum marks how far a finite cover can reach.
  "
 diff --git a/Game/Levels/L24Levels/L04.lean b/Game/Levels/L24Levels/L04.lean
-index 8337c06..51a684f 100644
+index 8337c06..e102472 100644
 --- a/Game/Levels/L24Levels/L04.lean
 +++ b/Game/Levels/L24Levels/L04.lean
-@@ -28,7 +28,7 @@ We'll use your Least Upper Bound Property in a clever way:
+@@ -1,7 +1,11 @@
++import Game.CompactHints
+ import Game.Levels.L24Levels.L03
++import Game.FiniteCoverEstimates
+
+ open Set
+
++open scoped RealAnalysisCompactHints
++
+ World "Lecture24"
+ Level 4
+ Title "Heine-Borel Theorem: Part 2a"
+@@ -28,7 +32,7 @@ We'll use your Least Upper Bound Property in a clever way:
  - Cover `[t, L+δ]` with the single ball around `L`
  - Combine them to cover `[a, L+δ]`
 
@@ -4722,7 +4756,7 @@ index 8337c06..51a684f 100644
 
  **Why This Works**: The proof exploits the tension between:
  - **Discrete**: Finite covers (what we want to construct)
-@@ -47,38 +47,97 @@ Any closed interval `[a, b]` (which is closed and bounded) is compact.
+@@ -47,38 +51,117 @@ Any closed interval `[a, b]` (which is closed and bounded) is compact.
  -/
  TheoremDoc RealAnalysisGame.IsCompact_of_ClosedInterval as "IsCompact_of_ClosedInterval" in "x∈U"
 
@@ -4758,13 +4792,22 @@ index 8337c06..51a684f 100644
 +/-- In a linear order the negation of a weak inequality is the reversed strict inequality. -/
 +TheoremDoc not_le as "not_le" in "Theorems"
 +
-+NewTheorem Finset.mem_insert_of_mem Finset.mem_insert_self Finset.mem_singleton_self Set.mem_iUnion le_antisymm lt_min min_le_left min_le_right not_le
++/-- A ball containing `a` covers `[a,a]` by itself. Use its index as the only member of the finite family. -/
++TheoremDoc RealAnalysisGame.singletonCover as "singletonCover" in "x∈U"
++
++/-- Suppose a finite family covers `[a,t]` and the left edge of another ball is below `t`. Adding this ball covers `[a,u]` for every `u` below its right edge. -/
++TheoremDoc RealAnalysisGame.extendByBall as "extendByBall" in "x∈U"
++
++/-- If `L` is below both `b` and the right edge of the ball, choose a point above `L` at most `b` and strictly below that edge. Take the smaller of `b` and the midpoint from `L` to the edge. -/
++TheoremDoc RealAnalysisGame.interiorEndpoint as "interiorEndpoint" in "x∈U"
++
++NewTheorem RealAnalysisGame.singletonCover RealAnalysisGame.extendByBall RealAnalysisGame.interiorEndpoint Finset.mem_insert_of_mem Finset.mem_insert_self Finset.mem_singleton_self Set.mem_iUnion le_antisymm lt_min min_le_left min_le_right not_le
 +
  Statement IsCompact_of_ClosedInterval {a b : ℝ} (hab : a < b) : IsCompact (Icc a b) := by
-+  Hint "Let the good endpoints be those reached by a finite subcover. Use their supremum to show that the whole interval is reached."
-+  Hint (hidden := true) "Try `classical`, then `intro ι xs rs rspos hcover`. Start by covering just the left endpoint."
++  Hint (strict := true) "Let the good endpoints be those reached by a finite subcover. Use their supremum to show that the whole interval is reached."
++  Hint (hidden := true) (strict := true) "Try `classical`, then `intro ι xs rs rspos hcover`. Start by covering just the left endpoint."
 +  classical
-+  Hint (hidden := true) "For the next step try `intro ι xs rs rspos hcover`."
++  Hint (hidden := true) (strict := true) "For the next step try `intro ι xs rs rspos hcover`."
    intro ι xs rs rspos hcover
 -  let S : Set ℝ := {t : ℝ | t ∈ Icc a b ∧ ∃ (J : Finset ι), Icc a t ⊆ ⋃ j ∈ J, Ball (xs j) (rs j)}
 -  have hSnonempty : S.Nonempty := by
@@ -4796,57 +4839,68 @@ index 8337c06..51a684f 100644
 -  simp only [mem_setOf_eq, S] at hb
 -  choose V hV using hb.2
 -  use V, hV
-+  Hint (hidden := true) "For the next step try `let S : Set ℝ := \{t ∈ Icc a b | ∃ J : Finset {ι}, Icc a t ⊆ ⋃ j ∈ J, Ball ({xs} j) ({rs} j)}`."
++  Hint (hidden := true) (strict := true) "For the next step try `let S : Set ℝ := \{t ∈ Icc a b | ∃ J : Finset {ι}, Icc a t ⊆ ⋃ j ∈ J, Ball ({xs} j) ({rs} j)}`."
 +  let S : Set ℝ := {t ∈ Icc a b | ∃ J : Finset ι, Icc a t ⊆ ⋃ j ∈ J, Ball (xs j) (rs j)}
-+  Hint (hidden := true) "For the next step try `have ha : a ∈ {S} := by\n  have hai : a ∈ Icc a b := ⟨le_rfl, hab.le⟩\n  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp ({hcover} hai)\n  refine ⟨hai, \{i}, ?_⟩\n  intro x hx\n  have hxa : x = a := le_antisymm hx.2 hx.1\n  rw [hxa]\n  exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_singleton_self _, hi⟩`."
-+  have ha : a ∈ S := by
-+    Hint "Choose a ball containing the left endpoint. Its singleton index set covers the degenerate interval."
-+    have hai : a ∈ Icc a b := ⟨le_rfl, hab.le⟩
-+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hcover hai)
-+    refine ⟨hai, {i}, ?_⟩
-+    intro x hx
-+    have hxa : x = a := le_antisymm hx.2 hx.1
-+    rw [hxa]
-+    exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_singleton_self _, hi⟩
-+  Hint (hidden := true) "For the next step try `have hB : IsUB {S} b := fun _ ht => ht.1.2`."
++  Hint (hidden := true) (strict := true) "For the next step try `refine (have ha : a ∈ {S} := ?_; ?_)`."
++  refine (have ha : a ∈ S := ?_; ?_)
++  Hint (strict := true) "Choose a ball containing the left endpoint. Its singleton index set covers the degenerate interval."
++  Hint (hidden := true) (strict := true) "For the next step try `have hai : a ∈ Icc a b := ⟨le_rfl, hab.le⟩`."
++  have hai : a ∈ Icc a b := ⟨le_rfl, hab.le⟩
++  Hint (hidden := true) (strict := true) "For the next step try `obtain ⟨i, hi⟩ := Set.mem_iUnion.mp ({hcover} {hai})`."
++  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hcover hai)
++  Hint (hidden := true) (strict := true) "For the next step try `refine ⟨{hai}, \{{i}}, ?_⟩`."
++  refine ⟨hai, {i}, ?_⟩
++  Hint (hidden := true) (strict := true) "For the next step try `exact singletonCover {hi}`."
++  exact singletonCover hi
++  Hint (hidden := true) (strict := true) "For the next step try `have hB : IsUB {S} b := fun _ ht => ht.1.2`."
 +  have hB : IsUB S b := fun _ ht => ht.1.2
-+  Hint (hidden := true) "For the next step try `obtain ⟨L, hL⟩ := HasLUB_of_BddNonempty ⟨a, {ha}⟩ {hB}`."
++  Hint (hidden := true) (strict := true) "For the next step try `obtain ⟨L, hL⟩ := HasLUB_of_BddNonempty ⟨a, {ha}⟩ {hB}`."
 +  obtain ⟨L, hL⟩ := HasLUB_of_BddNonempty ⟨a, ha⟩ hB
-+  Hint (hidden := true) "For the next step try `have hLi : {L} ∈ Icc a b := ⟨{hL}.1 a {ha}, {hL}.2 b {hB}⟩`."
++  Hint (hidden := true) (strict := true) "For the next step try `have hLi : {L} ∈ Icc a b := ⟨{hL}.1 a {ha}, {hL}.2 b {hB}⟩`."
 +  have hLi : L ∈ Icc a b := ⟨hL.1 a ha, hL.2 b hB⟩
-+  Hint (hidden := true) "For the next step try `obtain ⟨i, hi⟩ := Set.mem_iUnion.mp ({hcover} {hLi})`."
++  Hint (hidden := true) (strict := true) "For the next step try `obtain ⟨i, hi⟩ := Set.mem_iUnion.mp ({hcover} {hLi})`."
 +  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hcover hLi)
-+  Hint (hidden := true) "For the next step try `obtain ⟨t, ht, ht'⟩ : ∃ t ∈ {S}, {xs} {i} - {rs} {i} < t := by\n  by_contra! h\n  exact (not_le.mpr {hi}.1) ({hL}.2 _ h)`."
-+  obtain ⟨t, ht, ht'⟩ : ∃ t ∈ S, xs i - rs i < t := by
-+    Hint "If there were no such endpoint, the left edge of the ball would be an upper bound smaller than the supremum."
-+    by_contra! h
-+    exact (not_le.mpr hi.1) (hL.2 _ h)
-+  Hint (hidden := true) "For the next step try `obtain ⟨J, hJ⟩ := {ht}.2`."
++  Hint (hidden := true) (strict := true) "For the next step try `refine (have near : ∃ t ∈ {S}, {xs} {i} - {rs} {i} < t := ?_; ?_)`."
++  refine (have near : ∃ t ∈ S, xs i - rs i < t := ?_; ?_)
++  Hint (strict := true) "If there were no such endpoint, the left edge of the ball would be an upper bound smaller than the supremum."
++  Hint (hidden := true) (strict := true) "For the next step try `by_contra h`."
++  by_contra h
++  Hint (hidden := true) (strict := true) "For the next step try `apply not_le.mpr {hi}.1`."
++  apply not_le.mpr hi.1
++  Hint (hidden := true) (strict := true) "For the next step try `apply {hL}.2`."
++  apply hL.2
++  Hint (hidden := true) (strict := true) "For the next step try `intro s hs`."
++  intro s hs
++  Hint (hidden := true) (strict := true) "For the next step try `by_contra hgt`."
++  by_contra hgt
++  Hint (hidden := true) (strict := true) "For the next step try `exact {h} ⟨{s}, {hs}, not_le.mp {hgt}⟩`."
++  exact h ⟨s, hs, not_le.mp hgt⟩
++  Hint (hidden := true) (strict := true) "For the next step try `obtain ⟨t, ht, ht'⟩ := {near}`."
++  obtain ⟨t, ht, ht'⟩ := near
++  Hint (hidden := true) (strict := true) "For the next step try `obtain ⟨J, hJ⟩ := {ht}.2`."
 +  obtain ⟨J, hJ⟩ := ht.2
-+  Hint "Add the ball containing the supremum to the finite cover reaching the chosen endpoint. This extends coverage to any point still inside that ball."
-+  Hint (hidden := true) "For the next step try `have extend : ∀ u ∈ Icc a b, u < {xs} {i} + {rs} {i} → u ∈ {S} := by\n  intro u hu hu'\n  refine ⟨hu, insert {i} {J}, ?_⟩\n  intro x hx\n  by_cases hxt : x ≤ {t}\n  · obtain ⟨j, hj, hxj⟩ := Set.mem_iUnion₂.mp ({hJ} ⟨hx.1, hxt⟩)\n    exact Set.mem_iUnion₂.mpr ⟨j, Finset.mem_insert_of_mem hj, hxj⟩\n  · exact Set.mem_iUnion₂.mpr ⟨{i}, Finset.mem_insert_self _ _, {ht'}.trans (lt_of_not_ge hxt), hx.2.trans_lt hu'⟩`."
-+  have extend : ∀ u ∈ Icc a b, u < xs i + rs i → u ∈ S := by
-+    intro u hu hu'
-+    refine ⟨hu, insert i J, ?_⟩
-+    intro x hx
-+    Hint "Separate points already covered by the old finite family from points to the right. The latter lie in the added ball."
-+    by_cases hxt : x ≤ t
-+    · obtain ⟨j, hj, hxj⟩ := Set.mem_iUnion₂.mp (hJ ⟨hx.1, hxt⟩)
-+      exact Set.mem_iUnion₂.mpr ⟨j, Finset.mem_insert_of_mem hj, hxj⟩
-+    · exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_insert_self _ _, ht'.trans (lt_of_not_ge hxt), hx.2.trans_lt hu'⟩
-+  Hint (hidden := true) "For the next step try `have hLb : {L} = b := by\n  apply le_antisymm {hLi}.2\n  by_contra! h\n  let u := min b (({L} + ({xs} {i} + {rs} {i})) / 2)\n  have hu : {L} < u := lt_min h (by linarith [{hi}.2])\n  have hur : u < {xs} {i} + {rs} {i} :=\n    lt_of_le_of_lt (min_le_right _ _) (by linarith [{hi}.2])\n  have hus := {extend} u ⟨{hLi}.1.trans hu.le, min_le_left _ _⟩ hur\n  exact (not_le.mpr hu) ({hL}.1 u hus)`."
-+  have hLb : L = b := by
-+    apply le_antisymm hLi.2
-+    by_contra! h
-+    Hint "To stay strictly inside the ball, take the midpoint between the supremum and its right edge. Cap this midpoint at the right endpoint of the interval."
-+    let u := min b ((L + (xs i + rs i)) / 2)
-+    have hu : L < u := lt_min h (by linarith [hi.2])
-+    have hur : u < xs i + rs i :=
-+      lt_of_le_of_lt (min_le_right _ _) (by linarith [hi.2])
-+    have hus := extend u ⟨hLi.1.trans hu.le, min_le_left _ _⟩ hur
-+    exact (not_le.mpr hu) (hL.1 u hus)
-+  Hint (hidden := true) "For the next step try `exact ({extend} b ⟨hab.le, le_rfl⟩ ({hLb} ▸ {hi}.2)).2`."
-+  exact (extend b ⟨hab.le, le_rfl⟩ (hLb ▸ hi.2)).2
++  Hint (strict := true) "Add the ball containing the supremum to the finite cover reaching the chosen endpoint. This extends coverage to any point still inside that ball."
++  Hint (hidden := true) (strict := true) "For the next step try `have extend := extendByBall {hJ} {ht'}`."
++  have extend := extendByBall hJ ht'
++  Hint (hidden := true) (strict := true) "For the next step try `refine (have hLb : {L} = b := ?_; ?_)`."
++  refine (have hLb : L = b := ?_; ?_)
++  Hint (hidden := true) (strict := true) "For the next step try `apply le_antisymm {hLi}.2`."
++  apply le_antisymm hLi.2
++  Hint (hidden := true) (strict := true) "For the next step try `by_contra hle`."
++  by_contra hle
++  Hint (hidden := true) (strict := true) "For the next step try `have h := not_le.mp {hle}`."
++  have h := not_le.mp hle
++  Hint (strict := true) "To stay strictly inside the ball, take the midpoint between the supremum and its right edge. Cap this midpoint at the right endpoint of the interval."
++  Hint (hidden := true) (strict := true) "For the next step try `obtain ⟨u, hu, hub, hur⟩ := interiorEndpoint {h} {hi}.2`."
++  obtain ⟨u, hu, hub, hur⟩ := interiorEndpoint h hi.2
++  Hint (hidden := true) (strict := true) "For the next step try `have hui : {u} ∈ Icc a b := ⟨{hLi}.1.trans {hu}.le, {hub}⟩`."
++  have hui : u ∈ Icc a b := ⟨hLi.1.trans hu.le, hub⟩
++  Hint (hidden := true) (strict := true) "For the next step try `have hus : {u} ∈ {S} := ⟨{hui}, {extend} {u} {hur}⟩`."
++  have hus : u ∈ S := ⟨hui, extend u hur⟩
++  Hint (hidden := true) (strict := true) "For the next step try `exact (not_le.mpr {hu}) ({hL}.1 {u} {hus})`."
++  exact (not_le.mpr hu) (hL.1 u hus)
++  Hint (hidden := true) (strict := true) "For the next step try `exact {extend} b ({hLb} ▸ {hi}.2)`."
++  exact extend b (hLb ▸ hi.2)
 
    end RealAnalysisGame
 
@@ -5044,18 +5098,31 @@ index 184cba4..95e9d6c 100644
  **SIMPLICIO:** That's wild stuff! Hey, if $2^\\infty$ is strictly bigger than $\\infty$, in this sense, is there some infinity, like, in between them?
 
 diff --git a/Game/Levels/L25Levels/L01.lean b/Game/Levels/L25Levels/L01.lean
-index f75dd34..8a0dff0 100644
+index f75dd34..40a85db 100644
 --- a/Game/Levels/L25Levels/L01.lean
 +++ b/Game/Levels/L25Levels/L01.lean
-@@ -38,6 +38,20 @@ If `fₙ` converges uniformly to `F`, and each `fₙ` is integrable on `[a, b]`,
+@@ -1,9 +1,13 @@
+-import Game.Levels.L24Lecture
+-import Game.Levels.L24PsetIntro
++import Game.CompactHints
++import Game.UniformEstimates
+
+ open Set
+
+
++open scoped RealAnalysisCompactHints
++set_option realAnalysis.directInterpolation true
++set_option realAnalysis.sampleHintSequence true
++
+ World "Lecture25"
+ Level 1
+ Title "Uniform Convergence Implies Integrability"
+@@ -38,6 +42,50 @@ If `fₙ` converges uniformly to `F`, and each `fₙ` is integrable on `[a, b]`,
  -/
  TheoremDoc RealAnalysisGame.Integrable_of_UnifConv as "Integrable_of_UnifConv" in "∫f"
 
 +/-- The sum of termwise differences equals the difference of the two sums. -/
 +TheoremDoc Finset.sum_sub_distrib as "Finset.sum_sub_distrib" in "Theorems"
-+
-+/-- To bound a distance insert an intermediate point and add the resulting distances. -/
-+TheoremDoc abs_sub_le as "abs_sub_le" in "Theorems"
 +
 +/-- Multiplication distributes over a difference. -/
 +TheoremDoc mul_sub as "mul_sub" in "Theorems"
@@ -5063,114 +5130,202 @@ index f75dd34..8a0dff0 100644
 +/-- A difference is positive exactly when the first quantity exceeds the second. -/
 +TheoremDoc sub_pos as "sub_pos" in "Theorems"
 +
-+NewTheorem Finset.sum_sub_distrib abs_sub_le mul_sub sub_pos
++/-- On a nonempty mesh, a pointwise error below `ε / (b - a)` makes the two Riemann sums differ by less than `ε`. -/
++TheoremDoc RealAnalysisGame.meshError as "meshError" in "∫f"
++
++/-- Insert three intermediate real numbers between two endpoints. The four distances along this path bound the distance between the endpoints. -/
++TheoremDoc RealAnalysisGame.fourDistances as "fourDistances" in "Theorems"
++
++/-- Both sums on an empty mesh are zero, so their difference is smaller in magnitude than any positive tolerance. -/
++TheoremDoc RealAnalysisGame.emptyMesh as "emptyMesh" in "∫f"
++
++/-- If each of four errors is less than a quarter of the tolerance, their sum is less than the tolerance. -/
++TheoremDoc RealAnalysisGame.fourQuarters as "fourQuarters" in "Theorems"
++
++/-- Split a bound into two terms and then split the second term again. It suffices to bound each of the three resulting terms by strictly less than a third of the tolerance. -/
++TheoremDoc RealAnalysisGame.threeThirds as "threeThirds" in "Theorems"
++
++/-- Dividing a positive number by a positive number gives a positive number. -/
++TheoremDoc div_pos as "div_pos" in "Theorems"
++
++/-- Three is positive. -/
++TheoremDoc zero_lt_three as "zero_lt_three" in "Theorems"
++
++/-- Four is positive. -/
++TheoremDoc zero_lt_four as "zero_lt_four" in "Theorems"
++
++/-- Adding a natural number on the left cannot decrease the value. -/
++TheoremDoc Nat.le_add_left as "Nat.le_add_left" in "Theorems"
++
++/-- Adding a natural number on the right cannot decrease the value. -/
++TheoremDoc Nat.le_add_right as "Nat.le_add_right" in "Theorems"
++
++/-- If one natural number is at most a second and the second is at most a third, the first is at most the third. -/
++TheoremDoc Nat.le_trans as "Nat.le_trans" in "Theorems"
++
++NewTheorem Finset.sum_sub_distrib mul_sub sub_pos RealAnalysisGame.meshError RealAnalysisGame.fourDistances RealAnalysisGame.emptyMesh RealAnalysisGame.fourQuarters RealAnalysisGame.threeThirds div_pos zero_lt_three zero_lt_four Nat.le_add_left Nat.le_add_right Nat.le_trans
 +
  Statement Integrable_of_UnifConv {f : ℕ → ℝ → ℝ} {F : ℝ → ℝ}
      {a b : ℝ} (hab : a < b)
      {ℓ : ℕ → ℝ}
-@@ -45,19 +59,36 @@ Statement Integrable_of_UnifConv {f : ℕ → ℝ → ℝ} {F : ℝ → ℝ}
+@@ -45,49 +93,100 @@ Statement Integrable_of_UnifConv {f : ℕ → ℝ → ℝ} {F : ℝ → ℝ}
      (hfF : UnifConv f F) :
      ∃ (L : ℝ), SeqLim ℓ L ∧ HasIntegral F a b L
   := by
-+  Hint "Control the error of every Riemann sum by uniform convergence. Then show the integrals form a Cauchy sequence."
-+  Hint (hidden := true) "For tolerance `ε` ask for a uniform pointwise error below `ε / (b - a)`."
-   have RSdiff : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ M, |RiemannSum (f n) a b M - RiemannSum F a b M| < ε := by
-     intro ε hε
-+    Hint "Use `hfF` to control the error everywhere, independently of the number of rectangles."
-     choose N hN using hfF (ε / (b - a)) (by bound)
-     use N
-     intro n hn M
-     specialize hN n hn
+-  have RSdiff : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ M, |RiemannSum (f n) a b M - RiemannSum F a b M| < ε := by
+-    intro ε hε
+-    choose N hN using hfF (ε / (b - a)) (by bound)
+-    use N
+-    intro n hn M
+-    specialize hN n hn
 -    sorry
-+    Hint "The empty sums have zero difference. Treat this case before using positivity of the width."
-+    by_cases hM : M = 0
-+    · simp [RiemannSum, hM, hε]
-+    unfold RiemannSum
-+    rw [← mul_sub, ← Finset.sum_sub_distrib, abs_mul,
-+      abs_of_pos (by positivity : 0 < (b - a) / (M : ℝ))]
-+    calc
-+      _ < (b - a) / M * (M * (ε / (b - a))) := by
-+        apply mul_lt_mul_of_pos_left _ (by positivity)
-+        apply sum_error hM
-+        intro i hi
-+        exact hN _
-+      _ = ε := by have hp := sub_pos.mpr hab; field_simp
-+  Hint "Use four error terms. Compare each integral with a Riemann sum and compare both sums with the same sum for the limit function."
-   have Lconv : SeqConv ℓ := by
-     apply SeqConv_of_IsCauchy
-     intro ε hε
-     choose N hN using RSdiff (ε / 4) (by bound)
-     use N
-     intro n hn m hmn
-+    Hint "Take one mesh fine enough for both integrals. At this mesh the uniform comparisons work for both functions."
-     choose M1 hM1 using hfint n (ε / 4) (by bound)
-     choose M2 hM2 using hfint m (ε / 4) (by bound)
-     let M := M1 + M2
-@@ -67,26 +98,57 @@ Statement Integrable_of_UnifConv {f : ℕ → ℝ → ℝ} {F : ℝ → ℝ}
-     have hNm := hN m (by bound) M
-     have b1 : |ℓ m - ℓ n| ≤ |RiemannSum (f n) a b M - ℓ n| + |RiemannSum (f n) a b M - RiemannSum F a b M| +
-       |RiemannSum (f m) a b M - RiemannSum F a b M| + |RiemannSum (f m) a b M - ℓ m| := by
+-  have Lconv : SeqConv ℓ := by
+-    apply SeqConv_of_IsCauchy
+-    intro ε hε
+-    choose N hN using RSdiff (ε / 4) (by bound)
+-    use N
+-    intro n hn m hmn
+-    choose M1 hM1 using hfint n (ε / 4) (by bound)
+-    choose M2 hM2 using hfint m (ε / 4) (by bound)
+-    let M := M1 + M2
+-    specialize hM1 M (by bound)
+-    specialize hM2 M (by bound)
+-    have hNn := hN n hn M
+-    have hNm := hN m (by bound) M
+-    have b1 : |ℓ m - ℓ n| ≤ |RiemannSum (f n) a b M - ℓ n| + |RiemannSum (f n) a b M - RiemannSum F a b M| +
+-      |RiemannSum (f m) a b M - RiemannSum F a b M| + |RiemannSum (f m) a b M - ℓ m| := by
 -      sorry
-+      Hint "Insert the three Riemann sums between the integral values. Apply `abs_sub_le` repeatedly and use `abs_sub_comm` to align the terms."
-+      let X := RiemannSum (f n) a b M
-+      let Y := RiemannSum (f m) a b M
-+      let Z := RiemannSum F a b M
-+      have u := abs_sub_le (ℓ m) Y (ℓ n)
-+      have v := abs_sub_le Y Z (ℓ n)
-+      have w := abs_sub_le Z X (ℓ n)
-+      rw [abs_sub_comm (ℓ m) Y] at u
-+      rw [abs_sub_comm Z X] at w
-+      linarith [u, v, w]
-     linarith [b1, hM1, hM2, hNn, hNm]
-+  Hint (hidden := true) "For the next step try `choose L hL using {Lconv}`."
+-    linarith [b1, hM1, hM2, hNn, hNm]
++  Hint (strict := true) "Control the error of every Riemann sum by uniform convergence. Then show the integrals form a Cauchy sequence."
++  Hint (hidden := true) (strict := true) "For tolerance `ε` ask for a uniform pointwise error below `ε / (b - a)`."
++  Hint (hidden := true) (strict := true) "For the next step try `refine (have RSdiff : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ M, |RiemannSum (f n) a b M - RiemannSum F a b M| < ε := ?_; ?_)`."
++  refine (have RSdiff : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ M, |RiemannSum (f n) a b M - RiemannSum F a b M| < ε := ?_; ?_)
++  Hint (hidden := true) (strict := true) "For the next step try `intro ε hε`."
++  intro ε hε
++  Hint (strict := true) "Use `hfF` to control the error everywhere, independently of the number of rectangles."
++  Hint (hidden := true) (strict := true) "For the next step try `choose N hN using hfF ({ε} / (b - a)) (div_pos {hε} (sub_pos.mpr hab))`."
++  choose N hN using hfF (ε / (b - a)) (div_pos hε (sub_pos.mpr hab))
++  Hint (hidden := true) (strict := true) "For the next step try `use {N}`."
++  use N
++  Hint (hidden := true) (strict := true) "For the next step try `intro n hn M`."
++  intro n hn M
++  Hint (hidden := true) (strict := true) "For the next step try `specialize {hN} {n} {hn}`."
++  specialize hN n hn
++  Hint (strict := true) "The empty sums have zero difference. Treat this case before using positivity of the width."
++  Hint (hidden := true) (strict := true) "For the next step try `by_cases hM : {M} = 0`."
++  by_cases hM : M = 0
++  Hint (hidden := true) (strict := true) "For the next step try `exact emptyMesh {hM} {hε}`."
++  exact emptyMesh hM hε
++  Hint (hidden := true) (strict := true) "For the next step try `exact meshError hab {hM} {hN}`."
++  exact meshError hab hM hN
++  Hint (strict := true) "Use four error terms. Compare each integral with a Riemann sum and compare both sums with the same sum for the limit function."
++  Hint (hidden := true) (strict := true) "For the next step try `refine (have Lconv : SeqConv ℓ := ?_; ?_)`."
++  refine (have Lconv : SeqConv ℓ := ?_; ?_)
++  Hint (hidden := true) (strict := true) "For the next step try `apply SeqConv_of_IsCauchy`."
++  apply SeqConv_of_IsCauchy
++  Hint (hidden := true) (strict := true) "For the next step try `intro ε hε`."
++  intro ε hε
++  Hint (hidden := true) (strict := true) "For the next step try `choose N hN using {RSdiff} ({ε} / 4) (div_pos {hε} zero_lt_four)`."
++  choose N hN using RSdiff (ε / 4) (div_pos hε zero_lt_four)
++  Hint (hidden := true) (strict := true) "For the next step try `use {N}`."
++  use N
++  Hint (hidden := true) (strict := true) "For the next step try `intro n hn m hmn`."
++  intro n hn m hmn
++  Hint (strict := true) "Take one mesh fine enough for both integrals. At this mesh the uniform comparisons work for both functions."
++  Hint (hidden := true) (strict := true) "For the next step try `choose M1 hM1 using hfint {n} ({ε} / 4) (div_pos {hε} zero_lt_four)`."
++  choose M1 hM1 using hfint n (ε / 4) (div_pos hε zero_lt_four)
++  Hint (hidden := true) (strict := true) "For the next step try `choose M2 hM2 using hfint {m} ({ε} / 4) (div_pos {hε} zero_lt_four)`."
++  choose M2 hM2 using hfint m (ε / 4) (div_pos hε zero_lt_four)
++  Hint (hidden := true) (strict := true) "For the next step try `set M := {M1} + {M2} with meshSum`."
++  set M := M1 + M2 with meshSum
++  Hint (hidden := true) (strict := true) "For the next step try `specialize {hM1} {M} (Nat.le_add_right {M1} {M2})`."
++  specialize hM1 M (Nat.le_add_right M1 M2)
++  Hint (hidden := true) (strict := true) "For the next step try `specialize {hM2} {M} (Nat.le_add_left {M2} {M1})`."
++  specialize hM2 M (Nat.le_add_left M2 M1)
++  Hint (hidden := true) (strict := true) "For the next step try `have hNn := {hN} {n} {hn} {M}`."
++  have hNn := hN n hn M
++  Hint (hidden := true) (strict := true) "For the next step try `have hNm := {hN} {m} (Nat.le_trans {hn} {hmn}) {M}`."
++  have hNm := hN m (Nat.le_trans hn hmn) M
++  Hint (strict := true) "Insert the three Riemann sums between the integral values. Apply `abs_sub_le` repeatedly and use `abs_sub_comm` to align the terms."
++  Hint (hidden := true) (strict := true) "For the next step try `have b1 := fourDistances (ℓ {n}) (RiemannSum (f {n}) a b {M}) (RiemannSum F a b {M}) (RiemannSum (f {m}) a b {M}) (ℓ {m})`."
++  have b1 := fourDistances (ℓ n) (RiemannSum (f n) a b M) (RiemannSum F a b M) (RiemannSum (f m) a b M) (ℓ m)
++  Hint (hidden := true) (strict := true) "For the next step try `exact lt_of_le_of_lt {b1} (fourQuarters {hM1} {hNn} {hNm} {hM2})`."
++  exact lt_of_le_of_lt b1 (fourQuarters hM1 hNn hNm hM2)
++  Hint (hidden := true) (strict := true) "For the next step try `choose L hL using {Lconv}`."
    choose L hL using Lconv
-+  Hint (hidden := true) "For the next step try `use {L}, {hL}`."
++  Hint (hidden := true) (strict := true) "For the next step try `use {L}, {hL}`."
    use L, hL
-+  Hint (hidden := true) "For the next step try `intro ε hε`."
++  Hint (hidden := true) (strict := true) "For the next step try `intro ε hε`."
    intro ε hε
-+  Hint (hidden := true) "For the next step try `choose N1 hN1 using {hL} ({ε} / 3) (by bound)`."
-   choose N1 hN1 using hL (ε / 3) (by bound)
-+  Hint (hidden := true) "For the next step try `choose N2 hN2 using {RSdiff} ({ε} / 3) (by bound)`."
-   choose N2 hN2 using RSdiff (ε / 3) (by bound)
-+  Hint (hidden := true) "For the next step try `let N := {N1} + {N2}`."
-   let N := N1 + N2
-+  Hint (hidden := true) "For the next step try `have Nbnd1 : {N1} ≤ {N} := by bound`."
-   have Nbnd1 : N1 ≤ N := by bound
-+  Hint (hidden := true) "For the next step try `have Nbnd2 : {N2} ≤ {N} := by bound`."
-   have Nbnd2 : N2 ≤ N := by bound
-+  Hint (hidden := true) "For the next step try `specialize {hN1} {N} (by bound)`."
-   specialize hN1 N (by bound)
-+  Hint (hidden := true) "For the next step try `specialize {hN2} {N} (by bound)`."
-   specialize hN2 N (by bound)
-+  Hint (hidden := true) "For the next step try `choose Mmax hMmax using hfint {N} ({ε} / 3) (by bound)`."
-   choose Mmax hMmax using hfint N (ε / 3) (by bound)
-+  Hint (hidden := true) "For the next step try `use {Mmax}`."
-   use Mmax
-+  Hint (hidden := true) "For the next step try `intro M hM`."
+-  choose N1 hN1 using hL (ε / 3) (by bound)
+-  choose N2 hN2 using RSdiff (ε / 3) (by bound)
+-  let N := N1 + N2
+-  have Nbnd1 : N1 ≤ N := by bound
+-  have Nbnd2 : N2 ≤ N := by bound
+-  specialize hN1 N (by bound)
+-  specialize hN2 N (by bound)
+-  choose Mmax hMmax using hfint N (ε / 3) (by bound)
+-  use Mmax
++  Hint (hidden := true) (strict := true) "For the next step try `choose N1 hN1 using {hL} ({ε} / 3) (div_pos {hε} zero_lt_three)`."
++  choose N1 hN1 using hL (ε / 3) (div_pos hε zero_lt_three)
++  Hint (hidden := true) (strict := true) "For the next step try `choose N2 hN2 using {RSdiff} ({ε} / 3) (div_pos {hε} zero_lt_three)`."
++  choose N2 hN2 using RSdiff (ε / 3) (div_pos hε zero_lt_three)
++  Hint (hidden := true) (strict := true) "For the next step try `set N := {N1} + {N2} with indexSum`."
++  set N := N1 + N2 with indexSum
++  Hint (hidden := true) (strict := true) "For the next step try `have Nbnd1 : {N1} ≤ {N} := Nat.le_add_right {N1} {N2}`."
++  have Nbnd1 : N1 ≤ N := Nat.le_add_right N1 N2
++  Hint (hidden := true) (strict := true) "For the next step try `have Nbnd2 : {N2} ≤ {N} := Nat.le_add_left {N2} {N1}`."
++  have Nbnd2 : N2 ≤ N := Nat.le_add_left N2 N1
++  Hint (hidden := true) (strict := true) "For the next step try `specialize {hN1} {N} {Nbnd1}`."
++  specialize hN1 N Nbnd1
++  Hint (hidden := true) (strict := true) "For the next step try `specialize {hN2} {N} {Nbnd2}`."
++  specialize hN2 N Nbnd2
++  Hint (hidden := true) (strict := true) "For the next step try `choose Mmax hMmax using hfint {N} ({ε} / 3) (div_pos {hε} zero_lt_three)`."
++  choose Mmax hMmax using hfint N (ε / 3) (div_pos hε zero_lt_three)
++  Hint (hidden := true) (strict := true) "For the next step try `refine ⟨{Mmax}, ?_⟩`."
++  refine ⟨Mmax, ?_⟩
++  Hint (hidden := true) (strict := true) "For the next step try `intro M hM`."
    intro M hM
-+  Hint (hidden := true) "For the next step try `specialize {hMmax} {M} {hM}`."
-   specialize hMmax M hM
-+  Hint (hidden := true) "For the next step try `specialize {hN2} {M}`."
-   specialize hN2 M
-+  Hint (hidden := true) "For the next step try `have b2 : |RiemannSum F a b {M} - {L}| ≤ |RiemannSum (f {N}) a b {M} - RiemannSum F a b {M}| +\n  |RiemannSum (f {N}) a b {M} - ℓ {N}| + |ℓ {N} - {L}| := by\n  let X := RiemannSum (f {N}) a b {M}\n  let Z := RiemannSum F a b {M}\n  have u := abs_sub_le Z X {L}\n  rw [abs_sub_comm Z X] at u\n  linarith [u, abs_sub_le X (ℓ {N}) {L}]`."
-   have b2 : |RiemannSum F a b M - L| ≤ |RiemannSum (f N) a b M - RiemannSum F a b M| +
-     |RiemannSum (f N) a b M - ℓ N| + |ℓ N - L| := by
+-  specialize hMmax M hM
+-  specialize hN2 M
+-  have b2 : |RiemannSum F a b M - L| ≤ |RiemannSum (f N) a b M - RiemannSum F a b M| +
+-    |RiemannSum (f N) a b M - ℓ N| + |ℓ N - L| := by
 -    sorry
-+    Hint "Compare the limit sum with one approximating Riemann sum, its integral, and finally the limiting integral value."
-+    let X := RiemannSum (f N) a b M
-+    let Z := RiemannSum F a b M
-+    have u := abs_sub_le Z X L
-+    rw [abs_sub_comm Z X] at u
-+    linarith [u, abs_sub_le X (ℓ N) L]
-+  Hint (hidden := true) "For the next step try `linarith [{b2}, {hMmax}, {hN1}, {hN2}, {Nbnd1}, {Nbnd2}]`."
-   linarith [b2, hMmax, hN1, hN2, Nbnd1, Nbnd2]
+-  linarith [b2, hMmax, hN1, hN2, Nbnd1, Nbnd2]
++  Hint (hidden := true) (strict := true) "For the next step try `have meshClose : |RiemannSum (f {N}) a b {M} - ℓ {N}| < {ε} / 3 := {hMmax} {M} {hM}`."
++  have meshClose : |RiemannSum (f N) a b M - ℓ N| < ε / 3 := hMmax M hM
++  Hint (hidden := true) (strict := true) "For the next step try `have uniformClose : |RiemannSum (f {N}) a b {M} - RiemannSum F a b {M}| < {ε} / 3 := {hN2} {M}`."
++  have uniformClose : |RiemannSum (f N) a b M - RiemannSum F a b M| < ε / 3 := hN2 M
++  Hint (strict := true) "Compare the limit sum with one approximating Riemann sum, its integral, and finally the limiting integral value."
++  Hint (hidden := true) (strict := true) "For the next step try `have u := abs_sub_le (RiemannSum F a b {M}) (RiemannSum (f {N}) a b {M}) {L}`."
++  have u := abs_sub_le (RiemannSum F a b M) (RiemannSum (f N) a b M) L
++  Hint (hidden := true) (strict := true) "For the next step try `rw [abs_sub_comm (RiemannSum F a b {M}) (RiemannSum (f {N}) a b {M})] at {u}`."
++  rw [abs_sub_comm (RiemannSum F a b M) (RiemannSum (f N) a b M)] at u
++  Hint (hidden := true) (strict := true) "For the next step try `have v := abs_sub_le (RiemannSum (f {N}) a b {M}) (ℓ {N}) {L}`."
++  have v := abs_sub_le (RiemannSum (f N) a b M) (ℓ N) L
++  Hint (hidden := true) (strict := true) "For the next step try `exact threeThirds {u} {v} {uniformClose} {meshClose} {hN1}`."
++  exact threeThirds u v uniformClose meshClose hN1
 
    end RealAnalysisGame
+
 diff --git a/Game/Levels/L25Levels/L02.lean b/Game/Levels/L25Levels/L02.lean
-index 2dc3535..33e704c 100644
+index 2dc3535..def54ea 100644
 --- a/Game/Levels/L25Levels/L02.lean
 +++ b/Game/Levels/L25Levels/L02.lean
-@@ -31,33 +31,50 @@ The Intermediate Value Theorem (IVT) states that if a function is continuous on
+@@ -1,8 +1,10 @@
+-import Game.Levels.L24Lecture
+-import Game.Levels.L24PsetIntro
++import Game.CompactHints
++import Game.SignEstimates
+
+ open Set
+
++open scoped RealAnalysisCompactHints
++
+ World "Lecture25"
+ Level 2
+ Title "Intermediate Value Theorem"
+@@ -31,103 +33,70 @@ The Intermediate Value Theorem (IVT) states that if a function is continuous on
  -/
  TheoremDoc RealAnalysisGame.IVT as "IVT" in "f(x)"
 
@@ -5180,105 +5335,161 @@ index 2dc3535..33e704c 100644
 +/-- A weak inequality between distinct elements is strict. -/
 +TheoremDoc lt_of_le_of_ne as "lt_of_le_of_ne" in "Theorems"
 +
-+NewTheorem Ne.symm lt_of_le_of_ne
++/-- If `f` is continuous, `c` is in `Icc a b` and `0 < f b`, then `f c < 0` implies there is a point to the right of `c` in the interval where `f` is negative. -/
++TheoremDoc RealAnalysisGame.negativePointRight as "negativePointRight" in "f(x)"
++
++/-- If `f` is continuous and `c` bounds the points of `Icc a b` where `f` is negative from above, then `0 < f c` gives a smaller upper bound. -/
++TheoremDoc RealAnalysisGame.smallerUpperBound as "smallerUpperBound" in "f(x)"
++
++NewTheorem Ne.symm lt_of_le_of_ne RealAnalysisGame.negativePointRight RealAnalysisGame.smallerUpperBound
 +
  Statement IVT {f : ℝ → ℝ} (hf : FunCont f) {a b : ℝ} (hab : a < b)
      (hfa : f a < 0) (hfb : 0 < f b): ∃ c ∈ Ioo a b, f c = 0 := by
-+  Hint "Take the supremum of the points with negative value. Continuity excludes both signs at this boundary."
-+  Hint (hidden := true) "Start with `let S := \{ x ∈ Icc a b | f x < 0 }`."
++  Hint (strict := true) "Take the supremum of the points with negative value. Continuity excludes both signs at this boundary."
++  Hint (hidden := true) (strict := true) "Start with `let S := \{ x ∈ Icc a b | f x < 0 }`."
    let S := { x ∈ Icc a b | f x < 0 }
-+  Hint (hidden := true) "For the next step try `have a_in_S : a ∈ {S} := by\n  split_ands\n  · bound\n  · bound\n  · apply hfa`."
-   have a_in_S : a ∈ S := by
-     split_ands
-     · bound
-     · bound
-     · apply hfa
-+  Hint (hidden := true) "For the next step try `have Snonempty : {S}.Nonempty := by\n  use a`."
-   have Snonempty : S.Nonempty := by
-     use a
-+  Hint (hidden := true) "For the next step try `have Sbounded : IsUB {S} b := by\n  intro x hx\n  apply hx.1.2`."
-   have Sbounded : IsUB S b := by
-     intro x hx
-     apply hx.1.2
-+  Hint (hidden := true) "For the next step try `choose c hc using HasLUB_of_BddNonempty {Snonempty} {Sbounded}`."
-   choose c hc using HasLUB_of_BddNonempty Snonempty Sbounded
-+  Hint (hidden := true) "For the next step try `have a_le_c : a ≤ {c} := by\n  apply {hc}.1 a {a_in_S}`."
-   have a_le_c : a ≤ c := by
-     apply hc.1 a a_in_S
-+  Hint (hidden := true) "For the next step try `have c_le_b : {c} ≤ b := by\n  apply {hc}.2\n  intro s hs\n  apply hs.1.2`."
-   have c_le_b : c ≤ b := by
-     apply hc.2
-     intro s hs
-     apply hs.1.2
-   have fc_lt : ¬ f c < 0 := by
-     intro h
-+    Hint "If the value at the supremum is negative, nearby points also have negative values. Use half its magnitude as tolerance."
-     specialize hf c (-f c / 2) (by bound)
-     choose δ hδpos hδ using hf
-     have cpd : c + δ / 2 ≤ b := by
-       by_contra hb
+-  have a_in_S : a ∈ S := by
+-    split_ands
+-    · bound
+-    · bound
+-    · apply hfa
+-  have Snonempty : S.Nonempty := by
+-    use a
+-  have Sbounded : IsUB S b := by
+-    intro x hx
+-    apply hx.1.2
+-  choose c hc using HasLUB_of_BddNonempty Snonempty Sbounded
+-  have a_le_c : a ≤ c := by
+-    apply hc.1 a a_in_S
+-  have c_le_b : c ≤ b := by
+-    apply hc.2
+-    intro s hs
+-    apply hs.1.2
+-  have fc_lt : ¬ f c < 0 := by
+-    intro h
+-    specialize hf c (-f c / 2) (by bound)
+-    choose δ hδpos hδ using hf
+-    have cpd : c + δ / 2 ≤ b := by
+-      by_contra hb
 -      push_neg at hb
-+      push Not at hb
-       have hbc : |b - c| < δ := by
-         rewrite [abs_lt]
-         split_ands
-@@ -79,11 +96,12 @@ Statement IVT {f : ℝ → ℝ} (hf : FunCont f) {a b : ℝ} (hab : a < b)
-     linarith [hc_ineq, hδpos]
-   have fc_gt : ¬ 0 < f c := by
-     intro h
-+    Hint "A positive value would make all nearby values positive. A point slightly to the left would then still bound the negative set."
-     specialize hf c (f c / 2) (by bound)
-     choose δ hδpos hδ using hf
-     have cpd : a ≤ c - δ / 2 := by
-       by_contra ha
+-      have hbc : |b - c| < δ := by
+-        rewrite [abs_lt]
+-        split_ands
+-        linarith [c_le_b, hδpos]
+-        linarith [hb, hδpos]
+-      specialize hδ b hbc
+-      rewrite [abs_lt] at hδ
+-      linarith [hδ, h, hfb]
+-    specialize hδ (c + δ / 2) (by ring_nf; rewrite [abs_of_nonneg (by bound)]; linarith [hδpos])
+-    rewrite [abs_lt] at hδ
+-    have hfc1 : f (c + δ / 2) < 0 := by
+-      linarith [hδ]
+-    have hc_in_S : c + δ / 2 ∈ S := by
+-      split_ands
+-      · bound
+-      · bound
+-      · apply hfc1
+-    have hc_ineq := hc.1 (c + δ / 2) hc_in_S
+-    linarith [hc_ineq, hδpos]
+-  have fc_gt : ¬ 0 < f c := by
+-    intro h
+-    specialize hf c (f c / 2) (by bound)
+-    choose δ hδpos hδ using hf
+-    have cpd : a ≤ c - δ / 2 := by
+-      by_contra ha
 -      push_neg at ha
-+      push Not at ha
-       have hac : |a - c| < δ := by
-         rewrite [abs_lt]
-         split_ands
-@@ -95,7 +113,7 @@ Statement IVT {f : ℝ → ℝ} (hf : FunCont f) {a b : ℝ} (hab : a < b)
-     have cUB : IsUB S (c - δ / 2) := by
-       intro s hs
-       by_contra hsc
+-      have hac : |a - c| < δ := by
+-        rewrite [abs_lt]
+-        split_ands
+-        bound
+-        bound
+-      specialize hδ a hac
+-      rewrite [abs_lt] at hδ
+-      linarith [hδ, hfa, h]
+-    have cUB : IsUB S (c - δ / 2) := by
+-      intro s hs
+-      by_contra hsc
 -      push_neg at hsc
-+      push Not at hsc
-       have s_le : s ≤ c := by
-         apply hc.1 s hs
-       have hcs : |s - c| < δ := by
-@@ -109,24 +127,30 @@ Statement IVT {f : ℝ → ℝ} (hf : FunCont f) {a b : ℝ} (hab : a < b)
-       rewrite [abs_lt] at hδ
-       linarith [hδ, hfs, h]
-     linarith [hc.2 (c - δ / 2) cUB, hδpos]
-+  Hint (hidden := true) "For the next step try `have fc : f {c} = 0 := by bound`."
-   have fc : f c = 0 := by bound
-+  Hint (hidden := true) "For the next step try `have hc' : {c} ∈ Icc a b := by\n  split_ands\n  bound\n  bound`."
-   have hc' : c ∈ Icc a b := by
-     split_ands
-     bound
-     bound
-+  Hint (hidden := true) "For the next step try `have hca : a ≠ {c} := by\n  intro c_eq_a\n  rewrite [← c_eq_a] at {fc}\n  linarith [hfa, {fc}]`."
-   have hca : a ≠ c := by
-     intro c_eq_a
-     rewrite [← c_eq_a] at fc
-     linarith [hfa, fc]
-+  Hint (hidden := true) "For the next step try `have hcb : b ≠ {c} := by\n  intro c_eq_b\n  rewrite [← c_eq_b] at {fc}\n  linarith [{fc}, hfb]`."
-   have hcb : b ≠ c := by
-     intro c_eq_b
-     rewrite [← c_eq_b] at fc
-     linarith [fc, hfb]
-+  Hint (hidden := true) "For the next step try `have hcc : {c} ∈ Ioo a b := by\n  split_ands\n  exact lt_of_le_of_ne {a_le_c} {hca}\n  exact lt_of_le_of_ne {c_le_b} (Ne.symm {hcb})`."
-   have hcc : c ∈ Ioo a b := by
-+    Hint "Exclude both endpoints with their strict sign hypotheses. Convert the remaining weak bounds with `lt_of_le_of_ne`."
-     split_ands
+-      have s_le : s ≤ c := by
+-        apply hc.1 s hs
+-      have hcs : |s - c| < δ := by
+-        rewrite [abs_lt]
+-        split_ands
+-        bound
+-        bound
+-      specialize hδ s hcs
+-      have hfs : f s < 0 := by
+-        apply hs.2
+-      rewrite [abs_lt] at hδ
+-      linarith [hδ, hfs, h]
+-    linarith [hc.2 (c - δ / 2) cUB, hδpos]
+-  have fc : f c = 0 := by bound
+-  have hc' : c ∈ Icc a b := by
+-    split_ands
+-    bound
+-    bound
+-  have hca : a ≠ c := by
+-    intro c_eq_a
+-    rewrite [← c_eq_a] at fc
+-    linarith [hfa, fc]
+-  have hcb : b ≠ c := by
+-    intro c_eq_b
+-    rewrite [← c_eq_b] at fc
+-    linarith [fc, hfb]
+-  have hcc : c ∈ Ioo a b := by
+-    split_ands
 ---  linarith [a_le_c, hca]
 -    sorry
 -    sorry
-+    exact lt_of_le_of_ne a_le_c hca
-+    exact lt_of_le_of_ne c_le_b (Ne.symm hcb)
-+  Hint (hidden := true) "For the next step try `use {c}, {hcc}, {fc}`."
-   use c, hcc, fc
+-  use c, hcc, fc
++  Hint (hidden := true) (strict := true) "For the next step try `have a_in_S : a ∈ {S} := ⟨⟨le_rfl, hab.le⟩, hfa⟩`."
++  have a_in_S : a ∈ S := ⟨⟨le_rfl, hab.le⟩, hfa⟩
++  Hint (hidden := true) (strict := true) "For the next step try `have Snonempty : {S}.Nonempty := ⟨a, {a_in_S}⟩`."
++  have Snonempty : S.Nonempty := ⟨a, a_in_S⟩
++  Hint (hidden := true) (strict := true) "For the next step try `have Sbounded : IsUB {S} b := fun _ hx => hx.1.2`."
++  have Sbounded : IsUB S b := fun _ hx => hx.1.2
++  Hint (hidden := true) (strict := true) "For the next step try `obtain ⟨c, hc⟩ := HasLUB_of_BddNonempty {Snonempty} {Sbounded}`."
++  obtain ⟨c, hc⟩ := HasLUB_of_BddNonempty Snonempty Sbounded
++  Hint (hidden := true) (strict := true) "For the next step try `have a_le_c := {hc}.1 a {a_in_S}`."
++  have a_le_c := hc.1 a a_in_S
++  Hint (hidden := true) (strict := true) "For the next step try `have c_le_b := {hc}.2 b {Sbounded}`."
++  have c_le_b := hc.2 b Sbounded
++  Hint (strict := true) "If the value at the supremum is negative, nearby points also have negative values. Use half its magnitude as tolerance."
++  Hint (hidden := true) (strict := true) "For the next step try `by_cases fc_lt : f {c} < 0`."
++  by_cases fc_lt : f c < 0
++  Hint (hidden := true) (strict := true) "For the next step try `obtain ⟨x, hx⟩ := negativePointRight hf {a_le_c} {c_le_b} hfb {fc_lt}`."
++  obtain ⟨x, hx⟩ := negativePointRight hf a_le_c c_le_b hfb fc_lt
++  Hint (hidden := true) (strict := true) "For the next step try `have hxc := {hc}.1 {x} {hx}.2`."
++  have hxc := hc.1 x hx.2
++  Hint (hidden := true) (strict := true) "For the next step try `exfalso`."
++  exfalso
++  Hint (hidden := true) (strict := true) "For the next step try `exact (not_le.mpr {hx}.1) {hxc}`."
++  exact (not_le.mpr hx.1) hxc
++  Hint (strict := true) "A positive value would make all nearby values positive. A point slightly to the left would then still bound the negative set."
++  Hint (hidden := true) (strict := true) "For the next step try `by_cases fc_gt : 0 < f {c}`."
++  by_cases fc_gt : 0 < f c
++  Hint (hidden := true) (strict := true) "For the next step try `obtain ⟨d, hd⟩ := smallerUpperBound (a := a) (b := b) hf {hc}.1 {fc_gt}`."
++  obtain ⟨d, hd⟩ := smallerUpperBound (a := a) (b := b) hf hc.1 fc_gt
++  Hint (hidden := true) (strict := true) "For the next step try `have hcd := {hc}.2 {d} {hd}.2`."
++  have hcd := hc.2 d hd.2
++  Hint (hidden := true) (strict := true) "For the next step try `exfalso`."
++  exfalso
++  Hint (hidden := true) (strict := true) "For the next step try `exact (not_le.mpr {hd}.1) {hcd}`."
++  exact (not_le.mpr hd.1) hcd
++  Hint (hidden := true) (strict := true) "For the next step try `have fc : f {c} = 0 := le_antisymm (not_lt.mp {fc_gt}) (not_lt.mp {fc_lt})`."
++  have fc : f c = 0 := le_antisymm (not_lt.mp fc_gt) (not_lt.mp fc_lt)
++  Hint (strict := true) "Exclude both endpoints with their strict sign hypotheses. Convert the remaining weak bounds with `lt_of_le_of_ne`."
++  Hint (hidden := true) (strict := true) "For the next step try `have hca : a ≠ {c} := by intro e; exact {fc_lt} (e ▸ hfa)`."
++  have hca : a ≠ c := by intro e; exact fc_lt (e ▸ hfa)
++  Hint (hidden := true) (strict := true) "For the next step try `have hcb : b ≠ {c} := by intro e; exact {fc_gt} (e ▸ hfb)`."
++  have hcb : b ≠ c := by intro e; exact fc_gt (e ▸ hfb)
++  Hint (hidden := true) (strict := true) "For the next step try `have hcc : {c} ∈ Ioo a b := ⟨lt_of_le_of_ne {a_le_c} {hca}, lt_of_le_of_ne {c_le_b} (Ne.symm {hcb})⟩`."
++  have hcc : c ∈ Ioo a b := ⟨lt_of_le_of_ne a_le_c hca, lt_of_le_of_ne c_le_b (Ne.symm hcb)⟩
++  Hint (hidden := true) (strict := true) "For the next step try `exact ⟨{c}, {hcc}, {fc}⟩`."
++  exact ⟨c, hcc, fc⟩
 
    end RealAnalysisGame
+
 diff --git a/Game/Levels/L2NewtonsCalculationOfPi.lean b/Game/Levels/L2NewtonsCalculationOfPi.lean
 index 2a39e8b..63f7781 100644
 --- a/Game/Levels/L2NewtonsCalculationOfPi.lean
@@ -5623,94 +5834,107 @@ index 474c819..d644cf5 100644
 
  Conclusion " Step 3:
 diff --git a/Game/Levels/L4Pset/L4Pset1.lean b/Game/Levels/L4Pset/L4Pset1.lean
-index 7d2a69e..0dde2ba 100644
+index 7d2a69e..f06e6a5 100644
 --- a/Game/Levels/L4Pset/L4Pset1.lean
 +++ b/Game/Levels/L4Pset/L4Pset1.lean
-@@ -24,44 +24,85 @@ This might come in handy!...
- /-- Prove that this sequence diverges. -/
- Statement (a : ℕ → ℝ) (ha2n : ∀ n, a (2 * n) = 3 - 1 / n) (ha2np1 : ∀ n, a (2 * n + 1) = 1 + 1 / n)
-   : ¬ SeqConv a := by
-+  Hint "Pick large even and odd indices beyond a common threshold. Their values approach different numbers."
-+  Hint (hidden := true) "Try `intro h`."
-   intro h
-+  Hint (hidden := true) "Try `choose L hL using {h}`."
-   choose L hL using h
-+  Hint (hidden := true) "Try `have f : (0 : ℝ) < 1 / 2 := by norm_num`."
-   have f : (0 : ℝ) < 1 / 2 := by norm_num
-+  Hint (hidden := true) "Try `specialize {hL} (1 / 2) {f}`."
-   specialize hL (1 / 2) f
-+  Hint (hidden := true) "Try `choose N hN using {hL}`."
-   choose N hN using hL
+@@ -1,5 +1,9 @@
+-import Game.Levels.L4Lecture
+-import Game.Levels.L3PsetIntro
++import Game.CompactHints
++import Game.AlternatingEstimates
++
++open scoped RealAnalysisCompactHints
++open RealAnalysisGame
++set_option realAnalysis.directInterpolation true
 
-+  Hint (hidden := true) "Try `have f1 : a (2 * ({N} + 5)) = 3 - 1 / ({N} + 5) := by exact_mod_cast ha2n ({N} + 5)`."
-   have f1 : a (2 * (N + 5)) = 3 - 1 / (N + 5) := by exact_mod_cast ha2n (N + 5)
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f2 : |3 - a (2 * (N + 5))| = |(1 : ℝ) / (N + 5)| := by\n  rewrite [f1]; ring_nf`."
-   have f2 : |3 - a (2 * (N + 5))| = |(1 : ℝ) / (N + 5)| := by
-     rewrite [f1]; ring_nf
-+  Hint (hidden := true) "Try `have f3 : (0 : ℝ) ≤ 1 / ({N} + 5) := by bound`."
-   have f3 : (0 : ℝ) ≤ 1 / (N + 5) := by bound
-+  Hint (hidden := true) "Try `have f4 : (1 : ℝ) / ({N} + 5) ≤ 1 / 4 := by bound`."
-   have f4 : (1 : ℝ) / (N + 5) ≤ 1 / 4 := by bound
-+  Hint (hidden := true) "Try `have f5 : |(1 : ℝ) / ({N} + 5)| = 1 / ({N} + 5) := by apply abs_of_nonneg {f3}`."
-   have f5 : |(1 : ℝ) / (N + 5)| = 1 / (N + 5) := by apply abs_of_nonneg f3
-+  Hint (hidden := true) "Try `rewrite [{f5}] at {f2}`."
-   rewrite [f5] at f2
-+  Hint (hidden := true) "Try `have f6 : {N} ≤ 2 * ({N} + 5) := by bound`."
-   have f6 : N ≤ 2 * (N + 5) := by bound
-+  Hint (hidden := true) "Try `have f7 : |a (2 * ({N} + 5)) - {L}| < 1 / 2 := by apply {hN} (2 * ({N} + 5)) {f6}`."
-   have f7 : |a (2 * (N + 5)) - L| < 1 / 2 := by apply hN (2 * (N + 5)) f6
+ World "L4Pset"
+ Level 1
+@@ -21,47 +25,50 @@ and you want to add a hypothesis `h' : |X - Y| = |Z|`, which is a combination of
+ This might come in handy!...
+ "
 
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f1' : a (2 * ({N} + 5) + 1) = 1 + 1 / ({N} + 5) := by exact_mod_cast ha2np1 ({N} + 5)`."
-   have f1' : a (2 * (N + 5) + 1) = 1 + 1 / (N + 5) := by exact_mod_cast ha2np1 (N + 5)
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f2' : |1 - a (2 * (N + 5) + 1)| = |-((1 : ℝ) / (N + 5))| := by\n  rewrite [f1']; ring_nf`."
-   have f2' : |1 - a (2 * (N + 5) + 1)| = |-((1 : ℝ) / (N + 5))| := by
-     rewrite [f1']; ring_nf
-+  Hint (hidden := true) "Try `have f5' : |-((1 : ℝ) / ({N} + 5))| = |(1 : ℝ) / ({N} + 5)| := by apply abs_neg`."
-   have f5' : |-((1 : ℝ) / (N + 5))| = |(1 : ℝ) / (N + 5)| := by apply abs_neg
-+  Hint (hidden := true) "Try `rewrite [{f5'}] at {f2'}`."
-   rewrite [f5'] at f2'
-+  Hint (hidden := true) "Try `rewrite [{f5}] at {f2'}`."
-   rewrite [f5] at f2'
-+  Hint (hidden := true) "Try `have f6' : {N} ≤ 2 * ({N} + 5) + 1 := by bound`."
-   have f6' : N ≤ 2 * (N + 5) + 1 := by bound
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f7' : |a (2 * ({N} + 5) + 1) - {L}| < 1 / 2 := by apply {hN} (2 * ({N} + 5) + 1) {f6'}`."
-   have f7' : |a (2 * (N + 5) + 1) - L| < 1 / 2 := by apply hN (2 * (N + 5) + 1) f6'
+-/-- Prove that this sequence diverges. -/
+-Statement (a : ℕ → ℝ) (ha2n : ∀ n, a (2 * n) = 3 - 1 / n) (ha2np1 : ∀ n, a (2 * n + 1) = 1 + 1 / n)
+-  : ¬ SeqConv a := by
+-  intro h
+-  choose L hL using h
+-  have f : (0 : ℝ) < 1 / 2 := by norm_num
+-  specialize hL (1 / 2) f
+-  choose N hN using hL
++/-- Adding five and then taking the even index and its odd successor puts both indices beyond the cutoff. -/
++TheoremDoc RealAnalysisGame.beyondCutoff as "beyondCutoff" in "Theorems"
+
+-  have f1 : a (2 * (N + 5)) = 3 - 1 / (N + 5) := by exact_mod_cast ha2n (N + 5)
+-  have f2 : |3 - a (2 * (N + 5))| = |(1 : ℝ) / (N + 5)| := by
+-    rewrite [f1]; ring_nf
+-  have f3 : (0 : ℝ) ≤ 1 / (N + 5) := by bound
+-  have f4 : (1 : ℝ) / (N + 5) ≤ 1 / 4 := by bound
+-  have f5 : |(1 : ℝ) / (N + 5)| = 1 / (N + 5) := by apply abs_of_nonneg f3
+-  rewrite [f5] at f2
+-  have f6 : N ≤ 2 * (N + 5) := by bound
+-  have f7 : |a (2 * (N + 5)) - L| < 1 / 2 := by apply hN (2 * (N + 5)) f6
++/-- For every natural number, adding five gives a number whose reciprocal is at most a quarter. -/
++TheoremDoc RealAnalysisGame.reciprocalQuarter as "reciprocalQuarter" in "Theorems"
+
+-  have f1' : a (2 * (N + 5) + 1) = 1 + 1 / (N + 5) := by exact_mod_cast ha2np1 (N + 5)
+-  have f2' : |1 - a (2 * (N + 5) + 1)| = |-((1 : ℝ) / (N + 5))| := by
+-    rewrite [f1']; ring_nf
+-  have f5' : |-((1 : ℝ) / (N + 5))| = |(1 : ℝ) / (N + 5)| := by apply abs_neg
+-  rewrite [f5'] at f2'
+-  rewrite [f5] at f2'
+-  have f6' : N ≤ 2 * (N + 5) + 1 := by bound
+-  have f7' : |a (2 * (N + 5) + 1) - L| < 1 / 2 := by apply hN (2 * (N + 5) + 1) f6'
++/-- If two numbers are each within half a unit of the same number, their difference is less than one. -/
++TheoremDoc RealAnalysisGame.halfDistances as "halfDistances" in "Theorems"
 
 -  have f8 : (2 : ℝ) = |2| := (abs_of_pos two_pos).symm
-+  Hint (hidden := true) "Try `have f8 : (2 : ℝ) = |2| := by rewrite [abs_of_pos two_pos]; rfl`."
-+  have f8 : (2 : ℝ) = |2| := by rewrite [abs_of_pos two_pos]; rfl
-+  Hint (hidden := true) "Try `have f9 : |(2 : ℝ)| = |(3 - {L}) + ({L} - 1)| := by congr 1; ring`."
-   have f9 : |(2 : ℝ)| = |(3 - L) + (L - 1)| := by congr 1; ring
-+  Hint (hidden := true) "Try `have f10 : |(3 - {L}) + ({L} - 1)| ≤ |(3 - {L})| + |({L} - 1)| := by apply abs_add_le`."
-   have f10 : |(3 - L) + (L - 1)| ≤ |(3 - L)| + |(L - 1)| := by apply abs_add_le
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f11 : |(3 - {L})| = |(3 - a (2 * ({N} + 5))) + (a (2 * ({N} + 5)) - {L})| := by congr 1; ring`."
-   have f11 : |(3 - L)| = |(3 - a (2 * (N + 5))) + (a (2 * (N + 5)) - L)| := by congr 1; ring
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f12 : |(3 - a (2 * (N + 5))) + (a (2 * (N + 5)) - L)| ≤\n  |(3 - a (2 * (N + 5)))| + |(a (2 * (N + 5)) - L)| := by apply abs_add_le`."
-   have f12 : |(3 - a (2 * (N + 5))) + (a (2 * (N + 5)) - L)| ≤
-     |(3 - a (2 * (N + 5)))| + |(a (2 * (N + 5)) - L)| := by apply abs_add_le
+-  have f9 : |(2 : ℝ)| = |(3 - L) + (L - 1)| := by congr 1; ring
+-  have f10 : |(3 - L) + (L - 1)| ≤ |(3 - L)| + |(L - 1)| := by apply abs_add_le
+-  have f11 : |(3 - L)| = |(3 - a (2 * (N + 5))) + (a (2 * (N + 5)) - L)| := by congr 1; ring
+-  have f12 : |(3 - a (2 * (N + 5))) + (a (2 * (N + 5)) - L)| ≤
+-    |(3 - a (2 * (N + 5)))| + |(a (2 * (N + 5)) - L)| := by apply abs_add_le
++/-- If `d` is at most a quarter, the difference between `3 - d` and `1 + d` is at least one. -/
++TheoremDoc RealAnalysisGame.quarterGap as "quarterGap" in "Theorems"
 
-+  Hint (hidden := true) "Try `have f13 : |({L} - 1)| = |-(1 - {L})| := by congr 1; ring`."
-   have f13 : |(L - 1)| = |-(1 - L)| := by congr 1; ring
-+  Hint (hidden := true) "Try `have f14 : |-(1 - {L})| = |(1 - {L})| := by apply abs_neg`."
-   have f14 : |-(1 - L)| = |(1 - L)| := by apply abs_neg
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f15 : |(1 - {L})| = |(1 - a (2 * ({N} + 5) + 1)) + (a (2 * ({N} + 5) + 1) - {L})| := by congr 1; ring`."
-   have f15 : |(1 - L)| = |(1 - a (2 * (N + 5) + 1)) + (a (2 * (N + 5) + 1) - L)| := by congr 1; ring
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f16 : |(1 - a (2 * ({N} + 5) + 1)) + (a (2 * ({N} + 5) + 1) - {L})| ≤ |(1 - a (2 * ({N} + 5) + 1))| + |(a (2 * ({N} + 5) + 1) - {L})| := by apply abs_add_le`."
-   have f16 : |(1 - a (2 * (N + 5) + 1)) + (a (2 * (N + 5) + 1) - L)| ≤ |(1 - a (2 * (N + 5) + 1))| + |(a (2 * (N + 5) + 1) - L)| := by apply abs_add_le
+-  have f13 : |(L - 1)| = |-(1 - L)| := by congr 1; ring
+-  have f14 : |-(1 - L)| = |(1 - L)| := by apply abs_neg
+-  have f15 : |(1 - L)| = |(1 - a (2 * (N + 5) + 1)) + (a (2 * (N + 5) + 1) - L)| := by congr 1; ring
+-  have f16 : |(1 - a (2 * (N + 5) + 1)) + (a (2 * (N + 5) + 1) - L)| ≤ |(1 - a (2 * (N + 5) + 1))| + |(a (2 * (N + 5) + 1) - L)| := by apply abs_add_le
++NewTheorem RealAnalysisGame.beyondCutoff RealAnalysisGame.reciprocalQuarter RealAnalysisGame.halfDistances RealAnalysisGame.quarterGap
 
-+  Hint "Prove the intermediate claim separately. Once established, it is available in the context."
-+  Hint (hidden := true) "Try `have f17 : (2 : ℝ) ≤ 1 / 4 + 1 / 2 + 1 / 4 + 1 / 2 := by linarith [{f8}, {f9}, {f10}, {f11}, {f12}, {f13}, {f14}, {f15}, {f16}, {f7}, {f7'}, {f2}, {f2'}, {f4}]`."
-   have f17 : (2 : ℝ) ≤ 1 / 4 + 1 / 2 + 1 / 4 + 1 / 2 := by linarith [f8, f9, f10, f11, f12, f13, f14, f15, f16, f7, f7', f2, f2', f4]
-+  Hint (hidden := true) "Try `norm_num at {f17}`."
-   norm_num at f17
+-  have f17 : (2 : ℝ) ≤ 1 / 4 + 1 / 2 + 1 / 4 + 1 / 2 := by linarith [f8, f9, f10, f11, f12, f13, f14, f15, f16, f7, f7', f2, f2', f4]
+-  norm_num at f17
++/-- Prove that this sequence diverges. -/
++Statement (a : ℕ → ℝ) (ha2n : ∀ n, a (2 * n) = 3 - 1 / n) (ha2np1 : ∀ n, a (2 * n + 1) = 1 + 1 / n)
++  : ¬ SeqConv a := by
++  Hint (strict := true) "Pick large even and odd indices beyond a common threshold. Their values approach different numbers."
++  Hint (hidden := true) (strict := true) "Try `intro h`."
++  intro h
++  Hint (hidden := true) (strict := true) "Try `choose L hL using {h}`."
++  choose L hL using h
++  Hint (hidden := true) (strict := true) "Try `choose N hN using {hL} (1 / 2) (by norm_num)`."
++  choose N hN using hL (1 / 2) (by norm_num)
++  Hint (strict := true) "Use the same offset for both indices. Adding five puts the reciprocal below a quarter."
++  Hint (hidden := true) (strict := true) "Try `have large := beyondCutoff {N}`."
++  have large := beyondCutoff N
++  Hint (hidden := true) (strict := true) "Try `have evenNear := {hN} (2 * ({N} + 5)) {large}.1`."
++  have evenNear := hN (2 * (N + 5)) large.1
++  Hint (hidden := true) (strict := true) "Try `have oddNear := {hN} (2 * ({N} + 5) + 1) {large}.2`."
++  have oddNear := hN (2 * (N + 5) + 1) large.2
++  Hint (hidden := true) (strict := true) "Try `rewrite [ha2n] at {evenNear}`."
++  rewrite [ha2n] at evenNear
++  Hint (hidden := true) (strict := true) "Try `rewrite [ha2np1] at {oddNear}`."
++  rewrite [ha2np1] at oddNear
++  Hint (strict := true) "Use the triangle inequality through the proposed limit to compare the two terms."
++  Hint (hidden := true) (strict := true) "Try `have close := halfDistances {evenNear} {oddNear}`."
++  have close := halfDistances evenNear oddNear
++  Hint (hidden := true) (strict := true) "Try `have small := reciprocalQuarter {N}`."
++  have small := reciprocalQuarter N
++  Hint (strict := true) "The gap is at least three halves. Two distances below one half cannot span it."
++  Hint (hidden := true) (strict := true) "Try `have far := quarterGap {small}`."
++  have far := quarterGap small
++  Hint (hidden := true) (strict := true) "Try `apply {far} {close}`."
++  apply far close
 
  Conclusion "Done."
 diff --git a/Game/Levels/L5Levels/L01_skeleton.lean b/Game/Levels/L5Levels/L01_skeleton.lean
@@ -6782,10 +7006,10 @@ index 10daa16..92d9011 100644
  Conclusion ""
 diff --git a/Game/RationalCompletion.lean b/Game/RationalCompletion.lean
 new file mode 100644
-index 0000000..eb9c521
+index 0000000..b918772
 --- /dev/null
 +++ b/Game/RationalCompletion.lean
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,78 @@
 +import Game.Levels.L14Lecture
 +
 +theorem seqLim_iff_tendsto {a : ℕ → ℝ} {L : ℝ} :
@@ -6804,6 +7028,66 @@ index 0000000..eb9c521
 +    exact lt_trans (Rat.cast_lt.mpr (hN N le_rfl n hn)) hδε
 +  obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete hc
 +  exact ⟨L, seqLim_iff_tendsto.mpr hL⟩
++
++-- For a large index, both sampling errors and the distance between
++-- the two original terms are below one third of the requested error.
++theorem DiagonalCauchy {x : ℕ → ℝ} {y : ℕ → ℚ} (hxCau : IsCauchy x)
++    (near : ∀ n, |(y n : ℝ) - x n| < 1 / (n + 1)) : IsCauchy y := by
++  intro ε hε
++  have hε' : (0 : ℝ) < ε := by exact_mod_cast hε
++  choose N1 hN1 using hxCau (ε / 3) (by norm_num; bound)
++  choose N2 hN2 using ArchProp (show (0 : ℝ) < ε / 3 by norm_num; bound)
++  use N1 + N2
++  intro n hn m hm
++  change |(y m) - y n| < ε
++  specialize hN1 n (by bound) m hm
++  have qnBnd := near n
++  have qmBnd := near m
++  have f1 : |(y m : ℝ) - y n| = |(y m - x m) + ((x n - y n) + (x m - x n))| := by ring_nf
++  have f2 : |(y m - x m) + ((x n - y n) + (x m - x n))| ≤
++    |(y m - x m)| + |(x n - y n) + (x m - x n)| := by apply abs_add_le
++  have f3 : |(x n - y n) + (x m - x n)| ≤ |(x n - y n)| + |(x m - x n)| := by apply abs_add_le
++  have f3' : |(x n - y n)| = |y n - x n| := by apply abs_sub_comm
++  field_simp at hN2
++  have hn' : (N1 : ℝ) + N2 ≤ n := by exact_mod_cast hn
++  have hm' : (n : ℝ) ≤ m := by exact_mod_cast hm
++  have f4' : (N2 : ℝ) ≤ n := by bound
++  have f4'' : (N2 : ℝ) * ε ≤ n * ε := by bound
++  have f4 : (1 : ℝ) / (n + 1) < ε / 3 := by field_simp; grind
++  have f5' : (N2 : ℝ) ≤ m := by bound
++  have f5'' : (N2 : ℝ) * ε ≤ m * ε := by bound
++  have f5 : (1 : ℝ) / (m + 1) < ε / 3 := by field_simp; grind
++  have f6 : |(y m : ℝ) - y n| < ε := by linarith [f1, f2, f3, f4, f5, qnBnd, qmBnd, hN1, f3']
++  exact_mod_cast f6
++
++-- A vanishing pointwise error preserves the limit. Split the error
++-- equally between the sampling estimate and the convergence estimate.
++theorem DiagonalLimit {x : ℕ → ℝ} {y : ℕ → ℚ} {L : ℝ}
++    (near : ∀ n, |(y n : ℝ) - x n| < 1 / (n + 1))
++    (hlim : SeqLim (fun n ↦ (y n : ℝ)) L) : SeqLim x L := by
++  intro ε hε
++  choose N2 hN2 using ArchProp (show (0 : ℝ) < ε / 2 by norm_num; bound)
++  choose N3 hN3 using hlim (ε / 2) (by norm_num; bound)
++  use N2 + N3
++  intro n hn
++
++  change |x n - L| < ε
++  change ∀ n ≥ N3, |y n - L| < ε / 2 at hN3
++
++  rewrite [show |x n - L| = |(x n - y n) + (y n - L)| by ring_nf]
++  have f1 : |(x n - y n) + (y n - L)| ≤ |(x n - y n)| + |(y n - L)| := by apply abs_add_le
++  have hN := near n
++  change |y n - x n| < 1 / (n + 1) at hN
++  rewrite [show |y n - x n| = |x n - y n| by apply abs_sub_comm] at hN
++  specialize hN3 n (by bound)
++
++  field_simp at hN2
++  have hn' : (N2 : ℝ) + N3 ≤ n := by norm_cast
++  have f2' : (N2 : ℝ) ≤ n := by bound
++  have f2'' : (N2 : ℝ) * ε ≤ n * ε := by bound
++  have f2 : (1 : ℝ) / (n + 1) < ε / 2 := by field_simp; grind
++
++  linarith [f1, f2, hN, hN3]
 diff --git a/Game/RiemannEstimates.lean b/Game/RiemannEstimates.lean
 new file mode 100644
 index 0000000..f8db21d
@@ -8086,3 +8370,343 @@ index 0000000..f0cf7e5
 +  exact greedy_tendsto f a hP hQ hEpos hEneg hf0p hf0q
 +
 +end MathlibExt.Analysis.Series.RiemannRearrangementWanted
+diff --git a/Game/SignEstimates.lean b/Game/SignEstimates.lean
+new file mode 100644
+index 0000000..0c631da
+--- /dev/null
++++ b/Game/SignEstimates.lean
+@@ -0,0 +1,56 @@
++import Game.Levels.L24Lecture
++import Game.Levels.L24PsetIntro
++
++open Set
++
++namespace RealAnalysisGame
++
++-- Move half a continuity radius to the right. If this would leave the
++-- interval, the positive right endpoint would itself be too close to c.
++theorem negativePointRight {f : ℝ → ℝ} (hf : FunCont f) {a b c : ℝ}
++    (hac : a ≤ c) (hcb : c ≤ b) (hfb : 0 < f b) (h : f c < 0) :
++    ∃ x, c < x ∧ x ∈ {x ∈ Icc a b | f x < 0} := by
++  specialize hf c (-f c / 2) (by bound)
++  choose δ hδpos hδ using hf
++  have cpd : c + δ / 2 ≤ b := by
++    by_contra hb
++    push Not at hb
++    have hbc : |b - c| < δ := by
++      rewrite [abs_lt]
++      constructor
++      · linarith [hcb, hδpos]
++      · linarith [hb, hδpos]
++    specialize hδ b hbc
++    rewrite [abs_lt] at hδ
++    linarith [hδ, h, hfb]
++  have hclose : |c + δ / 2 - c| < δ := by
++    rewrite [abs_lt]
++    constructor <;> linarith [hδpos]
++  specialize hδ (c + δ / 2) hclose
++  rewrite [abs_lt] at hδ
++  refine ⟨c + δ / 2, by linarith [hδpos], ⟨?_, cpd⟩, ?_⟩
++  · linarith [hac, hδpos]
++  · linarith [hδ, h]
++
++-- A positive value gives a neighbourhood without negative values. If c
++-- bounds all negative points from above, shift this bound left by half
++-- the continuity radius. No least-upper-bound assumption is needed.
++theorem smallerUpperBound {f : ℝ → ℝ} (hf : FunCont f) {a b c : ℝ}
++    (hub : IsUB {x ∈ Icc a b | f x < 0} c) (h : 0 < f c) :
++    ∃ d, d < c ∧ IsUB {x ∈ Icc a b | f x < 0} d := by
++  specialize hf c (f c / 2) (by bound)
++  choose δ hδpos hδ using hf
++  refine ⟨c - δ / 2, by linarith [hδpos], ?_⟩
++  intro s hs
++  by_contra hsc
++  push Not at hsc
++  have s_le := hub s hs
++  have hcs : |s - c| < δ := by
++    rewrite [abs_lt]
++    constructor <;> linarith [hδpos, s_le, hsc]
++  specialize hδ s hcs
++  rewrite [abs_lt] at hδ
++  have hfs : f s < 0 := hs.2
++  linarith [hδ, hfs, h]
++
++end RealAnalysisGame
+diff --git a/Game/CompactHints.lean b/Game/CompactHints.lean
+new file mode 100644
+index 0000000..af01a2b
+--- /dev/null
++++ b/Game/CompactHints.lean
+@@ -0,0 +1,159 @@
++/-
++SPDX-License-Identifier: GPL-3.0-only
++Adapted from GameApi/Tactic/Hint.lean in hhu-adam/GameServer
++8d7bd73afb67c560c277570e3f513a4a354a00e4, by Alexander Bentkamp,
++Jon Eugster, Marcus Zibrowius and GameServer contributors.
++The complete GameServer license is included with Lean Offline.
++Changes by Lean Offline contributors, 2026-12-24. The elaborator is scoped
++to selected Real Analysis lessons and binds only referenced names.
++-/
++import GameApi.Tactic.Hint
++
++namespace RealAnalysisCompactHints
++
++open Lean Meta Elab GameServer
++
++/-- Inspect the interpolation syntax, never the words in the literal text.
++Retain every match, including shadowed names, in the original context order. -/
++private partial def mentions (s : Syntax) (userName : Name) : Bool :=
++  (s.isIdent && s.getId.eraseMacroScopes == userName.eraseMacroScopes) ||
++    s.getArgs.any fun child => mentions child userName
++
++register_option realAnalysis.directInterpolation : Bool := {
++  defValue := false
++  descr := "Assemble simple name interpolations without elaborating nested append expressions"
++}
++
++private def literalText (text : String) : MessageData := toMessageData text
++
++private def variableText (vars : Array Expr) (i : Nat) : MessageData :=
++  toMessageData vars[i]!
++
++/-- Mirror the literal and identifier cases of Lean's message interpolation.
++Keep the original index in the whole context. GameServer wraps later declarations
++around earlier ones, so the first occurrence is the innermost binding. -/
++private def directText? (msg : Syntax) (decls : Array LocalDecl) (vars : Expr) : Option Expr := do
++  let mut body : Option Expr := none
++  for chunk in msg.getArgs do
++    if chunk.isInterpolatedStrLit? == some "" then continue
++    let part ← match chunk.isInterpolatedStrLit? with
++      | some s => pure (mkApp (mkConst ``literalText) (mkStrLit s))
++      | none => do
++        guard chunk.isIdent
++        let i ← decls.findIdx? (·.userName == chunk.getId)
++        pure (mkApp2 (mkConst ``variableText) vars (mkNatLit i))
++    body := some (match body with
++      | none => part
++      | some acc => mkApp2 (mkConst ``MessageData.compose) acc part)
++  body
++
++/-- Preserve GameServer's matching context. Limiting the depth of the generated
++term keeps large contexts within the WebAssembly stack. -/
++@[scoped tactic GameServer.Tactic.Hint]
++def elaborateHint : Tactic.Tactic := fun stx => do
++  let args := stx[1].getArgs.map (fun x => (⟨x⟩ : TSyntax ``GameServer.hintArg))
++  let msg : TSyntax `interpolatedStr := ⟨stx[2]⟩
++  let mut strict := false
++  let mut hidden := false
++
++  -- remove spaces at the beginning of new lines
++  let msg := TSyntax.mk $ msg.raw.setArgs $ ← msg.raw.getArgs.mapM fun m => do
++    match m with
++    | Syntax.node info k args =>
++      if k == interpolatedStrLitKind && args.size == 1 then
++        match args[0]! with
++        | (Syntax.atom info' val) =>
++          let val := removeIndentation val
++          return Syntax.node info k #[Syntax.atom info' val]
++        | _ => return m
++      else
++        return m
++    | _ => return m
++
++  for arg in args do
++    match arg with
++    | `(hintArg| (strict := true)) => strict := true
++    | `(hintArg| (strict := false)) => strict := false
++    | `(hintArg| (hidden := true)) => hidden := true
++    | `(hintArg| (hidden := false)) => hidden := false
++    | _ => throwUnsupportedSyntax
++
++  let goal ← Tactic.getMainGoal
++  goal.withContext do
++    let abstractedGoal ← abstractCtx goal
++    -- We construct an expression that can produce the hint text. The difficulty is that we
++    -- want the text to possibly contain quotation of the local variables which might have been
++    -- named differently by the player.
++    let varsName := `vars
++    let text ← withLocalDeclD varsName (mkApp (mkConst ``Array [Level.zero]) (mkConst ``Expr)) fun vars => do
++      let mut text ← `(m! $msg)
++      let goalDecl ← goal.getDecl
++      let decls := goalDecl.lctx.decls.toArray.filterMap id
++      if realAnalysis.directInterpolation.get (← getOptions) then
++        if let some body := directText? msg.raw decls vars then
++          return ← mkLambdaFVars #[vars] body
++        -- Fall through to Lean's interpolated term elaborator for other expressions.
++      for i in [:decls.size] do
++        if mentions msg.raw decls[i]!.userName then
++          text ← `(let $(mkIdent decls[i]!.userName) := $(mkIdent varsName)[$(quote i)]!; $text)
++      return ← mkLambdaFVars #[vars] $ ← Term.elabTermAndSynthesize text none
++
++
++    let goalDecl ← goal.getDecl
++    let fvars := goalDecl.lctx.decls.toArray.filterMap id |> Array.map (·.fvarId)
++
++    -- NOTE: This code about `hintFVarsNames` is duplicated from `RpcHandlers`
++    -- where the variable bijection is constructed, and they
++    -- need to be matching.
++    -- NOTE: This is a bit a hack of somebody who does not know how meta-programming works.
++    -- All we want here is a list of `userNames` for the `FVarId`s in `hintFVars`...
++    -- and we wrap them in `«{}»` here since I don't know how to do it later.
++    let mut hintFVarsNames : Array Expr := #[]
++    for fvar in fvars do
++      let name₁ ← fvar.getUserName
++      hintFVarsNames := hintFVarsNames.push <| Expr.fvar ⟨s!"«\{{name₁}}»"⟩
++
++    -- Evaluate the text in the `Hint`'s context to get the old variable names.
++    let rawText := (← GameServer.evalHintMessage text) hintFVarsNames
++    let ctx₂ := {env := ← getEnv, mctx := ← getMCtx, lctx := ← getLCtx, opts := {}}
++    let rawText : String := (← (MessageData.withContext ctx₂ rawText).toString)
++
++    -- i18n
++    rawText.markForTranslation
++
++    modifyCurLevel fun level => pure {level with hints := level.hints.push {
++      text := text,
++      hidden := hidden,
++      strict := strict,
++      goal := abstractedGoal,
++      rawText := rawText
++    }}
++
++end RealAnalysisCompactHints
++
++-- The alternating tactic and separator layout follows Lean 4.36.0
++-- Lean/Elab/Tactic/BuiltinTactic.lean (Apache-2.0). This custom iterator
++-- uses Lean's public tactic elaborator and does not copy its reuse logic.
++namespace RealAnalysisCompactHints
++open Lean Elab
++
++register_option realAnalysis.sampleHintSequence : Bool := {
++  defValue := false
++  descr := "Iterate over the hints and tactics of the long Real Analysis sample proof."
++}
++
++/-- Only a sample proof with actual Hint commands needs this path. All other
++sequences, in particular ordinary student proofs, use Lean's usual elaborator.
++Evaluate every tactic with Lean, in order, without keeping a chain of reusable
++editor snapshots on the WebAssembly stack. -/
++@[scoped tactic Lean.Parser.Tactic.tacticSeq1Indented]
++def elaborateSample : Tactic.Tactic := fun stx => do
++  unless realAnalysis.sampleHintSequence.get (← getOptions) do
++    throwUnsupportedSyntax
++  let steps := stx[0].getArgs
++  unless steps.any (·.isOfKind ``GameServer.Tactic.Hint) do
++    throwUnsupportedSyntax
++  for i in [:steps.size:2] do
++    Tactic.evalTactic steps[i]!
++
++end RealAnalysisCompactHints
+diff --git a/Game/UniformEstimates.lean b/Game/UniformEstimates.lean
+new file mode 100644
+index 0000000..275a72c
+--- /dev/null
++++ b/Game/UniformEstimates.lean
+@@ -0,0 +1,41 @@
++import Game.Levels.L24Lecture
++import Game.Levels.L24PsetIntro
++
++namespace RealAnalysisGame
++
++theorem meshError {g F : ℝ → ℝ} {a b ε : ℝ} {M : ℕ}
++    (hab : a < b) (hM : M ≠ 0) (hN : ∀ x, |g x - F x| < ε / (b - a)) :
++    |RiemannSum g a b M - RiemannSum F a b M| < ε := by
++  unfold RiemannSum
++  rw [← mul_sub, ← Finset.sum_sub_distrib, abs_mul,
++    abs_of_pos (by positivity : 0 < (b - a) / (M : ℝ))]
++  calc
++    _ < (b - a) / M * (M * (ε / (b - a))) := by
++      apply mul_lt_mul_of_pos_left _ (by positivity)
++      apply sum_error hM
++      intro i hi
++      exact hN _
++    _ = ε := by have hp := sub_pos.mpr hab; field_simp
++
++theorem fourDistances (A X Z Y B : ℝ) :
++    |B - A| ≤ |X - A| + |X - Z| + |Y - Z| + |Y - B| := by
++  have u := abs_sub_le B Y A
++  have v := abs_sub_le Y Z A
++  have w := abs_sub_le Z X A
++  rw [abs_sub_comm B Y] at u
++  rw [abs_sub_comm Z X] at w
++  linarith [u, v, w]
++
++theorem emptyMesh {g F : ℝ → ℝ} {a b ε : ℝ} {M : ℕ} (hM : M = 0) (hε : 0 < ε) :
++    |RiemannSum g a b M - RiemannSum F a b M| < ε := by
++  simp [RiemannSum, hM, hε]
++
++theorem fourQuarters {A B C D ε : ℝ} (hA : A < ε / 4) (hB : B < ε / 4)
++    (hC : C < ε / 4) (hD : D < ε / 4) : A + B + C + D < ε := by
++  linarith [hA, hB, hC, hD]
++
++theorem threeThirds {T A B C D ε : ℝ} (u : T ≤ A + B) (v : B ≤ C + D)
++    (hA : A < ε / 3) (hC : C < ε / 3) (hD : D < ε / 3) : T < ε := by
++  linarith [u, v, hA, hC, hD]
++
++end RealAnalysisGame
+diff --git a/Game/FiniteCoverEstimates.lean b/Game/FiniteCoverEstimates.lean
+new file mode 100644
+index 0000000..8934d56
+--- /dev/null
++++ b/Game/FiniteCoverEstimates.lean
+@@ -0,0 +1,32 @@
++import Game.Levels.L24Levels.L03
++
++open Set
++
++namespace RealAnalysisGame
++
++theorem singletonCover {ι : Type} {xs rs : ι → ℝ} {a : ℝ} {i : ι}
++    (hi : a ∈ Ball (xs i) (rs i)) :
++    Icc a a ⊆ ⋃ j ∈ ({i} : Finset ι), Ball (xs j) (rs j) := by
++  intro x hx
++  have hxa : x = a := le_antisymm hx.2 hx.1
++  rw [hxa]
++  exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_singleton_self _, hi⟩
++
++theorem extendByBall {ι : Type} {xs rs : ι → ℝ} {a t : ℝ} {J : Finset ι} {i : ι}
++    (hJ : Icc a t ⊆ ⋃ j ∈ J, Ball (xs j) (rs j)) (left : xs i - rs i < t) :
++    ∀ u, u < xs i + rs i → ∃ K : Finset ι, Icc a u ⊆ ⋃ j ∈ K, Ball (xs j) (rs j) := by
++  classical
++  intro u hu
++  refine ⟨insert i J, ?_⟩
++  intro x hx
++  by_cases hxt : x ≤ t
++  · obtain ⟨j, hj, hxj⟩ := Set.mem_iUnion₂.mp (hJ ⟨hx.1, hxt⟩)
++    exact Set.mem_iUnion₂.mpr ⟨j, Finset.mem_insert_of_mem hj, hxj⟩
++  · exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_insert_self _ _, left.trans (lt_of_not_ge hxt), hx.2.trans_lt hu⟩
++
++theorem interiorEndpoint {L b edge : ℝ} (hlb : L < b) (hle : L < edge) :
++    ∃ u, L < u ∧ u ≤ b ∧ u < edge := by
++  refine ⟨min b ((L + edge) / 2), lt_min hlb (left_lt_add_div_two.mpr hle), min_le_left _ _, ?_⟩
++  exact lt_of_le_of_lt (min_le_right _ _) (add_div_two_lt_right.mpr hle)
++
++end RealAnalysisGame
+diff --git a/Game/AlternatingEstimates.lean b/Game/AlternatingEstimates.lean
+new file mode 100644
+index 0000000..37e6400
+--- /dev/null
++++ b/Game/AlternatingEstimates.lean
+@@ -0,0 +1,22 @@
++import Game.Levels.L4Lecture
++import Game.Levels.L3PsetIntro
++
++namespace RealAnalysisGame
++
++theorem beyondCutoff (N : ℕ) : N ≤ 2 * (N + 5) ∧ N ≤ 2 * (N + 5) + 1 := by
++  omega
++
++theorem reciprocalQuarter (N : ℕ) : (1 : ℝ) / (↑(N + 5) : ℝ) ≤ 1 / 4 := by
++  push_cast
++  bound
++
++theorem halfDistances {x y L : ℝ} (hx : |x - L| < 1 / 2) (hy : |y - L| < 1 / 2) :
++    x - y < 1 := by
++  have upper := (abs_lt.mp hx).2
++  have lower := (abs_lt.mp hy).1
++  linarith [upper, lower]
++
++theorem quarterGap {d : ℝ} (hd : d ≤ 1 / 4) : ¬ 3 - d - (1 + d) < 1 := by
++  linarith [hd]
++
++end RealAnalysisGame

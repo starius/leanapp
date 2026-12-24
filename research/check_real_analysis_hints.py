@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from check_level import SharedSession
+from course_hint_cases import display
 from diff_check import level_inventory, level_meta, reference_solution
 from replay_catalog import errors
 
@@ -25,8 +26,35 @@ PROBES = [
     ('Lecture23', 3, 1, {'ε': 'tol', 'hε': 'tolPos'}),
     ('Lecture24', 3, 1, {'s₀': 'start', 'hs₀': 'member'}),
     ('Lecture24', 4, 2, {'ι': 'Index', 'xs': 'centres', 'rs': 'radii'}),
-    ('Lecture25', 1, 5, {'ε': 'tol', 'hε': 'tolPos'}),
+    ('Lecture25', 1, 2, {'ε': 'tol', 'hε': 'tolPos'}),
     ('Lecture25', 2, 1, {'S': 'negative'}),
+    # Revisions made after the browser found deeply nested hint expressions.
+    ('L4Pset', 1, 5, {'N': 'cutoff', 'hN': 'close', 'large': 'above'}),
+    ('L4Pset', 1, 8, {'evenNear': 'evenClose', 'oddNear': 'oddClose'}),
+    ('L4Pset', 1, 11, {'close': 'nearby', 'far': 'separated'}),
+    ('Lecture15', 1, 6, {'y': 'sample', 'near': 'close', 'hy': 'isCauchy'}),
+    ('Lecture23', 2, 16, {'n': 'firstCount', 'm': 'lastCount'}),
+    ('Lecture23', 3, 23, {'hxxi': 'leftHalf', "hxy'": 'rightHalf', 'via': 'triangle'}),
+    ('Lecture24', 4, 7, {'hi': 'containsLeft'}),
+    ('Lecture24', 4, 18, {'s': 'point', 'hs': 'mem', 'hgt': 'greater'}),
+    ('Lecture24', 4, 21, {'hJ': 'covered', "ht'": 'insideBall'}),
+    ('Lecture24', 4, 26, {'hi': 'containsCut', 'h': 'belowRight'}),
+    ('Lecture24', 4, 28, {'extend': 'addBall', 'u': 'witness', 'hur': 'belowEdge'}),
+    ('Lecture25', 1, 7, {'hM': 'empty', 'hε': 'positive'}),
+    ('Lecture25', 1, 8, {'hM': 'nonempty', 'hN': 'uniform'}),
+    # Before and after naming the common mesh and common sequence index,
+    # there must be exactly one prompt for the next command.
+    ('Lecture25', 1, 17, {'M1': 'first', 'M2': 'second'}),
+    ('Lecture25', 1, 18, {'M': 'mesh', 'meshSum': 'meshRule'}),
+    ('Lecture25', 1, 29, {'N1': 'early', 'N2': 'later'}),
+    ('Lecture25', 1, 30, {'N': 'sample', 'indexSum': 'sampleRule'}),
+    ('Lecture25', 1, 22, {'m': 'later', 'n': 'earlier', 'M': 'mesh'}),
+    ('Lecture25', 1, 39, {'N': 'index', 'M': 'count', 'L': 'limit'}),
+    ('Lecture25', 1, 35, {'Mmax': 'threshold'}),
+    ('Lecture25', 1, 37, {'N': 'sample', 'M': 'mesh', 'hMmax': 'integralBound'}),
+    ('Lecture25', 1, 42, {'meshClose': 'meshEstimate', 'uniformClose': 'uniformEstimate'}),
+    ('Lecture25', 2, 8, {'c': 'cut', 'hc': 'least', 'fc_lt': 'below'}),
+    ('Lecture25', 2, 13, {'c': 'cut', 'hc': 'least', 'fc_gt': 'above'}),
 ]
 
 
@@ -68,13 +96,17 @@ def main():
             expected = rename(proof[length], substitutions)
             partial = session.check(world, number, prefix, inventory=inventory)
             goals = partial['steps'][-1]['goals']
-            offered = [h['text'] for h in goals[0].get('hints', []) if h['hidden']] if goals else []
-            matched = any('`' + expected + '`' in h for h in offered)
+            offered = [display(h) for h in goals[0].get('hints', []) if h['hidden']] if goals else []
+            matched = any('`' + ' '.join(expected.split()) + '`' in ' '.join(h.split())
+                          for h in offered)
+            if (world, number) == ('Lecture25', 1) and length in (17, 18, 29, 30):
+                matched = matched and len(offered) == 1
             after = session.check(world, number, prefix + [expected], inventory=inventory)
             ok = (visible and hidden and not errors(initial) and not errors(partial)
                   and not partial['completed'] and matched and not errors(after))
             row = dict(world=world, level=number, steps=length, renamed=substitutions,
                        openingIdea=visible, openingOptionalHint=hidden, matched=matched,
+                       optionalMessages=len(offered),
                        nextStepAccepted=not errors(after), passed=ok)
             results.append(row)
             print(row, flush=True)
