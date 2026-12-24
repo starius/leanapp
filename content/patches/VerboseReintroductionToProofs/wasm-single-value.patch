@@ -1,0 +1,13 @@
+--- a/Verbose/Infrastructure/SingleValPersistentEnvExtension.lean
++++ b/Verbose/Infrastructure/SingleValPersistentEnvExtension.lean
+@@ -14,7 +14,9 @@
+   registerPersistentEnvExtension {
+     name            := name,
+     mkInitial       := pure default,
+-    addImportedFn   := mkStateFromImportedEntries (fun _ b => return b) (return default),
++    -- Each entry overwrites the previous value. Look up the last entry directly
++    -- to avoid a deep fold over thousands of imported modules in WebAssembly.
++    addImportedFn   := fun entries => pure ((entries.findSomeRev? Array.back?).getD default),
+     addEntryFn      := (λ _ b => b),
+     exportEntriesFn := λ x => #[x]
+   }

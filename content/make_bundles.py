@@ -22,7 +22,6 @@ dictionary of at most 32 MiB, which bounds the app's memory per extraction (Cont
 import argparse, concurrent.futures, hashlib, io, json, lzma, os, sys, tarfile
 from pathlib import Path
 
-import olean_filter
 from console_path import console_lean_path
 
 
@@ -150,6 +149,9 @@ class Bundler:
         return [self.add_part(pname, pfiles) for pname, pfiles in parts(name, files)]
 
     def add_part(self, name, files):
+        # Catalog validation needs no NumPy; load the filter when packing begins.
+        import olean_filter
+
         tree, assets = self.tree, self.assets
         stamp = assets / (name + ".src")
         src_digest = hashlib.sha256((FILTER + " " + COMPRESSION + " " + repr(xz_filters(PART)) + "\n" + "\n".join(

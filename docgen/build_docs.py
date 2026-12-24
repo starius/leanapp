@@ -37,6 +37,7 @@ CORE_ROOTS = ("Init", "Std", "Lean", "Lake")
 # lacks them too, shows its 404 page).
 EXCLUDED = {
     "Bool.noConfusion": "doc-gen4 leaves out the noConfusion declarations Lean generates",
+    "List.cons.injEq": "doc-gen4 leaves out this constructor injectivity theorem Lean generates; its statement is available in the game's inventory",
 }
 MATHJAX_CDN = '<script defer="true" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>'
 POLYFILL = '<script defer="true" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>'

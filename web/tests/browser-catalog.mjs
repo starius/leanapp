@@ -69,11 +69,18 @@ try {
   }
   const games = await evaluate('fetch("/api/games").then(r=>r.json()).then(gs=>gs.map(g=>g.owner+"/"+g.repo))')
   assert.deepEqual([...games].sort(), [...new Set(cases.map(c => c.game))].sort())
-  const hashes = await evaluate('[...document.links].map(a=>new URL(a.href).hash.toLowerCase())')
-  for (const game of games) assert.ok(hashes.includes('#/g/' + game.toLowerCase()), 'Missing catalog tile: ' + game)
+  // Each tile links its title first. A description can link to a different game
+  // with the same hash as that game's title, including on a different origin.
+  const tileLinks = `[...document.querySelectorAll('[data-group] article')]
+    .map(article => article.querySelector('a[href]')).filter(Boolean)`
+  const hashes = await evaluate(`${tileLinks}.map(a => {
+    const target = new URL(a.href)
+    return target.origin === location.origin ? target.hash.toLowerCase() : target.href
+  })`)
+  assert.deepEqual(hashes.sort(), games.map(g => '#/g/' + g.toLowerCase()).sort(), 'Catalog tile links')
   const placement = await evaluate(`fetch('/api/games').then(r=>r.json()).then(games=>games.map(g=>{
     const hash='#/g/'+(g.owner+'/'+g.repo).toLowerCase();
-    const tile=[...document.links].find(a=>new URL(a.href).hash.toLowerCase()===hash);
+    const tile=${tileLinks}.find(a=>new URL(a.href).hash.toLowerCase()===hash);
     const panel=tile?.closest('[data-group]');
     const grid=tile?.closest('article')?.parentElement;
     return {game:g.repo,expected:g.group,actual:panel?.dataset.group,
@@ -90,7 +97,7 @@ try {
     return Promise.all(games.map(async g=>{
       if(!g.tile?.image)throw Error('Missing game cover: '+g.repo);
       const hash='#/g/'+(g.owner+'/'+g.repo).toLowerCase();
-      const tile=[...document.links].find(a=>new URL(a.href).hash.toLowerCase()===hash)?.closest('article');
+      const tile=${tileLinks}.find(a=>new URL(a.href).hash.toLowerCase()===hash)?.closest('article');
       const rendered=tile?[...tile.querySelectorAll('img')]:[];
       if(rendered.length!==1)throw Error(rendered.length+' cover images in the tile of '+g.repo);
       const image=rendered[0];await image.decode();

@@ -32,6 +32,41 @@ the active, whitespace-normalized statement headers are four Boolean
 levels (4, 6, 7 and 9) that explicitly qualify `Bool.and` or `Bool.or`.
 Verbose Lean reserves the corresponding unqualified words.
 
+## Loading Verbose Lean in WebAssembly
+
+Chromium 159 ran out of stack while opening the first exercise, before
+the learner entered a command. A bare identity problem succeeded with
+`GameApi` alone and failed after importing `Verbose.English.All`.
+The worker trace showed `Lean.finalizePersistentExtensions` calling
+`Lean.mkStateFromImportedEntries` and repeated calls to
+`Array.foldlMUnsafe.fold`.
+
+Verbose stores its current configuration in a single-value extension.
+Its original import callback started with the default value and
+replaced it at each registration in module order. The
+[package patch](../content/patches/VerboseReintroductionToProofs/wasm-single-value.patch)
+searches from the end for the last nonempty module and takes its last
+registration. If all modules are empty, it returns the default. This
+avoids the deep fold while leaving every level and tactic unchanged.
+
+[The equivalence proof](SingleValEquivalence.lean) covers arbitrary
+arrays of registration arrays. Induction on the number of modules
+separates the empty final module from a module with a last registration.
+The second theorem specializes the result to the actual Lean import
+monad. Lean 4.36.0 checked the file. The axiom report for
+`verbose_single_value_import_eq` listed only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+To isolate this change, the browser test replaced just the compiled
+single-value extension in a private copy of the packaged library. The
+other 34 Verbose modules, the course and the web engine were unchanged.
+The first level then showed a goal for an empty submission, rejected
+an unknown name, accepted the reference and passed a revisit. A fresh
+Chromium profile completed the first exercise, the identity function
+using `z`, and all 15 commands in the final dependent-functions
+exercise. It restored the saved opening hint on revisit. The request
+recorder observed all workers and reported no external requests.
+
 ## Native checks and teaching review
 
 The game provides a plain-text version of `help`. The offline patch
