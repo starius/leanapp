@@ -58,10 +58,10 @@ index 0000000..9ad6a2c
 +A proof of a conjunction needs proofs of both parts. Use this tactic to create the two corresponding goals. -/
 +TacticDoc «constructor» insert "constructor"
 +
-+/-- Not true is false. -/
++/-- The negation of `true` is `false`. -/
 +TheoremDoc Bool.not_true as "Bool.not_true" in "Mathematics" insert "Bool.not_true"
 +
-+/-- Not false is true. -/
++/-- The negation of `false` is `true`. -/
 +TheoremDoc Bool.not_false as "Bool.not_false" in "Mathematics" insert "Bool.not_false"
 +
 +/-- `cases x`
@@ -74,16 +74,16 @@ index 0000000..9ad6a2c
 +Rewrite using an equality or equivalence. Use `rw [h]` from left to right or `rw [← h]` in reverse. -/
 +TacticDoc «rw» insert "rw [$,]"
 +
-+/-- Flipped twice is not flipped. -/
++/-- Negating a Boolean twice gives back the original value. -/
 +TheoremDoc Bool.not_not as "Bool.not_not" in "Mathematics" insert "Bool.not_not"
 +
 +/-- A Boolean value or its negation is true. -/
 +TheoremDoc Bool.or_not_self as "Bool.or_not_self" in "Mathematics" insert "Bool.or_not_self"
 +
-+/-- Bif with true is the first. -/
++/-- When the switch is `true`, `bif` returns its first branch. -/
 +TheoremDoc Bool.cond_true as "Bool.cond_true" in "Mathematics" insert "Bool.cond_true"
 +
-+/-- Bif with false is the second. -/
++/-- When the switch is `false`, `bif` returns its second branch. -/
 +TheoremDoc Bool.cond_false as "Bool.cond_false" in "Mathematics" insert "Bool.cond_false"
 +
 +/-- `t₁ <;> t₂`
@@ -102,40 +102,40 @@ index 0000000..9ad6a2c
 +Decides a statement about Bool by computing it: (!true) = false, ∀ b, (!(!b)) = b. The statement must not have free variables. -/
 +TacticDoc «decide» insert "decide"
 +
-+/-- True and x is x. -/
++/-- The conjunction of `true` and `x` is `x`. -/
 +TheoremDoc Bool.true_and as "Bool.true_and" in "Mathematics" insert "Bool.true_and"
 +
-+/-- False and x is false. -/
++/-- The conjunction of `false` and `x` is `false`. -/
 +TheoremDoc Bool.false_and as "Bool.false_and" in "Mathematics" insert "Bool.false_and"
 +
-+/-- True or x is true. -/
++/-- The disjunction of `true` and `x` is `true`. -/
 +TheoremDoc Bool.true_or as "Bool.true_or" in "Mathematics" insert "Bool.true_or"
 +
-+/-- False or x is x. -/
++/-- The disjunction of `false` and `x` is `x`. -/
 +TheoremDoc Bool.false_or as "Bool.false_or" in "Mathematics" insert "Bool.false_or"
 +
-+/-- Twice the same, whatever the condition. Lean's name: self = the same term twice (here a), as in ite_self, and_self. -/
++/-- If both branches are equal, `bif` returns that common value whatever the switch is. In Lean names, `self` marks a repeated term, as in `ite_self` and `and_self`. -/
 +TheoremDoc Bool.cond_self as "Bool.cond_self" in "Mathematics" insert "Bool.cond_self"
 +
-+/-- A test of !c, the two cases swap. -/
++/-- Negating the switch `c` swaps the two branches. -/
 +TheoremDoc Bool.cond_not as "Bool.cond_not" in "Mathematics" insert "Bool.cond_not"
 +
-+/-- A point tested against itself (on Bool; it holds for every type with ==). -/
++/-- Testing a Boolean for equality with itself returns `true`. -/
 +TheoremDoc beq_self_eq_true as "beq_self_eq_true" in "Mathematics" insert "beq_self_eq_true"
 +
-+/-- Testing for true gives c itself. -/
++/-- The test `c == true` returns `c` itself. -/
 +TheoremDoc beq_true as "beq_true" in "Mathematics" insert "beq_true"
 +
-+/-- Testing true against b gives b itself. -/
++/-- The test `true == b` returns `b` itself. -/
 +TheoremDoc Bool.true_beq as "Bool.true_beq" in "Mathematics" insert "Bool.true_beq"
 +
-+/-- Testing false against b gives !b. -/
++/-- The test `false == b` returns `!b`. -/
 +TheoremDoc Bool.false_beq as "Bool.false_beq" in "Mathematics" insert "Bool.false_beq"
 +
-+/-- Testing for false gives !c. -/
++/-- The test `c == false` returns `!c`. -/
 +TheoremDoc beq_false as "beq_false" in "Mathematics" insert "beq_false"
 +
-+/-- A sum over Bool: its two summands. -/
++/-- A sum over `Bool` has two terms, one for `true` and one for `false`. -/
 +TheoremDoc Fintype.sum_bool as "Fintype.sum_bool" in "Mathematics" insert "Fintype.sum_bool"
 +
 +/-- `revert x y`
@@ -143,61 +143,61 @@ index 0000000..9ad6a2c
 +Takes variables back into the statement: from x : Bool and ⊢ P x it makes ⊢ ∀ x, P x. -/
 +TacticDoc «revert»
 +
-+/-- For a map Bool → Bool, three times is once. -/
++/-- Applying a function `Bool → Bool` three times gives the same result as applying it once. -/
 +TheoremDoc Bool.apply_apply_apply as "Bool.apply_apply_apply" in "Mathematics" insert "Bool.apply_apply_apply"
 +
-+/-- De Morgan: not both is one of them not. -/
++/-- De Morgan’s law. The negation of a conjunction is the disjunction of the negations. -/
 +TheoremDoc Bool.not_and as "Bool.not_and" in "Mathematics" insert "Bool.not_and"
 +
-+/-- Adding to zero. -/
++/-- Adding a number to zero gives that number. -/
 +TheoremDoc zero_add as "zero_add" in "Mathematics" insert "zero_add"
 +
-+/-- The order of a sum does not matter. -/
++/-- The order of the two terms in a sum does not matter. -/
 +TheoremDoc add_comm as "add_comm" in "Mathematics" insert "add_comm"
 +
-+/-- Brackets in sums. -/
++/-- Addition is associative, so the terms of a sum can be regrouped. -/
 +TheoremDoc add_assoc as "add_assoc" in "Mathematics" insert "add_assoc"
 +
-+/-- Times one. -/
++/-- Multiplying by one on the right changes nothing. -/
 +TheoremDoc mul_one as "mul_one" in "Mathematics" insert "mul_one"
 +
-+/-- Times zero. -/
++/-- Multiplying by zero on the right gives zero. -/
 +TheoremDoc MulZeroClass.mul_zero as "mul_zero" in "Mathematics" insert "mul_zero"
 +
-+/-- Turning a product round. -/
++/-- The order of the two factors in a product does not matter. -/
 +TheoremDoc mul_comm as "mul_comm" in "Mathematics" insert "mul_comm"
 +
-+/-- Multiplying out a sum. -/
++/-- Multiplication distributes over a sum in the left factor. -/
 +TheoremDoc add_mul as "add_mul" in "Mathematics" insert "add_mul"
 +
-+/-- Multiplying out, from the left. -/
++/-- Multiplication distributes over a sum in the right factor. -/
 +TheoremDoc mul_add as "mul_add" in "Mathematics" insert "mul_add"
 +
-+/-- Adding zero. -/
++/-- Adding zero to a number changes nothing. -/
 +TheoremDoc add_zero as "add_zero" in "Mathematics" insert "add_zero"
 +
-+/-- One times. -/
++/-- Multiplying by one on the left changes nothing. -/
 +TheoremDoc one_mul as "one_mul" in "Mathematics" insert "one_mul"
 +
-+/-- Zero times. -/
++/-- Multiplying by zero on the left gives zero. -/
 +TheoremDoc MulZeroClass.zero_mul as "zero_mul" in "Mathematics" insert "zero_mul"
 +
-+/-- Taking a away from itself leaves 0, for every a in [0, ∞], also ∞. -/
++/-- Subtracting a value from itself gives zero. In `ℝ≥0∞` this also holds for `∞`. -/
 +TheoremDoc tsub_self as "tsub_self" in "Mathematics" insert "tsub_self"
 +
-+/-- Taking 0 away changes nothing. -/
++/-- Subtracting zero changes nothing. -/
 +TheoremDoc tsub_zero as "tsub_zero" in "Mathematics" insert "tsub_zero"
 +
-+/-- Adding a and taking it away again: for a finite a. -/
++/-- Adding a finite `a` on the left and then subtracting it gives back the other term. -/
 +TheoremDoc ENNReal.add_sub_cancel_left as "ENNReal.add_sub_cancel_left" in "Mathematics" insert "ENNReal.add_sub_cancel_left"
 +
-+/-- Added and taken back, on the right: for a finite b. -/
++/-- Adding a finite `b` on the right and then subtracting it gives back the other term. -/
 +TheoremDoc ENNReal.add_sub_cancel_right as "ENNReal.add_sub_cancel_right" in "Mathematics" insert "ENNReal.add_sub_cancel_right"
 +
-+/-- Taking away and adding back: when a ≤ b, since taking away stops at 0. -/
++/-- If `a ≤ b`, adding `a` to `b - a` gives `b`. The condition is needed because subtraction stops at zero. -/
 +TheoremDoc add_tsub_cancel_of_le as "add_tsub_cancel_of_le" in "Mathematics" insert "add_tsub_cancel_of_le"
 +
-+/-- The rest of the rest: for a finite b and a ≤ b. -/
++/-- If `b` is finite and `a ≤ b`, then `b - (b - a)` equals `a`. -/
 +TheoremDoc ENNReal.sub_sub_cancel as "ENNReal.sub_sub_cancel" in "Mathematics" insert "ENNReal.sub_sub_cancel"
 +
 +/-- `exact h`
@@ -205,16 +205,16 @@ index 0000000..9ad6a2c
 +Closes the goal with h, when h says exactly what the goal says. -/
 +TacticDoc «exact»
 +
-+/-- A sum of masses is at least its first summand. -/
++/-- A sum of masses is at least as large as its first term. -/
 +TheoremDoc le_self_add as "le_self_add" in "Mathematics" insert "le_self_add"
 +
-+/-- ∞ swallows what is added to it. -/
++/-- Adding any value to `∞` gives `∞`. -/
 +TheoremDoc top_add as "top_add" in "Mathematics" insert "top_add"
 +
-+/-- ∞ swallows, also from the right. -/
++/-- Adding `∞` to any value gives `∞`. -/
 +TheoremDoc add_top as "add_top" in "Mathematics" insert "add_top"
 +
-+/-- Below something finite is finite. -/
++/-- A value bounded above by a finite value is finite. -/
 +TheoremDoc ne_top_of_le_ne_top as "ne_top_of_le_ne_top" in "Mathematics" insert "ne_top_of_le_ne_top"
 +
 +/-- One is finite. -/
@@ -225,22 +225,22 @@ index 0000000..9ad6a2c
 +If h : P → Q and ⊢ Q, then apply h leaves you with ⊢ P. The end of h, Q, has to match your goal exactly; the assumptions of h, here P, then appear as new goals. For example ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞: with ⊢ a ≠ ∞, apply ne_top_of_le_ne_top leaves you with ⊢ b ≠ ∞ and ⊢ a ≤ b. -/
 +TacticDoc «apply»
 +
-+/-- What is at most one is finite. -/
++/-- A value that is at most one is finite. -/
 +TheoremDoc ProbGame.ne_top_of_le_one as "ne_top_of_le_one" in "Probability" insert "ne_top_of_le_one"
 +
-+/-- What IsProbabilityMeasure P says, on a finite space (Bool, Fin n): the masses of P, summed over all points (∑), give one. -/
++/-- On a finite space such as `Bool` or `Fin n`, `IsProbabilityMeasure P` says that the masses of all points add up to one. -/
 +TheoremDoc ProbGame.prob_iff as "prob_iff" in "Probability" insert "prob_iff"
 +
-+/-- A distribution on Bool has total mass one. -/
++/-- The two masses of a probability distribution on `Bool` add up to one. -/
 +TheoremDoc ProbGame.mass_total as "mass_total" in "Probability" insert "mass_total"
 +
-+/-- A mass of a distribution is at most one. -/
++/-- Each mass of a probability distribution is at most one. -/
 +TheoremDoc ProbGame.mass_le_one as "mass_le_one" in "Probability" insert "mass_le_one"
 +
-+/-- A mass of a distribution is finite (masses are numbers in [0, ∞], and ⊤ is ∞). -/
++/-- Each mass of a probability distribution is finite. Masses take values in `[0, ∞]`, and `⊤` is another notation for `∞`. -/
 +TheoremDoc ProbGame.mass_ne_top as "mass_ne_top" in "Probability" insert "mass_ne_top"
 +
-+/-- What is not at b lies at !b. -/
++/-- In a probability distribution on `Bool`, the mass at `b` is one minus the mass at `!b`. -/
 +TheoremDoc ProbGame.mass_not as "mass_not" in "Probability" insert "mass_not"
 +
 +/-- `ext x`
@@ -248,10 +248,10 @@ index 0000000..9ad6a2c
 +On a countable discrete sample space, measures are equal if they agree on the mass of every singleton. For functions, compare their values at each input. -/
 +TacticDoc «ext» insert "ext $_"
 +
-+/-- Two distributions on Bool (total mass one, [IsProbabilityMeasure P]) are the same when they have the same mass at true. Not for any measure on Bool: there the mass at false is free. -/
++/-- Two probability distributions on `Bool` are equal if they have the same mass at `true`. This fails for general measures, whose mass at `false` is not determined by the mass at `true`. -/
 +TheoremDoc ProbGame.bool_ext as "bool_ext" in "Probability" insert "bool_ext"
 +
-+/-- The definition of a point mass: one at its point, zero elsewhere. -/
++/-- A point mass gives mass one to its own point and zero to every other point. -/
 +TheoremDoc ProbGame.dirac_apply as "dirac_apply" in "Probability" insert "dirac_apply"
 +
 +/-- The mass of a point mass at true. -/
@@ -260,19 +260,19 @@ index 0000000..9ad6a2c
 +/-- The mass of a point mass at false. -/
 +TheoremDoc ProbGame.dirac_false as "dirac_false" in "Probability" insert "dirac_false"
 +
-+/-- A point mass at its point (on Bool; it holds for every type). -/
++/-- A point mass has mass one at its own point. -/
 +TheoremDoc ProbGame.dirac_self as "dirac_self" in "Probability" insert "dirac_self"
 +
-+/-- The definition of a move: the mass at b is the sum of the masses of the points a with f a = b. -/
++/-- The mapped measure `P.map f` has at `b` the sum of the masses of all points `a` with `f a = b`. -/
 +TheoremDoc ProbGame.map_apply as "map_apply" in "Probability" insert "map_apply"
 +
-+/-- A sum over the points with f a = b, as a sum over all points with a test. -/
++/-- A sum over the points with `f a = b` equals a sum over all points in which the other terms are replaced by zero. -/
 +TheoremDoc ProbGame.sum_with as "sum_with" in "Probability" insert "sum_with"
 +
-+/-- A move on Bool, written out. -/
++/-- The mass of a mapped measure on `Bool`, written as a sum of two terms. -/
 +TheoremDoc ProbGame.map_bool as "map_bool" in "Probability" insert "map_bool"
 +
-+/-- A move that does nothing. -/
++/-- Mapping a measure by the identity function changes nothing. -/
 +TheoremDoc ProbGame.map_id as "map_id" in "Probability" insert "map_id"
 +
 +/-- `simp_rw [h₁, h₂, …]`
@@ -285,28 +285,28 @@ index 0000000..9ad6a2c
 +Simplify with the standard Lean simplifier. Supply extra rules with `simp [h]`, or limit the rules with `simp only [h]`. -/
 +TacticDoc «simp»
 +
-+/-- Not brings the mass at false to true. -/
++/-- After mapping by `not`, the mass at `true` is the original mass at `false`. -/
 +TheoremDoc ProbGame.map_not_true as "map_not_true" in "Probability" insert "map_not_true"
 +
-+/-- A move on a point mass moves the point. -/
++/-- Mapping the point mass at `a` by `f` gives the point mass at `f a`. -/
 +TheoremDoc ProbGame.map_dirac as "map_dirac" in "Probability" insert "map_dirac"
 +
-+/-- A constant move sends all the mass to one point. -/
++/-- Mapping a probability distribution by a constant function puts all the mass on one point. -/
 +TheoremDoc ProbGame.map_const as "map_const" in "Probability" insert "ProbGame.map_const"
 +
-+/-- Two moves are one move. -/
++/-- Mapping by `f` and then by `g` is the same as mapping once by their composition. -/
 +TheoremDoc ProbGame.map_map as "map_map" in "Probability" insert "map_map"
 +
-+/-- The definition of a bind: the mass at b is the sum over the first steps a of the mass of a times the mass of κ a at b. -/
++/-- The mass of a two-stage experiment at `b` is a sum over the first outcomes `a`. Each term multiplies the mass of `a` by the mass of `κ a` at `b`. -/
 +TheoremDoc ProbGame.bind_apply as "bind_apply" in "Probability" insert "bind_apply"
 +
-+/-- The mass of a bind at true, the way through true (mass P {true}, then κ true {true}) and the way through false. -/
++/-- The mass of a two-stage experiment at `true` has two terms, one for a first draw of `true` and one for a first draw of `false`. -/
 +TheoremDoc ProbGame.bind_true as "bind_true" in "Probability" insert "bind_true"
 +
-+/-- Draw and give back, that is P itself. -/
++/-- Drawing from `P` and returning the result gives `P` itself. -/
 +TheoremDoc ProbGame.bind_dirac as "bind_dirac" in "Probability" insert "bind_dirac"
 +
-+/-- A move as a do_draw block. -/
++/-- Drawing from `P` and returning `f x` is the same as mapping `P` by `f`. -/
 +TheoremDoc ProbGame.bind_dirac_eq_map as "bind_dirac_eq_map" in "Probability" insert "bind_dirac_eq_map"
 +
 +/-- `ring`
@@ -314,16 +314,16 @@ index 0000000..9ad6a2c
 +Proves an equation that holds by computing with + and * alone (commutative, associative, distributive, powers), whatever the letters are. -/
 +TacticDoc «ring» insert "ring"
 +
-+/-- Throwing a point mass is no throw. -/
++/-- Drawing from the point mass at `a` always gives `a`, so the experiment continues with `κ a`. -/
 +TheoremDoc ProbGame.dirac_bind as "dirac_bind" in "Probability" insert "dirac_bind"
 +
-+/-- A move on a throw goes into the result. -/
++/-- Mapping the first draw by `f` is the same as using `f x` in the second stage. -/
 +TheoremDoc ProbGame.bind_map as "bind_map" in "Probability" insert "ProbGame.bind_map"
 +
-+/-- A move after a do_draw block goes into it. -/
++/-- Mapping the result of a two-stage experiment is the same as mapping the result of its second stage. -/
 +TheoremDoc ProbGame.map_bind as "map_bind" in "Probability" insert "ProbGame.map_bind"
 +
-+/-- A do_draw block in a do_draw block is one do_draw block. -/
++/-- Nested `do_draw` blocks can be flattened into a single `do_draw` block. -/
 +TheoremDoc ProbGame.bind_bind as "bind_bind" in "Probability" insert "bind_bind"
 +
 +/-- `push_cast`
@@ -331,109 +331,109 @@ index 0000000..9ad6a2c
 +Moves the arrows ↑ inward, from a cast of a computation to a computation with casts: (↑(p * q) : ℝ≥0∞) (compute in I, then make a mass) becomes ↑p * ↑q (make masses, then compute in ℝ≥0∞); (↑(n + 1) : ℝ) becomes ↑n + 1. Afterwards the rules of the target type apply. -/
 +TacticDoc «push_cast» insert "push_cast"
 +
-+/-- A product of numbers in [0, 1], as a mass. -/
++/-- The mass of a product of two numbers in `[0, 1]` is the product of their masses. -/
 +TheoremDoc ProbGame.mass_mul as "mass_mul" in "Probability" insert "mass_mul"
 +
-+/-- The number 0, as a mass. -/
++/-- The number 0 in `[0, 1]` becomes the mass 0. -/
 +TheoremDoc ProbGame.mass_zero as "mass_zero" in "Probability" insert "mass_zero"
 +
-+/-- The number 1, as a mass. -/
++/-- The number 1 in `[0, 1]` becomes the mass 1. -/
 +TheoremDoc ProbGame.mass_one as "mass_one" in "Probability" insert "mass_one"
 +
-+/-- The mass of a power. -/
++/-- The mass of a power is the same power of the mass. -/
 +TheoremDoc ProbGame.mass_pow as "mass_pow" in "Probability" insert "mass_pow"
 +
-+/-- As masses, numbers of [0, 1] keep their order. -/
++/-- Reading numbers in `[0, 1]` as masses preserves their order. -/
 +TheoremDoc ProbGame.mass_le_mass as "mass_le_mass" in "Probability" insert "mass_le_mass"
 +
-+/-- A number of [0, 1] is at most one. -/
++/-- Every number in `[0, 1]` is at most one. -/
 +TheoremDoc ProbGame.le_one_I as "le_one_I" in "Probability" insert "le_one_I"
 +
-+/-- A number of [0, 1] is at most one as a mass. -/
++/-- Every number in `[0, 1]`, read as a mass, is at most one. -/
 +TheoremDoc ProbGame.mass_I_le_one as "mass_I_le_one" in "Probability" insert "mass_I_le_one"
 +
-+/-- The rest of p to one, as a mass. -/
++/-- The complement `σ p`, read as a mass, is one minus the mass of `p`. -/
 +TheoremDoc ProbGame.mass_symm as "mass_symm" in "Probability" insert "mass_symm"
 +
-+/-- The rest of the rest, 1 - (1 - p) = p. -/
++/-- Taking the complement twice gives back `p`, since `1 - (1 - p) = p`. -/
 +TheoremDoc ProbGame.symm_twice as "symm_twice" in "Probability" insert "symm_twice"
 +
-+/-- A number in [0, 1] is a finite mass. -/
++/-- Every number in `[0, 1]`, read as a mass, is finite. -/
 +TheoremDoc ProbGame.mass_finite as "mass_finite" in "Probability" insert "mass_finite"
 +
-+/-- What is left to one. -/
++/-- If a mass and `p` add up to one, that mass is the complement `σ p`. -/
 +TheoremDoc ProbGame.eq_symm_of_add as "eq_symm_of_add" in "Probability" insert "eq_symm_of_add"
 +
-+/-- A number ≠ 0 is a mass ≠ 0. -/
++/-- A nonzero number in `[0, 1]` is a nonzero mass. -/
 +TheoremDoc ProbGame.mass_ne_zero as "mass_ne_zero" in "Probability" insert "mass_ne_zero"
 +
-+/-- Multiplied and divided away: for b neither 0 nor ∞. -/
++/-- Multiplying by `b` and then dividing by `b` cancels when `b` is neither 0 nor `∞`. -/
 +TheoremDoc ENNReal.mul_div_cancel_right as "ENNReal.mul_div_cancel_right" in "Mathematics" insert "ENNReal.mul_div_cancel_right"
 +
-+/-- A mass, taken and divided away again. -/
++/-- If `p` is not zero, multiplying by `p` and then dividing by `p` changes nothing. -/
 +TheoremDoc ProbGame.mass_mul_div as "mass_mul_div" in "Probability" insert "mass_mul_div"
 +
 +/-- The complementary probabilities `p` and `σ p` have masses adding to one. -/
 +TheoremDoc ProbGame.add_symm_eq_one as "add_symm_eq_one" in "Probability" insert "add_symm_eq_one"
 +
-+/-- The rest of the rest, as a mass. -/
++/-- Subtracting the mass of the complement `σ p` from one gives the mass of `p`. -/
 +TheoremDoc ProbGame.one_sub_symm as "one_sub_symm" in "Probability" insert "one_sub_symm"
 +
-+/-- Two measures added: their masses add up (from Mathlib). -/
++/-- The mass of a sum of two measures is the sum of their masses. -/
 +TheoremDoc add_apply as "add_apply" in "Mathematics" insert "add_apply"
 +
-+/-- A measure times a number c: every mass times c (from Mathlib). -/
++/-- Multiplying a measure by `c` multiplies each of its masses by `c`. -/
 +TheoremDoc smul_apply as "smul_apply" in "Mathematics" insert "smul_apply"
 +
-+/-- Between two numbers, • is the product (from Mathlib). -/
++/-- Between two numbers, `•` is ordinary multiplication. -/
 +TheoremDoc smul_eq_mul as "smul_eq_mul" in "Mathematics" insert "smul_eq_mul"
 +
-+/-- Ber p is two point masses, p at true and σ p at false. -/
++/-- The distribution `Ber p` is a sum of two point masses, with weight `p` at `true` and weight `σ p` at `false`. -/
 +TheoremDoc ProbGame.Ber_def as "Ber_def" in "Probability" insert "Ber_def"
 +
-+/-- The mass of Ber p at true. -/
++/-- The mass of `Ber p` at `true` is `p`. -/
 +TheoremDoc ProbGame.Ber_true as "Ber_true" in "Probability" insert "Ber_true"
 +
-+/-- The mass of Ber p at false. -/
++/-- The mass of `Ber p` at `false` is `σ p`. -/
 +TheoremDoc ProbGame.Ber_false as "Ber_false" in "Probability" insert "Ber_false"
 +
-+/-- The total mass of Ber p is one. -/
++/-- The two masses of `Ber p` add up to one. -/
 +TheoremDoc ProbGame.Ber_total as "Ber_total" in "Probability" insert "Ber_total"
 +
-+/-- Ber p is a distribution. -/
++/-- The measure `Ber p` is a probability distribution. -/
 +TheoremDoc ProbGame.prob_Ber as "prob_Ber" in "Probability" insert "prob_Ber"
 +
-+/-- A distribution on Bool with mass p at true is Ber p. -/
++/-- A probability distribution on `Bool` with mass `p` at `true` equals `Ber p`. -/
 +TheoremDoc ProbGame.eq_Ber as "eq_Ber" in "Probability" insert "eq_Ber"
 +
-+/-- A trial whose result is not used changes nothing. -/
++/-- A trial whose result is never used can be removed. -/
 +TheoremDoc ProbGame.Ber_unused as "Ber_unused" in "Probability" insert "Ber_unused"
 +
-+/-- A trial that stays, when what flows to true is what flows back. -/
++/-- If the mass moving from `false` to `true` equals the mass moving from `true` to `false`, then the result still has the distribution `Ber p`. -/
 +TheoremDoc ProbGame.Ber_stays as "Ber_stays" in "Probability" insert "Ber_stays"
 +
-+/-- True counts 1. -/
++/-- The value `true` counts as 1. -/
 +TheoremDoc Bool.toNat_true as "Bool.toNat_true" in "Mathematics" insert "Bool.toNat_true"
 +
-+/-- False counts 0. -/
++/-- The value `false` counts as 0. -/
 +TheoremDoc Bool.toNat_false as "Bool.toNat_false" in "Mathematics" insert "Bool.toNat_false"
 +
-+/-- A move of a sum is the sum of the moves (from Mathlib). -/
++/-- Mapping a sum of two measures gives the sum of the mapped measures. -/
 +TheoremDoc ProbGame.map_add as "map_add" in "Probability" insert "ProbGame.map_add"
 +
-+/-- A move of a multiple is the multiple of the move (from Mathlib). -/
++/-- Scaling a measure and then mapping it is the same as mapping it and then scaling the result. -/
 +TheoremDoc ProbGame.map_smul as "map_smul" in "Probability" insert "ProbGame.map_smul"
 +
-+/-- A draw that starts with Ber p, at any point, through true and through false. -/
++/-- The mass at any point of an experiment starting with `Ber p` has two terms, one for a first draw of `true` and one for `false`. -/
 +TheoremDoc ProbGame.Ber_bind_apply as "Ber_bind_apply" in "Probability" insert "Ber_bind_apply"
 +
-+/-- No throw, surely 0. -/
++/-- With no trials, the count is certainly zero. -/
 +TheoremDoc ProbGame.binomial_zero as "binomial_zero" in "Probability" insert "binomial_zero"
 +
-+/-- One throw more. -/
++/-- For one more trial, draw it first and add its result to the count of the other trials. -/
 +TheoremDoc ProbGame.binomial_succ as "binomial_succ" in "Probability" insert "binomial_succ"
 +
-+/-- One trial, counted. -/
++/-- Counting the successes in one trial maps `Ber p` to the numbers 0 and 1. -/
 +TheoremDoc ProbGame.binomial_one as "binomial_one" in "Probability" insert "binomial_one"
 +
 +/-- `induction' n with n ih`
@@ -441,244 +441,244 @@ index 0000000..9ad6a2c
 +Induction on the natural number n: first the goal for 0, then the goal for n + 1, with the hypothesis ih for n. On a list l: induction' l with y l ih, first the goal for [], then for y :: l. With generalizing S: ih for every S, not only for this one (Binomial). -/
 +TacticDoc «induction'»
 +
-+/-- The last two summands swapped. -/
++/-- The last two terms of a sum of three can be swapped. -/
 +TheoremDoc add_right_comm as "add_right_comm" in "Mathematics" insert "add_right_comm"
 +
 +/-- Add independent binomial counts with the same success probability. The resulting trial count is the sum of the two trial counts. -/
 +TheoremDoc ProbGame.binomial_add as "binomial_add" in "Probability" insert "binomial_add"
 +
-+/-- No draw: the empty list. -/
++/-- With no draws, the result is certainly the empty list. -/
 +TheoremDoc ProbGame.iidSequence_zero as "iidSequence_zero" in "Probability" insert "iidSequence_zero"
 +
-+/-- One draw in front, then n more. -/
++/-- For one more draw, draw the first entry and then the remaining `n` entries. -/
 +TheoremDoc ProbGame.iidSequence_succ as "iidSequence_succ" in "Probability" insert "iidSequence_succ"
 +
-+/-- Counting true in a list. -/
++/-- Adding an entry to the front of a list raises the count of `true` by one exactly when that entry is `true`. -/
 +TheoremDoc ProbGame.count_true_cons as "count_true_cons" in "Probability" insert "count_true_cons"
 +
-+/-- Nothing to count in the empty list. -/
++/-- Every value occurs zero times in the empty list. -/
 +TheoremDoc List.count_nil as "List.count_nil" in "Mathematics" insert "List.count_nil"
 +
-+/-- Binomial counts the true in n trials. -/
++/-- The distribution `binomial p n` is the law of the number of `true` results in `n` independent trials. -/
 +TheoremDoc ProbGame.binomial_eq_count as "binomial_eq_count" in "Probability" insert "binomial_eq_count"
 +
-+/-- Counting false in a list. -/
++/-- Adding an entry to the front of a list raises the count of `false` by one exactly when that entry is `false`. -/
 +TheoremDoc ProbGame.count_false_cons as "count_false_cons" in "Probability" insert "count_false_cons"
 +
-+/-- One more in front, one more factor. -/
++/-- Adding an entry to the front of a list multiplies its probability by the mass of that entry. -/
 +TheoremDoc ProbGame.mass_cons as "mass_cons" in "Probability" insert "mass_cons"
 +
-+/-- The empty list has length 0. -/
++/-- The empty list has length zero. -/
 +TheoremDoc List.length_nil as "List.length_nil" in "Mathematics" insert "List.length_nil"
 +
-+/-- One entry in front: one longer. -/
++/-- Adding an entry to the front of a list increases its length by one. -/
 +TheoremDoc List.length_cons as "List.length_cons" in "Mathematics" insert "List.length_cons"
 +
-+/-- Each trial is true or false. -/
++/-- The numbers of `true` and `false` entries add up to the length of the list. -/
 +TheoremDoc ProbGame.count_add as "count_add" in "Probability" insert "count_add"
 +
-+/-- Adding and taking away. -/
++/-- Adding a number and then subtracting it again gives back the other number. -/
 +TheoremDoc Nat.add_sub_cancel_left as "Nat.add_sub_cancel_left" in "Mathematics" insert "Nat.add_sub_cancel_left"
 +
-+/-- The rest is false. -/
++/-- The number of `false` entries is the length of the list minus the number of `true` entries. -/
 +TheoremDoc ProbGame.count_false_eq as "count_false_eq" in "Probability" insert "count_false_eq"
 +
-+/-- The empty list, surely. -/
++/-- With no draws, the empty list has mass one. -/
 +TheoremDoc ProbGame.iidSequence_zero_apply_nil as "iidSequence_zero_apply_nil" in "Probability" insert "iidSequence_zero_apply_nil"
 +
-+/-- The zeroth power. -/
++/-- The zeroth power of any number is one. -/
 +TheoremDoc pow_zero as "pow_zero" in "Mathematics" insert "pow_zero"
 +
-+/-- The mass of a list: a product. -/
++/-- The mass of a list of independent draws is the mass of its first entry times the mass of the rest. -/
 +TheoremDoc ProbGame.iidSequence_succ_apply_cons as "iidSequence_succ_apply_cons" in "Probability" insert "iidSequence_succ_apply_cons"
 +
-+/-- The mass of a list. -/
++/-- A list of independent `Ber p` draws has one factor `p` for each `true` and one factor `σ p` for each `false`. -/
 +TheoremDoc ProbGame.iidSequence_Ber_apply as "iidSequence_Ber_apply" in "Probability" insert "iidSequence_Ber_apply"
 +
-+/-- No trial: one list, the empty one. -/
++/-- With no trials, the empty list is the only list with no successes. -/
 +TheoremDoc ProbGame.card_lists_zero_zero as "card_lists_zero_zero" in "Probability" insert "card_lists_zero_zero"
 +
-+/-- No trial: no list with a true. -/
++/-- With no trials, no list contains a success. -/
 +TheoremDoc ProbGame.card_lists_zero_succ as "card_lists_zero_succ" in "Probability" insert "card_lists_zero_succ"
 +
-+/-- No true: false in front. -/
++/-- A nonempty list without successes starts with `false`. Removing this entry does not change the number of such lists. -/
 +TheoremDoc ProbGame.card_lists_succ_zero as "card_lists_succ_zero" in "Probability" insert "card_lists_succ_zero"
 +
-+/-- One trial more: true in front, or false in front. -/
++/-- The lists for one more trial start with either `true` or `false`. Add the numbers of lists of the two kinds. -/
 +TheoremDoc ProbGame.card_lists_succ_succ as "card_lists_succ_succ" in "Probability" insert "card_lists_succ_succ"
 +
-+/-- None of n: one way. -/
++/-- There is exactly one way to choose nothing from `n` objects. -/
 +TheoremDoc Nat.choose_zero_right as "Nat.choose_zero_right" in "Mathematics" insert "Nat.choose_zero_right"
 +
-+/-- Something out of nothing: no way. -/
++/-- There is no way to choose at least one object from an empty collection. -/
 +TheoremDoc Nat.choose_zero_succ as "Nat.choose_zero_succ" in "Mathematics" insert "Nat.choose_zero_succ"
 +
-+/-- Pascal's triangle. -/
++/-- Pascal’s identity. Each entry of Pascal’s triangle is the sum of the two entries above it. -/
 +TheoremDoc Nat.choose_succ_succ' as "Nat.choose_succ_succ'" in "Mathematics" insert "Nat.choose_succ_succ'"
 +
-+/-- Counting the lists. -/
++/-- The number of Boolean lists of length `n` with exactly `k` successes is the binomial coefficient `n.choose k`. -/
 +TheoremDoc ProbGame.card_lists as "card_lists" in "Probability" insert "card_lists"
 +
 +/-- For the same number of independent trials with the same success probability, every list with `k` successes has the same mass. -/
 +TheoremDoc ProbGame.mass_of_count as "mass_of_count" in "Probability" insert "mass_of_count"
 +
-+/-- One more: after the move 1 + f, the mass at k + 1 is the mass of f at k. -/
++/-- Adding one to every value of `f` shifts the distribution, so the mass at `k + 1` is the old mass at `k`. -/
 +TheoremDoc ProbGame.map_one_add_apply_succ as "map_one_add_apply_succ" in "Probability" insert "map_one_add_apply_succ"
 +
 +/-- Condition on the first toss. A success leaves one fewer success to count in the remaining trials. -/
 +TheoremDoc ProbGame.iidSequence_map_count_succ_succ as "iidSequence_map_count_succ_succ" in "Probability" insert "iidSequence_map_count_succ_succ"
 +
-+/-- No trial: only the empty list. -/
++/-- With no trials and no successes, the sum has a single term for the empty list. -/
 +TheoremDoc ProbGame.sum_lists_zero_zero as "sum_lists_zero_zero" in "Probability" insert "sum_lists_zero_zero"
 +
-+/-- No trial has k + 1 times true: an empty sum. -/
++/-- With no trials there is no list with `k + 1` successes, so the sum is zero. -/
 +TheoremDoc ProbGame.sum_lists_zero_succ as "sum_lists_zero_succ" in "Probability" insert "sum_lists_zero_succ"
 +
-+/-- One trial more, no true: false in front. -/
++/-- For one more trial and no successes, every list in the sum starts with `false`. -/
 +TheoremDoc ProbGame.sum_lists_succ_zero as "sum_lists_succ_zero" in "Probability" insert "sum_lists_succ_zero"
 +
-+/-- One trial more: true in front, or false in front. -/
++/-- For one more trial, split the sum into the lists starting with `true` and those starting with `false`. -/
 +TheoremDoc ProbGame.sum_lists_succ_succ as "sum_lists_succ_succ" in "Probability" insert "sum_lists_succ_succ"
 +
-+/-- A factor into the sum. -/
++/-- A common factor can be moved inside a finite sum. -/
 +TheoremDoc Finset.mul_sum as "Finset.mul_sum" in "Mathematics" insert "Finset.mul_sum"
 +
-+/-- The point mass at 0 has nothing at k + 1. -/
++/-- The point mass at 0 has mass zero at `k + 1`. -/
 +TheoremDoc ProbGame.dirac_zero_succ as "dirac_zero_succ" in "Probability" insert "dirac_zero_succ"
 +
-+/-- One trial more, no true: the first is false (as the level before, with 0). -/
++/-- For one more trial, no successes occur only if the first trial fails and the remaining trials contain no success. -/
 +TheoremDoc ProbGame.iidSequence_map_count_succ_zero as "iidSequence_map_count_succ_zero" in "Probability" insert "iidSequence_map_count_succ_zero"
 +
-+/-- The mass of k times true is the sum over the lists with k times true. -/
++/-- The probability of exactly `k` successes is the sum of the masses of all lists with `k` successes. -/
 +TheoremDoc ProbGame.iidSequence_map_count_apply as "iidSequence_map_count_apply" in "Probability" insert "iidSequence_map_count_apply"
 +
-+/-- A sum of equal terms: their number times the term. -/
++/-- If all lists in the sum contribute the same value, the sum is the number of lists times that value. -/
 +TheoremDoc ProbGame.sum_lists as "sum_lists" in "Probability" insert "sum_lists"
 +
-+/-- The binomial formula. -/
++/-- The binomial formula gives the probability of exactly `k` successes in `k + m` independent trials. -/
 +TheoremDoc ProbGame.binomial_formula as "binomial_formula" in "Probability" insert "binomial_formula"
 +
-+/-- Given, from Mathlib: the definition of the uniform distribution, the counting measure conditioned on s. -/
++/-- The uniform distribution on a set is defined as the counting measure conditioned on that set. -/
 +TheoremDoc ProbGame.uniformOn_def as "uniformOn_def" in "Probability" insert "uniformOn_def"
 +
-+/-- From Mathlib: the counting measure counts the points of a Finset. -/
++/-- The counting measure of a finite set is its number of elements. -/
 +TheoremDoc MeasureTheory.Measure.count_apply_finset as "Measure.count_apply_finset" in "Mathematics" insert "Measure.count_apply_finset"
 +
-+/-- The counting measure on a finite set S is a dirac at each point of S. -/
++/-- The counting measure restricted to a finite set `S` is the sum of the point masses at the elements of `S`. -/
 +TheoremDoc ProbGame.count_restrict_finset as "count_restrict_finset" in "Probability" insert "count_restrict_finset"
 +
 +/-- For a nonempty finite set `S`, each point mass has weight `1 / #S` in the uniform law. The empty set gives the zero measure. -/
 +TheoremDoc ProbGame.uniformOn_eq_sum as "uniformOn_eq_sum" in "Probability" insert "uniformOn_eq_sum"
 +
-+/-- From Mathlib: a dirac at a set: the indicator of the set at its point. -/
++/-- The mass that a point mass gives to a set is the indicator function of the set evaluated at that point. -/
 +TheoremDoc MeasureTheory.Measure.dirac_apply as "Measure.dirac_apply" in "Mathematics" insert "Measure.dirac_apply"
 +
-+/-- The indicator: f on s, zero elsewhere. -/
++/-- The indicator of `f` on `s` equals `f` on `s` and zero elsewhere. -/
 +TheoremDoc Set.indicator_apply as "Set.indicator_apply" in "Mathematics" insert "Set.indicator_apply"
 +
-+/-- The function 1, at a point: 1. -/
++/-- The constant function 1 has the value 1 at every point. -/
 +TheoremDoc Pi.one_apply as "Pi.one_apply" in "Mathematics" insert "Pi.one_apply"
 +
-+/-- A point of a Finset, as a set: the same. -/
++/-- A point belongs to a `Finset` exactly when it belongs to the corresponding set. -/
 +TheoremDoc Finset.mem_coe as "Finset.mem_coe" in "Mathematics" insert "Finset.mem_coe"
 +
-+/-- A dirac at a finite set. -/
++/-- A point mass gives a finite set mass one if its point belongs to the set, and zero otherwise. -/
 +TheoremDoc ProbGame.dirac_apply_finset as "dirac_apply_finset" in "Probability" insert "dirac_apply_finset"
 +
-+/-- From Mathlib: a sum of measures, at a set: the sum of the masses. -/
++/-- The mass that a sum of measures gives to a set is the sum of the individual masses. -/
 +TheoremDoc sum_apply as "sum_apply" in "Mathematics" insert "sum_apply"
 +
-+/-- Summing ones counts. -/
++/-- Adding a one for every element with a property counts those elements. -/
 +TheoremDoc Finset.sum_boole as "Finset.sum_boole" in "Mathematics" insert "Finset.sum_boole"
 +
-+/-- The points of s that lie in t: s ∩ t. -/
++/-- The elements of `s` that also belong to `t` form the intersection `s ∩ t`. -/
 +TheoremDoc Finset.filter_mem_eq_inter as "Finset.filter_mem_eq_inter" in "Mathematics" insert "Finset.filter_mem_eq_inter"
 +
-+/-- Diracs count. -/
++/-- The sum of the point masses at the elements of `S` gives a finite set `T` the mass `#(S ∩ T)`. -/
 +TheoremDoc ProbGame.sum_dirac_apply as "sum_dirac_apply" in "Probability" insert "sum_dirac_apply"
 +
-+/-- Dividing is multiplying by the inverse. -/
++/-- Dividing by a number is the same as multiplying by its reciprocal. -/
 +TheoremDoc ENNReal.div_eq_inv_mul as "ENNReal.div_eq_inv_mul" in "Mathematics" insert "ENNReal.div_eq_inv_mul"
 +
-+/-- The uniform distribution on a finite set S, at T: the share of S in T. -/
++/-- The uniform distribution on a finite set `S` gives `T` the fraction of elements of `S` that lie in `T`. -/
 +TheoremDoc ProbabilityTheory.uniformOn_apply_finset as "uniformOn_apply_finset" in "Mathematics" insert "uniformOn_apply_finset"
 +
-+/-- One point: as a Finset made a set, or as a set. -/
++/-- Converting a one-element `Finset` to a set gives the corresponding singleton set. -/
 +TheoremDoc Finset.coe_singleton as "Finset.coe_singleton" in "Mathematics" insert "Finset.coe_singleton"
 +
-+/-- A point of s: in s, it stays. -/
++/-- If a point belongs to `s`, then intersecting `s` with its singleton leaves that singleton. -/
 +TheoremDoc Finset.inter_singleton_of_mem as "Finset.inter_singleton_of_mem" in "Mathematics" insert "Finset.inter_singleton_of_mem"
 +
-+/-- A set of one point. -/
++/-- A singleton has exactly one element. -/
 +TheoremDoc Finset.card_singleton as "Finset.card_singleton" in "Mathematics" insert "Finset.card_singleton"
 +
-+/-- One, as a mass. -/
++/-- The natural number 1 becomes the number 1 in the target type. -/
 +TheoremDoc Nat.cast_one as "Nat.cast_one" in "Mathematics" insert "Nat.cast_one"
 +
-+/-- One point of S. -/
++/-- The uniform distribution on `S` gives each element of `S` the mass `1 / #S`. -/
 +TheoremDoc ProbGame.uniformOn_apply_singleton as "uniformOn_apply_singleton" in "Probability" insert "uniformOn_apply_singleton"
 +
-+/-- The property after ∩, or before it: the same. -/
++/-- Selecting elements by a property can be done before or after an intersection. -/
 +TheoremDoc Finset.inter_filter as "Finset.inter_filter" in "Mathematics" insert "Finset.inter_filter"
 +
-+/-- The points of s and of s: those of s. -/
++/-- The intersection of a set with itself is the same set. -/
 +TheoremDoc Finset.inter_self as "Finset.inter_self" in "Mathematics" insert "Finset.inter_self"
 +
-+/-- The points of S with the property p lie in S. -/
++/-- Intersecting `S` with a selection of its own elements gives that selection. -/
 +TheoremDoc ProbGame.inter_filter_self as "inter_filter_self" in "Probability" insert "inter_filter_self"
 +
-+/-- To b goes the mass of the preimage of b. -/
++/-- The mapped measure gives `b` the mass of its preimage. -/
 +TheoremDoc ProbGame.map_apply_preimage as "map_apply_preimage" in "Probability" insert "map_apply_preimage"
 +
-+/-- The preimage of b: the points that g sends to b. -/
++/-- The preimage of `{b}` consists of the points that `g` sends to `b`. -/
 +TheoremDoc Set.preimage_singleton as "Set.preimage_singleton" in "Mathematics" insert "Set.preimage_singleton"
 +
-+/-- The uniform distribution on S sees only the part of T in S. -/
++/-- The uniform distribution on `S` gives `T` the same mass as the part of `T` inside `S`. -/
 +TheoremDoc ProbGame.uniformOn_inter_finset as "uniformOn_inter_finset" in "Probability" insert "uniformOn_inter_finset"
 +
-+/-- The points of s with the property p. -/
++/-- The intersection of `s` with the set given by a property `p` consists of the elements of `s` that satisfy `p`. -/
 +TheoremDoc Set.inter_ofPred_eq_sep as "Set.inter_ofPred_eq_sep" in "Mathematics" insert "Set.inter_ofPred_eq_sep"
 +
-+/-- A finite set with a property, as a set. -/
++/-- Selecting elements of a `Finset` by a property agrees with the same selection for sets. -/
 +TheoremDoc Finset.coe_filter as "Finset.coe_filter" in "Mathematics" insert "Finset.coe_filter"
 +
-+/-- A map of the uniform distribution on S, at b: the mass of the points of S that g sends to b. -/
++/-- After mapping the uniform distribution on `S` by `g`, the mass at `b` is the mass of the elements of `S` that `g` sends to `b`. -/
 +TheoremDoc ProbGame.map_uniformOn_apply_singleton as "map_uniformOn_apply_singleton" in "Probability" insert "map_uniformOn_apply_singleton"
 +
-+/-- Laplace for a map. -/
++/-- For a uniform draw from `S`, the probability of `g a = b` is the number of favourable elements divided by the size of `S`. -/
 +TheoremDoc ProbGame.uniformOn_bind_dirac_apply as "uniformOn_bind_dirac_apply" in "Probability" insert "uniformOn_bind_dirac_apply"
 +
-+/-- The definition of urn: all balls. -/
++/-- The urn is defined as the finite set of all balls. -/
 +TheoremDoc ProbGame.urn_def as "urn_def" in "Probability" insert "urn_def"
 +
-+/-- All points of a finite type: as many as the type has. -/
++/-- The set of all elements of a finite type has as many elements as the type. -/
 +TheoremDoc Finset.card_univ as "Finset.card_univ" in "Mathematics" insert "Finset.card_univ"
 +
-+/-- The points of α ⊕ β: those of α and those of β. -/
++/-- The size of the disjoint union `α ⊕ β` is the sum of the sizes of `α` and `β`. -/
 +TheoremDoc Fintype.card_sum as "Fintype.card_sum" in "Mathematics" insert "Fintype.card_sum"
 +
-+/-- Fin n has n points, 0, 1, …, n - 1. -/
++/-- The type `Fin n` has the `n` elements 0, 1, …, n - 1. -/
 +TheoremDoc Fintype.card_fin as "Fintype.card_fin" in "Mathematics" insert "Fintype.card_fin"
 +
-+/-- The urn has t + f balls. -/
++/-- The urn contains `t + f` balls. -/
 +TheoremDoc ProbGame.card_urn as "card_urn" in "Probability" insert "card_urn"
 +
-+/-- Every point lies in univ. -/
++/-- Every element of a finite type belongs to `univ`. -/
 +TheoremDoc Finset.mem_univ as "Finset.mem_univ" in "Mathematics" insert "Finset.mem_univ"
 +
-+/-- Each ball is in the urn. -/
++/-- Every ball belongs to the urn. -/
 +TheoremDoc ProbGame.mem_urn as "mem_urn" in "Probability" insert "mem_urn"
 +
-+/-- Drawing from nothing: no way. -/
++/-- There is no way to draw at least one ball from an empty urn. -/
 +TheoremDoc Nat.zero_descFactorial_succ as "Nat.zero_descFactorial_succ" in "Mathematics" insert "Nat.zero_descFactorial_succ"
 +
-+/-- The first draw out of n + 1, then k more out of n. -/
++/-- Ordered draws of `k + 1` objects from `n + 1` have `n + 1` choices for the first draw, followed by `k` draws from the remaining `n`. -/
 +TheoremDoc Nat.succ_descFactorial_succ as "Nat.succ_descFactorial_succ" in "Mathematics" insert "Nat.succ_descFactorial_succ"
 +
-+/-- Adding and taking away. -/
++/-- Adding a number and then subtracting it again gives back the other number. -/
 +TheoremDoc Nat.add_sub_cancel as "Nat.add_sub_cancel" in "Mathematics" insert "Nat.add_sub_cancel"
 +
-+/-- The first factor of the falling factorial. -/
++/-- The first factor `n` can be split off from a falling factorial. -/
 +TheoremDoc ProbGame.descFactorial_succ_eq_mul as "descFactorial_succ_eq_mul" in "Probability" insert "descFactorial_succ_eq_mul"
 +
 +/-- `intro x h`
@@ -686,10 +686,10 @@ index 0000000..9ad6a2c
 +For a goal ∀ x, A x → B x (or Set.MapsTo g A B, which says this): takes a point x and the assumption h : A x, and leaves the goal B x. -/
 +TacticDoc «intro»
 +
-+/-- No point in common: what is in s is not in t. -/
++/-- Two finite sets are disjoint exactly when no element of `s` belongs to `t`. -/
 +TheoremDoc Finset.disjoint_left as "Finset.disjoint_left" in "Mathematics" insert "Finset.disjoint_left"
 +
-+/-- In the image of s: the value of a point of s. -/
++/-- An element belongs to the image of `s` exactly when it is the value of some element of `s`. -/
 +TheoremDoc Finset.mem_image as "Finset.mem_image" in "Mathematics" insert "Finset.mem_image"
 +
 +/-- `obtain ⟨x, hx, h⟩ := h`
@@ -697,52 +697,52 @@ index 0000000..9ad6a2c
 +Takes an assumption apart: h : ∃ x ∈ s, P x gives a point x, hx : x ∈ s and P x; h : A ∧ B gives A and B. rfl in place of a name for an equation x = e puts e for x everywhere. -/
 +TacticDoc «obtain»
 +
-+/-- Two lists with an entry in front are equal: the entries in front and the rest are. -/
++/-- Two nonempty lists are equal exactly when their first entries are equal and their tails are equal. -/
 +TheoremDoc List.cons.injEq as "List.cons.injEq" in "Mathematics" insert "List.cons.injEq"
 +
-+/-- Lists with different first entries are different. -/
++/-- If `a ≠ b`, the lists starting with `a` and the lists starting with `b` form disjoint sets. -/
 +TheoremDoc ProbGame.disjoint_image_cons as "disjoint_image_cons" in "Probability" insert "disjoint_image_cons"
 +
-+/-- The definition of nodupLists, one draw more: a ball a of S in front, then a list from the urn without it. -/
++/-- A list of `n + 1` distinct elements of `S` starts with some `a` in `S`, followed by a list of `n` distinct elements of `S` without `a`. -/
 +TheoremDoc ProbGame.nodupLists_succ as "nodupLists_succ" in "Probability" insert "nodupLists_succ"
 +
-+/-- A union of sets, no two with a point in common: their points added. -/
++/-- The size of a union of pairwise disjoint finite sets is the sum of their sizes. -/
 +TheoremDoc Finset.card_biUnion as "Finset.card_biUnion" in "Mathematics" insert "Finset.card_biUnion"
 +
-+/-- Sums with the same terms are equal. -/
++/-- Two sums over the same set are equal if their corresponding terms are equal. -/
 +TheoremDoc Finset.sum_congr as "Finset.sum_congr" in "Mathematics" insert "Finset.sum_congr"
 +
-+/-- An injective map: as many values as points. -/
++/-- The image of a finite set under an injective function has as many elements as the set. -/
 +TheoremDoc Finset.card_image_of_injective as "Finset.card_image_of_injective" in "Mathematics" insert "Finset.card_image_of_injective"
 +
-+/-- The same entry in front of two lists: equal only when the lists are. -/
++/-- Adding the same entry to the front of different lists gives different lists. -/
 +TheoremDoc List.cons_injective as "List.cons_injective" in "Mathematics" insert "List.cons_injective"
 +
-+/-- One draw more, counted: for each ball a in front, the lists from the urn without it. -/
++/-- To count the lists for one more draw, add up over each possible first ball `a` the number of lists drawn from the set without `a`. -/
 +TheoremDoc ProbGame.card_nodupLists_succ as "card_nodupLists_succ" in "Probability" insert "card_nodupLists_succ"
 +
-+/-- No draw, one list, the empty one. -/
++/-- With no draws, the empty list is the only possible sample. -/
 +TheoremDoc ProbGame.nodupLists_zero as "nodupLists_zero" in "Probability" insert "nodupLists_zero"
 +
-+/-- No ball drawn: one way. -/
++/-- There is exactly one way to draw no objects. -/
 +TheoremDoc Nat.descFactorial_zero as "Nat.descFactorial_zero" in "Mathematics" insert "Nat.descFactorial_zero"
 +
-+/-- A sum of terms that are all m: the number of terms times m. -/
++/-- If every term of a sum equals `m`, the sum is the number of terms times `m`. -/
 +TheoremDoc Finset.sum_const_nat as "Finset.sum_const_nat" in "Mathematics" insert "Finset.sum_const_nat"
 +
-+/-- One point taken out of s. -/
++/-- Removing an element of `s` reduces its size by one. -/
 +TheoremDoc Finset.card_erase_of_mem as "Finset.card_erase_of_mem" in "Mathematics" insert "Finset.card_erase_of_mem"
 +
-+/-- The number of lists. -/
++/-- The number of ordered samples of `n` distinct elements of `S` is the falling factorial `[#S]_n`. -/
 +TheoremDoc ProbGame.card_nodupLists as "card_nodupLists" in "Probability" insert "card_nodupLists"
 +
-+/-- In {b}: equal to b. -/
++/-- An element belongs to `{b}` exactly when it equals `b`. -/
 +TheoremDoc Finset.mem_singleton as "Finset.mem_singleton" in "Mathematics" insert "Finset.mem_singleton"
 +
-+/-- In a union: in one of its sets. -/
++/-- An element belongs to a union exactly when it belongs to at least one of the sets. -/
 +TheoremDoc Finset.mem_biUnion as "Finset.mem_biUnion" in "Mathematics" insert "Finset.mem_biUnion"
 +
-+/-- The same added on both sides: away. -/
++/-- A number added on the right of both sides of an equation can be cancelled. -/
 +TheoremDoc Nat.add_right_cancel_iff as "Nat.add_right_cancel_iff" in "Mathematics" insert "Nat.add_right_cancel_iff"
 +
 +/-- Each ordered sample in `nodupLists S n` has length `n`. -/
@@ -753,181 +753,181 @@ index 0000000..9ad6a2c
 +Turns the goal into False: from a contradiction everything follows. -/
 +TacticDoc «exfalso» insert "exfalso"
 +
-+/-- Nothing is in the empty list. -/
++/-- No element belongs to the empty list. -/
 +TheoremDoc List.not_mem_nil as "List.not_mem_nil" in "Mathematics" insert "List.not_mem_nil"
 +
-+/-- In s without a: in s. -/
++/-- Every element of `s` with `a` removed also belongs to `s`. -/
 +TheoremDoc Finset.mem_of_mem_erase as "Finset.mem_of_mem_erase" in "Mathematics" insert "Finset.mem_of_mem_erase"
 +
-+/-- In b :: l: b itself, or in l. -/
++/-- An element belongs to `b :: l` exactly when it equals `b` or belongs to `l`. -/
 +TheoremDoc List.mem_cons as "List.mem_cons" in "Mathematics" insert "List.mem_cons"
 +
-+/-- The balls of the list are in S. -/
++/-- Every element of an ordered sample from `S` belongs to `S`. -/
 +TheoremDoc ProbGame.mem_of_mem_nodupLists as "mem_of_mem_nodupLists" in "Probability" insert "mem_of_mem_nodupLists"
 +
 +/-- After erasing `a` from the finite set, the result no longer contains `a`. -/
 +TheoremDoc Finset.notMem_erase as "Finset.notMem_erase" in "Mathematics" insert "Finset.notMem_erase"
 +
-+/-- The empty list has nothing twice. -/
++/-- The empty list has no repeated entries. -/
 +TheoremDoc List.nodup_nil as "List.nodup_nil" in "Mathematics" insert "List.nodup_nil"
 +
-+/-- No repetition in a :: l: a is not in l, and no repetition in l. -/
++/-- The list `a :: l` has no repeated entries exactly when `a` is not in `l` and `l` has no repeated entries. -/
 +TheoremDoc List.nodup_cons as "List.nodup_cons" in "Mathematics" insert "List.nodup_cons"
 +
-+/-- No ball twice. -/
++/-- An ordered sample drawn without replacement has no repeated entries. -/
 +TheoremDoc ProbGame.nodup_of_mem_nodupLists as "nodup_of_mem_nodupLists" in "Probability" insert "nodup_of_mem_nodupLists"
 +
-+/-- The definition of hypergeometric. -/
++/-- The hypergeometric distribution draws an ordered sample uniformly from the urn and counts the successes in it. -/
 +TheoremDoc ProbGame.hypergeometric_def as "hypergeometric_def" in "Probability" insert "hypergeometric_def"
 +
-+/-- Counting. -/
++/-- The hypergeometric probability of `k` successes is the number of ordered samples with `k` successes divided by the number of all ordered samples. -/
 +TheoremDoc ProbGame.hypergeometric_apply as "hypergeometric_apply" in "Probability" insert "hypergeometric_apply"
 +
-+/-- Of one point, those with the property p. -/
++/-- Selecting by a property `p` from a singleton gives the singleton if its element satisfies `p`, and the empty set otherwise. -/
 +TheoremDoc Finset.filter_singleton as "Finset.filter_singleton" in "Mathematics" insert "Finset.filter_singleton"
 +
-+/-- The empty list mapped: empty. -/
++/-- Mapping a function over the empty list gives the empty list. -/
 +TheoremDoc List.map_nil as "List.map_nil" in "Mathematics" insert "List.map_nil"
 +
-+/-- If c holds: the first. -/
++/-- If the condition `c` holds, the conditional expression equals its first branch. -/
 +TheoremDoc ite_eq_left as "ite_eq_left" in "Mathematics" insert "ite_eq_left"
 +
-+/-- No Bools, one list, the empty one. -/
++/-- With no draws, the only list with an empty colour pattern is the empty list. -/
 +TheoremDoc ProbGame.map_isLeft_eq_nil as "map_isLeft_eq_nil" in "Probability" insert "map_isLeft_eq_nil"
 +
-+/-- And false: false. -/
++/-- The conjunction of any proposition with `False` is `False`. -/
 +TheoremDoc and_false as "and_false" in "Mathematics" insert "and_false"
 +
-+/-- No point has the property False. -/
++/-- Selecting elements by the property `False` gives the empty set. -/
 +TheoremDoc Finset.filter_false as "Finset.filter_false" in "Mathematics" insert "Finset.filter_false"
 +
-+/-- Nothing: no points. -/
++/-- The empty set has zero elements. -/
 +TheoremDoc Finset.card_empty as "Finset.card_empty" in "Mathematics" insert "Finset.card_empty"
 +
-+/-- The balls with Bool b in x :: l: those in l, and x if it has Bool b. -/
++/-- The number of balls of colour `b` in `x :: l` is their number in `l`, plus one if `x` has colour `b`. -/
 +TheoremDoc ProbGame.card_isLeft_mem_cons as "card_isLeft_mem_cons" in "Probability" insert "card_isLeft_mem_cons"
 +
-+/-- Mapped: the entry in front, then the rest. -/
++/-- To map a function over a nonempty list, apply it to the first entry and then map it over the rest. -/
 +TheoremDoc List.map_cons as "List.map_cons" in "Mathematics" insert "List.map_cons"
 +
-+/-- Counted in b :: l: in l, and one more if b is a. -/
++/-- The count of `a` in `b :: l` is its count in `l`, plus one if `b` equals `a`. -/
 +TheoremDoc List.count_cons as "List.count_cons" in "Mathematics" insert "List.count_cons"
 +
 +/-- The Boolean test `a == b` returns true exactly when `a = b`. -/
 +TheoremDoc beq_iff_eq as "beq_iff_eq" in "Mathematics" insert "beq_iff_eq"
 +
-+/-- A finite set has no points exactly when it is empty. -/
++/-- A finite set has zero elements exactly when it is empty. -/
 +TheoremDoc Finset.card_eq_zero as "Finset.card_eq_zero" in "Mathematics" insert "Finset.card_eq_zero"
 +
-+/-- No point of s has p exactly when the points of s with p form the empty set. -/
++/-- The elements of `s` with property `p` form the empty set exactly when no element of `s` satisfies `p`. -/
 +TheoremDoc Finset.filter_eq_empty_iff as "Finset.filter_eq_empty_iff" in "Mathematics" insert "Finset.filter_eq_empty_iff"
 +
-+/-- The balls with Bool b in a list without repeats: as many as b among its Bools. -/
++/-- In a list without repeated balls, the number of balls of colour `b` equals the count of `b` in its colour pattern. -/
 +TheoremDoc ProbGame.card_isLeft_mem as "card_isLeft_mem" in "Probability" insert "card_isLeft_mem"
 +
-+/-- Two properties one after the other: both at once. -/
++/-- Selecting by one property and then by another is the same as selecting by both at once. -/
 +TheoremDoc Finset.filter_filter as "Finset.filter_filter" in "Mathematics" insert "Finset.filter_filter"
 +
-+/-- The points without p: all, but those with p. -/
++/-- Removing the elements with property `p` leaves the elements that do not satisfy `p`. -/
 +TheoremDoc Finset.filter_not as "Finset.filter_not" in "Mathematics" insert "Finset.filter_not"
 +
-+/-- The points of t without those of s, counted. -/
++/-- If `s` is a subset of `t`, removing `s` from `t` leaves `#t - #s` elements. -/
 +TheoremDoc Finset.card_sdiff_of_subset as "Finset.card_sdiff_of_subset" in "Mathematics" insert "Finset.card_sdiff_of_subset"
 +
-+/-- The points of s with p are part of s. -/
++/-- The elements of `s` with property `p` form a subset of `s`. -/
 +TheoremDoc Finset.filter_subset as "Finset.filter_subset" in "Mathematics" insert "Finset.filter_subset"
 +
-+/-- In s, with the property p. -/
++/-- An element is selected from `s` exactly when it belongs to `s` and satisfies `p`. -/
 +TheoremDoc Finset.mem_filter as "Finset.mem_filter" in "Mathematics" insert "Finset.mem_filter"
 +
-+/-- The balls with Bool b not in l: those with Bool b, but those in l. -/
++/-- The number of balls of colour `b` outside `l` is the number of all balls of colour `b` minus those in `l`. -/
 +TheoremDoc ProbGame.card_isLeft_notMem as "card_isLeft_notMem" in "Probability" insert "card_isLeft_notMem"
 +
-+/-- The balls left with Bool b. -/
++/-- After drawing a sample with colour pattern `c`, the number of remaining balls of colour `b` is their original number minus the count of `b` in `c`. -/
 +TheoremDoc ProbGame.card_isLeft_notMem_eq_sub_count as "card_isLeft_notMem_eq_sub_count" in "Probability" insert "card_isLeft_notMem_eq_sub_count"
 +
-+/-- Lists with different rests are different. -/
++/-- If two tails are different, the sets of lists formed by adding a first entry to each are disjoint. -/
 +TheoremDoc ProbGame.disjoint_image_cons' as "disjoint_image_cons'" in "Probability" insert "disjoint_image_cons'"
 +
-+/-- The lists with the Bools b :: c: in front of each list l with the Bools c a ball with Bool b, not yet in l. -/
++/-- A sample with colour pattern `b :: c` consists of a sample `l` with colour pattern `c` and, in front of it, a ball of colour `b` that is not in `l`. -/
 +TheoremDoc ProbGame.map_isLeft_eq_cons as "map_isLeft_eq_cons" in "Probability" insert "map_isLeft_eq_cons"
 +
-+/-- One Bool more in front, counted: a ball with that Bool, not yet in the list. -/
++/-- To count samples with one more colour in front, add up for each shorter sample the balls of that colour that it does not contain. -/
 +TheoremDoc ProbGame.card_map_isLeft_eq_cons_eq_sum as "card_map_isLeft_eq_cons_eq_sum" in "Probability" insert "card_map_isLeft_eq_cons_eq_sum"
 +
-+/-- A sum of the same: the number of terms times it. -/
++/-- A sum of equal terms is the number of terms times that common value. -/
 +TheoremDoc Finset.sum_const as "Finset.sum_const" in "Mathematics" insert "Finset.sum_const"
 +
-+/-- One ball more. -/
++/-- Adding colour `b` in front of the pattern `c` multiplies the number of samples by the number of balls of colour `b` that remain. -/
 +TheoremDoc ProbGame.card_map_isLeft_eq_cons as "card_map_isLeft_eq_cons" in "Probability" insert "card_map_isLeft_eq_cons"
 +
 +/-- Exactly `f` balls in the urn are labelled as failures. -/
 +TheoremDoc ProbGame.card_isLeft_false as "card_isLeft_false" in "Probability" insert "card_isLeft_false"
 +
-+/-- One draw more: one factor more. -/
++/-- One more draw multiplies the falling factorial by one more factor. -/
 +TheoremDoc Nat.descFactorial_succ as "Nat.descFactorial_succ" in "Mathematics" insert "Nat.descFactorial_succ"
 +
-+/-- The first two factors swap. -/
++/-- In a product of three factors, the first two can be swapped. -/
 +TheoremDoc mul_left_comm as "mul_left_comm" in "Mathematics" insert "mul_left_comm"
 +
 +/-- Exactly `t` balls in the urn are labelled as successes. -/
 +TheoremDoc ProbGame.card_isLeft_true as "card_isLeft_true" in "Probability" insert "card_isLeft_true"
 +
-+/-- Brackets in a product. -/
++/-- Multiplication is associative, so the factors of a product can be regrouped. -/
 +TheoremDoc mul_assoc as "mul_assoc" in "Mathematics" insert "mul_assoc"
 +
-+/-- The numbered lists with the Bools c. -/
++/-- The number of samples with colour pattern `c` is a product of two falling factorials, one for each colour. -/
 +TheoremDoc ProbGame.card_map_isLeft_eq as "card_map_isLeft_eq" in "Probability" insert "card_map_isLeft_eq"
 +
-+/-- The lists with k times true, by their Bools c. -/
++/-- The samples with `k` successes can be grouped by their colour patterns `c`. -/
 +TheoremDoc ProbGame.filter_count_eq_biUnion as "filter_count_eq_biUnion" in "Probability" insert "filter_count_eq_biUnion"
 +
-+/-- The points where g is c and those where g is c' are apart, for c ≠ c'. -/
++/-- If `c ≠ c'`, the elements that `g` sends to `c` and those it sends to `c'` form disjoint sets. -/
 +TheoremDoc ProbGame.disjoint_filter_eq as "disjoint_filter_eq" in "Probability" insert "disjoint_filter_eq"
 +
-+/-- The lists with k times true, counted by their Bools c. -/
++/-- The number of samples with `k` successes is the sum over all suitable colour patterns `c`. -/
 +TheoremDoc ProbGame.card_count_eq_sum_card_map_isLeft_eq as "card_count_eq_sum_card_map_isLeft_eq" in "Probability" insert "card_count_eq_sum_card_map_isLeft_eq"
 +
-+/-- The lists of lists n k: of length n, with k times true. -/
++/-- A list belongs to `lists n k` exactly when it has length `n` and contains `true` exactly `k` times. -/
 +TheoremDoc ProbGame.mem_lists_iff as "mem_lists_iff" in "Probability" insert "mem_lists_iff"
 +
-+/-- As sum_lists in Binomial, for numbers. -/
++/-- If all lists in a sum of natural numbers contribute the same value, the sum is the number of lists times that value. -/
 +TheoremDoc ProbGame.sum_lists_nat as "sum_lists_nat" in "Probability" insert "sum_lists_nat"
 +
-+/-- The lists with k times true. -/
++/-- The number of ordered samples with `k` successes and `m` failures is a binomial coefficient times two falling factorials. -/
 +TheoremDoc ProbGame.card_count_eq_choose_mul as "card_count_eq_choose_mul" in "Probability" insert "card_count_eq_choose_mul"
 +
 +/-- Use falling factorials to count ordered samples without replacement. Choose the positions of the successes and fill the success and failure positions separately. -/
 +TheoremDoc ProbGame.hypergeometric_apply_eq_descFactorial as "hypergeometric_apply_eq_descFactorial" in "Probability" insert "hypergeometric_apply_eq_descFactorial"
 +
-+/-- From Mathlib: choices times orders. -/
++/-- If `k ≤ n`, multiplying `n.choose k` by the factorials of `k` and `n - k` gives the factorial of `n`. -/
 +TheoremDoc Nat.choose_mul_factorial_mul_factorial as "Nat.choose_mul_factorial_mul_factorial" in "Mathematics" insert "Nat.choose_mul_factorial_mul_factorial"
 +
 +/-- Adding a natural number cannot decrease the value, so `n ≤ n + k`. -/
 +TheoremDoc Nat.le_add_right as "Nat.le_add_right" in "Mathematics" insert "Nat.le_add_right"
 +
-+/-- Choices times orders, with factors a and b. -/
++/-- A binomial coefficient times the two matching factorials is the factorial of the total. The extra factors `a` and `b` are carried along. -/
 +TheoremDoc ProbGame.add_choose_mul_factorials as "add_choose_mul_factorials" in "Probability" insert "add_choose_mul_factorials"
 +
-+/-- A factor cancelled, when it is neither 0 nor ∞. -/
++/-- A common factor of numerator and denominator cancels if it is neither 0 nor `∞`. -/
 +TheoremDoc ENNReal.mul_div_mul_left as "ENNReal.mul_div_mul_left" in "Mathematics" insert "ENNReal.mul_div_mul_left"
 +
-+/-- A natural number, as a number of ℝ≥0∞, is not 0 when it is not 0 in ℕ. -/
++/-- A natural number converted to `ℝ≥0∞` is nonzero exactly when the original number is nonzero. -/
 +TheoremDoc Nat.cast_ne_zero as "Nat.cast_ne_zero" in "Mathematics" insert "Nat.cast_ne_zero"
 +
-+/-- A natural number is not ∞. -/
++/-- A natural number converted to `ℝ≥0∞` is finite. -/
 +TheoremDoc ENNReal.natCast_ne_top as "ENNReal.natCast_ne_top" in "Mathematics" insert "ENNReal.natCast_ne_top"
 +
-+/-- A factor a ≠ 0 cancels. -/
++/-- A nonzero natural factor `a` common to numerator and denominator cancels. -/
 +TheoremDoc ProbGame.cast_mul_div_cast_mul as "cast_mul_div_cast_mul" in "Probability" insert "cast_mul_div_cast_mul"
 +
-+/-- Ordered: k! orders of each choice. -/
++/-- The number of ordered samples is the number of unordered choices times the `k!` orders of each choice. -/
 +TheoremDoc Nat.descFactorial_eq_factorial_mul_choose as "Nat.descFactorial_eq_factorial_mul_choose" in "Mathematics" insert "Nat.descFactorial_eq_factorial_mul_choose"
 +
 +/-- A factorial is not zero. -/
 +TheoremDoc Nat.factorial_ne_zero as "Nat.factorial_ne_zero" in "Mathematics" insert "Nat.factorial_ne_zero"
 +
-+/-- A product of natural numbers, as a number of ℝ≥0∞. -/
++/-- Converting a product of natural numbers gives the product of the converted factors. -/
 +TheoremDoc Nat.cast_mul as "Nat.cast_mul" in "Mathematics" insert "Nat.cast_mul"
 diff --git a/Game/Journal.lean b/Game/Journal.lean
 new file mode 100644
@@ -1440,7 +1440,7 @@ index 0000000..f0d4cf6
 +
 +World "Bernoulli"
 +Level 6
-+Title "A `Ber` that stays"
++Title "A distribution that stays the same"
 +
 +Introduction "Expand the success probability of the two branches. The balancing assumption identifies the two opposite flows."
 +
@@ -1512,7 +1512,7 @@ index 0000000..ecac4cd
 +
 +World "Bernoulli"
 +Level 8
-+Title "From sides to numbers"
++Title "From outcomes to numbers"
 +
 +Introduction "Assign the count one to success and zero to failure. The new mass at one is `p`, and the mass at zero is `1-p`.
 +
@@ -1546,7 +1546,7 @@ index 0000000..307ac5f
 +
 +World "Bernoulli"
 +Level 9
-+Title "`Ber p` first"
++Title "Starting with `Ber p`"
 +
 +Introduction "Condition on the Boolean result. The two contributions use the success and failure weights of the first draw."
 +
@@ -1748,7 +1748,7 @@ index 0000000..0a53385
 +
 +World "Binomial"
 +Level 4
-+Title "The number of `true`"
++Title "The number of successes"
 +
 +Introduction "Toss two independent coins with the same success probability `p`. The masses at counts zero, one and two are `(1-p)²`, `2p(1-p)` and `p²`.
 +
@@ -1996,7 +1996,7 @@ index 0000000..c84c8c9
 +
 +World "Binomial"
 +Level 10
-+Title "The rest is `false`"
++Title "The rest are `false`"
 +
 +Introduction "The two counts sum to the length. Subtract the number of successes."
 +
@@ -2383,7 +2383,7 @@ index 0000000..afff996
 +
 +World "Bool"
 +Level 2
-+Title "Not"
++Title "Negation"
 +
 +Introduction "A conjunction `A ∧ B` asks for proofs of both statements. The tactic `constructor` splits it into two goals. Work on them in order.
 +
@@ -2470,7 +2470,7 @@ index 0000000..4d1edcc
 +
 +World "Bool"
 +Level 4
-+Title "Always true, without always true"
++Title "A circuit that is always true"
 +
 +Introduction "Trace the circuit `x || !x` once for each input. Check the output column, then justify the identity in Lean.
 +
@@ -2511,7 +2511,7 @@ index 0000000..eaa0e34
 +
 +World "Bool"
 +Level 5
-+Title "bif with true and with false"
++Title "`bif` with `true` and with `false`"
 +
 +Introduction "In `bif c then a else b`, the switch `c` selects `a` when true and `b` when false. The command `t₁ <;> t₂` applies the second tactic to every goal created by the first."
 +
@@ -2583,7 +2583,7 @@ index 0000000..aa3904a
 +
 +World "Bool"
 +Level 7
-+Title "Never both"
++Title "Never both true"
 +
 +Introduction "Trace the circuit `x && !x` once for each input. Check the output column, then justify the identity in Lean.
 +
@@ -2666,7 +2666,7 @@ index 0000000..549709b
 +
 +World "Bool"
 +Level 9
-+Title "Both branches the same"
++Title "Two equal branches"
 +
 +Introduction "In a conditional expression both branches can return the same value. The name `self` in a simplification rule often indicates a repeated argument."
 +
@@ -2702,7 +2702,7 @@ index 0000000..db5a1aa
 +
 +World "Bool"
 +Level 10
-+Title "bif with !c"
++Title "`bif` with `!c`"
 +
 +Introduction "Negating the switch swaps the branches. Check each position of the switch."
 +
@@ -3215,7 +3215,7 @@ index 0000000..f2bec10
 +
 +World "Discrete"
 +Level 5
-+Title "The rest of the mass"
++Title "The remaining mass"
 +
 +Introduction "There are exactly two outcomes. Subtract the other outcome from the total and justify cancellation."
 +
@@ -3259,7 +3259,7 @@ index 0000000..01bc7b5
 +
 +World "Discrete"
 +Level 6
-+Title "One bar is enough"
++Title "One mass is enough"
 +
 +Introduction "Check the mass at each point. The mass at false is already determined by the mass at true."
 +
@@ -3298,7 +3298,7 @@ index 0000000..fbf2c02
 +
 +World "Discrete"
 +Level 7
-+Title "Surely `b`"
++Title "Certainly `b`"
 +
 +Introduction "A point mass puts all its weight on a single point. Test the two possible target points separately."
 +
@@ -3430,7 +3430,7 @@ index 0000000..940278b
 +
 +World "Discrete"
 +Level 11
-+Title "Turned over twice, in one move"
++Title "Flipped twice in one map"
 +
 +Introduction "The double flip is hidden inside a function. Rewrite under the binder before using the identity map."
 +
@@ -3523,7 +3523,7 @@ index 0000000..706c65e
 +
 +World "Discrete"
 +Level 14
-+Title "A sure thing, moved"
++Title "Mapping a certain outcome"
 +
 +Introduction "The input is fixed at one point. Distinguish its two possible values and follow it through the map."
 +
@@ -3605,7 +3605,7 @@ index 0000000..026076d
 +
 +World "Discrete"
 +Level 16
-+Title "Two moves are one"
++Title "Two maps make one"
 +
 +Introduction "For each possible intermediate value, collect the weights of all paths to true."
 +
@@ -3700,7 +3700,7 @@ index 0000000..75185bb
 +
 +World "Discrete"
 +Level 19
-+Title "Draw and give back"
++Title "Draw and return"
 +
 +Introduction "After the first draw, returning the same outcome with certainty preserves its probability."
 +
@@ -3735,7 +3735,7 @@ index 0000000..684ed22
 +
 +World "Discrete"
 +Level 20
-+Title "A move is a `do_draw` block"
++Title "A map as a `do_draw` block"
 +
 +Introduction "For a fixed input, the return is deterministic. Compare the two expressions at true."
 +
@@ -3821,7 +3821,7 @@ index 0000000..46b0aee
 +
 +World "Discrete"
 +Level 22
-+Title "A sure draw"
++Title "Drawing a certain outcome"
 +
 +Introduction "Starting from a fixed point leaves just one possible branch of the second draw."
 +
@@ -3855,7 +3855,7 @@ index 0000000..8d7831b
 +
 +World "Discrete"
 +Level 23
-+Title "A move before a draw"
++Title "A map before a draw"
 +
 +Introduction "Flip the first result before applying the second experiment. For a first toss with success probability `p`, a second toss after the original failure succeeds with probability `p`. Otherwise return failure. The success mass is `(1-p)p`. The proof treats an arbitrary initial map and second experiment."
 +
@@ -3891,7 +3891,7 @@ index 0000000..0240cdd
 +
 +World "Discrete"
 +Level 24
-+Title "A move after a draw"
++Title "A map after a draw"
 +
 +Introduction "Take two independent tosses with the same success probability `p`. If we negate the event that both succeed, its new probability is `1-p²`. Compare applying the final transformation after the whole experiment with applying it inside each branch."
 +
@@ -4216,7 +4216,7 @@ index 0000000..54e01d8
 +
 +World "ENNReal"
 +Level 8
-+Title "Taking back"
++Title "Adding and then subtracting"
 +
 +Introduction "Why is the finiteness assumption needed? Infinite mass can absorb any additional finite mass."
 +
@@ -5031,7 +5031,7 @@ index 0000000..05d3377
 +
 +World "Hypergeometric"
 +Level 16
-+Title "Different rests"
++Title "Different tails"
 +
 +Introduction "As with different first entries.
 +
@@ -5086,7 +5086,7 @@ index 0000000..fce5d90
 +
 +World "Hypergeometric"
 +Level 17
-+Title "One Bool more in front, counted"
++Title "One more colour in front"
 +
 +Introduction "Group the longer lists by their tails. Count the eligible labels that can be added in front of each tail."
 +
@@ -5526,7 +5526,7 @@ index 0000000..4ab0d03
 +
 +World "Uniform"
 +Level 1
-+Title "A sum of diracs"
++Title "A sum of point masses"
 +
 +Introduction "Use `S : Finset α` for a finite set of outcomes of type `α`. Its size is `#S` and the superscript `⁻¹` means reciprocal. The assumptions `MeasurableSpace α` and `DiscreteMeasurableSpace α` let every subset be an event. The assumption `DecidableEq α` lets Lean compare outcomes. For three equally likely outcomes each point mass receives a weight of one third.
 +
@@ -5557,7 +5557,7 @@ index 0000000..de3caba
 +
 +World "Uniform"
 +Level 2
-+Title "A dirac at a set"
++Title "A point mass on a set"
 +
 +Introduction "A point mass gives a set weight one exactly when its point belongs to the set."
 +
@@ -5589,7 +5589,7 @@ index 0000000..e0e8f3b
 +
 +World "Uniform"
 +Level 3
-+Title "Diracs count"
++Title "Counting with point masses"
 +
 +Introduction "Each point contributes an indicator of membership. Summing these indicators counts the intersection."
 +
@@ -5624,7 +5624,7 @@ index 0000000..e274f83
 +
 +World "Uniform"
 +Level 4
-+Title "The share of `S` in `T`"
++Title "The fraction of `S` that lies in `T`"
 +
 +Introduction "Combine the sum of point masses with the intersection count. Interpret the reciprocal as division."
 +
@@ -5759,7 +5759,7 @@ index 0000000..75fa7b6
 +
 +World "Uniform"
 +Level 8
-+Title "Boss: Laplace for a map"
++Title "Boss: favourable over possible outcomes"
 +
 +Introduction "A deterministic return is a map. Count the sample points sent to the chosen result."
 +
@@ -5906,7 +5906,7 @@ index 0000000..e536c70
 +
 +World "UnitInterval"
 +Level 4
-+Title "What is left to one"
++Title "The complement to one"
 +
 +Introduction "Express the complement as one minus the probability, then substitute the given total."
 +
@@ -5935,7 +5935,7 @@ index 0000000..8441a58
 +
 +World "UnitInterval"
 +Level 5
-+Title "Taken and divided away"
++Title "Multiply, then divide"
 +
 +Introduction "Cancellation in extended nonnegative arithmetic needs a nonzero finite divisor. Check both conditions."
 +
@@ -5967,7 +5967,7 @@ index 0000000..10b2881
 +
 +World "UnitInterval"
 +Level 6
-+Title "Boss, part 1: p and its rest"
++Title "Boss, part 1: p and its complement"
 +
 +Introduction "The complement is the remainder after removing the probability from one."
 +
@@ -5996,7 +5996,7 @@ index 0000000..ca4d63a
 +
 +World "UnitInterval"
 +Level 7
-+Title "Boss, part 2: the rest of the rest"
++Title "Boss, part 2: the complement of the complement"
 +
 +Introduction "Subtract the complement from one. The original probability was bounded by one."
 +

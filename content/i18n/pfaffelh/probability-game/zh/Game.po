@@ -3,9 +3,8 @@ msgstr "Project-Id-Version: pfaffelh/probability-game\n"
 "Language: zh\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "X-Game-Revision: a2d7427fa50479c4537e157672bdca14cf921034\n"
-"Last-Translator: NLLB-200; selected corrections by Codex and Astra 6.3\n"
-"X-Machine-Translation: JustFrederik/nllb-200-distilled-600M-ct2-int8@302d78f00e6fdb50a1064059df7c392b735e9d05\n"
-"X-Review-Scope: Partial technical review; English fallback for detected corruption; native-speaker review pending"
+"Last-Translator: Claude\n"
+"X-Review-Scope: Translated from English in context; structural checks; native-speaker review pending"
 
 #. §0: `Ber p`
 #. §1: `↑p`
@@ -16,19 +15,19 @@ msgstr "Project-Id-Version: pfaffelh/probability-game\n"
 #. §6: `P`
 #: Game/Levels/Bernoulli.lean:15
 msgid "A Bernoulli trial has two possible outcomes. The distribution §0 puts mass §1 on success and §2 on failure. For §3, success has one quarter of the mass. In §4, the factor §5 scales every mass of the measure §6. Two trials are independent when the second trial has the same law for each result of the first. In that case the probabilities along each path multiply."
-msgstr "伯努利试验有两个可能的结果. 分布 §0 将质量 §1 关于成功和 §2 关于失败. 对于 §3只有四分之一的成功量. 在 §4 中,因子 §5 量衡了每一个量量 §6 的质量. 两次试验是独立的,第二次试验对每次第一次试验结果都有相同的法律. 在这种情况下,每个路径的概率都会增加."
+msgstr "伯努利试验有两种可能的结果。分布 §0 在成功处的质量为 §1，在失败处的质量为 §2。当 §3 时，成功占四分之一的质量。在 §4 中，因子 §5 缩放测度 §6 的每个质量。如果无论第一次试验结果如何，第二次试验都服从同一个分布，则两次试验相互独立。此时沿每条路径的概率相乘。"
 
 #: Game/Inventory.lean:49
 msgid "A Boolean value and its negation cannot both be true."
-msgstr "布尔值和它的否定不能既是 true."
+msgstr "一个布尔值与它的否定不可能同时为真。"
 
 #: Game/Inventory.lean:32
 msgid "A Boolean value or its negation is true."
-msgstr "布尔值或其否定值是 true."
+msgstr "一个布尔值与它的否定之中，必有一个为真。"
 
 #: Game.lean:16
 msgid "A GameServer adaptation of Peter Pfaffelhuber’s course at the University of Freiburg. Basic algebra and elementary Lean are helpful. The offline edition presents circuit and distribution tasks as worked tables and experiments. The four quizzes become proof exercises. Each of the 121 levels checks your work in Lean."
-msgstr "本游戏将弗赖堡大学 Peter Pfaffelhuber 的课程改编到 GameServer 上。具备基本的代数和 Lean 知识会有帮助。离线版用演算过的表格和实验示例讲解电路与分布问题，并把四个测验改为证明练习。全部 121 关均由 Lean 检查你的解答。"
+msgstr "本游戏由 Peter Pfaffelhuber 在弗赖堡大学开设的课程改编为 GameServer 版本。具备基础代数和初步的 Lean 知识会有帮助。离线版把电路题和分布题改成了带完整解答的表格与试验，四个小测验则改成了证明练习。全部 121 个关卡都由 Lean 检查你的解答。"
 
 #. §0: `x : Bool`
 #. §1: `x`
@@ -50,14 +49,24 @@ msgid "A Lean declaration §0 means that §1 has type §2. The goal §3 asks whe
 "|---|---|\n"
 "| §7 | §8 |\n"
 "| §9 | §10 |"
-msgstr "利恩声明 §0意味着 §1 有类型的 §2. 目标 §3 询问电线的输出是否与其输入一致. 反思力证明任何价值都等于自己. 反射的策略是: §4.\n"
+msgstr "Lean 的声明 §0 表示 §1 的类型为 §2。目标 §3 问的是导线的输出是否与输入一致。自反性证明任何值都等于它自身。对应自反性的策略是 §4。\n"
 "\n"
-"追踪电路 §5 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+"对每个输入各跟踪一次电路 §5。检查输出列，然后在 Lean 中证明这个恒等式。\n"
 "\n"
-"| §6 | 产量 |\n"
+"| §6 | 输出 |\n"
 "|---|---|\n"
 "| §7 | §8 |\n"
 "| §9 | §10 |"
+
+#. §0: `a`
+#. §1: `b`
+#: Game/Inventory.lean:861
+msgid "A binomial coefficient times the two matching factorials is the factorial of the total. The extra factors §0 and §1 are carried along."
+msgstr "二项式系数乘以相应的两个阶乘，等于总数的阶乘。额外的因子 §0 和 §1 原样保留。"
+
+#: Game/Levels/Bool/L04.lean:14
+msgid "A circuit that is always true"
+msgstr "恒为真的电路"
 
 #. §0: `false`
 #. §1: `true`
@@ -73,9 +82,18 @@ msgstr "利恩声明 §0意味着 §1 有类型的 §2. 目标 §3 询问电线�
 msgid "A coin can land on either of two sides. Use §0 and §1, the two values of the type §2, to represent failure and success. A wire carries an input unchanged. A gate transforms one or more inputs. Read §3 as negation, §4 as both inputs and §5 as at least one. The expression §6 tests for exactly one success.\n"
 "\n"
 "In a Lean proof, §7 gives the type of §8. The line after §9 is the goal. Each tactic changes the goals. Your proof is complete when none remain."
-msgstr "一枚硬币可以从两侧降落. 使用 §0 和 §1,该类型的两个值 §2代表失败和成功. 电线将输入的输入保持不变. 门将一个或多个输入转换. 读取 §3 作为否定, §4 作为两种输入和 §5 至少作为一个. 这个表达式 §6 一个成功的测试.\n"
+msgstr "硬币落地时有正反两种可能。用类型 §2 的两个值 §0 和 §1 分别表示失败和成功。导线原样传送输入。门对一个或多个输入进行变换。§3 读作否定，§4 表示两个输入都成功，§5 表示至少一个成功。表达式 §6 检验是否恰有一个成功。\n"
 "\n"
-"在\"精简证明\"中, §7 给出了 §8 的类型. 接下来的行 §9 这是目标. 每个战术都改变了目标. 你的证据是完备的,当没有剩下."
+"在 Lean 证明中，§7 给出 §8 的类型。§9 之后的一行是目标。每个策略都会改变目标。当没有剩余目标时，证明就完成了。"
+
+#: Game/Inventory.lean:495
+msgid "A common factor can be moved inside a finite sum."
+msgstr "公因子可以移入有限和之内。"
+
+#. §0: `∞`
+#: Game/Inventory.lean:864
+msgid "A common factor of numerator and denominator cancels if it is neither 0 nor §0."
+msgstr "分子与分母的公因子若既不为 0 也不为 §0，就可以约去。"
 
 #. §0: `A ∧ B`
 #. §1: `constructor`
@@ -94,106 +112,87 @@ msgid "A conjunction §0 asks for proofs of both statements. The tactic §1 spli
 "|---|---|\n"
 "| §4 | §5 |\n"
 "| §6 | §7 |"
-msgstr "连接 §0要求证明这两项陈述. 战术 §1 它将分成两个目标. 按顺序处理它们.\n"
+msgstr "合取 §0 要求证明两个命题。策略 §1 把它拆成两个目标，请依次处理。\n"
 "\n"
-"追踪电路 §2 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+"对每个输入各跟踪一次电路 §2。检查输出列，然后在 Lean 中证明这个恒等式。\n"
 "\n"
-"| §3 | 产量 |\n"
+"| §3 | 输出 |\n"
 "|---|---|\n"
 "| §4 | §5 |\n"
 "| §6 | §7 |"
 
-#: Game/Inventory.lean:246
-msgid "A constant move sends all the mass to one point."
-msgstr "一个恒定的运动将所有质量送到一个点."
-
 #: Game/Levels/Uniform/L08.lean:16
 msgid "A deterministic return is a map. Count the sample points sent to the chosen result."
-msgstr "确定性回报是一个地图. 计算向选择结果发送的样本点."
+msgstr "确定性的返回就是推前。统计被映到所选结果的样本点。"
 
 #: Game/Levels/Discrete/L23.lean:21
 msgid "A deterministic transformation of the first draw can be absorbed into the second experiment."
-msgstr "首先抽取的定性变化可以被吸收到第二次实验中."
+msgstr "对第一次抽取的确定性变换可以并入第二个试验。"
 
-#: Game/Inventory.lean:537
-msgid "A dirac at a finite set."
-msgstr "在有限的集合中,一个 dirac."
-
-#: Game/Levels/Uniform/L02.lean:14
-msgid "A dirac at a set"
-msgstr "在集合中,一个 dirac"
-
-#: Game/Inventory.lean:186
-msgid "A distribution on Bool has total mass one."
-msgstr "Bool 上的分布总质量为一。"
-
-#: Game/Inventory.lean:358
-msgid "A distribution on Bool with mass p at true is Ber p."
-msgstr "在 Bool 上的分布与 p 的质量在 true 上是 Ber p."
-
-#: Game/Inventory.lean:278
-msgid "A do_draw block in a do_draw block is one do_draw block."
-msgstr "嵌在 do_draw 块里的 do_draw 块可以合并成一个 do_draw 块。"
-
-#: Game/Inventory.lean:379
-msgid "A draw that starts with Ber p, at any point, through true and through false."
-msgstr "开始的平局是 Ber p通过 true 通过 false."
-
-#: Game/Inventory.lean:873
-msgid "A factor a ≠ 0 cancels."
-msgstr "一个因素 ≠ 没有取消."
-
-#: Game/Inventory.lean:864
-msgid "A factor cancelled, when it is neither 0 nor ∞."
-msgstr "取消的因子,当它既不是0也不是0 ∞."
-
-#: Game/Inventory.lean:495
-msgid "A factor into the sum."
-msgstr "总数的因素."
+#: Game/Levels/Bernoulli/L06.lean:14
+msgid "A distribution that stays the same"
+msgstr "保持不变的分布"
 
 #: Game/Inventory.lean:879
 msgid "A factorial is not zero."
-msgstr "一个因数并不是零."
+msgstr "阶乘不为零。"
 
 #: Game/Levels/Bool/L16.lean:27
 msgid "A failed AND means that at least one input failed. Enumerate the four possible inputs."
-msgstr "失败的 AND意味着至少有一个输入失败. 列出四个可能的输入."
+msgstr "“与”的结果为假，意味着至少有一个输入为假。逐一列举四种可能的输入。"
 
 #: Game/Inventory.lean:771
-msgid "A finite set has no points exactly when it is empty."
-msgstr "一个有限的集合在空时没有点."
-
-#: Game/Inventory.lean:594
-msgid "A finite set with a property, as a set."
-msgstr "一个具有属性的有限集合,作为一个集合."
+msgid "A finite set has zero elements exactly when it is empty."
+msgstr "有限集有零个元素，当且仅当它是空集。"
 
 #: Game/Levels/Bool/L14.lean:27
 msgid "A function on two points is constant, the identity or negation. Consider what applying it twice more can change."
-msgstr "两个点上的函数是恒定,即身份或否定. 让我们再一次使用它,会改变我们的生活."
+msgstr "两点集合到自身的函数只能是常值函数、恒等函数或否定。想一想再作用两次会改变什么。"
+
+#. §0: `lists n k`
+#. §1: `n`
+#. §2: `true`
+#. §3: `k`
+#: Game/Inventory.lean:843
+msgid "A list belongs to §0 exactly when it has length §1 and contains §2 exactly §3 times."
+msgstr "一个列表属于 §0，当且仅当它的长度为 §1 且恰好含有 §3 个 §2。"
+
+#. §0: `Ber p`
+#. §1: `p`
+#. §2: `true`
+#. §3: `σ p`
+#. §4: `false`
+#: Game/Inventory.lean:447
+msgid "A list of independent §0 draws has one factor §1 for each §2 and one factor §3 for each §4."
+msgstr "由独立的 §0 抽取构成的列表，其质量中每个 §2 贡献一个因子 §1，每个 §4 贡献一个因子 §3。"
 
 #: Game/Levels/Binomial/L06.lean:16
 msgid "A list of one trial consists of the first result followed by the certain empty list."
-msgstr "一项试验列表由第一结果,然后是某些空白列表组成."
+msgstr "一次试验的列表由第一个结果和其后必定为空的列表组成。"
 
-#: Game/Inventory.lean:597
-msgid "A map of the uniform distribution on S, at b: the mass of the points of S that g sends to b."
-msgstr "图表在 S 上的均等分布,在 b:g 发送到 b 的S 点的质量."
+#. §0: `n + 1`
+#. §1: `S`
+#. §2: `a`
+#. §3: `S`
+#. §4: `n`
+#. §5: `S`
+#. §6: `a`
+#: Game/Inventory.lean:658
+msgid "A list of §0 distinct elements of §1 starts with some §2 in §3, followed by a list of §4 distinct elements of §5 without §6."
+msgstr "由 §1 中 §0 个互异元素组成的列表，以 §3 中的某个 §2 开头，后面接一个由 §5 去掉 §6 之后的 §4 个互异元素组成的列表。"
 
-#: Game/Inventory.lean:189
-msgid "A mass of a distribution is at most one."
-msgstr "分布中每个点的概率质量至多为一。"
+#: Game/Levels/Discrete/L24.lean:14
+msgid "A map after a draw"
+msgstr "先抽取再推前"
 
-#: Game/Inventory.lean:192
-msgid "A mass of a distribution is finite (masses are numbers in [0, ∞], and ⊤ is ∞)."
-msgstr "分布中每个点的质量有限。质量在 [0, ∞] 中取值，⊤ 表示 ∞。"
+#. §0: `do_draw`
+#: Game/Levels/Discrete/L20.lean:14
+msgid "A map as a §0 block"
+msgstr "用 §0 块表示推前"
 
-#: Game/Inventory.lean:325
-msgid "A mass, taken and divided away again."
-msgstr "一个群体,被拿走,然后再分开."
-
-#: Game/Inventory.lean:337
-msgid "A measure times a number c: every mass times c (from Mathlib)."
-msgstr "测量乘以数量 c:每一个质量乘以 c (从马特利布)."
+#: Game/Levels/Discrete/L23.lean:14
+msgid "A map before a draw"
+msgstr "先推前再抽取"
 
 #. §0: `P : Measure Bool`
 #. §1: `IsProbabilityMeasure P`
@@ -212,194 +211,148 @@ msgstr "测量乘以数量 c:每一个质量乘以 c (从马特利布)."
 msgid "A measure §0 assigns a nonnegative mass to each set of outcomes. On this two-point space its values on the two singletons determine the measure. The statement §1 says that the mass of the entire space §2 is one. For example, if §3, then §4.\n"
 "\n"
 "The point mass §5 always gives the outcome §6. A map §7 transforms the result of a draw using §8. A second experiment §9 can depend on the first outcome §10. The block §11 describes that two-stage experiment, also written §12."
-msgstr "测量§0将一个非负质量分配给每个结果集. 在这个两个点空间上,它的两个单元上的值决定了测量. 声明 §1 表示整个空间的质量 §2 是一个. 例如,如果 §3,则 §4.\n"
+msgstr "测度 §0 赋予每个结果集合一个非负的质量。在这个两点空间上，它在两个单元素集上的值就决定了整个测度。命题 §1 表示整个空间 §2 的质量为一。例如，若 §3，则 §4。\n"
 "\n"
-"点质量 §5 总是给出结果 §6. 图 §7 用 §8 转换抽象结果. 第二次实验 §9 可能取决于第一个结果 §10. 区块 §11 描述了这两阶段的实验, §12."
+"点质量 §5 总是给出结果 §6。推前 §7 用 §8 变换抽取的结果。第二个试验 §9 可以依赖于第一个结果 §10。块 §11 描述这个两阶段试验，它也可写作 §12。"
 
-#: Game/Inventory.lean:275
-msgid "A move after a do_draw block goes into it."
-msgstr "之后的行动 do_draw 区块进入其中."
-
-#: Game/Levels/Discrete/L24.lean:14
-msgid "A move after a draw"
-msgstr "随着平局的进步"
-
-#: Game/Inventory.lean:261
-msgid "A move as a do_draw block."
-msgstr "作为一个 do_draw 区块."
-
-#: Game/Levels/Discrete/L23.lean:14
-msgid "A move before a draw"
-msgstr "在平局之前的举动"
-
-#. §0: `do_draw`
-#: Game/Levels/Discrete/L20.lean:14
-msgid "A move is a §0 block"
-msgstr "一个动作是 §0 区块"
-
-#: Game/Inventory.lean:376
-msgid "A move of a multiple is the multiple of the move (from Mathlib)."
-msgstr "一个乘数的移动是移动的乘数 (从马特利布)."
-
-#: Game/Inventory.lean:373
-msgid "A move of a sum is the sum of the moves (from Mathlib)."
-msgstr "一个数量的移动是移动的总和 (从马特利布)."
-
-#: Game/Inventory.lean:224
-msgid "A move on Bool, written out."
-msgstr "一个进步 Bool写出来."
-
-#: Game/Inventory.lean:243
-msgid "A move on a point mass moves the point."
-msgstr "按点质量移动点."
-
-#: Game/Inventory.lean:272
-msgid "A move on a throw goes into the result."
-msgstr "一个投球的动作,就会影响到结果."
-
-#: Game/Inventory.lean:227
-msgid "A move that does nothing."
-msgstr "这一举动没有什么效果."
-
+#. §0: `ℝ≥0∞`
 #: Game/Inventory.lean:870
-msgid "A natural number is not ∞."
-msgstr "一个自然数不是 ∞."
+msgid "A natural number converted to §0 is finite."
+msgstr "自然数转换到 §0 后是有限的。"
 
+#. §0: `ℝ≥0∞`
 #: Game/Inventory.lean:867
-msgid "A natural number, as a number of ℝ≥0∞, is not 0 when it is not 0 in ℕ."
-msgstr "一个自然数,作为 ℝ≥0∞ 的数,在 ℕ 中不为 0 时不是 0"
+msgid "A natural number converted to §0 is nonzero exactly when the original number is nonzero."
+msgstr "自然数转换到 §0 后非零，当且仅当原来的数非零。"
 
 #: Game/Levels/Binomial/L08.lean:16
 msgid "A new list entry contributes either one success or one failure. Split on its value."
-msgstr "新的列表输入或是成功,或是失败. 它们的价值分为二."
+msgstr "列表的新元素贡献一次成功或一次失败。按它的值分情况。"
 
-#: Game/Inventory.lean:313
-msgid "A number in [0, 1] is a finite mass."
-msgstr "在 [0, 1] 中的数量是有限的质量."
+#. §0: `false`
+#: Game/Inventory.lean:456
+msgid "A nonempty list without successes starts with §0. Removing this entry does not change the number of such lists."
+msgstr "没有成功的非空列表以 §0 开头。去掉这个元素不改变这类列表的个数。"
 
-#: Game/Inventory.lean:304
-msgid "A number of [0, 1] is at most one as a mass."
-msgstr "把区间 [0, 1] 中的数视为质量时，其值仍不超过一。"
+#. §0: `a`
+#: Game/Inventory.lean:873
+msgid "A nonzero natural factor §0 common to numerator and denominator cancels."
+msgstr "分子与分母共有的非零自然数因子 §0 可以约去。"
 
-#: Game/Inventory.lean:301
-msgid "A number of [0, 1] is at most one."
-msgstr "区间 [0, 1] 中的数不超过一。"
-
+#. §0: `[0, 1]`
 #: Game/Inventory.lean:319
-msgid "A number ≠ 0 is a mass ≠ 0."
-msgstr "个数 ≠ 0 是一个质量 ≠ 0."
+msgid "A nonzero number in §0 is a nonzero mass."
+msgstr "§0 中的非零数对应非零的质量。"
+
+#: Game/Inventory.lean:697
+msgid "A number added on the right of both sides of an equation can be cancelled."
+msgstr "等式两边右端加上的同一个数可以消去。"
 
 #: Game/Levels/Discrete/L08.lean:16
 msgid "A point always equals itself. Its equality test therefore selects the first branch."
-msgstr "一个点总是等于自己. 因此,它的平等测试选择了第一支."
+msgstr "一个点总是等于它自身，因此相等检验选择第一个分支。"
 
-#: Game/Inventory.lean:215
-msgid "A point mass at its point (on Bool; it holds for every type)."
-msgstr "在点质量所在的点求值。对 Bool 的结论适用于任意类型。"
+#. §0: `Finset`
+#: Game/Inventory.lean:534
+msgid "A point belongs to a §0 exactly when it belongs to the corresponding set."
+msgstr "一个点属于某个 §0，当且仅当它属于相应的集合。"
+
+#: Game/Inventory.lean:537
+msgid "A point mass gives a finite set mass one if its point belongs to the set, and zero otherwise."
+msgstr "如果点质量的点属于某个有限集，那么该集合的质量为一，否则为零。"
 
 #: Game/Levels/Uniform/L02.lean:16
 msgid "A point mass gives a set weight one exactly when its point belongs to the set."
-msgstr "一个点质量给出一个集合重量,当它的点属于集时."
+msgstr "点质量赋予一个集合的权重为一，当且仅当它的点属于该集合。"
+
+#: Game/Inventory.lean:206
+msgid "A point mass gives mass one to its own point and zero to every other point."
+msgstr "点质量在它自己的点处质量为一，在其他各点处质量为零。"
+
+#: Game/Inventory.lean:215
+msgid "A point mass has mass one at its own point."
+msgstr "点质量在它自己的点处质量为一。"
+
+#: Game/Levels/Uniform/L02.lean:14
+msgid "A point mass on a set"
+msgstr "集合上的点质量"
 
 #: Game/Levels/Discrete/L07.lean:16
 msgid "A point mass puts all its weight on a single point. Test the two possible target points separately."
-msgstr "一个点质量将其全部重量放在一个点上. 测试两个可能的目标点分别."
+msgstr "点质量把全部权重放在一个点上。分别检查两个可能的目标点。"
 
-#: Game/Inventory.lean:534
-msgid "A point of a Finset, as a set: the same."
-msgstr "作为集合的Finset的点:相同."
-
-#: Game/Inventory.lean:561
-msgid "A point of s: in s, it stays."
-msgstr "在s中,它保持."
-
-#: Game/Inventory.lean:75
-msgid "A point tested against itself (on Bool; it holds for every type with ==)."
-msgstr "测试对自己 (在 Bool;它适用于每种类型的 ==)."
+#. §0: `Bool`
+#. §1: `p`
+#. §2: `true`
+#. §3: `Ber p`
+#: Game/Inventory.lean:358
+msgid "A probability distribution on §0 with mass §1 at §2 equals §3."
+msgstr "§0 上的概率分布，若在 §2 处的质量为 §1，就等于 §3。"
 
 #: Game/Levels/UnitInterval/L03.lean:16
 msgid "A probability is at most one, so its mass is finite."
-msgstr "概率不超过一，因此对应的质量有限。"
+msgstr "概率不超过一，因此它的质量是有限的。"
 
 #: Game/Levels/UnitInterval/L03.lean:14
 msgid "A probability is finite"
-msgstr "概率有限"
+msgstr "概率是有限的"
 
-#: Game/Inventory.lean:882
-msgid "A product of natural numbers, as a number of ℝ≥0∞."
-msgstr "把自然数的乘积视为 ℝ≥0∞ 中的元素。"
-
-#: Game/Inventory.lean:286
-msgid "A product of numbers in [0, 1], as a mass."
-msgstr "作为质量,在 [0, 1] 中的数量的乘法."
+#. §0: `b :: c`
+#. §1: `l`
+#. §2: `c`
+#. §3: `b`
+#. §4: `l`
+#: Game/Inventory.lean:804
+msgid "A sample with colour pattern §0 consists of a sample §1 with colour pattern §2 and, in front of it, a ball of colour §3 that is not in §4."
+msgstr "颜色模式为 §0 的样本，由一个颜色模式为 §2 的样本 §1 和它前面一个颜色为 §3 且不在 §4 中的球组成。"
 
 #: Game/Inventory.lean:564
-msgid "A set of one point."
-msgstr "一个点的集合."
-
-#: Game/Levels/Uniform/L01.lean:14
-msgid "A sum of diracs"
-msgstr "狄拉克测度之和"
+msgid "A singleton has exactly one element."
+msgstr "单元素集恰有一个元素。"
 
 #: Game/Levels/Hypergeometric/L21.lean:14
 msgid "A sum of equal terms"
-msgstr "相同项的和"
-
-#: Game/Inventory.lean:507
-msgid "A sum of equal terms: their number times the term."
-msgstr "总数等式:它们的数量乘以术语."
-
-#: Game/Inventory.lean:160
-msgid "A sum of masses is at least its first summand."
-msgstr "质量之和大于等于第一个加数。"
-
-#: Game/Inventory.lean:682
-msgid "A sum of terms that are all m: the number of terms times m."
-msgstr "总数是所有 m 的术语:术语数乘以 m."
+msgstr "相等各项之和"
 
 #: Game/Inventory.lean:810
-msgid "A sum of the same: the number of terms times it."
-msgstr "总数是相同的: 术语数乘以它."
+msgid "A sum of equal terms is the number of terms times that common value."
+msgstr "各项相等的和，等于项数乘以这个共同的值。"
+
+#: Game/Inventory.lean:160
+msgid "A sum of masses is at least as large as its first term."
+msgstr "若干质量之和不小于其中的第一项。"
+
+#: Game/Levels/Uniform/L01.lean:14
+msgid "A sum of point masses"
+msgstr "点质量之和"
 
 #: Game/Levels/Bool/L12.lean:14
 msgid "A sum over Bool"
-msgstr "对 Bool 的两个值求和"
+msgstr "对 Bool 求和"
 
-#: Game/Inventory.lean:90
-msgid "A sum over Bool: its two summands."
-msgstr "对 Bool 求和时，两个加数分别对应 false 和 true。"
-
+#. §0: `f a = b`
 #: Game/Inventory.lean:221
-msgid "A sum over the points with f a = b, as a sum over all points with a test."
-msgstr "总和与 f 没有 b作为测试的所有点的总和."
+msgid "A sum over the points with §0 equals a sum over all points in which the other terms are replaced by zero."
+msgstr "对满足 §0 的点求和，等于对所有点求和并把其余各项换成零。"
 
-#: Game/Levels/Discrete/L22.lean:14
-msgid "A sure draw"
-msgstr "结果确定的抽取"
-
-#: Game/Levels/Discrete/L14.lean:14
-msgid "A sure thing, moved"
-msgstr "一个肯定的事情,移动"
+#. §0: `Bool`
+#. §1: `true`
+#. §2: `false`
+#: Game/Inventory.lean:90
+msgid "A sum over §0 has two terms, one for §1 and one for §2."
+msgstr "对 §0 求和有两项，一项对应 §1，一项对应 §2。"
 
 #: Game/Levels/Uniform/L07.lean:16
 msgid "A target point receives the mass of its preimage. Restrict that preimage to the finite sample space."
-msgstr "目标点得到其预示图像的质量. 限制前图像到有限的样本空间."
-
-#: Game/Inventory.lean:72
-msgid "A test of !c, the two cases swap."
-msgstr "测试 !c两案交换."
-
-#: Game/Inventory.lean:364
-msgid "A trial that stays, when what flows to true is what flows back."
-msgstr "试验是持续的, true 现在,我们可以回来."
+msgstr "目标点得到其原像的质量。把该原像限制到有限的样本空间上。"
 
 #: Game/Inventory.lean:361
-msgid "A trial whose result is not used changes nothing."
-msgstr "不使用某次试验的结果时，这次试验不改变分布。"
+msgid "A trial whose result is never used can be removed."
+msgstr "结果从未被用到的试验可以去掉。"
 
-#: Game/Inventory.lean:661
-msgid "A union of sets, no two with a point in common: their points added."
-msgstr "集合的结合,没有两个点共同点:它们的点加起来."
+#: Game/Inventory.lean:169
+msgid "A value bounded above by a finite value is finite."
+msgstr "以有限值为上界的值是有限的。"
 
 #. §0: `List α`
 #. §1: `a :: l`
@@ -413,110 +366,215 @@ msgstr "集合的结合,没有两个点共同点:它们的点加起来."
 msgid "A value of type §0 is an ordered list. The expression §1 places §2 before the entries of §3. The shorthand §4 denotes the function that does this. The image §5 applies it to every list in the finite set §6. The proposition §7 says the sets have no element in common.\n"
 "\n"
 "If two nonempty lists were equal, their first entries would be equal. Use the assumed inequality."
-msgstr "类型 §0 的值是顺序列表. 术语 §1 在 §3 条目前放置 §2. 简称 §4 代表执行这个函数. 图片 §5 适用于有限集合 §6 的每个列表. 建议 §7 它们没有共同的元素.\n"
+msgstr "类型 §0 的值是有序列表。表达式 §1 把 §2 放在 §3 的元素之前。简写 §4 表示进行这一操作的函数。像 §5 是把它作用于有限集 §6 中的每个列表。命题 §7 表示两个集合没有公共元素。\n"
 "\n"
-"如果两个不空列表是等等,他们的第一条列表将是等等. 通过假设的不等式."
+"如果两个非空列表相等，它们的首元素就相等。使用已假设的不等关系。"
+
+#: Game/Inventory.lean:180
+msgid "A value that is at most one is finite."
+msgstr "不超过一的值是有限的。"
 
 #: Game/Levels/Bool/L01.lean:14
 msgid "A wire"
-msgstr "电线"
+msgstr "导线"
 
 #: Game/Levels/Bool/L01.lean:28
 msgid "A wire transmits its input unchanged. Compare the two sides before doing any case analysis."
-msgstr "电线将其输入传输不变. 在进行任何案例分析之前,比较两方."
-
-#. §0: `Ber`
-#: Game/Levels/Bernoulli/L06.lean:14
-msgid "A §0 that stays"
-msgstr "一个停留的 §0"
+msgstr "导线原样传送输入。先比较等式两边，再考虑是否需要分情况。"
 
 #: Game/Inventory.lean:399
 msgid "Add independent binomial counts with the same success probability. The resulting trial count is the sum of the two trial counts."
-msgstr "把成功概率相同的两个独立二项计数相加。所得二项分布的试验次数等于原来两组试验次数之和。"
+msgstr "把成功概率相同的两个独立二项计数相加，所得的试验次数是两个试验次数之和。"
 
 #: Game/Levels/Discrete/L09.lean:21
 msgid "Add up exactly the input masses whose images equal the desired output."
-msgstr "总算出那些图像等于所需输出的输入量."
-
-#: Game/Inventory.lean:146
-msgid "Added and taken back, on the right: for a finite b."
-msgstr "加入和撤回,右边:为有限的 b."
+msgstr "把像等于所求输出的那些输入的质量加起来，不多也不少。"
 
 #: Game/Levels/ENNReal/L01.lean:14
 msgid "Adding"
-msgstr "增加"
+msgstr "加法"
 
+#. §0: `a`
 #: Game/Inventory.lean:143
-msgid "Adding a and taking it away again: for a finite a."
-msgstr "增加一个,然后再取出它:为有限的a."
+msgid "Adding a finite §0 on the left and then subtracting it gives back the other term."
+msgstr "在左边加上有限的 §0，再减去它，就得到另一项。"
+
+#. §0: `b`
+#: Game/Inventory.lean:146
+msgid "Adding a finite §0 on the right and then subtracting it gives back the other term."
+msgstr "在右边加上有限的 §0，再减去它，就得到另一项。"
 
 #. §0: `n ≤ n + k`
 #: Game/Inventory.lean:858
 msgid "Adding a natural number cannot decrease the value, so §0."
-msgstr "添加一个自然数不能减少值,所以 §0."
-
-#: Game/Levels/ENNReal.lean:14
-msgid "Adding and subtracting masses"
-msgstr "概率质量的加减法"
+msgstr "加上一个自然数不会使值变小，因此 §0。"
 
 #: Game/Inventory.lean:432
 #: Game/Inventory.lean:630
-msgid "Adding and taking away."
-msgstr "增加和取消."
+msgid "Adding a number and then subtracting it again gives back the other number."
+msgstr "先加上一个数再减去它，就得到另一个数。"
 
 #: Game/Inventory.lean:104
-msgid "Adding to zero."
-msgstr "增加到零."
+msgid "Adding a number to zero gives that number."
+msgstr "零加上一个数，仍得这个数。"
+
+#: Game/Inventory.lean:543
+msgid "Adding a one for every element with a property counts those elements."
+msgstr "对每个具有某性质的元素加一，就统计出这些元素的个数。"
+
+#: Game/Inventory.lean:426
+msgid "Adding an entry to the front of a list increases its length by one."
+msgstr "在列表前面添加一个元素，长度增加一。"
+
+#: Game/Inventory.lean:420
+msgid "Adding an entry to the front of a list multiplies its probability by the mass of that entry."
+msgstr "在列表前面添加一个元素，会使列表的概率乘以该元素的质量。"
+
+#. §0: `true`
+#. §1: `true`
+#: Game/Inventory.lean:408
+#: Game/Inventory.lean:417
+msgid "Adding an entry to the front of a list raises the count of §0 by one exactly when that entry is §1."
+msgstr "在列表前面添加一个元素，当且仅当该元素为 §1 时，§0 的个数增加一。"
+
+#: Game/Levels/ENNReal.lean:14
+msgid "Adding and subtracting masses"
+msgstr "质量的加减"
+
+#: Game/Levels/ENNReal/L08.lean:14
+msgid "Adding and then subtracting"
+msgstr "先加后减"
+
+#. §0: `∞`
+#. §1: `∞`
+#: Game/Inventory.lean:163
+msgid "Adding any value to §0 gives §1."
+msgstr "任何值加到 §0 上都得 §1。"
+
+#. §0: `b`
+#. §1: `c`
+#. §2: `b`
+#: Game/Inventory.lean:813
+msgid "Adding colour §0 in front of the pattern §1 multiplies the number of samples by the number of balls of colour §2 that remain."
+msgstr "在模式 §1 前面添加颜色 §0，会使样本数乘以剩余的颜色为 §2 的球数。"
+
+#. §0: `f`
+#. §1: `k + 1`
+#. §2: `k`
+#: Game/Inventory.lean:477
+msgid "Adding one to every value of §0 shifts the distribution, so the mass at §1 is the old mass at §2."
+msgstr "把 §0 的每个值都加一，会使分布平移，因此 §1 处的质量就是原来 §2 处的质量。"
+
+#: Game/Inventory.lean:670
+msgid "Adding the same entry to the front of different lists gives different lists."
+msgstr "在不同的列表前面添加同一个元素，得到的列表仍不相同。"
 
 #: Game/Levels/Binomial/L05.lean:14
 msgid "Adding two independent counts"
-msgstr "两个独立计数之和"
+msgstr "两个独立计数相加"
 
 #: Game/Levels/Binomial/L16.lean:14
 msgid "Adding up"
-msgstr "增加"
+msgstr "求和"
 
 #: Game/Inventory.lean:128
-msgid "Adding zero."
-msgstr "增加零."
+msgid "Adding zero to a number changes nothing."
+msgstr "一个数加上零，值不变。"
+
+#. §0: `∞`
+#. §1: `∞`
+#: Game/Inventory.lean:166
+msgid "Adding §0 to any value gives §1."
+msgstr "§0 加到任何值上都得 §1。"
+
+#: Game/Inventory.lean:110
+msgid "Addition is associative, so the terms of a sum can be regrouped."
+msgstr "加法满足结合律，因此和中的各项可以重新分组。"
+
+#. §0: `c`
+#. §1: `b`
+#. §2: `b`
+#. §3: `c`
+#: Game/Inventory.lean:798
+msgid "After drawing a sample with colour pattern §0, the number of remaining balls of colour §1 is their original number minus the count of §2 in §3."
+msgstr "抽取颜色模式为 §0 的样本之后，颜色为 §1 的剩余球数等于其原有球数减去 §2 在 §3 中的个数。"
 
 #. §0: `a`
 #. §1: `a`
 #: Game/Inventory.lean:720
 msgid "After erasing §0 from the finite set, the result no longer contains §1."
-msgstr "在从有限集合中删除 §0 后,结果不再包含 §1."
+msgstr "从有限集中去掉 §0 之后，结果不再含有 §1。"
+
+#. §0: `not`
+#. §1: `true`
+#. §2: `false`
+#: Game/Inventory.lean:240
+msgid "After mapping by §0, the mass at §1 is the original mass at §2."
+msgstr "用 §0 推前之后，§1 处的质量就是原来 §2 处的质量。"
+
+#. §0: `S`
+#. §1: `g`
+#. §2: `b`
+#. §3: `S`
+#. §4: `g`
+#. §5: `b`
+#: Game/Inventory.lean:597
+msgid "After mapping the uniform distribution on §0 by §1, the mass at §2 is the mass of the elements of §3 that §4 sends to §5."
+msgstr "用 §1 推前 §0 上的均匀分布之后，§2 处的质量等于 §3 中被 §4 映到 §5 的元素的质量。"
 
 #: Game/Levels/Discrete/L19.lean:16
 msgid "After the first draw, returning the same outcome with certainty preserves its probability."
-msgstr "在第一场抽奖之后,确定返回相同的结果会保持其概率."
+msgstr "第一次抽取之后，以概率一返回同一结果，其概率保持不变。"
 
 #: Game/Levels/Binomial/L17.lean:16
 msgid "All lists with the same counts have the same mass. Multiply this mass by the number of such lists."
-msgstr "所有相同数量的列表均具有相同的质量. 乘以这些列表的数量."
-
-#: Game/Inventory.lean:606
-msgid "All points of a finite type: as many as the type has."
-msgstr "极限类型的所有点:类型的数量."
+msgstr "计数相同的列表质量都相同。用这个质量乘以这类列表的个数。"
 
 #: Game/Levels/Binomial/L14.lean:14
 msgid "All the same"
-msgstr "尽管如此"
+msgstr "质量全都相同"
 
 #: Game/Levels/Discrete/L15.lean:14
 msgid "Always the same"
-msgstr "总是一样的."
-
-#: Game/Levels/Bool/L04.lean:14
-msgid "Always true, without always true"
-msgstr "总是 true没有总是 true"
+msgstr "总是相同"
 
 #: Game/Levels/Bool/L06.lean:27
 msgid "An AND gate with equal inputs returns the common value."
-msgstr "具有相同输入的 AND 门返回了共同值."
+msgstr "与门的两个输入相同时，返回这个共同的值。"
 
-#: Game/Inventory.lean:667
-msgid "An injective map: as many values as points."
-msgstr "投注地图:值和点一样多."
+#: Game/Inventory.lean:694
+msgid "An element belongs to a union exactly when it belongs to at least one of the sets."
+msgstr "一个元素属于并集，当且仅当它至少属于其中一个集合。"
+
+#. §0: `s`
+#. §1: `s`
+#: Game/Inventory.lean:644
+msgid "An element belongs to the image of §0 exactly when it is the value of some element of §1."
+msgstr "一个元素属于 §0 的像，当且仅当它是函数在 §1 的某个元素处的值。"
+
+#. §0: `b :: l`
+#. §1: `b`
+#. §2: `l`
+#: Game/Inventory.lean:714
+msgid "An element belongs to §0 exactly when it equals §1 or belongs to §2."
+msgstr "一个元素属于 §0，当且仅当它等于 §1 或属于 §2。"
+
+#. §0: `{b}`
+#. §1: `b`
+#: Game/Inventory.lean:691
+msgid "An element belongs to §0 exactly when it equals §1."
+msgstr "一个元素属于 §0，当且仅当它等于 §1。"
+
+#. §0: `s`
+#. §1: `s`
+#. §2: `p`
+#: Game/Inventory.lean:792
+msgid "An element is selected from §0 exactly when it belongs to §1 and satisfies §2."
+msgstr "一个元素从 §0 中被选出，当且仅当它属于 §1 且满足 §2。"
+
+#: Game/Inventory.lean:729
+msgid "An ordered sample drawn without replacement has no repeated entries."
+msgstr "不放回抽取的有序样本没有重复元素。"
 
 #. §0: `I`
 #. §1: `p : I`
@@ -527,12 +585,12 @@ msgstr "投注地图:值和点一样多."
 #. §6: `push_cast`
 #: Game/Levels/UnitInterval.lean:12
 msgid "An ordinary probability lies between zero and one. The type §0 pairs a real number with a proof that it belongs to this interval. A probability §1 has a complementary probability §2, equal to one minus the original value. For instance, §3 has complement §4. The cast §5 reads the probability as a mass. The command §6 moves casts through arithmetic operations."
-msgstr "一个普通的概率在零到一之间. 类型 §0 将一个实数对配,并证明它属于此区间. 一个概率 §1 具有补集概率 §2,等于1减去原始值. 例如, §3 具有补集 §4. 演员 §5 读取概率为质量. 命令 §6 通过算术运算来移动抛物."
+msgstr "普通的概率介于零和一之间。类型 §0 的值由一个实数和它属于该区间的证明组成。概率 §1 有互补概率 §2，等于一减去原来的值。例如，§3 的互补概率是 §4。类型转换 §5 把概率看作质量。命令 §6 把类型转换移到算术运算内部。"
 
 #. §0: `Ber p`
 #: Game/Levels/Bernoulli/L05.lean:14
 msgid "An unused §0"
-msgstr "没有使用的 §0"
+msgstr "未被用到的 §0"
 
 #. §0: `t`
 #. §1: `f`
@@ -551,33 +609,26 @@ msgstr "没有使用的 §0"
 msgid "An urn holds §0 success balls and §1 failure balls. The type §2 gives every ball a distinct label and records its colour. A left label has §3. The finite set §4 contains all labels. The set §5 contains the ordered lists of §6 different labels from §7. The falling factorial §8 counts ordered samples without replacement from §9 labels.\n"
 "\n"
 "For two success balls and one failure ball, drawing two balls gives six ordered samples. Four contain one success, so the probability is §10. The measure §11 counts successes in a uniformly sampled list. It is a probability law when §12. Asking for more draws than available labels gives the zero measure."
-msgstr "一个乌尔纳可以容纳 §0 成功球和 §1 失败的球. 类型 §2 给每个球一个不同的标签,并记录其颜色. 一个左边标签有 §3. 有限集合 §4 包含所有标签. 设置 §5 包含排列列的列表 §6 不同的标签 §7. 下降的因子数 §8 计数订单的样本,无需取代 §9 的标签.\n"
+msgstr "罐子里有 §0 个成功球和 §1 个失败球。类型 §2 给每个球一个不同的标号并记录其颜色。左侧的标号满足 §3。有限集 §4 包含所有标号。集合 §5 包含由 §7 中 §6 个互异标号组成的有序列表。下降阶乘 §8 统计从 §9 个标号中不放回抽取的有序样本。\n"
 "\n"
-"对于两个成功球和一个失败球,抽出两个球就能得到六个顺序的样本. 四个包含一个成功,所以概率是 §10. 该措施 §11 在一致采样清单中计算成功. 这是一个概率法, §12. 要求比现有标签更多的抽象,就会给出零的测量."
+"有两个成功球和一个失败球时，抽取两个球共有六个有序样本，其中四个恰含一次成功，因此概率为 §10。测度 §11 统计均匀抽取的列表中的成功次数。当 §12 时，它是概率分布。如果要求的抽取次数多于可用的标号数，则得到零测度。"
 
-#: Game/Inventory.lean:750
-msgid "And false: false."
-msgstr "现在 false: false."
+#. §0: `Bool → Bool`
+#: Game/Inventory.lean:98
+msgid "Applying a function §0 three times gives the same result as applying it once."
+msgstr "把函数 §0 连续作用三次，与只作用一次的结果相同。"
 
 #: Game/Levels/Hypergeometric/L23.lean:14
 msgid "As in Binomial"
-msgstr "作为二进制"
-
-#: Game/Inventory.lean:298
-msgid "As masses, numbers of [0, 1] keep their order."
-msgstr "作为质量,数量为 [0, 1]保持其顺序."
-
-#: Game/Inventory.lean:846
-msgid "As sum_lists in Binomial, for numbers."
-msgstr "作为 sum_lists 在二进制中,为数."
+msgstr "与二项分布中一样"
 
 #: Game/Levels/Hypergeometric/L16.lean:16
 msgid "As with different first entries.\n"
 "\n"
 "Equal lists have equal tails. Two different tails therefore give disjoint collections of extended lists."
-msgstr "像其他第一条一样.\n"
+msgstr "与首元素不同的情形类似。\n"
 "\n"
-"平等的列表都有相同的尾巴. 因此,两个不同的尾巴产生了不同列表的分离."
+"相等的列表有相等的尾部，因此两个不同的尾部给出的扩展列表集合不相交。"
 
 #. §0: `p`
 #. §1: `1-p`
@@ -585,166 +636,132 @@ msgstr "像其他第一条一样.\n"
 msgid "Assign the count one to success and zero to failure. The new mass at one is §0, and the mass at zero is §1.\n"
 "\n"
 "Push the map through the sum of point masses. Success becomes one and failure becomes zero."
-msgstr "给成功一个人,给失败一个人. 在1的新质量是 §0,在零的质量是§1.\n"
+msgstr "把成功计为一，把失败计为零。新的分布在一处的质量是 §0，在零处的质量是 §1。\n"
 "\n"
-"通过点质量的总和推图. 成功变成一个,失败变成零."
+"把推前移入点质量之和。成功变为一，失败变为零。"
 
 #: Game/Levels/Bernoulli/L05.lean:16
 msgid "At each output point, the common second-stage mass factors out of the sum over the first draw."
-msgstr "在每个输出点,第二阶段的共同质量在第一抽奖中除了总数."
+msgstr "在每个输出点处，第二阶段的公共质量可以从对第一次抽取的求和中提出来。"
 
 #: Game/Levels/Discrete/L08.lean:14
 msgid "At its point"
-msgstr "在它的点"
+msgstr "在它自己的点处"
 
 #: Game/Levels/ENNReal/L09.lean:14
 msgid "At most"
-msgstr "最多"
+msgstr "不超过"
 
 #: Game/Levels/Discrete/L03.lean:14
 #: Game/Levels/UnitInterval/L02.lean:14
 msgid "At most one"
-msgstr "至多为一"
+msgstr "不超过一"
 
 #: Game/Levels/ENNReal/L03.lean:14
 msgid "Backwards"
-msgstr "倒退"
-
-#: Game/Inventory.lean:169
-msgid "Below something finite is finite."
-msgstr "在底下,有有限的东西是有限的."
-
-#: Game/Inventory.lean:355
-msgid "Ber p is a distribution."
-msgstr "Ber p 它们的分布."
-
-#: Game/Inventory.lean:343
-msgid "Ber p is two point masses, p at true and σ p at false."
-msgstr "Ber p是两个点质量, p在 true 和 σ p在 false."
+msgstr "反过来"
 
 #: Game/Levels/Bernoulli.lean:13
 msgid "Bernoulli trials"
 msgstr "伯努利试验"
 
+#. §0: `•`
 #: Game/Inventory.lean:340
-msgid "Between two numbers, • is the product (from Mathlib)."
-msgstr "在两个数字之间, • 是乘积 (来自Mathlib)."
-
-#: Game/Inventory.lean:38
-msgid "Bif with false is the second."
-msgstr "两性 false 这是第二个."
-
-#: Game/Inventory.lean:35
-msgid "Bif with true is the first."
-msgstr "两性 true 是第一个."
-
-#: Game/Inventory.lean:414
-msgid "Binomial counts the true in n trials."
-msgstr "双数计算了 true 在 n 试验."
+msgid "Between two numbers, §0 is ordinary multiplication."
+msgstr "在两个数之间，§0 就是普通的乘法。"
 
 #. §0: `==`
 #: Game/Levels/Bool/L11.lean:21
 msgid "Boolean equality §0 returns a Boolean. Separate the five claims before checking the two inputs."
-msgstr "布尔式等式 §0 返回一个布尔式. 在检查两个输入之前,分开五项要求."
+msgstr "布尔相等 §0 返回一个布尔值。先把五个断言分开，再检查两个输入。"
 
 #: Game/Levels/Bool.lean:20
 msgid "Boolean experiments"
-msgstr "布尔实验"
+msgstr "布尔试验"
 
 #: Game/Levels/ENNReal/L11.lean:14
 msgid "Boss"
-msgstr "长老"
+msgstr "Boss"
 
 #: Game/Levels/UnitInterval/L06.lean:14
-msgid "Boss, part 1: p and its rest"
-msgstr "主管,第一部分: p 和其余"
+msgid "Boss, part 1: p and its complement"
+msgstr "Boss，第 1 部分：p 与它的互补概率"
 
 #: Game/Levels/UnitInterval/L07.lean:14
-msgid "Boss, part 2: the rest of the rest"
-msgstr "总裁,第二部分:"
-
-#: Game/Levels/Uniform/L08.lean:14
-msgid "Boss: Laplace for a map"
-msgstr "长者: 给我一个地图"
+msgid "Boss, part 2: the complement of the complement"
+msgstr "Boss，第 2 部分：互补概率的互补概率"
 
 #. §0: `do_draw`
 #. §1: `do_draw`
 #: Game/Levels/Discrete/L25.lean:14
 msgid "Boss: a §0 block in a §1 block"
-msgstr "总裁:一个 §0 区块在 §1 区块"
+msgstr "Boss：§1 块中的 §0 块"
+
+#: Game/Levels/Uniform/L08.lean:14
+msgid "Boss: favourable over possible outcomes"
+msgstr "Boss：有利结果数与可能结果数之比"
 
 #: Game/Levels/Binomial/L17.lean:14
 msgid "Boss: the binomial formula"
-msgstr "最终挑战. 二项分布公式"
+msgstr "Boss：二项分布公式"
 
 #: Game/Levels/Hypergeometric/L26.lean:14
 msgid "Boss: the hypergeometric formula"
-msgstr "最终挑战. 超几何分布公式"
+msgstr "Boss：超几何分布公式"
 
 #: Game/Levels/Bernoulli/L10.lean:14
 msgid "Boss: two coins, counted"
-msgstr "最终挑战. 两枚硬币的计数"
-
-#: Game/Levels/Bool/L09.lean:14
-msgid "Both branches the same"
-msgstr "两支都是一样的"
+msgstr "Boss：两枚硬币的计数"
 
 #: Game/Levels/Discrete/L02.lean:27
 msgid "Both measures are normalized separately. A sum that mixes the two measures need not be one."
-msgstr "两项措施均单独正常化. 混合两项措施的总和不一定是一个."
+msgstr "两个测度各自归一化。混合两个测度的质量所得的和不一定为一。"
 
 #: Game/Levels/Discrete/L10.lean:16
 msgid "Both measures are normalized, so comparing their masses at true suffices."
-msgstr "它们的质量是正常化的,所以它们的质量的比较在 true 足够了."
-
-#: Game/Inventory.lean:828
-msgid "Brackets in a product."
-msgstr "乘积中的括号."
-
-#: Game/Inventory.lean:110
-msgid "Brackets in sums."
-msgstr "加法运算中的括号。"
+msgstr "两个测度都已归一化，所以只需比较它们在 true 处的质量。"
 
 #: Game/Levels/Hypergeometric/L20.lean:14
 msgid "By Bools"
-msgstr "对 Bool 分情况讨论"
+msgstr "按 Bool 值分组"
 
 #: Game/Levels/Hypergeometric/L25.lean:14
 msgid "Cancel"
-msgstr "取消"
+msgstr "约分"
 
 #: Game/Levels/UnitInterval/L05.lean:16
 msgid "Cancellation in extended nonnegative arithmetic needs a nonzero finite divisor. Check both conditions."
-msgstr "在非负扩展实数中约分，除数必须有限且非零。请检查这两个条件。"
+msgstr "在扩展非负实数的运算中，约分要求除数非零且有限。请检查这两个条件。"
 
 #: Game/Levels/UnitInterval/L01.lean:16
 msgid "Casting a product or a power into masses preserves the operation. Move the casts to the individual factors."
-msgstr "将乘积或幂转换为概率质量时，运算保持不变。把类型转换移到各个因子上。"
+msgstr "把乘积或幂转换为质量时，运算保持不变。把类型转换移到各个因子上。"
+
+#. §0: `b`
+#: Game/Levels/Discrete/L07.lean:14
+msgid "Certainly §0"
+msgstr "必定为 §0"
 
 #: Game/Levels/Bernoulli/L03.lean:16
 msgid "Check normalization by summing the two singleton masses. They are complementary."
-msgstr "通过把两个单体质量加起来来检查正常化. 他们是互补的."
+msgstr "把两个单元素集的质量相加，以检验归一性。它们是互补的。"
 
 #: Game/Levels/Discrete/L06.lean:16
 msgid "Check the mass at each point. The mass at false is already determined by the mass at true."
-msgstr "检查每个点的质量. true 处的质量已经决定了 false 处的质量。"
+msgstr "检查每个点处的质量。false 处的质量已由 true 处的质量决定。"
 
 #: Game/Levels/Bool/L03.lean:29
 msgid "Check the two possible inputs separately. Each is flipped twice."
-msgstr "检查两个可能的输入. 每个都翻了两次."
+msgstr "分别检查两个可能的输入。每个都被翻转两次。"
 
 #. §0: `x`
 #: Game/Levels/Bool/L15.lean:27
 msgid "Check which claims reduce to identities when only the value of §0 is known."
-msgstr "检查哪些索赔只知道 §0 的值时,将其降低为身份."
-
-#: Game/Inventory.lean:861
-msgid "Choices times orders, with factors a and b."
-msgstr "选择乘以命令, 具有 a 及 b 因素."
+msgstr "检查在只知道 §0 的值时，哪些断言会化简为恒等式。"
 
 #: Game/Levels/Binomial/L13.lean:16
 msgid "Classify lists by their first entry. The resulting recurrence matches Pascal’s identity."
-msgstr "按它们的第一条分类列表. 结果的复发与巴斯卡尔的身份相匹配."
+msgstr "按首元素对列表分类。所得的递推关系与帕斯卡恒等式一致。"
 
 #: Game/Levels/Discrete/L21.lean:22
 #: Game/Levels/Discrete/L25.lean:28
@@ -758,89 +775,79 @@ msgstr "按它们的第一条分类列表. 结果的复发与巴斯卡尔的身�
 #: Game/Levels/Binomial/L17.lean:27
 #: Game/Levels/Hypergeometric/L24.lean:27
 msgid "Collect like terms after expanding products."
-msgstr "扩展乘积后收集类似的条款."
+msgstr "展开乘积之后合并同类项。"
 
 #: Game/Levels/Uniform/L04.lean:16
 msgid "Combine the sum of point masses with the intersection count. Interpret the reciprocal as division."
-msgstr "结合点质量和交集数量的总和. 解释互惠为分开."
+msgstr "把点质量之和与交集的计数结合起来。把乘以倒数理解为除法。"
 
 #: Game/Levels/Discrete/L24.lean:21
 msgid "Compare mapping the final outcome with mapping the outcome within each branch."
-msgstr "根据每一个分支的结果,"
+msgstr "比较对最终结果的推前与在每个分支内部对结果的推前。"
 
 #: Game/Levels/UnitInterval/L02.lean:16
 msgid "Compare probabilities before converting them to masses. The interval supplies the upper bound."
-msgstr "在将它们转换为质量之前,比较概率. 区间提供了上界."
+msgstr "先比较概率，再把它们转换为质量。上界由区间给出。"
 
 #: Game/Levels/Discrete/L06.lean:22
 #: Game/Levels/Bernoulli/L05.lean:21
 #: Game/Levels/Bernoulli/L10.lean:29
 msgid "Compare the two measures at an arbitrary single point."
-msgstr "在任意的单个点上比较两项措施."
+msgstr "在任意一个点处比较两个测度。"
 
 #: Game/Levels/Bernoulli/L09.lean:16
 msgid "Condition on the Boolean result. The two contributions use the success and failure weights of the first draw."
-msgstr "布尔结果的条件. 两项贡献使用了第一抽奖的成功和失败权重."
+msgstr "对布尔结果取条件。两项贡献分别使用第一次抽取的成功权重和失败权重。"
 
 #: Game/Inventory.lean:480
 msgid "Condition on the first toss. A success leaves one fewer success to count in the remaining trials."
-msgstr "投球的条件. 一个成功的结果,在剩下的试验中,只剩下一个成功."
+msgstr "对第一次抛掷取条件。若成功，其余试验中要统计的成功次数就少一。"
+
+#. §0: `Finset`
+#: Game/Inventory.lean:558
+msgid "Converting a one-element §0 to a set gives the corresponding singleton set."
+msgstr "把只有一个元素的 §0 转换为集合，得到相应的单元素集。"
+
+#: Game/Inventory.lean:882
+msgid "Converting a product of natural numbers gives the product of the converted factors."
+msgstr "自然数乘积的类型转换，等于各因子转换后的乘积。"
 
 #: Game/Levels/Hypergeometric/L22.lean:16
 msgid "Count the colour patterns first. For each one, multiply the two falling factorials for the numbered labels."
-msgstr "首先要计算颜色. 对于每一个,乘以两个下降的 factorial为数值标签."
-
-#: Game/Inventory.lean:765
-msgid "Counted in b :: l: in l, and one more if b is a."
-msgstr "如果 b 列在 l 中,如果 b 是 a,则再加上一个."
+msgstr "先统计颜色模式的个数。对每个模式，把对应编号标号的两个下降阶乘相乘。"
 
 #: Game/Levels/Binomial/L13.lean:14
 msgid "Counting"
-msgstr "计算"
+msgstr "计数"
 
 #: Game/Levels/Hypergeometric/L13.lean:14
 msgid "Counting colours"
-msgstr "计数颜色"
+msgstr "统计颜色"
 
-#: Game/Inventory.lean:417
-msgid "Counting false in a list."
-msgstr "计算 false 在一列名单中."
+#. §0: `Ber p`
+#: Game/Inventory.lean:388
+msgid "Counting the successes in one trial maps §0 to the numbers 0 and 1."
+msgstr "统计一次试验中的成功次数，就是把 §0 推前到数 0 和 1 上。"
 
-#: Game/Inventory.lean:471
-msgid "Counting the lists."
-msgstr "计算列表."
-
-#: Game/Inventory.lean:408
-msgid "Counting true in a list."
-msgstr "计算 true 在一列名单中."
-
-#: Game/Inventory.lean:735
-msgid "Counting."
-msgstr "计算."
+#: Game/Levels/Uniform/L03.lean:14
+msgid "Counting with point masses"
+msgstr "用点质量计数"
 
 #: Game/Levels/Bool/L16.lean:14
 msgid "De Morgan"
-msgstr "德摩根"
+msgstr "德摩根律"
 
 #: Game/Inventory.lean:101
-msgid "De Morgan: not both is one of them not."
-msgstr "两者都不是其中之一."
+msgid "De Morgan’s law. The negation of a conjunction is the disjunction of the negations."
+msgstr "德摩根律：合取的否定等于各自否定的析取。"
 
 #: Game/Levels/Hypergeometric/L04.lean:14
 msgid "Different first entries"
-msgstr "不同的第一条"
+msgstr "不同的首元素"
 
 #: Game/Levels/Hypergeometric/L16.lean:14
-msgid "Different rests"
-msgstr "不同休息"
-
-#: Game/Levels/Uniform/L03.lean:14
-msgid "Diracs count"
-msgstr "迪拉克计数"
-
-#: Game/Inventory.lean:549
-msgid "Diracs count."
-msgstr "迪拉克数量."
+msgid "Different tails"
+msgstr "不同的尾部"
 
 #: Game/Levels/Discrete.lean:28
 msgid "Discrete distributions"
@@ -848,19 +855,19 @@ msgstr "离散分布"
 
 #: Game/Levels/Binomial/L02.lean:16
 msgid "Distinguish the first trial from the remaining trials. Add its indicator to the remaining count."
-msgstr "首先,我们要从其他试验中区分. 加入其指标到剩下的数量."
+msgstr "把第一次试验与其余试验分开，将它的指示值加到其余试验的计数上。"
 
 #: Game/Levels/ENNReal/L06.lean:16
 msgid "Distribute first over the sum on the left and then over the sum on the right."
-msgstr "首先把它分配给左边的数量,然后再分配给右边的数值."
+msgstr "先对左边的和分配，再对右边的和分配。"
 
 #: Game/Inventory.lean:552
-msgid "Dividing is multiplying by the inverse."
-msgstr "分数是乘以逆数."
+msgid "Dividing by a number is the same as multiplying by its reciprocal."
+msgstr "除以一个数等于乘以它的倒数。"
 
 #: Game/Levels/Discrete/L10.lean:14
 msgid "Doing nothing"
-msgstr "没有做任何事"
+msgstr "什么都不做"
 
 #. §0: `p`
 #. §1: `p`
@@ -870,131 +877,172 @@ msgstr "没有做任何事"
 #. §5: `κ`
 #: Game/Levels/Discrete/L17.lean:16
 msgid "Draw a coin with success probability §0. After success, toss another coin with success probability §1. After failure, return failure. Only two consecutive successes can reach the successful output, so its mass is §2. Write the two stages using a draw and its continuation. Verify that the block describes the same law as §3 for any initial measure §4 and continuation §5."
-msgstr "抽取成功概率的硬币 §0. 在成功之后,投下另一个硬币. §1. 在失败后,回复失败. 只有两个连续成功才能达到成功输出,所以它的质量是 §2. 通过抽象和其延续来写下两个阶段. 检查区块描述相同的法律 §3 对于任何初步措施 §4 继续 §5."
+msgstr "抛一枚成功概率为 §0 的硬币。若成功，再抛一枚成功概率为 §1 的硬币；若失败，则返回失败。只有连续两次成功才能得到成功的输出，因此它的质量为 §2。请用一次抽取及其后续步骤写出这两个阶段，并验证：对任意初始测度 §4 和后续步骤 §5，这个块描述的分布与 §3 相同。"
 
 #: Game/Levels/Discrete/L19.lean:14
-msgid "Draw and give back"
-msgstr "画,回来"
+msgid "Draw and return"
+msgstr "抽取并返回"
 
+#: Game/Levels/Discrete/L22.lean:14
+msgid "Drawing a certain outcome"
+msgstr "抽取一个确定的结果"
+
+#. §0: `a`
+#. §1: `a`
+#. §2: `κ a`
+#: Game/Inventory.lean:269
+msgid "Drawing from the point mass at §0 always gives §1, so the experiment continues with §2."
+msgstr "从 §0 处的点质量中抽取总是得到 §1，因此试验接着按 §2 进行。"
+
+#. §0: `P`
+#. §1: `P`
 #: Game/Inventory.lean:258
-msgid "Draw and give back, that is P itself."
-msgstr "抽取回,即 P 它们本身."
+msgid "Drawing from §0 and returning the result gives §1 itself."
+msgstr "从 §0 中抽取并返回所得结果，得到的就是 §1 本身。"
 
-#: Game/Inventory.lean:624
-msgid "Drawing from nothing: no way."
-msgstr "没有什么可能."
-
-#: Game/Inventory.lean:621
-msgid "Each ball is in the urn."
-msgstr "每个球都在抽样箱中。"
+#. §0: `P`
+#. §1: `f x`
+#. §2: `P`
+#. §3: `f`
+#: Game/Inventory.lean:261
+msgid "Drawing from §0 and returning §1 is the same as mapping §2 by §3."
+msgstr "从 §0 中抽取并返回 §1，等同于用 §3 推前 §2。"
 
 #: Game/Levels/Binomial/L09.lean:16
 msgid "Each entry contributes one to exactly one of the counts. Use induction on the list."
-msgstr "每个条目都为一个数量贡献. 加入列表."
+msgstr "每个元素恰好为其中一个计数贡献一。对列表作归纳。"
+
+#: Game/Inventory.lean:189
+msgid "Each mass of a probability distribution is at most one."
+msgstr "概率分布的每个质量都不超过一。"
+
+#. §0: `[0, ∞]`
+#. §1: `⊤`
+#. §2: `∞`
+#: Game/Inventory.lean:192
+msgid "Each mass of a probability distribution is finite. Masses take values in §0, and §1 is another notation for §2."
+msgstr "概率分布的每个质量都是有限的。质量在 §0 中取值，而 §1 是 §2 的另一种记法。"
 
 #: Game/Levels/Hypergeometric/L11.lean:16
 msgid "Each ordered list of distinct labels has the same weight. Count just those producing the desired number of successes."
-msgstr "每个分别标签的排列列表都具有相同的重量. 仅仅是那些创造了所需的成功数量的人."
+msgstr "由互异标号组成的每个有序列表权重相同。只需统计给出所求成功次数的那些列表。"
 
 #. §0: `nodupLists S n`
 #. §1: `n`
 #: Game/Inventory.lean:700
 msgid "Each ordered sample in §0 has length §1."
-msgstr "每个订单的样本 §0 长度 §1."
+msgstr "§0 中的每个有序样本的长度都是 §1。"
 
 #: Game/Levels/Uniform/L03.lean:16
 msgid "Each point contributes an indicator of membership. Summing these indicators counts the intersection."
-msgstr "每个点都提供了成员资格的指标. 总结这些指标,计算了交集."
-
-#: Game/Inventory.lean:429
-msgid "Each trial is true or false."
-msgstr "每次试验都是 true 或 false."
+msgstr "每个点贡献一个表示是否属于集合的指示值。把这些指示值相加，就得到交集的元素个数。"
 
 #: Game/Levels/Discrete/L12.lean:21
 #: Game/Levels/Bernoulli/L05.lean:27
 #: Game/Levels/Bernoulli/L06.lean:27
 #: Game/Levels/Bernoulli/L07.lean:23
 msgid "Evaluate the known cases and remove neutral factors."
-msgstr "评估已知病例,并消除中立因素."
+msgstr "计算已知的情形，并去掉零加项和因子一。"
 
 #: Game/Levels/Bernoulli/L02.lean:16
 msgid "Evaluate the weighted sum at each singleton. Exactly one point mass contributes in each case."
-msgstr "评估每个单元的权重数量. 每个案例都包含一个点质量."
+msgstr "在每个单元素集上计算这个加权和。每种情形下恰有一个点质量有贡献。"
+
+#: Game/Inventory.lean:621
+msgid "Every ball belongs to the urn."
+msgstr "每个球都属于罐子。"
 
 #: Game/Levels/Hypergeometric/L02.lean:14
 msgid "Every ball is in the urn"
-msgstr "每个球都在抽样箱中"
+msgstr "每个球都在罐子里"
 
 #. §0: `Ber`
 #: Game/Levels/Bernoulli/L04.lean:14
 msgid "Every distribution is a §0"
-msgstr "每个分布都是一个 §0"
+msgstr "每个分布都是 §0"
+
+#. §0: `univ`
+#: Game/Inventory.lean:618
+msgid "Every element of a finite type belongs to §0."
+msgstr "有限类型的每个元素都属于 §0。"
+
+#. §0: `S`
+#. §1: `S`
+#: Game/Inventory.lean:717
+msgid "Every element of an ordered sample from §0 belongs to §1."
+msgstr "从 §0 抽取的有序样本的每个元素都属于 §1。"
+
+#. §0: `s`
+#. §1: `a`
+#. §2: `s`
+#: Game/Inventory.lean:711
+msgid "Every element of §0 with §1 removed also belongs to §2."
+msgstr "§0 去掉 §1 之后的每个元素，也都属于 §2。"
 
 #: Game/Levels/Hypergeometric/L21.lean:16
 msgid "Every eligible pattern has the same length and success count. Apply the constant sum rule."
-msgstr "每个符合条件的模式都具有相同的长度和成功数量. 运用常数总数规则."
+msgstr "每个符合条件的模式长度相同，成功次数也相同。使用常数求和的规则。"
 
-#: Game/Inventory.lean:618
-msgid "Every point lies in univ."
-msgstr "每个点都在统一."
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:301
+msgid "Every number in §0 is at most one."
+msgstr "§0 中的每个数都不超过一。"
+
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:304
+msgid "Every number in §0, read as a mass, is at most one."
+msgstr "§0 中的每个数看作质量时都不超过一。"
+
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:313
+msgid "Every number in §0, read as a mass, is finite."
+msgstr "§0 中的每个数看作质量时都是有限的。"
 
 #: Game/Levels/Hypergeometric/L18.lean:16
 msgid "Every qualifying tail leaves the same number of choices for a new first label of the specified colour."
-msgstr "每个合格的尾巴都会为指定颜色的新第一标签留下同样的选择数量."
+msgstr "对每个符合条件的尾部，指定颜色的新首个标号的选择数都相同。"
+
+#: Game/Inventory.lean:411
+msgid "Every value occurs zero times in the empty list."
+msgstr "任何值在空列表中都出现零次。"
 
 #: Game/Levels/Bool/L17.lean:14
 msgid "Exactly one"
-msgstr "确切的"
+msgstr "恰有一个"
 
 #. §0: `f`
 #: Game/Inventory.lean:816
 msgid "Exactly §0 balls in the urn are labelled as failures."
-msgstr "确切的 §0 测试器中的球被标记为失败."
+msgstr "罐子中恰有 §0 个球标记为失败。"
 
 #. §0: `t`
 #: Game/Inventory.lean:825
 msgid "Exactly §0 balls in the urn are labelled as successes."
-msgstr "确切的 §0 那些在乌尔纳中的球被标记为成功."
+msgstr "罐子中恰有 §0 个球标记为成功。"
 
 #: Game/Levels/Bool/L17.lean:28
 msgid "Exclusive OR means at least one success and no double success. Which two rows meet both conditions?"
-msgstr "独家的外科术意味着至少有一次成功,没有双重成功. 哪两个行符合这两种条件?"
+msgstr "异或表示至少有一个成功，但不是两个都成功。哪两行同时满足这两个条件？"
 
 #: Game/Levels/Discrete/L25.lean:21
 msgid "Expand both orders of evaluating three stages. They sum the same products of path weights."
-msgstr "扩大两个评估阶段的三级. 它们总和了路径重量的相同乘积."
+msgstr "按两种次序展开三个阶段的计算。它们都是对同样的路径权重乘积求和。"
 
 #: Game/Levels/Bernoulli/L06.lean:16
 msgid "Expand the success probability of the two branches. The balancing assumption identifies the two opposite flows."
-msgstr "扩大两支部门的成功概率. 均衡假设确定了两个相反的流量."
+msgstr "按两个分支展开成功概率。平衡假设使两个方向相反的质量流相等。"
 
 #: Game/Levels/UnitInterval/L04.lean:16
 msgid "Express the complement as one minus the probability, then substitute the given total."
-msgstr "求一个减去概率,然后取代给定的总数."
+msgstr "把互补概率写成一减去该概率，再代入给定的总和。"
 
 #: Game/Levels/Hypergeometric/L24.lean:14
 msgid "Factorials"
-msgstr "工厂"
-
-#: Game/Inventory.lean:60
-msgid "False and x is false."
-msgstr "假和 x 是 false."
-
-#: Game/Inventory.lean:370
-msgid "False counts 0."
-msgstr "假的数值是0."
-
-#: Game/Inventory.lean:66
-msgid "False or x is x."
-msgstr "假或 x 是 x."
+msgstr "阶乘"
 
 #: Game/Levels/Uniform/L06.lean:16
 msgid "Filtering the sample space only removes points. Intersecting the result with the full space changes nothing."
-msgstr "筛选样本空间只会去掉一些点。将所得集合与整个样本空间取交集，结果不变。"
-
-#: Game/Inventory.lean:612
-msgid "Fin n has n points, 0, 1, …, n - 1."
-msgstr "Fin n有 n 项,0, 1, ..., n - 1."
+msgstr "筛选样本空间只会去掉一些点。所得结果再与整个空间取交集，不会有任何改变。"
 
 #: Game/Levels/ENNReal/L09.lean:24
 #: Game/Levels/ENNReal/L10.lean:24
@@ -1027,53 +1075,49 @@ msgstr "Fin n有 n 项,0, 1, ..., n - 1."
 #: Game/Levels/Hypergeometric/L25.lean:30
 #: Game/Levels/Hypergeometric/L25.lean:33
 msgid "Find a fact whose conclusion matches the current goal."
-msgstr "找出一个结论与当前目标相符的事实."
+msgstr "找一个结论与当前目标匹配的事实。"
 
 #: Game/Levels/Discrete/L13.lean:16
 msgid "Find the unique input mapped to true by negation. Only its mass contributes."
-msgstr "通过否定来找到被映射到 true 的唯一输入. 只有它的质量."
+msgstr "找出被否定映到 true 的唯一输入。只有它的质量有贡献。"
 
 #: Game/Levels/ENNReal/L10.lean:14
 #: Game/Levels/Discrete/L04.lean:14
 msgid "Finite"
-msgstr "终极"
+msgstr "有限"
 
 #. §0: `p`
 #. §1: `p`
 #. §2: `(1-p)p`
 #: Game/Levels/Discrete/L23.lean:16
 msgid "Flip the first result before applying the second experiment. For a first toss with success probability §0, a second toss after the original failure succeeds with probability §1. Otherwise return failure. The success mass is §2. The proof treats an arbitrary initial map and second experiment."
-msgstr "在应用第二次实验之前,转换第一个结果. 对于成功概率的第一个投球 §0在最初的失败成功后,第二次投球 §1. 否则,返回失败. 成功的质量是 §2. 证据处理了任意的初始地图和第二次实验."
+msgstr "先翻转第一个结果，再进行第二个试验。设第一次抛掷的成功概率为 §0；若原结果为失败，则进行成功概率为 §1 的第二次抛掷，否则返回失败。成功的质量为 §2。证明中的初始映射和第二个试验都是任意的。"
 
 #: Game/Levels/Bool/L03.lean:14
 msgid "Flipped twice"
-msgstr "翻了两次"
+msgstr "翻转两次"
 
-#: Game/Inventory.lean:29
-msgid "Flipped twice is not flipped."
-msgstr "翻过两次就不是翻过."
+#: Game/Levels/Discrete/L11.lean:14
+msgid "Flipped twice in one map"
+msgstr "一次推前中翻转两次"
 
 #: Game/Levels/Hypergeometric/L09.lean:16
 msgid "Follow an entry through the head and tail cases. A label left after erasure was already available."
-msgstr "通过头和尾箱进入. 已有删除后留下的标签."
+msgstr "对一个元素分别考察首元素和尾部两种情形。去掉一个标号后仍留下的标号，原来就是可用的。"
 
 #: Game.lean:20
 msgid "Follow the probabilities of successive draws. Derive the binomial formula for independent trials and the hypergeometric formula for sampling without replacement."
-msgstr "跟踪连续抽取中的概率，推导独立试验的二项分布公式和不放回抽样的超几何分布公式。"
+msgstr "跟踪逐次抽取的概率，推导独立试验的二项分布公式和不放回抽样的超几何分布公式。"
 
 #: Game/Levels/Discrete/L20.lean:16
 msgid "For a fixed input, the return is deterministic. Compare the two expressions at true."
-msgstr "对于固定输入,返回是确定性的. 两个表达式的比较 true."
-
-#: Game/Inventory.lean:98
-msgid "For a map Bool → Bool, three times is once."
-msgstr "为了地图 Bool → Bool只有三次才是一次."
+msgstr "对固定的输入，返回值是确定的。在 true 处比较两个表达式。"
 
 #. §0: `S`
 #. §1: `1 / #S`
 #: Game/Inventory.lean:522
 msgid "For a nonempty finite set §0, each point mass has weight §1 in the uniform law. The empty set gives the zero measure."
-msgstr "对于一个不空的有限集合 §0每个点质量都有重量 §1 在一致法中. 空集合给出了零的测量."
+msgstr "对非空有限集 §0，每个点质量在均匀分布中的权重为 §1。空集则给出零测度。"
 
 #. §0: `S`
 #. §1: `uniformOn S`
@@ -1082,7 +1126,7 @@ msgstr "对于一个不空的有限集合 §0每个点质量都有重量 §1 在
 #. §4: `3/6`
 #: Game/Levels/Uniform.lean:13
 msgid "For a nonempty finite set §0, the uniform law §1 gives each element mass §2. Here §3 counts the elements. On a fair six-sided die the even faces have mass §4. To study a function of a draw, count the inputs sent to each possible output. The formula in Lean also makes sense for the empty set, but the resulting zero measure is not a probability distribution."
-msgstr "对于不空的有限集合 §0,一致法 §1 给出每个元素的质量 §2. 在这里. §3 计算元素. 在公平的六面对象上,偶面有质量. §4. 为了研究抽象函数,计算向每个可能输出发送的输入. 在 Lean 中的公式也对空集合有意义,但结果的零量不是概率分布."
+msgstr "对非空有限集 §0，均匀分布 §1 赋予每个元素质量 §2，其中 §3 是元素个数。掷一枚均匀的六面骰子时，偶数点的质量为 §4。要研究抽取结果的函数，就统计被映到每个可能输出的输入个数。Lean 中的公式对空集也有意义，但得到的零测度不是概率分布。"
 
 #. §0: `p`
 #. §1: `p`
@@ -1091,17 +1135,24 @@ msgstr "对于不空的有限集合 §0,一致法 §1 给出每个元素的质�
 msgid "For a single toss with success probability §0, success receives weight §1 and failure receives the remaining weight §2.\n"
 "\n"
 "Read the definition as two weighted point masses. The two cases are success and failure."
-msgstr "对于一个投球,成功的概率 §0成功获得了重量. §1 而失败收到剩余的重量 §2.\n"
+msgstr "对成功概率为 §0 的单次抛掷，成功的权重为 §1，失败得到剩余的权重 §2。\n"
 "\n"
-"读取定义为两个权重点质量. 这两起案例都是成功和失败."
+"把定义理解为两个加权的点质量。两种情形分别是成功和失败。"
+
+#. §0: `S`
+#. §1: `g a = b`
+#. §2: `S`
+#: Game/Inventory.lean:600
+msgid "For a uniform draw from §0, the probability of §1 is the number of favourable elements divided by the size of §2."
+msgstr "从 §0 中均匀抽取时，§1 的概率等于有利元素的个数除以 §2 的大小。"
 
 #: Game/Levels/Discrete/L16.lean:16
 msgid "For each possible intermediate value, collect the weights of all paths to true."
-msgstr "对于每一个可能的中间值,收集到所有路径的权重到 true."
+msgstr "对每个可能的中间值，汇总所有通向 true 的路径的权重。"
 
 #: Game/Levels/Discrete/L09.lean:16
 msgid "For example, a fair coin mapped to a constant gives that output probability one. Both inputs contribute to the same output. In general, add a mass only when its input maps to the requested result."
-msgstr "例如,一个对称硬币被映射到常数, 两种输入都为相同的输出做出贡献. 总体而言,只需输入数据将其映射到所需结果时,才能添加质量."
+msgstr "例如，用常值函数推前一枚均匀硬币，该输出的概率就是一，因为两个输入都贡献到同一个输出。一般地，只有当输入被映到所求的结果时，才加上它的质量。"
 
 #. §0: `p`
 #. §1: `q`
@@ -1118,36 +1169,44 @@ msgid "For independent coins with probabilities §0 and §1, count successes.\n"
 "| 2 | §4 |\n"
 "\n"
 "Compare masses at an arbitrary count. The middle count has two disjoint ways to occur."
-msgstr "为具有概率的独立硬币 §0 和 §1计算成功.\n"
+msgstr "对成功概率分别为 §0 和 §1 的两枚独立硬币，统计成功次数。\n"
 "\n"
-"| 伯爵 | 概率 |\n"
+"| 次数 | 概率 |\n"
 "|---|---|\n"
 "| 0 | §2 |\n"
 "| 1 | §3 |\n"
 "| 2 | §4 |\n"
 "\n"
-"随意计算的群体. 平均数量有两个不同的方式."
+"比较任意次数处的质量。中间的次数可以通过两种互斥的方式出现。"
+
+#. §0: `n`
+#: Game/Inventory.lean:405
+msgid "For one more draw, draw the first entry and then the remaining §0 entries."
+msgstr "多抽取一次时，先抽取第一个元素，再抽取其余 §0 个元素。"
+
+#. §0: `false`
+#: Game/Inventory.lean:489
+msgid "For one more trial and no successes, every list in the sum starts with §0."
+msgstr "多做一次试验且没有成功时，和中的每个列表都以 §0 开头。"
+
+#: Game/Inventory.lean:385
+msgid "For one more trial, draw it first and add its result to the count of the other trials."
+msgstr "多做一次试验时，先进行这次试验，再把它的结果加到其余试验的计数上。"
+
+#: Game/Inventory.lean:501
+msgid "For one more trial, no successes occur only if the first trial fails and the remaining trials contain no success."
+msgstr "多做一次试验时，只有第一次试验失败且其余试验都不成功，才会没有成功。"
+
+#. §0: `true`
+#. §1: `false`
+#: Game/Inventory.lean:492
+msgid "For one more trial, split the sum into the lists starting with §0 and those starting with §1."
+msgstr "多做一次试验时，把和拆成以 §0 开头的列表和以 §1 开头的列表两部分。"
 
 #. §0: `k`
 #: Game/Inventory.lean:474
 msgid "For the same number of independent trials with the same success probability, every list with §0 successes has the same mass."
-msgstr "固定独立试验的次数，每次成功概率相同，则所有恰有 §0 次成功的结果列表具有相同的质量。"
-
-#: Game/Inventory.lean:525
-msgid "From Mathlib: a dirac at a set: the indicator of the set at its point."
-msgstr "从Mathlib:一个集合中的 dirac:集合的指标在它的点."
-
-#: Game/Inventory.lean:540
-msgid "From Mathlib: a sum of measures, at a set: the sum of the masses."
-msgstr "马特利布:一个数量,一个集合的数量."
-
-#: Game/Inventory.lean:855
-msgid "From Mathlib: choices times orders."
-msgstr "马特利布:选择乘以命令."
-
-#: Game/Inventory.lean:516
-msgid "From Mathlib: the counting measure counts the points of a Finset."
-msgstr "根据马特利布的数据,计算量计算了 Finset."
+msgstr "在次数相同、成功概率相同的独立试验中，凡有 §0 次成功的列表质量都相同。"
 
 #. §0: `a ∉ []`
 #. §1: `a ∈ [] → False`
@@ -1155,17 +1214,17 @@ msgstr "根据马特利布的数据,计算量计算了 Finset."
 msgid "From a contradiction everything follows. Note that §0 means §1.\n"
 "\n"
 "Membership in the empty list is impossible. Use that contradiction."
-msgstr "根据矛盾,一切都会发生. 指出 §0 表示 §1.\n"
+msgstr "由矛盾可以推出一切。注意 §0 的意思是 §1。\n"
 "\n"
-"加入空白名单是不可能的. 用这种矛盾."
+"没有元素能属于空列表。请利用这个矛盾。"
 
 #: Game.lean:18
 msgid "From coin tosses to sampling without replacement"
 msgstr "从抛硬币到不放回抽样"
 
 #: Game/Levels/Bernoulli/L08.lean:14
-msgid "From sides to numbers"
-msgstr "从边到数字"
+msgid "From outcomes to numbers"
+msgstr "从结果到数"
 
 #: Game/Levels/Hypergeometric/L04.lean:27
 #: Game/Levels/Hypergeometric/L05.lean:27
@@ -1181,11 +1240,7 @@ msgstr "从边到数字"
 #: Game/Levels/Hypergeometric/L21.lean:24
 #: Game/Levels/Hypergeometric/L22.lean:27
 msgid "Give names to the inputs or assumptions of this implication."
-msgstr "给出这个含义的输入或假设的名字."
-
-#: Game/Inventory.lean:513
-msgid "Given, from Mathlib: the definition of the uniform distribution, the counting measure conditioned on s."
-msgstr "鉴于马特利布的均匀分布定义,计算措施条件在s."
+msgstr "给这个蕴涵的输入或假设命名。"
 
 #. §0: `1, 4, 6, 4, 1`
 #. §1: `p²(1-p)²`
@@ -1193,13 +1248,13 @@ msgstr "鉴于马特利布的均匀分布定义,计算措施条件在s."
 msgid "Group four independent tosses into two pairs and add their counts. There are §0 paths to the five respective totals. For example the six paths to two successes each have weight §1. Now prove the corresponding identity for arbitrary block sizes.\n"
 "\n"
 "Induct on the first block size. In the successor case, separate its first trial and regroup the two remaining draws."
-msgstr "组分四个独立投球成两个对,并加数. 有一些 §0 到五个相应总数的路径. 例如,两个成功的六条路径都有重量. §1. 现在证明任意块大小的相应身份.\n"
+msgstr "把四次独立抛掷分成两组，每组两次，再把两组的计数相加。五种总数对应的路径数依次为 §0。例如，得到两次成功的六条路径每条权重都是 §1。现在对任意的组大小证明相应的恒等式。\n"
 "\n"
-"引入第一块大小. 在继任者案件中,分开第一场试验,再组合剩下的两个抽奖结果."
+"对第一组的大小作归纳。在后继情形中，分出它的第一次试验，并把余下的两个抽取重新组合。"
 
 #: Game/Levels/Hypergeometric/L17.lean:16
 msgid "Group the longer lists by their tails. Count the eligible labels that can be added in front of each tail."
-msgstr "按它们的尾巴组分更长的列表. 计数每尾前可添加的符合条件的标签."
+msgstr "按尾部对较长的列表分组。统计可以添加到每个尾部前面的符合条件的标号。"
 
 #. §0: `k`
 #. §1: `m`
@@ -1209,54 +1264,151 @@ msgstr "按它们的尾巴组分更长的列表. 计数每尾前可添加的符�
 msgid "Here §0 successes and §1 failures are drawn. The numerator counts favourable unordered samples. The denominator counts all unordered samples of size §2. For a probability interpretation assume §3.\n"
 "\n"
 "Replace each falling factorial by a factorial times a binomial coefficient. The common factorial cancels."
-msgstr "在这里. §0 取得成功和 §1 它们会出现失败. 计数器计算有利的未排序样本. 命名器计算了所有未排列的尺寸样本 §2. 为一个概率解释假设 §3.\n"
+msgstr "这里抽到 §0 次成功和 §1 次失败。分子统计有利的无序样本，分母统计大小为 §2 的所有无序样本。要作概率解释，需假设 §3。\n"
 "\n"
-"替换每一个下降的因数以因数乘以二项系数. 常见的工事取消."
+"把每个下降阶乘替换为阶乘乘以二项式系数。公共的阶乘可以约去。"
 
 #: Game/Levels/Hypergeometric/L01.lean:14
 msgid "How many balls"
-msgstr "几颗球"
+msgstr "有多少个球"
 
 #: Game/Levels/Hypergeometric/L06.lean:14
 msgid "How many draws"
-msgstr "几次抽奖"
+msgstr "有多少种抽法"
 
+#. §0: `p`
+#. §1: `σ p`
+#: Game/Inventory.lean:316
+msgid "If a mass and §0 add up to one, that mass is the complement §1."
+msgstr "如果某个质量与 §0 之和为一，那么这个质量就是互补概率 §1。"
+
+#. §0: `s`
+#. §1: `s`
+#: Game/Inventory.lean:561
+msgid "If a point belongs to §0, then intersecting §1 with its singleton leaves that singleton."
+msgstr "如果一个点属于 §0，那么 §1 与该点的单元素集的交就是这个单元素集。"
+
+#: Game/Inventory.lean:846
+msgid "If all lists in a sum of natural numbers contribute the same value, the sum is the number of lists times that value."
+msgstr "如果自然数之和中所有列表贡献的值都相同，那么和等于列表个数乘以该值。"
+
+#: Game/Inventory.lean:507
+msgid "If all lists in the sum contribute the same value, the sum is the number of lists times that value."
+msgstr "如果和中所有列表贡献的值都相同，那么和等于列表个数乘以该值。"
+
+#. §0: `bif`
+#. §1: `self`
+#. §2: `ite_self`
+#. §3: `and_self`
+#: Game/Inventory.lean:69
+msgid "If both branches are equal, §0 returns that common value whatever the switch is. In Lean names, §1 marks a repeated term, as in §2 and §3."
+msgstr "如果两个分支相等，那么无论开关取什么值，§0 都返回这个共同的值。在 Lean 的名称中，§1 表示某个项重复出现，例如 §2 和 §3。"
+
+#. §0: `m`
+#. §1: `m`
+#: Game/Inventory.lean:682
+msgid "If every term of a sum equals §0, the sum is the number of terms times §1."
+msgstr "如果和的每一项都等于 §0，那么和等于项数乘以 §1。"
+
+#. §0: `c`
 #: Game/Inventory.lean:744
-msgid "If c holds: the first."
-msgstr "如果 c 首先,我们要做什么?"
+msgid "If the condition §0 holds, the conditional expression equals its first branch."
+msgstr "如果条件 §0 成立，条件表达式就等于它的第一个分支。"
 
 #: Game/Levels/Bool/L04.lean:26
 msgid "If the input is false, its negation is true. If the input is true, the first input already suffices."
-msgstr "如果输入是 false,其否定是 true. 如果输入为 true,第一输入已经足够了."
+msgstr "若输入为假，则它的否定为真。若输入为真，则第一个输入就已足够。"
+
+#. §0: `false`
+#. §1: `true`
+#. §2: `true`
+#. §3: `false`
+#. §4: `Ber p`
+#: Game/Inventory.lean:364
+msgid "If the mass moving from §0 to §1 equals the mass moving from §2 to §3, then the result still has the distribution §4."
+msgstr "如果从 §0 移到 §1 的质量等于从 §2 移到 §3 的质量，那么结果仍服从分布 §4。"
+
+#: Game/Inventory.lean:801
+msgid "If two tails are different, the sets of lists formed by adding a first entry to each are disjoint."
+msgstr "如果两个尾部不同，那么在它们前面各添加一个首元素所得的两个列表集合不相交。"
+
+#. §0: `s`
+#. §1: `t`
+#. §2: `s`
+#. §3: `t`
+#. §4: `#t - #s`
+#: Game/Inventory.lean:786
+msgid "If §0 is a subset of §1, removing §2 from §3 leaves §4 elements."
+msgstr "如果 §0 是 §1 的子集，那么从 §3 中去掉 §2 之后剩下 §4 个元素。"
+
+#. §0: `b`
+#. §1: `a ≤ b`
+#. §2: `b - (b - a)`
+#. §3: `a`
+#: Game/Inventory.lean:152
+msgid "If §0 is finite and §1, then §2 equals §3."
+msgstr "如果 §0 有限且 §1，那么 §2 等于 §3。"
+
+#. §0: `p`
+#. §1: `p`
+#. §2: `p`
+#: Game/Inventory.lean:325
+msgid "If §0 is not zero, multiplying by §1 and then dividing by §2 changes nothing."
+msgstr "如果 §0 不为零，那么先乘以 §1 再除以 §2，值不变。"
+
+#. §0: `a ≤ b`
+#. §1: `a`
+#. §2: `b - a`
+#. §3: `b`
+#: Game/Inventory.lean:149
+msgid "If §0, adding §1 to §2 gives §3. The condition is needed because subtraction stops at zero."
+msgstr "如果 §0，那么 §1 加上 §2 得 §3。这个条件是必需的，因为减法减到零为止。"
+
+#. §0: `k ≤ n`
+#. §1: `n.choose k`
+#. §2: `k`
+#. §3: `n - k`
+#. §4: `n`
+#: Game/Inventory.lean:855
+msgid "If §0, multiplying §1 by the factorials of §2 and §3 gives the factorial of §4."
+msgstr "如果 §0，那么 §1 乘以 §2 与 §3 的阶乘，得到 §4 的阶乘。"
+
+#. §0: `c ≠ c'`
+#. §1: `g`
+#. §2: `c`
+#. §3: `c'`
+#: Game/Inventory.lean:837
+msgid "If §0, the elements that §1 sends to §2 and those it sends to §3 form disjoint sets."
+msgstr "如果 §0，那么被 §1 映到 §2 的元素与被映到 §3 的元素构成不相交的集合。"
+
+#. §0: `a ≠ b`
+#. §1: `a`
+#. §2: `b`
+#: Game/Inventory.lean:655
+msgid "If §0, the lists starting with §1 and the lists starting with §2 form disjoint sets."
+msgstr "如果 §0，那么以 §1 开头的列表与以 §2 开头的列表构成不相交的集合。"
 
 #. §0: `self`
 #: Game/Levels/Bool/L09.lean:16
 msgid "In a conditional expression both branches can return the same value. The name §0 in a simplification rule often indicates a repeated argument."
-msgstr "在条件式表达式中,两个分支可以返回相同的值. 简化规则中的名称 §0 通常表明重复的论点."
+msgstr "条件表达式的两个分支可以返回相同的值。化简规则名称中的 §0 通常表示某个参数重复出现。"
 
-#: Game/Inventory.lean:694
-msgid "In a union: in one of its sets."
-msgstr "在一个并集中:在它的集合之一."
+#. §0: `b`
+#. §1: `b`
+#: Game/Inventory.lean:777
+msgid "In a list without repeated balls, the number of balls of colour §0 equals the count of §1 in its colour pattern."
+msgstr "在没有重复球的列表中，颜色为 §0 的球数等于其颜色模式中 §1 的个数。"
 
-#: Game/Inventory.lean:714
-msgid "In b :: l: b itself, or in l."
-msgstr "在 b 关于 b 它们本身或在l中."
+#. §0: `Bool`
+#. §1: `b`
+#. §2: `!b`
+#: Game/Inventory.lean:195
+msgid "In a probability distribution on §0, the mass at §1 is one minus the mass at §2."
+msgstr "对 §0 上的概率分布，§1 处的质量等于一减去 §2 处的质量。"
 
-#: Game/Inventory.lean:711
-msgid "In s without a: in s."
-msgstr "在s中没有a:在s中"
-
-#: Game/Inventory.lean:792
-msgid "In s, with the property p."
-msgstr "在s,与属性 p."
-
-#: Game/Inventory.lean:644
-msgid "In the image of s: the value of a point of s."
-msgstr "在s的图像中:s的一个点的值."
-
-#: Game/Inventory.lean:691
-msgid "In {b}: equal to b."
-msgstr "在 {b}:等于 b."
+#: Game/Inventory.lean:822
+msgid "In a product of three factors, the first two can be swapped."
+msgstr "三个因子的乘积中，前两个因子可以交换。"
 
 #. §0: `bif c then a else b`
 #. §1: `c`
@@ -1265,47 +1417,40 @@ msgstr "在 {b}:等于 b."
 #. §4: `t₁ <;> t₂`
 #: Game/Levels/Bool/L05.lean:16
 msgid "In §0, the switch §1 selects §2 when true and §3 when false. The command §4 applies the second tactic to every goal created by the first."
-msgstr "在 §0 中,切换器 §1 在 true 中选择 §2 和 false 中选择 §3. 命令 §4 应用第二种策略到第一个目标所创造的每一个目标."
+msgstr "在 §0 中，开关 §1 为真时选择 §2，为假时选择 §3。命令 §4 把第二个策略用于第一个策略产生的每个目标。"
 
 #: Game/Levels/Hypergeometric/L19.lean:16
 msgid "Induct on the colour pattern. Adding a colour uses one of the remaining labels of that colour."
-msgstr "感应颜色模式. 添加颜色使用该颜色的剩余标签之一."
+msgstr "对颜色模式作归纳。每添加一种颜色，就用掉该颜色剩余标号中的一个。"
 
 #: Game/Levels/Binomial/L16.lean:16
 msgid "Induct on the length while keeping the requested count arbitrary. Separate zero from successor counts."
-msgstr "引发长度,同时保持要求的数量任意. 单独除零和继任者数量."
+msgstr "对长度作归纳，同时让所求的计数保持任意。把计数为零与计数为后继的情形分开。"
 
 #: Game/Levels/Binomial/L07.lean:16
 msgid "Induct on the list length. Counting the first result and the rest is precisely the binomial recurrence."
-msgstr "引入列表长度. 计算第一结果和其余的结果,正是二项重复."
+msgstr "对列表长度作归纳。统计第一个结果和其余结果，恰好就是二项分布的递推关系。"
 
 #: Game/Levels/Hypergeometric/L13.lean:16
 msgid "Induct on the list. With no duplicates, the new head contributes exactly once if its colour matches."
-msgstr "引诱在列表上. 没有复制品,如果其颜色相匹配,新头只能一次贡献."
+msgstr "对列表作归纳。由于没有重复元素，当新的首元素颜色相符时，它恰好贡献一次。"
 
 #: Game/Levels/Hypergeometric/L06.lean:16
 msgid "Induct on the number of draws, allowing the available label set to change after each draw."
-msgstr "引入抽奖数量,使可用的标签设置在每次抽奖后变化."
+msgstr "对抽取次数作归纳，并允许可用标号的集合在每次抽取后改变。"
 
 #: Game/Levels/Hypergeometric/L07.lean:16
 msgid "Induct on the number of draws. Membership in the successor case gives a head and a shorter tail."
-msgstr "引发抽奖数量. 继任者案件的成员会有头和尾."
+msgstr "对抽取次数作归纳。在后继情形中，由成员关系得到一个首元素和一个较短的尾部。"
 
 #: Game/Levels/Binomial/L11.lean:16
 msgid "Induct on the observed list. Independence gives a product of the first probability and the tail probability."
-msgstr "引入观察到的列表. 独立性给出了第一概率和尾声概率的产量."
+msgstr "对观测到的列表作归纳。由独立性，得到第一个结果的概率与尾部概率的乘积。"
 
-#: Game/Inventory.lean:600
-msgid "Laplace for a map."
-msgstr "给一个地图带."
-
-#: Game/Inventory.lean:655
-msgid "Lists with different first entries are different."
-msgstr "排列表的第一条不同."
-
-#: Game/Inventory.lean:801
-msgid "Lists with different rests are different."
-msgstr "排列不同,排列不同."
+#. §0: `S`
+#: Game/Inventory.lean:579
+msgid "Intersecting §0 with a selection of its own elements gives that selection."
+msgstr "§0 与从它自身选出的一部分元素的交集，就是选出的这部分元素。"
 
 #: Game/Levels/Bool/L09.lean:25
 #: Game/Levels/Bool/L09.lean:28
@@ -1516,11 +1661,50 @@ msgstr "排列不同,排列不同."
 #: Game/Levels/Hypergeometric/L26.lean:38
 #: Game/Levels/Hypergeometric/L26.lean:41
 msgid "Look for a matching side of an equality. A left arrow rewrites in the reverse direction."
-msgstr "寻找一个相匹配的平等方面. 左边的箭头转写向后面."
+msgstr "寻找能与等式某一边匹配的部分。左箭头表示反向改写。"
 
-#: Game/Inventory.lean:762
-msgid "Mapped: the entry in front, then the rest."
-msgstr "面部的入口,然后剩下的."
+#: Game/Levels/Discrete/L14.lean:14
+msgid "Mapping a certain outcome"
+msgstr "推前一个确定的结果"
+
+#: Game/Inventory.lean:741
+msgid "Mapping a function over the empty list gives the empty list."
+msgstr "把函数逐个作用于空列表的元素，得到空列表。"
+
+#: Game/Inventory.lean:227
+msgid "Mapping a measure by the identity function changes nothing."
+msgstr "用恒等函数推前一个测度，测度不变。"
+
+#: Game/Inventory.lean:246
+msgid "Mapping a probability distribution by a constant function puts all the mass on one point."
+msgstr "用常值函数推前一个概率分布，会把全部质量集中到一个点上。"
+
+#: Game/Inventory.lean:373
+msgid "Mapping a sum of two measures gives the sum of the mapped measures."
+msgstr "推前两个测度之和，等于两个推前测度之和。"
+
+#. §0: `f`
+#. §1: `g`
+#: Game/Inventory.lean:249
+msgid "Mapping by §0 and then by §1 is the same as mapping once by their composition."
+msgstr "先用 §0 推前，再用 §1 推前，等同于用它们的复合推前一次。"
+
+#. §0: `f`
+#. §1: `f x`
+#: Game/Inventory.lean:272
+msgid "Mapping the first draw by §0 is the same as using §1 in the second stage."
+msgstr "用 §0 推前第一次抽取的结果，等同于在第二阶段使用 §1。"
+
+#. §0: `a`
+#. §1: `f`
+#. §2: `f a`
+#: Game/Inventory.lean:243
+msgid "Mapping the point mass at §0 by §1 gives the point mass at §2."
+msgstr "用 §1 推前 §0 处的点质量，得到 §2 处的点质量。"
+
+#: Game/Inventory.lean:275
+msgid "Mapping the result of a two-stage experiment is the same as mapping the result of its second stage."
+msgstr "推前两阶段试验的结果，等同于推前其第二阶段的结果。"
 
 #: Game/Levels/ENNReal/L10.lean:21
 #: Game/Levels/Discrete/L04.lean:21
@@ -1551,323 +1735,227 @@ msgstr "面部的入口,然后剩下的."
 #: Game/Levels/Hypergeometric/L21.lean:30
 #: Game/Levels/Hypergeometric/L22.lean:24
 msgid "Match the conclusion of a rule with the goal, then prove its premises."
-msgstr "结论与目标相匹配,然后证明其前提."
+msgstr "把规则的结论与目标匹配，然后证明它的前提。"
 
 #: Game/Levels/Binomial/L07.lean:14
 msgid "Mid-boss: binomial counts"
-msgstr "中部:二项数"
+msgstr "中级 Boss：二项计数"
 
 #: Game/Levels/Hypergeometric/L19.lean:14
 msgid "Mid-boss: count the numbered lists"
-msgstr "中部:计算数列表"
+msgstr "中级 Boss：统计带编号的列表"
 
 #: Game/Levels/Hypergeometric/L11.lean:14
 msgid "Mid-boss: counting"
-msgstr "中间老板:计算"
+msgstr "中级 Boss：计数"
 
 #: Game/Levels/Binomial/L11.lean:14
 msgid "Mid-boss: the mass of a list"
-msgstr "中部:列表的质量"
+msgstr "中级 Boss：列表的质量"
 
 #: Game/Levels/Hypergeometric/L25.lean:16
 msgid "Move casts through products before cancelling. The common natural factor is nonzero and has finite mass."
-msgstr "约分前，先把乘积的类型转换分配到各因子。公共自然数因子非零，且其质量有限。"
+msgstr "先把类型转换移到乘积的各因子上，再约分。公共的自然数因子非零，且作为质量是有限的。"
 
 #: Game/Levels/UnitInterval/L01.lean:22
 #: Game/Levels/Hypergeometric/L25.lean:21
 msgid "Move the conversion through products and powers."
-msgstr "通过乘积和权力转换."
+msgstr "把转换移到乘积和幂的内部。"
 
+#: Game/Inventory.lean:122
+msgid "Multiplication distributes over a sum in the left factor."
+msgstr "左边的因子是和时，乘法可以对它分配。"
+
+#: Game/Inventory.lean:125
+msgid "Multiplication distributes over a sum in the right factor."
+msgstr "右边的因子是和时，乘法可以对它分配。"
+
+#: Game/Inventory.lean:828
+msgid "Multiplication is associative, so the factors of a product can be regrouped."
+msgstr "乘法满足结合律，因此乘积的因子可以重新分组。"
+
+#: Game/Levels/UnitInterval/L05.lean:14
+msgid "Multiply, then divide"
+msgstr "先乘后除"
+
+#. §0: `c`
+#. §1: `c`
+#: Game/Inventory.lean:337
+msgid "Multiplying a measure by §0 multiplies each of its masses by §1."
+msgstr "把一个测度乘以 §0，就是把它的每个质量都乘以 §1。"
+
+#: Game/Inventory.lean:131
+msgid "Multiplying by one on the left changes nothing."
+msgstr "左乘一，值不变。"
+
+#: Game/Inventory.lean:113
+msgid "Multiplying by one on the right changes nothing."
+msgstr "右乘一，值不变。"
+
+#: Game/Inventory.lean:134
+msgid "Multiplying by zero on the left gives zero."
+msgstr "左乘零，结果为零。"
+
+#: Game/Inventory.lean:116
+msgid "Multiplying by zero on the right gives zero."
+msgstr "右乘零，结果为零。"
+
+#. §0: `b`
+#. §1: `b`
+#. §2: `b`
+#. §3: `∞`
 #: Game/Inventory.lean:322
-msgid "Multiplied and divided away: for b neither 0 nor ∞."
-msgstr "乘以和分开:为 b 没有0 ∞."
+msgid "Multiplying by §0 and then dividing by §1 cancels when §2 is neither 0 nor §3."
+msgstr "当 §2 既不为 0 也不为 §3 时，先乘以 §0 再除以 §1 可以抵消。"
 
 #: Game/Levels/ENNReal/L06.lean:14
 msgid "Multiplying out"
-msgstr "乘以出"
+msgstr "展开乘积"
 
-#: Game/Inventory.lean:122
-msgid "Multiplying out a sum."
-msgstr "乘以一个金额."
-
-#: Game/Inventory.lean:125
-msgid "Multiplying out, from the left."
-msgstr "乘以左边."
+#: Game/Inventory.lean:29
+msgid "Negating a Boolean twice gives back the original value."
+msgstr "对布尔值取两次否定，会得到原来的值。"
 
 #: Game/Levels/Bool/L10.lean:16
 msgid "Negating the switch swaps the branches. Check each position of the switch."
-msgstr "拒绝开关会改变分支. 检查每一个开关的位置."
+msgstr "对开关取否定会交换两个分支。请检查开关的每种取值。"
+
+#. §0: `c`
+#: Game/Inventory.lean:72
+msgid "Negating the switch §0 swaps the two branches."
+msgstr "对开关 §0 取否定，会交换两个分支。"
+
+#: Game/Levels/Bool/L02.lean:14
+msgid "Negation"
+msgstr "否定"
+
+#. §0: `do_draw`
+#. §1: `do_draw`
+#: Game/Inventory.lean:278
+msgid "Nested §0 blocks can be flattened into a single §1 block."
+msgstr "嵌套的 §0 块可以展平成单个 §1 块。"
 
 #: Game/Levels/Bool/L07.lean:14
-msgid "Never both"
-msgstr "永远都不会"
-
-#: Game/Inventory.lean:747
-msgid "No Bools, one list, the empty one."
-msgstr "没有布尔斯,一个名单,一个空的."
-
-#: Game/Inventory.lean:679
-msgid "No ball drawn: one way."
-msgstr "没有球,只有一条路."
+msgid "Never both true"
+msgstr "绝不同时为真"
 
 #: Game/Levels/Hypergeometric/L10.lean:14
 msgid "No ball twice"
-msgstr "没有球两次"
-
-#: Game/Inventory.lean:729
-msgid "No ball twice."
-msgstr "没有球两次."
+msgstr "没有球重复出现"
 
 #: Game/Levels/Hypergeometric/L12.lean:14
 msgid "No draw, no colours"
-msgstr "没有抽象,没有颜色"
+msgstr "不抽取，就没有颜色"
 
-#: Game/Inventory.lean:676
-msgid "No draw, one list, the empty one."
-msgstr "没有抽奖,只有一个名单,一个空的名单."
-
-#: Game/Inventory.lean:402
-msgid "No draw: the empty list."
-msgstr "没有抽奖:空的列表."
-
-#: Game/Inventory.lean:753
-msgid "No point has the property False."
-msgstr "没有任何意义的财产是假的."
-
-#: Game/Inventory.lean:641
-msgid "No point in common: what is in s is not in t."
-msgstr "没有共同点:在s中所写的不是在 t中."
-
-#: Game/Inventory.lean:774
-msgid "No point of s has p exactly when the points of s with p form the empty set."
-msgstr "没有一个s点的p是当s的p点形成空集合时的确切."
-
-#: Game/Inventory.lean:726
-msgid "No repetition in a :: l: a is not in l, and no repetition in l."
-msgstr "没有重复在 a :: l: a 不在 l,没有重复于 l."
-
-#: Game/Inventory.lean:382
-msgid "No throw, surely 0."
-msgstr "没有投球,肯定是0."
+#: Game/Inventory.lean:708
+msgid "No element belongs to the empty list."
+msgstr "没有元素属于空列表。"
 
 #: Game/Levels/Binomial/L01.lean:14
 msgid "No trial"
-msgstr "零次试验"
-
-#: Game/Inventory.lean:486
-msgid "No trial has k + 1 times true: an empty sum."
-msgstr "没有一个试验的 k + 1 乘以 true:是空的总和."
-
-#: Game/Inventory.lean:453
-msgid "No trial: no list with a true."
-msgstr "没有试验:没有名单 true."
-
-#: Game/Inventory.lean:450
-msgid "No trial: one list, the empty one."
-msgstr "没有试验:一个名单,一个空的."
-
-#: Game/Inventory.lean:483
-msgid "No trial: only the empty list."
-msgstr "没有试验,只有空白名单."
-
-#: Game/Inventory.lean:456
-msgid "No true: false in front."
-msgstr "没有 true: false 前面."
-
-#: Game/Inventory.lean:462
-msgid "None of n: one way."
-msgstr "没有任何 n只有一个方式."
-
-#: Game/Levels/Bool/L02.lean:14
-msgid "Not"
-msgstr "没有"
-
-#: Game/Inventory.lean:240
-msgid "Not brings the mass at false to true."
-msgstr "没有带来质量 false 转移到 true."
-
-#: Game/Inventory.lean:16
-msgid "Not false is true."
-msgstr "没有 false 是 true."
-
-#: Game/Inventory.lean:13
-msgid "Not true is false."
-msgstr "没有 true 是 false."
+msgstr "没有试验"
 
 #: Game/Levels/Hypergeometric/L08.lean:14
 msgid "Nothing in the empty list"
-msgstr "没有什么在空名单上"
+msgstr "空列表中什么都没有"
 
-#: Game/Inventory.lean:708
-msgid "Nothing is in the empty list."
-msgstr "没有什么在空名单上."
-
-#: Game/Inventory.lean:411
-msgid "Nothing to count in the empty list."
-msgstr "没有什么值得在空清单中计算."
-
-#: Game/Inventory.lean:756
-msgid "Nothing: no points."
-msgstr "没有点."
-
-#: Game/Inventory.lean:738
-msgid "Of one point, those with the property p."
-msgstr "首先,拥有财产的人 p."
+#. §0: `Bool`
+#. §1: `Fin n`
+#. §2: `IsProbabilityMeasure P`
+#: Game/Inventory.lean:183
+msgid "On a finite space such as §0 or §1, §2 says that the masses of all points add up to one."
+msgstr "在 §0 或 §1 这样的有限空间上，§2 表示所有点的质量之和为一。"
 
 #: Game/Levels/Bernoulli/L04.lean:16
 msgid "On two outcomes a normalized measure is determined by the success probability alone."
-msgstr "在两个结果上,一个正常化措施仅仅是成功概率决定的."
-
-#: Game/Levels/Hypergeometric/L17.lean:14
-msgid "One Bool more in front, counted"
-msgstr "额外的1个 Bool,数量"
-
-#: Game/Inventory.lean:807
-msgid "One Bool more in front, counted: a ball with that Bool, not yet in the list."
-msgstr "另一个 Bool 前面,数:一个球,那个 Bool,尚未在列表中."
+msgstr "在两种结果上，归一化的测度仅由成功概率决定。"
 
 #: Game/Levels/Hypergeometric/L18.lean:14
 msgid "One ball more"
-msgstr "剩下一个球"
-
-#: Game/Inventory.lean:813
-msgid "One ball more."
-msgstr "剩下一个球."
-
-#: Game/Levels/Discrete/L06.lean:14
-msgid "One bar is enough"
-msgstr "一条酒吧就足够了"
-
-#: Game/Inventory.lean:405
-msgid "One draw in front, then n more."
-msgstr "一个领先的平局,然后 n 更多的."
-
-#: Game/Inventory.lean:673
-msgid "One draw more, counted: for each ball a in front, the lists from the urn without it."
-msgstr "更多的抽象,数:每球前面的A,"
-
-#: Game/Inventory.lean:819
-msgid "One draw more: one factor more."
-msgstr "更多的:一个因素."
-
-#: Game/Inventory.lean:426
-msgid "One entry in front: one longer."
-msgstr "一个进口前面,一个更长."
+msgstr "再多一个球"
 
 #: Game/Inventory.lean:172
 msgid "One is finite."
-msgstr "一个是有限的."
+msgstr "一是有限的。"
 
 #: Game/Levels/ENNReal/L10.lean:16
 msgid "One is finite. A mass bounded above by one therefore cannot be infinite."
-msgstr "一个是有限的. 因此,一个由一个界限的质量不能无限."
+msgstr "一是有限的。因此以一为上界的质量不可能是无穷大。"
+
+#: Game/Levels/Discrete/L06.lean:14
+msgid "One mass is enough"
+msgstr "一个质量就够了"
+
+#: Game/Levels/Hypergeometric/L17.lean:14
+msgid "One more colour in front"
+msgstr "前面再添一种颜色"
+
+#: Game/Inventory.lean:819
+msgid "One more draw multiplies the falling factorial by one more factor."
+msgstr "多抽取一次，下降阶乘就多乘一个因子。"
 
 #: Game/Levels/Binomial/L08.lean:14
 msgid "One more in front"
-msgstr "另一个在前面"
-
-#: Game/Inventory.lean:420
-msgid "One more in front, one more factor."
-msgstr "另一个因素,另一个因素."
-
-#: Game/Inventory.lean:477
-msgid "One more: after the move 1 + f, the mass at k + 1 is the mass of f at k."
-msgstr "另一个:在移动后1+ f,在 k 总数为 f 在 k."
+msgstr "前面再添一个"
 
 #: Game/Levels/Uniform/L05.lean:14
 msgid "One point"
-msgstr "一个问题"
-
-#: Game/Inventory.lean:570
-msgid "One point of S."
-msgstr "关于 S."
-
-#: Game/Inventory.lean:685
-msgid "One point taken out of s."
-msgstr "取出s的一个点."
-
-#: Game/Inventory.lean:558
-msgid "One point: as a Finset made a set, or as a set."
-msgstr "一个点:作为一个 Finset 制成一个集合,或者作为一个集合."
-
-#: Game/Inventory.lean:385
-msgid "One throw more."
-msgstr "再抛一次。"
+msgstr "一个点"
 
 #: Game/Levels/ENNReal/L05.lean:14
 msgid "One times, zero times"
-msgstr "一次,零次"
-
-#: Game/Inventory.lean:131
-msgid "One times."
-msgstr "一次."
+msgstr "乘以一与乘以零"
 
 #: Game/Levels/Binomial/L02.lean:14
 #: Game/Levels/Binomial/L15.lean:14
 msgid "One trial more"
-msgstr "再做一次试验"
-
-#: Game/Inventory.lean:489
-msgid "One trial more, no true: false in front."
-msgstr "另一个试验,没有 true: false 在前面."
-
-#: Game/Inventory.lean:501
-msgid "One trial more, no true: the first is false (as the level before, with 0)."
-msgstr "另一个试验,没有 true:第一个是 false (像之前的水平一样,有0)."
-
-#: Game/Inventory.lean:459
-#: Game/Inventory.lean:492
-msgid "One trial more: true in front, or false in front."
-msgstr "另一个试验: true 在前面,或 false 在前面."
+msgstr "多一次试验"
 
 #: Game/Levels/Binomial/L06.lean:14
 msgid "One trial, as a list"
-msgstr "一次试验,作为一项列表"
+msgstr "一次试验的列表"
 
 #: Game/Levels/Binomial/L03.lean:14
 msgid "One trial, counted"
-msgstr "一场试验,数量"
-
-#: Game/Inventory.lean:388
-msgid "One trial, counted."
-msgstr "一场试验,数了."
-
-#: Game/Inventory.lean:567
-msgid "One, as a mass."
-msgstr "一个,作为一个群众."
+msgstr "一次试验的计数"
 
 #. §0: `S`
 #: Game/Levels/Hypergeometric/L09.lean:14
 msgid "Only points of §0"
-msgstr "只有 §0"
+msgstr "只有 §0 中的点"
 
-#: Game/Inventory.lean:876
-msgid "Ordered: k! orders of each choice."
-msgstr "每一种选法对应 k! 种排列顺序。"
+#. §0: `k + 1`
+#. §1: `n + 1`
+#. §2: `n + 1`
+#. §3: `k`
+#. §4: `n`
+#: Game/Inventory.lean:627
+msgid "Ordered draws of §0 objects from §1 have §2 choices for the first draw, followed by §3 draws from the remaining §4."
+msgstr "从 §1 个对象中有序地抽取 §0 个：第一次抽取有 §2 种选择，然后从剩下的 §4 个中抽取 §3 个。"
 
 #: Game/Levels/Hypergeometric/L05.lean:16
 msgid "Partition by the first label. Adding the sizes works because different first labels give disjoint collections."
-msgstr "根据第一标签进行分区. 增加尺寸是有效的,因为不同的标签会产生不同组合."
+msgstr "按第一个标号分类。可以把各类的大小相加，是因为不同的首个标号给出不相交的集合。"
 
 #: Game/Levels/Binomial/L15.lean:16
 msgid "Partition by the first toss. A success leaves one fewer success to find in the tail."
-msgstr "通过第一投注进行分离. 一个成功的结果,就会让一个人更少的成功."
+msgstr "按第一次抛掷分类。若成功，尾部中要找的成功次数就少一。"
 
 #: Game/Levels/Hypergeometric/L20.lean:16
 msgid "Partition numbered lists by their colour patterns. Distinct patterns cannot describe the same list."
-msgstr "按颜色模式编号列表进行分区. 不同的模式不能描述相同的列表."
+msgstr "按颜色模式对带编号的列表分类。不同的模式不可能描述同一个列表。"
 
 #: Game/Levels/Discrete/L18.lean:21
 msgid "Partition the paths by the first Boolean result. Each path contributes a product of two masses."
-msgstr "通过第一个布尔结果来分割路径. 每个路径都为两个质量产生了乘积."
+msgstr "按第一个布尔结果对路径分类。每条路径贡献两个质量的乘积。"
 
 #: Game/Inventory.lean:468
-msgid "Pascal's triangle."
-msgstr "帕斯卡的三角形."
+msgid "Pascal’s identity. Each entry of Pascal’s triangle is the sum of the two entries above it."
+msgstr "帕斯卡恒等式：帕斯卡三角中的每个数都等于它上方两数之和。"
 
 #: Game/Levels/ENNReal/L09.lean:16
 msgid "Place the smaller term first in the sum, then use that adding nonnegative mass can only increase it."
-msgstr "首先把较小的术语放在总数中,然后使用添加非负质量只能增加它."
+msgstr "把较小的项放在和的第一位，再利用加上非负质量只会使值增大或不变这一事实。"
 
 #. §0: `revert f b; decide`
 #. §1: `(f : Bool → Bool) (b : Bool) : f (f b) = b`
@@ -1884,7 +1972,7 @@ msgid "Predict which of these statements the single tactic sequence §0 proves. 
 "3. §3\n"
 "4. §4\n"
 "5. §5"
-msgstr "预测这些说法中的哪个单一战术数列 §0 证明了. 根据 true 声明,可能还需要其他证据. 然后证明相匹配的结论是相连的.\n"
+msgstr "预测策略序列 §0 能证明下列哪些命题。为真的命题也可能需要另外的证明方法。然后证明由符合条件的结论组成的合取。\n"
 "\n"
 "1. §1\n"
 "2. §2\n"
@@ -1908,7 +1996,7 @@ msgid "Predict which of these statements the single tactic sequence §0 proves. 
 "5. §5\n"
 "\n"
 "A rewrite uses the first matching sum. Changing the order of the outer summands can be enough."
-msgstr "预测这些说法中的哪个单一战术数列 §0 证明了. 根据 true 声明,可能还需要其他证据. 然后证明相匹配的结论是相连的.\n"
+msgstr "预测策略序列 §0 能证明下列哪些命题。为真的命题也可能需要另外的证明方法。然后证明由符合条件的结论组成的合取。\n"
 "\n"
 "1. §1\n"
 "2. §2\n"
@@ -1916,7 +2004,7 @@ msgstr "预测这些说法中的哪个单一战术数列 §0 证明了. 根据 t
 "4. §4\n"
 "5. §5\n"
 "\n"
-"转写使用第一个相匹配的数量. 换取外层调整的顺序可能足够."
+"改写会作用于第一个匹配的和。有时只改变外层加项的次序就够了。"
 
 #. §0: `cases x <;> rfl`
 #. §1: `(x : Bool) : (x && x) = x`
@@ -1934,7 +2022,7 @@ msgid "Predict which of these statements the single tactic sequence §0 proves. 
 "4. §4\n"
 "5. §5\n"
 "6. §6"
-msgstr "预测这些说法中的哪个单一战术数列 §0 证明了. 根据 true 声明,可能还需要其他证据. 然后证明相匹配的结论是相连的.\n"
+msgstr "预测策略序列 §0 能证明下列哪些命题。为真的命题也可能需要另外的证明方法。然后证明由符合条件的结论组成的合取。\n"
 "\n"
 "1. §1\n"
 "2. §2\n"
@@ -1945,7 +2033,7 @@ msgstr "预测这些说法中的哪个单一战术数列 §0 证明了. 根据 t
 
 #: Game/Levels/UnitInterval/L01.lean:14
 msgid "Probabilities as masses"
-msgstr "概率作为质量"
+msgstr "作为质量的概率"
 
 #: Game/Levels/UnitInterval.lean:10
 msgid "Probabilities from zero to one"
@@ -1959,11 +2047,11 @@ msgstr "从零到一的概率"
 #. §5: `2 - 3 = 0`
 #: Game/Levels/ENNReal.lean:16
 msgid "Probabilities of disjoint events add. If their probabilities are §0 and §1, their union has probability §2. A general measure can also have infinite total mass. Lean uses §3 for the nonnegative reals together with infinity §4. Subtraction stops at zero, so §5 in this type. In particular, cancellation needs care. Adding finite mass to infinity still gives infinity."
-msgstr "随着这些事件的发生, 如果他们的概率是 §0 和 §1,他们的结合有概率 §2. 一个一般的量也可以有无限的总量. 利恩使用 §3用于非负实与无限 §4. 减值停止在零,所以 §5 这种类型. 特别需要注意取消. 增加有限质量给无限,仍然给出无限."
+msgstr "互斥事件的概率可以相加。若它们的概率为 §0 和 §1，则它们的并的概率为 §2。一般测度的总质量也可以是无穷大。Lean 用 §3 表示非负实数连同无穷大 §4。减法减到零为止，因此在这个类型中 §5。消去时尤其要小心：无穷大加上有限质量仍是无穷大。"
 
 #: Game/Levels/Bool/L02.lean:28
 msgid "Prove both rows of the truth table. Negation swaps the two values."
-msgstr "证明真相表的两行. 否定是交换两个值的."
+msgstr "证明真值表的两行。否定交换这两个值。"
 
 #: Game/Levels/Binomial/L05.lean:24
 #: Game/Levels/Binomial/L07.lean:21
@@ -1982,46 +2070,62 @@ msgstr "证明真相表的两行. 否定是交换两个值的."
 #: Game/Levels/Hypergeometric/L13.lean:21
 #: Game/Levels/Hypergeometric/L19.lean:21
 msgid "Prove the base case, then use the result for the smaller input."
-msgstr "证明基因,然后使用结果来进行较小的输入."
+msgstr "先证明基础情形，再使用较小输入的结论。"
 
 #: Game/Levels/Bool/L13.lean:22
 #: Game/Levels/Bool/L14.lean:31
 #: Game/Levels/Bool/L14.lean:37
 msgid "Put the variables back under a universal quantifier."
-msgstr "放变量回去,以一个普遍的定量表."
+msgstr "把变量放回全称量词之下。"
 
 #: Game/Levels/Discrete/L17.lean:21
 msgid "Read the first draw as binding its result to a name. What does the rest of the block do with that name?"
-msgstr "读取第一张抽象,将结果绑定到一个名称. 区别的其他地区用这个名字做什么?"
+msgstr "把第一次抽取理解为给它的结果绑定一个名称。块的其余部分对这个名称做了什么？"
+
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:298
+msgid "Reading numbers in §0 as masses preserves their order."
+msgstr "把 §0 中的数看作质量，会保持它们的大小次序。"
 
 #: Game/Levels/Hypergeometric/L08.lean:24
 #: Game/Levels/Hypergeometric/L09.lean:30
 msgid "Reduce this impossible case to a contradiction."
-msgstr "简化这个不可能的案子为矛盾."
+msgstr "把这种不可能的情形归结为矛盾。"
 
 #: Game/Levels/ENNReal/L03.lean:16
 msgid "Regroup the three terms so the last one can move to the front in a single swap."
-msgstr "让最后一个可以在单个交换中移动到前面."
+msgstr "把三项重新分组，使最后一项只需一次交换就能移到最前面。"
 
 #: Game/Levels/ENNReal/L11.lean:16
 msgid "Remove the neutral factors and regroup the sum. The bound by one then lets you cancel the finite mass."
-msgstr "取消中性因素,并重新组合总数. 结合一个,让你取消有限质量."
+msgstr "去掉零加项和因子一，并把和重新分组。然后利用上界一就可以消去有限的质量。"
 
 #: Game/Levels/ENNReal/L01.lean:16
 msgid "Remove the zero term before changing the order of the summands."
-msgstr "在改变调整序列之前,删除零期."
+msgstr "先去掉零项，再改变加项的次序。"
+
+#. §0: `s`
+#: Game/Inventory.lean:685
+msgid "Removing an element of §0 reduces its size by one."
+msgstr "从 §0 中去掉一个元素，大小减少一。"
+
+#. §0: `p`
+#. §1: `p`
+#: Game/Inventory.lean:783
+msgid "Removing the elements with property §0 leaves the elements that do not satisfy §1."
+msgstr "去掉具有性质 §0 的元素，剩下的就是不满足 §1 的元素。"
 
 #: Game/Inventory.lean:46
 msgid "Repeating the same Boolean input does not change its conjunction with itself."
-msgstr "重复相同的布尔输入不会改变它与自己的连接."
+msgstr "同一个布尔输入与自身作合取，值不变。"
 
 #: Game/Levels/Discrete/L03.lean:16
 msgid "Replace one with the total mass and check which summand is the mass of the chosen outcome."
-msgstr "取代一个为总量,检查选择结果的质量是什么总数."
+msgstr "把一替换为总质量，再看哪一个加项是所选结果的质量。"
 
 #: Game/Levels/Hypergeometric/L24.lean:16
 msgid "Replace the binomial coefficient times the two factorials by the factorial of the total number of draws."
-msgstr "取代二项系数乘以两个因数的因数,"
+msgstr "把二项式系数与两个阶乘的乘积替换为抽取总数的阶乘。"
 
 #: Game/Levels/Discrete/L11.lean:22
 #: Game/Levels/Discrete/L24.lean:28
@@ -2042,11 +2146,39 @@ msgstr "取代二项系数乘以两个因数的因数,"
 #: Game/Levels/Hypergeometric/L13.lean:24
 #: Game/Levels/Hypergeometric/L13.lean:42
 msgid "Rewrite repeated occurrences, including those inside functions."
-msgstr "重写重复发生,包括内部函数."
+msgstr "改写所有重复出现的地方，包括函数内部的。"
 
 #: Game/Levels/Hypergeometric.lean:29
 msgid "Sampling without replacement"
 msgstr "不放回抽样"
+
+#: Game/Inventory.lean:376
+msgid "Scaling a measure and then mapping it is the same as mapping it and then scaling the result."
+msgstr "先缩放测度再推前，等同于先推前再缩放所得的结果。"
+
+#. §0: `p`
+#. §1: `p`
+#: Game/Inventory.lean:738
+msgid "Selecting by a property §0 from a singleton gives the singleton if its element satisfies §1, and the empty set otherwise."
+msgstr "按性质 §0 从单元素集中选取：若其元素满足 §1，得到该单元素集，否则得到空集。"
+
+#: Game/Inventory.lean:780
+msgid "Selecting by one property and then by another is the same as selecting by both at once."
+msgstr "先按一个性质选取，再按另一个性质选取，等同于同时按两个性质选取。"
+
+#: Game/Inventory.lean:573
+msgid "Selecting elements by a property can be done before or after an intersection."
+msgstr "按性质选取元素，可以在取交集之前进行，也可以在之后进行。"
+
+#. §0: `False`
+#: Game/Inventory.lean:753
+msgid "Selecting elements by the property §0 gives the empty set."
+msgstr "按性质 §0 选取元素，得到空集。"
+
+#. §0: `Finset`
+#: Game/Inventory.lean:594
+msgid "Selecting elements of a §0 by a property agrees with the same selection for sets."
+msgstr "按某个性质从 §0 中选取元素，与对集合作同样的选取结果一致。"
 
 #: Game/Levels/Bool/L02.lean:29
 #: Game/Levels/Bool/L05.lean:22
@@ -2068,7 +2200,7 @@ msgstr "不放回抽样"
 #: Game/Levels/Bernoulli/L02.lean:21
 #: Game/Levels/Hypergeometric/L10.lean:48
 msgid "Separate the conjunction into two goals."
-msgstr "分开两个目标."
+msgstr "把合取拆成两个目标。"
 
 #: Game/Levels/Bool/L03.lean:30
 #: Game/Levels/Bool/L04.lean:27
@@ -2102,15 +2234,11 @@ msgstr "分开两个目标."
 #: Game/Levels/Hypergeometric/L03.lean:21
 #: Game/Levels/Hypergeometric/L19.lean:33
 msgid "Separate the possible values and check each branch."
-msgstr "分开可能的值,并检查每个分支."
+msgstr "把可能的取值分开，逐个检查每个分支。"
 
 #: Game/Levels/Discrete/L12.lean:16
 msgid "Simplify the switches first. Zero contributions disappear and multiplication by one preserves the mass."
-msgstr "首先简化开关. 零贡献消失,乘以一个保存质量."
-
-#: Game/Inventory.lean:465
-msgid "Something out of nothing: no way."
-msgstr "没有什么可能."
+msgstr "先化简开关。零贡献会消失，乘以一则保持质量不变。"
 
 #. §0: `p`
 #. §1: `p`
@@ -2118,152 +2246,115 @@ msgstr "没有什么可能."
 #. §3: `p(p²+1-p)`
 #: Game/Levels/Discrete/L25.lean:16
 msgid "Start with a success probability §0. In stage two, success leads to a fresh toss with probability §1, while failure leads to certain success. In stage three, success leads to a fresh toss with success probability §2 and failure returns failure. The final success mass is §3. Group the three stages in two ways."
-msgstr "从成功概率开始 §0. 在第二阶段,成功带来了新的投篮, §1失败会带来一定成功. 在第三阶段,成功带来了新的投篮,成功的概率 §2 失败是回报失败的. 最终成功量为 §3. 两种方式分组三个阶段."
+msgstr "设初始成功概率为 §0。第二阶段中，若成功，则重新进行一次成功概率为 §1 的抛掷；若失败，则必定成功。第三阶段中，若成功，则重新进行一次成功概率为 §2 的抛掷；若失败，则返回失败。最终成功的质量为 §3。请用两种方式把这三个阶段分组。"
 
 #: Game.lean:12
 msgid "Start with the two outcomes of a coin toss. Follow the mass through a sequence of experiments and learn when the probabilities along a path multiply. Then count successes with and without replacement.\n"
 "\n"
 "Begin with **Boolean experiments**. Each world introduces its notation. Open an inventory item for its mathematical statement or ask for a hint during a proof."
-msgstr "先从抛硬币的两种结果开始。观察概率质量如何在一系列试验中分配，了解何时可以把一条路径上的概率相乘。然后分别计算放回抽样和不放回抽样中的成功次数。\n"
+msgstr "从抛一枚硬币的两种结果开始，跟随质量经过一连串试验，弄清沿一条路径的概率何时相乘。然后分别在放回与不放回的情形下统计成功次数。\n"
 "\n"
-"请从**布尔实验**开始。每个世界都会介绍用到的记号。可以打开工具栏中的条目查看数学陈述，也可以在证明时请求提示。"
+"请从**布尔试验**开始。每个世界都会介绍它用到的记号。你可以打开物品栏中的条目查看其数学陈述，也可以在证明过程中请求提示。"
 
 #: Game/Levels/Discrete/L22.lean:16
 msgid "Starting from a fixed point leaves just one possible branch of the second draw."
-msgstr "开始从一个固定点,只剩下第二次抽奖的一个可能的分支."
+msgstr "从固定的点出发，第二次抽取只剩下一个可能的分支。"
+
+#. §0: `Ber p`
+#: Game/Levels/Bernoulli/L09.lean:14
+msgid "Starting with §0"
+msgstr "以 §0 开始"
 
 #: Game/Levels/Hypergeometric/L23.lean:16
 msgid "Substitute the favourable count in the ratio of favourable to possible ordered draws."
-msgstr "取代有利数量以有利数与可能有序抽奖的比例."
+msgstr "在有利有序抽取数与所有可能有序抽取数之比中，代入有利的个数。"
 
 #: Game/Levels/UnitInterval/L07.lean:16
 msgid "Subtract the complement from one. The original probability was bounded by one."
-msgstr "减去一个补集. 基本上,概率只有一个."
+msgstr "从一中减去互补概率。原来的概率以一为上界。"
 
 #: Game/Levels/ENNReal/L07.lean:16
 msgid "Subtracting a mass from itself leaves zero, even in the extended nonnegative reals."
-msgstr "减去一个质量,即使在扩展的非负实数中,也会留下零."
+msgstr "一个质量减去自身得零，在扩展非负实数中也是如此。"
+
+#. §0: `ℝ≥0∞`
+#. §1: `∞`
+#: Game/Inventory.lean:137
+msgid "Subtracting a value from itself gives zero. In §0 this also holds for §1."
+msgstr "一个值减去自身得零。在 §0 中，这对 §1 也成立。"
 
 #: Game/Levels/ENNReal/L07.lean:14
 msgid "Subtracting masses"
-msgstr "减小质量"
+msgstr "质量相减"
 
-#: Game/Inventory.lean:543
-msgid "Summing ones counts."
-msgstr "总结一个是重要的."
+#. §0: `σ p`
+#. §1: `p`
+#: Game/Inventory.lean:331
+msgid "Subtracting the mass of the complement §0 from one gives the mass of §1."
+msgstr "从一中减去互补概率 §0 的质量，得到 §1 的质量。"
 
-#: Game/Inventory.lean:664
-msgid "Sums with the same terms are equal."
-msgstr "总数和相同的条件是等等."
+#: Game/Inventory.lean:140
+msgid "Subtracting zero changes nothing."
+msgstr "减去零，值不变。"
 
 #. §0: `3/4`
 #. §1: `1/4`
 #. §2: `(1/2)(3/4) + (1/2)(1/4) = 1/2`
 #: Game/Levels/Discrete/L18.lean:16
 msgid "Suppose the first toss is fair. A second toss succeeds with probability §0 after success and §1 after failure. The final chance of success is §2."
-msgstr "假设第一投是公平的. 第二次投球是成功的. §0 在成功之后, §1 在失败之后. 最终成功的机会是 §2."
-
-#. §0: `b`
-#: Game/Levels/Discrete/L07.lean:14
-msgid "Surely §0"
-msgstr "肯定是这样. §0"
+msgstr "假设第一次抛掷是均匀的。若第一次成功，第二次成功的概率为 §0；若第一次失败，则为 §1。最终成功的概率是 §2。"
 
 #: Game/Levels/ENNReal/L02.lean:16
 msgid "Swap the summands so the known identity for zero on the left applies."
-msgstr "交换两个加数，就可以应用零在左边的加法恒等式。"
+msgstr "交换两个加项，以便使用已知的左边为零的恒等式。"
 
 #. §0: `p`
 #. §1: `1-p²`
 #: Game/Levels/Discrete/L24.lean:16
 msgid "Take two independent tosses with the same success probability §0. If we negate the event that both succeed, its new probability is §1. Compare applying the final transformation after the whole experiment with applying it inside each branch."
-msgstr "拿两个独立投球,成功概率相同. §0. 如果我们否定两者都成功的事件,它的新概率是 §1. 对于每一个分支的应用,比较了整个实验后的最终转换."
+msgstr "作两次独立抛掷，成功概率都是 §0。对“两次都成功”这一事件取否定，新的概率为 §1。请比较两种做法：在整个试验之后进行最终变换，或在每个分支内部进行该变换。"
 
-#: Game/Levels/UnitInterval/L05.lean:14
-msgid "Taken and divided away"
-msgstr "被拿走和分开"
+#. §0: `p`
+#. §1: `1 - (1 - p) = p`
+#: Game/Inventory.lean:310
+msgid "Taking the complement twice gives back §0, since §1."
+msgstr "取两次互补概率又得到 §0，因为 §1。"
 
-#: Game/Inventory.lean:140
-msgid "Taking 0 away changes nothing."
-msgstr "取出0没有什么改变."
-
-#: Game/Inventory.lean:137
-msgid "Taking a away from itself leaves 0, for every a in [0, ∞], also ∞."
-msgstr "取出一个从自己留下0,为每一个 a 在 [0, ∞],也 ∞."
-
-#: Game/Inventory.lean:149
-msgid "Taking away and adding back: when a ≤ b, since taking away stops at 0."
-msgstr "取消和加回:当一个 ≤ b,从取消停止在 0."
-
-#: Game/Levels/ENNReal/L08.lean:14
-msgid "Taking back"
-msgstr "收回"
-
-#: Game/Inventory.lean:84
-msgid "Testing false against b gives !b."
-msgstr "测试 false 与 b 给出 !b."
-
-#: Game/Inventory.lean:87
-msgid "Testing for false gives !c."
-msgstr "测试 false 给出 !c."
-
-#: Game/Inventory.lean:78
-msgid "Testing for true gives c itself."
-msgstr "测试 true 给出 c 它们本身."
-
-#: Game/Inventory.lean:81
-msgid "Testing true against b gives b itself."
-msgstr "检测 true 与 b 给出 b本身."
+#. §0: `true`
+#: Game/Inventory.lean:75
+msgid "Testing a Boolean for equality with itself returns §0."
+msgstr "检验一个布尔值是否等于自身，结果为 §0。"
 
 #: Game/Levels/Bool/L11.lean:14
 msgid "Tests"
-msgstr "测试"
+msgstr "检验"
 
 #. §0: `a == b`
 #. §1: `a = b`
 #: Game/Inventory.lean:768
 msgid "The Boolean test §0 returns true exactly when §1."
-msgstr "布尔测试 §0 返回 true 什么时候 §1."
+msgstr "布尔检验 §0 返回 true，当且仅当 §1。"
 
 #. §0: `a == b`
 #. §1: `true`
 #. §2: `a = b`
 #: Game/Levels/Bool/L11.lean:16
 msgid "The Boolean test §0 returns §1 when its inputs agree. The proposition §2 instead asks for a proof of equality."
-msgstr "布尔测试 §0 返回 §1 当其输入一致时. 提议 §2 而是要求证明平等."
+msgstr "布尔检验 §0 在两个输入相同时返回 §1。命题 §2 则要求给出相等的证明。"
 
 #: Game.lean:10
 msgid "The Probability Game"
 msgstr "概率游戏"
 
-#: Game/Inventory.lean:798
-msgid "The balls left with Bool b."
-msgstr "剩下的球 Bool b."
-
 #. §0: `b`
 #: Game/Levels/Hypergeometric/L15.lean:14
 msgid "The balls left with Bool §0"
-msgstr "剩下的球 Bool §0"
-
-#: Game/Inventory.lean:717
-msgid "The balls of the list are in S."
-msgstr "列表的球是 S."
-
-#: Game/Inventory.lean:777
-msgid "The balls with Bool b in a list without repeats: as many as b among its Bools."
-msgstr "那些有 Bool b 在没有重复的列表中: b 在它的盆中."
-
-#: Game/Inventory.lean:759
-msgid "The balls with Bool b in x :: l: those in l, and x if it has Bool b."
-msgstr "那些有 Bool b 在 x 五,五,五 x 如果有 Bool b."
-
-#: Game/Inventory.lean:795
-msgid "The balls with Bool b not in l: those with Bool b, but those in l."
-msgstr "那些有 Bool b 没有l:有 Bool b现在,我在"
+msgstr "剩余的 Bool 值为 §0 的球"
 
 #. §0: `b`
 #: Game/Levels/Hypergeometric/L14.lean:14
 msgid "The balls with Bool §0 not in a list"
-msgstr "那些有 Bool §0 没有列表"
+msgstr "不在列表中的 Bool 值为 §0 的球"
 
 #: Game/Levels/Binomial.lean:20
 msgid "The binomial distribution"
@@ -2290,382 +2381,572 @@ msgstr "二项分布"
 msgid "The binomial distribution §0 counts successes in §1 independent trials with the same success probability §2. For two fair tosses the four sequences are equally likely, and exactly two contain one success. The probability of exactly one success is therefore §3.\n"
 "\n"
 "The law §4 records the entire list of independent draws from §5. A list such as §6 records a success followed by a failure. The empty list §7 records zero draws. The expression §8 places the draw §9 before the list §10. For a list §11, the number §12 counts successes. The finite set §13 consists of the Boolean lists of length §14 with exactly §15 successes. Its size will give the binomial coefficient §16."
-msgstr "双字母分布 §0 计算在 §1 具有相同成功概率的独立试验 §2. 对于两个公平投球,四个数列同样可能, 因此,一个成功的概率是 §3.\n"
+msgstr "二项分布 §0 统计 §1 次独立试验中的成功次数，每次试验的成功概率都是 §2。抛两次均匀硬币时，四个结果序列等可能，其中恰有两个只含一次成功，因此恰有一次成功的概率为 §3。\n"
 "\n"
-"法律 §4 记录独立抽取的全部列表 §5. 列表如 §6 记录成功后的失败. 没有任何东西 §7 记录零抽奖. 术语 §8 将抽奖 §9 置于列表 §10 之前. 为了列表 §11号码 §12 对于成功, 有限集合 §13由长度的布尔列表 §14组成,与准确的 §15 成功. 它的尺寸将给出二项系数 §16."
+"分布 §4 记录从 §5 中独立抽取的完整结果列表。例如列表 §6 记录先成功后失败。空列表 §7 记录零次抽取。表达式 §8 把抽取结果 §9 放在列表 §10 之前。对列表 §11，数 §12 统计成功次数。有限集 §13 由长度为 §14 且恰有 §15 次成功的布尔列表组成，它的大小将给出二项式系数 §16。"
 
+#. §0: `k`
+#. §1: `k + m`
 #: Game/Inventory.lean:510
-msgid "The binomial formula."
-msgstr "两项式公式."
+msgid "The binomial formula gives the probability of exactly §0 successes in §1 independent trials."
+msgstr "二项分布公式给出 §1 次独立试验中恰有 §0 次成功的概率。"
 
 #: Game/Levels/Hypergeometric/L15.lean:16
 msgid "The colour list fixes how many labels of each colour have already been used. Subtract that count from the total."
-msgstr "颜色清单确定了每个颜色的标签已经使用了多少. 减去总数的数量."
+msgstr "颜色列表确定了每种颜色已用掉多少个标号。从总数中减去这个个数。"
 
 #: Game/Levels/UnitInterval/L06.lean:16
 msgid "The complement is the remainder after removing the probability from one."
-msgstr "补集是从一个中删除概率后剩下的."
+msgstr "互补概率就是从一中去掉该概率后剩下的部分。"
+
+#: Game/Levels/UnitInterval/L04.lean:14
+msgid "The complement to one"
+msgstr "补足到一"
+
+#. §0: `σ p`
+#. §1: `p`
+#: Game/Inventory.lean:307
+msgid "The complement §0, read as a mass, is one minus the mass of §1."
+msgstr "互补概率 §0 看作质量时，等于一减去 §1 的质量。"
 
 #. §0: `p`
 #. §1: `σ p`
 #: Game/Inventory.lean:328
 msgid "The complementary probabilities §0 and §1 have masses adding to one."
-msgstr "互补概率 §0 和 §1 对应的质量之和为一。"
+msgstr "互补的概率 §0 与 §1，其质量之和为一。"
+
+#. §0: `False`
+#. §1: `False`
+#: Game/Inventory.lean:750
+msgid "The conjunction of any proposition with §0 is §1."
+msgstr "任何命题与 §0 的合取都是 §1。"
+
+#. §0: `true`
+#. §1: `x`
+#. §2: `x`
+#: Game/Inventory.lean:57
+#: Game/Inventory.lean:60
+msgid "The conjunction of §0 and §1 is §2."
+msgstr "§0 与 §1 的合取是 §2。"
+
+#: Game/Inventory.lean:531
+msgid "The constant function 1 has the value 1 at every point."
+msgstr "常值函数 1 在每一点的值都是 1。"
 
 #: Game/Levels/Discrete/L15.lean:16
 msgid "The constant map sends both input masses to the same point. Their sum is the total mass."
-msgstr "常数地图将两个输入量送到同一点. 它们的总数是总质量."
+msgstr "常值映射把两个输入的质量都送到同一点，它们之和就是总质量。"
 
+#. §0: `a`
+#. §1: `b :: l`
+#. §2: `l`
+#. §3: `b`
+#. §4: `a`
+#: Game/Inventory.lean:765
+msgid "The count of §0 in §1 is its count in §2, plus one if §3 equals §4."
+msgstr "§0 在 §1 中的个数，等于它在 §2 中的个数；若 §3 等于 §4，则再加一。"
+
+#: Game/Inventory.lean:516
+msgid "The counting measure of a finite set is its number of elements."
+msgstr "有限集的计数测度就是它的元素个数。"
+
+#. §0: `S`
+#. §1: `S`
 #: Game/Inventory.lean:519
-msgid "The counting measure on a finite set S is a dirac at each point of S."
-msgstr "在有限集合上计数量量 S 是 dirac 在 S 每个点."
+msgid "The counting measure restricted to a finite set §0 is the sum of the point masses at the elements of §1."
+msgstr "计数测度限制到有限集 §0 上，等于 §1 各元素处的点质量之和。"
 
-#: Game/Inventory.lean:252
-msgid "The definition of a bind: the mass at b is the sum over the first steps a of the mass of a times the mass of κ a at b."
-msgstr "定义一个 bind: 质量在 b 是 a 的质量乘以 a 的质量的数量 κ 起 b."
+#. §0: `true`
+#. §1: `x`
+#. §2: `true`
+#: Game/Inventory.lean:63
+#: Game/Inventory.lean:66
+msgid "The disjunction of §0 and §1 is §2."
+msgstr "§0 与 §1 的析取是 §2。"
 
-#: Game/Inventory.lean:218
-msgid "The definition of a move: the mass at b is the sum of the masses of the points a with f a = b."
-msgstr "移动的定义:在 b 的质量是 a 点的质量和 f a = b 的总和."
+#. §0: `Ber p`
+#. §1: `p`
+#. §2: `true`
+#. §3: `σ p`
+#. §4: `false`
+#: Game/Inventory.lean:343
+msgid "The distribution §0 is a sum of two point masses, with weight §1 at §2 and weight §3 at §4."
+msgstr "分布 §0 是两个点质量之和：§2 处的权重为 §1，§4 处的权重为 §3。"
 
-#: Game/Inventory.lean:206
-msgid "The definition of a point mass: one at its point, zero elsewhere."
-msgstr "点质量的定义:一个在点,其他地方是零."
-
-#: Game/Inventory.lean:732
-msgid "The definition of hypergeometric."
-msgstr "超几何分布的定义。"
-
-#: Game/Inventory.lean:658
-msgid "The definition of nodupLists, one draw more: a ball a of S in front, then a list from the urn without it."
-msgstr "定义 nodupLists另一个比分:一球 S 在前面,然后是没有它的乌尔纳列表."
-
-#: Game/Inventory.lean:603
-msgid "The definition of urn: all balls."
-msgstr "抽样箱的定义是所有球组成的集合。"
+#. §0: `binomial p n`
+#. §1: `true`
+#. §2: `n`
+#: Game/Inventory.lean:414
+msgid "The distribution §0 is the law of the number of §1 results in §2 independent trials."
+msgstr "分布 §0 是 §2 次独立试验中结果为 §1 的次数的分布。"
 
 #: Game/Levels/Discrete/L11.lean:16
 msgid "The double flip is hidden inside a function. Rewrite under the binder before using the identity map."
-msgstr "双翻是隐藏在函数内部的. 在使用身份地图之前,请在绑定器下重新写."
+msgstr "两次翻转藏在函数内部。先在约束变量之下改写，再使用恒等函数的推前。"
+
+#. §0: `s`
+#. §1: `t`
+#. §2: `s ∩ t`
+#: Game/Inventory.lean:546
+msgid "The elements of §0 that also belong to §1 form the intersection §2."
+msgstr "§0 中同时属于 §1 的元素构成交集 §2。"
+
+#. §0: `s`
+#. §1: `p`
+#. §2: `s`
+#: Game/Inventory.lean:789
+msgid "The elements of §0 with property §1 form a subset of §2."
+msgstr "§0 中具有性质 §1 的元素构成 §2 的子集。"
+
+#. §0: `s`
+#. §1: `p`
+#. §2: `s`
+#. §3: `p`
+#: Game/Inventory.lean:774
+msgid "The elements of §0 with property §1 form the empty set exactly when no element of §2 satisfies §3."
+msgstr "§0 中具有性质 §1 的元素构成空集，当且仅当 §2 中没有元素满足 §3。"
 
 #: Game/Inventory.lean:423
-msgid "The empty list has length 0."
-msgstr "清单的长度为0."
+msgid "The empty list has length zero."
+msgstr "空列表的长度为零。"
 
 #: Game/Inventory.lean:723
-msgid "The empty list has nothing twice."
-msgstr "没有什么东西."
+msgid "The empty list has no repeated entries."
+msgstr "空列表没有重复元素。"
 
-#: Game/Inventory.lean:741
-msgid "The empty list mapped: empty."
-msgstr "没有任何信息."
-
-#: Game/Inventory.lean:438
-msgid "The empty list, surely."
-msgstr "清单是空的,当然."
+#: Game/Inventory.lean:756
+msgid "The empty set has zero elements."
+msgstr "空集有零个元素。"
 
 #. §0: `bif`
 #: Game/Levels/Bool/L05.lean:21
 msgid "The first argument of §0 is a Boolean switch. Each side of the conjunction selects a different branch."
-msgstr "第一个论点 §0 是一个布尔的开关. 连接的每个侧面都选择不同的分支."
+msgstr "§0 的第一个参数是布尔开关。合取的两边各选择一个不同的分支。"
 
 #: Game/Levels/Hypergeometric/L05.lean:14
 msgid "The first ball"
 msgstr "第一个球"
 
-#: Game/Inventory.lean:627
-msgid "The first draw out of n + 1, then k more out of n."
-msgstr "首次抽出 n 接下来, k 更多的 n."
-
 #: Game/Levels/Hypergeometric/L03.lean:14
 msgid "The first factor"
-msgstr "第一个因素"
+msgstr "第一个因子"
 
+#. §0: `n`
 #: Game/Inventory.lean:633
-msgid "The first factor of the falling factorial."
-msgstr "实际上,我们在这个过程中"
+msgid "The first factor §0 can be split off from a falling factorial."
+msgstr "可以从下降阶乘中分出第一个因子 §0。"
 
-#: Game/Inventory.lean:822
-msgid "The first two factors swap."
-msgstr "两个因素的交换."
+#. §0: `S`
+#. §1: `T`
+#: Game/Levels/Uniform/L04.lean:14
+msgid "The fraction of §0 that lies in §1"
+msgstr "§0 中落在 §1 里的比例"
 
-#: Game/Inventory.lean:531
-msgid "The function 1, at a point: 1."
-msgstr "在一个点上函数1, 1."
+#: Game/Inventory.lean:732
+msgid "The hypergeometric distribution draws an ordered sample uniformly from the urn and counts the successes in it."
+msgstr "超几何分布从罐子中均匀地抽取一个有序样本，并统计其中的成功次数。"
 
+#. §0: `k`
+#. §1: `k`
+#: Game/Inventory.lean:735
+msgid "The hypergeometric probability of §0 successes is the number of ordered samples with §1 successes divided by the number of all ordered samples."
+msgstr "恰有 §0 次成功的超几何概率，等于含 §1 次成功的有序样本数除以全部有序样本数。"
+
+#: Game/Inventory.lean:667
+msgid "The image of a finite set under an injective function has as many elements as the set."
+msgstr "有限集在单射下的像，与该集合的元素个数相同。"
+
+#. §0: `f`
+#. §1: `s`
+#. §2: `f`
+#. §3: `s`
 #: Game/Inventory.lean:528
-msgid "The indicator: f on s, zero elsewhere."
-msgstr "标志: f 在其他地方,在s上是零."
+msgid "The indicator of §0 on §1 equals §2 on §3 and zero elsewhere."
+msgstr "§0 在 §1 上的指示函数，在 §3 上等于 §2，在其他地方为零。"
 
 #: Game/Levels/Discrete/L14.lean:16
 msgid "The input is fixed at one point. Distinguish its two possible values and follow it through the map."
-msgstr "输入在一个点固定. 区分其两个可能的值,然后通过地图跟踪它."
+msgstr "输入固定在一个点上。区分它的两个可能取值，并跟踪它经过映射后的结果。"
+
+#: Game/Inventory.lean:576
+msgid "The intersection of a set with itself is the same set."
+msgstr "集合与自身的交集就是它本身。"
+
+#. §0: `s`
+#. §1: `p`
+#. §2: `s`
+#. §3: `p`
+#: Game/Inventory.lean:591
+msgid "The intersection of §0 with the set given by a property §1 consists of the elements of §2 that satisfy §3."
+msgstr "§0 与由性质 §1 给出的集合的交集，由 §2 中满足 §3 的元素组成。"
 
 #: Game/Levels/Uniform/L05.lean:16
 msgid "The intersection with a singleton whose point belongs to the sample space has exactly one element."
-msgstr "交集与一个单体,其点属于样本空间,具有一个元素."
+msgstr "样本空间与其中一点的单元素集的交集恰有一个元素。"
 
 #: Game/Levels/Hypergeometric/L14.lean:16
 msgid "The labels of a fixed colour split into those already used and those still available."
-msgstr "固定颜色的标签分为已使用的标签和仍可用的标签."
+msgstr "固定颜色的标号分为已使用的和仍可用的两部分。"
 
 #: Game/Inventory.lean:396
-msgid "The last two summands swapped."
-msgstr "两次最后的召唤交换了."
+msgid "The last two terms of a sum of three can be swapped."
+msgstr "三项之和中的后两项可以交换。"
 
-#: Game/Inventory.lean:843
-msgid "The lists of lists n k: of length n, with k times true."
-msgstr "列表列表 n k:长度 n,有 k乘以 true."
+#. §0: `a :: l`
+#. §1: `a`
+#. §2: `l`
+#. §3: `l`
+#: Game/Inventory.lean:726
+msgid "The list §0 has no repeated entries exactly when §1 is not in §2 and §3 has no repeated entries."
+msgstr "列表 §0 没有重复元素，当且仅当 §1 不在 §2 中且 §3 没有重复元素。"
 
-#: Game/Inventory.lean:834
-msgid "The lists with k times true, by their Bools c."
-msgstr "列表 k 时间 true他们的碗, c."
-
-#: Game/Inventory.lean:840
-msgid "The lists with k times true, counted by their Bools c."
-msgstr "列表 k 时间 true按他们的碗数, c."
-
-#: Game/Inventory.lean:849
-msgid "The lists with k times true."
-msgstr "列表 k 时间 true."
-
-#: Game/Inventory.lean:804
-msgid "The lists with the Bools b :: c: in front of each list l with the Bools c a ball with Bool b, not yet in l."
-msgstr "列表与Bools b :: c:在每列表前面,有Bools c一个球,有 Bool b,还没有在l."
+#. §0: `true`
+#. §1: `false`
+#: Game/Inventory.lean:459
+msgid "The lists for one more trial start with either §0 or §1. Add the numbers of lists of the two kinds."
+msgstr "多做一次试验所得的列表以 §0 或 §1 开头。把这两类列表的个数相加。"
 
 #: Game/Levels/Bernoulli/L07.lean:14
 msgid "The majority of three"
-msgstr "多数3个"
+msgstr "三次中的多数"
 
-#: Game/Inventory.lean:349
-msgid "The mass of Ber p at false."
-msgstr "质量 Ber p 在 false."
+#. §0: `b`
+#: Game/Inventory.lean:582
+msgid "The mapped measure gives §0 the mass of its preimage."
+msgstr "推前测度赋予 §0 的质量，等于其原像的质量。"
 
-#: Game/Inventory.lean:346
-msgid "The mass of Ber p at true."
-msgstr "质量 Ber p 在 true."
+#. §0: `P.map f`
+#. §1: `b`
+#. §2: `a`
+#. §3: `f a = b`
+#: Game/Inventory.lean:218
+msgid "The mapped measure §0 has at §1 the sum of the masses of all points §2 with §3."
+msgstr "推前测度 §0 在 §1 处的质量，等于所有满足 §3 的点 §2 的质量之和。"
 
-#: Game/Inventory.lean:255
-msgid "The mass of a bind at true, the way through true (mass P {true}, then κ true {true}) and the way through false."
-msgstr "按数量 bind 在 true通过 true (质量 P {true}现在, κ true {true}) 和通道 false."
-
-#: Game/Inventory.lean:447
-msgid "The mass of a list."
-msgstr "列表的质量."
+#. §0: `Ber p`
+#. §1: `true`
+#. §2: `false`
+#: Game/Inventory.lean:379
+msgid "The mass at any point of an experiment starting with §0 has two terms, one for a first draw of §1 and one for §2."
+msgstr "以 §0 开始的试验，在任一点处的质量都有两项，一项对应第一次抽到 §1，一项对应第一次抽到 §2。"
 
 #: Game/Inventory.lean:444
-msgid "The mass of a list: a product."
-msgstr "一个乘积的质量:"
+msgid "The mass of a list of independent draws is the mass of its first entry times the mass of the rest."
+msgstr "一列独立抽取结果的质量，等于第一个元素的质量乘以其余部分的质量。"
+
+#. §0: `Bool`
+#: Game/Inventory.lean:224
+msgid "The mass of a mapped measure on §0, written as a sum of two terms."
+msgstr "§0 上推前测度的质量，写成两项之和。"
 
 #: Game/Inventory.lean:212
 msgid "The mass of a point mass at false."
-msgstr "按点质量在 false."
+msgstr "点质量在 false 处的质量。"
 
 #: Game/Inventory.lean:209
 msgid "The mass of a point mass at true."
-msgstr "按点质量在 true."
+msgstr "点质量在 true 处的质量。"
 
 #: Game/Inventory.lean:295
-msgid "The mass of a power."
-msgstr "幂的概率质量。"
+msgid "The mass of a power is the same power of the mass."
+msgstr "幂的质量等于质量的同次幂。"
 
-#: Game/Inventory.lean:504
-msgid "The mass of k times true is the sum over the lists with k times true."
-msgstr "k乘以 true 的质量是列表的总和,其中 k乘以 true."
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:286
+msgid "The mass of a product of two numbers in §0 is the product of their masses."
+msgstr "§0 中两个数之积的质量，等于它们的质量之积。"
+
+#: Game/Inventory.lean:334
+msgid "The mass of a sum of two measures is the sum of their masses."
+msgstr "两个测度之和的质量，等于它们的质量之和。"
+
+#. §0: `true`
+#. §1: `true`
+#. §2: `false`
+#: Game/Inventory.lean:255
+msgid "The mass of a two-stage experiment at §0 has two terms, one for a first draw of §1 and one for a first draw of §2."
+msgstr "两阶段试验在 §0 处的质量有两项，一项对应第一次抽到 §1，一项对应第一次抽到 §2。"
+
+#. §0: `b`
+#. §1: `a`
+#. §2: `a`
+#. §3: `κ a`
+#. §4: `b`
+#: Game/Inventory.lean:252
+msgid "The mass of a two-stage experiment at §0 is a sum over the first outcomes §1. Each term multiplies the mass of §2 by the mass of §3 at §4."
+msgstr "两阶段试验在 §0 处的质量，是对第一次结果 §1 求和。每一项都是 §2 的质量乘以 §3 在 §4 处的质量。"
+
+#. §0: `Ber p`
+#. §1: `true`
+#. §2: `p`
+#: Game/Inventory.lean:346
+#: Game/Inventory.lean:349
+msgid "The mass of §0 at §1 is §2."
+msgstr "§0 在 §1 处的质量是 §2。"
+
+#: Game/Inventory.lean:525
+msgid "The mass that a point mass gives to a set is the indicator function of the set evaluated at that point."
+msgstr "点质量赋予一个集合的质量，等于该集合的指示函数在该点处的值。"
+
+#: Game/Inventory.lean:540
+msgid "The mass that a sum of measures gives to a set is the sum of the individual masses."
+msgstr "若干测度之和赋予一个集合的质量，等于各个质量之和。"
 
 #: Game/Levels/Bernoulli/L02.lean:14
 msgid "The masses at true and at false"
-msgstr "群众在 true 在 false"
+msgstr "true 处与 false 处的质量"
 
 #: Game/Levels/ENNReal/L04.lean:44
 msgid "The matching statements were 1, 2, 4. Check what changes if you alter the order of the terms or the variables you split."
-msgstr "结果是1,2,4. 检查如果您改变条款或分类变量的顺序,"
+msgstr "符合条件的命题是 1、2、4。看看改变各项的次序或分情况的变量之后，结果有什么变化。"
 
 #: Game/Levels/Bool/L15.lean:44
 msgid "The matching statements were 1, 3, 6. Check what changes if you alter the order of the terms or the variables you split."
-msgstr "结果是1,3,6. 检查如果您改变条款或分类变量的顺序,"
+msgstr "符合条件的命题是 1、3、6。看看改变各项的次序或分情况的变量之后，结果有什么变化。"
 
 #: Game/Levels/Discrete/L02.lean:38
 msgid "The matching statements were 1, 4. Check what changes if you alter the order of the terms or the variables you split."
-msgstr "结果是1,4. 检查如果您改变条款或分类变量的顺序,"
+msgstr "符合条件的命题是 1、4。看看改变各项的次序或分情况的变量之后，结果有什么变化。"
 
 #: Game/Levels/Bool/L14.lean:44
 msgid "The matching statements were 2, 4. Check what changes if you alter the order of the terms or the variables you split."
-msgstr "结果是2,4. 检查如果您改变条款或分类变量的顺序,"
+msgstr "符合条件的命题是 2、4。看看改变各项的次序或分情况的变量之后，结果有什么变化。"
 
-#: Game/Inventory.lean:289
-msgid "The number 0, as a mass."
-msgstr "作为一个质量."
+#. §0: `Ber p`
+#: Game/Inventory.lean:355
+msgid "The measure §0 is a probability distribution."
+msgstr "测度 §0 是概率分布。"
 
-#: Game/Inventory.lean:292
-msgid "The number 1, as a mass."
-msgstr "作为一个质量."
-
-#: Game/Inventory.lean:688
-msgid "The number of lists."
-msgstr "列表的数量."
+#: Game/Inventory.lean:567
+msgid "The natural number 1 becomes the number 1 in the target type."
+msgstr "自然数 1 转换为目标类型中的数 1。"
 
 #. §0: `true`
-#: Game/Levels/Binomial/L04.lean:14
-msgid "The number of §0"
-msgstr "§0 的个数"
+#. §1: `false`
+#: Game/Inventory.lean:13
+#: Game/Inventory.lean:16
+msgid "The negation of §0 is §1."
+msgstr "§0 的否定是 §1。"
 
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:289
+msgid "The number 0 in §0 becomes the mass 0."
+msgstr "§0 中的数 0 转换为质量 0。"
+
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:292
+msgid "The number 1 in §0 becomes the mass 1."
+msgstr "§0 中的数 1 转换为质量 1。"
+
+#. §0: `n`
+#. §1: `k`
+#. §2: `n.choose k`
+#: Game/Inventory.lean:471
+msgid "The number of Boolean lists of length §0 with exactly §1 successes is the binomial coefficient §2."
+msgstr "长度为 §0 且恰有 §1 次成功的布尔列表的个数，是二项式系数 §2。"
+
+#. §0: `b`
+#. §1: `x :: l`
+#. §2: `l`
+#. §3: `x`
+#. §4: `b`
+#: Game/Inventory.lean:759
+msgid "The number of balls of colour §0 in §1 is their number in §2, plus one if §3 has colour §4."
+msgstr "§1 中颜色为 §0 的球数，等于 §2 中该颜色的球数；若 §3 的颜色为 §4，则再加一。"
+
+#. §0: `b`
+#. §1: `l`
+#. §2: `b`
+#. §3: `l`
+#: Game/Inventory.lean:795
+msgid "The number of balls of colour §0 outside §1 is the number of all balls of colour §2 minus those in §3."
+msgstr "不在 §1 中的颜色为 §0 的球数，等于颜色为 §2 的全部球数减去其中在 §3 里的球数。"
+
+#. §0: `k!`
+#: Game/Inventory.lean:876
+msgid "The number of ordered samples is the number of unordered choices times the §0 orders of each choice."
+msgstr "有序样本数等于无序选法数乘以每种选法的 §0 种排列次序。"
+
+#. §0: `n`
+#. §1: `S`
+#. §2: `[#S]_n`
+#: Game/Inventory.lean:688
+msgid "The number of ordered samples of §0 distinct elements of §1 is the falling factorial §2."
+msgstr "由 §1 中 §0 个互异元素组成的有序样本的个数，是下降阶乘 §2。"
+
+#. §0: `k`
+#. §1: `m`
+#: Game/Inventory.lean:849
+msgid "The number of ordered samples with §0 successes and §1 failures is a binomial coefficient times two falling factorials."
+msgstr "含 §0 次成功和 §1 次失败的有序样本数，等于一个二项式系数乘以两个下降阶乘。"
+
+#. §0: `c`
 #: Game/Inventory.lean:831
-msgid "The numbered lists with the Bools c."
-msgstr "随着布尔的编号列表 c."
+msgid "The number of samples with colour pattern §0 is a product of two falling factorials, one for each colour."
+msgstr "颜色模式为 §0 的样本数是两个下降阶乘的乘积，每种颜色对应一个。"
+
+#. §0: `k`
+#. §1: `c`
+#: Game/Inventory.lean:840
+msgid "The number of samples with §0 successes is the sum over all suitable colour patterns §1."
+msgstr "含 §0 次成功的样本数，等于对所有符合条件的颜色模式 §1 求和。"
+
+#: Game/Levels/Binomial/L04.lean:14
+msgid "The number of successes"
+msgstr "成功次数"
+
+#. §0: `false`
+#. §1: `true`
+#: Game/Inventory.lean:435
+msgid "The number of §0 entries is the length of the list minus the number of §1 entries."
+msgstr "§0 的个数等于列表长度减去 §1 的个数。"
+
+#. §0: `true`
+#. §1: `false`
+#: Game/Inventory.lean:429
+msgid "The numbers of §0 and §1 entries add up to the length of the list."
+msgstr "§0 的个数与 §1 的个数之和等于列表的长度。"
+
+#: Game/Inventory.lean:119
+msgid "The order of the two factors in a product does not matter."
+msgstr "乘积中两个因子的次序无关紧要。"
 
 #: Game/Inventory.lean:107
-msgid "The order of a sum does not matter."
-msgstr "总数的顺序并不重要."
+msgid "The order of the two terms in a sum does not matter."
+msgstr "和中两项的次序无关紧要。"
 
+#. §0: `k + 1`
 #: Game/Inventory.lean:498
-msgid "The point mass at 0 has nothing at k + 1."
-msgstr "在 0 的点质量没有任何在 k + 1."
+msgid "The point mass at 0 has mass zero at §0."
+msgstr "0 处的点质量在 §0 处的质量为零。"
 
-#: Game/Inventory.lean:579
-msgid "The points of S with the property p lie in S."
-msgstr "关于 S 财产 p 躺在里面 S."
-
-#: Game/Inventory.lean:576
-msgid "The points of s and of s: those of s."
-msgstr "集合 s 与自身的交集恰好是 s。"
-
-#: Game/Inventory.lean:546
-msgid "The points of s that lie in t: s ∩ t."
-msgstr "位于 t: s ∩ t."
-
-#: Game/Inventory.lean:789
-msgid "The points of s with p are part of s."
-msgstr "参数 s 的点与 p 是 s 的部分."
-
-#: Game/Inventory.lean:591
-msgid "The points of s with the property p."
-msgstr "具有的s点 p."
-
-#: Game/Inventory.lean:786
-msgid "The points of t without those of s, counted."
-msgstr "关于 t 没有s,数量."
-
-#: Game/Inventory.lean:609
-msgid "The points of α ⊕ β: those of α and those of β."
-msgstr "关于 α ⊕ β其他: α 其他 β."
-
-#: Game/Inventory.lean:837
-msgid "The points where g is c and those where g is c' are apart, for c ≠ c'."
-msgstr "它们的点是 c 并且在g 的位置 c\"是因为 c ≠ c'."
-
-#: Game/Inventory.lean:783
-msgid "The points without p: all, but those with p."
-msgstr "没有 p其他:所有,但有 p."
-
+#. §0: `{b}`
+#. §1: `g`
+#. §2: `b`
 #: Game/Inventory.lean:585
-msgid "The preimage of b: the points that g sends to b."
-msgstr "预示 b: g 发送到的点 b."
+msgid "The preimage of §0 consists of the points that §1 sends to §2."
+msgstr "§0 的原像由所有被 §1 映到 §2 的点组成。"
 
 #: Game/Levels/Discrete/L01.lean:21
 msgid "The probability assumption fixes the sum of the two singleton masses. Rewrite that assumption as a finite sum."
-msgstr "概率假设是确定两个单元质量的总和. 写出这个假设为有限的数量."
+msgstr "概率假设确定了两个单元素集的质量之和。把这个假设改写成有限和。"
 
-#: Game/Inventory.lean:573
-msgid "The property after ∩, or before it: the same."
-msgstr "后的财产 ∩它们是相同的."
+#. §0: `k`
+#. §1: `k`
+#: Game/Inventory.lean:504
+msgid "The probability of exactly §0 successes is the sum of the masses of all lists with §1 successes."
+msgstr "恰有 §0 次成功的概率，等于所有含 §1 次成功的列表的质量之和。"
+
+#: Game/Levels/Discrete/L05.lean:14
+msgid "The remaining mass"
+msgstr "剩余的质量"
 
 #: Game/Levels/Bool/L13.lean:25
 #: Game/Levels/Bool/L14.lean:34
 #: Game/Levels/Bool/L14.lean:40
 msgid "The remaining statement ranges over finitely many cases. Let Lean check them."
-msgstr "其他陈述涉及许多案件. 让莱恩检查他们."
-
-#: Game/Inventory.lean:435
-msgid "The rest is false."
-msgstr "其余的都是 false."
+msgstr "剩下的命题只涉及有限多种情形。让 Lean 来检查。"
 
 #. §0: `false`
 #: Game/Levels/Binomial/L10.lean:14
-msgid "The rest is §0"
+msgid "The rest are §0"
 msgstr "其余的都是 §0"
-
-#: Game/Inventory.lean:307
-msgid "The rest of p to one, as a mass."
-msgstr "其他 p 作为一个群体."
-
-#: Game/Levels/Discrete/L05.lean:14
-msgid "The rest of the mass"
-msgstr "其他部分"
-
-#: Game/Inventory.lean:310
-msgid "The rest of the rest, 1 - (1 - p) = p."
-msgstr "其他部分, 1 - (1 - p) = p."
-
-#: Game/Inventory.lean:331
-msgid "The rest of the rest, as a mass."
-msgstr "其余的,作为一个群体."
-
-#: Game/Inventory.lean:152
-msgid "The rest of the rest: for a finite b and a ≤ b."
-msgstr "其他部分:为有限的b和≤b."
 
 #: Game/Levels/Hypergeometric/L07.lean:14
 msgid "The right length"
-msgstr "长度是正确的"
-
-#: Game/Inventory.lean:697
-msgid "The same added on both sides: away."
-msgstr "两侧都一样:远方."
-
-#: Game/Inventory.lean:670
-msgid "The same entry in front of two lists: equal only when the lists are."
-msgstr "在两个列表前面的相同条目:只有列表在列表前时才等."
+msgstr "正确的长度"
 
 #: Game/Levels/Discrete/L21.lean:14
 msgid "The same product twice"
-msgstr "两次相同的乘积"
+msgstr "同一个乘积出现两次"
 
-#. §0: `S`
-#. §1: `T`
-#: Game/Levels/Uniform/L04.lean:14
-msgid "The share of §0 in §1"
-msgstr "§0在 §1中的份额"
+#. §0: `k`
+#. §1: `c`
+#: Game/Inventory.lean:834
+msgid "The samples with §0 successes can be grouped by their colour patterns §1."
+msgstr "含 §0 次成功的样本可以按颜色模式 §1 分组。"
+
+#: Game/Inventory.lean:606
+msgid "The set of all elements of a finite type has as many elements as the type."
+msgstr "有限类型的全体元素构成的集合，其元素个数与该类型相同。"
 
 #: Game/Levels/Discrete/L12.lean:14
 msgid "The simplifier"
-msgstr "简化器"
+msgstr "化简器"
+
+#: Game/Inventory.lean:661
+msgid "The size of a union of pairwise disjoint finite sets is the sum of their sizes."
+msgstr "两两不相交的有限集之并的大小，等于它们的大小之和。"
+
+#. §0: `α ⊕ β`
+#. §1: `α`
+#. §2: `β`
+#: Game/Inventory.lean:609
+msgid "The size of the disjoint union §0 is the sum of the sizes of §1 and §2."
+msgstr "不交并 §0 的大小等于 §1 与 §2 的大小之和。"
 
 #. §0: `[hP : IsProbabilityMeasure P]`
 #. §1: `rw [prob_iff] at hP`
 #: Game/Levels/Discrete/L01.lean:16
 msgid "The square brackets in §0 let Lean supply the normalization assumption automatically. The command §1 rewrites that hypothesis, leaving the goal unchanged."
-msgstr "在中方括号 §0 让利恩自动提供正常化假设. 命令 §1 让目标保持不变."
+msgstr "§0 中的方括号让 Lean 自动提供归一化假设。命令 §1 改写这个假设，而目标保持不变。"
+
+#. §0: `S`
+#. §1: `T`
+#. §2: `#(S ∩ T)`
+#: Game/Inventory.lean:549
+msgid "The sum of the point masses at the elements of §0 gives a finite set §1 the mass §2."
+msgstr "§0 各元素处的点质量之和，赋予有限集 §1 的质量为 §2。"
 
 #: Game/Levels/Bool/L12.lean:22
 msgid "The sum ranges over both possible Booleans. Evaluate the summand once at each value."
-msgstr "总数在两个可能的布尔人之间. 在每一个值上一次评估总数."
+msgstr "这个和取遍两个可能的布尔值。在每个值处各计算一次被加项。"
 
 #. §0: `&&`
 #. §1: `||`
 #: Game/Levels/Bool/L08.lean:14
 msgid "The tables of §0 and §1, as rules"
-msgstr "这些表 §0 和 §1作为规则"
+msgstr "把 §0 和 §1 的真值表写成规则"
 
 #: Game/Levels/Hypergeometric/L10.lean:16
 msgid "The tail is drawn from the set with the head removed. It cannot contain the head again."
-msgstr "尾巴从集中取出,头部被移除. 它不能再包含头."
+msgstr "尾部是从去掉首元素的集合中抽取的，不可能再含有首元素。"
 
-#: Game/Inventory.lean:352
-msgid "The total mass of Ber p is one."
-msgstr "总量 Ber p 是一个."
+#. §0: `c == true`
+#. §1: `c`
+#: Game/Inventory.lean:78
+#: Game/Inventory.lean:81
+msgid "The test §0 returns §1 itself."
+msgstr "检验 §0 的结果就是 §1 本身。"
+
+#. §0: `false == b`
+#. §1: `!b`
+#: Game/Inventory.lean:84
+#: Game/Inventory.lean:87
+msgid "The test §0 returns §1."
+msgstr "检验 §0 的结果是 §1。"
 
 #: Game/Levels/Hypergeometric/L01.lean:16
 msgid "The two colours are disjoint collections of individually labelled balls. Add their sizes."
-msgstr "两种颜色是单独标记的球的分离集合. 加入它们的尺寸."
+msgstr "两种颜色的球各自编号，构成两个不相交的集合。把它们的大小相加。"
 
 #: Game/Levels/Binomial/L10.lean:16
 msgid "The two counts sum to the length. Subtract the number of successes."
-msgstr "两者都是长度的总和. 减去成功数量."
+msgstr "两个计数之和等于长度。减去成功次数。"
 
 #: Game/Levels/Bool/L07.lean:26
 msgid "The two inputs of the AND gate can never be true together."
-msgstr "AND 门的两个输入永远不能是 true 合在一起."
+msgstr "与门的两个输入永远不可能同时为真。"
+
+#. §0: `Bool`
+#: Game/Inventory.lean:186
+msgid "The two masses of a probability distribution on §0 add up to one."
+msgstr "§0 上概率分布的两个质量之和为一。"
+
+#. §0: `Ber p`
+#: Game/Inventory.lean:352
+msgid "The two masses of §0 add up to one."
+msgstr "§0 的两个质量之和为一。"
 
 #: Game/Levels/Bool/L01.lean:29
 #: Game/Levels/Bool/L02.lean:32
@@ -2689,50 +2970,107 @@ msgstr "AND 门的两个输入永远不能是 true 合在一起."
 #: Game/Levels/Binomial/L12.lean:21
 #: Game/Levels/Hypergeometric/L12.lean:24
 msgid "The two sides have the same value after reducing definitions."
-msgstr "两侧定义缩小后的值相同."
+msgstr "按定义化简之后，两边的值相同。"
 
 #: Game/Levels/Discrete/L21.lean:16
 msgid "The two terms differ only in factor order. Collect them as two copies of a product."
-msgstr "这两个术语仅因数顺序而异. 收集它们作为乘积的两个副本."
+msgstr "两项只是因子次序不同。把它们合并为同一个乘积的两倍。"
 
 #. §0: `ℕ`
 #. §1: `∑ a, g a`
 #. §2: `g true + g false`
 #: Game/Levels/Bool/L12.lean:16
 msgid "The type §0 contains the natural numbers starting at zero. The notation §1 adds the values of a function over all possible inputs. For a Boolean input this gives §2."
-msgstr "类型 §0 包含从零开始的自然数. 符号 §1 将函数的值加在所有可能的输入上. 对于布尔输入,这给出了 §2."
+msgstr "类型 §0 由从零开始的自然数组成。记号 §1 把函数在所有可能输入处的值相加。对布尔输入，这就是 §2。"
 
-#: Game/Inventory.lean:588
-msgid "The uniform distribution on S sees only the part of T in S."
-msgstr "均匀分布 S 只有T的部分 S."
+#. §0: `Fin n`
+#. §1: `n`
+#: Game/Inventory.lean:612
+msgid "The type §0 has the §1 elements 0, 1, …, n - 1."
+msgstr "类型 §0 有 §1 个元素：0, 1, …, n - 1。"
 
+#. §0: `S`
+#. §1: `T`
+#. §2: `S`
+#. §3: `T`
 #: Game/Inventory.lean:555
-msgid "The uniform distribution on a finite set S, at T: the share of S in T."
-msgstr "在有限集合上均等分布 S,在T:T中的 S的份额."
+msgid "The uniform distribution on a finite set §0 gives §1 the fraction of elements of §2 that lie in §3."
+msgstr "有限集 §0 上的均匀分布赋予 §1 的质量，是 §2 中落在 §3 里的元素所占的比例。"
 
+#: Game/Inventory.lean:513
+msgid "The uniform distribution on a set is defined as the counting measure conditioned on that set."
+msgstr "集合上的均匀分布定义为计数测度在该集合上的条件化。"
+
+#. §0: `S`
+#. §1: `S`
+#. §2: `1 / #S`
+#: Game/Inventory.lean:570
+msgid "The uniform distribution on §0 gives each element of §1 the mass §2."
+msgstr "§0 上的均匀分布赋予 §1 的每个元素的质量都是 §2。"
+
+#. §0: `S`
+#. §1: `T`
+#. §2: `T`
+#. §3: `S`
+#: Game/Inventory.lean:588
+msgid "The uniform distribution on §0 gives §1 the same mass as the part of §2 inside §3."
+msgstr "§0 上的均匀分布赋予 §1 的质量，与赋予 §2 落在 §3 内的部分的质量相同。"
+
+#. §0: `t + f`
 #: Game/Inventory.lean:615
-msgid "The urn has t + f balls."
-msgstr "乌尔纳有 t + f 没有什么可怕的东西."
+msgid "The urn contains §0 balls."
+msgstr "罐子里有 §0 个球。"
+
+#: Game/Inventory.lean:603
+msgid "The urn is defined as the finite set of all balls."
+msgstr "罐子定义为由所有球组成的有限集。"
 
 #: Game/Levels/Hypergeometric/L02.lean:16
 msgid "The urn is the full finite set of labels. Every label of the indicated type belongs to it."
-msgstr "抽样箱是由所有标签组成的有限集。指定类型的每个标签都在其中。"
+msgstr "罐子是所有标号构成的有限集。该类型的每个标号都属于它。"
+
+#. §0: `false`
+#: Game/Inventory.lean:370
+msgid "The value §0 counts as 0."
+msgstr "值 §0 计为 0。"
+
+#. §0: `true`
+#: Game/Inventory.lean:367
+msgid "The value §0 counts as 1."
+msgstr "值 §0 计为 1。"
 
 #: Game/Inventory.lean:441
-msgid "The zeroth power."
-msgstr "零的力量."
+msgid "The zeroth power of any number is one."
+msgstr "任何数的零次幂都是一。"
 
 #: Game/Levels/Discrete/L05.lean:16
 msgid "There are exactly two outcomes. Subtract the other outcome from the total and justify cancellation."
-msgstr "结果是两种. 减去其他结果的总数,并证明取消是合理的."
+msgstr "恰好有两种结果。从总质量中减去另一个结果的质量，并说明为什么可以消去。"
 
 #: Game/Levels/Bool/L13.lean:21
 msgid "There are four functions from two values to two values. Quantify over the function and its input so Lean can check them all."
-msgstr "两个值到两个值有四个函数. 量化函数及其输入,以便Len可以检查它们."
+msgstr "从两个值到两个值的函数共有四个。对函数及其输入加上全称量词，让 Lean 能把它们全部检查一遍。"
 
 #: Game/Levels/Hypergeometric/L12.lean:16
 msgid "There is exactly one list of length zero. Its colour list is also empty."
-msgstr "长度零的列表是完全相同的. 它们的颜色列表也空白."
+msgstr "长度为零的列表恰有一个，它的颜色列表也是空的。"
+
+#. §0: `n`
+#: Game/Inventory.lean:462
+msgid "There is exactly one way to choose nothing from §0 objects."
+msgstr "从 §0 个对象中一个也不选，恰有一种选法。"
+
+#: Game/Inventory.lean:679
+msgid "There is exactly one way to draw no objects."
+msgstr "一个对象也不抽取，恰有一种方式。"
+
+#: Game/Inventory.lean:465
+msgid "There is no way to choose at least one object from an empty collection."
+msgstr "从空的对象组中至少选一个，没有任何选法。"
+
+#: Game/Inventory.lean:624
+msgid "There is no way to draw at least one ball from an empty urn."
+msgstr "从空罐子里至少抽一个球，没有任何抽法。"
 
 #. §0: `3p²(1-p)+p³`
 #. §1: `p²`
@@ -2741,29 +3079,27 @@ msgstr "长度零的列表是完全相同的. 它们的颜色列表也空白."
 msgid "Three independent tosses have a majority of successes if any pair succeeds. Three paths have exactly two successes, and one has three. The mass is §0. To see the form in the goal, the first two tosses both succeed with mass §1. Exactly one success among the first two followed by a success on the last toss adds §2.\n"
 "\n"
 "Count paths to a majority by conditioning on the first two tosses. Two successes already guarantee a majority."
-msgstr "如果任何对成功,三个独立投球会获得多数成功. 三条路径都有两个成功,一个路径有三个. 质量是 §0. 为了看到进球的形状,前两次投球都成功, §1. 在前两场中,就有一个成功, §2.\n"
+msgstr "三次独立抛掷中，只要有某两次都成功，成功就占多数。恰有两次成功的路径有三条，三次都成功的有一条。质量为 §0。为了得到目标中的形式，注意前两次都成功的质量为 §1；前两次中恰有一次成功且最后一次成功，则再加上 §2。\n"
 "\n"
-"通过在前两次投球上调节,数出多数的路径. 两次成功已经保证了多数."
+"对前两次抛掷取条件，统计形成多数的路径。两次成功已经保证了多数。"
 
 #: Game/Levels/Bool/L13.lean:14
 msgid "Three times"
-msgstr "两次"
+msgstr "三次"
 
-#: Game/Inventory.lean:269
-msgid "Throwing a point mass is no throw."
-msgstr "从点质量分布中抽样时，结果是确定的。"
+#: Game/Inventory.lean:807
+msgid "To count samples with one more colour in front, add up for each shorter sample the balls of that colour that it does not contain."
+msgstr "要统计前面多一种颜色的样本，就对每个较短的样本，把其中未包含的该颜色的球数相加。"
 
-#: Game/Inventory.lean:113
-msgid "Times one."
-msgstr "时间一."
+#. §0: `a`
+#. §1: `a`
+#: Game/Inventory.lean:673
+msgid "To count the lists for one more draw, add up over each possible first ball §0 the number of lists drawn from the set without §1."
+msgstr "要统计多抽一次时的列表个数，就对每个可能的第一个球 §0，把从去掉 §1 的集合中抽取的列表个数相加。"
 
-#: Game/Inventory.lean:116
-msgid "Times zero."
-msgstr "时间是零."
-
-#: Game/Inventory.lean:582
-msgid "To b goes the mass of the preimage of b."
-msgstr "为了 b 通过前图像的质量 b."
+#: Game/Inventory.lean:762
+msgid "To map a function over a nonempty list, apply it to the first entry and then map it over the rest."
+msgstr "要把函数逐个作用于非空列表的元素，先作用于首元素，再逐个作用于其余元素。"
 
 #. §0: `p`
 #. §1: `(1-p)²`
@@ -2773,9 +3109,9 @@ msgstr "为了 b 通过前图像的质量 b."
 msgid "Toss two independent coins with the same success probability §0. The masses at counts zero, one and two are §1, §2 and §3.\n"
 "\n"
 "Unfold the recursive formula twice and remove the certain zero at the end."
-msgstr "抛出两个具有相同成功概率的独立硬币 §0. 零,一和二的质量是 §1, §2 和 §3.\n"
+msgstr "抛两枚独立的硬币，成功概率都是 §0。计数为零、一、二处的质量分别为 §1、§2 和 §3。\n"
 "\n"
-"两次打开复习式,最后取出一定零."
+"把递归公式展开两次，并去掉末尾必定为零的计数。"
 
 #. §0: `x || !x`
 #. §1: `x`
@@ -2792,9 +3128,9 @@ msgid "Trace the circuit §0 once for each input. Check the output column, then 
 "|---|---|\n"
 "| §2 | §3 |\n"
 "| §4 | §5 |"
-msgstr "追踪电路 §0 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+msgstr "对每个输入各跟踪一次电路 §0。检查输出列，然后在 Lean 中证明这个恒等式。\n"
 "\n"
-"| §1 | 产量 |\n"
+"| §1 | 输出 |\n"
 "|---|---|\n"
 "| §2 | §3 |\n"
 "| §4 | §5 |"
@@ -2824,9 +3160,9 @@ msgid "Trace the circuit §0 once for each input. Check the output column, then 
 "| §6 | §7 | §8 |\n"
 "| §9 | §10 | §11 |\n"
 "| §12 | §13 | §14 |"
-msgstr "追踪电路 §0 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+msgstr "对每组输入各跟踪一次电路 §0。检查输出列，然后在 Lean 中证明这个恒等式。\n"
 "\n"
-"| §1 | §2 | 产量 |\n"
+"| §1 | §2 | 输出 |\n"
 "|---|---|---|\n"
 "| §3 | §4 | §5 |\n"
 "| §6 | §7 | §8 |\n"
@@ -2835,27 +3171,15 @@ msgstr "追踪电路 §0 每次输入一次. 检查输出列,然后在 Lean 中�
 
 #: Game/Levels/Hypergeometric/L03.lean:16
 msgid "Treat an empty urn separately. Otherwise the first draw leaves one fewer label for each later draw."
-msgstr "先单独处理空箱的情况。箱子非空时，第一次抽取后，每次重新抽取都少一个可用标签。"
+msgstr "单独处理空罐子的情形。否则，第一次抽取之后，以后每次抽取都少一个可用的标号。"
 
 #: Game/Levels/ENNReal/L05.lean:16
 msgid "Treat the two multiplication identities separately. Move the known factor to the right."
-msgstr "处理两个乘法身份分别. 移动已知因素到右边."
-
-#: Game/Inventory.lean:57
-msgid "True and x is x."
-msgstr "确实和 x 是 x."
-
-#: Game/Inventory.lean:367
-msgid "True counts 1."
-msgstr "真正的数量是1."
+msgstr "分别处理这两个乘法恒等式。把已知的因子移到右边。"
 
 #: Game/Levels/Binomial/L09.lean:14
 msgid "True or false"
-msgstr "确实或 false"
-
-#: Game/Inventory.lean:63
-msgid "True or x is true."
-msgstr "确实或 x 是 true."
+msgstr "true 或 false"
 
 #. §0: `rfl`
 #: Game/Levels/Bool/L01.lean:30
@@ -3288,62 +3612,56 @@ msgstr "确实或 x 是 true."
 msgid "Try §0."
 msgstr "试试 §0。"
 
-#: Game/Levels/Discrete/L11.lean:14
-msgid "Turned over twice, in one move"
-msgstr "转过两次,一次动作"
-
-#: Game/Inventory.lean:119
-msgid "Turning a product round."
-msgstr "转换一个乘积."
-
 #: Game/Levels/Bool/L06.lean:14
 msgid "Twice the same"
-msgstr "两次相同"
+msgstr "两个相同的输入"
 
-#: Game/Inventory.lean:69
-msgid "Twice the same, whatever the condition. Lean's name: self = the same term twice (here a), as in ite_self, and_self."
-msgstr "两次相同,无论情况如何. 利恩的名称:自己 =相同的术语两次 (这里是a),如在 ite_self, and_self."
+#: Game/Levels/Bool/L09.lean:14
+msgid "Two equal branches"
+msgstr "两个相同的分支"
 
-#: Game/Inventory.lean:203
-msgid "Two distributions on Bool (total mass one, [IsProbabilityMeasure P]) are the same when they have the same mass at true. Not for any measure on Bool: there the mass at false is free."
-msgstr "在 Bool (总量一, [IsProbabilityMeasure P]) 上的两个分布在 true 上的相同质量时是相同的. 没有任何措施 Bool: 在 false 没有任何东西."
-
-#: Game/Inventory.lean:652
-msgid "Two lists with an entry in front are equal: the entries in front and the rest are."
-msgstr "两个前面有条目的列表是相同的:前面的条目和其余的条目."
-
-#: Game/Inventory.lean:334
-msgid "Two measures added: their masses add up (from Mathlib)."
-msgstr "两个措施增加了:它们的质量加起来 (来自马特利布)."
+#. §0: `s`
+#. §1: `t`
+#: Game/Inventory.lean:641
+msgid "Two finite sets are disjoint exactly when no element of §0 belongs to §1."
+msgstr "两个有限集不相交，当且仅当 §0 的元素都不属于 §1。"
 
 #: Game/Levels/Discrete/L16.lean:14
-msgid "Two moves are one"
-msgstr "两个动作是一个"
+msgid "Two maps make one"
+msgstr "两次推前合为一次"
 
-#: Game/Inventory.lean:249
-msgid "Two moves are one move."
-msgstr "两次行动是一次行动."
+#: Game/Inventory.lean:652
+msgid "Two nonempty lists are equal exactly when their first entries are equal and their tails are equal."
+msgstr "两个非空列表相等，当且仅当它们的首元素相等且尾部相等。"
 
 #: Game/Levels/Bernoulli/L01.lean:14
 msgid "Two point masses"
-msgstr "两点质量"
+msgstr "两个点质量"
 
-#: Game/Inventory.lean:780
-msgid "Two properties one after the other: both at once."
-msgstr "两种特性,一排接着:"
+#. §0: `Bool`
+#. §1: `true`
+#. §2: `false`
+#. §3: `true`
+#: Game/Inventory.lean:203
+msgid "Two probability distributions on §0 are equal if they have the same mass at §1. This fails for general measures, whose mass at §2 is not determined by the mass at §3."
+msgstr "§0 上的两个概率分布如果在 §1 处的质量相同，就相等。对一般测度这不成立，因为它在 §2 处的质量并不由 §3 处的质量决定。"
 
 #. §0: `bind`
 #: Game/Levels/Discrete/L17.lean:14
 msgid "Two steps: §0"
-msgstr "两步: §0"
+msgstr "两个步骤：§0"
+
+#: Game/Inventory.lean:664
+msgid "Two sums over the same set are equal if their corresponding terms are equal."
+msgstr "同一集合上的两个和，如果对应的项都相等，则两个和相等。"
 
 #: Game/Levels/Discrete/L18.lean:14
 msgid "Two ways to true"
-msgstr "两种方法 true"
+msgstr "通向 true 的两条路"
 
 #: Game/Levels/Binomial/L03.lean:16
 msgid "Unfold one trial. The remaining count is certainly zero, so this is a map of a single toss."
-msgstr "展开一次试验的定义。 剩下的数量肯定是零,所以这是一个投篮的地图."
+msgstr "展开一次试验。其余的计数必定为零，因此这就是单次抛掷的推前。"
 
 #: Game/Levels/Uniform.lean:11
 msgid "Uniform sampling"
@@ -3365,19 +3683,19 @@ msgstr "均匀抽样"
 #: Game/Levels/Hypergeometric/L16.lean:35
 #: Game/Levels/Hypergeometric/L16.lean:41
 msgid "Unpack the witnesses or the parts of the hypothesis."
-msgstr "解开证人或假设部分."
+msgstr "取出假设中的见证值或各个部分。"
 
 #: Game/Inventory.lean:852
 msgid "Use falling factorials to count ordered samples without replacement. Choose the positions of the successes and fill the success and failure positions separately."
-msgstr "使用下降的工厂来计算订单的样本,而不需要更换. 选择成功的位置,并单独填写成功和失败的位置."
+msgstr "用下降阶乘统计不放回的有序样本。先选定成功所在的位置，再分别填入成功位置和失败位置。"
 
 #: Game/Levels/Discrete/L04.lean:16
 msgid "Use the bound by one, together with the fact that one is finite."
-msgstr "结合一个的结局,以及一个是有限的."
+msgstr "利用上界一，以及一是有限的这个事实。"
 
 #: Game/Levels/Binomial/L14.lean:16
 msgid "Use the product formula for the given list. Its length and success count determine its failure count."
-msgstr "使用乘积公式来说明所给出的列表. 长度和成功数量决定了失败数量."
+msgstr "对给定的列表使用乘积公式。它的长度和成功次数决定了失败次数。"
 
 #. §0: `S : Finset α`
 #. §1: `α`
@@ -3390,43 +3708,23 @@ msgstr "使用乘积公式来说明所给出的列表. 长度和成功数量决�
 msgid "Use §0 for a finite set of outcomes of type §1. Its size is §2 and the superscript §3 means reciprocal. The assumptions §4 and §5 let every subset be an event. The assumption §6 lets Lean compare outcomes. For three equally likely outcomes each point mass receives a weight of one third.\n"
 "\n"
 "A uniform measure is counting measure restricted to the sample space and divided by its size."
-msgstr "用 §0 为类型 §1 的有限结果集. 它的尺寸是 §2 和超标的字体 §3 意思是相互. 假设 §4 其他 §5 让每个子集都是一次事件. 假设 §6 简化可以比较结果. 对于三种同样可能的结果,每个点质量都得到了三分之一的重量.\n"
+msgstr "用 §0 表示由类型 §1 的结果组成的有限集。它的大小为 §2，上标 §3 表示倒数。假设 §4 和 §5 使每个子集都是事件。假设 §6 使 Lean 能够比较结果是否相等。有三个等可能的结果时，每个点质量的权重为三分之一。\n"
 "\n"
-"一种一致措施是仅限于样本空间和按其尺寸划分的计数措施."
+"均匀测度是限制在样本空间上的计数测度除以样本空间的大小。"
 
 #. §0: `revert f b`
 #. §1: `decide`
 #: Game/Levels/Bool/L13.lean:16
 msgid "Use §0 to move the variables back into the goal. Now §1 can check the finite collection of functions and inputs by computation."
-msgstr "运用 §0 将变量转移到目标中. 现在 §1 可以通过计算检查函数和输入的有限集合."
-
-#: Game/Inventory.lean:183
-msgid "What IsProbabilityMeasure P says, on a finite space (Bool, Fin n): the masses of P, summed over all points (∑), give one."
-msgstr "根据 IsProbabilityMeasure P 的说法,在有限的空间上 (Bool, Fin n): P 的质量,总和在所有点上 (∑),给出一个."
+msgstr "用 §0 把变量放回目标中。这样 §1 就能通过计算检查有限多个函数和输入。"
 
 #: Game/Levels/Discrete/L01.lean:14
 msgid "What a distribution is"
 msgstr "什么是分布"
 
-#: Game/Inventory.lean:180
-msgid "What is at most one is finite."
-msgstr "小于等于一的值是有限的。"
-
-#: Game/Levels/UnitInterval/L04.lean:14
-msgid "What is left to one"
-msgstr "剩下的东西"
-
-#: Game/Inventory.lean:316
-msgid "What is left to one."
-msgstr "剩下的东西."
-
-#: Game/Inventory.lean:195
-msgid "What is not at b lies at !b."
-msgstr "没有什么 b 假的 !b."
-
 #: Game/Levels/Bool/L09.lean:21
 msgid "When both branches agree, it does not matter which branch the switch selects."
-msgstr "如果两个分支都同意, 切换器选择哪个分支就不重要."
+msgstr "两个分支相同时，开关选择哪个分支都无所谓。"
 
 #. §0: `cases x`
 #. §1: `rw [h]`
@@ -3446,26 +3744,38 @@ msgid "When the answer depends on the input, §0 checks the two Boolean values s
 "|---|---|\n"
 "| §5 | §6 |\n"
 "| §7 | §8 |"
-msgstr "当答案取决于输入时, §0 单独检查两个布尔值. 另一种新策略, §1,将平等的左侧 §2取代于右侧.\n"
+msgstr "当答案取决于输入时，§0 分别检查两个布尔值。另一个新策略 §1 把等式 §2 的左边替换成右边。\n"
 "\n"
-"追踪电路 §3 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+"对每个输入各跟踪一次电路 §3。检查输出列，然后在 Lean 中证明这个恒等式。\n"
 "\n"
-"| §4 | 产量 |\n"
+"| §4 | 输出 |\n"
 "|---|---|\n"
 "| §5 | §6 |\n"
 "| §7 | §8 |"
 
+#. §0: `true`
+#. §1: `bif`
+#: Game/Inventory.lean:35
+msgid "When the switch is §0, §1 returns its first branch."
+msgstr "当开关为 §0 时，§1 返回第一个分支。"
+
+#. §0: `false`
+#. §1: `bif`
+#: Game/Inventory.lean:38
+msgid "When the switch is §0, §1 returns its second branch."
+msgstr "当开关为 §0 时，§1 返回第二个分支。"
+
 #: Game/Levels/Discrete/L13.lean:14
 msgid "Where does the mass go?"
-msgstr "圣仪式到底是什么?"
+msgstr "质量去哪里？"
 
 #: Game/Levels/Discrete/L09.lean:14
 msgid "Where the mass goes"
-msgstr "弥撒的行程"
+msgstr "质量去了哪里"
 
 #: Game/Levels/Uniform/L07.lean:14
 msgid "Where the points go"
-msgstr "它们的位置"
+msgstr "这些点去了哪里"
 
 #. §0: `revert f b; decide`
 #: Game/Levels/Bool/L14.lean:14
@@ -3477,43 +3787,68 @@ msgstr "§0 能解决哪些目标？"
 
 #: Game/Levels/Binomial/L12.lean:14
 msgid "Which lists?"
-msgstr "哪些名单?"
+msgstr "哪些列表？"
 
 #: Game/Levels/ENNReal/L08.lean:16
 msgid "Why is the finiteness assumption needed? Infinite mass can absorb any additional finite mass."
-msgstr "为什么需要这样的假设? 无限质量可以吸收任何额外的有限质量."
+msgstr "为什么需要有限性假设？无穷大的质量可以吸收任何额外的有限质量。"
 
 #: Game/Levels/Uniform/L06.lean:14
 msgid "With a property"
-msgstr "拥有财产"
+msgstr "具有某个性质"
+
+#: Game/Inventory.lean:438
+msgid "With no draws, the empty list has mass one."
+msgstr "不抽取时，空列表的质量为一。"
+
+#: Game/Inventory.lean:676
+msgid "With no draws, the empty list is the only possible sample."
+msgstr "不抽取时，空列表是唯一可能的样本。"
+
+#: Game/Inventory.lean:747
+msgid "With no draws, the only list with an empty colour pattern is the empty list."
+msgstr "不抽取时，颜色模式为空的列表只有空列表。"
+
+#: Game/Inventory.lean:402
+msgid "With no draws, the result is certainly the empty list."
+msgstr "不抽取时，结果必定是空列表。"
+
+#: Game/Inventory.lean:483
+msgid "With no trials and no successes, the sum has a single term for the empty list."
+msgstr "没有试验也没有成功时，和中只有空列表对应的一项。"
+
+#. §0: `k + 1`
+#: Game/Inventory.lean:486
+msgid "With no trials there is no list with §0 successes, so the sum is zero."
+msgstr "没有试验时，不存在有 §0 次成功的列表，因此和为零。"
+
+#: Game/Inventory.lean:453
+msgid "With no trials, no list contains a success."
+msgstr "没有试验时，没有任何列表含有成功。"
+
+#: Game/Inventory.lean:382
+msgid "With no trials, the count is certainly zero."
+msgstr "没有试验时，计数必定为零。"
+
+#: Game/Inventory.lean:450
+msgid "With no trials, the empty list is the only list with no successes."
+msgstr "没有试验时，空列表是唯一没有成功的列表。"
 
 #: Game/Levels/Binomial/L01.lean:16
 msgid "With no trials, the number of successes is certainly zero."
-msgstr "没有试验,成功数量肯定是零."
+msgstr "没有试验时，成功次数必定为零。"
 
 #: Game/Levels/Binomial/L12.lean:16
 msgid "With two trials, a single success can occur in the first or second position. Compare the concrete finite sets."
-msgstr "两次试验,在第一或第二位中只能取得成功. 比较混凝土有限的集合."
+msgstr "两次试验中，唯一的一次成功可以出现在第一个或第二个位置。比较这两个具体的有限集。"
 
 #: Game/Levels/Bool/L08.lean:16
 msgid "Work down the conjunction one pair of gates at a time. Each first input is a known Boolean."
-msgstr "按一下两组门. 每个第一条输入都是已知的布尔."
+msgstr "沿着合取式逐对处理这些门。每个门的第一个输入都是已知的布尔值。"
 
 #: Game/Levels/ENNReal/L02.lean:14
 msgid "Zero on the right"
 msgstr "右边的零"
-
-#: Game/Inventory.lean:134
-msgid "Zero times."
-msgstr "没有一次."
-
-#: Game/Levels/Bool/L10.lean:14
-msgid "bif with !c"
-msgstr "bif 随着 !c"
-
-#: Game/Levels/Bool/L05.lean:14
-msgid "bif with true and with false"
-msgstr "bif 随着 true 和 false"
 
 #. §0: `constructor`
 #: Game/Inventory.lean:8
@@ -3522,7 +3857,7 @@ msgid "§0\n"
 "A proof of a conjunction needs proofs of both parts. Use this tactic to create the two corresponding goals."
 msgstr "§0\n"
 "\n"
-"结合的证据需要两部分的证据. 通过这个策略,建立两个相应的目标."
+"证明合取命题需要分别证明它的两个部分。用这个策略生成相应的两个目标。"
 
 #. §0: `t₁ <;> t₂`
 #: Game/Inventory.lean:41
@@ -3531,7 +3866,7 @@ msgid "§0\n"
 "Apply the tactic on the right to every goal produced by the tactic on the left."
 msgstr "§0\n"
 "\n"
-"应用右边的策略到左边的策术产生的每一个目标."
+"对左边策略产生的每一个目标都执行右边的策略。"
 
 #. §0: `exact h`
 #: Game/Inventory.lean:155
@@ -3540,7 +3875,7 @@ msgid "§0\n"
 "Closes the goal with h, when h says exactly what the goal says."
 msgstr "§0\n"
 "\n"
-"关闭目标 h在哪里 h 目标的确表示."
+"当 h 所说的恰好就是目标时，用 h 完成目标。"
 
 #. §0: `decide`
 #: Game/Inventory.lean:52
@@ -3549,7 +3884,7 @@ msgid "§0\n"
 "Decides a statement about Bool by computing it: (!true) = false, ∀ b, (!(!b)) = b. The statement must not have free variables."
 msgstr "§0\n"
 "\n"
-"通过计算 Bool 的声明决定: (!true) = false, ∀ b, (!(!b)) = b. 声明不应包含自由变量."
+"通过计算来判定关于 Bool 的命题：(!true) = false，∀ b, (!(!b)) = b。命题中不能含有自由变量。"
 
 #. §0: `intro x h`
 #: Game/Inventory.lean:636
@@ -3558,7 +3893,7 @@ msgid "§0\n"
 "For a goal ∀ x, A x → B x (or Set.MapsTo g A B, which says this): takes a point x and the assumption h : A x, and leaves the goal B x."
 msgstr "§0\n"
 "\n"
-"为了一个目标 ∀ x, A x → B x (或 Set.MapsTo g A B根据\" 报告\"的内容, x 假设 h : A x离开了目标 B x."
+"用于目标 ∀ x, A x → B x（或表示同一件事的 Set.MapsTo g A B）：取一个点 x 和假设 h : A x，剩下目标 B x。"
 
 #. §0: `apply h`
 #: Game/Inventory.lean:175
@@ -3567,7 +3902,7 @@ msgid "§0\n"
 "If h : P → Q and ⊢ Q, then apply h leaves you with ⊢ P. The end of h, Q, has to match your goal exactly; the assumptions of h, here P, then appear as new goals. For example ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞: with ⊢ a ≠ ∞, apply ne_top_of_le_ne_top leaves you with ⊢ b ≠ ∞ and ⊢ a ≤ b."
 msgstr "§0\n"
 "\n"
-"如果 h : P → Q 和 ⊢ Q,则 apply h 让你留下 ⊢ P. h, Q 的结尾必须与你的目标完全一致; h 的假设,在这里 P,然后出现为新的目标. 例如, ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞:与 ⊢ a ≠ ∞, apply ne_top_of_le_ne_top 让你与 ⊢ b ≠ ∞ 和 ⊢ a ≤ b."
+"如果 h : P → Q 且 ⊢ Q，那么 apply h 之后剩下 ⊢ P。h 末尾的 Q 必须与你的目标完全匹配；h 的前提（这里是 P）则成为新的目标。例如 ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞：当目标为 ⊢ a ≠ ∞ 时，apply ne_top_of_le_ne_top 之后剩下 ⊢ b ≠ ∞ 和 ⊢ a ≤ b。"
 
 #. §0: `induction' n with n ih`
 #: Game/Inventory.lean:391
@@ -3576,7 +3911,7 @@ msgid "§0\n"
 "Induction on the natural number n: first the goal for 0, then the goal for n + 1, with the hypothesis ih for n. On a list l: induction' l with y l ih, first the goal for [], then for y :: l. With generalizing S: ih for every S, not only for this one (Binomial)."
 msgstr "§0\n"
 "\n"
-"在自然数上引入 n:首先是为 0,然后是为 n + 1 的目标,假设 ih 为 n. 在列表中, y 首先是为了 [],然后是为了 y 关于 总体化 S: ih为每一个 S,不仅仅是这个 (二项)."
+"对自然数 n 作归纳：先是 0 的目标，然后是 n + 1 的目标，此时有关于 n 的假设 ih。对列表 l 用 induction' l with y l ih，先是 [] 的目标，然后是 y :: l 的目标。加上 generalizing S 时，ih 对每个 S 都成立，而不只对当前这个 S 成立（见二项分布世界）。"
 
 #. §0: `simp_rw [h₁, h₂, …]`
 #: Game/Inventory.lean:230
@@ -3585,7 +3920,7 @@ msgid "§0\n"
 "Like rw, but also under bound names (the x in fun x => …, ∑ x, …, let x ← P): rewrites with each rule in turn, as often as it can. For when the order of the rules matters."
 msgstr "§0\n"
 "\n"
-"像是 rw其他国家也将以\" x 在 fun x => …, ∑ x, …, let x ← P):每一个规则都按次序重写,尽可能多次. 因为规则的顺序是重要的."
+"与 rw 类似，但也能在约束变量之下改写（如 fun x => …、∑ x, … 和 let x ← P 中的 x）：依次用每条规则改写，能改写多少次就改写多少次。适合规则的先后次序有影响的情形。"
 
 #. §0: `push_cast`
 #: Game/Inventory.lean:281
@@ -3594,7 +3929,7 @@ msgid "§0\n"
 "Moves the arrows ↑ inward, from a cast of a computation to a computation with casts: (↑(p * q) : ℝ≥0∞) (compute in I, then make a mass) becomes ↑p * ↑q (make masses, then compute in ℝ≥0∞); (↑(n + 1) : ℝ) becomes ↑n + 1. Afterwards the rules of the target type apply."
 msgstr "§0\n"
 "\n"
-"移动箭头 ↑向内,从一个计算的抛物线到一个计算的投射线: (↑(p * q) : ℝ≥0∞) (计算在I,然后做一个质量) 变成 ↑p * ↑q (制造质量,然后计算在 ℝ≥0∞); (↑( n + 1) : ℝ) 变成 ↑ n + 1. 随后,目标类型规则 apply."
+"把箭头 ↑ 向内移动，也就是把对整个算式的类型转换变成对各部分转换后再运算：(↑(p * q) : ℝ≥0∞)（先在 I 中计算，再转成质量）变成 ↑p * ↑q（先转成质量，再在 ℝ≥0∞ 中计算）；(↑(n + 1) : ℝ) 变成 ↑n + 1。此后就适用目标类型的运算规则。"
 
 #. §0: `ext x`
 #: Game/Inventory.lean:198
@@ -3603,7 +3938,7 @@ msgid "§0\n"
 "On a countable discrete sample space, measures are equal if they agree on the mass of every singleton. For functions, compare their values at each input."
 msgstr "§0\n"
 "\n"
-"在可计的分离样本空间上,如果它们同意每个单元的质量,尺度是相同的. 对于函数,在每个输入时比较它们的值."
+"在可数离散的样本空间上，如果两个测度在每个单元素集上的质量都相同，那么它们相等。对于函数，则比较它们在每个输入处的值。"
 
 #. §0: `ring`
 #: Game/Inventory.lean:264
@@ -3612,7 +3947,7 @@ msgid "§0\n"
 "Proves an equation that holds by computing with + and * alone (commutative, associative, distributive, powers), whatever the letters are."
 msgstr "§0\n"
 "\n"
-"通过计算+和* (交换式,关联式,分布式,权力) 证明一个方程,无论字母是什么."
+"证明只用 + 和 * 的运算（交换律、结合律、分配律、幂）就能推出的等式，无论其中的字母代表什么。"
 
 #. §0: `rw [h]   rw [← h]   rw [h₁, h₂]`
 #. §1: `rw [h]`
@@ -3623,7 +3958,7 @@ msgid "§0\n"
 "Rewrite using an equality or equivalence. Use §1 from left to right or §2 in reverse."
 msgstr "§0\n"
 "\n"
-"用等式或等价重写. 使用从左到右的 §1 或反向的 §2."
+"用等式或等价式进行改写。§1 从左向右改写，§2 则反向改写。"
 
 #. §0: `simp   simp [h₁, h₂, …]   simp at h`
 #. §1: `simp [h]`
@@ -3634,7 +3969,7 @@ msgid "§0\n"
 "Simplify with the standard Lean simplifier. Supply extra rules with §1, or limit the rules with §2."
 msgstr "§0\n"
 "\n"
-"通过标准的\" Lean \"简化器来简化. 提供额外的规则 §1或极限规则 §2."
+"用 Lean 的标准化简器进行化简。可以用 §1 提供额外的规则，或用 §2 限定只使用给出的规则。"
 
 #. §0: `cases x`
 #: Game/Inventory.lean:19
@@ -3643,7 +3978,7 @@ msgid "§0\n"
 "Splits into the cases of x: for x : Bool, the goals for false and for true, one after the other."
 msgstr "§0\n"
 "\n"
-"分为: x对于: x : Bool为了实现 false 对于 true一个接一个."
+"按 x 的取值分情况：对 x : Bool，依次得到 x 为 false 和为 true 时的目标。"
 
 #. §0: `obtain ⟨x, hx, h⟩ := h`
 #: Game/Inventory.lean:647
@@ -3652,7 +3987,7 @@ msgid "§0\n"
 "Takes an assumption apart: h : ∃ x ∈ s, P x gives a point x, hx : x ∈ s and P x; h : A ∧ B gives A and B. rfl in place of a name for an equation x = e puts e for x everywhere."
 msgstr "§0\n"
 "\n"
-"根据 h : ∃ x ∈ s, P x 给出了 x, hx : x ∈ s 和 P x 的点; h : A ∧ B 给出 A 和 B. rfl 取代了方程的名称. x = e 给 x 给出 e 的名称."
+"拆开一个假设：由 h : ∃ x ∈ s, P x 得到点 x、hx : x ∈ s 以及 P x；由 h : A ∧ B 得到 A 和 B。对等式 x = e，若用 rfl 代替名称，则会把各处的 x 都换成 e。"
 
 #. §0: `revert x y`
 #: Game/Inventory.lean:93
@@ -3661,7 +3996,7 @@ msgid "§0\n"
 "Takes variables back into the statement: from x : Bool and ⊢ P x it makes ⊢ ∀ x, P x."
 msgstr "§0\n"
 "\n"
-"从x : Bool和⊢ P x起,它制成⊢ ∀ x, P x."
+"把变量放回命题中：由 x : Bool 和 ⊢ P x 得到 ⊢ ∀ x, P x。"
 
 #. §0: `exfalso`
 #: Game/Inventory.lean:703
@@ -3670,7 +4005,7 @@ msgid "§0\n"
 "Turns the goal into False: from a contradiction everything follows."
 msgstr "§0\n"
 "\n"
-"目标变成了虚假,从矛盾中,一切都会发生."
+"把目标变成 False：由矛盾可以推出一切。"
 
 #. §0: `rfl`
 #: Game/Inventory.lean:3
@@ -3679,28 +4014,28 @@ msgid "§0\n"
 "Two expressions that reduce to the same term are equal. Variables may occur on both sides."
 msgstr "§0\n"
 "\n"
-"缩小到同一词的两个表达式是等等. 两侧可能出现变量."
-
-#. §0: `Ber p`
-#: Game/Levels/Bernoulli/L09.lean:14
-msgid "§0 first"
-msgstr "§0 首先"
+"化简后得到同一个项的两个表达式相等。等式两边都可以含有变量。"
 
 #. §0: `Ber p`
 #: Game/Levels/Bernoulli/L03.lean:14
 msgid "§0 is a distribution"
-msgstr "§0 是分布"
+msgstr "§0 是概率分布"
 
 #. §0: $k$
 #. §1: `true`
 #: Game/Levels/Hypergeometric/L22.lean:14
 msgid "§0 times §1"
-msgstr "§0 时间 §1"
+msgstr "§0 个 §1"
 
-#: Game/Inventory.lean:163
-msgid "∞ swallows what is added to it."
-msgstr "∞ 吞下了加上了它."
+#. §0: `bif`
+#. §1: `!c`
+#: Game/Levels/Bool/L10.lean:14
+msgid "§0 with §1"
+msgstr "§0 与 §1"
 
-#: Game/Inventory.lean:166
-msgid "∞ swallows, also from the right."
-msgstr "∞ 吞下,也从右边."
+#. §0: `bif`
+#. §1: `true`
+#. §2: `false`
+#: Game/Levels/Bool/L05.lean:14
+msgid "§0 with §1 and with §2"
+msgstr "§0 在 §1 与 §2 时的取值"

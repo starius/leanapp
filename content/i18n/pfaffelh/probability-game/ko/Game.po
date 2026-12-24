@@ -3,9 +3,8 @@ msgstr "Project-Id-Version: pfaffelh/probability-game\n"
 "Language: ko\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "X-Game-Revision: a2d7427fa50479c4537e157672bdca14cf921034\n"
-"Last-Translator: NLLB-200; selected corrections by Codex and Astra 6.3\n"
-"X-Machine-Translation: JustFrederik/nllb-200-distilled-600M-ct2-int8@302d78f00e6fdb50a1064059df7c392b735e9d05\n"
-"X-Review-Scope: Partial technical review; English fallback for detected corruption; native-speaker review pending"
+"Last-Translator: Claude\n"
+"X-Review-Scope: Translated from English in context; structural checks; native-speaker review pending"
 
 #. §0: `Ber p`
 #. §1: `↑p`
@@ -16,19 +15,19 @@ msgstr "Project-Id-Version: pfaffelh/probability-game\n"
 #. §6: `P`
 #: Game/Levels/Bernoulli.lean:15
 msgid "A Bernoulli trial has two possible outcomes. The distribution §0 puts mass §1 on success and §2 on failure. For §3, success has one quarter of the mass. In §4, the factor §5 scales every mass of the measure §6. Two trials are independent when the second trial has the same law for each result of the first. In that case the probabilities along each path multiply."
-msgstr "베르누리 시행은 두 가지 결과를 낳습니다. 분포 §0는 질량 §1을 성공에, §2를 실패에 부릅니다. §3에 성공하는 것은 질량의 1/4입니다. §4에서, 요소 §5은 측정 §6의 모든 질량을 스케일합니다. 두 가지 시행은 독립적이는데, 두 번째 시행은 첫 번째 시행의 결과마다 같은 법칙을 가지고 있습니다. 그런 경우 각 경로를 따라 확률이 증식됩니다."
+msgstr "베르누이 시행에는 두 가지 결과가 있습니다. 분포 §0는 성공에 질량 §1를, 실패에 질량 §2를 둡니다. §3이면 성공이 질량의 4분의 1을 가집니다. §4에서 인수 §5는 측도 §6의 모든 질량에 곱해집니다. 첫 번째 시행의 결과가 무엇이든 두 번째 시행의 분포가 같으면 두 시행은 독립입니다. 이때 각 경로의 확률은 경로를 따라 곱하면 됩니다."
 
 #: Game/Inventory.lean:49
 msgid "A Boolean value and its negation cannot both be true."
-msgstr "볼 값과 그 부정 값은 모두 true이 될 수 없습니다."
+msgstr "불리언 값과 그 부정이 동시에 참일 수는 없습니다."
 
 #: Game/Inventory.lean:32
 msgid "A Boolean value or its negation is true."
-msgstr "볼 값 또는 그 부정값은 true입니다."
+msgstr "불리언 값과 그 부정 중 적어도 하나는 참입니다."
 
 #: Game.lean:16
 msgid "A GameServer adaptation of Peter Pfaffelhuber’s course at the University of Freiburg. Basic algebra and elementary Lean are helpful. The offline edition presents circuit and distribution tasks as worked tables and experiments. The four quizzes become proof exercises. Each of the 121 levels checks your work in Lean."
-msgstr "프라이부르크 대학교의 Peter Pfaffelhuber 강의를 GameServer에 맞게 구성했습니다. 기초 대수와 Lean 지식이 있으면 도움이 됩니다. 오프라인판에서는 회로와 분포 문제를 표와 실험의 풀이 예시로 설명하며, 퀴즈 네 개는 증명 문제로 바꾸었습니다. 121개 레벨 각각에서 Lean이 풀이를 검사합니다."
+msgstr "프라이부르크 대학교에서 열린 Peter Pfaffelhuber의 강의를 GameServer용으로 각색한 게임입니다. 기초 대수와 초보적인 Lean 지식이 있으면 도움이 됩니다. 오프라인판에서는 회로와 분포에 관한 과제를 풀이가 딸린 표와 실험으로 제시하고, 네 개의 퀴즈는 증명 연습문제로 바꾸었습니다. 121개 단계 모두에서 Lean이 풀이를 검사합니다."
 
 #. §0: `x : Bool`
 #. §1: `x`
@@ -50,14 +49,24 @@ msgid "A Lean declaration §0 means that §1 has type §2. The goal §3 asks whe
 "|---|---|\n"
 "| §7 | §8 |\n"
 "| §9 | §10 |"
-msgstr "Lean 선언 §0는 §1가 §2 타입을 갖는 것을 의미합니다. 목표 §3는 전선의 출력이 입력과 일치하는지 여부를 묻습니다. 반사성이란 모든 값이 자기 자신과 같다는 것을 증명합니다. 반사주의의 전술은 §4.\n"
+msgstr "Lean 선언 §0은 §1의 타입이 §2이라는 뜻입니다. 목표 §3는 전선의 출력이 입력과 일치하는지 묻습니다. 어떤 값이든 자기 자신과 같다는 것은 반사성으로 증명됩니다. 반사성을 쓰는 전술은 §4입니다.\n"
 "\n"
-"각 입력에 대해 회로 §5을 1번 추적하십시오. 출력 열을 확인하고, Lean에서 정체성을 정당화하십시오.\n"
+"각 입력에 대해 회로 §5를 한 번씩 따라가 보세요. 출력 열을 확인한 다음 Lean에서 등식을 증명하세요.\n"
 "\n"
 "| §6 | 출력 |\n"
 "|---|---|\n"
 "| §7 | §8 |\n"
 "| §9 | §10 |"
+
+#. §0: `a`
+#. §1: `b`
+#: Game/Inventory.lean:861
+msgid "A binomial coefficient times the two matching factorials is the factorial of the total. The extra factors §0 and §1 are carried along."
+msgstr "이항계수에 그에 맞는 두 계승을 곱하면 전체 수의 계승이 됩니다. 추가 인수 §0와 §1는 그대로 따라갑니다."
+
+#: Game/Levels/Bool/L04.lean:14
+msgid "A circuit that is always true"
+msgstr "항상 참인 회로"
 
 #. §0: `false`
 #. §1: `true`
@@ -73,9 +82,18 @@ msgstr "Lean 선언 §0는 §1가 §2 타입을 갖는 것을 의미합니다. �
 msgid "A coin can land on either of two sides. Use §0 and §1, the two values of the type §2, to represent failure and success. A wire carries an input unchanged. A gate transforms one or more inputs. Read §3 as negation, §4 as both inputs and §5 as at least one. The expression §6 tests for exactly one success.\n"
 "\n"
 "In a Lean proof, §7 gives the type of §8. The line after §9 is the goal. Each tactic changes the goals. Your proof is complete when none remain."
-msgstr "동전은 두 변의 어느 쪽으로도 떨어질 수 있습니다. 실패와 성공을 나타내는 유형 §2의 두 값인 §0 및 §1을 사용한다. 전선은 입력값을 변하지 않고 가지고 있습니다. 게이트는 하나 이상의 입력값을 변환합니다. 읽기 §3 부정으로, §4 모두 입력 및 §5 적어도 한 명일 뿐입니다. 표현 §6은 정확히 하나의 성공에 대한 테스트를 합니다.\n"
+msgstr "동전은 두 면 중 하나로 떨어집니다. 타입 §2의 두 값인 §0와 §1로 각각 실패와 성공을 나타냅니다. 전선은 입력을 그대로 전달하고, 게이트는 하나 이상의 입력을 변환합니다. §3는 부정, §4는 두 입력이 모두 참, §5는 적어도 하나가 참이라는 뜻으로 읽습니다. 식 §6는 정확히 하나만 성공인지 검사합니다.\n"
 "\n"
-"리안 증명에서, §7는 §8의 유형을 제공합니다. 다음 줄은 §9 그게 목표입니다. 각 전술은 목표를 바꾸어 놓습니다. 증거가 없어지면 증명이 완성됐어"
+"Lean 증명에서 §7은 §8의 타입을 나타냅니다. §9 뒤에 나오는 줄이 목표입니다. 각 전술은 목표를 바꿉니다. 목표가 하나도 남지 않으면 증명이 완성됩니다."
+
+#: Game/Inventory.lean:495
+msgid "A common factor can be moved inside a finite sum."
+msgstr "공통인수는 유한합 안으로 옮길 수 있습니다."
+
+#. §0: `∞`
+#: Game/Inventory.lean:864
+msgid "A common factor of numerator and denominator cancels if it is neither 0 nor §0."
+msgstr "분자와 분모의 공통인수는 0도 §0도 아니면 약분됩니다."
 
 #. §0: `A ∧ B`
 #. §1: `constructor`
@@ -94,106 +112,87 @@ msgid "A conjunction §0 asks for proofs of both statements. The tactic §1 spli
 "|---|---|\n"
 "| §4 | §5 |\n"
 "| §6 | §7 |"
-msgstr "합성 §0 두 가지 진술에 대한 증거를 요구합니다. 전술 §1 2개의 골로 나눕니다. 순서대로 작업하세요.\n"
+msgstr "논리곱 §0를 증명하려면 두 명제를 모두 증명해야 합니다. 전술 §1는 이를 두 목표로 나눕니다. 차례대로 해결하세요.\n"
 "\n"
-"각 입력에 대해 회로 §2을 1번 추적하십시오. 출력 열을 확인하고, Lean에서 정체성을 정당화하십시오.\n"
+"각 입력에 대해 회로 §2를 한 번씩 따라가 보세요. 출력 열을 확인한 다음 Lean에서 등식을 증명하세요.\n"
 "\n"
 "| §3 | 출력 |\n"
 "|---|---|\n"
 "| §4 | §5 |\n"
 "| §6 | §7 |"
 
-#: Game/Inventory.lean:246
-msgid "A constant move sends all the mass to one point."
-msgstr "끊임없는 움직임은 모든 질량을 한 지점으로 보내줍니다."
-
 #: Game/Levels/Uniform/L08.lean:16
 msgid "A deterministic return is a map. Count the sample points sent to the chosen result."
-msgstr "결정론적 반환은 지도입니다. 선택된 결과로 전송된 샘플 포인트를 계산한다."
+msgstr "결정론적으로 값을 돌려주는 것은 함수로 옮기는 것과 같습니다. 선택한 결과로 보내지는 표본점의 개수를 세세요."
 
 #: Game/Levels/Discrete/L23.lean:21
 msgid "A deterministic transformation of the first draw can be absorbed into the second experiment."
-msgstr "첫 번째 추첨의 결정적 변환은 두 번째 실험에 흡수될 수 있습니다."
+msgstr "첫 번째 추출에 적용한 결정론적 변환은 두 번째 실험 안으로 흡수할 수 있습니다."
 
-#: Game/Inventory.lean:537
-msgid "A dirac at a finite set."
-msgstr "A dirac 한정된 집합에서"
-
-#: Game/Levels/Uniform/L02.lean:14
-msgid "A dirac at a set"
-msgstr "집합에 있는 dirac"
-
-#: Game/Inventory.lean:186
-msgid "A distribution on Bool has total mass one."
-msgstr "Bool 위의 분포의 전체 질량은 1입니다."
-
-#: Game/Inventory.lean:358
-msgid "A distribution on Bool with mass p at true is Ber p."
-msgstr "Bool에 대한 분포와 p의 질량이 true에 있는 분포는 Ber p입니다."
-
-#: Game/Inventory.lean:278
-msgid "A do_draw block in a do_draw block is one do_draw block."
-msgstr "do_draw 블록 안의 do_draw 블록은 하나의 do_draw 블록으로 합칠 수 있습니다."
-
-#: Game/Inventory.lean:379
-msgid "A draw that starts with Ber p, at any point, through true and through false."
-msgstr "이 점으로 시작하는 승부차기 Ber p, 어느 시점에서든, true 그리고 false."
-
-#: Game/Inventory.lean:873
-msgid "A factor a ≠ 0 cancels."
-msgstr "A 요소 ≠ 0개 취소"
-
-#: Game/Inventory.lean:864
-msgid "A factor cancelled, when it is neither 0 nor ∞."
-msgstr "0 또는 ∞이 아닌 경우 취소된 요소"
-
-#: Game/Inventory.lean:495
-msgid "A factor into the sum."
-msgstr "그 금액의 요인이죠."
+#: Game/Levels/Bernoulli/L06.lean:14
+msgid "A distribution that stays the same"
+msgstr "변하지 않는 분포"
 
 #: Game/Inventory.lean:879
 msgid "A factorial is not zero."
-msgstr "사실자수는 0이 아닙니다."
+msgstr "계승은 0이 아닙니다."
 
 #: Game/Levels/Bool/L16.lean:27
 msgid "A failed AND means that at least one input failed. Enumerate the four possible inputs."
-msgstr "실패한 AND는 적어도 하나의 입력이 실패했다는 것을 의미합니다. 가능한 네 가지 입력값을 나열해 주세요."
+msgstr "AND가 거짓이면 적어도 한 입력이 거짓입니다. 가능한 네 가지 입력을 모두 살펴보세요."
 
 #: Game/Inventory.lean:771
-msgid "A finite set has no points exactly when it is empty."
-msgstr "한정된 집합은 빈 상태에서 정확히 포인트가 없습니다."
-
-#: Game/Inventory.lean:594
-msgid "A finite set with a property, as a set."
-msgstr "집합으로서의 성질을 가진 유한 집합"
+msgid "A finite set has zero elements exactly when it is empty."
+msgstr "유한집합의 원소 개수가 0인 것은 그 집합이 공집합인 것과 동치입니다."
 
 #: Game/Levels/Bool/L14.lean:27
 msgid "A function on two points is constant, the identity or negation. Consider what applying it twice more can change."
-msgstr "두 점에 대한 함수는 일정, 정체성 또는 부정입니다. 두 번 더 적용하면 어떤 변화가 일어날 수 있는지 생각해 보십시오."
+msgstr "두 점 위의 함수는 상수함수이거나 항등함수이거나 부정입니다. 두 번 더 적용하면 무엇이 달라질 수 있는지 생각해 보세요."
+
+#. §0: `lists n k`
+#. §1: `n`
+#. §2: `true`
+#. §3: `k`
+#: Game/Inventory.lean:843
+msgid "A list belongs to §0 exactly when it has length §1 and contains §2 exactly §3 times."
+msgstr "어떤 리스트가 §0에 속하는 것은 길이가 §1이고 §2가 정확히 §3번 들어 있는 것과 동치입니다."
+
+#. §0: `Ber p`
+#. §1: `p`
+#. §2: `true`
+#. §3: `σ p`
+#. §4: `false`
+#: Game/Inventory.lean:447
+msgid "A list of independent §0 draws has one factor §1 for each §2 and one factor §3 for each §4."
+msgstr "§0에서 독립적으로 추출한 리스트의 질량에는 §2마다 인수 §1가 하나씩, §4마다 인수 §3가 하나씩 들어갑니다."
 
 #: Game/Levels/Binomial/L06.lean:16
 msgid "A list of one trial consists of the first result followed by the certain empty list."
-msgstr "한 실험의 목록은 첫 번째 결과로 이루어져 그 다음에는 특정 빈 목록이 있습니다."
+msgstr "한 번의 시행을 담은 리스트는 첫 번째 결과와 그 뒤에 확실히 이어지는 빈 리스트로 이루어집니다."
 
-#: Game/Inventory.lean:597
-msgid "A map of the uniform distribution on S, at b: the mass of the points of S that g sends to b."
-msgstr "S에 대한 일률적 분포의 지도, b: S의 g가 b에 보내는 점들의 질량"
+#. §0: `n + 1`
+#. §1: `S`
+#. §2: `a`
+#. §3: `S`
+#. §4: `n`
+#. §5: `S`
+#. §6: `a`
+#: Game/Inventory.lean:658
+msgid "A list of §0 distinct elements of §1 starts with some §2 in §3, followed by a list of §4 distinct elements of §5 without §6."
+msgstr "§1의 서로 다른 원소 §0개로 이루어진 리스트는 §3의 어떤 원소 §2로 시작하고, 그 뒤에 §5에서 §6를 뺀 집합의 서로 다른 원소 §4개로 이루어진 리스트가 이어집니다."
 
-#: Game/Inventory.lean:189
-msgid "A mass of a distribution is at most one."
-msgstr "각 확률질량은 1 이하입니다."
+#: Game/Levels/Discrete/L24.lean:14
+msgid "A map after a draw"
+msgstr "추출 후에 옮기기"
 
-#: Game/Inventory.lean:192
-msgid "A mass of a distribution is finite (masses are numbers in [0, ∞], and ⊤ is ∞)."
-msgstr "분포에서 각 점의 질량은 유한합니다. 질량은 [0, ∞]의 값이며 ⊤는 ∞를 뜻합니다."
+#. §0: `do_draw`
+#: Game/Levels/Discrete/L20.lean:14
+msgid "A map as a §0 block"
+msgstr "§0 블록으로 나타낸 상측도"
 
-#: Game/Inventory.lean:325
-msgid "A mass, taken and divided away again."
-msgstr "한 질량, 다시 가져와 분할."
-
-#: Game/Inventory.lean:337
-msgid "A measure times a number c: every mass times c (from Mathlib)."
-msgstr "측정 곱하기 숫자는 c: 매스 곱하기 c (마틀리브에서)"
+#: Game/Levels/Discrete/L23.lean:14
+msgid "A map before a draw"
+msgstr "추출 전에 옮기기"
 
 #. §0: `P : Measure Bool`
 #. §1: `IsProbabilityMeasure P`
@@ -212,110 +211,83 @@ msgstr "측정 곱하기 숫자는 c: 매스 곱하기 c (마틀리브에서)"
 msgid "A measure §0 assigns a nonnegative mass to each set of outcomes. On this two-point space its values on the two singletons determine the measure. The statement §1 says that the mass of the entire space §2 is one. For example, if §3, then §4.\n"
 "\n"
 "The point mass §5 always gives the outcome §6. A map §7 transforms the result of a draw using §8. A second experiment §9 can depend on the first outcome §10. The block §11 describes that two-stage experiment, also written §12."
-msgstr "측정 §0은 각각의 결과 집합에 비负 질량을 부여한다. 이 두 점 공간에서 두 개의 싱글톤에 있는 값들이 측정값을 결정한다. §1의 경우 전체 공간 §2의 질량은 1이므로 예를 들어, §3이 있다면, §4이 됩니다.\n"
+msgstr "측도 §0은 결과들의 각 집합에 음이 아닌 질량을 부여합니다. 점이 두 개인 이 공간에서는 두 한원소집합에서의 값이 측도를 결정합니다. 명제 §1는 전체 공간 §2의 질량이 1이라는 뜻입니다. 예를 들어 §3이면 §4입니다.\n"
 "\n"
-"포인트 질량은 §5로 항상 결과 §6을 제공합니다. 지도 §7는 §8을 사용하여 도수 결과를 변환합니다. 제2 실험 §9는 첫 번째 결과 §10에 의존할 수 있습니다. 블록 §11는 2단계 실험을 설명하고, 또한 §12를 작성합니다."
+"점질량 §5는 항상 결과 §6를 줍니다. 상측도 §7는 추출한 결과를 §8로 변환한 것입니다. 두 번째 실험 §9는 첫 번째 결과 §10에 따라 달라질 수 있습니다. 블록 §11는 이러한 2단계 실험을 나타내며, §12로 쓰기도 합니다."
 
-#: Game/Inventory.lean:275
-msgid "A move after a do_draw block goes into it."
-msgstr "한 움직임이 do_draw 블록이 들어가면"
-
-#: Game/Levels/Discrete/L24.lean:14
-msgid "A move after a draw"
-msgstr "승부차기 후의 움직임"
-
-#: Game/Inventory.lean:261
-msgid "A move as a do_draw block."
-msgstr "이 움직임은 do_draw 블록"
-
-#: Game/Levels/Discrete/L23.lean:14
-msgid "A move before a draw"
-msgstr "승부차기 전에 한 번 움직여"
-
-#. §0: `do_draw`
-#: Game/Levels/Discrete/L20.lean:14
-msgid "A move is a §0 block"
-msgstr "움직임은 §0 블록"
-
-#: Game/Inventory.lean:376
-msgid "A move of a multiple is the multiple of the move (from Mathlib)."
-msgstr "복수의 이동은 이동의 복수 (마틀리브에서) 이다."
-
-#: Game/Inventory.lean:373
-msgid "A move of a sum is the sum of the moves (from Mathlib)."
-msgstr "합수의 이동은 이동의 합입니다 (마틀리브에서)."
-
-#: Game/Inventory.lean:224
-msgid "A move on Bool, written out."
-msgstr "Bool에 대한 움직임이 적혀있어요"
-
-#: Game/Inventory.lean:243
-msgid "A move on a point mass moves the point."
-msgstr "지점 질량 이동은 지점을 움직입니다."
-
-#: Game/Inventory.lean:272
-msgid "A move on a throw goes into the result."
-msgstr "던지는 움직임은 결과로 이어집니다."
-
-#: Game/Inventory.lean:227
-msgid "A move that does nothing."
-msgstr "아무것도 하지 않는 움직임이"
-
+#. §0: `ℝ≥0∞`
 #: Game/Inventory.lean:870
-msgid "A natural number is not ∞."
-msgstr "자연수는 ∞."
+msgid "A natural number converted to §0 is finite."
+msgstr "§0로 변환한 자연수는 유한합니다."
 
+#. §0: `ℝ≥0∞`
 #: Game/Inventory.lean:867
-msgid "A natural number, as a number of ℝ≥0∞, is not 0 when it is not 0 in ℕ."
-msgstr "자연수, ℝ≥0∞의 숫자로서, ℕ에서 0이 아닌 경우 0이 아닙니다."
+msgid "A natural number converted to §0 is nonzero exactly when the original number is nonzero."
+msgstr "§0로 변환한 자연수가 0이 아닌 것은 원래 수가 0이 아닌 것과 동치입니다."
 
 #: Game/Levels/Binomial/L08.lean:16
 msgid "A new list entry contributes either one success or one failure. Split on its value."
-msgstr "새로운 목록 항목은 성공 또는 실패로 이어집니다. 그 가치에 따라 나뉘어"
+msgstr "리스트에 새로 추가한 원소는 성공 하나 또는 실패 하나를 더합니다. 그 값에 따라 경우를 나누세요."
 
-#: Game/Inventory.lean:313
-msgid "A number in [0, 1] is a finite mass."
-msgstr "[0, 1]의 숫자는 한계량이다."
+#. §0: `false`
+#: Game/Inventory.lean:456
+msgid "A nonempty list without successes starts with §0. Removing this entry does not change the number of such lists."
+msgstr "비어 있지 않으면서 성공이 없는 리스트는 §0로 시작합니다. 이 원소를 떼어 내도 그러한 리스트의 개수는 변하지 않습니다."
 
-#: Game/Inventory.lean:304
-msgid "A number of [0, 1] is at most one as a mass."
-msgstr "[0, 1]의 수를 질량으로 보아도 그 값은 1 이하입니다."
+#. §0: `a`
+#: Game/Inventory.lean:873
+msgid "A nonzero natural factor §0 common to numerator and denominator cancels."
+msgstr "분자와 분모에 공통으로 있는 0이 아닌 자연수 인수 §0는 약분됩니다."
 
-#: Game/Inventory.lean:301
-msgid "A number of [0, 1] is at most one."
-msgstr "[0, 1]에 속하는 수는 1 이하입니다."
-
+#. §0: `[0, 1]`
 #: Game/Inventory.lean:319
-msgid "A number ≠ 0 is a mass ≠ 0."
-msgstr "숫자 ≠ 0은 질량입니다 ≠ 0."
+msgid "A nonzero number in §0 is a nonzero mass."
+msgstr "§0에 속한 0이 아닌 수는 0이 아닌 질량이 됩니다."
+
+#: Game/Inventory.lean:697
+msgid "A number added on the right of both sides of an equation can be cancelled."
+msgstr "등식의 양변 오른쪽에 더해진 같은 수는 소거할 수 있습니다."
 
 #: Game/Levels/Discrete/L08.lean:16
 msgid "A point always equals itself. Its equality test therefore selects the first branch."
-msgstr "포인트는 항상 자기와 같죠. 따라서 그 평등 테스트는 첫 번째 분자를 선택합니다."
+msgstr "점은 항상 자기 자신과 같습니다. 따라서 같은지 검사하면 첫 번째 분기가 선택됩니다."
 
-#: Game/Inventory.lean:215
-msgid "A point mass at its point (on Bool; it holds for every type)."
-msgstr "점질량을 그 점에서 평가합니다. Bool에 대한 결과는 모든 타입에 적용됩니다."
+#. §0: `Finset`
+#: Game/Inventory.lean:534
+msgid "A point belongs to a §0 exactly when it belongs to the corresponding set."
+msgstr "어떤 점이 §0에 속하는 것은 대응하는 집합에 속하는 것과 동치입니다."
+
+#: Game/Inventory.lean:537
+msgid "A point mass gives a finite set mass one if its point belongs to the set, and zero otherwise."
+msgstr "점질량은 그 점이 유한집합에 속하면 그 집합에 질량 1을, 속하지 않으면 0을 줍니다."
 
 #: Game/Levels/Uniform/L02.lean:16
 msgid "A point mass gives a set weight one exactly when its point belongs to the set."
-msgstr "포인트 질량은 정해진 무게를 정확히 그 포인트가 집합에 속할 때 부여합니다."
+msgstr "점질량은 그 점이 집합에 속할 때에만 그 집합에 가중치 1을 줍니다."
+
+#: Game/Inventory.lean:206
+msgid "A point mass gives mass one to its own point and zero to every other point."
+msgstr "점질량은 자신의 점에 질량 1을, 다른 모든 점에 질량 0을 줍니다."
+
+#: Game/Inventory.lean:215
+msgid "A point mass has mass one at its own point."
+msgstr "점질량은 자신의 점에서 질량 1을 가집니다."
+
+#: Game/Levels/Uniform/L02.lean:14
+msgid "A point mass on a set"
+msgstr "집합에 대한 점질량"
 
 #: Game/Levels/Discrete/L07.lean:16
 msgid "A point mass puts all its weight on a single point. Test the two possible target points separately."
-msgstr "포인트 질량은 모든 무게를 하나의 점에 넣습니다. 두 가지 가능한 목표점을 분리해서 테스트해 보세요."
+msgstr "점질량은 모든 가중치를 한 점에 둡니다. 가능한 두 점을 각각 확인하세요."
 
-#: Game/Inventory.lean:534
-msgid "A point of a Finset, as a set: the same."
-msgstr "A의 지점 Finset, 집합으로: 동일"
-
-#: Game/Inventory.lean:561
-msgid "A point of s: in s, it stays."
-msgstr "s의 점: s에서, 그것은 남아 있습니다."
-
-#: Game/Inventory.lean:75
-msgid "A point tested against itself (on Bool; it holds for every type with ==)."
-msgstr "자기에 대한 테스트 포인트는 (Bool에 대하여; ==로 모든 타입에 해당한다)"
+#. §0: `Bool`
+#. §1: `p`
+#. §2: `true`
+#. §3: `Ber p`
+#: Game/Inventory.lean:358
+msgid "A probability distribution on §0 with mass §1 at §2 equals §3."
+msgstr "§0 위의 확률분포가 §2에서 질량 §1를 가지면, 그 분포는 §3와 같습니다."
 
 #: Game/Levels/UnitInterval/L03.lean:16
 msgid "A probability is at most one, so its mass is finite."
@@ -325,81 +297,62 @@ msgstr "확률은 1 이하이므로 그 질량은 유한합니다."
 msgid "A probability is finite"
 msgstr "확률은 유한하다"
 
-#: Game/Inventory.lean:882
-msgid "A product of natural numbers, as a number of ℝ≥0∞."
-msgstr "자연수의 곱을 ℝ≥0∞의 원소로 봅니다."
-
-#: Game/Inventory.lean:286
-msgid "A product of numbers in [0, 1], as a mass."
-msgstr "질량으로 [0, 1]의 숫자의 곱셈"
+#. §0: `b :: c`
+#. §1: `l`
+#. §2: `c`
+#. §3: `b`
+#. §4: `l`
+#: Game/Inventory.lean:804
+msgid "A sample with colour pattern §0 consists of a sample §1 with colour pattern §2 and, in front of it, a ball of colour §3 that is not in §4."
+msgstr "색 패턴이 §0인 표본은 색 패턴이 §2인 표본 §1과, 그 앞에 놓인 §4에 들어 있지 않은 색 §3의 공으로 이루어집니다."
 
 #: Game/Inventory.lean:564
-msgid "A set of one point."
-msgstr "한 점의 집합입니다."
-
-#: Game/Levels/Uniform/L01.lean:14
-msgid "A sum of diracs"
-msgstr "디랙 측도들의 합"
+msgid "A singleton has exactly one element."
+msgstr "한원소집합의 원소는 정확히 하나입니다."
 
 #: Game/Levels/Hypergeometric/L21.lean:14
 msgid "A sum of equal terms"
-msgstr "같은 항의 합"
-
-#: Game/Inventory.lean:507
-msgid "A sum of equal terms: their number times the term."
-msgstr "동등한 용어의 합: 용어와 곱한 수"
-
-#: Game/Inventory.lean:160
-msgid "A sum of masses is at least its first summand."
-msgstr "질량의 합은 첫 번째 항보다 크거나 같습니다."
-
-#: Game/Inventory.lean:682
-msgid "A sum of terms that are all m: the number of terms times m."
-msgstr "모두 m인 용어의 합: 용어의 수 곱하기 m."
+msgstr "같은 항들의 합"
 
 #: Game/Inventory.lean:810
-msgid "A sum of the same: the number of terms times it."
-msgstr "같은 것의 합: 용어의 수 곱하기"
+msgid "A sum of equal terms is the number of terms times that common value."
+msgstr "같은 항들의 합은 항의 개수에 그 공통된 값을 곱한 것입니다."
+
+#: Game/Inventory.lean:160
+msgid "A sum of masses is at least as large as its first term."
+msgstr "질량의 합은 그 첫 번째 항보다 크거나 같습니다."
+
+#: Game/Levels/Uniform/L01.lean:14
+msgid "A sum of point masses"
+msgstr "점질량의 합"
 
 #: Game/Levels/Bool/L12.lean:14
 msgid "A sum over Bool"
-msgstr "Bool의 두 값에 대한 합"
+msgstr "Bool에 대한 합"
 
-#: Game/Inventory.lean:90
-msgid "A sum over Bool: its two summands."
-msgstr "Bool에 대한 합은 false와 true에 해당하는 두 항의 합입니다."
-
+#. §0: `f a = b`
 #: Game/Inventory.lean:221
-msgid "A sum over the points with f a = b, as a sum over all points with a test."
-msgstr "점수를 합쳐 f a = b, 테스트의 모든 점들을 합한 것으로"
+msgid "A sum over the points with §0 equals a sum over all points in which the other terms are replaced by zero."
+msgstr "§0를 만족하는 점들에 대한 합은, 나머지 항을 0으로 바꾸어 모든 점에 대해 더한 합과 같습니다."
 
-#: Game/Levels/Discrete/L22.lean:14
-msgid "A sure draw"
-msgstr "결과가 확정된 추출"
-
-#: Game/Levels/Discrete/L14.lean:14
-msgid "A sure thing, moved"
-msgstr "확실하고 움직여서"
+#. §0: `Bool`
+#. §1: `true`
+#. §2: `false`
+#: Game/Inventory.lean:90
+msgid "A sum over §0 has two terms, one for §1 and one for §2."
+msgstr "§0에 대한 합은 §1에 대한 항과 §2에 대한 항, 이렇게 두 항으로 이루어집니다."
 
 #: Game/Levels/Uniform/L07.lean:16
 msgid "A target point receives the mass of its preimage. Restrict that preimage to the finite sample space."
-msgstr "목표 지점은 그 미리보기의 질량을 받는다. 그 미리보기를 유한 샘플 공간으로 제한합니다."
-
-#: Game/Inventory.lean:72
-msgid "A test of !c, the two cases swap."
-msgstr "시험 !c, 두 개의 케이스 교환."
-
-#: Game/Inventory.lean:364
-msgid "A trial that stays, when what flows to true is what flows back."
-msgstr "계속되는 시행, true로 흘러가는 것이 다시 흘러가는 것이 될 때."
+msgstr "출력 쪽의 한 점은 그 역상의 질량을 받습니다. 그 역상을 유한 표본공간으로 제한하세요."
 
 #: Game/Inventory.lean:361
-msgid "A trial whose result is not used changes nothing."
-msgstr "결과를 사용하지 않는 시행은 분포를 바꾸지 않습니다."
+msgid "A trial whose result is never used can be removed."
+msgstr "결과를 전혀 사용하지 않는 시행은 없앨 수 있습니다."
 
-#: Game/Inventory.lean:661
-msgid "A union of sets, no two with a point in common: their points added."
-msgstr "집합의 결합, 공통점이 있는 두 개의 집합이 아니라"
+#: Game/Inventory.lean:169
+msgid "A value bounded above by a finite value is finite."
+msgstr "유한한 값보다 작거나 같은 값은 유한합니다."
 
 #. §0: `List α`
 #. §1: `a :: l`
@@ -413,9 +366,13 @@ msgstr "집합의 결합, 공통점이 있는 두 개의 집합이 아니라"
 msgid "A value of type §0 is an ordered list. The expression §1 places §2 before the entries of §3. The shorthand §4 denotes the function that does this. The image §5 applies it to every list in the finite set §6. The proposition §7 says the sets have no element in common.\n"
 "\n"
 "If two nonempty lists were equal, their first entries would be equal. Use the assumed inequality."
-msgstr "타입 §0의 값은 순서열 목록입니다. §1라는 표현은 §2을 §3의 항목에 앞서 두게 됩니다. 단축법 §4는 이것을 수행하는 함수을 나타냅니다. 이미지 §5는 그 리스트를 종결 집합 §6의 모든 목록에 적용합니다. 제안 §7 집합이 공통적인 요소가 없다고 합니다.\n"
+msgstr "타입 §0의 값은 순서 있는 리스트입니다. 식 §1은 §2를 §3의 원소들 앞에 놓습니다. 줄임 표기 §4는 이 일을 하는 함수를 나타냅니다. 상 §5는 유한집합 §6의 모든 리스트에 이 함수를 적용한 것입니다. 명제 §7는 두 집합에 공통 원소가 없다는 뜻입니다.\n"
 "\n"
-"만약 두 개의 비공개 목록이 같다면 첫 번째 항목은 같을 것입니다. 가정된 부등식을 사용하세요."
+"비어 있지 않은 두 리스트가 같다면 첫 번째 원소도 같을 것입니다. 두 원소가 다르다는 가정을 사용하세요."
+
+#: Game/Inventory.lean:180
+msgid "A value that is at most one is finite."
+msgstr "1 이하인 값은 유한합니다."
 
 #: Game/Levels/Bool/L01.lean:14
 msgid "A wire"
@@ -423,100 +380,201 @@ msgstr "전선"
 
 #: Game/Levels/Bool/L01.lean:28
 msgid "A wire transmits its input unchanged. Compare the two sides before doing any case analysis."
-msgstr "케이블은 입력값을 변하지 않고 전송합니다. 어떤 사례 분석도 하기 전에 양쪽을 비교해 보세요."
-
-#. §0: `Ber`
-#: Game/Levels/Bernoulli/L06.lean:14
-msgid "A §0 that stays"
-msgstr "남아있는 §0"
+msgstr "전선은 입력을 그대로 전달합니다. 경우를 나누기 전에 양변을 비교해 보세요."
 
 #: Game/Inventory.lean:399
 msgid "Add independent binomial counts with the same success probability. The resulting trial count is the sum of the two trial counts."
-msgstr "성공 확률이 같은 두 독립인 이항분포의 성공 횟수를 더하세요. 전체 시행 횟수는 두 시행 횟수의 합입니다."
+msgstr "성공 확률이 같은 독립적인 이항분포의 성공 횟수를 더합니다. 결과의 시행 횟수는 두 시행 횟수의 합입니다."
 
 #: Game/Levels/Discrete/L09.lean:21
 msgid "Add up exactly the input masses whose images equal the desired output."
-msgstr "이미지가 원하는 출력을 가진 입력 질량을 정확히 합시다."
-
-#: Game/Inventory.lean:146
-msgid "Added and taken back, on the right: for a finite b."
-msgstr "오른쪽에 있는 추가 및 철수: 한정된 b"
+msgstr "함숫값이 원하는 출력과 같은 입력의 질량만 빠짐없이 더하세요."
 
 #: Game/Levels/ENNReal/L01.lean:14
 msgid "Adding"
-msgstr "추가"
+msgstr "덧셈"
 
+#. §0: `a`
 #: Game/Inventory.lean:143
-msgid "Adding a and taking it away again: for a finite a."
-msgstr "a를 더하고 다시 빼는 것: 한계된 a에 대해"
+msgid "Adding a finite §0 on the left and then subtracting it gives back the other term."
+msgstr "유한한 §0를 왼쪽에 더했다가 다시 빼면 나머지 항이 남습니다."
+
+#. §0: `b`
+#: Game/Inventory.lean:146
+msgid "Adding a finite §0 on the right and then subtracting it gives back the other term."
+msgstr "유한한 §0를 오른쪽에 더했다가 다시 빼면 나머지 항이 남습니다."
 
 #. §0: `n ≤ n + k`
 #: Game/Inventory.lean:858
 msgid "Adding a natural number cannot decrease the value, so §0."
-msgstr "자연수를 더하면 값이 감소할 수 없으므로, §0."
-
-#: Game/Levels/ENNReal.lean:14
-msgid "Adding and subtracting masses"
-msgstr "확률질량의 덧셈과 뺄셈"
+msgstr "자연수를 더해서 값이 작아질 수는 없으므로 §0입니다."
 
 #: Game/Inventory.lean:432
 #: Game/Inventory.lean:630
-msgid "Adding and taking away."
-msgstr "더하고 빼는 것"
+msgid "Adding a number and then subtracting it again gives back the other number."
+msgstr "어떤 수를 더했다가 다시 빼면 원래의 다른 수가 됩니다."
 
 #: Game/Inventory.lean:104
-msgid "Adding to zero."
-msgstr "0으로 추가합니다."
+msgid "Adding a number to zero gives that number."
+msgstr "0에 어떤 수를 더하면 그 수가 됩니다."
+
+#: Game/Inventory.lean:543
+msgid "Adding a one for every element with a property counts those elements."
+msgstr "어떤 성질을 가진 원소마다 1을 더하면 그러한 원소의 개수가 됩니다."
+
+#: Game/Inventory.lean:426
+msgid "Adding an entry to the front of a list increases its length by one."
+msgstr "리스트 맨 앞에 원소를 추가하면 길이가 1 늘어납니다."
+
+#: Game/Inventory.lean:420
+msgid "Adding an entry to the front of a list multiplies its probability by the mass of that entry."
+msgstr "리스트 맨 앞에 원소를 추가하면 리스트의 확률에 그 원소의 질량이 곱해집니다."
+
+#. §0: `true`
+#. §1: `true`
+#: Game/Inventory.lean:408
+#: Game/Inventory.lean:417
+msgid "Adding an entry to the front of a list raises the count of §0 by one exactly when that entry is §1."
+msgstr "리스트 맨 앞에 원소를 추가하면, 그 원소가 §1일 때에만 §0의 개수가 1 늘어납니다."
+
+#: Game/Levels/ENNReal.lean:14
+msgid "Adding and subtracting masses"
+msgstr "질량의 덧셈과 뺄셈"
+
+#: Game/Levels/ENNReal/L08.lean:14
+msgid "Adding and then subtracting"
+msgstr "더한 다음 빼기"
+
+#. §0: `∞`
+#. §1: `∞`
+#: Game/Inventory.lean:163
+msgid "Adding any value to §0 gives §1."
+msgstr "§0에 어떤 값을 더해도 §1입니다."
+
+#. §0: `b`
+#. §1: `c`
+#. §2: `b`
+#: Game/Inventory.lean:813
+msgid "Adding colour §0 in front of the pattern §1 multiplies the number of samples by the number of balls of colour §2 that remain."
+msgstr "패턴 §1의 맨 앞에 색 §0를 추가하면, 표본의 개수에 아직 남아 있는 색 §2인 공의 개수가 곱해집니다."
+
+#. §0: `f`
+#. §1: `k + 1`
+#. §2: `k`
+#: Game/Inventory.lean:477
+msgid "Adding one to every value of §0 shifts the distribution, so the mass at §1 is the old mass at §2."
+msgstr "§0의 모든 값에 1을 더하면 분포가 한 칸 이동하므로, §1에서의 질량은 원래 §2에서의 질량입니다."
+
+#: Game/Inventory.lean:670
+msgid "Adding the same entry to the front of different lists gives different lists."
+msgstr "서로 다른 리스트의 맨 앞에 같은 원소를 추가하면 서로 다른 리스트가 됩니다."
 
 #: Game/Levels/Binomial/L05.lean:14
 msgid "Adding two independent counts"
-msgstr "독립인 두 횟수의 합"
+msgstr "독립적인 두 성공 횟수 더하기"
 
 #: Game/Levels/Binomial/L16.lean:14
 msgid "Adding up"
-msgstr "합"
+msgstr "모두 더하기"
 
 #: Game/Inventory.lean:128
-msgid "Adding zero."
-msgstr "0을 더해"
+msgid "Adding zero to a number changes nothing."
+msgstr "어떤 수에 0을 더해도 값이 변하지 않습니다."
+
+#. §0: `∞`
+#. §1: `∞`
+#: Game/Inventory.lean:166
+msgid "Adding §0 to any value gives §1."
+msgstr "어떤 값에 §0를 더해도 §1입니다."
+
+#: Game/Inventory.lean:110
+msgid "Addition is associative, so the terms of a sum can be regrouped."
+msgstr "덧셈은 결합법칙을 만족하므로 합의 항들을 다르게 묶을 수 있습니다."
+
+#. §0: `c`
+#. §1: `b`
+#. §2: `b`
+#. §3: `c`
+#: Game/Inventory.lean:798
+msgid "After drawing a sample with colour pattern §0, the number of remaining balls of colour §1 is their original number minus the count of §2 in §3."
+msgstr "색 패턴이 §0인 표본을 뽑은 뒤 남아 있는 색 §1인 공의 개수는 원래 개수에서 §3에 나오는 §2의 개수를 뺀 값입니다."
 
 #. §0: `a`
 #. §1: `a`
 #: Game/Inventory.lean:720
 msgid "After erasing §0 from the finite set, the result no longer contains §1."
-msgstr "끝 집합에서 §0을 삭제한 후, 결과는 더 이상 §1을 포함하지 않습니다."
+msgstr "유한집합에서 §0를 지우면 결과에는 더 이상 §1가 들어 있지 않습니다."
+
+#. §0: `not`
+#. §1: `true`
+#. §2: `false`
+#: Game/Inventory.lean:240
+msgid "After mapping by §0, the mass at §1 is the original mass at §2."
+msgstr "§0으로 옮긴 뒤 §1의 질량은 원래 §2의 질량입니다."
+
+#. §0: `S`
+#. §1: `g`
+#. §2: `b`
+#. §3: `S`
+#. §4: `g`
+#. §5: `b`
+#: Game/Inventory.lean:597
+msgid "After mapping the uniform distribution on §0 by §1, the mass at §2 is the mass of the elements of §3 that §4 sends to §5."
+msgstr "§0 위의 균등분포를 §1로 옮기면, §2에서의 질량은 §3의 원소 중 §4가 §5로 보내는 것들의 질량입니다."
 
 #: Game/Levels/Discrete/L19.lean:16
 msgid "After the first draw, returning the same outcome with certainty preserves its probability."
-msgstr "첫 번째 추첨 후, 동일한 결과를 확실하게 반환하면 확률이 유지됩니다."
+msgstr "첫 번째 추출 뒤에 같은 결과를 확실하게 돌려주면 그 확률은 그대로입니다."
 
 #: Game/Levels/Binomial/L17.lean:16
 msgid "All lists with the same counts have the same mass. Multiply this mass by the number of such lists."
-msgstr "같은 숫자를 가진 모든 목록은 동일한 질량을 가지고 있습니다. 이 질량을 그러한 목록의 숫자로 곱합니다."
-
-#: Game/Inventory.lean:606
-msgid "All points of a finite type: as many as the type has."
-msgstr "모든 끝형의 점: 그 유형이 가진만큼"
+msgstr "길이와 성공 횟수가 같은 리스트는 모두 같은 질량을 가집니다. 이 질량에 그러한 리스트의 개수를 곱하세요."
 
 #: Game/Levels/Binomial/L14.lean:14
 msgid "All the same"
-msgstr "모두 같은"
+msgstr "모두 같은 질량"
 
 #: Game/Levels/Discrete/L15.lean:14
 msgid "Always the same"
-msgstr "항상 똑같아요"
-
-#: Game/Levels/Bool/L04.lean:14
-msgid "Always true, without always true"
-msgstr "항상 true, 항상 true이 아닌"
+msgstr "항상 같은 값"
 
 #: Game/Levels/Bool/L06.lean:27
 msgid "An AND gate with equal inputs returns the common value."
-msgstr "동일한 입력값을 가진 AND 게이트는 공통 값을 반환합니다."
+msgstr "두 입력이 같은 AND 게이트는 그 공통된 값을 돌려줍니다."
 
-#: Game/Inventory.lean:667
-msgid "An injective map: as many values as points."
-msgstr "주입 지도: 포인트만큼의 값"
+#: Game/Inventory.lean:694
+msgid "An element belongs to a union exactly when it belongs to at least one of the sets."
+msgstr "어떤 원소가 합집합에 속하는 것은 그 집합들 중 적어도 하나에 속하는 것과 동치입니다."
+
+#. §0: `s`
+#. §1: `s`
+#: Game/Inventory.lean:644
+msgid "An element belongs to the image of §0 exactly when it is the value of some element of §1."
+msgstr "어떤 원소가 §0의 상에 속하는 것은 그것이 §1의 어떤 원소에서의 함숫값인 것과 동치입니다."
+
+#. §0: `b :: l`
+#. §1: `b`
+#. §2: `l`
+#: Game/Inventory.lean:714
+msgid "An element belongs to §0 exactly when it equals §1 or belongs to §2."
+msgstr "어떤 원소가 §0에 속하는 것은 §1와 같거나 §2에 속하는 것과 동치입니다."
+
+#. §0: `{b}`
+#. §1: `b`
+#: Game/Inventory.lean:691
+msgid "An element belongs to §0 exactly when it equals §1."
+msgstr "어떤 원소가 §0에 속하는 것은 §1와 같은 것과 동치입니다."
+
+#. §0: `s`
+#. §1: `s`
+#. §2: `p`
+#: Game/Inventory.lean:792
+msgid "An element is selected from §0 exactly when it belongs to §1 and satisfies §2."
+msgstr "§0에서 어떤 원소가 선택되는 것은 그 원소가 §1에 속하고 §2를 만족하는 것과 동치입니다."
+
+#: Game/Inventory.lean:729
+msgid "An ordered sample drawn without replacement has no repeated entries."
+msgstr "비복원추출로 얻은 순서 있는 표본에는 중복된 원소가 없습니다."
 
 #. §0: `I`
 #. §1: `p : I`
@@ -527,12 +585,12 @@ msgstr "주입 지도: 포인트만큼의 값"
 #. §6: `push_cast`
 #: Game/Levels/UnitInterval.lean:12
 msgid "An ordinary probability lies between zero and one. The type §0 pairs a real number with a proof that it belongs to this interval. A probability §1 has a complementary probability §2, equal to one minus the original value. For instance, §3 has complement §4. The cast §5 reads the probability as a mass. The command §6 moves casts through arithmetic operations."
-msgstr "일반적인 확률은 0과 1 사이의 것입니다. 타입 §0은 이 구간에 속한다는 증명과 함께 실수를 결합합니다. 확률 §1은 원본값을 빼고 1과 같다는 보완 확률 §2이 있습니다. 예를 들어, §3는 부가 §4를 가지고 있습니다. 캐스트 §5는 확률을 질량으로 읽습니다. 명령어 §6는 계산 작업을 통해 캐스트를 움직인다."
+msgstr "보통의 확률은 0과 1 사이에 있습니다. 타입 §0의 원소는 실수와, 그 수가 이 구간에 속한다는 증명을 묶은 것입니다. 확률 §1의 여확률은 §2이며, 1에서 원래 값을 뺀 것입니다. 예를 들어 §3의 여확률은 §4입니다. 형 변환 §5는 확률을 질량으로 읽습니다. 명령 §6는 형 변환을 산술 연산 안쪽으로 옮깁니다."
 
 #. §0: `Ber p`
 #: Game/Levels/Bernoulli/L05.lean:14
 msgid "An unused §0"
-msgstr "사용되지 않은 §0"
+msgstr "사용하지 않는 §0"
 
 #. §0: `t`
 #. §1: `f`
@@ -551,33 +609,26 @@ msgstr "사용되지 않은 §0"
 msgid "An urn holds §0 success balls and §1 failure balls. The type §2 gives every ball a distinct label and records its colour. A left label has §3. The finite set §4 contains all labels. The set §5 contains the ordered lists of §6 different labels from §7. The falling factorial §8 counts ordered samples without replacement from §9 labels.\n"
 "\n"
 "For two success balls and one failure ball, drawing two balls gives six ordered samples. Four contain one success, so the probability is §10. The measure §11 counts successes in a uniformly sampled list. It is a probability law when §12. Asking for more draws than available labels gives the zero measure."
-msgstr "우른은 보관합니다. §0 성공 공과 §1 실패 공. 타입 §2은 각 공에 별개의 라벨을 부여하고 그 색깔을 기록한다. 왼쪽 표기에는 §3가 있습니다. 최종 집합 §4는 모든 라벨을 포함합니다. 집합 §5 순서대로 나열된 목록이 포함되어 있습니다. §6 다른 표기 §7. 감소하는 요인 §8는 §9 라벨에서 대체되지 않은 주문된 샘플을 계산합니다.\n"
+msgstr "항아리에 성공 공 §0개와 실패 공 §1개가 들어 있습니다. 타입 §2는 모든 공에 서로 다른 이름표를 붙이고 색을 기록합니다. 왼쪽 이름표는 §3를 만족합니다. 유한집합 §4는 모든 이름표로 이루어집니다. 집합 §5은 §7의 서로 다른 이름표 §6개로 이루어진 순서 있는 리스트들을 담고 있습니다. 하강 계승 §8은 이름표 §9개에서 비복원추출로 얻는 순서 있는 표본의 개수입니다.\n"
 "\n"
-"두 개의 성공 공과 한 번의 실패 공을 위해 2개의 공을 뽑으면 6개의 순서 샘플을 얻을 수 있습니다. 4개는 1개의 성공을 포함하고, 확률은 §10. 조치는 §11 균등하게 샘플링된 목록에 성공한 결과를 계산합니다. 이것은 확률 법칙입니다 §12. 사용 가능한 라벨보다 더 많은 추첨을 요청하면 0의 측정값이 됩니다."
+"성공 공이 두 개, 실패 공이 한 개일 때 공을 두 개 뽑으면 순서 있는 표본은 여섯 개입니다. 그중 네 개에 성공이 한 번 들어 있으므로 확률은 §10입니다. 측도 §11은 균등하게 뽑은 리스트의 성공 횟수를 셉니다. §12이면 이 측도는 확률분포입니다. 이름표의 수보다 많이 뽑으려고 하면 영측도가 됩니다."
 
-#: Game/Inventory.lean:750
-msgid "And false: false."
-msgstr "그리고 false: false."
+#. §0: `Bool → Bool`
+#: Game/Inventory.lean:98
+msgid "Applying a function §0 three times gives the same result as applying it once."
+msgstr "함수 §0을 세 번 적용한 결과는 한 번 적용한 결과와 같습니다."
 
 #: Game/Levels/Hypergeometric/L23.lean:14
 msgid "As in Binomial"
-msgstr "이진식과 같이"
-
-#: Game/Inventory.lean:298
-msgid "As masses, numbers of [0, 1] keep their order."
-msgstr "질량으로서, [0, 1]의 숫자는 순서를 유지합니다."
-
-#: Game/Inventory.lean:846
-msgid "As sum_lists in Binomial, for numbers."
-msgstr "이 같은 sum_lists 이진수에서 숫자를 나타냅니다."
+msgstr "이항분포에서처럼"
 
 #: Game/Levels/Hypergeometric/L16.lean:16
 msgid "As with different first entries.\n"
 "\n"
 "Equal lists have equal tails. Two different tails therefore give disjoint collections of extended lists."
-msgstr "다른 첫 번째 항목과 마찬가지로\n"
+msgstr "첫 원소가 서로 다른 경우와 마찬가지입니다.\n"
 "\n"
-"동등한 목록은 똑같은 꼬리를 가지고 있습니다. 따라서 두 개의 다른 꼬리는 확장된 목록의 분산 컬렉션을 제공합니다."
+"같은 리스트는 꼬리도 같습니다. 따라서 서로 다른 두 꼬리에서 만든 더 긴 리스트들의 모임은 서로소입니다."
 
 #. §0: `p`
 #. §1: `1-p`
@@ -585,21 +636,21 @@ msgstr "다른 첫 번째 항목과 마찬가지로\n"
 msgid "Assign the count one to success and zero to failure. The new mass at one is §0, and the mass at zero is §1.\n"
 "\n"
 "Push the map through the sum of point masses. Success becomes one and failure becomes zero."
-msgstr "성공에 1번을, 실패에 0번을 할당해 1의 새로운 질량은 §0이고, 0의 질량은 §1입니다.\n"
+msgstr "성공에는 1을, 실패에는 0을 대응시킵니다. 새 분포에서 1의 질량은 §0이고 0의 질량은 §1입니다.\n"
 "\n"
-"지점 질량 합을 통해 지도를 밀어넣어 성공은 하나가 되고 실패는 무리가 됩니다."
+"점질량의 합을 이 함수로 옮기세요. 성공은 1이 되고 실패는 0이 됩니다."
 
 #: Game/Levels/Bernoulli/L05.lean:16
 msgid "At each output point, the common second-stage mass factors out of the sum over the first draw."
-msgstr "각 출력 지점에서, 두 번째 단계의 공통 질량은 첫 번째 추첨에서 합을 빼고 있습니다."
+msgstr "각 결과 점에서 두 번째 단계의 공통된 질량을 첫 추출에 대한 합 밖으로 묶어 낼 수 있습니다."
 
 #: Game/Levels/Discrete/L08.lean:14
 msgid "At its point"
-msgstr "그 시점"
+msgstr "자신의 점에서"
 
 #: Game/Levels/ENNReal/L09.lean:14
 msgid "At most"
-msgstr "최고"
+msgstr "작거나 같다"
 
 #: Game/Levels/Discrete/L03.lean:14
 #: Game/Levels/UnitInterval/L02.lean:14
@@ -608,44 +659,21 @@ msgstr "1 이하"
 
 #: Game/Levels/ENNReal/L03.lean:14
 msgid "Backwards"
-msgstr "뒤로"
-
-#: Game/Inventory.lean:169
-msgid "Below something finite is finite."
-msgstr "그 아래는 한계가 있는 것이 한계가 있는 것입니다."
-
-#: Game/Inventory.lean:355
-msgid "Ber p is a distribution."
-msgstr "Ber p는 분포입니다."
-
-#: Game/Inventory.lean:343
-msgid "Ber p is two point masses, p at true and σ p at false."
-msgstr "Ber p는 두 점의 질량, p은 true에서, σ p은 false에서입니다."
+msgstr "거꾸로"
 
 #: Game/Levels/Bernoulli.lean:13
 msgid "Bernoulli trials"
 msgstr "베르누이 시행"
 
+#. §0: `•`
 #: Game/Inventory.lean:340
-msgid "Between two numbers, • is the product (from Mathlib)."
-msgstr "두 숫자의 사이에는 • 는 산물 (Mathlib에서) 이다."
-
-#: Game/Inventory.lean:38
-msgid "Bif with false is the second."
-msgstr "이산화탄소 false 제2번입니다."
-
-#: Game/Inventory.lean:35
-msgid "Bif with true is the first."
-msgstr "이산화탄소 true 첫 번째가 될 겁니다."
-
-#: Game/Inventory.lean:414
-msgid "Binomial counts the true in n trials."
-msgstr "이진수는 n 실험에서 true을 계산합니다."
+msgid "Between two numbers, §0 is ordinary multiplication."
+msgstr "두 수 사이에서 §0은 보통의 곱셈입니다."
 
 #. §0: `==`
 #: Game/Levels/Bool/L11.lean:21
 msgid "Boolean equality §0 returns a Boolean. Separate the five claims before checking the two inputs."
-msgstr "볼의 평등 §0 툴리언을 반환합니다. 두 입력값을 확인하기 전에 다섯 개의 주장을 분리하십시오."
+msgstr "불리언 등호 §0는 불리언 값을 돌려줍니다. 다섯 주장을 나눈 다음 두 입력을 확인하세요."
 
 #: Game/Levels/Bool.lean:20
 msgid "Boolean experiments"
@@ -656,95 +684,84 @@ msgid "Boss"
 msgstr "보스"
 
 #: Game/Levels/UnitInterval/L06.lean:14
-msgid "Boss, part 1: p and its rest"
-msgstr "보스, 1부: p 그리고 그 나머지"
+msgid "Boss, part 1: p and its complement"
+msgstr "보스 1부: p와 여확률"
 
 #: Game/Levels/UnitInterval/L07.lean:14
-msgid "Boss, part 2: the rest of the rest"
-msgstr "보스, 2부: 나머지"
-
-#: Game/Levels/Uniform/L08.lean:14
-msgid "Boss: Laplace for a map"
-msgstr "지도를 위한 랩라스"
+msgid "Boss, part 2: the complement of the complement"
+msgstr "보스 2부: 여확률의 여확률"
 
 #. §0: `do_draw`
 #. §1: `do_draw`
 #: Game/Levels/Discrete/L25.lean:14
 msgid "Boss: a §0 block in a §1 block"
-msgstr "보스: §1 블록의 §0 블록"
+msgstr "보스: §1 블록 안의 §0 블록"
+
+#: Game/Levels/Uniform/L08.lean:14
+msgid "Boss: favourable over possible outcomes"
+msgstr "보스: 조건에 맞는 경우의 수 나누기 전체 경우의 수"
 
 #: Game/Levels/Binomial/L17.lean:14
 msgid "Boss: the binomial formula"
-msgstr "최종 과제. 이항분포 공식"
+msgstr "보스: 이항분포 공식"
 
 #: Game/Levels/Hypergeometric/L26.lean:14
 msgid "Boss: the hypergeometric formula"
-msgstr "최종 과제. 초기하분포 공식"
+msgstr "보스: 초기하분포 공식"
 
 #: Game/Levels/Bernoulli/L10.lean:14
 msgid "Boss: two coins, counted"
-msgstr "최종 과제. 동전 두 개의 결과 세기"
-
-#: Game/Levels/Bool/L09.lean:14
-msgid "Both branches the same"
-msgstr "두 가지 가지가 모두 같죠"
+msgstr "보스: 동전 두 개의 성공 횟수"
 
 #: Game/Levels/Discrete/L02.lean:27
 msgid "Both measures are normalized separately. A sum that mixes the two measures need not be one."
-msgstr "두 가지 조치는 각각 정상화된다. 두 가지 방안을 혼합하는 금액은 하나일 필요는 없습니다."
+msgstr "두 측도는 각각 따로 전체 질량이 1입니다. 두 측도의 질량을 섞어 더한 합은 1이 아닐 수 있습니다."
 
 #: Game/Levels/Discrete/L10.lean:16
 msgid "Both measures are normalized, so comparing their masses at true suffices."
-msgstr "두 가지 측정은 정상화되어 있기 때문에 true 충분해요"
-
-#: Game/Inventory.lean:828
-msgid "Brackets in a product."
-msgstr "곱 안에 있는 브레킷"
-
-#: Game/Inventory.lean:110
-msgid "Brackets in sums."
-msgstr "수모로 묶여있어요"
+msgstr "두 측도 모두 전체 질량이 1이므로 true에서의 질량만 비교하면 충분합니다."
 
 #: Game/Levels/Hypergeometric/L20.lean:14
 msgid "By Bools"
-msgstr "Bool의 두 경우로 나누기"
+msgstr "불리언 값에 따라 나누기"
 
 #: Game/Levels/Hypergeometric/L25.lean:14
 msgid "Cancel"
-msgstr "취소"
+msgstr "약분하기"
 
 #: Game/Levels/UnitInterval/L05.lean:16
 msgid "Cancellation in extended nonnegative arithmetic needs a nonzero finite divisor. Check both conditions."
-msgstr "확장된 음이 아닌 실수에서 약분하려면 나누는 수가 유한하고 0이 아니어야 합니다. 두 조건을 모두 확인하세요."
+msgstr "무한대를 포함한 음이 아닌 수의 계산에서 약분하려면 나누는 수가 0이 아니고 유한해야 합니다. 두 조건을 모두 확인하세요."
 
 #: Game/Levels/UnitInterval/L01.lean:16
 msgid "Casting a product or a power into masses preserves the operation. Move the casts to the individual factors."
-msgstr "곱이나 전력을 대량으로 분산하면 작동이 잘 유지됩니다. 각 요소로 캐스트를 옮기십시오."
+msgstr "곱이나 거듭제곱을 질량으로 변환해도 연산은 보존됩니다. 형 변환을 각 인수로 옮기세요."
+
+#. §0: `b`
+#: Game/Levels/Discrete/L07.lean:14
+msgid "Certainly §0"
+msgstr "확실히 §0"
 
 #: Game/Levels/Bernoulli/L03.lean:16
 msgid "Check normalization by summing the two singleton masses. They are complementary."
-msgstr "두 개의 싱글턴 질량을 합하여 정상화를 확인합니다. 서로 보완합니다."
+msgstr "두 한원소집합의 질량을 더해 전체가 1인지 확인하세요. 두 질량을 더하면 1이 됩니다."
 
 #: Game/Levels/Discrete/L06.lean:16
 msgid "Check the mass at each point. The mass at false is already determined by the mass at true."
-msgstr "각 지점에서 질량을 확인하세요. true에서의 질량이 정해지면 false에서의 질량도 정해집니다."
+msgstr "각 점에서 질량을 확인하세요. false의 질량은 true의 질량에 의해 이미 결정됩니다."
 
 #: Game/Levels/Bool/L03.lean:29
 msgid "Check the two possible inputs separately. Each is flipped twice."
-msgstr "두 가지 가능한 입력값을 따로 확인해 보세요. 두 번 뒤집어"
+msgstr "가능한 두 입력을 따로 확인하세요. 각 입력은 두 번 뒤집힙니다."
 
 #. §0: `x`
 #: Game/Levels/Bool/L15.lean:27
 msgid "Check which claims reduce to identities when only the value of §0 is known."
-msgstr "§0의 값만 알려진 경우에 어떤 주장이 정체성으로 줄어든지 확인한다."
-
-#: Game/Inventory.lean:861
-msgid "Choices times orders, with factors a and b."
-msgstr "선택 곱하기 명령, a와 b의 요소로"
+msgstr "§0의 값만 알 때 양변이 같은 식으로 환원되는 주장이 어느 것인지 확인하세요."
 
 #: Game/Levels/Binomial/L13.lean:16
 msgid "Classify lists by their first entry. The resulting recurrence matches Pascal’s identity."
-msgstr "목록들을 첫 번째 항목에 따라 분류한다. 이 결과의 반복은 파스칼의 정체성과 일치합니다."
+msgstr "첫 번째 원소에 따라 리스트를 분류하세요. 이렇게 얻은 점화식은 파스칼의 항등식과 일치합니다."
 
 #: Game/Levels/Discrete/L21.lean:22
 #: Game/Levels/Discrete/L25.lean:28
@@ -758,89 +775,79 @@ msgstr "목록들을 첫 번째 항목에 따라 분류한다. 이 결과의 반
 #: Game/Levels/Binomial/L17.lean:27
 #: Game/Levels/Hypergeometric/L24.lean:27
 msgid "Collect like terms after expanding products."
-msgstr "곱 확장 후 같은 용어를 수집합니다."
+msgstr "곱을 전개한 다음 동류항을 모으세요."
 
 #: Game/Levels/Uniform/L04.lean:16
 msgid "Combine the sum of point masses with the intersection count. Interpret the reciprocal as division."
-msgstr "점량 합을 교차량과 합시다. 상호를 분할으로 해석하라"
+msgstr "점질량의 합과 교집합의 원소 개수를 결합하세요. 역수를 곱하는 것을 나눗셈으로 해석하세요."
 
 #: Game/Levels/Discrete/L24.lean:21
 msgid "Compare mapping the final outcome with mapping the outcome within each branch."
-msgstr "최종 결과를 지도화하고 각각의 분과 내에서 결과를 지도화하는 것과 비교하십시오."
+msgstr "최종 결과를 옮기는 것과 각 분기 안에서 결과를 옮기는 것을 비교하세요."
 
 #: Game/Levels/UnitInterval/L02.lean:16
 msgid "Compare probabilities before converting them to masses. The interval supplies the upper bound."
-msgstr "확률을 대량으로 변환하기 전에 비교해 보세요. 이 구간은 상계를 공급합니다."
+msgstr "질량으로 변환하기 전에 확률끼리 비교하세요. 구간에서 상계를 얻습니다."
 
 #: Game/Levels/Discrete/L06.lean:22
 #: Game/Levels/Bernoulli/L05.lean:21
 #: Game/Levels/Bernoulli/L10.lean:29
 msgid "Compare the two measures at an arbitrary single point."
-msgstr "임의의 단일 지점에서 두 가지 조치를 비교하십시오."
+msgstr "임의의 한 점에서 두 측도를 비교하세요."
 
 #: Game/Levels/Bernoulli/L09.lean:16
 msgid "Condition on the Boolean result. The two contributions use the success and failure weights of the first draw."
-msgstr "볼의 결과 조건 두 개의 기여는 첫 번째 드라에서 성공과 실패 중량을 사용합니다."
+msgstr "불리언 결과에 따라 조건을 나누세요. 두 기여에는 첫 추출의 성공 가중치와 실패 가중치가 쓰입니다."
 
 #: Game/Inventory.lean:480
 msgid "Condition on the first toss. A success leaves one fewer success to count in the remaining trials."
-msgstr "첫 던지기에 대한 조건 성공은 남은 시험에 더 적은 성공을 남깁니다."
+msgstr "첫 번째 던지기의 결과로 조건을 나누세요. 성공하면 나머지 시행에서 세어야 할 성공 횟수가 하나 줄어듭니다."
+
+#. §0: `Finset`
+#: Game/Inventory.lean:558
+msgid "Converting a one-element §0 to a set gives the corresponding singleton set."
+msgstr "원소가 하나인 §0을 집합으로 변환하면 대응하는 한원소집합이 됩니다."
+
+#: Game/Inventory.lean:882
+msgid "Converting a product of natural numbers gives the product of the converted factors."
+msgstr "자연수의 곱을 변환하면 변환한 인수들의 곱이 됩니다."
 
 #: Game/Levels/Hypergeometric/L22.lean:16
 msgid "Count the colour patterns first. For each one, multiply the two falling factorials for the numbered labels."
-msgstr "먼저 색 패턴을 계산해 보세요. 각각의 경우 두 개의 떨어지는 팩토리얼을 번호로 표시된 라벨에 곱해 보세요."
-
-#: Game/Inventory.lean:765
-msgid "Counted in b :: l: in l, and one more if b is a."
-msgstr "b에 계산해 보면 l:l:l, 그리고 b이 a라면 1개 더하면"
+msgstr "먼저 색 패턴의 개수를 세세요. 각 패턴마다 번호가 붙은 이름표에 대한 두 하강 계승을 곱하세요."
 
 #: Game/Levels/Binomial/L13.lean:14
 msgid "Counting"
-msgstr "계산"
+msgstr "개수 세기"
 
 #: Game/Levels/Hypergeometric/L13.lean:14
 msgid "Counting colours"
-msgstr "수색"
+msgstr "색 세기"
 
-#: Game/Inventory.lean:417
-msgid "Counting false in a list."
-msgstr "계산 false 목록에"
+#. §0: `Ber p`
+#: Game/Inventory.lean:388
+msgid "Counting the successes in one trial maps §0 to the numbers 0 and 1."
+msgstr "한 번의 시행에서 성공 횟수를 세면 §0가 수 0과 1로 옮겨집니다."
 
-#: Game/Inventory.lean:471
-msgid "Counting the lists."
-msgstr "리스트를 셀 수 있어"
-
-#: Game/Inventory.lean:408
-msgid "Counting true in a list."
-msgstr "계산 true 목록에"
-
-#: Game/Inventory.lean:735
-msgid "Counting."
-msgstr "계산해"
+#: Game/Levels/Uniform/L03.lean:14
+msgid "Counting with point masses"
+msgstr "점질량으로 세기"
 
 #: Game/Levels/Bool/L16.lean:14
 msgid "De Morgan"
-msgstr "델 모건"
+msgstr "드모르간"
 
 #: Game/Inventory.lean:101
-msgid "De Morgan: not both is one of them not."
-msgstr "둘 다 아닌 것 같네요"
+msgid "De Morgan’s law. The negation of a conjunction is the disjunction of the negations."
+msgstr "드모르간 법칙입니다. 논리곱의 부정은 각 부정의 논리합입니다."
 
 #: Game/Levels/Hypergeometric/L04.lean:14
 msgid "Different first entries"
-msgstr "다른 첫 번째 항목"
+msgstr "서로 다른 첫 원소"
 
 #: Game/Levels/Hypergeometric/L16.lean:14
-msgid "Different rests"
-msgstr "다른 휴식"
-
-#: Game/Levels/Uniform/L03.lean:14
-msgid "Diracs count"
-msgstr "디라크스 수"
-
-#: Game/Inventory.lean:549
-msgid "Diracs count."
-msgstr "디라크스 수치가"
+msgid "Different tails"
+msgstr "서로 다른 꼬리"
 
 #: Game/Levels/Discrete.lean:28
 msgid "Discrete distributions"
@@ -848,19 +855,19 @@ msgstr "이산분포"
 
 #: Game/Levels/Binomial/L02.lean:16
 msgid "Distinguish the first trial from the remaining trials. Add its indicator to the remaining count."
-msgstr "첫 번째 시행과 나머지 시행을 구별 해 보십시오. 그 지표를 나머지 숫자에 추가해 주세요."
+msgstr "첫 번째 시행을 나머지 시행과 구분하세요. 첫 시행의 성공 여부를 1 또는 0으로 나타내어 나머지 성공 횟수에 더합니다."
 
 #: Game/Levels/ENNReal/L06.lean:16
 msgid "Distribute first over the sum on the left and then over the sum on the right."
-msgstr "왼쪽의 합에 먼저 배포하고 오른쪽의 합에 배포합니다."
+msgstr "먼저 왼쪽 합에 분배한 다음 오른쪽 합에 분배하세요."
 
 #: Game/Inventory.lean:552
-msgid "Dividing is multiplying by the inverse."
-msgstr "분배는 역으로 곱하는 것입니다."
+msgid "Dividing by a number is the same as multiplying by its reciprocal."
+msgstr "어떤 수로 나누는 것은 그 역수를 곱하는 것과 같습니다."
 
 #: Game/Levels/Discrete/L10.lean:14
 msgid "Doing nothing"
-msgstr "아무것도 하지 않는"
+msgstr "아무것도 하지 않기"
 
 #. §0: `p`
 #. §1: `p`
@@ -870,131 +877,172 @@ msgstr "아무것도 하지 않는"
 #. §5: `κ`
 #: Game/Levels/Discrete/L17.lean:16
 msgid "Draw a coin with success probability §0. After success, toss another coin with success probability §1. After failure, return failure. Only two consecutive successes can reach the successful output, so its mass is §2. Write the two stages using a draw and its continuation. Verify that the block describes the same law as §3 for any initial measure §4 and continuation §5."
-msgstr "성공 확률이 있는 동전을 당첨하라 §0. 성공 후, 성공 확률로 다른 동전을 던지십시오. §1. 실패 후, 실패로 돌아갑니다. 두 번의 연속적인 성공만이 성공적인 출력을 달성할 수 있으므로 질량은 §2입니다. 이 두 단계를 드로와 그 연속으로 적어라. 블록에서 초기 조치 §4 및 계속된 조치 §5에 대해 §3와 같은 법이 기술되었는지 확인합니다."
+msgstr "성공 확률이 §0인 동전을 던집니다. 성공하면 성공 확률이 §1인 동전을 한 번 더 던지고, 실패하면 실패를 돌려줍니다. 연속으로 두 번 성공해야만 성공이라는 결과에 이르므로 그 질량은 §2입니다. 추출과 그 뒤에 이어지는 실험으로 두 단계를 쓰세요. 임의의 첫 측도 §4와 이어지는 실험 §5에 대해 이 블록이 §3와 같은 분포를 나타냄을 확인하세요."
 
 #: Game/Levels/Discrete/L19.lean:14
-msgid "Draw and give back"
-msgstr "그리고 돌려"
+msgid "Draw and return"
+msgstr "추출하고 그대로 돌려주기"
 
+#: Game/Levels/Discrete/L22.lean:14
+msgid "Drawing a certain outcome"
+msgstr "확실한 결과의 추출"
+
+#. §0: `a`
+#. §1: `a`
+#. §2: `κ a`
+#: Game/Inventory.lean:269
+msgid "Drawing from the point mass at §0 always gives §1, so the experiment continues with §2."
+msgstr "§0에 놓인 점질량에서 추출하면 항상 §1가 나오므로, 실험은 §2로 이어집니다."
+
+#. §0: `P`
+#. §1: `P`
 #: Game/Inventory.lean:258
-msgid "Draw and give back, that is P itself."
-msgstr "그리고 그 다음으로, P 그 자체로"
+msgid "Drawing from §0 and returning the result gives §1 itself."
+msgstr "§0에서 추출하여 그 결과를 그대로 돌려주면 §1 자신이 됩니다."
 
-#: Game/Inventory.lean:624
-msgid "Drawing from nothing: no way."
-msgstr "아무것도 아닌 것에서 그림을 그리는 것은 불가능합니다."
-
-#: Game/Inventory.lean:621
-msgid "Each ball is in the urn."
-msgstr "공은 모두 소방에 있어요"
+#. §0: `P`
+#. §1: `f x`
+#. §2: `P`
+#. §3: `f`
+#: Game/Inventory.lean:261
+msgid "Drawing from §0 and returning §1 is the same as mapping §2 by §3."
+msgstr "§0에서 추출하여 §1를 돌려주는 것은 §2를 §3로 옮기는 것과 같습니다."
 
 #: Game/Levels/Binomial/L09.lean:16
 msgid "Each entry contributes one to exactly one of the counts. Use induction on the list."
-msgstr "각 항목은 정확히 한 개에 기여합니다. 리스트에 귀납법을 사용하세요."
+msgstr "각 원소는 두 개수 중 정확히 하나를 1 늘립니다. 리스트에 대한 귀납법을 사용하세요."
+
+#: Game/Inventory.lean:189
+msgid "Each mass of a probability distribution is at most one."
+msgstr "확률분포의 각 질량은 1 이하입니다."
+
+#. §0: `[0, ∞]`
+#. §1: `⊤`
+#. §2: `∞`
+#: Game/Inventory.lean:192
+msgid "Each mass of a probability distribution is finite. Masses take values in §0, and §1 is another notation for §2."
+msgstr "확률분포의 각 질량은 유한합니다. 질량은 §0에서 값을 가지며, §1은 §2의 다른 표기입니다."
 
 #: Game/Levels/Hypergeometric/L11.lean:16
 msgid "Each ordered list of distinct labels has the same weight. Count just those producing the desired number of successes."
-msgstr "각 분류된 별개의 라벨 목록은 동일한 무게를 가지고 있습니다. 원하는 수를 달성하는 사람들을 계산해 보세요."
+msgstr "서로 다른 이름표로 이루어진 순서 있는 리스트는 모두 가중치가 같습니다. 원하는 성공 횟수가 나오는 리스트만 세세요."
 
 #. §0: `nodupLists S n`
 #. §1: `n`
 #: Game/Inventory.lean:700
 msgid "Each ordered sample in §0 has length §1."
-msgstr "§0에 순서된 샘플마다 길이 §1이 있습니다."
+msgstr "§0에 속한 각 순서 있는 표본의 길이는 §1입니다."
 
 #: Game/Levels/Uniform/L03.lean:16
 msgid "Each point contributes an indicator of membership. Summing these indicators counts the intersection."
-msgstr "각 점마다 회원 지표가 포함되어 있습니다. 이 지표를 합하면 교집합을 계산합니다."
-
-#: Game/Inventory.lean:429
-msgid "Each trial is true or false."
-msgstr "각각의 시행은 true 또는 false입니다."
+msgstr "각 점은 집합에 속하는지를 나타내는 지시함수의 값만큼 기여합니다. 이 값들을 더하면 교집합의 원소 개수가 됩니다."
 
 #: Game/Levels/Discrete/L12.lean:21
 #: Game/Levels/Bernoulli/L05.lean:27
 #: Game/Levels/Bernoulli/L06.lean:27
 #: Game/Levels/Bernoulli/L07.lean:23
 msgid "Evaluate the known cases and remove neutral factors."
-msgstr "알려진 사례를 평가하고 중립적인 요인을 제거하십시오."
+msgstr "값을 아는 경우를 계산하고 항등원을 없애세요."
 
 #: Game/Levels/Bernoulli/L02.lean:16
 msgid "Evaluate the weighted sum at each singleton. Exactly one point mass contributes in each case."
-msgstr "각 싱글턴에 무게가 있는 금액을 평가하십시오. 각각의 경우 정확히 1점 질량이 기여합니다."
+msgstr "각 한원소집합에서 가중합을 계산하세요. 각 경우에 정확히 하나의 점질량만 기여합니다."
+
+#: Game/Inventory.lean:621
+msgid "Every ball belongs to the urn."
+msgstr "모든 공은 항아리에 속합니다."
 
 #: Game/Levels/Hypergeometric/L02.lean:14
 msgid "Every ball is in the urn"
-msgstr "모든 공은 소방에 있습니다"
+msgstr "모든 공은 항아리 안에 있다"
 
 #. §0: `Ber`
 #: Game/Levels/Bernoulli/L04.lean:14
 msgid "Every distribution is a §0"
-msgstr "모든 분포는 §0입니다"
+msgstr "모든 분포는 §0이다"
+
+#. §0: `univ`
+#: Game/Inventory.lean:618
+msgid "Every element of a finite type belongs to §0."
+msgstr "유한 타입의 모든 원소는 §0에 속합니다."
+
+#. §0: `S`
+#. §1: `S`
+#: Game/Inventory.lean:717
+msgid "Every element of an ordered sample from §0 belongs to §1."
+msgstr "§0에서 뽑은 순서 있는 표본의 모든 원소는 §1에 속합니다."
+
+#. §0: `s`
+#. §1: `a`
+#. §2: `s`
+#: Game/Inventory.lean:711
+msgid "Every element of §0 with §1 removed also belongs to §2."
+msgstr "§0에서 §1를 뺀 집합의 모든 원소는 §2에도 속합니다."
 
 #: Game/Levels/Hypergeometric/L21.lean:16
 msgid "Every eligible pattern has the same length and success count. Apply the constant sum rule."
-msgstr "모든 유능한 패턴은 동일한 길이를 가지고 있고 성공수표가 있습니다. 상수수칙을 적용하세요."
+msgstr "조건에 맞는 패턴은 모두 길이와 성공 횟수가 같습니다. 상수 합의 규칙을 적용하세요."
 
-#: Game/Inventory.lean:618
-msgid "Every point lies in univ."
-msgstr "모든 점들은 유니브에 있습니다."
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:301
+msgid "Every number in §0 is at most one."
+msgstr "§0의 모든 수는 1 이하입니다."
+
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:304
+msgid "Every number in §0, read as a mass, is at most one."
+msgstr "§0의 모든 수는 질량으로 보아도 1 이하입니다."
+
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:313
+msgid "Every number in §0, read as a mass, is finite."
+msgstr "§0의 모든 수는 질량으로 보면 유한합니다."
 
 #: Game/Levels/Hypergeometric/L18.lean:16
 msgid "Every qualifying tail leaves the same number of choices for a new first label of the specified colour."
-msgstr "각 자격 취득자 꼬리는 지정된 색상의 새로운 첫 번째 표지를 위해 동일한 선택의 수를 남겨줍니다."
+msgstr "조건에 맞는 꼬리마다, 지정된 색의 새 첫 이름표를 고를 수 있는 가짓수가 같습니다."
+
+#: Game/Inventory.lean:411
+msgid "Every value occurs zero times in the empty list."
+msgstr "빈 리스트에는 어떤 값도 나타나지 않습니다. 즉 모든 값의 개수가 0입니다."
 
 #: Game/Levels/Bool/L17.lean:14
 msgid "Exactly one"
-msgstr "정확히 한 개"
+msgstr "정확히 하나"
 
 #. §0: `f`
 #: Game/Inventory.lean:816
 msgid "Exactly §0 balls in the urn are labelled as failures."
-msgstr "정확히 §0 소용품에 있는 공은 실패로 표시됩니다."
+msgstr "항아리에서 실패로 표시된 공은 정확히 §0개입니다."
 
 #. §0: `t`
 #: Game/Inventory.lean:825
 msgid "Exactly §0 balls in the urn are labelled as successes."
-msgstr "정확히 §0 우른의 공은 성공으로 표시됩니다."
+msgstr "항아리에서 성공으로 표시된 공은 정확히 §0개입니다."
 
 #: Game/Levels/Bool/L17.lean:28
 msgid "Exclusive OR means at least one success and no double success. Which two rows meet both conditions?"
-msgstr "독점적인 수술은 적어도 하나의 성공과 두 배의 성공이 없다는 것을 의미합니다. 두 줄은 어느 두 조건에 해당합니까?"
+msgstr "배타적 OR는 적어도 하나가 성공이고 둘 다 성공은 아니라는 뜻입니다. 두 조건을 모두 만족하는 두 행은 어느 것일까요?"
 
 #: Game/Levels/Discrete/L25.lean:21
 msgid "Expand both orders of evaluating three stages. They sum the same products of path weights."
-msgstr "3단계 평가의 두 순서를 확장합니다. 그들은 같은 길거리의 무게의 산물을 합쳐줍니다."
+msgstr "세 단계를 계산하는 두 가지 순서를 모두 전개하세요. 둘 다 경로 가중치의 같은 곱들을 더합니다."
 
 #: Game/Levels/Bernoulli/L06.lean:16
 msgid "Expand the success probability of the two branches. The balancing assumption identifies the two opposite flows."
-msgstr "두 가지 분자의 성공 확률을 확대합니다. 균형 가정은 두 가지 반대되는 흐름을 식별합니다."
+msgstr "두 분기의 성공 확률을 전개하세요. 균형 가정에 의해 서로 반대 방향인 두 흐름이 같아집니다."
 
 #: Game/Levels/UnitInterval/L04.lean:16
 msgid "Express the complement as one minus the probability, then substitute the given total."
-msgstr "이 합을 1 빼기 확률로 표현하고 주어진 총수를 대체합니다."
+msgstr "여확률을 1에서 확률을 뺀 값으로 나타낸 다음, 주어진 합을 대입하세요."
 
 #: Game/Levels/Hypergeometric/L24.lean:14
 msgid "Factorials"
-msgstr "공장"
-
-#: Game/Inventory.lean:60
-msgid "False and x is false."
-msgstr "거짓이고, x는 false입니다."
-
-#: Game/Inventory.lean:370
-msgid "False counts 0."
-msgstr "거짓은 0으로 계산됩니다."
-
-#: Game/Inventory.lean:66
-msgid "False or x is x."
-msgstr "거짓 또는 x는 x입니다."
+msgstr "계승"
 
 #: Game/Levels/Uniform/L06.lean:16
 msgid "Filtering the sample space only removes points. Intersecting the result with the full space changes nothing."
-msgstr "샘플 공간을 필터링하면 점만 제거됩니다. 전체 공간과 결과를 교차하면 아무것도 변하지 않습니다."
-
-#: Game/Inventory.lean:612
-msgid "Fin n has n points, 0, 1, …, n - 1."
-msgstr "Fin n는 n점, 0, 1, ..., n - 1을 포함합니다."
+msgstr "표본공간에서 원소를 골라내는 일은 점을 없애기만 합니다. 그 결과와 전체 공간의 교집합을 취해도 아무것도 변하지 않습니다."
 
 #: Game/Levels/ENNReal/L09.lean:24
 #: Game/Levels/ENNReal/L10.lean:24
@@ -1027,53 +1075,49 @@ msgstr "Fin n는 n점, 0, 1, ..., n - 1을 포함합니다."
 #: Game/Levels/Hypergeometric/L25.lean:30
 #: Game/Levels/Hypergeometric/L25.lean:33
 msgid "Find a fact whose conclusion matches the current goal."
-msgstr "현재 목표와 일치하는 결론을 가진 사실을 찾아보세요."
+msgstr "결론이 현재 목표와 일치하는 사실을 찾으세요."
 
 #: Game/Levels/Discrete/L13.lean:16
 msgid "Find the unique input mapped to true by negation. Only its mass contributes."
-msgstr "부정으로 true로 매핑된 고유 입력값을 찾아라. 질량이만 기여합니다."
+msgstr "부정했을 때 true가 되는 유일한 입력을 찾으세요. 그 입력의 질량만 기여합니다."
 
 #: Game/Levels/ENNReal/L10.lean:14
 #: Game/Levels/Discrete/L04.lean:14
 msgid "Finite"
-msgstr "끝"
+msgstr "유한성"
 
 #. §0: `p`
 #. §1: `p`
 #. §2: `(1-p)p`
 #: Game/Levels/Discrete/L23.lean:16
 msgid "Flip the first result before applying the second experiment. For a first toss with success probability §0, a second toss after the original failure succeeds with probability §1. Otherwise return failure. The success mass is §2. The proof treats an arbitrary initial map and second experiment."
-msgstr "두번째 실험을 하기 전에 첫 번째 결과를 뒤집어 보세요. 성공 확률이 높은 첫 던지기 §0, 첫 번째 실패가 성공한 후 두 번째 투어 §1. 그렇지 않으면 실패를 반환합니다. 성공 질량은 §2입니다. 증거는 임의의 초기 지도와 두 번째 실험을 다루고 있습니다."
+msgstr "두 번째 실험을 하기 전에 첫 번째 결과를 뒤집습니다. 첫 번째 던지기의 성공 확률이 §0일 때, 원래 결과가 실패였다면 두 번째 던지기는 확률 §1로 성공합니다. 그렇지 않으면 실패를 돌려줍니다. 성공의 질량은 §2입니다. 증명에서는 첫 단계의 함수와 두 번째 실험이 임의인 경우를 다룹니다."
 
 #: Game/Levels/Bool/L03.lean:14
 msgid "Flipped twice"
-msgstr "두 번 뒤집어"
+msgstr "두 번 뒤집기"
 
-#: Game/Inventory.lean:29
-msgid "Flipped twice is not flipped."
-msgstr "두 번 뒤집은 뒤집지는 않습니다."
+#: Game/Levels/Discrete/L11.lean:14
+msgid "Flipped twice in one map"
+msgstr "한 함수 안에서 두 번 뒤집기"
 
 #: Game/Levels/Hypergeometric/L09.lean:16
 msgid "Follow an entry through the head and tail cases. A label left after erasure was already available."
-msgstr "머리와 꼬리 칸을 통해 입구를 따라가세요. 지워진 후 남겨진 라벨은 이미 사용 가능했습니다."
+msgstr "원소가 머리인 경우와 꼬리에 있는 경우를 따라가세요. 지운 뒤에 남은 이름표는 원래부터 사용할 수 있던 것입니다."
 
 #: Game.lean:20
 msgid "Follow the probabilities of successive draws. Derive the binomial formula for independent trials and the hypergeometric formula for sampling without replacement."
-msgstr "연속해서 추출할 때의 확률을 따라가 보세요. 독립시행에서는 이항분포 공식을, 비복원 추출에서는 초기하분포 공식을 유도합니다."
+msgstr "연이은 추출의 확률을 따라가 봅니다. 독립 시행에 대한 이항분포 공식과 비복원추출에 대한 초기하분포 공식을 유도합니다."
 
 #: Game/Levels/Discrete/L20.lean:16
 msgid "For a fixed input, the return is deterministic. Compare the two expressions at true."
-msgstr "고정된 입력값에 대해서는 반환은 결정적입니다. 이 두 표현을 비교해 보세요 true."
-
-#: Game/Inventory.lean:98
-msgid "For a map Bool → Bool, three times is once."
-msgstr "지도를 위해 Bool → Bool3번은 1번입니다."
+msgstr "입력을 고정하면 돌려주는 값은 하나로 정해집니다. true에서 두 식을 비교하세요."
 
 #. §0: `S`
 #. §1: `1 / #S`
 #: Game/Inventory.lean:522
 msgid "For a nonempty finite set §0, each point mass has weight §1 in the uniform law. The empty set gives the zero measure."
-msgstr "비공개 한정 집합의 §0에 대해서는 각 점 질량은 유니폼법에서 무게 §1을 가지고 있습니다. 빈 집합은 0의 측정값을 제공합니다."
+msgstr "공집합이 아닌 유한집합 §0에 대해, 균등분포에서 각 점질량의 가중치는 §1입니다. 공집합이면 영측도가 됩니다."
 
 #. §0: `S`
 #. §1: `uniformOn S`
@@ -1082,7 +1126,7 @@ msgstr "비공개 한정 집합의 §0에 대해서는 각 점 질량은 유니�
 #. §4: `3/6`
 #: Game/Levels/Uniform.lean:13
 msgid "For a nonempty finite set §0, the uniform law §1 gives each element mass §2. Here §3 counts the elements. On a fair six-sided die the even faces have mass §4. To study a function of a draw, count the inputs sent to each possible output. The formula in Lean also makes sense for the empty set, but the resulting zero measure is not a probability distribution."
-msgstr "비공허한 유한 집합에 대하여 §0은 균일법 §1에서 각 요소의 질량을 §2로 부여한다. 여기서 §3는 요소들을 계산합니다. 공평한 6면 무늬의 표면에는 질량이 있습니다. §4. 추첨의 함수를 연구하려면 가능한 출력마다 전송된 입력값을 계산한다. 리안의 공식은 빈 집합에 대해서도 의미가 있지만, 결과 0 측정은 확률 분포가 아닙니다."
+msgstr "공집합이 아닌 유한집합 §0에 대해 균등분포 §1는 각 원소에 질량 §2를 줍니다. 여기서 §3는 원소의 개수입니다. 공정한 정육면체 주사위에서 짝수 눈의 질량은 §4입니다. 추출 결과에 함수를 적용한 값을 알아보려면, 가능한 각 출력으로 보내지는 입력의 개수를 세세요. Lean의 공식은 공집합에 대해서도 의미가 있지만, 그때 얻는 영측도는 확률분포가 아닙니다."
 
 #. §0: `p`
 #. §1: `p`
@@ -1091,17 +1135,24 @@ msgstr "비공허한 유한 집합에 대하여 §0은 균일법 §1에서 각 �
 msgid "For a single toss with success probability §0, success receives weight §1 and failure receives the remaining weight §2.\n"
 "\n"
 "Read the definition as two weighted point masses. The two cases are success and failure."
-msgstr "성공 확률이 있는 한 번의 투기 §0성공은 무게를 얻습니다. §1 그리고 실패는 나머지 무게를 받습니다 §2.\n"
+msgstr "성공 확률이 §0인 한 번의 던지기에서 성공은 가중치 §1를, 실패는 나머지 가중치 §2를 받습니다.\n"
 "\n"
-"두 개의 중량 지점으로 정의를 읽어보십시오. 두 가지 사례는 성공과 실패입니다."
+"정의를 가중치가 붙은 두 점질량으로 읽으세요. 두 경우는 성공과 실패입니다."
+
+#. §0: `S`
+#. §1: `g a = b`
+#. §2: `S`
+#: Game/Inventory.lean:600
+msgid "For a uniform draw from §0, the probability of §1 is the number of favourable elements divided by the size of §2."
+msgstr "§0에서 균등하게 추출할 때 §1일 확률은 조건을 만족하는 원소의 개수를 §2의 크기로 나눈 값입니다."
 
 #: Game/Levels/Discrete/L16.lean:16
 msgid "For each possible intermediate value, collect the weights of all paths to true."
-msgstr "가능한 중간 값마다, true까지의 모든 경로의 무게를 수집한다."
+msgstr "가능한 각 중간값에 대해 true에 이르는 모든 경로의 가중치를 모으세요."
 
 #: Game/Levels/Discrete/L09.lean:16
 msgid "For example, a fair coin mapped to a constant gives that output probability one. Both inputs contribute to the same output. In general, add a mass only when its input maps to the requested result."
-msgstr "예를 들어, 상수에 매핑된 공정한 동전은 출력 확률을 1으로 나타냅니다. 두 입력도 같은 출력으로 기여한다. 일반적으로, 입력값이 요청된 결과에 해당하는 경우에만 질량을 추가한다."
+msgstr "예를 들어 공정한 동전을 상수함수로 옮기면 그 상수의 확률이 1이 됩니다. 두 입력이 모두 같은 출력에 기여하기 때문입니다. 일반적으로는 입력이 원하는 결과로 옮겨질 때에만 그 질량을 더합니다."
 
 #. §0: `p`
 #. §1: `q`
@@ -1118,36 +1169,44 @@ msgid "For independent coins with probabilities §0 and §1, count successes.\n"
 "| 2 | §4 |\n"
 "\n"
 "Compare masses at an arbitrary count. The middle count has two disjoint ways to occur."
-msgstr "확률이 있는 독립된 동전의 경우 §0 그리고 §1성공을 셀 수 있어\n"
+msgstr "확률이 각각 §0와 §1인 독립적인 두 동전에서 성공 횟수를 셉니다.\n"
 "\n"
-"| 카운트 | 확률 |\n"
+"| 횟수 | 확률 |\n"
 "|---|---|\n"
 "| 0 | §2 |\n"
 "| 1 | §3 |\n"
 "| 2 | §4 |\n"
 "\n"
-"무작위로 대량들을 비교해 보세요. 중간 수치는 두 가지 다른 방식으로 이루어집니다."
+"임의의 횟수에서 질량을 비교하세요. 가운데 횟수가 나오는 방법은 서로 겹치지 않는 두 가지입니다."
+
+#. §0: `n`
+#: Game/Inventory.lean:405
+msgid "For one more draw, draw the first entry and then the remaining §0 entries."
+msgstr "한 번 더 추출할 때는 첫 번째 원소를 먼저 뽑은 다음 나머지 §0개의 원소를 뽑습니다."
+
+#. §0: `false`
+#: Game/Inventory.lean:489
+msgid "For one more trial and no successes, every list in the sum starts with §0."
+msgstr "시행이 하나 더 있고 성공이 없으면 합에 나오는 모든 리스트는 §0로 시작합니다."
+
+#: Game/Inventory.lean:385
+msgid "For one more trial, draw it first and add its result to the count of the other trials."
+msgstr "시행을 하나 더할 때는 그 시행을 먼저 뽑고, 그 결과를 나머지 시행의 성공 횟수에 더합니다."
+
+#: Game/Inventory.lean:501
+msgid "For one more trial, no successes occur only if the first trial fails and the remaining trials contain no success."
+msgstr "시행이 하나 더 있을 때 성공이 한 번도 없으려면, 첫 시행이 실패하고 나머지 시행에도 성공이 없어야 합니다."
+
+#. §0: `true`
+#. §1: `false`
+#: Game/Inventory.lean:492
+msgid "For one more trial, split the sum into the lists starting with §0 and those starting with §1."
+msgstr "시행이 하나 더 있으면 합을 §0로 시작하는 리스트와 §1로 시작하는 리스트로 나눕니다."
 
 #. §0: `k`
 #: Game/Inventory.lean:474
 msgid "For the same number of independent trials with the same success probability, every list with §0 successes has the same mass."
-msgstr "성공 확률이 같은 독립시행을 정해진 횟수만큼 할 때, 성공이 §0번인 모든 목록의 질량은 같습니다."
-
-#: Game/Inventory.lean:525
-msgid "From Mathlib: a dirac at a set: the indicator of the set at its point."
-msgstr "매틀리브에서: 집합에 있는 dirac: 집합의 지표가 그 지점에서 있습니다."
-
-#: Game/Inventory.lean:540
-msgid "From Mathlib: a sum of measures, at a set: the sum of the masses."
-msgstr "매틀리브에서: 집합의 측정의 합, 집합의 질량의 합."
-
-#: Game/Inventory.lean:855
-msgid "From Mathlib: choices times orders."
-msgstr "매틀리브에서 선택 곱하기 명령"
-
-#: Game/Inventory.lean:516
-msgid "From Mathlib: the counting measure counts the points of a Finset."
-msgstr "매틀리브에서: 계산 측정은 Finset의 포인트를 계산합니다."
+msgstr "독립 시행의 횟수와 성공 확률이 같으면, 성공이 §0번인 리스트는 모두 같은 질량을 가집니다."
 
 #. §0: `a ∉ []`
 #. §1: `a ∈ [] → False`
@@ -1155,17 +1214,17 @@ msgstr "매틀리브에서: 계산 측정은 Finset의 포인트를 계산합니
 msgid "From a contradiction everything follows. Note that §0 means §1.\n"
 "\n"
 "Membership in the empty list is impossible. Use that contradiction."
-msgstr "모순에서 모든 것이 따른다. §0는 §1을 의미한다는 것을 유의하십시오.\n"
+msgstr "모순에서는 무엇이든 따라 나옵니다. §0는 §1를 뜻한다는 점에 유의하세요.\n"
 "\n"
-"빈 목록에 가입하는 것은 불가능합니다. 그 모순을 사용하세요."
+"빈 리스트에 원소가 속하는 것은 불가능합니다. 이 모순을 사용하세요."
 
 #: Game.lean:18
 msgid "From coin tosses to sampling without replacement"
-msgstr "동전 던지기부터 비복원 추출까지"
+msgstr "동전 던지기에서 비복원추출까지"
 
 #: Game/Levels/Bernoulli/L08.lean:14
-msgid "From sides to numbers"
-msgstr "옆에서 숫자로"
+msgid "From outcomes to numbers"
+msgstr "결과에서 수로"
 
 #: Game/Levels/Hypergeometric/L04.lean:27
 #: Game/Levels/Hypergeometric/L05.lean:27
@@ -1181,11 +1240,7 @@ msgstr "옆에서 숫자로"
 #: Game/Levels/Hypergeometric/L21.lean:24
 #: Game/Levels/Hypergeometric/L22.lean:27
 msgid "Give names to the inputs or assumptions of this implication."
-msgstr "이 의미의 입력이나 가정에 이름을 붙여 주십시오."
-
-#: Game/Inventory.lean:513
-msgid "Given, from Mathlib: the definition of the uniform distribution, the counting measure conditioned on s."
-msgstr "매틀리브에서: 일정한 분포의 정의를 고려하여, s에 조건화된 계산 측정"
+msgstr "이 함의의 입력이나 가정에 이름을 붙이세요."
 
 #. §0: `1, 4, 6, 4, 1`
 #. §1: `p²(1-p)²`
@@ -1193,13 +1248,13 @@ msgstr "매틀리브에서: 일정한 분포의 정의를 고려하여, s에 조
 msgid "Group four independent tosses into two pairs and add their counts. There are §0 paths to the five respective totals. For example the six paths to two successes each have weight §1. Now prove the corresponding identity for arbitrary block sizes.\n"
 "\n"
 "Induct on the first block size. In the successor case, separate its first trial and regroup the two remaining draws."
-msgstr "4개의 독립적인 투어를 2쌍으로 묶고, 그 숫자를 더해 보세요. 5개의 각각 전체에 대한 §0 경로가 있습니다. 예를 들어, 두 가지 성공의 6가지 길은 각각 무게를 가지고 있습니다. §1. 이제 임의 블록 크기의 대응적 인 신원을 증명하십시오.\n"
+msgstr "네 번의 독립적인 던지기를 두 번씩 두 묶음으로 나누고 각 묶음의 성공 횟수를 더합니다. 다섯 가지 합계에 이르는 경로의 수는 차례로 §0입니다. 예를 들어 두 번 성공하는 여섯 경로의 가중치는 각각 §1입니다. 이제 묶음의 크기가 임의일 때 이에 대응하는 등식을 증명하세요.\n"
 "\n"
-"첫 블록 크기에 인덕트 후계자의 경우 첫 번째 시행을 분리하고 나머지 두 개의 드라를 재집합합니다."
+"첫 번째 묶음의 크기에 대한 귀납법을 사용하세요. n + 1인 경우에는 첫 시행을 떼어 내고 나머지 두 추출을 다시 묶으세요."
 
 #: Game/Levels/Hypergeometric/L17.lean:16
 msgid "Group the longer lists by their tails. Count the eligible labels that can be added in front of each tail."
-msgstr "긴 리스트를 꼬리 따라 묶어 보세요. 각 꼬리 앞에 추가할 수 있는 유의성있는 라벨을 셀 수 있다."
+msgstr "더 긴 리스트들을 꼬리에 따라 묶으세요. 각 꼬리의 앞에 추가할 수 있는 이름표를 세세요."
 
 #. §0: `k`
 #. §1: `m`
@@ -1209,54 +1264,151 @@ msgstr "긴 리스트를 꼬리 따라 묶어 보세요. 각 꼬리 앞에 추�
 msgid "Here §0 successes and §1 failures are drawn. The numerator counts favourable unordered samples. The denominator counts all unordered samples of size §2. For a probability interpretation assume §3.\n"
 "\n"
 "Replace each falling factorial by a factorial times a binomial coefficient. The common factorial cancels."
-msgstr "여기 §0 성공과 §1 실패를 당깁니다. 수치는 유리한 무질서 샘플을 계산합니다. 지명표는 크기의 모든 무질서 샘플을 계산합니다. §2. 확률 해석을 위해 §3를 가정한다.\n"
+msgstr "여기서는 성공 §0번과 실패 §1번이 나오도록 뽑습니다. 분자는 조건에 맞는 순서 없는 표본의 개수이고, 분모는 크기가 §2인 모든 순서 없는 표본의 개수입니다. 확률로 해석하려면 §3라고 가정합니다.\n"
 "\n"
-"각각의 떨어지는 가요수를 가요수 곱하기 이진함수로 대체하십시오. 일반적인 공표가 취소됩니다."
+"각 하강 계승을 계승과 이항계수의 곱으로 바꾸세요. 공통된 계승은 약분됩니다."
 
 #: Game/Levels/Hypergeometric/L01.lean:14
 msgid "How many balls"
-msgstr "얼마나 많은 공을"
+msgstr "공은 몇 개일까?"
 
 #: Game/Levels/Hypergeometric/L06.lean:14
 msgid "How many draws"
-msgstr "얼마나 많은 드라들이"
+msgstr "추출하는 방법의 수"
 
+#. §0: `p`
+#. §1: `σ p`
+#: Game/Inventory.lean:316
+msgid "If a mass and §0 add up to one, that mass is the complement §1."
+msgstr "어떤 질량과 §0의 합이 1이면, 그 질량은 여확률 §1입니다."
+
+#. §0: `s`
+#. §1: `s`
+#: Game/Inventory.lean:561
+msgid "If a point belongs to §0, then intersecting §1 with its singleton leaves that singleton."
+msgstr "어떤 점이 §0에 속하면, §1와 그 점의 한원소집합의 교집합은 그 한원소집합입니다."
+
+#: Game/Inventory.lean:846
+msgid "If all lists in a sum of natural numbers contribute the same value, the sum is the number of lists times that value."
+msgstr "자연수의 합에서 모든 리스트가 같은 값을 주면, 합은 리스트의 개수에 그 값을 곱한 것입니다."
+
+#: Game/Inventory.lean:507
+msgid "If all lists in the sum contribute the same value, the sum is the number of lists times that value."
+msgstr "합에 나오는 모든 리스트가 같은 값을 주면, 합은 리스트의 개수에 그 값을 곱한 것입니다."
+
+#. §0: `bif`
+#. §1: `self`
+#. §2: `ite_self`
+#. §3: `and_self`
+#: Game/Inventory.lean:69
+msgid "If both branches are equal, §0 returns that common value whatever the switch is. In Lean names, §1 marks a repeated term, as in §2 and §3."
+msgstr "두 분기가 같으면 스위치의 값과 관계없이 §0는 그 공통된 값을 돌려줍니다. Lean 이름에서 §1는 §2나 §3처럼 같은 항이 반복됨을 나타냅니다."
+
+#. §0: `m`
+#. §1: `m`
+#: Game/Inventory.lean:682
+msgid "If every term of a sum equals §0, the sum is the number of terms times §1."
+msgstr "합의 모든 항이 §0과 같으면, 합은 항의 개수에 §1을 곱한 값입니다."
+
+#. §0: `c`
 #: Game/Inventory.lean:744
-msgid "If c holds: the first."
-msgstr "c이 유효하다면: 첫 번째"
+msgid "If the condition §0 holds, the conditional expression equals its first branch."
+msgstr "조건 §0가 성립하면 조건식은 첫 번째 분기와 같습니다."
 
 #: Game/Levels/Bool/L04.lean:26
 msgid "If the input is false, its negation is true. If the input is true, the first input already suffices."
-msgstr "입력값이 false이라면, 부정값은 true. 입력값이 true이라면, 첫 번째 입력값이 이미 충분합니다."
+msgstr "입력이 거짓이면 그 부정이 참입니다. 입력이 참이면 첫 번째 입력만으로 이미 충분합니다."
+
+#. §0: `false`
+#. §1: `true`
+#. §2: `true`
+#. §3: `false`
+#. §4: `Ber p`
+#: Game/Inventory.lean:364
+msgid "If the mass moving from §0 to §1 equals the mass moving from §2 to §3, then the result still has the distribution §4."
+msgstr "§0에서 §1로 옮겨 가는 질량이 §2에서 §3로 옮겨 가는 질량과 같으면, 결과는 여전히 분포 §4를 따릅니다."
+
+#: Game/Inventory.lean:801
+msgid "If two tails are different, the sets of lists formed by adding a first entry to each are disjoint."
+msgstr "두 꼬리가 서로 다르면, 각각의 맨 앞에 원소를 추가하여 만든 리스트들의 집합은 서로소입니다."
+
+#. §0: `s`
+#. §1: `t`
+#. §2: `s`
+#. §3: `t`
+#. §4: `#t - #s`
+#: Game/Inventory.lean:786
+msgid "If §0 is a subset of §1, removing §2 from §3 leaves §4 elements."
+msgstr "§0가 §1의 부분집합이면, §3에서 §2를 뺀 집합의 원소는 §4개입니다."
+
+#. §0: `b`
+#. §1: `a ≤ b`
+#. §2: `b - (b - a)`
+#. §3: `a`
+#: Game/Inventory.lean:152
+msgid "If §0 is finite and §1, then §2 equals §3."
+msgstr "§0가 유한하고 §1이면 §2는 §3와 같습니다."
+
+#. §0: `p`
+#. §1: `p`
+#. §2: `p`
+#: Game/Inventory.lean:325
+msgid "If §0 is not zero, multiplying by §1 and then dividing by §2 changes nothing."
+msgstr "§0가 0이 아니면, §1를 곱한 뒤 §2로 나누어도 값이 변하지 않습니다."
+
+#. §0: `a ≤ b`
+#. §1: `a`
+#. §2: `b - a`
+#. §3: `b`
+#: Game/Inventory.lean:149
+msgid "If §0, adding §1 to §2 gives §3. The condition is needed because subtraction stops at zero."
+msgstr "§0이면 §1에 §2를 더한 값은 §3입니다. 뺄셈의 결과가 0보다 작아지지 않기 때문에 이 조건이 필요합니다."
+
+#. §0: `k ≤ n`
+#. §1: `n.choose k`
+#. §2: `k`
+#. §3: `n - k`
+#. §4: `n`
+#: Game/Inventory.lean:855
+msgid "If §0, multiplying §1 by the factorials of §2 and §3 gives the factorial of §4."
+msgstr "§0이면, §1에 §2의 계승과 §3의 계승을 곱한 값은 §4의 계승입니다."
+
+#. §0: `c ≠ c'`
+#. §1: `g`
+#. §2: `c`
+#. §3: `c'`
+#: Game/Inventory.lean:837
+msgid "If §0, the elements that §1 sends to §2 and those it sends to §3 form disjoint sets."
+msgstr "§0이면, §1가 §2로 보내는 원소들의 집합과 §3로 보내는 원소들의 집합은 서로소입니다."
+
+#. §0: `a ≠ b`
+#. §1: `a`
+#. §2: `b`
+#: Game/Inventory.lean:655
+msgid "If §0, the lists starting with §1 and the lists starting with §2 form disjoint sets."
+msgstr "§0이면 §1로 시작하는 리스트들의 집합과 §2로 시작하는 리스트들의 집합은 서로소입니다."
 
 #. §0: `self`
 #: Game/Levels/Bool/L09.lean:16
 msgid "In a conditional expression both branches can return the same value. The name §0 in a simplification rule often indicates a repeated argument."
-msgstr "조건적 표현에서 두 가지 가지가 동일한 값을 반환할 수 있습니다. 단순화 규칙의 이름 §0은 종종 반복된 주장을 나타냅니다."
+msgstr "조건식에서 두 분기가 같은 값을 돌려줄 수도 있습니다. 단순화 규칙의 이름에 들어 있는 §0는 흔히 인자가 반복됨을 나타냅니다."
 
-#: Game/Inventory.lean:694
-msgid "In a union: in one of its sets."
-msgstr "조합: 그 집합 중 하나에서"
+#. §0: `b`
+#. §1: `b`
+#: Game/Inventory.lean:777
+msgid "In a list without repeated balls, the number of balls of colour §0 equals the count of §1 in its colour pattern."
+msgstr "공이 중복되지 않는 리스트에서 색이 §0인 공의 개수는 그 색 패턴에 나오는 §1의 개수와 같습니다."
 
-#: Game/Inventory.lean:714
-msgid "In b :: l: b itself, or in l."
-msgstr "b :: l: b 자체 또는 l."
+#. §0: `Bool`
+#. §1: `b`
+#. §2: `!b`
+#: Game/Inventory.lean:195
+msgid "In a probability distribution on §0, the mass at §1 is one minus the mass at §2."
+msgstr "§0 위의 확률분포에서 §1의 질량은 1에서 §2의 질량을 뺀 값입니다."
 
-#: Game/Inventory.lean:711
-msgid "In s without a: in s."
-msgstr "a 없이 s: s에서"
-
-#: Game/Inventory.lean:792
-msgid "In s, with the property p."
-msgstr "s에서, 속성 p"
-
-#: Game/Inventory.lean:644
-msgid "In the image of s: the value of a point of s."
-msgstr "s의 이미지에서: s의 포인트의 값"
-
-#: Game/Inventory.lean:691
-msgid "In {b}: equal to b."
-msgstr "{b}: b에 해당한다."
+#: Game/Inventory.lean:822
+msgid "In a product of three factors, the first two can be swapped."
+msgstr "세 인수의 곱에서 처음 두 인수는 서로 바꿀 수 있습니다."
 
 #. §0: `bif c then a else b`
 #. §1: `c`
@@ -1265,47 +1417,40 @@ msgstr "{b}: b에 해당한다."
 #. §4: `t₁ <;> t₂`
 #: Game/Levels/Bool/L05.lean:16
 msgid "In §0, the switch §1 selects §2 when true and §3 when false. The command §4 applies the second tactic to every goal created by the first."
-msgstr "내 §0, 스위치 §1 선택 §2 언제 true 그리고 §3 언제 false. 명령 §4는 첫 번째 목표가 만든 모든 목표에 두 번째 전술을 적용합니다."
+msgstr "§0에서 스위치 §1는 true이면 §2를, false이면 §3를 선택합니다. 명령 §4는 첫 번째 전술이 만든 모든 목표에 두 번째 전술을 적용합니다."
 
 #: Game/Levels/Hypergeometric/L19.lean:16
 msgid "Induct on the colour pattern. Adding a colour uses one of the remaining labels of that colour."
-msgstr "색상 패턴을 자극합니다. 색을 추가하면 그 색의 나머지 표지 중 하나를 사용합니다."
+msgstr "색 패턴에 대한 귀납법을 사용하세요. 색을 하나 추가하면 그 색의 남은 이름표 중 하나를 사용합니다."
 
 #: Game/Levels/Binomial/L16.lean:16
 msgid "Induct on the length while keeping the requested count arbitrary. Separate zero from successor counts."
-msgstr "요청된 수를 임의로 유지하면서 길이를 유도한다. 후계자 숫자와 0을 분리한다."
+msgstr "구하려는 성공 횟수를 임의로 둔 채 길이에 대한 귀납법을 사용하세요. 횟수가 0인 경우와 k + 1 꼴인 경우를 나누세요."
 
 #: Game/Levels/Binomial/L07.lean:16
 msgid "Induct on the list length. Counting the first result and the rest is precisely the binomial recurrence."
-msgstr "목록 길이를 유도합니다. 첫 번째 결과와 나머지 결과를 계산하는 것은 바로 이중변의 반복입니다."
+msgstr "리스트의 길이에 대한 귀납법을 사용하세요. 첫 번째 결과와 나머지를 세는 것이 바로 이항분포의 점화식입니다."
 
 #: Game/Levels/Hypergeometric/L13.lean:16
 msgid "Induct on the list. With no duplicates, the new head contributes exactly once if its colour matches."
-msgstr "명단에 있는 유도 이중본이 없는 새로운 머리는 색이 일치하는 경우에 한 번만 기여합니다."
+msgstr "리스트에 대한 귀납법을 사용하세요. 중복이 없으므로 새 머리는 색이 맞을 때 정확히 한 번 기여합니다."
 
 #: Game/Levels/Hypergeometric/L06.lean:16
 msgid "Induct on the number of draws, allowing the available label set to change after each draw."
-msgstr "당첨의 수를 입력하여, 각 당첨 후 사용할 수 있는 라벨을 변경할 수 있도록 한다."
+msgstr "추출할 때마다 사용할 수 있는 이름표의 집합이 바뀔 수 있도록 하면서, 추출 횟수에 대한 귀납법을 사용하세요."
 
 #: Game/Levels/Hypergeometric/L07.lean:16
 msgid "Induct on the number of draws. Membership in the successor case gives a head and a shorter tail."
-msgstr "드래그 수를 유도한다. 후계자의 경우 회원으로 가입하면 머리와 꼬리가 짧아집니다."
+msgstr "추출 횟수에 대한 귀납법을 사용하세요. n + 1인 경우, 집합에 속한다는 사실에서 머리와 더 짧은 꼬리를 얻습니다."
 
 #: Game/Levels/Binomial/L11.lean:16
 msgid "Induct on the observed list. Independence gives a product of the first probability and the tail probability."
-msgstr "관찰된 목록에 대한 유도 독립성은 첫 번째 확률과 꼬리 확률의 곱을 제공합니다."
+msgstr "관측된 리스트에 대한 귀납법을 사용하세요. 독립성에 의해 첫 원소의 확률과 꼬리의 확률의 곱이 됩니다."
 
-#: Game/Inventory.lean:600
-msgid "Laplace for a map."
-msgstr "지도를 찾아볼 수 있는 장소"
-
-#: Game/Inventory.lean:655
-msgid "Lists with different first entries are different."
-msgstr "다른 첫 항목이 있는 목록은 다릅니다."
-
-#: Game/Inventory.lean:801
-msgid "Lists with different rests are different."
-msgstr "다른 휴식처의 목록은 다릅니다."
+#. §0: `S`
+#: Game/Inventory.lean:579
+msgid "Intersecting §0 with a selection of its own elements gives that selection."
+msgstr "§0와, 그 원소 중 일부를 골라 만든 집합의 교집합은 고른 그 집합입니다."
 
 #: Game/Levels/Bool/L09.lean:25
 #: Game/Levels/Bool/L09.lean:28
@@ -1516,11 +1661,50 @@ msgstr "다른 휴식처의 목록은 다릅니다."
 #: Game/Levels/Hypergeometric/L26.lean:38
 #: Game/Levels/Hypergeometric/L26.lean:41
 msgid "Look for a matching side of an equality. A left arrow rewrites in the reverse direction."
-msgstr "평등의 일치하는 측면을 찾으세요. 왼쪽 화살표는 역 방향으로 다시 쓰인다."
+msgstr "등식에서 목표와 맞는 변을 찾으세요. 왼쪽 화살표를 쓰면 반대 방향으로 다시 씁니다."
 
-#: Game/Inventory.lean:762
-msgid "Mapped: the entry in front, then the rest."
-msgstr "지도: 앞쪽 입구, 그리고 나머지는"
+#: Game/Levels/Discrete/L14.lean:14
+msgid "Mapping a certain outcome"
+msgstr "확실한 결과 옮기기"
+
+#: Game/Inventory.lean:741
+msgid "Mapping a function over the empty list gives the empty list."
+msgstr "빈 리스트의 각 원소에 함수를 적용해도 빈 리스트입니다."
+
+#: Game/Inventory.lean:227
+msgid "Mapping a measure by the identity function changes nothing."
+msgstr "항등함수로 측도를 옮겨도 아무것도 변하지 않습니다."
+
+#: Game/Inventory.lean:246
+msgid "Mapping a probability distribution by a constant function puts all the mass on one point."
+msgstr "상수함수로 확률분포를 옮기면 모든 질량이 한 점에 모입니다."
+
+#: Game/Inventory.lean:373
+msgid "Mapping a sum of two measures gives the sum of the mapped measures."
+msgstr "두 측도의 합을 옮기면 각각 옮긴 측도의 합이 됩니다."
+
+#. §0: `f`
+#. §1: `g`
+#: Game/Inventory.lean:249
+msgid "Mapping by §0 and then by §1 is the same as mapping once by their composition."
+msgstr "§0로 옮긴 다음 §1로 옮기는 것은 두 함수의 합성으로 한 번에 옮기는 것과 같습니다."
+
+#. §0: `f`
+#. §1: `f x`
+#: Game/Inventory.lean:272
+msgid "Mapping the first draw by §0 is the same as using §1 in the second stage."
+msgstr "첫 번째 추출을 §0로 옮기는 것은 두 번째 단계에서 §1를 사용하는 것과 같습니다."
+
+#. §0: `a`
+#. §1: `f`
+#. §2: `f a`
+#: Game/Inventory.lean:243
+msgid "Mapping the point mass at §0 by §1 gives the point mass at §2."
+msgstr "§0에 놓인 점질량을 §1로 옮기면 §2에 놓인 점질량이 됩니다."
+
+#: Game/Inventory.lean:275
+msgid "Mapping the result of a two-stage experiment is the same as mapping the result of its second stage."
+msgstr "2단계 실험의 결과를 옮기는 것은 두 번째 단계의 결과를 옮기는 것과 같습니다."
 
 #: Game/Levels/ENNReal/L10.lean:21
 #: Game/Levels/Discrete/L04.lean:21
@@ -1551,323 +1735,227 @@ msgstr "지도: 앞쪽 입구, 그리고 나머지는"
 #: Game/Levels/Hypergeometric/L21.lean:30
 #: Game/Levels/Hypergeometric/L22.lean:24
 msgid "Match the conclusion of a rule with the goal, then prove its premises."
-msgstr "규칙의 결론과 목표를 일치시켜 그 원리를 증명해 보세요."
+msgstr "규칙의 결론을 목표와 맞춘 다음 그 전제들을 증명하세요."
 
 #: Game/Levels/Binomial/L07.lean:14
 msgid "Mid-boss: binomial counts"
-msgstr "중부: 쌍명수"
+msgstr "중간 보스: 이항분포의 횟수"
 
 #: Game/Levels/Hypergeometric/L19.lean:14
 msgid "Mid-boss: count the numbered lists"
-msgstr "중부 상장: 번호가 있는 리스트를 셀 수 있다"
+msgstr "중간 보스: 번호가 붙은 리스트 세기"
 
 #: Game/Levels/Hypergeometric/L11.lean:14
 msgid "Mid-boss: counting"
-msgstr "중부: 계산"
+msgstr "중간 보스: 개수 세기"
 
 #: Game/Levels/Binomial/L11.lean:14
 msgid "Mid-boss: the mass of a list"
-msgstr "중간 보스: 목록의 질량"
+msgstr "중간 보스: 리스트의 질량"
 
 #: Game/Levels/Hypergeometric/L25.lean:16
 msgid "Move casts through products before cancelling. The common natural factor is nonzero and has finite mass."
-msgstr "약분하기 전에 곱의 각 인수에 형 변환을 적용하세요. 공통인 자연수 인수는 0이 아니며 질량이 유한합니다."
+msgstr "약분하기 전에 형 변환을 곱의 각 인수로 옮기세요. 공통된 자연수 인수는 0이 아니고 질량으로서 유한합니다."
 
 #: Game/Levels/UnitInterval/L01.lean:22
 #: Game/Levels/Hypergeometric/L25.lean:21
 msgid "Move the conversion through products and powers."
-msgstr "곱과 힘을 통해 변환을 움직여라."
+msgstr "변환을 곱과 거듭제곱 안쪽으로 옮기세요."
 
+#: Game/Inventory.lean:122
+msgid "Multiplication distributes over a sum in the left factor."
+msgstr "왼쪽 인수가 합이면 곱셈을 그 합에 분배할 수 있습니다."
+
+#: Game/Inventory.lean:125
+msgid "Multiplication distributes over a sum in the right factor."
+msgstr "오른쪽 인수가 합이면 곱셈을 그 합에 분배할 수 있습니다."
+
+#: Game/Inventory.lean:828
+msgid "Multiplication is associative, so the factors of a product can be regrouped."
+msgstr "곱셈은 결합법칙을 만족하므로 곱의 인수들을 다르게 묶을 수 있습니다."
+
+#: Game/Levels/UnitInterval/L05.lean:14
+msgid "Multiply, then divide"
+msgstr "곱한 다음 나누기"
+
+#. §0: `c`
+#. §1: `c`
+#: Game/Inventory.lean:337
+msgid "Multiplying a measure by §0 multiplies each of its masses by §1."
+msgstr "측도에 §0를 곱하면 각 질량에 §1가 곱해집니다."
+
+#: Game/Inventory.lean:131
+msgid "Multiplying by one on the left changes nothing."
+msgstr "왼쪽에 1을 곱해도 값이 변하지 않습니다."
+
+#: Game/Inventory.lean:113
+msgid "Multiplying by one on the right changes nothing."
+msgstr "오른쪽에 1을 곱해도 값이 변하지 않습니다."
+
+#: Game/Inventory.lean:134
+msgid "Multiplying by zero on the left gives zero."
+msgstr "왼쪽에 0을 곱하면 0이 됩니다."
+
+#: Game/Inventory.lean:116
+msgid "Multiplying by zero on the right gives zero."
+msgstr "오른쪽에 0을 곱하면 0이 됩니다."
+
+#. §0: `b`
+#. §1: `b`
+#. §2: `b`
+#. §3: `∞`
 #: Game/Inventory.lean:322
-msgid "Multiplied and divided away: for b neither 0 nor ∞."
-msgstr "곱하고 나눈: b에 대해 0도 ∞도 없습니다."
+msgid "Multiplying by §0 and then dividing by §1 cancels when §2 is neither 0 nor §3."
+msgstr "§2가 0도 §3도 아니면, §0를 곱한 뒤 §1로 나눌 때 서로 약분됩니다."
 
 #: Game/Levels/ENNReal/L06.lean:14
 msgid "Multiplying out"
-msgstr "배제"
+msgstr "곱을 전개하기"
 
-#: Game/Inventory.lean:122
-msgid "Multiplying out a sum."
-msgstr "수를 곱하는 것"
-
-#: Game/Inventory.lean:125
-msgid "Multiplying out, from the left."
-msgstr "왼쪽에서 배수합니다."
+#: Game/Inventory.lean:29
+msgid "Negating a Boolean twice gives back the original value."
+msgstr "불리언 값을 두 번 부정하면 원래 값으로 돌아옵니다."
 
 #: Game/Levels/Bool/L10.lean:16
 msgid "Negating the switch swaps the branches. Check each position of the switch."
-msgstr "스위치를 부정하면 지부가 바뀌죠 스위치의 위치를 확인해"
+msgstr "스위치를 부정하면 분기가 서로 바뀝니다. 스위치의 두 값을 각각 확인하세요."
+
+#. §0: `c`
+#: Game/Inventory.lean:72
+msgid "Negating the switch §0 swaps the two branches."
+msgstr "스위치 §0를 부정하면 두 분기가 서로 바뀝니다."
+
+#: Game/Levels/Bool/L02.lean:14
+msgid "Negation"
+msgstr "부정"
+
+#. §0: `do_draw`
+#. §1: `do_draw`
+#: Game/Inventory.lean:278
+msgid "Nested §0 blocks can be flattened into a single §1 block."
+msgstr "중첩된 §0 블록은 하나의 §1 블록으로 펼칠 수 있습니다."
 
 #: Game/Levels/Bool/L07.lean:14
-msgid "Never both"
-msgstr "둘 다 절대"
-
-#: Game/Inventory.lean:747
-msgid "No Bools, one list, the empty one."
-msgstr "툴리스가 없어, 한 명만 있고 빈 명단이 있어요."
-
-#: Game/Inventory.lean:679
-msgid "No ball drawn: one way."
-msgstr "공이 뽑히지 않고, 한 가지로"
+msgid "Never both true"
+msgstr "동시에 참일 수는 없다"
 
 #: Game/Levels/Hypergeometric/L10.lean:14
 msgid "No ball twice"
-msgstr "두 번은 공이 안 돼"
-
-#: Game/Inventory.lean:729
-msgid "No ball twice."
-msgstr "두 번은 볼이 안 돼"
+msgstr "같은 공은 두 번 나오지 않는다"
 
 #: Game/Levels/Hypergeometric/L12.lean:14
 msgid "No draw, no colours"
-msgstr "무늬가 없고 색도 없습니다"
+msgstr "추출이 없으면 색도 없다"
 
-#: Game/Inventory.lean:676
-msgid "No draw, one list, the empty one."
-msgstr "승부차기 없이 1개의 목록이 빈 목록입니다."
-
-#: Game/Inventory.lean:402
-msgid "No draw: the empty list."
-msgstr "추첨이 없습니다. 빈 목록입니다."
-
-#: Game/Inventory.lean:753
-msgid "No point has the property False."
-msgstr "부재가 거짓이라는 것은 의미가 없습니다."
-
-#: Game/Inventory.lean:641
-msgid "No point in common: what is in s is not in t."
-msgstr "공통점이 없습니다. s에 있는 것은 t에 있는 것이 아닙니다."
-
-#: Game/Inventory.lean:774
-msgid "No point of s has p exactly when the points of s with p form the empty set."
-msgstr "s의 어느 점도 s의 점과 s의 점들이 p을 가진 빈 집합을 형성할 때 정확히 p를 가지고 있지 않습니다."
-
-#: Game/Inventory.lean:726
-msgid "No repetition in a :: l: a is not in l, and no repetition in l."
-msgstr "a 에 반복이 없습니다 :: l: a 는 l 에 반복이 없으며, l 에 반복도 없습니다."
-
-#: Game/Inventory.lean:382
-msgid "No throw, surely 0."
-msgstr "던진 건 안 돼, 0이네"
+#: Game/Inventory.lean:708
+msgid "No element belongs to the empty list."
+msgstr "빈 리스트에 속하는 원소는 없습니다."
 
 #: Game/Levels/Binomial/L01.lean:14
 msgid "No trial"
-msgstr "시행 횟수가 0일 때"
-
-#: Game/Inventory.lean:486
-msgid "No trial has k + 1 times true: an empty sum."
-msgstr "어떤 시행도 k + 1 곱하기 true: 빈 금액이 없습니다."
-
-#: Game/Inventory.lean:453
-msgid "No trial: no list with a true."
-msgstr "시행은 없습니다. true의 목록은 없습니다."
-
-#: Game/Inventory.lean:450
-msgid "No trial: one list, the empty one."
-msgstr "시행은 없습니다. 한 명 목록, 빈 목록입니다."
-
-#: Game/Inventory.lean:483
-msgid "No trial: only the empty list."
-msgstr "시행은 없습니다. 빈 목록만요."
-
-#: Game/Inventory.lean:456
-msgid "No true: false in front."
-msgstr "true: false 앞쪽"
-
-#: Game/Inventory.lean:462
-msgid "None of n: one way."
-msgstr "그 중 n한 가지 방법"
-
-#: Game/Levels/Bool/L02.lean:14
-msgid "Not"
-msgstr "아니"
-
-#: Game/Inventory.lean:240
-msgid "Not brings the mass at false to true."
-msgstr "질량을 가져오지 않습니다 false 이 true."
-
-#: Game/Inventory.lean:16
-msgid "Not false is true."
-msgstr "false은 true이 아닙니다."
-
-#: Game/Inventory.lean:13
-msgid "Not true is false."
-msgstr "true은 false이 아닙니다."
+msgstr "시행이 없을 때"
 
 #: Game/Levels/Hypergeometric/L08.lean:14
 msgid "Nothing in the empty list"
-msgstr "빈 목록에는 아무것도 없습니다"
+msgstr "빈 리스트에는 아무것도 없다"
 
-#: Game/Inventory.lean:708
-msgid "Nothing is in the empty list."
-msgstr "빈 목록에는 아무것도 없습니다."
-
-#: Game/Inventory.lean:411
-msgid "Nothing to count in the empty list."
-msgstr "빈 목록에 셀 수 있는 게 없어요."
-
-#: Game/Inventory.lean:756
-msgid "Nothing: no points."
-msgstr "아무것도, 포인트가 없습니다."
-
-#: Game/Inventory.lean:738
-msgid "Of one point, those with the property p."
-msgstr "한 가지의 점, 재산이 있는 사람들은 p."
+#. §0: `Bool`
+#. §1: `Fin n`
+#. §2: `IsProbabilityMeasure P`
+#: Game/Inventory.lean:183
+msgid "On a finite space such as §0 or §1, §2 says that the masses of all points add up to one."
+msgstr "§0이나 §1 같은 유한 공간에서 §2는 모든 점의 질량을 더하면 1이라는 뜻입니다."
 
 #: Game/Levels/Bernoulli/L04.lean:16
 msgid "On two outcomes a normalized measure is determined by the success probability alone."
-msgstr "두 가지 결과에서 정상화된 측정은 성공 확률만으로 결정된다."
-
-#: Game/Levels/Hypergeometric/L17.lean:14
-msgid "One Bool more in front, counted"
-msgstr "1개 Bool 앞쪽은 더 많고,"
-
-#: Game/Inventory.lean:807
-msgid "One Bool more in front, counted: a ball with that Bool, not yet in the list."
-msgstr "1개 Bool 앞으로 더 많은, 계산: 그 공 Bool아직 목록에 포함되지 않았습니다."
+msgstr "결과가 두 가지이면 전체 질량이 1인 측도는 성공 확률만으로 결정됩니다."
 
 #: Game/Levels/Hypergeometric/L18.lean:14
 msgid "One ball more"
-msgstr "한 공 더"
-
-#: Game/Inventory.lean:813
-msgid "One ball more."
-msgstr "한 공 더"
-
-#: Game/Levels/Discrete/L06.lean:14
-msgid "One bar is enough"
-msgstr "한 바가 충분해"
-
-#: Game/Inventory.lean:405
-msgid "One draw in front, then n more."
-msgstr "한 번 앞선 승부차기 n 더 많은 것"
-
-#: Game/Inventory.lean:673
-msgid "One draw more, counted: for each ball a in front, the lists from the urn without it."
-msgstr "한 번 더 추첨하고, 계산하면: 앞의 공마다 1개, 그 없는 공은 우른에서 나온 목록입니다."
-
-#: Game/Inventory.lean:819
-msgid "One draw more: one factor more."
-msgstr "한 번 더 추첨: 한 번 더 요인이 있습니다."
-
-#: Game/Inventory.lean:426
-msgid "One entry in front: one longer."
-msgstr "앞엔 한 입장이 더 길어"
+msgstr "공 하나 더"
 
 #: Game/Inventory.lean:172
 msgid "One is finite."
-msgstr "하나는 끝입니다."
+msgstr "1은 유한합니다."
 
 #: Game/Levels/ENNReal/L10.lean:16
 msgid "One is finite. A mass bounded above by one therefore cannot be infinite."
-msgstr "하나는 끝입니다. 따라서 1로 유계인 질량은 무한할 수 없습니다."
+msgstr "1은 유한합니다. 따라서 1 이하인 질량은 무한대일 수 없습니다."
+
+#: Game/Levels/Discrete/L06.lean:14
+msgid "One mass is enough"
+msgstr "질량 하나면 충분하다"
+
+#: Game/Levels/Hypergeometric/L17.lean:14
+msgid "One more colour in front"
+msgstr "맨 앞에 색 하나 더"
+
+#: Game/Inventory.lean:819
+msgid "One more draw multiplies the falling factorial by one more factor."
+msgstr "한 번 더 추출하면 하강 계승에 인수가 하나 더 곱해집니다."
 
 #: Game/Levels/Binomial/L08.lean:14
 msgid "One more in front"
-msgstr "한 번 더 앞"
-
-#: Game/Inventory.lean:420
-msgid "One more in front, one more factor."
-msgstr "한 가지 더 앞면, 한 가지 더 팩터."
-
-#: Game/Inventory.lean:477
-msgid "One more: after the move 1 + f, the mass at k + 1 is the mass of f at k."
-msgstr "1 + 1 이동 후 f, 질량은 k + 1은 f 이 경우 k."
+msgstr "맨 앞에 하나 더"
 
 #: Game/Levels/Uniform/L05.lean:14
 msgid "One point"
-msgstr "한 가지 점"
-
-#: Game/Inventory.lean:570
-msgid "One point of S."
-msgstr "1 점 S."
-
-#: Game/Inventory.lean:685
-msgid "One point taken out of s."
-msgstr "s에서 한 점 빼고"
-
-#: Game/Inventory.lean:558
-msgid "One point: as a Finset made a set, or as a set."
-msgstr "하나의 점: Finset가 집합을 만들거나 집합으로 만들 때"
-
-#: Game/Inventory.lean:385
-msgid "One throw more."
-msgstr "한 번 더 던지"
+msgstr "한 점"
 
 #: Game/Levels/ENNReal/L05.lean:14
 msgid "One times, zero times"
-msgstr "한 번, 0번"
-
-#: Game/Inventory.lean:131
-msgid "One times."
-msgstr "한 번만"
+msgstr "1 곱하기, 0 곱하기"
 
 #: Game/Levels/Binomial/L02.lean:14
 #: Game/Levels/Binomial/L15.lean:14
 msgid "One trial more"
-msgstr "한 번 더 시행하기"
-
-#: Game/Inventory.lean:489
-msgid "One trial more, no true: false in front."
-msgstr "한 번의 시행 더, true: false 앞면이 없습니다."
-
-#: Game/Inventory.lean:501
-msgid "One trial more, no true: the first is false (as the level before, with 0)."
-msgstr "한 번의 시험 더 이상, true가 없습니다. 첫 번째는 false입니다."
-
-#: Game/Inventory.lean:459
-#: Game/Inventory.lean:492
-msgid "One trial more: true in front, or false in front."
-msgstr "한 번의 시행 더: true 앞, 또는 false 앞."
+msgstr "시행 하나 더"
 
 #: Game/Levels/Binomial/L06.lean:14
 msgid "One trial, as a list"
-msgstr "한 번의 시행, 목록으로"
+msgstr "리스트로 나타낸 한 번의 시행"
 
 #: Game/Levels/Binomial/L03.lean:14
 msgid "One trial, counted"
-msgstr "한 번의 시행, 계산"
-
-#: Game/Inventory.lean:388
-msgid "One trial, counted."
-msgstr "한 번의 시행, 계산"
-
-#: Game/Inventory.lean:567
-msgid "One, as a mass."
-msgstr "1번은 질서로"
+msgstr "한 번의 시행에서 세기"
 
 #. §0: `S`
 #: Game/Levels/Hypergeometric/L09.lean:14
 msgid "Only points of §0"
-msgstr "다만 §0의 사항만"
+msgstr "§0의 점들뿐"
 
-#: Game/Inventory.lean:876
-msgid "Ordered: k! orders of each choice."
-msgstr "각 선택을 나열하는 순서는 k!가지입니다."
+#. §0: `k + 1`
+#. §1: `n + 1`
+#. §2: `n + 1`
+#. §3: `k`
+#. §4: `n`
+#: Game/Inventory.lean:627
+msgid "Ordered draws of §0 objects from §1 have §2 choices for the first draw, followed by §3 draws from the remaining §4."
+msgstr "§1개의 대상에서 §0개를 순서대로 뽑을 때, 첫 번째 추출에는 §2가지 선택이 있고, 이어서 남은 §4개에서 §3개를 뽑습니다."
 
 #: Game/Levels/Hypergeometric/L05.lean:16
 msgid "Partition by the first label. Adding the sizes works because different first labels give disjoint collections."
-msgstr "첫 번째 라벨에 의해 파티션 크기를 더하면 효과가 있습니다. 왜냐하면 다른 첫 번째 라벨은 서로 다른 컬렉션을 제공합니다."
+msgstr "첫 번째 이름표에 따라 나누세요. 첫 이름표가 다르면 모임이 서로소이므로 크기를 더할 수 있습니다."
 
 #: Game/Levels/Binomial/L15.lean:16
 msgid "Partition by the first toss. A success leaves one fewer success to find in the tail."
-msgstr "첫 던진 끝에 갈라져 성공은 1명이 더 적은 성공을 잇는 데 남겨두고 있습니다."
+msgstr "첫 번째 던지기의 결과에 따라 나누세요. 성공하면 꼬리에서 찾아야 할 성공이 하나 줄어듭니다."
 
 #: Game/Levels/Hypergeometric/L20.lean:16
 msgid "Partition numbered lists by their colour patterns. Distinct patterns cannot describe the same list."
-msgstr "색상 패턴에 따라 번호를 나열한 목록 서로 다른 패턴은 같은 목록을 설명할 수 없습니다."
+msgstr "번호가 붙은 리스트를 색 패턴에 따라 나누세요. 서로 다른 패턴이 같은 리스트를 나타낼 수는 없습니다."
 
 #: Game/Levels/Discrete/L18.lean:21
 msgid "Partition the paths by the first Boolean result. Each path contributes a product of two masses."
-msgstr "첫 번째 볼 결과로 경로를 나눌 수 있습니다. 각 경로는 두 개의 질량의 산소를 공헌합니다."
+msgstr "첫 번째 불리언 결과에 따라 경로를 나누세요. 각 경로는 두 질량의 곱만큼 기여합니다."
 
 #: Game/Inventory.lean:468
-msgid "Pascal's triangle."
-msgstr "파스칼의 삼각형"
+msgid "Pascal’s identity. Each entry of Pascal’s triangle is the sum of the two entries above it."
+msgstr "파스칼의 항등식입니다. 파스칼의 삼각형에서 각 수는 바로 위에 있는 두 수의 합입니다."
 
 #: Game/Levels/ENNReal/L09.lean:16
 msgid "Place the smaller term first in the sum, then use that adding nonnegative mass can only increase it."
-msgstr "더 작은 용어를 먼저 합에 넣고, 부정적 질량을 추가하면 그 질량을 증가시킬 수 있다는 것을 사용하십시오."
+msgstr "합에서 더 작은 항을 앞에 놓은 다음, 음이 아닌 질량을 더하면 값이 커지거나 그대로라는 사실을 사용하세요."
 
 #. §0: `revert f b; decide`
 #. §1: `(f : Bool → Bool) (b : Bool) : f (f b) = b`
@@ -1884,7 +1972,7 @@ msgid "Predict which of these statements the single tactic sequence §0 proves. 
 "3. §3\n"
 "4. §4\n"
 "5. §5"
-msgstr "이 중 어느 진술이 단일 전술 수열 §0에서 증명되는지 예측해 보세요. true 진술은 여전히 다른 증거를 필요로 할 수 있습니다. 그 다음, 일치하는 결론의 합성을 증명해 보세요.\n"
+msgstr "다음 명제 가운데 전술열 §0만으로 증명되는 것을 예측하세요. 참인 명제라도 다른 증명이 필요할 수 있습니다. 그런 다음 해당하는 결론들의 논리곱을 증명하세요.\n"
 "\n"
 "1. §1\n"
 "2. §2\n"
@@ -1908,7 +1996,7 @@ msgid "Predict which of these statements the single tactic sequence §0 proves. 
 "5. §5\n"
 "\n"
 "A rewrite uses the first matching sum. Changing the order of the outer summands can be enough."
-msgstr "이 중 어느 진술이 단일 전술 수열 §0에서 증명되는지 예측해 보세요. true 진술은 여전히 다른 증거를 필요로 할 수 있습니다. 그 다음, 일치하는 결론의 합성을 증명해 보세요.\n"
+msgstr "다음 명제 가운데 전술열 §0만으로 증명되는 것을 예측하세요. 참인 명제라도 다른 증명이 필요할 수 있습니다. 그런 다음 해당하는 결론들의 논리곱을 증명하세요.\n"
 "\n"
 "1. §1\n"
 "2. §2\n"
@@ -1916,7 +2004,7 @@ msgstr "이 중 어느 진술이 단일 전술 수열 §0에서 증명되는지 
 "4. §4\n"
 "5. §5\n"
 "\n"
-"다시 쓰면 첫 번째 일치하는 수를 사용합니다. 외부 소집의 순서를 변경하면 충분할 수 있습니다."
+"다시 쓰기는 패턴에 맞는 첫 번째 합에 적용됩니다. 가장 바깥쪽 합의 두 항만 바꾸어도 충분할 수 있습니다."
 
 #. §0: `cases x <;> rfl`
 #. §1: `(x : Bool) : (x && x) = x`
@@ -1934,7 +2022,7 @@ msgid "Predict which of these statements the single tactic sequence §0 proves. 
 "4. §4\n"
 "5. §5\n"
 "6. §6"
-msgstr "이 중 어느 진술이 단일 전술 수열 §0에서 증명되는지 예측해 보세요. true 진술은 여전히 다른 증거를 필요로 할 수 있습니다. 그 다음, 일치하는 결론의 합성을 증명해 보세요.\n"
+msgstr "다음 명제 가운데 전술열 §0만으로 증명되는 것을 예측하세요. 참인 명제라도 다른 증명이 필요할 수 있습니다. 그런 다음 해당하는 결론들의 논리곱을 증명하세요.\n"
 "\n"
 "1. §1\n"
 "2. §2\n"
@@ -1945,7 +2033,7 @@ msgstr "이 중 어느 진술이 단일 전술 수열 §0에서 증명되는지 
 
 #: Game/Levels/UnitInterval/L01.lean:14
 msgid "Probabilities as masses"
-msgstr "대량으로 확률"
+msgstr "질량으로 본 확률"
 
 #: Game/Levels/UnitInterval.lean:10
 msgid "Probabilities from zero to one"
@@ -1959,11 +2047,11 @@ msgstr "0에서 1까지의 확률"
 #. §5: `2 - 3 = 0`
 #: Game/Levels/ENNReal.lean:16
 msgid "Probabilities of disjoint events add. If their probabilities are §0 and §1, their union has probability §2. A general measure can also have infinite total mass. Lean uses §3 for the nonnegative reals together with infinity §4. Subtraction stops at zero, so §5 in this type. In particular, cancellation needs care. Adding finite mass to infinity still gives infinity."
-msgstr "서로 다른 사건의 확률이 더 커집니다. 만약 그들의 확률이 §0와 §1이라면, 그들의 합집합은 §2의 확률이 있습니다. 일반적인 측정도 무한한 총량으로 이루어질 수 있습니다. 리안은 비负 실과 함께 무한 §4을 위해 §3를 사용합니다. 추출은 0에서 멈춰서, 이 타입의 §5입니다. 특히 취소는 주의가 필요합니다. 무한에 한정된 질량을 더하면 여전히 무한을 얻게 됩니다."
+msgstr "서로 배반인 사건의 확률은 더할 수 있습니다. 두 사건의 확률이 §0와 §1이면 합사건의 확률은 §2입니다. 일반적인 측도는 전체 질량이 무한할 수도 있습니다. Lean에서는 음이 아닌 실수에 무한대 §4를 더한 것을 §3로 나타냅니다. 뺄셈의 결과는 0보다 작아지지 않으므로 이 타입에서는 §5입니다. 특히 소거할 때는 주의해야 합니다. 무한대에 유한한 질량을 더해도 여전히 무한대이기 때문입니다."
 
 #: Game/Levels/Bool/L02.lean:28
 msgid "Prove both rows of the truth table. Negation swaps the two values."
-msgstr "진실 테이블의 두 줄을 증명해 보세요. 부정은 두 값을 교환합니다."
+msgstr "진리표의 두 행을 모두 증명하세요. 부정은 두 값을 서로 바꿉니다."
 
 #: Game/Levels/Binomial/L05.lean:24
 #: Game/Levels/Binomial/L07.lean:21
@@ -1982,46 +2070,62 @@ msgstr "진실 테이블의 두 줄을 증명해 보세요. 부정은 두 값을
 #: Game/Levels/Hypergeometric/L13.lean:21
 #: Game/Levels/Hypergeometric/L19.lean:21
 msgid "Prove the base case, then use the result for the smaller input."
-msgstr "기본 케이스를 증명하고, 그 다음 결과를 작은 입력에 사용하십시오."
+msgstr "기저 단계를 증명한 다음, 더 작은 입력에 대한 결과를 사용하세요."
 
 #: Game/Levels/Bool/L13.lean:22
 #: Game/Levels/Bool/L14.lean:31
 #: Game/Levels/Bool/L14.lean:37
 msgid "Put the variables back under a universal quantifier."
-msgstr "변수를 보편적인 양자표 아래로 다시 넣으세요."
+msgstr "변수를 다시 전칭기호 아래로 옮기세요."
 
 #: Game/Levels/Discrete/L17.lean:21
 msgid "Read the first draw as binding its result to a name. What does the rest of the block do with that name?"
-msgstr "첫 번째 도를 읽으면 그 결과를 이름에 묶어주는 것 같습니다. 그 이름이 다른 블록에 있어?"
+msgstr "첫 번째 추출을 그 결과에 이름을 붙이는 것으로 읽으세요. 블록의 나머지 부분은 그 이름으로 무엇을 하나요?"
+
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:298
+msgid "Reading numbers in §0 as masses preserves their order."
+msgstr "§0의 수를 질량으로 보아도 대소 관계는 유지됩니다."
 
 #: Game/Levels/Hypergeometric/L08.lean:24
 #: Game/Levels/Hypergeometric/L09.lean:30
 msgid "Reduce this impossible case to a contradiction."
-msgstr "이 불가능한 사건을 모순으로 줄여라"
+msgstr "이 불가능한 경우를 모순으로 귀결시키세요."
 
 #: Game/Levels/ENNReal/L03.lean:16
 msgid "Regroup the three terms so the last one can move to the front in a single swap."
-msgstr "세 개의 용어를 다시 그룹화하여 마지막이 한 번 교환으로 앞쪽으로 이동할 수 있습니다."
+msgstr "마지막 항을 한 번의 교환으로 맨 앞에 옮길 수 있도록 세 항을 다시 묶으세요."
 
 #: Game/Levels/ENNReal/L11.lean:16
 msgid "Remove the neutral factors and regroup the sum. The bound by one then lets you cancel the finite mass."
-msgstr "중립적인 요소를 제거하고 합을 재집합하십시오. 1으로 묶는 것은 결국의 질량을 취소할 수 있게 해줍니다."
+msgstr "항등원을 없애고 합을 다시 묶으세요. 그러면 1 이하라는 상계 덕분에 유한한 질량을 소거할 수 있습니다."
 
 #: Game/Levels/ENNReal/L01.lean:16
 msgid "Remove the zero term before changing the order of the summands."
-msgstr "소수자 순서를 변경하기 전에 0 항을 제거하십시오."
+msgstr "더하는 항의 순서를 바꾸기 전에 0인 항을 없애세요."
+
+#. §0: `s`
+#: Game/Inventory.lean:685
+msgid "Removing an element of §0 reduces its size by one."
+msgstr "§0에서 원소 하나를 빼면 크기가 1 줄어듭니다."
+
+#. §0: `p`
+#. §1: `p`
+#: Game/Inventory.lean:783
+msgid "Removing the elements with property §0 leaves the elements that do not satisfy §1."
+msgstr "성질 §0를 가진 원소들을 빼면 §1를 만족하지 않는 원소들이 남습니다."
 
 #: Game/Inventory.lean:46
 msgid "Repeating the same Boolean input does not change its conjunction with itself."
-msgstr "동일한 볼 입력을 반복하면 그 연결이 변하지 않습니다."
+msgstr "불리언 값과 자기 자신의 논리곱은 원래 값과 같습니다."
 
 #: Game/Levels/Discrete/L03.lean:16
 msgid "Replace one with the total mass and check which summand is the mass of the chosen outcome."
-msgstr "1을 전체 질량으로 교체하고 선택된 결과의 질량이 어떤 수를 합치는지 확인합니다."
+msgstr "1을 전체 질량으로 바꾸고, 어느 항이 선택한 결과의 질량인지 확인하세요."
 
 #: Game/Levels/Hypergeometric/L24.lean:16
 msgid "Replace the binomial coefficient times the two factorials by the factorial of the total number of draws."
-msgstr "이중함수 계수를 두 가지 공수의 곱하기 추수의 전체 수의 공수로 교체하십시오."
+msgstr "이항계수와 두 계승의 곱을 전체 추출 횟수의 계승으로 바꾸세요."
 
 #: Game/Levels/Discrete/L11.lean:22
 #: Game/Levels/Discrete/L24.lean:28
@@ -2042,11 +2146,39 @@ msgstr "이중함수 계수를 두 가지 공수의 곱하기 추수의 전체 �
 #: Game/Levels/Hypergeometric/L13.lean:24
 #: Game/Levels/Hypergeometric/L13.lean:42
 msgid "Rewrite repeated occurrences, including those inside functions."
-msgstr "내부 함수들을 포함하여 반복된 현상을 다시 작성하십시오."
+msgstr "함수 안에 있는 것까지 포함해 반복해서 나타나는 부분을 모두 다시 쓰세요."
 
 #: Game/Levels/Hypergeometric.lean:29
 msgid "Sampling without replacement"
-msgstr "비복원 추출"
+msgstr "비복원추출"
+
+#: Game/Inventory.lean:376
+msgid "Scaling a measure and then mapping it is the same as mapping it and then scaling the result."
+msgstr "측도에 상수를 곱한 뒤 옮기는 것은, 옮긴 뒤 상수를 곱하는 것과 같습니다."
+
+#. §0: `p`
+#. §1: `p`
+#: Game/Inventory.lean:738
+msgid "Selecting by a property §0 from a singleton gives the singleton if its element satisfies §1, and the empty set otherwise."
+msgstr "한원소집합에서 성질 §0로 원소를 고르면, 그 원소가 §1를 만족할 때는 그 한원소집합이, 그렇지 않을 때는 공집합이 됩니다."
+
+#: Game/Inventory.lean:780
+msgid "Selecting by one property and then by another is the same as selecting by both at once."
+msgstr "한 성질로 고른 다음 다른 성질로 고르는 것은 두 성질로 동시에 고르는 것과 같습니다."
+
+#: Game/Inventory.lean:573
+msgid "Selecting elements by a property can be done before or after an intersection."
+msgstr "어떤 성질로 원소를 고르는 일은 교집합을 취하기 전에 해도 되고 후에 해도 됩니다."
+
+#. §0: `False`
+#: Game/Inventory.lean:753
+msgid "Selecting elements by the property §0 gives the empty set."
+msgstr "성질 §0로 원소를 고르면 공집합이 됩니다."
+
+#. §0: `Finset`
+#: Game/Inventory.lean:594
+msgid "Selecting elements of a §0 by a property agrees with the same selection for sets."
+msgstr "§0에서 어떤 성질로 원소를 고르는 것은 집합에서 같은 성질로 고르는 것과 일치합니다."
 
 #: Game/Levels/Bool/L02.lean:29
 #: Game/Levels/Bool/L05.lean:22
@@ -2068,7 +2200,7 @@ msgstr "비복원 추출"
 #: Game/Levels/Bernoulli/L02.lean:21
 #: Game/Levels/Hypergeometric/L10.lean:48
 msgid "Separate the conjunction into two goals."
-msgstr "이 합을 두 가지로 분리해 보세요."
+msgstr "논리곱을 두 목표로 나누세요."
 
 #: Game/Levels/Bool/L03.lean:30
 #: Game/Levels/Bool/L04.lean:27
@@ -2102,15 +2234,11 @@ msgstr "이 합을 두 가지로 분리해 보세요."
 #: Game/Levels/Hypergeometric/L03.lean:21
 #: Game/Levels/Hypergeometric/L19.lean:33
 msgid "Separate the possible values and check each branch."
-msgstr "가능한 값을 분리하고 각 지부를 확인하세요."
+msgstr "가능한 값에 따라 경우를 나누고 각 분기를 확인하세요."
 
 #: Game/Levels/Discrete/L12.lean:16
 msgid "Simplify the switches first. Zero contributions disappear and multiplication by one preserves the mass."
-msgstr "먼저 스위치를 단순화해 제로 기여가 사라지고 1으로 곱하면 질량이 보존됩니다."
-
-#: Game/Inventory.lean:465
-msgid "Something out of nothing: no way."
-msgstr "아무것도 없는 것, 절대 없는 것"
+msgstr "먼저 스위치를 간단히 하세요. 기여가 0인 항은 사라지고, 1을 곱해도 질량은 그대로입니다."
 
 #. §0: `p`
 #. §1: `p`
@@ -2118,152 +2246,115 @@ msgstr "아무것도 없는 것, 절대 없는 것"
 #. §3: `p(p²+1-p)`
 #: Game/Levels/Discrete/L25.lean:16
 msgid "Start with a success probability §0. In stage two, success leads to a fresh toss with probability §1, while failure leads to certain success. In stage three, success leads to a fresh toss with success probability §2 and failure returns failure. The final success mass is §3. Group the three stages in two ways."
-msgstr "성공 확률로 시작하세요 §0. 두 번째 단계에서 성공은 확률과 함께 새로운 투어로 이어집니다. §1실패는 확실한 성공으로 이어집니다. 3단계에서는 성공이 성공 확률로 새로운 투스로 이어집니다. §2 실패는 실패를 반환합니다. 최종 성공 질량은 §3입니다. 세 단계의 그룹은 두 가지로 나눌 수 있습니다."
+msgstr "첫 단계의 성공 확률은 §0입니다. 두 번째 단계에서는, 성공이면 확률 §1로 새로 던지고 실패이면 확실히 성공합니다. 세 번째 단계에서는, 성공이면 성공 확률 §2로 새로 던지고 실패이면 실패를 돌려줍니다. 최종 성공의 질량은 §3입니다. 세 단계를 두 가지 방법으로 묶어 보세요."
 
 #: Game.lean:12
 msgid "Start with the two outcomes of a coin toss. Follow the mass through a sequence of experiments and learn when the probabilities along a path multiply. Then count successes with and without replacement.\n"
 "\n"
 "Begin with **Boolean experiments**. Each world introduces its notation. Open an inventory item for its mathematical statement or ask for a hint during a proof."
-msgstr "동전 던지기의 두 결과부터 살펴봅니다. 여러 실험에서 확률질량이 어떻게 이동하는지 따라가며 한 경로의 확률들을 언제 곱할 수 있는지 알아보세요. 이어서 복원 추출과 비복원 추출의 성공 횟수를 셉니다.\n"
+msgstr "동전 던지기의 두 결과에서 시작합니다. 여러 실험을 거치며 질량이 어떻게 옮겨 가는지 따라가면서, 한 경로를 따라 확률을 곱해도 되는 때가 언제인지 배웁니다. 그런 다음 복원추출과 비복원추출에서 성공 횟수를 셉니다.\n"
 "\n"
-"**불리언 실험**부터 시작하세요. 각 세계에서 필요한 표기법을 소개합니다. 인벤토리의 항목을 열어 수학적 명제를 읽거나 증명 도중에 힌트를 요청할 수 있습니다."
+"**불리언 실험**부터 시작하세요. 각 세계에서 그 세계에 쓰이는 표기법을 소개합니다. 인벤토리 항목을 열면 수학적 명제를 볼 수 있고, 증명하는 동안 힌트를 요청할 수도 있습니다."
 
 #: Game/Levels/Discrete/L22.lean:16
 msgid "Starting from a fixed point leaves just one possible branch of the second draw."
-msgstr "고정된 지점에서 시작하면 두 번째 드래스의 한 가지 가능한 분자가 남아 있습니다."
+msgstr "한 점에서 시작하므로 두 번째 추출에서 가능한 분기는 하나뿐입니다."
+
+#. §0: `Ber p`
+#: Game/Levels/Bernoulli/L09.lean:14
+msgid "Starting with §0"
+msgstr "§0로 시작하기"
 
 #: Game/Levels/Hypergeometric/L23.lean:16
 msgid "Substitute the favourable count in the ratio of favourable to possible ordered draws."
-msgstr "유리한 수를 유리한 수와 가능한 정렬된 추첨 비율로 교체한다."
+msgstr "가능한 순서 있는 추출에 대한 조건에 맞는 추출의 비율에, 조건에 맞는 개수를 대입하세요."
 
 #: Game/Levels/UnitInterval/L07.lean:16
 msgid "Subtract the complement from one. The original probability was bounded by one."
-msgstr "한 개에서 보충을 빼면 원래 확률은 1개로 유계이었습니다."
+msgstr "1에서 여확률을 빼세요. 원래 확률은 1 이하였습니다."
 
 #: Game/Levels/ENNReal/L07.lean:16
 msgid "Subtracting a mass from itself leaves zero, even in the extended nonnegative reals."
-msgstr "질량을 자기로부터 빼면, 확장된 비负적 실체에서도 0을 남깁니다."
+msgstr "어떤 질량에서 자기 자신을 빼면, 무한대를 포함한 음이 아닌 실수에서도 0이 됩니다."
+
+#. §0: `ℝ≥0∞`
+#. §1: `∞`
+#: Game/Inventory.lean:137
+msgid "Subtracting a value from itself gives zero. In §0 this also holds for §1."
+msgstr "어떤 값에서 자기 자신을 빼면 0입니다. §0에서는 §1에 대해서도 성립합니다."
 
 #: Game/Levels/ENNReal/L07.lean:14
 msgid "Subtracting masses"
-msgstr "추수 질량"
+msgstr "질량의 뺄셈"
 
-#: Game/Inventory.lean:543
-msgid "Summing ones counts."
-msgstr "합하면 중요해요"
+#. §0: `σ p`
+#. §1: `p`
+#: Game/Inventory.lean:331
+msgid "Subtracting the mass of the complement §0 from one gives the mass of §1."
+msgstr "1에서 여확률 §0의 질량을 빼면 §1의 질량이 됩니다."
 
-#: Game/Inventory.lean:664
-msgid "Sums with the same terms are equal."
-msgstr "같은 조건의 합은 같죠."
+#: Game/Inventory.lean:140
+msgid "Subtracting zero changes nothing."
+msgstr "0을 빼도 값이 변하지 않습니다."
 
 #. §0: `3/4`
 #. §1: `1/4`
 #. §2: `(1/2)(3/4) + (1/2)(1/4) = 1/2`
 #: Game/Levels/Discrete/L18.lean:16
 msgid "Suppose the first toss is fair. A second toss succeeds with probability §0 after success and §1 after failure. The final chance of success is §2."
-msgstr "첫 던지는 건 공정하니까 두 번째 투수는 성공 후 확률 §0와 실패 후 확률 §1로 성공한다. 성공의 마지막 기회는 §2."
-
-#. §0: `b`
-#: Game/Levels/Discrete/L07.lean:14
-msgid "Surely §0"
-msgstr "확실히 §0"
+msgstr "첫 번째 던지기가 공정하다고 합시다. 두 번째 던지기는 첫 번째가 성공이면 확률 §0로, 실패이면 확률 §1로 성공합니다. 최종 성공 확률은 §2입니다."
 
 #: Game/Levels/ENNReal/L02.lean:16
 msgid "Swap the summands so the known identity for zero on the left applies."
-msgstr "좌측의 0에 대한 알려진 정체성이 적용되도록 합작을 교환하십시오."
+msgstr "왼쪽에 0이 있을 때의 알려진 등식을 쓸 수 있도록 두 항을 서로 바꾸세요."
 
 #. §0: `p`
 #. §1: `1-p²`
 #: Game/Levels/Discrete/L24.lean:16
 msgid "Take two independent tosses with the same success probability §0. If we negate the event that both succeed, its new probability is §1. Compare applying the final transformation after the whole experiment with applying it inside each branch."
-msgstr "같은 성공 확률을 가진 두 개의 독립적인 던지기 §0. 만약 우리가 둘 다 성공한 사건을 부정한다면, 그 새로운 확률은 §1. 실험 후 최종 변환을 적용하는 것을 각각의 분자 내부에 적용하는 것과 비교하십시오."
+msgstr "성공 확률이 §0로 같은 독립적인 두 번의 던지기를 생각합니다. 둘 다 성공하는 사건을 부정하면 그 확률은 §1입니다. 마지막 변환을 실험 전체가 끝난 뒤에 적용하는 것과 각 분기 안에서 적용하는 것을 비교하세요."
 
-#: Game/Levels/UnitInterval/L05.lean:14
-msgid "Taken and divided away"
-msgstr "가져와 분배"
+#. §0: `p`
+#. §1: `1 - (1 - p) = p`
+#: Game/Inventory.lean:310
+msgid "Taking the complement twice gives back §0, since §1."
+msgstr "여확률을 두 번 취하면 §0로 돌아옵니다. §1이기 때문입니다."
 
-#: Game/Inventory.lean:140
-msgid "Taking 0 away changes nothing."
-msgstr "0을 빼면 아무것도 변하지 않습니다."
-
-#: Game/Inventory.lean:137
-msgid "Taking a away from itself leaves 0, for every a in [0, ∞], also ∞."
-msgstr "1을 빼면 0이 남습니다 [0, ∞], 또한 ∞."
-
-#: Game/Inventory.lean:149
-msgid "Taking away and adding back: when a ≤ b, since taking away stops at 0."
-msgstr "제거하고 다시 추가: ≤ b이 0에서 멈춘 후"
-
-#: Game/Levels/ENNReal/L08.lean:14
-msgid "Taking back"
-msgstr "다시 가져가는"
-
-#: Game/Inventory.lean:84
-msgid "Testing false against b gives !b."
-msgstr "false을 b에 반해서 테스트하면 !b이 나옵니다."
-
-#: Game/Inventory.lean:87
-msgid "Testing for false gives !c."
-msgstr "false에 대한 테스트는 !c을 제공합니다."
-
-#: Game/Inventory.lean:78
-msgid "Testing for true gives c itself."
-msgstr "true에 대한 테스트는 c 자체를 제공합니다."
-
-#: Game/Inventory.lean:81
-msgid "Testing true against b gives b itself."
-msgstr "true을 b에 반해서 테스트하면 b 자체를 얻을 수 있습니다."
+#. §0: `true`
+#: Game/Inventory.lean:75
+msgid "Testing a Boolean for equality with itself returns §0."
+msgstr "불리언 값이 자기 자신과 같은지 검사하면 §0가 나옵니다."
 
 #: Game/Levels/Bool/L11.lean:14
 msgid "Tests"
-msgstr "시험"
+msgstr "검사"
 
 #. §0: `a == b`
 #. §1: `a = b`
 #: Game/Inventory.lean:768
 msgid "The Boolean test §0 returns true exactly when §1."
-msgstr "볼 테스트 §0는 true을 정확히 §1에 반환합니다."
+msgstr "불리언 검사 §0가 true를 돌려주는 것은 §1인 것과 동치입니다."
 
 #. §0: `a == b`
 #. §1: `true`
 #. §2: `a = b`
 #: Game/Levels/Bool/L11.lean:16
 msgid "The Boolean test §0 returns §1 when its inputs agree. The proposition §2 instead asks for a proof of equality."
-msgstr "볼 테스트 §0는 입력값이 일치하면 §1을 반환합니다. 이 제안은 §2 그 대신 평등의 증거를 요구합니다."
+msgstr "불리언 검사 §0는 두 입력이 같을 때 §1를 돌려줍니다. 반면 명제 §2는 같다는 것의 증명을 요구합니다."
 
 #: Game.lean:10
 msgid "The Probability Game"
 msgstr "확률 게임"
 
-#: Game/Inventory.lean:798
-msgid "The balls left with Bool b."
-msgstr "남은 공은 Bool b."
-
 #. §0: `b`
 #: Game/Levels/Hypergeometric/L15.lean:14
 msgid "The balls left with Bool §0"
-msgstr "남은 공은 Bool §0"
-
-#: Game/Inventory.lean:717
-msgid "The balls of the list are in S."
-msgstr "목록의 공은 S."
-
-#: Game/Inventory.lean:777
-msgid "The balls with Bool b in a list without repeats: as many as b among its Bools."
-msgstr "반복 없이 리스트에 Bool b를 포함한 공: 공들 중 b만큼."
-
-#: Game/Inventory.lean:759
-msgid "The balls with Bool b in x :: l: those in l, and x if it has Bool b."
-msgstr "♪ ♪ ♪ ♪ 이 공은 Bool b 이 x :: l: l에 있는 사람들, 그리고 x 만약 Bool b."
-
-#: Game/Inventory.lean:795
-msgid "The balls with Bool b not in l: those with Bool b, but those in l."
-msgstr "Bool b의 공은 l에 포함되지 않습니다. Bool b의 공은, 하지만 l에 포함된 공은"
+msgstr "남아 있는, 불리언 값이 §0인 공"
 
 #. §0: `b`
 #: Game/Levels/Hypergeometric/L14.lean:14
 msgid "The balls with Bool §0 not in a list"
-msgstr "Bool §0에 해당하는 공은 목록에 포함되지 않습니다"
+msgstr "리스트에 없는, 불리언 값이 §0인 공"
 
 #: Game/Levels/Binomial.lean:20
 msgid "The binomial distribution"
@@ -2290,382 +2381,572 @@ msgstr "이항분포"
 msgid "The binomial distribution §0 counts successes in §1 independent trials with the same success probability §2. For two fair tosses the four sequences are equally likely, and exactly two contain one success. The probability of exactly one success is therefore §3.\n"
 "\n"
 "The law §4 records the entire list of independent draws from §5. A list such as §6 records a success followed by a failure. The empty list §7 records zero draws. The expression §8 places the draw §9 before the list §10. For a list §11, the number §12 counts successes. The finite set §13 consists of the Boolean lists of length §14 with exactly §15 successes. Its size will give the binomial coefficient §16."
-msgstr "이진식 분포 §0는 §1 독립된 실험에서 같은 성공 확률 §2에 성공하는 성공을 계산합니다. 두 개의 공정한 투기에서는 네 개의 수열이 똑같이 가능하며, 정확히 두 개의 경우 하나의 성공이 있습니다. 따라서 정확히 하나의 성공의 확률은 §3.\n"
+msgstr "이항분포 §0은 성공 확률이 §2로 같은 §1번의 독립 시행에서 성공 횟수를 셉니다. 공정한 동전을 두 번 던지면 네 가지 결과열이 모두 같은 확률로 나오고, 그중 정확히 두 개에 성공이 한 번 들어 있습니다. 따라서 정확히 한 번 성공할 확률은 §3입니다.\n"
 "\n"
-"법 §4는 독립적인 추첨의 전체 목록을 §5에서 기록합니다. §6과 같은 목록은 성공과 실패를 기록합니다. 빈 목록 §7 0승을 기록합니다. 표현 §8은 리스트 §10보다 먼저 당첨 §9을 배치합니다. 목록에 §11, 번호 §12 성공이 중요해요 무한 집합 §13는 정확히 §15의 성공으로 길이의 볼 리스트가 §14로 구성되어 있습니다. 그 크기는 이중함수 §16을 줄 것입니다."
+"분포 §4는 §5에서 독립적으로 추출한 결과의 리스트 전체를 기록합니다. §6 같은 리스트는 성공 다음에 실패가 나왔음을 나타냅니다. 빈 리스트 §7는 추출을 한 번도 하지 않았음을 나타냅니다. 식 §8은 추출 결과 §9를 리스트 §10 앞에 놓습니다. 리스트 §11에 대해 수 §12는 성공 횟수입니다. 유한집합 §13는 길이가 §14이고 성공이 정확히 §15번인 불리언 리스트로 이루어집니다. 이 집합의 크기가 이항계수 §16가 됩니다."
 
+#. §0: `k`
+#. §1: `k + m`
 #: Game/Inventory.lean:510
-msgid "The binomial formula."
-msgstr "이진수 공식"
+msgid "The binomial formula gives the probability of exactly §0 successes in §1 independent trials."
+msgstr "이항분포 공식은 §1번의 독립 시행에서 정확히 §0번 성공할 확률을 줍니다."
 
 #: Game/Levels/Hypergeometric/L15.lean:16
 msgid "The colour list fixes how many labels of each colour have already been used. Subtract that count from the total."
-msgstr "색상 목록은 각 색상의 이미 몇 개의 표지가 사용되었는지 정합니다. 전체에서 그 숫자를 빼면 됩니다."
+msgstr "색 리스트는 색마다 이미 사용한 이름표의 개수를 정합니다. 전체 개수에서 그 수를 빼세요."
 
 #: Game/Levels/UnitInterval/L06.lean:16
 msgid "The complement is the remainder after removing the probability from one."
-msgstr "이 여집합은 1에서 확률을 제거한 후 남은 것입니다."
+msgstr "여확률은 1에서 확률을 빼고 남은 값입니다."
+
+#: Game/Levels/UnitInterval/L04.lean:14
+msgid "The complement to one"
+msgstr "더해서 1이 되는 여확률"
+
+#. §0: `σ p`
+#. §1: `p`
+#: Game/Inventory.lean:307
+msgid "The complement §0, read as a mass, is one minus the mass of §1."
+msgstr "여확률 §0를 질량으로 보면, 1에서 §1의 질량을 뺀 값입니다."
 
 #. §0: `p`
 #. §1: `σ p`
 #: Game/Inventory.lean:328
 msgid "The complementary probabilities §0 and §1 have masses adding to one."
-msgstr "서로 여사건에 해당하는 확률 §0과 §1의 질량을 더하면 1입니다."
+msgstr "서로 여확률인 §0와 §1의 질량을 더하면 1입니다."
+
+#. §0: `False`
+#. §1: `False`
+#: Game/Inventory.lean:750
+msgid "The conjunction of any proposition with §0 is §1."
+msgstr "어떤 명제든 §0와의 논리곱은 §1입니다."
+
+#. §0: `true`
+#. §1: `x`
+#. §2: `x`
+#: Game/Inventory.lean:57
+#: Game/Inventory.lean:60
+msgid "The conjunction of §0 and §1 is §2."
+msgstr "§0와 §1의 논리곱은 §2입니다."
+
+#: Game/Inventory.lean:531
+msgid "The constant function 1 has the value 1 at every point."
+msgstr "상수함수 1은 모든 점에서 값 1을 가집니다."
 
 #: Game/Levels/Discrete/L15.lean:16
 msgid "The constant map sends both input masses to the same point. Their sum is the total mass."
-msgstr "상수 지도는 두 입력 질량을 같은 지점에 전송합니다. 그 합은 전체 질량입니다."
+msgstr "상수함수는 두 입력의 질량을 모두 같은 점으로 보냅니다. 그 합은 전체 질량입니다."
 
+#. §0: `a`
+#. §1: `b :: l`
+#. §2: `l`
+#. §3: `b`
+#. §4: `a`
+#: Game/Inventory.lean:765
+msgid "The count of §0 in §1 is its count in §2, plus one if §3 equals §4."
+msgstr "§1에서 §0의 개수는 §2에서의 개수에, §3가 §4와 같으면 1을 더한 값입니다."
+
+#: Game/Inventory.lean:516
+msgid "The counting measure of a finite set is its number of elements."
+msgstr "유한집합의 셈측도는 그 원소의 개수입니다."
+
+#. §0: `S`
+#. §1: `S`
 #: Game/Inventory.lean:519
-msgid "The counting measure on a finite set S is a dirac at each point of S."
-msgstr "한계 집합의 계산 측정법 S은 S의 각 점에서 dirac입니다."
+msgid "The counting measure restricted to a finite set §0 is the sum of the point masses at the elements of §1."
+msgstr "유한집합 §0로 제한한 셈측도는 §1의 원소들에 놓인 점질량의 합입니다."
 
-#: Game/Inventory.lean:252
-msgid "The definition of a bind: the mass at b is the sum over the first steps a of the mass of a times the mass of κ a at b."
-msgstr "bind의 정의: b의 질량은 a의 질량의 a의 질량에 의해 κa의 질량으로 b의 첫 단계에 대한 합입니다."
+#. §0: `true`
+#. §1: `x`
+#. §2: `true`
+#: Game/Inventory.lean:63
+#: Game/Inventory.lean:66
+msgid "The disjunction of §0 and §1 is §2."
+msgstr "§0와 §1의 논리합은 §2입니다."
 
-#: Game/Inventory.lean:218
-msgid "The definition of a move: the mass at b is the sum of the masses of the points a with f a = b."
-msgstr "이동의 정의: b의 질량은 fa = b의 a점의 질량의 합입니다."
+#. §0: `Ber p`
+#. §1: `p`
+#. §2: `true`
+#. §3: `σ p`
+#. §4: `false`
+#: Game/Inventory.lean:343
+msgid "The distribution §0 is a sum of two point masses, with weight §1 at §2 and weight §3 at §4."
+msgstr "분포 §0는 두 점질량의 합으로, §2에 가중치 §1를, §4에 가중치 §3를 둡니다."
 
-#: Game/Inventory.lean:206
-msgid "The definition of a point mass: one at its point, zero elsewhere."
-msgstr "포인트 질량의 정의: 그 지점에서 하나, 다른 곳에서 0"
-
-#: Game/Inventory.lean:732
-msgid "The definition of hypergeometric."
-msgstr "초기하분포의 정의입니다."
-
-#: Game/Inventory.lean:658
-msgid "The definition of nodupLists, one draw more: a ball a of S in front, then a list from the urn without it."
-msgstr "nodupLists의 정의는 더 많은 것을 그려볼 수 있습니다. S의 전면 공, 그리고 그 밖의 음반에서 목록입니다."
-
-#: Game/Inventory.lean:603
-msgid "The definition of urn: all balls."
-msgstr "우른의 정의: 모든 공."
+#. §0: `binomial p n`
+#. §1: `true`
+#. §2: `n`
+#: Game/Inventory.lean:414
+msgid "The distribution §0 is the law of the number of §1 results in §2 independent trials."
+msgstr "분포 §0은 §2번의 독립 시행에서 결과가 §1인 횟수의 분포입니다."
 
 #: Game/Levels/Discrete/L11.lean:16
 msgid "The double flip is hidden inside a function. Rewrite under the binder before using the identity map."
-msgstr "이중 플립은 함수의 내부에 숨겨져 있습니다. 신분지도를 사용하기 전에 띠기 밑에 다시 적어 주세요."
+msgstr "두 번 뒤집는 부분이 함수 안에 숨어 있습니다. 항등함수 규칙을 쓰기 전에 묶인 변수 아래에서 다시 쓰세요."
+
+#. §0: `s`
+#. §1: `t`
+#. §2: `s ∩ t`
+#: Game/Inventory.lean:546
+msgid "The elements of §0 that also belong to §1 form the intersection §2."
+msgstr "§0의 원소 중 §1에도 속하는 것들은 교집합 §2를 이룹니다."
+
+#. §0: `s`
+#. §1: `p`
+#. §2: `s`
+#: Game/Inventory.lean:789
+msgid "The elements of §0 with property §1 form a subset of §2."
+msgstr "§0의 원소 중 성질 §1를 가진 것들은 §2의 부분집합을 이룹니다."
+
+#. §0: `s`
+#. §1: `p`
+#. §2: `s`
+#. §3: `p`
+#: Game/Inventory.lean:774
+msgid "The elements of §0 with property §1 form the empty set exactly when no element of §2 satisfies §3."
+msgstr "§0의 원소 중 성질 §1를 가진 것들이 공집합을 이루는 것은 §2의 어떤 원소도 §3를 만족하지 않는 것과 동치입니다."
 
 #: Game/Inventory.lean:423
-msgid "The empty list has length 0."
-msgstr "빈 목록은 길이 0이 있습니다."
+msgid "The empty list has length zero."
+msgstr "빈 리스트의 길이는 0입니다."
 
 #: Game/Inventory.lean:723
-msgid "The empty list has nothing twice."
-msgstr "빈 목록에는 두 번은 아무것도 없습니다."
+msgid "The empty list has no repeated entries."
+msgstr "빈 리스트에는 중복된 원소가 없습니다."
 
-#: Game/Inventory.lean:741
-msgid "The empty list mapped: empty."
-msgstr "메핑된 빈 목록: 빈"
-
-#: Game/Inventory.lean:438
-msgid "The empty list, surely."
-msgstr "빈 목록은 분명"
+#: Game/Inventory.lean:756
+msgid "The empty set has zero elements."
+msgstr "공집합의 원소 개수는 0입니다."
 
 #. §0: `bif`
 #: Game/Levels/Bool/L05.lean:21
 msgid "The first argument of §0 is a Boolean switch. Each side of the conjunction selects a different branch."
-msgstr "§0의 첫 번째 주장은 볼 스위치입니다. 합성의 각 변은 다른 가지를 선택합니다."
+msgstr "§0의 첫 번째 인자는 불리언 스위치입니다. 논리곱의 양쪽은 서로 다른 분기를 선택합니다."
 
 #: Game/Levels/Hypergeometric/L05.lean:14
 msgid "The first ball"
 msgstr "첫 번째 공"
 
-#: Game/Inventory.lean:627
-msgid "The first draw out of n + 1, then k more out of n."
-msgstr "첫 번째 추첨은 n + 1이고 k은 n에서 더 많이 추첨됩니다."
-
 #: Game/Levels/Hypergeometric/L03.lean:14
 msgid "The first factor"
-msgstr "첫 번째 요인"
+msgstr "첫 번째 인수"
 
+#. §0: `n`
 #: Game/Inventory.lean:633
-msgid "The first factor of the falling factorial."
-msgstr "1차 요소가 떨어지는 사실관계입니다."
+msgid "The first factor §0 can be split off from a falling factorial."
+msgstr "하강 계승에서 첫 번째 인수 §0을 떼어 낼 수 있습니다."
 
-#: Game/Inventory.lean:822
-msgid "The first two factors swap."
-msgstr "첫 두 가지 요소는 교환됩니다."
+#. §0: `S`
+#. §1: `T`
+#: Game/Levels/Uniform/L04.lean:14
+msgid "The fraction of §0 that lies in §1"
+msgstr "§0에서 §1에 속하는 부분의 비율"
 
-#: Game/Inventory.lean:531
-msgid "The function 1, at a point: 1."
-msgstr "함수 1은 1점:"
+#: Game/Inventory.lean:732
+msgid "The hypergeometric distribution draws an ordered sample uniformly from the urn and counts the successes in it."
+msgstr "초기하분포는 항아리에서 순서 있는 표본을 균등하게 뽑아 그 안의 성공 횟수를 셉니다."
 
+#. §0: `k`
+#. §1: `k`
+#: Game/Inventory.lean:735
+msgid "The hypergeometric probability of §0 successes is the number of ordered samples with §1 successes divided by the number of all ordered samples."
+msgstr "성공이 §0번일 초기하 확률은 성공이 §1번인 순서 있는 표본의 개수를 모든 순서 있는 표본의 개수로 나눈 값입니다."
+
+#: Game/Inventory.lean:667
+msgid "The image of a finite set under an injective function has as many elements as the set."
+msgstr "단사함수에 의한 유한집합의 상은 원래 집합과 원소의 개수가 같습니다."
+
+#. §0: `f`
+#. §1: `s`
+#. §2: `f`
+#. §3: `s`
 #: Game/Inventory.lean:528
-msgid "The indicator: f on s, zero elsewhere."
-msgstr "지표: f s, 다른 곳에서는 0"
+msgid "The indicator of §0 on §1 equals §2 on §3 and zero elsewhere."
+msgstr "§1 위에서 §0의 지시함수는 §3 위에서는 §2와 같고 그 밖에서는 0입니다."
 
 #: Game/Levels/Discrete/L14.lean:16
 msgid "The input is fixed at one point. Distinguish its two possible values and follow it through the map."
-msgstr "입력값은 한 지점에서 고정됩니다. 두 가지 가능한 값을 구분하고 지도를 따라가세요."
+msgstr "입력은 한 점으로 고정되어 있습니다. 가능한 두 값을 구분하고, 함수가 그 값을 어디로 보내는지 따라가세요."
+
+#: Game/Inventory.lean:576
+msgid "The intersection of a set with itself is the same set."
+msgstr "집합과 자기 자신의 교집합은 그 집합입니다."
+
+#. §0: `s`
+#. §1: `p`
+#. §2: `s`
+#. §3: `p`
+#: Game/Inventory.lean:591
+msgid "The intersection of §0 with the set given by a property §1 consists of the elements of §2 that satisfy §3."
+msgstr "§0와 성질 §1로 정해지는 집합의 교집합은 §2의 원소 중 §3를 만족하는 것들로 이루어집니다."
 
 #: Game/Levels/Uniform/L05.lean:16
 msgid "The intersection with a singleton whose point belongs to the sample space has exactly one element."
-msgstr "표본 공간에 해당하는 점의 싱글턴과 교차되는 부분은 정확히 하나의 요소를 가지고 있습니다."
+msgstr "표본공간에 속하는 점의 한원소집합과 표본공간의 교집합은 원소가 정확히 하나입니다."
 
 #: Game/Levels/Hypergeometric/L14.lean:16
 msgid "The labels of a fixed colour split into those already used and those still available."
-msgstr "고정된 색상의 라벨은 이미 사용되고 있는 라벨과 여전히 사용할 수 있는 라벨으로 나뉘어 있습니다."
+msgstr "색을 고정하면 그 색의 이름표는 이미 사용한 것과 아직 사용할 수 있는 것으로 나뉩니다."
 
 #: Game/Inventory.lean:396
-msgid "The last two summands swapped."
-msgstr "마지막 두 개의 소집은 교환되었습니다."
+msgid "The last two terms of a sum of three can be swapped."
+msgstr "세 항의 합에서 마지막 두 항은 서로 바꿀 수 있습니다."
 
-#: Game/Inventory.lean:843
-msgid "The lists of lists n k: of length n, with k times true."
-msgstr "목록 목록 n k: 길이 n, k 곱하기 true"
+#. §0: `a :: l`
+#. §1: `a`
+#. §2: `l`
+#. §3: `l`
+#: Game/Inventory.lean:726
+msgid "The list §0 has no repeated entries exactly when §1 is not in §2 and §3 has no repeated entries."
+msgstr "리스트 §0에 중복된 원소가 없는 것은, §1가 §2에 들어 있지 않고 §3에 중복된 원소가 없는 것과 동치입니다."
 
-#: Game/Inventory.lean:834
-msgid "The lists with k times true, by their Bools c."
-msgstr "k 곱하기 true의 목록은 그들의 Bools c에 의해"
-
-#: Game/Inventory.lean:840
-msgid "The lists with k times true, counted by their Bools c."
-msgstr "k 곱하기 true의 목록은 그들의 Bools c에 의해 계산됩니다."
-
-#: Game/Inventory.lean:849
-msgid "The lists with k times true."
-msgstr "k 곱하기 true의 목록"
-
-#: Game/Inventory.lean:804
-msgid "The lists with the Bools b :: c: in front of each list l with the Bools c a ball with Bool b, not yet in l."
-msgstr "롤러와 함께 리스트 b :: c: 각 리스트 앞에 롤러과 함께 리스트 c 롤러가 Bool b 에 포함되어 있고, 아직 롤러에 포함되지 않습니다."
+#. §0: `true`
+#. §1: `false`
+#: Game/Inventory.lean:459
+msgid "The lists for one more trial start with either §0 or §1. Add the numbers of lists of the two kinds."
+msgstr "시행이 하나 더 있는 리스트는 §0 또는 §1로 시작합니다. 두 종류의 리스트 개수를 더하세요."
 
 #: Game/Levels/Bernoulli/L07.lean:14
 msgid "The majority of three"
-msgstr "3의 대다수"
+msgstr "세 번 중 과반수"
 
-#: Game/Inventory.lean:349
-msgid "The mass of Ber p at false."
-msgstr "false에서 Ber p의 질량은"
+#. §0: `b`
+#: Game/Inventory.lean:582
+msgid "The mapped measure gives §0 the mass of its preimage."
+msgstr "상측도가 §0에 주는 질량은 그 역상의 질량입니다."
 
-#: Game/Inventory.lean:346
-msgid "The mass of Ber p at true."
-msgstr "true에서 Ber p의 질량은"
+#. §0: `P.map f`
+#. §1: `b`
+#. §2: `a`
+#. §3: `f a = b`
+#: Game/Inventory.lean:218
+msgid "The mapped measure §0 has at §1 the sum of the masses of all points §2 with §3."
+msgstr "상측도 §0가 §1에서 갖는 질량은 §3를 만족하는 모든 점 §2의 질량을 더한 값입니다."
 
-#: Game/Inventory.lean:255
-msgid "The mass of a bind at true, the way through true (mass P {true}, then κ true {true}) and the way through false."
-msgstr "true에서 bind의 질량, true을 통과하는 길 ( 질량 P {true}, 그리고 κ true {true}) 및 false을 통과하는 길이"
-
-#: Game/Inventory.lean:447
-msgid "The mass of a list."
-msgstr "목록의 질량입니다."
+#. §0: `Ber p`
+#. §1: `true`
+#. §2: `false`
+#: Game/Inventory.lean:379
+msgid "The mass at any point of an experiment starting with §0 has two terms, one for a first draw of §1 and one for §2."
+msgstr "§0로 시작하는 실험이 어느 한 점에서 갖는 질량은 두 항으로 이루어집니다. 하나는 첫 추출이 §1인 경우, 다른 하나는 §2인 경우입니다."
 
 #: Game/Inventory.lean:444
-msgid "The mass of a list: a product."
-msgstr "목록의 질량은: 곱"
+msgid "The mass of a list of independent draws is the mass of its first entry times the mass of the rest."
+msgstr "독립 추출로 얻은 리스트의 질량은 첫 번째 원소의 질량에 나머지 리스트의 질량을 곱한 값입니다."
+
+#. §0: `Bool`
+#: Game/Inventory.lean:224
+msgid "The mass of a mapped measure on §0, written as a sum of two terms."
+msgstr "§0 위의 상측도의 질량을 두 항의 합으로 나타낸 것입니다."
 
 #: Game/Inventory.lean:212
 msgid "The mass of a point mass at false."
-msgstr "이 점의 질량은 false."
+msgstr "점질량이 false에 주는 질량입니다."
 
 #: Game/Inventory.lean:209
 msgid "The mass of a point mass at true."
-msgstr "이 점의 질량은 true."
+msgstr "점질량이 true에 주는 질량입니다."
 
 #: Game/Inventory.lean:295
-msgid "The mass of a power."
-msgstr "거듭제곱의 확률질량"
+msgid "The mass of a power is the same power of the mass."
+msgstr "거듭제곱의 질량은 질량을 같은 횟수만큼 거듭제곱한 것입니다."
 
-#: Game/Inventory.lean:504
-msgid "The mass of k times true is the sum over the lists with k times true."
-msgstr "k 곱하기 true의 질량은 k 곱하기 true의 목록의 합입니다."
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:286
+msgid "The mass of a product of two numbers in §0 is the product of their masses."
+msgstr "§0에 속한 두 수의 곱을 질량으로 보면, 각각의 질량을 곱한 것과 같습니다."
+
+#: Game/Inventory.lean:334
+msgid "The mass of a sum of two measures is the sum of their masses."
+msgstr "두 측도의 합이 갖는 질량은 각 측도의 질량의 합입니다."
+
+#. §0: `true`
+#. §1: `true`
+#. §2: `false`
+#: Game/Inventory.lean:255
+msgid "The mass of a two-stage experiment at §0 has two terms, one for a first draw of §1 and one for a first draw of §2."
+msgstr "2단계 실험이 §0에서 갖는 질량은 두 항으로 이루어집니다. 하나는 첫 추출이 §1인 경우이고, 다른 하나는 첫 추출이 §2인 경우입니다."
+
+#. §0: `b`
+#. §1: `a`
+#. §2: `a`
+#. §3: `κ a`
+#. §4: `b`
+#: Game/Inventory.lean:252
+msgid "The mass of a two-stage experiment at §0 is a sum over the first outcomes §1. Each term multiplies the mass of §2 by the mass of §3 at §4."
+msgstr "2단계 실험이 §0에서 갖는 질량은 첫 번째 결과 §1에 대한 합입니다. 각 항은 §2의 질량에 §3가 §4에서 갖는 질량을 곱한 값입니다."
+
+#. §0: `Ber p`
+#. §1: `true`
+#. §2: `p`
+#: Game/Inventory.lean:346
+#: Game/Inventory.lean:349
+msgid "The mass of §0 at §1 is §2."
+msgstr "§0가 §1에서 갖는 질량은 §2입니다."
+
+#: Game/Inventory.lean:525
+msgid "The mass that a point mass gives to a set is the indicator function of the set evaluated at that point."
+msgstr "점질량이 어떤 집합에 주는 질량은 그 집합의 지시함수를 해당 점에서 계산한 값입니다."
+
+#: Game/Inventory.lean:540
+msgid "The mass that a sum of measures gives to a set is the sum of the individual masses."
+msgstr "측도들의 합이 어떤 집합에 주는 질량은 각 측도가 주는 질량의 합입니다."
 
 #: Game/Levels/Bernoulli/L02.lean:14
 msgid "The masses at true and at false"
-msgstr "true 및 false의 질량"
+msgstr "true와 false에서의 질량"
 
 #: Game/Levels/ENNReal/L04.lean:44
 msgid "The matching statements were 1, 2, 4. Check what changes if you alter the order of the terms or the variables you split."
-msgstr "일치하는 진술은 1, 2, 4입니다. 용어 또는 분할 변수의 순서를 변경하면 어떤 변화가 있는지 확인하십시오."
+msgstr "해당하는 명제는 1, 2, 4였습니다. 항의 순서나 경우를 나누는 변수를 바꾸면 무엇이 달라지는지 확인해 보세요."
 
 #: Game/Levels/Bool/L15.lean:44
 msgid "The matching statements were 1, 3, 6. Check what changes if you alter the order of the terms or the variables you split."
-msgstr "일치하는 진술은 1, 3, 6입니다. 용어 또는 분할 변수의 순서를 변경하면 어떤 변화가 있는지 확인하십시오."
+msgstr "해당하는 명제는 1, 3, 6이었습니다. 항의 순서나 경우를 나누는 변수를 바꾸면 무엇이 달라지는지 확인해 보세요."
 
 #: Game/Levels/Discrete/L02.lean:38
 msgid "The matching statements were 1, 4. Check what changes if you alter the order of the terms or the variables you split."
-msgstr "일치된 진술은 1, 4입니다. 용어 또는 분할 변수의 순서를 변경하면 어떤 변화가 있는지 확인하십시오."
+msgstr "해당하는 명제는 1, 4였습니다. 항의 순서나 경우를 나누는 변수를 바꾸면 무엇이 달라지는지 확인해 보세요."
 
 #: Game/Levels/Bool/L14.lean:44
 msgid "The matching statements were 2, 4. Check what changes if you alter the order of the terms or the variables you split."
-msgstr "일치하는 진술은 2, 4입니다. 용어 또는 분할 변수의 순서를 변경하면 어떤 변화가 있는지 확인하십시오."
+msgstr "해당하는 명제는 2, 4였습니다. 항의 순서나 경우를 나누는 변수를 바꾸면 무엇이 달라지는지 확인해 보세요."
 
-#: Game/Inventory.lean:289
-msgid "The number 0, as a mass."
-msgstr "0은 질량으로 나타납니다."
+#. §0: `Ber p`
+#: Game/Inventory.lean:355
+msgid "The measure §0 is a probability distribution."
+msgstr "측도 §0는 확률분포입니다."
 
-#: Game/Inventory.lean:292
-msgid "The number 1, as a mass."
-msgstr "1번은 질량으로"
-
-#: Game/Inventory.lean:688
-msgid "The number of lists."
-msgstr "목록의 수"
+#: Game/Inventory.lean:567
+msgid "The natural number 1 becomes the number 1 in the target type."
+msgstr "자연수 1은 변환된 타입의 수 1이 됩니다."
 
 #. §0: `true`
-#: Game/Levels/Binomial/L04.lean:14
-msgid "The number of §0"
-msgstr "§0의 개수"
+#. §1: `false`
+#: Game/Inventory.lean:13
+#: Game/Inventory.lean:16
+msgid "The negation of §0 is §1."
+msgstr "§0의 부정은 §1입니다."
 
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:289
+msgid "The number 0 in §0 becomes the mass 0."
+msgstr "§0의 수 0은 질량 0이 됩니다."
+
+#. §0: `[0, 1]`
+#: Game/Inventory.lean:292
+msgid "The number 1 in §0 becomes the mass 1."
+msgstr "§0의 수 1은 질량 1이 됩니다."
+
+#. §0: `n`
+#. §1: `k`
+#. §2: `n.choose k`
+#: Game/Inventory.lean:471
+msgid "The number of Boolean lists of length §0 with exactly §1 successes is the binomial coefficient §2."
+msgstr "길이가 §0이고 성공이 정확히 §1번 들어 있는 불리언 리스트의 개수는 이항계수 §2입니다."
+
+#. §0: `b`
+#. §1: `x :: l`
+#. §2: `l`
+#. §3: `x`
+#. §4: `b`
+#: Game/Inventory.lean:759
+msgid "The number of balls of colour §0 in §1 is their number in §2, plus one if §3 has colour §4."
+msgstr "§1에 들어 있는 색 §0인 공의 개수는 §2에 들어 있는 개수에, §3의 색이 §4이면 1을 더한 값입니다."
+
+#. §0: `b`
+#. §1: `l`
+#. §2: `b`
+#. §3: `l`
+#: Game/Inventory.lean:795
+msgid "The number of balls of colour §0 outside §1 is the number of all balls of colour §2 minus those in §3."
+msgstr "§1에 들어 있지 않은 색 §0인 공의 개수는 색이 §2인 전체 공의 개수에서 §3에 들어 있는 것의 개수를 뺀 값입니다."
+
+#. §0: `k!`
+#: Game/Inventory.lean:876
+msgid "The number of ordered samples is the number of unordered choices times the §0 orders of each choice."
+msgstr "순서 있는 표본의 개수는 순서 없는 선택의 개수에 각 선택을 나열하는 §0가지 순서를 곱한 값입니다."
+
+#. §0: `n`
+#. §1: `S`
+#. §2: `[#S]_n`
+#: Game/Inventory.lean:688
+msgid "The number of ordered samples of §0 distinct elements of §1 is the falling factorial §2."
+msgstr "§1의 서로 다른 원소 §0개로 이루어진 순서 있는 표본의 개수는 하강 계승 §2입니다."
+
+#. §0: `k`
+#. §1: `m`
+#: Game/Inventory.lean:849
+msgid "The number of ordered samples with §0 successes and §1 failures is a binomial coefficient times two falling factorials."
+msgstr "성공이 §0번, 실패가 §1번인 순서 있는 표본의 개수는 이항계수에 두 하강 계승을 곱한 값입니다."
+
+#. §0: `c`
 #: Game/Inventory.lean:831
-msgid "The numbered lists with the Bools c."
-msgstr "뷰어스 c에 있는 번호된 목록"
+msgid "The number of samples with colour pattern §0 is a product of two falling factorials, one for each colour."
+msgstr "색 패턴이 §0인 표본의 개수는 색마다 하나씩, 두 하강 계승의 곱입니다."
+
+#. §0: `k`
+#. §1: `c`
+#: Game/Inventory.lean:840
+msgid "The number of samples with §0 successes is the sum over all suitable colour patterns §1."
+msgstr "성공이 §0번인 표본의 개수는 조건에 맞는 모든 색 패턴 §1에 대한 합입니다."
+
+#: Game/Levels/Binomial/L04.lean:14
+msgid "The number of successes"
+msgstr "성공 횟수"
+
+#. §0: `false`
+#. §1: `true`
+#: Game/Inventory.lean:435
+msgid "The number of §0 entries is the length of the list minus the number of §1 entries."
+msgstr "§0의 개수는 리스트의 길이에서 §1의 개수를 뺀 값입니다."
+
+#. §0: `true`
+#. §1: `false`
+#: Game/Inventory.lean:429
+msgid "The numbers of §0 and §1 entries add up to the length of the list."
+msgstr "§0의 개수와 §1의 개수를 더하면 리스트의 길이가 됩니다."
+
+#: Game/Inventory.lean:119
+msgid "The order of the two factors in a product does not matter."
+msgstr "곱에서 두 인수의 순서는 상관없습니다."
 
 #: Game/Inventory.lean:107
-msgid "The order of a sum does not matter."
-msgstr "수수의 순서가 중요하지 않습니다."
+msgid "The order of the two terms in a sum does not matter."
+msgstr "합에서 두 항의 순서는 상관없습니다."
 
+#. §0: `k + 1`
 #: Game/Inventory.lean:498
-msgid "The point mass at 0 has nothing at k + 1."
-msgstr "0에서 점량에는 k + 1에서 아무것도 없습니다."
+msgid "The point mass at 0 has mass zero at §0."
+msgstr "0에 놓인 점질량이 §0에서 갖는 질량은 0입니다."
 
-#: Game/Inventory.lean:579
-msgid "The points of S with the property p lie in S."
-msgstr "이 점의 S 재산과 함께 p 눕고 S."
-
-#: Game/Inventory.lean:576
-msgid "The points of s and of s: those of s."
-msgstr "s의 점과 s의 점: s의 점"
-
-#: Game/Inventory.lean:546
-msgid "The points of s that lie in t: s ∩ t."
-msgstr "t: s ∩ t에 있는 s의 점"
-
-#: Game/Inventory.lean:789
-msgid "The points of s with p are part of s."
-msgstr "s의 점들은 p s의 일부입니다."
-
-#: Game/Inventory.lean:591
-msgid "The points of s with the property p."
-msgstr "s의 점들은 속성 p"
-
-#: Game/Inventory.lean:786
-msgid "The points of t without those of s, counted."
-msgstr "s의 점 없이 t의 점들은 계산된다."
-
-#: Game/Inventory.lean:609
-msgid "The points of α ⊕ β: those of α and those of β."
-msgstr "α ⊕ β의 요점은 α의 요점과 β의 요점입니다."
-
-#: Game/Inventory.lean:837
-msgid "The points where g is c and those where g is c' are apart, for c ≠ c'."
-msgstr "g가 c이고 g가 c'이 있는 점들은 c ≠ c에 대해 분리되어 있다."
-
-#: Game/Inventory.lean:783
-msgid "The points without p: all, but those with p."
-msgstr "p 없는 점: 모두, 다만 p이 있는 점"
-
+#. §0: `{b}`
+#. §1: `g`
+#. §2: `b`
 #: Game/Inventory.lean:585
-msgid "The preimage of b: the points that g sends to b."
-msgstr "b의 전면: b에 g가 보내는 점"
+msgid "The preimage of §0 consists of the points that §1 sends to §2."
+msgstr "§0의 역상은 §1가 §2로 보내는 점들로 이루어집니다."
 
 #: Game/Levels/Discrete/L01.lean:21
 msgid "The probability assumption fixes the sum of the two singleton masses. Rewrite that assumption as a finite sum."
-msgstr "확률 가정은 두 개의 싱글턴 질량의 합을 정합니다. 이 가정을 한정된 수원으로 다시 써라"
+msgstr "확률측도라는 가정이 두 한원소집합의 질량의 합을 정합니다. 그 가정을 유한합으로 다시 쓰세요."
 
-#: Game/Inventory.lean:573
-msgid "The property after ∩, or before it: the same."
-msgstr "∩ 이후 또는 그 이전의 재산: 동일하다."
+#. §0: `k`
+#. §1: `k`
+#: Game/Inventory.lean:504
+msgid "The probability of exactly §0 successes is the sum of the masses of all lists with §1 successes."
+msgstr "성공이 정확히 §0번일 확률은 성공이 §1번인 모든 리스트의 질량을 더한 값입니다."
+
+#: Game/Levels/Discrete/L05.lean:14
+msgid "The remaining mass"
+msgstr "나머지 질량"
 
 #: Game/Levels/Bool/L13.lean:25
 #: Game/Levels/Bool/L14.lean:34
 #: Game/Levels/Bool/L14.lean:40
 msgid "The remaining statement ranges over finitely many cases. Let Lean check them."
-msgstr "나머지 진술은 많은 경우에 걸쳐 있습니다. 린이 확인해"
-
-#: Game/Inventory.lean:435
-msgid "The rest is false."
-msgstr "나머지는 false."
+msgstr "남은 명제는 유한개의 경우만 다룹니다. Lean이 검사하게 하세요."
 
 #. §0: `false`
 #: Game/Levels/Binomial/L10.lean:14
-msgid "The rest is §0"
+msgid "The rest are §0"
 msgstr "나머지는 §0"
-
-#: Game/Inventory.lean:307
-msgid "The rest of p to one, as a mass."
-msgstr "나머지 p 1개로, 질량으로"
-
-#: Game/Levels/Discrete/L05.lean:14
-msgid "The rest of the mass"
-msgstr "나머지 질량"
-
-#: Game/Inventory.lean:310
-msgid "The rest of the rest, 1 - (1 - p) = p."
-msgstr "나머지 1 - (1 - p) = p."
-
-#: Game/Inventory.lean:331
-msgid "The rest of the rest, as a mass."
-msgstr "나머지는 무대로"
-
-#: Game/Inventory.lean:152
-msgid "The rest of the rest: for a finite b and a ≤ b."
-msgstr "나머지 부분은: 한계 b 그리고 a ≤ b."
 
 #: Game/Levels/Hypergeometric/L07.lean:14
 msgid "The right length"
-msgstr "올바른 길이가"
-
-#: Game/Inventory.lean:697
-msgid "The same added on both sides: away."
-msgstr "두 쪽 모두 같은 것, 멀리"
-
-#: Game/Inventory.lean:670
-msgid "The same entry in front of two lists: equal only when the lists are."
-msgstr "두 개의 리스트 앞에 같은 항목: 목록이 있는 경우에만 동일합니다."
+msgstr "올바른 길이"
 
 #: Game/Levels/Discrete/L21.lean:14
 msgid "The same product twice"
-msgstr "같은 곱 두 번"
+msgstr "같은 곱이 두 번"
 
-#. §0: `S`
-#. §1: `T`
-#: Game/Levels/Uniform/L04.lean:14
-msgid "The share of §0 in §1"
-msgstr "그 비중은 §0 에 §1"
+#. §0: `k`
+#. §1: `c`
+#: Game/Inventory.lean:834
+msgid "The samples with §0 successes can be grouped by their colour patterns §1."
+msgstr "성공이 §0번인 표본은 색 패턴 §1에 따라 묶을 수 있습니다."
+
+#: Game/Inventory.lean:606
+msgid "The set of all elements of a finite type has as many elements as the type."
+msgstr "유한 타입의 모든 원소로 이루어진 집합의 원소 개수는 그 타입의 원소 개수와 같습니다."
 
 #: Game/Levels/Discrete/L12.lean:14
 msgid "The simplifier"
-msgstr "단순화"
+msgstr "단순화기"
+
+#: Game/Inventory.lean:661
+msgid "The size of a union of pairwise disjoint finite sets is the sum of their sizes."
+msgstr "쌍마다 서로소인 유한집합들의 합집합의 크기는 각 크기의 합입니다."
+
+#. §0: `α ⊕ β`
+#. §1: `α`
+#. §2: `β`
+#: Game/Inventory.lean:609
+msgid "The size of the disjoint union §0 is the sum of the sizes of §1 and §2."
+msgstr "서로소 합집합 §0의 크기는 §1의 크기와 §2의 크기의 합입니다."
 
 #. §0: `[hP : IsProbabilityMeasure P]`
 #. §1: `rw [prob_iff] at hP`
 #: Game/Levels/Discrete/L01.lean:16
 msgid "The square brackets in §0 let Lean supply the normalization assumption automatically. The command §1 rewrites that hypothesis, leaving the goal unchanged."
-msgstr "§0의 사각형 괄호는 리안이 정상화 가정을 자동으로 공급하도록 허용합니다. 명령어 §1는 그 가설을 다시 작성하여 목표를 변경하지 않습니다."
+msgstr "§0의 대괄호가 있으면 Lean이 전체 질량이 1이라는 가정을 자동으로 찾아 씁니다. 명령 §1는 그 가정을 다시 쓰고 목표는 그대로 둡니다."
+
+#. §0: `S`
+#. §1: `T`
+#. §2: `#(S ∩ T)`
+#: Game/Inventory.lean:549
+msgid "The sum of the point masses at the elements of §0 gives a finite set §1 the mass §2."
+msgstr "§0의 원소들에 놓인 점질량의 합이 유한집합 §1에 주는 질량은 §2입니다."
 
 #: Game/Levels/Bool/L12.lean:22
 msgid "The sum ranges over both possible Booleans. Evaluate the summand once at each value."
-msgstr "이 수치는 가능한 두 볼스족을 모두 포함합니다. 각 값에서 한 번 합수를 평가하십시오."
+msgstr "합은 가능한 두 불리언 값 전체에 걸쳐 있습니다. 더하는 항을 각 값에서 한 번씩 계산하세요."
 
 #. §0: `&&`
 #. §1: `||`
 #: Game/Levels/Bool/L08.lean:14
 msgid "The tables of §0 and §1, as rules"
-msgstr "이 테이블은 §0 그리고 §1, 규칙으로"
+msgstr "규칙으로 나타낸 §0와 §1의 진리표"
 
 #: Game/Levels/Hypergeometric/L10.lean:16
 msgid "The tail is drawn from the set with the head removed. It cannot contain the head again."
-msgstr "꼬리는 집합에서 머리 제거로 뽑힌다. 머리가 다시 안 들어올 수 없어요"
+msgstr "꼬리는 머리를 뺀 집합에서 뽑습니다. 따라서 머리가 다시 들어 있을 수 없습니다."
 
-#: Game/Inventory.lean:352
-msgid "The total mass of Ber p is one."
-msgstr "전체 질량은 Ber p 한 가지"
+#. §0: `c == true`
+#. §1: `c`
+#: Game/Inventory.lean:78
+#: Game/Inventory.lean:81
+msgid "The test §0 returns §1 itself."
+msgstr "검사 §0의 결과는 §1 자신입니다."
+
+#. §0: `false == b`
+#. §1: `!b`
+#: Game/Inventory.lean:84
+#: Game/Inventory.lean:87
+msgid "The test §0 returns §1."
+msgstr "검사 §0의 결과는 §1입니다."
 
 #: Game/Levels/Hypergeometric/L01.lean:16
 msgid "The two colours are disjoint collections of individually labelled balls. Add their sizes."
-msgstr "두 색은 개별적으로 표기된 공의 단편적 컬렉션입니다. 크기를 더해 주세요."
+msgstr "두 색은 공마다 이름표가 붙은 서로소인 두 모임입니다. 두 크기를 더하세요."
 
 #: Game/Levels/Binomial/L10.lean:16
 msgid "The two counts sum to the length. Subtract the number of successes."
-msgstr "두 가지의 합은 길이를 합한다. 성공 수를 빼면"
+msgstr "두 개수를 더하면 길이가 됩니다. 길이에서 성공 횟수를 빼세요."
 
 #: Game/Levels/Bool/L07.lean:26
 msgid "The two inputs of the AND gate can never be true together."
-msgstr "AND 게이트의 두 입력값은 절대 true가 될 수 없습니다."
+msgstr "AND 게이트의 두 입력이 동시에 참이 될 수는 없습니다."
+
+#. §0: `Bool`
+#: Game/Inventory.lean:186
+msgid "The two masses of a probability distribution on §0 add up to one."
+msgstr "§0 위의 확률분포에서 두 질량의 합은 1입니다."
+
+#. §0: `Ber p`
+#: Game/Inventory.lean:352
+msgid "The two masses of §0 add up to one."
+msgstr "§0의 두 질량을 더하면 1입니다."
 
 #: Game/Levels/Bool/L01.lean:29
 #: Game/Levels/Bool/L02.lean:32
@@ -2689,50 +2970,107 @@ msgstr "AND 게이트의 두 입력값은 절대 true가 될 수 없습니다."
 #: Game/Levels/Binomial/L12.lean:21
 #: Game/Levels/Hypergeometric/L12.lean:24
 msgid "The two sides have the same value after reducing definitions."
-msgstr "두 변의 정의는 정의를 줄인 후 동일한 값이 있습니다."
+msgstr "정의를 환원하면 양변의 값이 같습니다."
 
 #: Game/Levels/Discrete/L21.lean:16
 msgid "The two terms differ only in factor order. Collect them as two copies of a product."
-msgstr "두 용어는 단지 계수 순서로만 다르다. 곱 2장의 복사본으로 수집해 보세요."
+msgstr "두 항은 인수의 순서만 다릅니다. 같은 곱의 두 배로 모으세요."
 
 #. §0: `ℕ`
 #. §1: `∑ a, g a`
 #. §2: `g true + g false`
 #: Game/Levels/Bool/L12.lean:16
 msgid "The type §0 contains the natural numbers starting at zero. The notation §1 adds the values of a function over all possible inputs. For a Boolean input this gives §2."
-msgstr "타입 §0는 0에서 시작하는 자연수들을 포함합니다. 표기 §1는 모든 가능한 입력값에 함수의 값을 더합니다. 볼 입력에 대해서는 §2을 얻을 수 있습니다."
+msgstr "타입 §0은 0부터 시작하는 자연수로 이루어집니다. 표기 §1는 가능한 모든 입력에 대한 함숫값을 더합니다. 입력이 불리언 값이면 §2가 됩니다."
 
-#: Game/Inventory.lean:588
-msgid "The uniform distribution on S sees only the part of T in S."
-msgstr "S의 일률적 분포는 S의 T의 일부만을 볼 수 있습니다."
+#. §0: `Fin n`
+#. §1: `n`
+#: Game/Inventory.lean:612
+msgid "The type §0 has the §1 elements 0, 1, …, n - 1."
+msgstr "타입 §0은 0, 1, …, n - 1의 §1개 원소를 가집니다."
 
+#. §0: `S`
+#. §1: `T`
+#. §2: `S`
+#. §3: `T`
 #: Game/Inventory.lean:555
-msgid "The uniform distribution on a finite set S, at T: the share of S in T."
-msgstr "유한 집합에 대한 균등분포 S, T: T에 있는 S의 비중"
+msgid "The uniform distribution on a finite set §0 gives §1 the fraction of elements of §2 that lie in §3."
+msgstr "유한집합 §0 위의 균등분포가 §1에 주는 질량은 §2의 원소 가운데 §3에 속하는 것의 비율입니다."
 
+#: Game/Inventory.lean:513
+msgid "The uniform distribution on a set is defined as the counting measure conditioned on that set."
+msgstr "집합 위의 균등분포는 그 집합으로 조건을 건 셈측도로 정의합니다."
+
+#. §0: `S`
+#. §1: `S`
+#. §2: `1 / #S`
+#: Game/Inventory.lean:570
+msgid "The uniform distribution on §0 gives each element of §1 the mass §2."
+msgstr "§0 위의 균등분포는 §1의 각 원소에 질량 §2를 줍니다."
+
+#. §0: `S`
+#. §1: `T`
+#. §2: `T`
+#. §3: `S`
+#: Game/Inventory.lean:588
+msgid "The uniform distribution on §0 gives §1 the same mass as the part of §2 inside §3."
+msgstr "§0 위의 균등분포가 §1에 주는 질량은 §2 중 §3에 속하는 부분에 주는 질량과 같습니다."
+
+#. §0: `t + f`
 #: Game/Inventory.lean:615
-msgid "The urn has t + f balls."
-msgstr "이 우른은 t + f - 공"
+msgid "The urn contains §0 balls."
+msgstr "항아리에는 공이 §0개 들어 있습니다."
+
+#: Game/Inventory.lean:603
+msgid "The urn is defined as the finite set of all balls."
+msgstr "항아리는 모든 공의 유한집합으로 정의합니다."
 
 #: Game/Levels/Hypergeometric/L02.lean:16
 msgid "The urn is the full finite set of labels. Every label of the indicated type belongs to it."
-msgstr "우른은 전체적인 유한한 표지판입니다. 표시된 유형의 모든 표기는 그 소속입니다."
+msgstr "항아리는 이름표 전체의 유한집합입니다. 해당 타입의 모든 이름표가 항아리에 속합니다."
+
+#. §0: `false`
+#: Game/Inventory.lean:370
+msgid "The value §0 counts as 0."
+msgstr "값 §0는 0으로 셉니다."
+
+#. §0: `true`
+#: Game/Inventory.lean:367
+msgid "The value §0 counts as 1."
+msgstr "값 §0는 1로 셉니다."
 
 #: Game/Inventory.lean:441
-msgid "The zeroth power."
-msgstr "제로스 파워"
+msgid "The zeroth power of any number is one."
+msgstr "어떤 수든 0제곱하면 1입니다."
 
 #: Game/Levels/Discrete/L05.lean:16
 msgid "There are exactly two outcomes. Subtract the other outcome from the total and justify cancellation."
-msgstr "두 가지 결과가 있습니다. 전체에서 다른 결과를 빼고 취소할 것을 정당화한다."
+msgstr "결과는 정확히 두 가지입니다. 전체에서 다른 결과의 질량을 빼고, 소거가 가능한 이유를 밝히세요."
 
 #: Game/Levels/Bool/L13.lean:21
 msgid "There are four functions from two values to two values. Quantify over the function and its input so Lean can check them all."
-msgstr "두 값에서 두 값으로 4개의 함수가 있습니다. 함수와 입력값을 정량화해서 Lean이 모두 확인할 수 있습니다."
+msgstr "두 값에서 두 값으로 가는 함수는 네 개입니다. 함수와 입력에 전칭기호를 붙여 Lean이 모두 검사할 수 있게 하세요."
 
 #: Game/Levels/Hypergeometric/L12.lean:16
 msgid "There is exactly one list of length zero. Its colour list is also empty."
-msgstr "길이가 0의 목록이 있습니다. 그 색상 목록도 빈 상태입니다."
+msgstr "길이가 0인 리스트는 정확히 하나입니다. 그 색 리스트도 비어 있습니다."
+
+#. §0: `n`
+#: Game/Inventory.lean:462
+msgid "There is exactly one way to choose nothing from §0 objects."
+msgstr "§0개의 대상에서 아무것도 고르지 않는 방법은 정확히 한 가지입니다."
+
+#: Game/Inventory.lean:679
+msgid "There is exactly one way to draw no objects."
+msgstr "아무것도 뽑지 않는 방법은 정확히 한 가지입니다."
+
+#: Game/Inventory.lean:465
+msgid "There is no way to choose at least one object from an empty collection."
+msgstr "빈 모임에서 하나 이상의 대상을 고르는 방법은 없습니다."
+
+#: Game/Inventory.lean:624
+msgid "There is no way to draw at least one ball from an empty urn."
+msgstr "빈 항아리에서 하나 이상의 공을 뽑는 방법은 없습니다."
 
 #. §0: `3p²(1-p)+p³`
 #. §1: `p²`
@@ -2741,29 +3079,27 @@ msgstr "길이가 0의 목록이 있습니다. 그 색상 목록도 빈 상태�
 msgid "Three independent tosses have a majority of successes if any pair succeeds. Three paths have exactly two successes, and one has three. The mass is §0. To see the form in the goal, the first two tosses both succeed with mass §1. Exactly one success among the first two followed by a success on the last toss adds §2.\n"
 "\n"
 "Count paths to a majority by conditioning on the first two tosses. Two successes already guarantee a majority."
-msgstr "독립적인 투수가 3개라면 성공률이 대부분입니다. 세 가지 길이 정확히 두 가지 성공을 거두고, 하나는 세 가지로 성공합니다. 질량은 §0. 골의 형태를 보기 위해서는 첫 두 던지는 모두 질량 §1로 성공한다. 첫 2번의 승리에 따라 마지막 투어에서 성공한 결과, §2를 추가합니다.\n"
+msgstr "세 번의 독립적인 던지기에서 어느 두 번이 성공하면 성공이 과반수입니다. 정확히 두 번 성공하는 경로는 세 개이고, 세 번 모두 성공하는 경로는 하나입니다. 질량은 §0입니다. 목표에 나온 꼴을 이해하려면 이렇게 보세요. 처음 두 번이 모두 성공할 질량은 §1입니다. 처음 두 번 중 정확히 한 번 성공하고 마지막에 성공하는 경우가 §2를 더합니다.\n"
 "\n"
-"첫 2번 던지기 전까지 조건으로 다수를 계산해 보세요. 두 번의 성공은 이미 과반수의 보장입니다."
+"처음 두 번의 던지기로 조건을 나누어 과반수에 이르는 경로를 세세요. 두 번 성공하면 이미 과반수가 보장됩니다."
 
 #: Game/Levels/Bool/L13.lean:14
 msgid "Three times"
-msgstr "3번"
+msgstr "세 번 적용하기"
 
-#: Game/Inventory.lean:269
-msgid "Throwing a point mass is no throw."
-msgstr "점수를 던지는 것은 던지지 않습니다."
+#: Game/Inventory.lean:807
+msgid "To count samples with one more colour in front, add up for each shorter sample the balls of that colour that it does not contain."
+msgstr "맨 앞에 색이 하나 더 있는 표본을 세려면, 더 짧은 표본마다 그 표본에 들어 있지 않은 해당 색 공의 개수를 구해 모두 더합니다."
 
-#: Game/Inventory.lean:113
-msgid "Times one."
-msgstr "1번"
+#. §0: `a`
+#. §1: `a`
+#: Game/Inventory.lean:673
+msgid "To count the lists for one more draw, add up over each possible first ball §0 the number of lists drawn from the set without §1."
+msgstr "한 번 더 추출한 리스트를 세려면, 가능한 첫 번째 공 §0마다 §1를 뺀 집합에서 뽑은 리스트의 개수를 구해 모두 더합니다."
 
-#: Game/Inventory.lean:116
-msgid "Times zero."
-msgstr "시간 제로"
-
-#: Game/Inventory.lean:582
-msgid "To b goes the mass of the preimage of b."
-msgstr "b에 b의 전면 이미지의 질량이 들어갑니다."
+#: Game/Inventory.lean:762
+msgid "To map a function over a nonempty list, apply it to the first entry and then map it over the rest."
+msgstr "비어 있지 않은 리스트의 각 원소에 함수를 적용하려면, 첫 번째 원소에 적용한 다음 나머지 원소들에 적용합니다."
 
 #. §0: `p`
 #. §1: `(1-p)²`
@@ -2773,9 +3109,9 @@ msgstr "b에 b의 전면 이미지의 질량이 들어갑니다."
 msgid "Toss two independent coins with the same success probability §0. The masses at counts zero, one and two are §1, §2 and §3.\n"
 "\n"
 "Unfold the recursive formula twice and remove the certain zero at the end."
-msgstr "같은 성공 확률을 가진 두 개의 독립된 동전을 던지 §0. 0에 있는 질량, 1 및 2는 §1, §2 및 §3입니다.\n"
+msgstr "성공 확률이 §0로 같은 독립적인 두 동전을 던집니다. 성공 횟수 0, 1, 2의 질량은 각각 §1, §2, §3입니다.\n"
 "\n"
-"재발식 수식을 두 번 풀고 마지막에 특정 0을 제거하십시오."
+"재귀식을 두 번 펼치고 마지막에 남는 확실한 0을 없애세요."
 
 #. §0: `x || !x`
 #. §1: `x`
@@ -2792,7 +3128,7 @@ msgid "Trace the circuit §0 once for each input. Check the output column, then 
 "|---|---|\n"
 "| §2 | §3 |\n"
 "| §4 | §5 |"
-msgstr "각 입력에 대해 회로 §0을 1번 추적하십시오. 출력 열을 확인하고, Lean에서 정체성을 정당화하십시오.\n"
+msgstr "각 입력에 대해 회로 §0를 한 번씩 따라가 보세요. 출력 열을 확인한 다음 Lean에서 등식을 증명하세요.\n"
 "\n"
 "| §1 | 출력 |\n"
 "|---|---|\n"
@@ -2824,7 +3160,7 @@ msgid "Trace the circuit §0 once for each input. Check the output column, then 
 "| §6 | §7 | §8 |\n"
 "| §9 | §10 | §11 |\n"
 "| §12 | §13 | §14 |"
-msgstr "각 입력에 대해 회로 §0을 1번 추적하십시오. 출력 열을 확인하고, Lean에서 정체성을 정당화하십시오.\n"
+msgstr "각 입력에 대해 회로 §0를 한 번씩 따라가 보세요. 출력 열을 확인한 다음 Lean에서 등식을 증명하세요.\n"
 "\n"
 "| §1 | §2 | 출력 |\n"
 "|---|---|---|\n"
@@ -2835,27 +3171,15 @@ msgstr "각 입력에 대해 회로 §0을 1번 추적하십시오. 출력 열�
 
 #: Game/Levels/Hypergeometric/L03.lean:16
 msgid "Treat an empty urn separately. Otherwise the first draw leaves one fewer label for each later draw."
-msgstr "빈 우른을 따로 처리하세요. 그렇지 않으면 첫 번째 추첨은 후속 추첨마다 한 개의 표가 더 적게 남는다."
+msgstr "빈 항아리는 따로 다루세요. 그렇지 않으면 첫 번째 추출 뒤에는 이후 추출에 쓸 수 있는 이름표가 하나 줄어듭니다."
 
 #: Game/Levels/ENNReal/L05.lean:16
 msgid "Treat the two multiplication identities separately. Move the known factor to the right."
-msgstr "두 개의 곱셈 정체성을 분리하여 처리합니다. 알려진 요소를 오른쪽으로 이동하십시오."
-
-#: Game/Inventory.lean:57
-msgid "True and x is x."
-msgstr "사실이고, x는 x입니다."
-
-#: Game/Inventory.lean:367
-msgid "True counts 1."
-msgstr "1이 진짜로 계산됩니다."
+msgstr "두 곱셈 등식을 따로 다루세요. 값을 아는 인수를 오른쪽으로 옮기세요."
 
 #: Game/Levels/Binomial/L09.lean:14
 msgid "True or false"
-msgstr "진실 또는 false"
-
-#: Game/Inventory.lean:63
-msgid "True or x is true."
-msgstr "진실 또는 x는 true입니다."
+msgstr "참 또는 거짓"
 
 #. §0: `rfl`
 #: Game/Levels/Bool/L01.lean:30
@@ -3286,64 +3610,58 @@ msgstr "진실 또는 x는 true입니다."
 #: Game/Levels/Hypergeometric/L26.lean:39
 #: Game/Levels/Hypergeometric/L26.lean:42
 msgid "Try §0."
-msgstr "§0을 시도해 보세요."
-
-#: Game/Levels/Discrete/L11.lean:14
-msgid "Turned over twice, in one move"
-msgstr "한 움직임으로 두 번 돌았어"
-
-#: Game/Inventory.lean:119
-msgid "Turning a product round."
-msgstr "곱을 돌리는 것."
+msgstr "§0을 사용해 보세요."
 
 #: Game/Levels/Bool/L06.lean:14
 msgid "Twice the same"
-msgstr "두 번 같은"
+msgstr "같은 값 두 번"
 
-#: Game/Inventory.lean:69
-msgid "Twice the same, whatever the condition. Lean's name: self = the same term twice (here a), as in ite_self, and_self."
-msgstr "두 번이나 같은 상황이죠 리인의 이름은: 자기 = 같은 용어 두 번 (이곳 a) 에, ite_self, and_self에 있는 것처럼."
+#: Game/Levels/Bool/L09.lean:14
+msgid "Two equal branches"
+msgstr "같은 두 분기"
 
-#: Game/Inventory.lean:203
-msgid "Two distributions on Bool (total mass one, [IsProbabilityMeasure P]) are the same when they have the same mass at true. Not for any measure on Bool: there the mass at false is free."
-msgstr "Bool (총량 1 , [IsProbabilityMeasure P]) 의 두 분포는 true에서 같은 질량을 갖는 경우 동일합니다. Bool에 대한 어떤 측정도 아닙니다. false에 있는 질량은 자유입니다."
-
-#: Game/Inventory.lean:652
-msgid "Two lists with an entry in front are equal: the entries in front and the rest are."
-msgstr "앞쪽 항목이 있는 두 개의 목록은 같으며, 앞쪽 항목은 같고 나머지는 같다."
-
-#: Game/Inventory.lean:334
-msgid "Two measures added: their masses add up (from Mathlib)."
-msgstr "두 가지 측정이 추가되었습니다. 그들의 질량은 합 (마틀리브에서)"
+#. §0: `s`
+#. §1: `t`
+#: Game/Inventory.lean:641
+msgid "Two finite sets are disjoint exactly when no element of §0 belongs to §1."
+msgstr "두 유한집합이 서로소인 것은 §0의 어떤 원소도 §1에 속하지 않는 것과 동치입니다."
 
 #: Game/Levels/Discrete/L16.lean:14
-msgid "Two moves are one"
-msgstr "두 움직임은 하나"
+msgid "Two maps make one"
+msgstr "두 번 옮기기를 한 번으로"
 
-#: Game/Inventory.lean:249
-msgid "Two moves are one move."
-msgstr "두 움직임은 한 움직임입니다."
+#: Game/Inventory.lean:652
+msgid "Two nonempty lists are equal exactly when their first entries are equal and their tails are equal."
+msgstr "비어 있지 않은 두 리스트가 같은 것은 첫 번째 원소가 같고 꼬리도 같은 것과 동치입니다."
 
 #: Game/Levels/Bernoulli/L01.lean:14
 msgid "Two point masses"
-msgstr "두 점 질량"
+msgstr "두 점질량"
 
-#: Game/Inventory.lean:780
-msgid "Two properties one after the other: both at once."
-msgstr "두 가지 속성이 하나씩, 둘 다 동시에"
+#. §0: `Bool`
+#. §1: `true`
+#. §2: `false`
+#. §3: `true`
+#: Game/Inventory.lean:203
+msgid "Two probability distributions on §0 are equal if they have the same mass at §1. This fails for general measures, whose mass at §2 is not determined by the mass at §3."
+msgstr "§0 위의 두 확률분포는 §1에서의 질량이 같으면 서로 같습니다. 일반적인 측도에서는 성립하지 않습니다. §2의 질량이 §3의 질량으로 결정되지 않기 때문입니다."
 
 #. §0: `bind`
 #: Game/Levels/Discrete/L17.lean:14
 msgid "Two steps: §0"
 msgstr "두 단계: §0"
 
+#: Game/Inventory.lean:664
+msgid "Two sums over the same set are equal if their corresponding terms are equal."
+msgstr "같은 집합에 대한 두 합은 대응하는 항이 서로 같으면 같습니다."
+
 #: Game/Levels/Discrete/L18.lean:14
 msgid "Two ways to true"
-msgstr "true에 2가지 방법이 있습니다"
+msgstr "true에 이르는 두 가지 길"
 
 #: Game/Levels/Binomial/L03.lean:16
 msgid "Unfold one trial. The remaining count is certainly zero, so this is a map of a single toss."
-msgstr "시행 한 번의 정의를 펼치세요. 남은 숫자는 확실히 0이므로 이것은 하나의 투기의 지도입니다."
+msgstr "시행 하나를 펼치세요. 나머지 성공 횟수는 확실히 0이므로, 이것은 한 번의 던지기를 함수로 옮긴 것입니다."
 
 #: Game/Levels/Uniform.lean:11
 msgid "Uniform sampling"
@@ -3365,19 +3683,19 @@ msgstr "균등 추출"
 #: Game/Levels/Hypergeometric/L16.lean:35
 #: Game/Levels/Hypergeometric/L16.lean:41
 msgid "Unpack the witnesses or the parts of the hypothesis."
-msgstr "목격자나 가설의 일부를 풀고"
+msgstr "가정에서 증거가 되는 값이나 각 부분을 꺼내세요."
 
 #: Game/Inventory.lean:852
 msgid "Use falling factorials to count ordered samples without replacement. Choose the positions of the successes and fill the success and failure positions separately."
-msgstr "주문된 샘플을 교체하지 않고 계산하기 위해 떨어지는 공장을 사용하십시오. 성공의 위치를 선택하고 성공과 실패의 위치를 분리하여 채우십시오."
+msgstr "하강 계승을 이용해 비복원추출의 순서 있는 표본을 세세요. 성공의 위치를 고른 다음, 성공 자리와 실패 자리를 따로 채웁니다."
 
 #: Game/Levels/Discrete/L04.lean:16
 msgid "Use the bound by one, together with the fact that one is finite."
-msgstr "한으로 묶인 것을 사용하세요. 한이 끝이라는 사실과 함께요."
+msgstr "1 이하라는 상계와 1이 유한하다는 사실을 함께 사용하세요."
 
 #: Game/Levels/Binomial/L14.lean:16
 msgid "Use the product formula for the given list. Its length and success count determine its failure count."
-msgstr "주어진 목록에 해당하는 곱 공식을 사용하십시오. 그 길과 성공수는 실패의 수를 결정합니다."
+msgstr "주어진 리스트에 곱 공식을 사용하세요. 길이와 성공 횟수가 실패 횟수를 결정합니다."
 
 #. §0: `S : Finset α`
 #. §1: `α`
@@ -3390,43 +3708,23 @@ msgstr "주어진 목록에 해당하는 곱 공식을 사용하십시오. 그 �
 msgid "Use §0 for a finite set of outcomes of type §1. Its size is §2 and the superscript §3 means reciprocal. The assumptions §4 and §5 let every subset be an event. The assumption §6 lets Lean compare outcomes. For three equally likely outcomes each point mass receives a weight of one third.\n"
 "\n"
 "A uniform measure is counting measure restricted to the sample space and divided by its size."
-msgstr "타입 §1의 결과의 한정 집합에 §0을 사용한다. 크기는 §2이고 초자료 §3는 상호를 의미합니다. 가설 §4 및 §5은 모든 부합이 사건으로 간주합니다. 가설 §6은 리안이 결과를 비교할 수 있게 해줍니다. 3개의 똑같이 확률적인 결과에서 각 점 질량은 1/3의 무게를 받는다.\n"
+msgstr "타입 §1의 결과들로 이루어진 유한집합을 §0로 나타냅니다. 그 크기는 §2이고, 위첨자 §3은 역수를 뜻합니다. 가정 §4와 §5가 있으면 모든 부분집합이 사건이 될 수 있습니다. 가정 §6가 있으면 Lean이 결과들이 같은지 비교할 수 있습니다. 세 가지 결과의 확률이 모두 같으면 각 점질량의 가중치는 3분의 1입니다.\n"
 "\n"
-"일정한 측정은 샘플 공간에 제한되어 그 크기로 나뉘는 계산 측정입니다."
+"균등분포는 셈측도를 표본공간으로 제한하고 그 크기로 나눈 것입니다."
 
 #. §0: `revert f b`
 #. §1: `decide`
 #: Game/Levels/Bool/L13.lean:16
 msgid "Use §0 to move the variables back into the goal. Now §1 can check the finite collection of functions and inputs by computation."
-msgstr "§0을 사용하여 변수를 다시 목표로 이동합니다. 이제 §1는 계산으로 함수와 입력의 제한된 집합을 확인할 수 있습니다."
-
-#: Game/Inventory.lean:183
-msgid "What IsProbabilityMeasure P says, on a finite space (Bool, Fin n): the masses of P, summed over all points (∑), give one."
-msgstr "IsProbabilityMeasure P에서 말하는 것은, 한정된 공간 (Bool, Fin n) 에 대해: P의 질량이 모든 점 (∑) 에 합쳐져 하나의 값을 제공합니다."
+msgstr "§0로 변수를 목표 안으로 되돌리세요. 그러면 §1가 유한개의 함수와 입력을 계산으로 모두 검사할 수 있습니다."
 
 #: Game/Levels/Discrete/L01.lean:14
 msgid "What a distribution is"
-msgstr "확률분포의 의미"
-
-#: Game/Inventory.lean:180
-msgid "What is at most one is finite."
-msgstr "1 이하인 값은 유한합니다."
-
-#: Game/Levels/UnitInterval/L04.lean:14
-msgid "What is left to one"
-msgstr "한 사람에게 남은 것은"
-
-#: Game/Inventory.lean:316
-msgid "What is left to one."
-msgstr "한 명에게 남은 것"
-
-#: Game/Inventory.lean:195
-msgid "What is not at b lies at !b."
-msgstr "b에 없는 것은 !b에 있습니다."
+msgstr "분포란 무엇인가"
 
 #: Game/Levels/Bool/L09.lean:21
 msgid "When both branches agree, it does not matter which branch the switch selects."
-msgstr "양 가지 모두 동의하면 스위치가 어떤 가지를 선택하느냐가 중요하지 않습니다."
+msgstr "두 분기가 같으면 스위치가 어느 분기를 선택하든 상관없습니다."
 
 #. §0: `cases x`
 #. §1: `rw [h]`
@@ -3446,22 +3744,34 @@ msgid "When the answer depends on the input, §0 checks the two Boolean values s
 "|---|---|\n"
 "| §5 | §6 |\n"
 "| §7 | §8 |"
-msgstr "답이 입력에 의존할 때, §0는 두 개의 볼 값들을 분리하여 확인합니다. 다른 새로운 전술, §1,는 평등의 왼쪽 측면 §2을 오른쪽 측면으로 대체합니다.\n"
+msgstr "답이 입력에 따라 달라질 때 §0는 두 불리언 값을 따로 검사합니다. 또 하나의 새 전술 §1는 등식 §2의 좌변을 우변으로 바꿉니다.\n"
 "\n"
-"각 입력에 대해 회로 §3을 1번 추적하십시오. 출력 열을 확인하고, Lean에서 정체성을 정당화하십시오.\n"
+"각 입력에 대해 회로 §3를 한 번씩 따라가 보세요. 출력 열을 확인한 다음 Lean에서 등식을 증명하세요.\n"
 "\n"
 "| §4 | 출력 |\n"
 "|---|---|\n"
 "| §5 | §6 |\n"
 "| §7 | §8 |"
 
+#. §0: `true`
+#. §1: `bif`
+#: Game/Inventory.lean:35
+msgid "When the switch is §0, §1 returns its first branch."
+msgstr "스위치가 §0이면 §1는 첫 번째 분기를 돌려줍니다."
+
+#. §0: `false`
+#. §1: `bif`
+#: Game/Inventory.lean:38
+msgid "When the switch is §0, §1 returns its second branch."
+msgstr "스위치가 §0이면 §1는 두 번째 분기를 돌려줍니다."
+
 #: Game/Levels/Discrete/L13.lean:14
 msgid "Where does the mass go?"
-msgstr "미사가 어디로 가는 거야?"
+msgstr "질량은 어디로 갈까?"
 
 #: Game/Levels/Discrete/L09.lean:14
 msgid "Where the mass goes"
-msgstr "질서 가 가는 곳"
+msgstr "질량이 옮겨 가는 곳"
 
 #: Game/Levels/Uniform/L07.lean:14
 msgid "Where the points go"
@@ -3473,47 +3783,72 @@ msgstr "점들이 가는 곳"
 #: Game/Levels/ENNReal/L04.lean:14
 #: Game/Levels/Discrete/L02.lean:14
 msgid "Which goals does §0 solve?"
-msgstr "§0으로 어떤 목표를 해결할 수 있을까요?"
+msgstr "§0로 풀리는 목표는?"
 
 #: Game/Levels/Binomial/L12.lean:14
 msgid "Which lists?"
-msgstr "어떤 목록?"
+msgstr "어떤 리스트일까?"
 
 #: Game/Levels/ENNReal/L08.lean:16
 msgid "Why is the finiteness assumption needed? Infinite mass can absorb any additional finite mass."
-msgstr "왜 그 유한성 가설이 필요합니까? 무한 질량은 추가적인 유한 질량을 흡수할 수 있습니다."
+msgstr "유한하다는 가정은 왜 필요할까요? 무한한 질량에 유한한 질량을 더해도 달라지지 않기 때문입니다."
 
 #: Game/Levels/Uniform/L06.lean:14
 msgid "With a property"
-msgstr "재산이 있는"
+msgstr "성질로 고르기"
+
+#: Game/Inventory.lean:438
+msgid "With no draws, the empty list has mass one."
+msgstr "추출하지 않으면 빈 리스트의 질량은 1입니다."
+
+#: Game/Inventory.lean:676
+msgid "With no draws, the empty list is the only possible sample."
+msgstr "추출하지 않으면 가능한 표본은 빈 리스트뿐입니다."
+
+#: Game/Inventory.lean:747
+msgid "With no draws, the only list with an empty colour pattern is the empty list."
+msgstr "추출하지 않으면 색 패턴이 빈 리스트인 표본은 빈 리스트뿐입니다."
+
+#: Game/Inventory.lean:402
+msgid "With no draws, the result is certainly the empty list."
+msgstr "추출하지 않으면 결과는 확실히 빈 리스트입니다."
+
+#: Game/Inventory.lean:483
+msgid "With no trials and no successes, the sum has a single term for the empty list."
+msgstr "시행도 성공도 없으면 합에는 빈 리스트에 대한 항 하나만 있습니다."
+
+#. §0: `k + 1`
+#: Game/Inventory.lean:486
+msgid "With no trials there is no list with §0 successes, so the sum is zero."
+msgstr "시행이 없으면 성공이 §0번인 리스트가 없으므로 합은 0입니다."
+
+#: Game/Inventory.lean:453
+msgid "With no trials, no list contains a success."
+msgstr "시행이 없으면 성공이 들어 있는 리스트는 없습니다."
+
+#: Game/Inventory.lean:382
+msgid "With no trials, the count is certainly zero."
+msgstr "시행이 없으면 성공 횟수는 확실히 0입니다."
+
+#: Game/Inventory.lean:450
+msgid "With no trials, the empty list is the only list with no successes."
+msgstr "시행이 없으면 성공이 없는 리스트는 빈 리스트뿐입니다."
 
 #: Game/Levels/Binomial/L01.lean:16
 msgid "With no trials, the number of successes is certainly zero."
-msgstr "시험이 없다면 성공의 수는 확실히 0입니다."
+msgstr "시행이 없으면 성공 횟수는 확실히 0입니다."
 
 #: Game/Levels/Binomial/L12.lean:16
 msgid "With two trials, a single success can occur in the first or second position. Compare the concrete finite sets."
-msgstr "두 번의 시험에서 첫 번째 또는 두 번째 위치에서 하나의 성공이 발생할 수 있습니다. 콘크리트 유한 집합을 비교해 보세요."
+msgstr "시행이 두 번이면 단 한 번의 성공은 첫 번째 자리나 두 번째 자리에 올 수 있습니다. 구체적인 유한집합들을 비교하세요."
 
 #: Game/Levels/Bool/L08.lean:16
 msgid "Work down the conjunction one pair of gates at a time. Each first input is a known Boolean."
-msgstr "한 번에 하나의 게이트를 연결해 보세요. 첫 번째 입력마다 알려진 볼어어입니다."
+msgstr "논리곱을 따라가며 게이트를 한 쌍씩 처리하세요. 각 첫 번째 입력은 값을 아는 불리언 값입니다."
 
 #: Game/Levels/ENNReal/L02.lean:14
 msgid "Zero on the right"
-msgstr "오른쪽에 0"
-
-#: Game/Inventory.lean:134
-msgid "Zero times."
-msgstr "0번"
-
-#: Game/Levels/Bool/L10.lean:14
-msgid "bif with !c"
-msgstr "bif과 !c"
-
-#: Game/Levels/Bool/L05.lean:14
-msgid "bif with true and with false"
-msgstr "bif true 및 false"
+msgstr "오른쪽의 0"
 
 #. §0: `constructor`
 #: Game/Inventory.lean:8
@@ -3522,7 +3857,7 @@ msgid "§0\n"
 "A proof of a conjunction needs proofs of both parts. Use this tactic to create the two corresponding goals."
 msgstr "§0\n"
 "\n"
-"합성의 증거는 양쪽의 증명이 필요합니다. 이 방법을 사용하여 두 가지의 목표를 설정하십시오."
+"논리곱을 증명하려면 두 부분을 모두 증명해야 합니다. 이 전술은 각 부분에 해당하는 목표 두 개를 만듭니다."
 
 #. §0: `t₁ <;> t₂`
 #: Game/Inventory.lean:41
@@ -3531,7 +3866,7 @@ msgid "§0\n"
 "Apply the tactic on the right to every goal produced by the tactic on the left."
 msgstr "§0\n"
 "\n"
-"왼쪽의 전술에서 나온 모든 목표에 오른쪽에 있는 전술을 적용하십시오."
+"왼쪽 전술이 만든 모든 목표에 오른쪽 전술을 적용합니다."
 
 #. §0: `exact h`
 #: Game/Inventory.lean:155
@@ -3540,7 +3875,7 @@ msgid "§0\n"
 "Closes the goal with h, when h says exactly what the goal says."
 msgstr "§0\n"
 "\n"
-"득점으로 h, 언제 h 목표가 정확히 말하는 것을 말합니다."
+"h의 내용이 목표와 정확히 같을 때 h로 목표를 끝냅니다."
 
 #. §0: `decide`
 #: Game/Inventory.lean:52
@@ -3549,7 +3884,7 @@ msgid "§0\n"
 "Decides a statement about Bool by computing it: (!true) = false, ∀ b, (!(!b)) = b. The statement must not have free variables."
 msgstr "§0\n"
 "\n"
-"Bool에 관한 진술을 계산함으로써 결정한다: (!true) = false, ∀ b, (!(!b)) = b. 이 문서는 자유 변수를 포함하지 않아야 합니다."
+"Bool에 관한 명제를 직접 계산하여 판정합니다. 예: (!true) = false, ∀ b, (!(!b)) = b. 명제에 자유 변수가 있으면 안 됩니다."
 
 #. §0: `intro x h`
 #: Game/Inventory.lean:636
@@ -3558,7 +3893,7 @@ msgid "§0\n"
 "For a goal ∀ x, A x → B x (or Set.MapsTo g A B, which says this): takes a point x and the assumption h : A x, and leaves the goal B x."
 msgstr "§0\n"
 "\n"
-"목표에 대한 ∀ x, A x → B x (또는 Set.MapsTo g A B, 이 글은 이렇게 말합니다): x 그리고 가정 h : A x, 그리고 목표를 떠나는 B x."
+"목표가 ∀ x, A x → B x일 때(또는 같은 뜻인 Set.MapsTo g A B일 때), 점 x와 가정 h : A x를 도입하고 목표 B x를 남깁니다."
 
 #. §0: `apply h`
 #: Game/Inventory.lean:175
@@ -3567,7 +3902,7 @@ msgid "§0\n"
 "If h : P → Q and ⊢ Q, then apply h leaves you with ⊢ P. The end of h, Q, has to match your goal exactly; the assumptions of h, here P, then appear as new goals. For example ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞: with ⊢ a ≠ ∞, apply ne_top_of_le_ne_top leaves you with ⊢ b ≠ ∞ and ⊢ a ≤ b."
 msgstr "§0\n"
 "\n"
-"h : P → Q와 ⊢ Q이 있다면 apply h는 ⊢ P를 남깁니다. h Q의 끝은 당신의 목표와 정확히 일치해야 합니다. h의 가정은 여기서 P에 새로운 목표로 나타납니다. 예를 들어 ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞: ⊢ a ≠ ∞, apply ne_top_of_le_ne_top은 ⊢ b ≠ ∞와 ⊢ a ≤ b을 남깁니다."
+"h : P → Q이고 목표가 ⊢ Q이면, apply h를 쓴 뒤에는 ⊢ P가 남습니다. h의 결론 Q가 목표와 정확히 맞아야 하며, h의 가정들(여기서는 P)이 새 목표로 나타납니다. 예를 들어 ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞의 경우, 목표가 ⊢ a ≠ ∞일 때 apply ne_top_of_le_ne_top을 쓰면 ⊢ b ≠ ∞와 ⊢ a ≤ b가 남습니다."
 
 #. §0: `induction' n with n ih`
 #: Game/Inventory.lean:391
@@ -3576,7 +3911,7 @@ msgid "§0\n"
 "Induction on the natural number n: first the goal for 0, then the goal for n + 1, with the hypothesis ih for n. On a list l: induction' l with y l ih, first the goal for [], then for y :: l. With generalizing S: ih for every S, not only for this one (Binomial)."
 msgstr "§0\n"
 "\n"
-"자연수 n에 대한 인도덕션: 먼저 0의 목표, 그리고 n + 1의 목표, 가설 ih의 n에 대한 목록에서, y l ih와 함께, 먼저 [, 다음 y :: l의 목표. 일반화 S: ih를 통해 각 S에 대한 일반화, 이 단위 (비노미얼) 에 대한 일반화"
+"자연수 n에 대한 귀납법입니다. 먼저 0에 대한 목표가, 다음으로 n에 대한 가정 ih가 주어진 n + 1에 대한 목표가 나옵니다. 리스트 l에 대해서는 induction' l with y l ih를 쓰며, 먼저 []에 대한 목표가, 다음으로 y :: l에 대한 목표가 나옵니다. generalizing S를 붙이면 ih가 지금의 S뿐 아니라 모든 S에 대해 성립합니다(이항분포 세계)."
 
 #. §0: `simp_rw [h₁, h₂, …]`
 #: Game/Inventory.lean:230
@@ -3585,7 +3920,7 @@ msgid "§0\n"
 "Like rw, but also under bound names (the x in fun x => …, ∑ x, …, let x ← P): rewrites with each rule in turn, as often as it can. For when the order of the rules matters."
 msgstr "§0\n"
 "\n"
-"rw과 마찬가지로, 또한 묶여있는 이름 (x fun x => …, ∑ x, …, let x ← P): 각 규칙이 차례로, 가능한 한 자주 다시 쓰인다. 규칙의 순서가 중요할 때"
+"rw와 비슷하지만 묶인 이름(fun x => …, ∑ x, …, let x ← P의 x) 아래에서도 작동합니다. 각 규칙을 차례대로, 적용할 수 있는 만큼 반복해서 다시 씁니다. 규칙의 순서가 중요할 때 사용합니다."
 
 #. §0: `push_cast`
 #: Game/Inventory.lean:281
@@ -3594,7 +3929,7 @@ msgid "§0\n"
 "Moves the arrows ↑ inward, from a cast of a computation to a computation with casts: (↑(p * q) : ℝ≥0∞) (compute in I, then make a mass) becomes ↑p * ↑q (make masses, then compute in ℝ≥0∞); (↑(n + 1) : ℝ) becomes ↑n + 1. Afterwards the rules of the target type apply."
 msgstr "§0\n"
 "\n"
-"화살표를 ↑ 안으로 이동하여 계산의 cast에서 cast의 computation로: (↑(p * q) : ℝ≥0∞) (I에서 계산하고, 질량을 만들) becomes ↑p * ↑q ( 질량을 만들, 그리고 ℝ≥0∞); (↑( n + 1) : ℝ) becomes ↑n + 1. 그 후 목표형의 규칙 apply."
+"화살표 ↑를 안쪽으로 옮깁니다. 즉 계산 결과의 형 변환을 형 변환한 값들의 계산으로 바꿉니다. (↑(p * q) : ℝ≥0∞)(I에서 계산한 뒤 질량으로 변환)는 ↑p * ↑q(질량으로 변환한 뒤 ℝ≥0∞에서 계산)가 되고, (↑(n + 1) : ℝ)은 ↑n + 1이 됩니다. 그 뒤에는 변환된 타입의 규칙을 적용할 수 있습니다."
 
 #. §0: `ext x`
 #: Game/Inventory.lean:198
@@ -3603,7 +3938,7 @@ msgid "§0\n"
 "On a countable discrete sample space, measures are equal if they agree on the mass of every singleton. For functions, compare their values at each input."
 msgstr "§0\n"
 "\n"
-"셀 수 있는 분할 샘플 공간에서, 각 싱글턴의 질량에 대해 일치한다면 측정은 동일합니다. 함수들을 위해 각 입력에서 그 값을 비교하십시오."
+"가산 이산 표본공간에서는 모든 한원소집합의 질량이 일치하면 두 측도가 같습니다. 함수의 경우에는 각 입력에서의 값을 비교합니다."
 
 #. §0: `ring`
 #: Game/Inventory.lean:264
@@ -3612,7 +3947,7 @@ msgid "§0\n"
 "Proves an equation that holds by computing with + and * alone (commutative, associative, distributive, powers), whatever the letters are."
 msgstr "§0\n"
 "\n"
-"+와 *만 (변화, 연관, 분포, 힘) 를 계산하여 행하는 방정식을 증명합니다."
+"문자가 무엇을 나타내든 +와 *의 계산(교환법칙, 결합법칙, 분배법칙, 거듭제곱)만으로 성립하는 등식을 증명합니다."
 
 #. §0: `rw [h]   rw [← h]   rw [h₁, h₂]`
 #. §1: `rw [h]`
@@ -3623,7 +3958,7 @@ msgid "§0\n"
 "Rewrite using an equality or equivalence. Use §1 from left to right or §2 in reverse."
 msgstr "§0\n"
 "\n"
-"동등하거나 동등한 값을 사용하여 다시 작성하십시오. 왼쪽에서 오른쪽으로 §1 또는 역으로 §2을 사용하십시오."
+"등식이나 동치를 이용해 다시 씁니다. 왼쪽에서 오른쪽으로 쓰려면 §1를, 반대 방향으로 쓰려면 §2를 사용하세요."
 
 #. §0: `simp   simp [h₁, h₂, …]   simp at h`
 #. §1: `simp [h]`
@@ -3634,7 +3969,7 @@ msgid "§0\n"
 "Simplify with the standard Lean simplifier. Supply extra rules with §1, or limit the rules with §2."
 msgstr "§0\n"
 "\n"
-"표준 Lean 단순화 장치로 단순화하십시오. §1에 추가 규칙을 제공하거나 §2에 규칙을 제한하십시오."
+"Lean의 표준 단순화기로 식을 간단히 합니다. §1로 규칙을 추가하거나 §2로 사용할 규칙을 제한할 수 있습니다."
 
 #. §0: `cases x`
 #: Game/Inventory.lean:19
@@ -3643,7 +3978,7 @@ msgid "§0\n"
 "Splits into the cases of x: for x : Bool, the goals for false and for true, one after the other."
 msgstr "§0\n"
 "\n"
-"x의 경우: x : Bool의 경우, false의 목표와 true의 목표가 각각 나뉘어 있습니다."
+"x의 값에 따라 경우를 나눕니다. x : Bool이면 false에 대한 목표와 true에 대한 목표가 차례로 생깁니다."
 
 #. §0: `obtain ⟨x, hx, h⟩ := h`
 #: Game/Inventory.lean:647
@@ -3652,7 +3987,7 @@ msgid "§0\n"
 "Takes an assumption apart: h : ∃ x ∈ s, P x gives a point x, hx : x ∈ s and P x; h : A ∧ B gives A and B. rfl in place of a name for an equation x = e puts e for x everywhere."
 msgstr "§0\n"
 "\n"
-"가정을 빼놓을 수 있습니다. h : ∃ x ∈ s, P x 그 이유는 x, hx : x ∈ s 그리고 P x; h : A ∧ B A와 B를 제공합니다. rfl 방정식의 이름을 대신 x = e 칩 e  x 모든 곳에"
+"가정을 분해합니다. h : ∃ x ∈ s, P x에서는 점 x와 hx : x ∈ s, 그리고 P x를 얻고, h : A ∧ B에서는 A와 B를 얻습니다. 등식 x = e의 이름 자리에 rfl을 쓰면 모든 곳에서 x가 e로 바뀝니다."
 
 #. §0: `revert x y`
 #: Game/Inventory.lean:93
@@ -3661,7 +3996,7 @@ msgid "§0\n"
 "Takes variables back into the statement: from x : Bool and ⊢ P x it makes ⊢ ∀ x, P x."
 msgstr "§0\n"
 "\n"
-"변수를 다시 진술에 넣습니다. x : Bool 및 ⊢ P x에서 ⊢ ∀ x, P x를 만듭니다."
+"변수를 명제 안으로 되돌립니다. x : Bool과 ⊢ P x가 있으면 ⊢ ∀ x, P x로 만듭니다."
 
 #. §0: `exfalso`
 #: Game/Inventory.lean:703
@@ -3670,7 +4005,7 @@ msgid "§0\n"
 "Turns the goal into False: from a contradiction everything follows."
 msgstr "§0\n"
 "\n"
-"목표가 거짓으로 변한다. 모순에서 모든 것이 따른다."
+"목표를 False로 바꿉니다. 모순에서는 무엇이든 따라 나오기 때문입니다."
 
 #. §0: `rfl`
 #: Game/Inventory.lean:3
@@ -3679,28 +4014,28 @@ msgid "§0\n"
 "Two expressions that reduce to the same term are equal. Variables may occur on both sides."
 msgstr "§0\n"
 "\n"
-"같은 용어로 줄이는 두 표현은 같죠. 변수는 양쪽에서 발생할 수 있습니다."
-
-#. §0: `Ber p`
-#: Game/Levels/Bernoulli/L09.lean:14
-msgid "§0 first"
-msgstr "§0 먼저"
+"같은 항으로 환원되는 두 식은 서로 같습니다. 양변에 변수가 들어 있어도 됩니다."
 
 #. §0: `Ber p`
 #: Game/Levels/Bernoulli/L03.lean:14
 msgid "§0 is a distribution"
-msgstr "§0는 분포"
+msgstr "§0는 분포이다"
 
 #. §0: $k$
 #. §1: `true`
 #: Game/Levels/Hypergeometric/L22.lean:14
 msgid "§0 times §1"
-msgstr "§0 곱하기 §1"
+msgstr "§1가 §0번"
 
-#: Game/Inventory.lean:163
-msgid "∞ swallows what is added to it."
-msgstr "∞은 추가된 것을 삼키게 됩니다."
+#. §0: `bif`
+#. §1: `!c`
+#: Game/Levels/Bool/L10.lean:14
+msgid "§0 with §1"
+msgstr "§1를 스위치로 쓴 §0"
 
-#: Game/Inventory.lean:166
-msgid "∞ swallows, also from the right."
-msgstr "∞은 오른쪽으로 삼키고 있습니다."
+#. §0: `bif`
+#. §1: `true`
+#. §2: `false`
+#: Game/Levels/Bool/L05.lean:14
+msgid "§0 with §1 and with §2"
+msgstr "§1와 §2에서의 §0"
