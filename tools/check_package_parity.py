@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Compare a built APK's shared catalog/game data with a desktop bundle.
 
-  check_package_parity.py APK WEB_DIRECTORY [--game OWNER/REPO ...]
+  check_package_parity.py APK WEB_DIRECTORY [--game OWNER/REPO ...] [--allow-no-reader]
 
-Checks all catalog entries, and byte-compares selected games' JSON data, static
+Checks all catalog entries and the shared reader, and byte-compares selected games' JSON data, static
 translations and Lean sources. Native/Wasm executables and filtered olean files
 have different representations and need separate runtime tests.
 """
@@ -24,13 +24,28 @@ def main():
     parser.add_argument('apk', type=Path)
     parser.add_argument('web', type=Path)
     parser.add_argument('--game', action='append', default=[])
+    parser.add_argument('--allow-no-reader', action='store_true',
+                        help='Allow both packages to omit the reader when comparing older releases.')
     args = parser.parse_args()
     web = json.loads((args.web / 'runtime.json').read_text())
     wanted = {g.lower() for g in args.game} or {identity(g) for g in web['games']}
     if wanted - {identity(g) for g in web['games']}:
         parser.error('Unknown game selection')
     compared = 0
+    reader_compared = 0
     with ZipFile(args.apk) as apk:
+        reader = args.web / 'reading'
+        native_reader = {name.removeprefix('assets/client/reading/') for name in apk.namelist()
+                         if name.startswith('assets/client/reading/') and not name.endswith('/')}
+        browser_reader = {p.relative_to(reader).as_posix() for p in reader.rglob('*') if p.is_file()}
+        assert native_reader == browser_reader, 'Reader asset list differs'
+        if browser_reader or not args.allow_no_reader:
+            required = {'index.html', 'app.js', 'style.css', 'course.json', 'Examples.lean',
+                        'fonts/DejaVuSansMono.ttf', 'fonts/reader-ko.woff2', 'fonts/reader-zh.woff2'}
+            assert required <= browser_reader, f'Missing reader assets: {sorted(required - browser_reader)}'
+        for name in sorted(browser_reader):
+            assert apk.read('assets/client/reading/' + name) == (reader / name).read_bytes(), f'Reader differs: {name}'
+            reader_compared += 1
         index = json.loads(apk.read('assets/content/index.json'))
         assert [identity(g) for g in index['games']] == [identity(g) for g in web['games']], 'Catalog order differs'
         for native, browser in zip(index['games'], web['games']):
@@ -55,6 +70,8 @@ def main():
         assert found == wanted, f'Missing game bundles: {wanted - found}'
     print(f'{len(web["games"])} catalog entries match in order, groups, pins, options, libraries and credits; '
           f'{compared} JSON/source/image files match across {len(found)} games.')
+    if reader_compared:
+        print(f'{reader_compared} shared reader assets match byte-for-byte, including course and locales.')
 
 
 if __name__ == '__main__':

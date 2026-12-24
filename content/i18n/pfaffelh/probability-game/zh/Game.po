@@ -1,0 +1,3706 @@
+msgid ""
+msgstr "Project-Id-Version: pfaffelh/probability-game\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Game-Revision: a2d7427fa50479c4537e157672bdca14cf921034\n"
+"Last-Translator: NLLB-200; selected corrections by Codex and Astra 6.3\n"
+"X-Machine-Translation: JustFrederik/nllb-200-distilled-600M-ct2-int8@302d78f00e6fdb50a1064059df7c392b735e9d05\n"
+"X-Review-Scope: Partial technical review; English fallback for detected corruption; native-speaker review pending"
+
+#. §0: `Ber p`
+#. §1: `↑p`
+#. §2: `↑(σ p)`
+#. §3: `p = 1/4`
+#. §4: `c • P`
+#. §5: `c`
+#. §6: `P`
+#: Game/Levels/Bernoulli.lean:15
+msgid "A Bernoulli trial has two possible outcomes. The distribution §0 puts mass §1 on success and §2 on failure. For §3, success has one quarter of the mass. In §4, the factor §5 scales every mass of the measure §6. Two trials are independent when the second trial has the same law for each result of the first. In that case the probabilities along each path multiply."
+msgstr "伯努利试验有两个可能的结果. 分布 §0 将质量 §1 关于成功和 §2 关于失败. 对于 §3只有四分之一的成功量. 在 §4 中,因子 §5 量衡了每一个量量 §6 的质量. 两次试验是独立的,第二次试验对每次第一次试验结果都有相同的法律. 在这种情况下,每个路径的概率都会增加."
+
+#: Game/Inventory.lean:49
+msgid "A Boolean value and its negation cannot both be true."
+msgstr "布尔值和它的否定不能既是 true."
+
+#: Game/Inventory.lean:32
+msgid "A Boolean value or its negation is true."
+msgstr "布尔值或其否定值是 true."
+
+#: Game.lean:16
+msgid "A GameServer adaptation of Peter Pfaffelhuber’s course at the University of Freiburg. Basic algebra and elementary Lean are helpful. The offline edition presents circuit and distribution tasks as worked tables and experiments. The four quizzes become proof exercises. Each of the 121 levels checks your work in Lean."
+msgstr "本游戏将弗赖堡大学 Peter Pfaffelhuber 的课程改编到 GameServer 上。具备基本的代数和 Lean 知识会有帮助。离线版用演算过的表格和实验示例讲解电路与分布问题，并把四个测验改为证明练习。全部 121 关均由 Lean 检查你的解答。"
+
+#. §0: `x : Bool`
+#. §1: `x`
+#. §2: `Bool`
+#. §3: `x = x`
+#. §4: `rfl`
+#. §5: `x`
+#. §6: `x`
+#. §7: `false`
+#. §8: `false`
+#. §9: `true`
+#. §10: `true`
+#: Game/Levels/Bool/L01.lean:16
+msgid "A Lean declaration §0 means that §1 has type §2. The goal §3 asks whether the output of a wire agrees with its input. Reflexivity proves that any value equals itself. The tactic for reflexivity is §4.\n"
+"\n"
+"Trace the circuit §5 once for each input. Check the output column, then justify the identity in Lean.\n"
+"\n"
+"| §6 | Output |\n"
+"|---|---|\n"
+"| §7 | §8 |\n"
+"| §9 | §10 |"
+msgstr "利恩声明 §0意味着 §1 有类型的 §2. 目标 §3 询问电线的输出是否与其输入一致. 反思力证明任何价值都等于自己. 反射的策略是: §4.\n"
+"\n"
+"追踪电路 §5 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+"\n"
+"| §6 | 产量 |\n"
+"|---|---|\n"
+"| §7 | §8 |\n"
+"| §9 | §10 |"
+
+#. §0: `false`
+#. §1: `true`
+#. §2: `Bool`
+#. §3: `!x`
+#. §4: `x && y`
+#. §5: `x || y`
+#. §6: `x ^^ y`
+#. §7: `x : Bool`
+#. §8: `x`
+#. §9: `⊢`
+#: Game/Levels/Bool.lean:22
+msgid "A coin can land on either of two sides. Use §0 and §1, the two values of the type §2, to represent failure and success. A wire carries an input unchanged. A gate transforms one or more inputs. Read §3 as negation, §4 as both inputs and §5 as at least one. The expression §6 tests for exactly one success.\n"
+"\n"
+"In a Lean proof, §7 gives the type of §8. The line after §9 is the goal. Each tactic changes the goals. Your proof is complete when none remain."
+msgstr "一枚硬币可以从两侧降落. 使用 §0 和 §1,该类型的两个值 §2代表失败和成功. 电线将输入的输入保持不变. 门将一个或多个输入转换. 读取 §3 作为否定, §4 作为两种输入和 §5 至少作为一个. 这个表达式 §6 一个成功的测试.\n"
+"\n"
+"在\"精简证明\"中, §7 给出了 §8 的类型. 接下来的行 §9 这是目标. 每个战术都改变了目标. 你的证据是完备的,当没有剩下."
+
+#. §0: `A ∧ B`
+#. §1: `constructor`
+#. §2: `!x`
+#. §3: `x`
+#. §4: `false`
+#. §5: `true`
+#. §6: `true`
+#. §7: `false`
+#: Game/Levels/Bool/L02.lean:16
+msgid "A conjunction §0 asks for proofs of both statements. The tactic §1 splits it into two goals. Work on them in order.\n"
+"\n"
+"Trace the circuit §2 once for each input. Check the output column, then justify the identity in Lean.\n"
+"\n"
+"| §3 | Output |\n"
+"|---|---|\n"
+"| §4 | §5 |\n"
+"| §6 | §7 |"
+msgstr "连接 §0要求证明这两项陈述. 战术 §1 它将分成两个目标. 按顺序处理它们.\n"
+"\n"
+"追踪电路 §2 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+"\n"
+"| §3 | 产量 |\n"
+"|---|---|\n"
+"| §4 | §5 |\n"
+"| §6 | §7 |"
+
+#: Game/Inventory.lean:246
+msgid "A constant move sends all the mass to one point."
+msgstr "一个恒定的运动将所有质量送到一个点."
+
+#: Game/Levels/Uniform/L08.lean:16
+msgid "A deterministic return is a map. Count the sample points sent to the chosen result."
+msgstr "确定性回报是一个地图. 计算向选择结果发送的样本点."
+
+#: Game/Levels/Discrete/L23.lean:21
+msgid "A deterministic transformation of the first draw can be absorbed into the second experiment."
+msgstr "首先抽取的定性变化可以被吸收到第二次实验中."
+
+#: Game/Inventory.lean:537
+msgid "A dirac at a finite set."
+msgstr "在有限的集合中,一个 dirac."
+
+#: Game/Levels/Uniform/L02.lean:14
+msgid "A dirac at a set"
+msgstr "在集合中,一个 dirac"
+
+#: Game/Inventory.lean:186
+msgid "A distribution on Bool has total mass one."
+msgstr "Bool 上的分布总质量为一。"
+
+#: Game/Inventory.lean:358
+msgid "A distribution on Bool with mass p at true is Ber p."
+msgstr "在 Bool 上的分布与 p 的质量在 true 上是 Ber p."
+
+#: Game/Inventory.lean:278
+msgid "A do_draw block in a do_draw block is one do_draw block."
+msgstr "嵌在 do_draw 块里的 do_draw 块可以合并成一个 do_draw 块。"
+
+#: Game/Inventory.lean:379
+msgid "A draw that starts with Ber p, at any point, through true and through false."
+msgstr "开始的平局是 Ber p通过 true 通过 false."
+
+#: Game/Inventory.lean:873
+msgid "A factor a ≠ 0 cancels."
+msgstr "一个因素 ≠ 没有取消."
+
+#: Game/Inventory.lean:864
+msgid "A factor cancelled, when it is neither 0 nor ∞."
+msgstr "取消的因子,当它既不是0也不是0 ∞."
+
+#: Game/Inventory.lean:495
+msgid "A factor into the sum."
+msgstr "总数的因素."
+
+#: Game/Inventory.lean:879
+msgid "A factorial is not zero."
+msgstr "一个因数并不是零."
+
+#: Game/Levels/Bool/L16.lean:27
+msgid "A failed AND means that at least one input failed. Enumerate the four possible inputs."
+msgstr "失败的 AND意味着至少有一个输入失败. 列出四个可能的输入."
+
+#: Game/Inventory.lean:771
+msgid "A finite set has no points exactly when it is empty."
+msgstr "一个有限的集合在空时没有点."
+
+#: Game/Inventory.lean:594
+msgid "A finite set with a property, as a set."
+msgstr "一个具有属性的有限集合,作为一个集合."
+
+#: Game/Levels/Bool/L14.lean:27
+msgid "A function on two points is constant, the identity or negation. Consider what applying it twice more can change."
+msgstr "两个点上的函数是恒定,即身份或否定. 让我们再一次使用它,会改变我们的生活."
+
+#: Game/Levels/Binomial/L06.lean:16
+msgid "A list of one trial consists of the first result followed by the certain empty list."
+msgstr "一项试验列表由第一结果,然后是某些空白列表组成."
+
+#: Game/Inventory.lean:597
+msgid "A map of the uniform distribution on S, at b: the mass of the points of S that g sends to b."
+msgstr "图表在 S 上的均等分布,在 b:g 发送到 b 的S 点的质量."
+
+#: Game/Inventory.lean:189
+msgid "A mass of a distribution is at most one."
+msgstr "分布中每个点的概率质量至多为一。"
+
+#: Game/Inventory.lean:192
+msgid "A mass of a distribution is finite (masses are numbers in [0, ∞], and ⊤ is ∞)."
+msgstr "分布中每个点的质量有限。质量在 [0, ∞] 中取值，⊤ 表示 ∞。"
+
+#: Game/Inventory.lean:325
+msgid "A mass, taken and divided away again."
+msgstr "一个群体,被拿走,然后再分开."
+
+#: Game/Inventory.lean:337
+msgid "A measure times a number c: every mass times c (from Mathlib)."
+msgstr "测量乘以数量 c:每一个质量乘以 c (从马特利布)."
+
+#. §0: `P : Measure Bool`
+#. §1: `IsProbabilityMeasure P`
+#. §2: `Set.univ`
+#. §3: `P {true} = 3/4`
+#. §4: `P {false} = 1/4`
+#. §5: `dirac b`
+#. §6: `b`
+#. §7: `P.map f`
+#. §8: `f`
+#. §9: `κ x`
+#. §10: `x`
+#. §11: `do_draw let x ← P; κ x`
+#. §12: `P.bind κ`
+#: Game/Levels/Discrete.lean:30
+msgid "A measure §0 assigns a nonnegative mass to each set of outcomes. On this two-point space its values on the two singletons determine the measure. The statement §1 says that the mass of the entire space §2 is one. For example, if §3, then §4.\n"
+"\n"
+"The point mass §5 always gives the outcome §6. A map §7 transforms the result of a draw using §8. A second experiment §9 can depend on the first outcome §10. The block §11 describes that two-stage experiment, also written §12."
+msgstr "测量§0将一个非负质量分配给每个结果集. 在这个两个点空间上,它的两个单元上的值决定了测量. 声明 §1 表示整个空间的质量 §2 是一个. 例如,如果 §3,则 §4.\n"
+"\n"
+"点质量 §5 总是给出结果 §6. 图 §7 用 §8 转换抽象结果. 第二次实验 §9 可能取决于第一个结果 §10. 区块 §11 描述了这两阶段的实验, §12."
+
+#: Game/Inventory.lean:275
+msgid "A move after a do_draw block goes into it."
+msgstr "之后的行动 do_draw 区块进入其中."
+
+#: Game/Levels/Discrete/L24.lean:14
+msgid "A move after a draw"
+msgstr "随着平局的进步"
+
+#: Game/Inventory.lean:261
+msgid "A move as a do_draw block."
+msgstr "作为一个 do_draw 区块."
+
+#: Game/Levels/Discrete/L23.lean:14
+msgid "A move before a draw"
+msgstr "在平局之前的举动"
+
+#. §0: `do_draw`
+#: Game/Levels/Discrete/L20.lean:14
+msgid "A move is a §0 block"
+msgstr "一个动作是 §0 区块"
+
+#: Game/Inventory.lean:376
+msgid "A move of a multiple is the multiple of the move (from Mathlib)."
+msgstr "一个乘数的移动是移动的乘数 (从马特利布)."
+
+#: Game/Inventory.lean:373
+msgid "A move of a sum is the sum of the moves (from Mathlib)."
+msgstr "一个数量的移动是移动的总和 (从马特利布)."
+
+#: Game/Inventory.lean:224
+msgid "A move on Bool, written out."
+msgstr "一个进步 Bool写出来."
+
+#: Game/Inventory.lean:243
+msgid "A move on a point mass moves the point."
+msgstr "按点质量移动点."
+
+#: Game/Inventory.lean:272
+msgid "A move on a throw goes into the result."
+msgstr "一个投球的动作,就会影响到结果."
+
+#: Game/Inventory.lean:227
+msgid "A move that does nothing."
+msgstr "这一举动没有什么效果."
+
+#: Game/Inventory.lean:870
+msgid "A natural number is not ∞."
+msgstr "一个自然数不是 ∞."
+
+#: Game/Inventory.lean:867
+msgid "A natural number, as a number of ℝ≥0∞, is not 0 when it is not 0 in ℕ."
+msgstr "一个自然数,作为 ℝ≥0∞ 的数,在 ℕ 中不为 0 时不是 0"
+
+#: Game/Levels/Binomial/L08.lean:16
+msgid "A new list entry contributes either one success or one failure. Split on its value."
+msgstr "新的列表输入或是成功,或是失败. 它们的价值分为二."
+
+#: Game/Inventory.lean:313
+msgid "A number in [0, 1] is a finite mass."
+msgstr "在 [0, 1] 中的数量是有限的质量."
+
+#: Game/Inventory.lean:304
+msgid "A number of [0, 1] is at most one as a mass."
+msgstr "把区间 [0, 1] 中的数视为质量时，其值仍不超过一。"
+
+#: Game/Inventory.lean:301
+msgid "A number of [0, 1] is at most one."
+msgstr "区间 [0, 1] 中的数不超过一。"
+
+#: Game/Inventory.lean:319
+msgid "A number ≠ 0 is a mass ≠ 0."
+msgstr "个数 ≠ 0 是一个质量 ≠ 0."
+
+#: Game/Levels/Discrete/L08.lean:16
+msgid "A point always equals itself. Its equality test therefore selects the first branch."
+msgstr "一个点总是等于自己. 因此,它的平等测试选择了第一支."
+
+#: Game/Inventory.lean:215
+msgid "A point mass at its point (on Bool; it holds for every type)."
+msgstr "在点质量所在的点求值。对 Bool 的结论适用于任意类型。"
+
+#: Game/Levels/Uniform/L02.lean:16
+msgid "A point mass gives a set weight one exactly when its point belongs to the set."
+msgstr "一个点质量给出一个集合重量,当它的点属于集时."
+
+#: Game/Levels/Discrete/L07.lean:16
+msgid "A point mass puts all its weight on a single point. Test the two possible target points separately."
+msgstr "一个点质量将其全部重量放在一个点上. 测试两个可能的目标点分别."
+
+#: Game/Inventory.lean:534
+msgid "A point of a Finset, as a set: the same."
+msgstr "作为集合的Finset的点:相同."
+
+#: Game/Inventory.lean:561
+msgid "A point of s: in s, it stays."
+msgstr "在s中,它保持."
+
+#: Game/Inventory.lean:75
+msgid "A point tested against itself (on Bool; it holds for every type with ==)."
+msgstr "测试对自己 (在 Bool;它适用于每种类型的 ==)."
+
+#: Game/Levels/UnitInterval/L03.lean:16
+msgid "A probability is at most one, so its mass is finite."
+msgstr "概率不超过一，因此对应的质量有限。"
+
+#: Game/Levels/UnitInterval/L03.lean:14
+msgid "A probability is finite"
+msgstr "概率有限"
+
+#: Game/Inventory.lean:882
+msgid "A product of natural numbers, as a number of ℝ≥0∞."
+msgstr "把自然数的乘积视为 ℝ≥0∞ 中的元素。"
+
+#: Game/Inventory.lean:286
+msgid "A product of numbers in [0, 1], as a mass."
+msgstr "作为质量,在 [0, 1] 中的数量的乘法."
+
+#: Game/Inventory.lean:564
+msgid "A set of one point."
+msgstr "一个点的集合."
+
+#: Game/Levels/Uniform/L01.lean:14
+msgid "A sum of diracs"
+msgstr "狄拉克测度之和"
+
+#: Game/Levels/Hypergeometric/L21.lean:14
+msgid "A sum of equal terms"
+msgstr "相同项的和"
+
+#: Game/Inventory.lean:507
+msgid "A sum of equal terms: their number times the term."
+msgstr "总数等式:它们的数量乘以术语."
+
+#: Game/Inventory.lean:160
+msgid "A sum of masses is at least its first summand."
+msgstr "质量之和大于等于第一个加数。"
+
+#: Game/Inventory.lean:682
+msgid "A sum of terms that are all m: the number of terms times m."
+msgstr "总数是所有 m 的术语:术语数乘以 m."
+
+#: Game/Inventory.lean:810
+msgid "A sum of the same: the number of terms times it."
+msgstr "总数是相同的: 术语数乘以它."
+
+#: Game/Levels/Bool/L12.lean:14
+msgid "A sum over Bool"
+msgstr "对 Bool 的两个值求和"
+
+#: Game/Inventory.lean:90
+msgid "A sum over Bool: its two summands."
+msgstr "对 Bool 求和时，两个加数分别对应 false 和 true。"
+
+#: Game/Inventory.lean:221
+msgid "A sum over the points with f a = b, as a sum over all points with a test."
+msgstr "总和与 f 没有 b作为测试的所有点的总和."
+
+#: Game/Levels/Discrete/L22.lean:14
+msgid "A sure draw"
+msgstr "结果确定的抽取"
+
+#: Game/Levels/Discrete/L14.lean:14
+msgid "A sure thing, moved"
+msgstr "一个肯定的事情,移动"
+
+#: Game/Levels/Uniform/L07.lean:16
+msgid "A target point receives the mass of its preimage. Restrict that preimage to the finite sample space."
+msgstr "目标点得到其预示图像的质量. 限制前图像到有限的样本空间."
+
+#: Game/Inventory.lean:72
+msgid "A test of !c, the two cases swap."
+msgstr "测试 !c两案交换."
+
+#: Game/Inventory.lean:364
+msgid "A trial that stays, when what flows to true is what flows back."
+msgstr "试验是持续的, true 现在,我们可以回来."
+
+#: Game/Inventory.lean:361
+msgid "A trial whose result is not used changes nothing."
+msgstr "不使用某次试验的结果时，这次试验不改变分布。"
+
+#: Game/Inventory.lean:661
+msgid "A union of sets, no two with a point in common: their points added."
+msgstr "集合的结合,没有两个点共同点:它们的点加起来."
+
+#. §0: `List α`
+#. §1: `a :: l`
+#. §2: `a`
+#. §3: `l`
+#. §4: `(a :: ·)`
+#. §5: `s.image (a :: ·)`
+#. §6: `s`
+#. §7: `Disjoint s t`
+#: Game/Levels/Hypergeometric/L04.lean:16
+msgid "A value of type §0 is an ordered list. The expression §1 places §2 before the entries of §3. The shorthand §4 denotes the function that does this. The image §5 applies it to every list in the finite set §6. The proposition §7 says the sets have no element in common.\n"
+"\n"
+"If two nonempty lists were equal, their first entries would be equal. Use the assumed inequality."
+msgstr "类型 §0 的值是顺序列表. 术语 §1 在 §3 条目前放置 §2. 简称 §4 代表执行这个函数. 图片 §5 适用于有限集合 §6 的每个列表. 建议 §7 它们没有共同的元素.\n"
+"\n"
+"如果两个不空列表是等等,他们的第一条列表将是等等. 通过假设的不等式."
+
+#: Game/Levels/Bool/L01.lean:14
+msgid "A wire"
+msgstr "电线"
+
+#: Game/Levels/Bool/L01.lean:28
+msgid "A wire transmits its input unchanged. Compare the two sides before doing any case analysis."
+msgstr "电线将其输入传输不变. 在进行任何案例分析之前,比较两方."
+
+#. §0: `Ber`
+#: Game/Levels/Bernoulli/L06.lean:14
+msgid "A §0 that stays"
+msgstr "一个停留的 §0"
+
+#: Game/Inventory.lean:399
+msgid "Add independent binomial counts with the same success probability. The resulting trial count is the sum of the two trial counts."
+msgstr "把成功概率相同的两个独立二项计数相加。所得二项分布的试验次数等于原来两组试验次数之和。"
+
+#: Game/Levels/Discrete/L09.lean:21
+msgid "Add up exactly the input masses whose images equal the desired output."
+msgstr "总算出那些图像等于所需输出的输入量."
+
+#: Game/Inventory.lean:146
+msgid "Added and taken back, on the right: for a finite b."
+msgstr "加入和撤回,右边:为有限的 b."
+
+#: Game/Levels/ENNReal/L01.lean:14
+msgid "Adding"
+msgstr "增加"
+
+#: Game/Inventory.lean:143
+msgid "Adding a and taking it away again: for a finite a."
+msgstr "增加一个,然后再取出它:为有限的a."
+
+#. §0: `n ≤ n + k`
+#: Game/Inventory.lean:858
+msgid "Adding a natural number cannot decrease the value, so §0."
+msgstr "添加一个自然数不能减少值,所以 §0."
+
+#: Game/Levels/ENNReal.lean:14
+msgid "Adding and subtracting masses"
+msgstr "概率质量的加减法"
+
+#: Game/Inventory.lean:432
+#: Game/Inventory.lean:630
+msgid "Adding and taking away."
+msgstr "增加和取消."
+
+#: Game/Inventory.lean:104
+msgid "Adding to zero."
+msgstr "增加到零."
+
+#: Game/Levels/Binomial/L05.lean:14
+msgid "Adding two independent counts"
+msgstr "两个独立计数之和"
+
+#: Game/Levels/Binomial/L16.lean:14
+msgid "Adding up"
+msgstr "增加"
+
+#: Game/Inventory.lean:128
+msgid "Adding zero."
+msgstr "增加零."
+
+#. §0: `a`
+#. §1: `a`
+#: Game/Inventory.lean:720
+msgid "After erasing §0 from the finite set, the result no longer contains §1."
+msgstr "在从有限集合中删除 §0 后,结果不再包含 §1."
+
+#: Game/Levels/Discrete/L19.lean:16
+msgid "After the first draw, returning the same outcome with certainty preserves its probability."
+msgstr "在第一场抽奖之后,确定返回相同的结果会保持其概率."
+
+#: Game/Levels/Binomial/L17.lean:16
+msgid "All lists with the same counts have the same mass. Multiply this mass by the number of such lists."
+msgstr "所有相同数量的列表均具有相同的质量. 乘以这些列表的数量."
+
+#: Game/Inventory.lean:606
+msgid "All points of a finite type: as many as the type has."
+msgstr "极限类型的所有点:类型的数量."
+
+#: Game/Levels/Binomial/L14.lean:14
+msgid "All the same"
+msgstr "尽管如此"
+
+#: Game/Levels/Discrete/L15.lean:14
+msgid "Always the same"
+msgstr "总是一样的."
+
+#: Game/Levels/Bool/L04.lean:14
+msgid "Always true, without always true"
+msgstr "总是 true没有总是 true"
+
+#: Game/Levels/Bool/L06.lean:27
+msgid "An AND gate with equal inputs returns the common value."
+msgstr "具有相同输入的 AND 门返回了共同值."
+
+#: Game/Inventory.lean:667
+msgid "An injective map: as many values as points."
+msgstr "投注地图:值和点一样多."
+
+#. §0: `I`
+#. §1: `p : I`
+#. §2: `σ p`
+#. §3: `3/4`
+#. §4: `1/4`
+#. §5: `(↑p : ℝ≥0∞)`
+#. §6: `push_cast`
+#: Game/Levels/UnitInterval.lean:12
+msgid "An ordinary probability lies between zero and one. The type §0 pairs a real number with a proof that it belongs to this interval. A probability §1 has a complementary probability §2, equal to one minus the original value. For instance, §3 has complement §4. The cast §5 reads the probability as a mass. The command §6 moves casts through arithmetic operations."
+msgstr "一个普通的概率在零到一之间. 类型 §0 将一个实数对配,并证明它属于此区间. 一个概率 §1 具有补集概率 §2,等于1减去原始值. 例如, §3 具有补集 §4. 演员 §5 读取概率为质量. 命令 §6 通过算术运算来移动抛物."
+
+#. §0: `Ber p`
+#: Game/Levels/Bernoulli/L05.lean:14
+msgid "An unused §0"
+msgstr "没有使用的 §0"
+
+#. §0: `t`
+#. §1: `f`
+#. §2: `Fin t ⊕ Fin f`
+#. §3: `isLeft = true`
+#. §4: `urn t f`
+#. §5: `nodupLists S n`
+#. §6: `n`
+#. §7: `S`
+#. §8: `[a]_n`
+#. §9: `a`
+#. §10: `4/6`
+#. §11: `hypergeometric t f n`
+#. §12: `n ≤ t + f`
+#: Game/Levels/Hypergeometric.lean:31
+msgid "An urn holds §0 success balls and §1 failure balls. The type §2 gives every ball a distinct label and records its colour. A left label has §3. The finite set §4 contains all labels. The set §5 contains the ordered lists of §6 different labels from §7. The falling factorial §8 counts ordered samples without replacement from §9 labels.\n"
+"\n"
+"For two success balls and one failure ball, drawing two balls gives six ordered samples. Four contain one success, so the probability is §10. The measure §11 counts successes in a uniformly sampled list. It is a probability law when §12. Asking for more draws than available labels gives the zero measure."
+msgstr "一个乌尔纳可以容纳 §0 成功球和 §1 失败的球. 类型 §2 给每个球一个不同的标签,并记录其颜色. 一个左边标签有 §3. 有限集合 §4 包含所有标签. 设置 §5 包含排列列的列表 §6 不同的标签 §7. 下降的因子数 §8 计数订单的样本,无需取代 §9 的标签.\n"
+"\n"
+"对于两个成功球和一个失败球,抽出两个球就能得到六个顺序的样本. 四个包含一个成功,所以概率是 §10. 该措施 §11 在一致采样清单中计算成功. 这是一个概率法, §12. 要求比现有标签更多的抽象,就会给出零的测量."
+
+#: Game/Inventory.lean:750
+msgid "And false: false."
+msgstr "现在 false: false."
+
+#: Game/Levels/Hypergeometric/L23.lean:14
+msgid "As in Binomial"
+msgstr "作为二进制"
+
+#: Game/Inventory.lean:298
+msgid "As masses, numbers of [0, 1] keep their order."
+msgstr "作为质量,数量为 [0, 1]保持其顺序."
+
+#: Game/Inventory.lean:846
+msgid "As sum_lists in Binomial, for numbers."
+msgstr "作为 sum_lists 在二进制中,为数."
+
+#: Game/Levels/Hypergeometric/L16.lean:16
+msgid "As with different first entries.\n"
+"\n"
+"Equal lists have equal tails. Two different tails therefore give disjoint collections of extended lists."
+msgstr "像其他第一条一样.\n"
+"\n"
+"平等的列表都有相同的尾巴. 因此,两个不同的尾巴产生了不同列表的分离."
+
+#. §0: `p`
+#. §1: `1-p`
+#: Game/Levels/Bernoulli/L08.lean:16
+msgid "Assign the count one to success and zero to failure. The new mass at one is §0, and the mass at zero is §1.\n"
+"\n"
+"Push the map through the sum of point masses. Success becomes one and failure becomes zero."
+msgstr "给成功一个人,给失败一个人. 在1的新质量是 §0,在零的质量是§1.\n"
+"\n"
+"通过点质量的总和推图. 成功变成一个,失败变成零."
+
+#: Game/Levels/Bernoulli/L05.lean:16
+msgid "At each output point, the common second-stage mass factors out of the sum over the first draw."
+msgstr "在每个输出点,第二阶段的共同质量在第一抽奖中除了总数."
+
+#: Game/Levels/Discrete/L08.lean:14
+msgid "At its point"
+msgstr "在它的点"
+
+#: Game/Levels/ENNReal/L09.lean:14
+msgid "At most"
+msgstr "最多"
+
+#: Game/Levels/Discrete/L03.lean:14
+#: Game/Levels/UnitInterval/L02.lean:14
+msgid "At most one"
+msgstr "至多为一"
+
+#: Game/Levels/ENNReal/L03.lean:14
+msgid "Backwards"
+msgstr "倒退"
+
+#: Game/Inventory.lean:169
+msgid "Below something finite is finite."
+msgstr "在底下,有有限的东西是有限的."
+
+#: Game/Inventory.lean:355
+msgid "Ber p is a distribution."
+msgstr "Ber p 它们的分布."
+
+#: Game/Inventory.lean:343
+msgid "Ber p is two point masses, p at true and σ p at false."
+msgstr "Ber p是两个点质量, p在 true 和 σ p在 false."
+
+#: Game/Levels/Bernoulli.lean:13
+msgid "Bernoulli trials"
+msgstr "伯努利试验"
+
+#: Game/Inventory.lean:340
+msgid "Between two numbers, • is the product (from Mathlib)."
+msgstr "在两个数字之间, • 是乘积 (来自Mathlib)."
+
+#: Game/Inventory.lean:38
+msgid "Bif with false is the second."
+msgstr "两性 false 这是第二个."
+
+#: Game/Inventory.lean:35
+msgid "Bif with true is the first."
+msgstr "两性 true 是第一个."
+
+#: Game/Inventory.lean:414
+msgid "Binomial counts the true in n trials."
+msgstr "双数计算了 true 在 n 试验."
+
+#. §0: `==`
+#: Game/Levels/Bool/L11.lean:21
+msgid "Boolean equality §0 returns a Boolean. Separate the five claims before checking the two inputs."
+msgstr "布尔式等式 §0 返回一个布尔式. 在检查两个输入之前,分开五项要求."
+
+#: Game/Levels/Bool.lean:20
+msgid "Boolean experiments"
+msgstr "布尔实验"
+
+#: Game/Levels/ENNReal/L11.lean:14
+msgid "Boss"
+msgstr "长老"
+
+#: Game/Levels/UnitInterval/L06.lean:14
+msgid "Boss, part 1: p and its rest"
+msgstr "主管,第一部分: p 和其余"
+
+#: Game/Levels/UnitInterval/L07.lean:14
+msgid "Boss, part 2: the rest of the rest"
+msgstr "总裁,第二部分:"
+
+#: Game/Levels/Uniform/L08.lean:14
+msgid "Boss: Laplace for a map"
+msgstr "长者: 给我一个地图"
+
+#. §0: `do_draw`
+#. §1: `do_draw`
+#: Game/Levels/Discrete/L25.lean:14
+msgid "Boss: a §0 block in a §1 block"
+msgstr "总裁:一个 §0 区块在 §1 区块"
+
+#: Game/Levels/Binomial/L17.lean:14
+msgid "Boss: the binomial formula"
+msgstr "最终挑战. 二项分布公式"
+
+#: Game/Levels/Hypergeometric/L26.lean:14
+msgid "Boss: the hypergeometric formula"
+msgstr "最终挑战. 超几何分布公式"
+
+#: Game/Levels/Bernoulli/L10.lean:14
+msgid "Boss: two coins, counted"
+msgstr "最终挑战. 两枚硬币的计数"
+
+#: Game/Levels/Bool/L09.lean:14
+msgid "Both branches the same"
+msgstr "两支都是一样的"
+
+#: Game/Levels/Discrete/L02.lean:27
+msgid "Both measures are normalized separately. A sum that mixes the two measures need not be one."
+msgstr "两项措施均单独正常化. 混合两项措施的总和不一定是一个."
+
+#: Game/Levels/Discrete/L10.lean:16
+msgid "Both measures are normalized, so comparing their masses at true suffices."
+msgstr "它们的质量是正常化的,所以它们的质量的比较在 true 足够了."
+
+#: Game/Inventory.lean:828
+msgid "Brackets in a product."
+msgstr "乘积中的括号."
+
+#: Game/Inventory.lean:110
+msgid "Brackets in sums."
+msgstr "加法运算中的括号。"
+
+#: Game/Levels/Hypergeometric/L20.lean:14
+msgid "By Bools"
+msgstr "对 Bool 分情况讨论"
+
+#: Game/Levels/Hypergeometric/L25.lean:14
+msgid "Cancel"
+msgstr "取消"
+
+#: Game/Levels/UnitInterval/L05.lean:16
+msgid "Cancellation in extended nonnegative arithmetic needs a nonzero finite divisor. Check both conditions."
+msgstr "在非负扩展实数中约分，除数必须有限且非零。请检查这两个条件。"
+
+#: Game/Levels/UnitInterval/L01.lean:16
+msgid "Casting a product or a power into masses preserves the operation. Move the casts to the individual factors."
+msgstr "将乘积或幂转换为概率质量时，运算保持不变。把类型转换移到各个因子上。"
+
+#: Game/Levels/Bernoulli/L03.lean:16
+msgid "Check normalization by summing the two singleton masses. They are complementary."
+msgstr "通过把两个单体质量加起来来检查正常化. 他们是互补的."
+
+#: Game/Levels/Discrete/L06.lean:16
+msgid "Check the mass at each point. The mass at false is already determined by the mass at true."
+msgstr "检查每个点的质量. true 处的质量已经决定了 false 处的质量。"
+
+#: Game/Levels/Bool/L03.lean:29
+msgid "Check the two possible inputs separately. Each is flipped twice."
+msgstr "检查两个可能的输入. 每个都翻了两次."
+
+#. §0: `x`
+#: Game/Levels/Bool/L15.lean:27
+msgid "Check which claims reduce to identities when only the value of §0 is known."
+msgstr "检查哪些索赔只知道 §0 的值时,将其降低为身份."
+
+#: Game/Inventory.lean:861
+msgid "Choices times orders, with factors a and b."
+msgstr "选择乘以命令, 具有 a 及 b 因素."
+
+#: Game/Levels/Binomial/L13.lean:16
+msgid "Classify lists by their first entry. The resulting recurrence matches Pascal’s identity."
+msgstr "按它们的第一条分类列表. 结果的复发与巴斯卡尔的身份相匹配."
+
+#: Game/Levels/Discrete/L21.lean:22
+#: Game/Levels/Discrete/L25.lean:28
+#: Game/Levels/Bernoulli/L07.lean:26
+#: Game/Levels/Bernoulli/L10.lean:44
+#: Game/Levels/Binomial/L08.lean:30
+#: Game/Levels/Binomial/L08.lean:36
+#: Game/Levels/Binomial/L09.lean:36
+#: Game/Levels/Binomial/L09.lean:42
+#: Game/Levels/Binomial/L11.lean:30
+#: Game/Levels/Binomial/L17.lean:27
+#: Game/Levels/Hypergeometric/L24.lean:27
+msgid "Collect like terms after expanding products."
+msgstr "扩展乘积后收集类似的条款."
+
+#: Game/Levels/Uniform/L04.lean:16
+msgid "Combine the sum of point masses with the intersection count. Interpret the reciprocal as division."
+msgstr "结合点质量和交集数量的总和. 解释互惠为分开."
+
+#: Game/Levels/Discrete/L24.lean:21
+msgid "Compare mapping the final outcome with mapping the outcome within each branch."
+msgstr "根据每一个分支的结果,"
+
+#: Game/Levels/UnitInterval/L02.lean:16
+msgid "Compare probabilities before converting them to masses. The interval supplies the upper bound."
+msgstr "在将它们转换为质量之前,比较概率. 区间提供了上界."
+
+#: Game/Levels/Discrete/L06.lean:22
+#: Game/Levels/Bernoulli/L05.lean:21
+#: Game/Levels/Bernoulli/L10.lean:29
+msgid "Compare the two measures at an arbitrary single point."
+msgstr "在任意的单个点上比较两项措施."
+
+#: Game/Levels/Bernoulli/L09.lean:16
+msgid "Condition on the Boolean result. The two contributions use the success and failure weights of the first draw."
+msgstr "布尔结果的条件. 两项贡献使用了第一抽奖的成功和失败权重."
+
+#: Game/Inventory.lean:480
+msgid "Condition on the first toss. A success leaves one fewer success to count in the remaining trials."
+msgstr "投球的条件. 一个成功的结果,在剩下的试验中,只剩下一个成功."
+
+#: Game/Levels/Hypergeometric/L22.lean:16
+msgid "Count the colour patterns first. For each one, multiply the two falling factorials for the numbered labels."
+msgstr "首先要计算颜色. 对于每一个,乘以两个下降的 factorial为数值标签."
+
+#: Game/Inventory.lean:765
+msgid "Counted in b :: l: in l, and one more if b is a."
+msgstr "如果 b 列在 l 中,如果 b 是 a,则再加上一个."
+
+#: Game/Levels/Binomial/L13.lean:14
+msgid "Counting"
+msgstr "计算"
+
+#: Game/Levels/Hypergeometric/L13.lean:14
+msgid "Counting colours"
+msgstr "计数颜色"
+
+#: Game/Inventory.lean:417
+msgid "Counting false in a list."
+msgstr "计算 false 在一列名单中."
+
+#: Game/Inventory.lean:471
+msgid "Counting the lists."
+msgstr "计算列表."
+
+#: Game/Inventory.lean:408
+msgid "Counting true in a list."
+msgstr "计算 true 在一列名单中."
+
+#: Game/Inventory.lean:735
+msgid "Counting."
+msgstr "计算."
+
+#: Game/Levels/Bool/L16.lean:14
+msgid "De Morgan"
+msgstr "德摩根"
+
+#: Game/Inventory.lean:101
+msgid "De Morgan: not both is one of them not."
+msgstr "两者都不是其中之一."
+
+#: Game/Levels/Hypergeometric/L04.lean:14
+msgid "Different first entries"
+msgstr "不同的第一条"
+
+#: Game/Levels/Hypergeometric/L16.lean:14
+msgid "Different rests"
+msgstr "不同休息"
+
+#: Game/Levels/Uniform/L03.lean:14
+msgid "Diracs count"
+msgstr "迪拉克计数"
+
+#: Game/Inventory.lean:549
+msgid "Diracs count."
+msgstr "迪拉克数量."
+
+#: Game/Levels/Discrete.lean:28
+msgid "Discrete distributions"
+msgstr "离散分布"
+
+#: Game/Levels/Binomial/L02.lean:16
+msgid "Distinguish the first trial from the remaining trials. Add its indicator to the remaining count."
+msgstr "首先,我们要从其他试验中区分. 加入其指标到剩下的数量."
+
+#: Game/Levels/ENNReal/L06.lean:16
+msgid "Distribute first over the sum on the left and then over the sum on the right."
+msgstr "首先把它分配给左边的数量,然后再分配给右边的数值."
+
+#: Game/Inventory.lean:552
+msgid "Dividing is multiplying by the inverse."
+msgstr "分数是乘以逆数."
+
+#: Game/Levels/Discrete/L10.lean:14
+msgid "Doing nothing"
+msgstr "没有做任何事"
+
+#. §0: `p`
+#. §1: `p`
+#. §2: `p²`
+#. §3: `P.bind κ`
+#. §4: `P`
+#. §5: `κ`
+#: Game/Levels/Discrete/L17.lean:16
+msgid "Draw a coin with success probability §0. After success, toss another coin with success probability §1. After failure, return failure. Only two consecutive successes can reach the successful output, so its mass is §2. Write the two stages using a draw and its continuation. Verify that the block describes the same law as §3 for any initial measure §4 and continuation §5."
+msgstr "抽取成功概率的硬币 §0. 在成功之后,投下另一个硬币. §1. 在失败后,回复失败. 只有两个连续成功才能达到成功输出,所以它的质量是 §2. 通过抽象和其延续来写下两个阶段. 检查区块描述相同的法律 §3 对于任何初步措施 §4 继续 §5."
+
+#: Game/Levels/Discrete/L19.lean:14
+msgid "Draw and give back"
+msgstr "画,回来"
+
+#: Game/Inventory.lean:258
+msgid "Draw and give back, that is P itself."
+msgstr "抽取回,即 P 它们本身."
+
+#: Game/Inventory.lean:624
+msgid "Drawing from nothing: no way."
+msgstr "没有什么可能."
+
+#: Game/Inventory.lean:621
+msgid "Each ball is in the urn."
+msgstr "每个球都在抽样箱中。"
+
+#: Game/Levels/Binomial/L09.lean:16
+msgid "Each entry contributes one to exactly one of the counts. Use induction on the list."
+msgstr "每个条目都为一个数量贡献. 加入列表."
+
+#: Game/Levels/Hypergeometric/L11.lean:16
+msgid "Each ordered list of distinct labels has the same weight. Count just those producing the desired number of successes."
+msgstr "每个分别标签的排列列表都具有相同的重量. 仅仅是那些创造了所需的成功数量的人."
+
+#. §0: `nodupLists S n`
+#. §1: `n`
+#: Game/Inventory.lean:700
+msgid "Each ordered sample in §0 has length §1."
+msgstr "每个订单的样本 §0 长度 §1."
+
+#: Game/Levels/Uniform/L03.lean:16
+msgid "Each point contributes an indicator of membership. Summing these indicators counts the intersection."
+msgstr "每个点都提供了成员资格的指标. 总结这些指标,计算了交集."
+
+#: Game/Inventory.lean:429
+msgid "Each trial is true or false."
+msgstr "每次试验都是 true 或 false."
+
+#: Game/Levels/Discrete/L12.lean:21
+#: Game/Levels/Bernoulli/L05.lean:27
+#: Game/Levels/Bernoulli/L06.lean:27
+#: Game/Levels/Bernoulli/L07.lean:23
+msgid "Evaluate the known cases and remove neutral factors."
+msgstr "评估已知病例,并消除中立因素."
+
+#: Game/Levels/Bernoulli/L02.lean:16
+msgid "Evaluate the weighted sum at each singleton. Exactly one point mass contributes in each case."
+msgstr "评估每个单元的权重数量. 每个案例都包含一个点质量."
+
+#: Game/Levels/Hypergeometric/L02.lean:14
+msgid "Every ball is in the urn"
+msgstr "每个球都在抽样箱中"
+
+#. §0: `Ber`
+#: Game/Levels/Bernoulli/L04.lean:14
+msgid "Every distribution is a §0"
+msgstr "每个分布都是一个 §0"
+
+#: Game/Levels/Hypergeometric/L21.lean:16
+msgid "Every eligible pattern has the same length and success count. Apply the constant sum rule."
+msgstr "每个符合条件的模式都具有相同的长度和成功数量. 运用常数总数规则."
+
+#: Game/Inventory.lean:618
+msgid "Every point lies in univ."
+msgstr "每个点都在统一."
+
+#: Game/Levels/Hypergeometric/L18.lean:16
+msgid "Every qualifying tail leaves the same number of choices for a new first label of the specified colour."
+msgstr "每个合格的尾巴都会为指定颜色的新第一标签留下同样的选择数量."
+
+#: Game/Levels/Bool/L17.lean:14
+msgid "Exactly one"
+msgstr "确切的"
+
+#. §0: `f`
+#: Game/Inventory.lean:816
+msgid "Exactly §0 balls in the urn are labelled as failures."
+msgstr "确切的 §0 测试器中的球被标记为失败."
+
+#. §0: `t`
+#: Game/Inventory.lean:825
+msgid "Exactly §0 balls in the urn are labelled as successes."
+msgstr "确切的 §0 那些在乌尔纳中的球被标记为成功."
+
+#: Game/Levels/Bool/L17.lean:28
+msgid "Exclusive OR means at least one success and no double success. Which two rows meet both conditions?"
+msgstr "独家的外科术意味着至少有一次成功,没有双重成功. 哪两个行符合这两种条件?"
+
+#: Game/Levels/Discrete/L25.lean:21
+msgid "Expand both orders of evaluating three stages. They sum the same products of path weights."
+msgstr "扩大两个评估阶段的三级. 它们总和了路径重量的相同乘积."
+
+#: Game/Levels/Bernoulli/L06.lean:16
+msgid "Expand the success probability of the two branches. The balancing assumption identifies the two opposite flows."
+msgstr "扩大两支部门的成功概率. 均衡假设确定了两个相反的流量."
+
+#: Game/Levels/UnitInterval/L04.lean:16
+msgid "Express the complement as one minus the probability, then substitute the given total."
+msgstr "求一个减去概率,然后取代给定的总数."
+
+#: Game/Levels/Hypergeometric/L24.lean:14
+msgid "Factorials"
+msgstr "工厂"
+
+#: Game/Inventory.lean:60
+msgid "False and x is false."
+msgstr "假和 x 是 false."
+
+#: Game/Inventory.lean:370
+msgid "False counts 0."
+msgstr "假的数值是0."
+
+#: Game/Inventory.lean:66
+msgid "False or x is x."
+msgstr "假或 x 是 x."
+
+#: Game/Levels/Uniform/L06.lean:16
+msgid "Filtering the sample space only removes points. Intersecting the result with the full space changes nothing."
+msgstr "筛选样本空间只会去掉一些点。将所得集合与整个样本空间取交集，结果不变。"
+
+#: Game/Inventory.lean:612
+msgid "Fin n has n points, 0, 1, …, n - 1."
+msgstr "Fin n有 n 项,0, 1, ..., n - 1."
+
+#: Game/Levels/ENNReal/L09.lean:24
+#: Game/Levels/ENNReal/L10.lean:24
+#: Game/Levels/ENNReal/L11.lean:27
+#: Game/Levels/Discrete/L01.lean:25
+#: Game/Levels/Discrete/L02.lean:31
+#: Game/Levels/Discrete/L02.lean:34
+#: Game/Levels/Discrete/L03.lean:29
+#: Game/Levels/Discrete/L03.lean:32
+#: Game/Levels/Discrete/L04.lean:24
+#: Game/Levels/Discrete/L06.lean:31
+#: Game/Levels/UnitInterval/L02.lean:27
+#: Game/Levels/UnitInterval/L03.lean:21
+#: Game/Levels/Hypergeometric/L02.lean:24
+#: Game/Levels/Hypergeometric/L05.lean:33
+#: Game/Levels/Hypergeometric/L05.lean:39
+#: Game/Levels/Hypergeometric/L08.lean:27
+#: Game/Levels/Hypergeometric/L09.lean:33
+#: Game/Levels/Hypergeometric/L09.lean:54
+#: Game/Levels/Hypergeometric/L09.lean:57
+#: Game/Levels/Hypergeometric/L10.lean:30
+#: Game/Levels/Hypergeometric/L10.lean:57
+#: Game/Levels/Hypergeometric/L10.lean:60
+#: Game/Levels/Hypergeometric/L17.lean:39
+#: Game/Levels/Hypergeometric/L17.lean:45
+#: Game/Levels/Hypergeometric/L18.lean:30
+#: Game/Levels/Hypergeometric/L20.lean:27
+#: Game/Levels/Hypergeometric/L21.lean:33
+#: Game/Levels/Hypergeometric/L21.lean:36
+#: Game/Levels/Hypergeometric/L25.lean:30
+#: Game/Levels/Hypergeometric/L25.lean:33
+msgid "Find a fact whose conclusion matches the current goal."
+msgstr "找出一个结论与当前目标相符的事实."
+
+#: Game/Levels/Discrete/L13.lean:16
+msgid "Find the unique input mapped to true by negation. Only its mass contributes."
+msgstr "通过否定来找到被映射到 true 的唯一输入. 只有它的质量."
+
+#: Game/Levels/ENNReal/L10.lean:14
+#: Game/Levels/Discrete/L04.lean:14
+msgid "Finite"
+msgstr "终极"
+
+#. §0: `p`
+#. §1: `p`
+#. §2: `(1-p)p`
+#: Game/Levels/Discrete/L23.lean:16
+msgid "Flip the first result before applying the second experiment. For a first toss with success probability §0, a second toss after the original failure succeeds with probability §1. Otherwise return failure. The success mass is §2. The proof treats an arbitrary initial map and second experiment."
+msgstr "在应用第二次实验之前,转换第一个结果. 对于成功概率的第一个投球 §0在最初的失败成功后,第二次投球 §1. 否则,返回失败. 成功的质量是 §2. 证据处理了任意的初始地图和第二次实验."
+
+#: Game/Levels/Bool/L03.lean:14
+msgid "Flipped twice"
+msgstr "翻了两次"
+
+#: Game/Inventory.lean:29
+msgid "Flipped twice is not flipped."
+msgstr "翻过两次就不是翻过."
+
+#: Game/Levels/Hypergeometric/L09.lean:16
+msgid "Follow an entry through the head and tail cases. A label left after erasure was already available."
+msgstr "通过头和尾箱进入. 已有删除后留下的标签."
+
+#: Game.lean:20
+msgid "Follow the probabilities of successive draws. Derive the binomial formula for independent trials and the hypergeometric formula for sampling without replacement."
+msgstr "跟踪连续抽取中的概率，推导独立试验的二项分布公式和不放回抽样的超几何分布公式。"
+
+#: Game/Levels/Discrete/L20.lean:16
+msgid "For a fixed input, the return is deterministic. Compare the two expressions at true."
+msgstr "对于固定输入,返回是确定性的. 两个表达式的比较 true."
+
+#: Game/Inventory.lean:98
+msgid "For a map Bool → Bool, three times is once."
+msgstr "为了地图 Bool → Bool只有三次才是一次."
+
+#. §0: `S`
+#. §1: `1 / #S`
+#: Game/Inventory.lean:522
+msgid "For a nonempty finite set §0, each point mass has weight §1 in the uniform law. The empty set gives the zero measure."
+msgstr "对于一个不空的有限集合 §0每个点质量都有重量 §1 在一致法中. 空集合给出了零的测量."
+
+#. §0: `S`
+#. §1: `uniformOn S`
+#. §2: `1 / #S`
+#. §3: `#S`
+#. §4: `3/6`
+#: Game/Levels/Uniform.lean:13
+msgid "For a nonempty finite set §0, the uniform law §1 gives each element mass §2. Here §3 counts the elements. On a fair six-sided die the even faces have mass §4. To study a function of a draw, count the inputs sent to each possible output. The formula in Lean also makes sense for the empty set, but the resulting zero measure is not a probability distribution."
+msgstr "对于不空的有限集合 §0,一致法 §1 给出每个元素的质量 §2. 在这里. §3 计算元素. 在公平的六面对象上,偶面有质量. §4. 为了研究抽象函数,计算向每个可能输出发送的输入. 在 Lean 中的公式也对空集合有意义,但结果的零量不是概率分布."
+
+#. §0: `p`
+#. §1: `p`
+#. §2: `1-p`
+#: Game/Levels/Bernoulli/L01.lean:16
+msgid "For a single toss with success probability §0, success receives weight §1 and failure receives the remaining weight §2.\n"
+"\n"
+"Read the definition as two weighted point masses. The two cases are success and failure."
+msgstr "对于一个投球,成功的概率 §0成功获得了重量. §1 而失败收到剩余的重量 §2.\n"
+"\n"
+"读取定义为两个权重点质量. 这两起案例都是成功和失败."
+
+#: Game/Levels/Discrete/L16.lean:16
+msgid "For each possible intermediate value, collect the weights of all paths to true."
+msgstr "对于每一个可能的中间值,收集到所有路径的权重到 true."
+
+#: Game/Levels/Discrete/L09.lean:16
+msgid "For example, a fair coin mapped to a constant gives that output probability one. Both inputs contribute to the same output. In general, add a mass only when its input maps to the requested result."
+msgstr "例如,一个对称硬币被映射到常数, 两种输入都为相同的输出做出贡献. 总体而言,只需输入数据将其映射到所需结果时,才能添加质量."
+
+#. §0: `p`
+#. §1: `q`
+#. §2: `(1-p)(1-q)`
+#. §3: `p(1-q)+(1-p)q`
+#. §4: `pq`
+#: Game/Levels/Bernoulli/L10.lean:16
+msgid "For independent coins with probabilities §0 and §1, count successes.\n"
+"\n"
+"| Count | Probability |\n"
+"|---|---|\n"
+"| 0 | §2 |\n"
+"| 1 | §3 |\n"
+"| 2 | §4 |\n"
+"\n"
+"Compare masses at an arbitrary count. The middle count has two disjoint ways to occur."
+msgstr "为具有概率的独立硬币 §0 和 §1计算成功.\n"
+"\n"
+"| 伯爵 | 概率 |\n"
+"|---|---|\n"
+"| 0 | §2 |\n"
+"| 1 | §3 |\n"
+"| 2 | §4 |\n"
+"\n"
+"随意计算的群体. 平均数量有两个不同的方式."
+
+#. §0: `k`
+#: Game/Inventory.lean:474
+msgid "For the same number of independent trials with the same success probability, every list with §0 successes has the same mass."
+msgstr "固定独立试验的次数，每次成功概率相同，则所有恰有 §0 次成功的结果列表具有相同的质量。"
+
+#: Game/Inventory.lean:525
+msgid "From Mathlib: a dirac at a set: the indicator of the set at its point."
+msgstr "从Mathlib:一个集合中的 dirac:集合的指标在它的点."
+
+#: Game/Inventory.lean:540
+msgid "From Mathlib: a sum of measures, at a set: the sum of the masses."
+msgstr "马特利布:一个数量,一个集合的数量."
+
+#: Game/Inventory.lean:855
+msgid "From Mathlib: choices times orders."
+msgstr "马特利布:选择乘以命令."
+
+#: Game/Inventory.lean:516
+msgid "From Mathlib: the counting measure counts the points of a Finset."
+msgstr "根据马特利布的数据,计算量计算了 Finset."
+
+#. §0: `a ∉ []`
+#. §1: `a ∈ [] → False`
+#: Game/Levels/Hypergeometric/L08.lean:16
+msgid "From a contradiction everything follows. Note that §0 means §1.\n"
+"\n"
+"Membership in the empty list is impossible. Use that contradiction."
+msgstr "根据矛盾,一切都会发生. 指出 §0 表示 §1.\n"
+"\n"
+"加入空白名单是不可能的. 用这种矛盾."
+
+#: Game.lean:18
+msgid "From coin tosses to sampling without replacement"
+msgstr "从抛硬币到不放回抽样"
+
+#: Game/Levels/Bernoulli/L08.lean:14
+msgid "From sides to numbers"
+msgstr "从边到数字"
+
+#: Game/Levels/Hypergeometric/L04.lean:27
+#: Game/Levels/Hypergeometric/L05.lean:27
+#: Game/Levels/Hypergeometric/L05.lean:36
+#: Game/Levels/Hypergeometric/L06.lean:33
+#: Game/Levels/Hypergeometric/L10.lean:51
+#: Game/Levels/Hypergeometric/L16.lean:26
+#: Game/Levels/Hypergeometric/L17.lean:27
+#: Game/Levels/Hypergeometric/L17.lean:33
+#: Game/Levels/Hypergeometric/L17.lean:42
+#: Game/Levels/Hypergeometric/L18.lean:27
+#: Game/Levels/Hypergeometric/L20.lean:24
+#: Game/Levels/Hypergeometric/L21.lean:24
+#: Game/Levels/Hypergeometric/L22.lean:27
+msgid "Give names to the inputs or assumptions of this implication."
+msgstr "给出这个含义的输入或假设的名字."
+
+#: Game/Inventory.lean:513
+msgid "Given, from Mathlib: the definition of the uniform distribution, the counting measure conditioned on s."
+msgstr "鉴于马特利布的均匀分布定义,计算措施条件在s."
+
+#. §0: `1, 4, 6, 4, 1`
+#. §1: `p²(1-p)²`
+#: Game/Levels/Binomial/L05.lean:16
+msgid "Group four independent tosses into two pairs and add their counts. There are §0 paths to the five respective totals. For example the six paths to two successes each have weight §1. Now prove the corresponding identity for arbitrary block sizes.\n"
+"\n"
+"Induct on the first block size. In the successor case, separate its first trial and regroup the two remaining draws."
+msgstr "组分四个独立投球成两个对,并加数. 有一些 §0 到五个相应总数的路径. 例如,两个成功的六条路径都有重量. §1. 现在证明任意块大小的相应身份.\n"
+"\n"
+"引入第一块大小. 在继任者案件中,分开第一场试验,再组合剩下的两个抽奖结果."
+
+#: Game/Levels/Hypergeometric/L17.lean:16
+msgid "Group the longer lists by their tails. Count the eligible labels that can be added in front of each tail."
+msgstr "按它们的尾巴组分更长的列表. 计数每尾前可添加的符合条件的标签."
+
+#. §0: `k`
+#. §1: `m`
+#. §2: `k + m`
+#. §3: `k + m ≤ t + f`
+#: Game/Levels/Hypergeometric/L26.lean:16
+msgid "Here §0 successes and §1 failures are drawn. The numerator counts favourable unordered samples. The denominator counts all unordered samples of size §2. For a probability interpretation assume §3.\n"
+"\n"
+"Replace each falling factorial by a factorial times a binomial coefficient. The common factorial cancels."
+msgstr "在这里. §0 取得成功和 §1 它们会出现失败. 计数器计算有利的未排序样本. 命名器计算了所有未排列的尺寸样本 §2. 为一个概率解释假设 §3.\n"
+"\n"
+"替换每一个下降的因数以因数乘以二项系数. 常见的工事取消."
+
+#: Game/Levels/Hypergeometric/L01.lean:14
+msgid "How many balls"
+msgstr "几颗球"
+
+#: Game/Levels/Hypergeometric/L06.lean:14
+msgid "How many draws"
+msgstr "几次抽奖"
+
+#: Game/Inventory.lean:744
+msgid "If c holds: the first."
+msgstr "如果 c 首先,我们要做什么?"
+
+#: Game/Levels/Bool/L04.lean:26
+msgid "If the input is false, its negation is true. If the input is true, the first input already suffices."
+msgstr "如果输入是 false,其否定是 true. 如果输入为 true,第一输入已经足够了."
+
+#. §0: `self`
+#: Game/Levels/Bool/L09.lean:16
+msgid "In a conditional expression both branches can return the same value. The name §0 in a simplification rule often indicates a repeated argument."
+msgstr "在条件式表达式中,两个分支可以返回相同的值. 简化规则中的名称 §0 通常表明重复的论点."
+
+#: Game/Inventory.lean:694
+msgid "In a union: in one of its sets."
+msgstr "在一个并集中:在它的集合之一."
+
+#: Game/Inventory.lean:714
+msgid "In b :: l: b itself, or in l."
+msgstr "在 b 关于 b 它们本身或在l中."
+
+#: Game/Inventory.lean:711
+msgid "In s without a: in s."
+msgstr "在s中没有a:在s中"
+
+#: Game/Inventory.lean:792
+msgid "In s, with the property p."
+msgstr "在s,与属性 p."
+
+#: Game/Inventory.lean:644
+msgid "In the image of s: the value of a point of s."
+msgstr "在s的图像中:s的一个点的值."
+
+#: Game/Inventory.lean:691
+msgid "In {b}: equal to b."
+msgstr "在 {b}:等于 b."
+
+#. §0: `bif c then a else b`
+#. §1: `c`
+#. §2: `a`
+#. §3: `b`
+#. §4: `t₁ <;> t₂`
+#: Game/Levels/Bool/L05.lean:16
+msgid "In §0, the switch §1 selects §2 when true and §3 when false. The command §4 applies the second tactic to every goal created by the first."
+msgstr "在 §0 中,切换器 §1 在 true 中选择 §2 和 false 中选择 §3. 命令 §4 应用第二种策略到第一个目标所创造的每一个目标."
+
+#: Game/Levels/Hypergeometric/L19.lean:16
+msgid "Induct on the colour pattern. Adding a colour uses one of the remaining labels of that colour."
+msgstr "感应颜色模式. 添加颜色使用该颜色的剩余标签之一."
+
+#: Game/Levels/Binomial/L16.lean:16
+msgid "Induct on the length while keeping the requested count arbitrary. Separate zero from successor counts."
+msgstr "引发长度,同时保持要求的数量任意. 单独除零和继任者数量."
+
+#: Game/Levels/Binomial/L07.lean:16
+msgid "Induct on the list length. Counting the first result and the rest is precisely the binomial recurrence."
+msgstr "引入列表长度. 计算第一结果和其余的结果,正是二项重复."
+
+#: Game/Levels/Hypergeometric/L13.lean:16
+msgid "Induct on the list. With no duplicates, the new head contributes exactly once if its colour matches."
+msgstr "引诱在列表上. 没有复制品,如果其颜色相匹配,新头只能一次贡献."
+
+#: Game/Levels/Hypergeometric/L06.lean:16
+msgid "Induct on the number of draws, allowing the available label set to change after each draw."
+msgstr "引入抽奖数量,使可用的标签设置在每次抽奖后变化."
+
+#: Game/Levels/Hypergeometric/L07.lean:16
+msgid "Induct on the number of draws. Membership in the successor case gives a head and a shorter tail."
+msgstr "引发抽奖数量. 继任者案件的成员会有头和尾."
+
+#: Game/Levels/Binomial/L11.lean:16
+msgid "Induct on the observed list. Independence gives a product of the first probability and the tail probability."
+msgstr "引入观察到的列表. 独立性给出了第一概率和尾声概率的产量."
+
+#: Game/Inventory.lean:600
+msgid "Laplace for a map."
+msgstr "给一个地图带."
+
+#: Game/Inventory.lean:655
+msgid "Lists with different first entries are different."
+msgstr "排列表的第一条不同."
+
+#: Game/Inventory.lean:801
+msgid "Lists with different rests are different."
+msgstr "排列不同,排列不同."
+
+#: Game/Levels/Bool/L09.lean:25
+#: Game/Levels/Bool/L09.lean:28
+#: Game/Levels/Bool/L10.lean:24
+#: Game/Levels/Bool/L10.lean:27
+#: Game/Levels/Bool/L12.lean:23
+#: Game/Levels/ENNReal/L01.lean:21
+#: Game/Levels/ENNReal/L02.lean:20
+#: Game/Levels/ENNReal/L03.lean:21
+#: Game/Levels/ENNReal/L04.lean:31
+#: Game/Levels/ENNReal/L04.lean:37
+#: Game/Levels/ENNReal/L04.lean:40
+#: Game/Levels/ENNReal/L05.lean:23
+#: Game/Levels/ENNReal/L05.lean:26
+#: Game/Levels/ENNReal/L06.lean:21
+#: Game/Levels/ENNReal/L07.lean:21
+#: Game/Levels/ENNReal/L08.lean:21
+#: Game/Levels/ENNReal/L09.lean:21
+#: Game/Levels/ENNReal/L11.lean:21
+#: Game/Levels/ENNReal/L11.lean:24
+#: Game/Levels/Discrete/L01.lean:22
+#: Game/Levels/Discrete/L03.lean:20
+#: Game/Levels/Discrete/L03.lean:26
+#: Game/Levels/Discrete/L05.lean:24
+#: Game/Levels/Discrete/L05.lean:27
+#: Game/Levels/Discrete/L05.lean:30
+#: Game/Levels/Discrete/L05.lean:33
+#: Game/Levels/Discrete/L05.lean:36
+#: Game/Levels/Discrete/L06.lean:28
+#: Game/Levels/Discrete/L07.lean:24
+#: Game/Levels/Discrete/L07.lean:27
+#: Game/Levels/Discrete/L08.lean:21
+#: Game/Levels/Discrete/L09.lean:22
+#: Game/Levels/Discrete/L10.lean:24
+#: Game/Levels/Discrete/L10.lean:27
+#: Game/Levels/Discrete/L13.lean:20
+#: Game/Levels/Discrete/L13.lean:23
+#: Game/Levels/Discrete/L13.lean:26
+#: Game/Levels/Discrete/L14.lean:24
+#: Game/Levels/Discrete/L14.lean:30
+#: Game/Levels/Discrete/L14.lean:33
+#: Game/Levels/Discrete/L15.lean:24
+#: Game/Levels/Discrete/L15.lean:30
+#: Game/Levels/Discrete/L15.lean:33
+#: Game/Levels/Discrete/L16.lean:24
+#: Game/Levels/Discrete/L18.lean:22
+#: Game/Levels/Discrete/L19.lean:24
+#: Game/Levels/Discrete/L19.lean:27
+#: Game/Levels/Discrete/L20.lean:24
+#: Game/Levels/Discrete/L20.lean:30
+#: Game/Levels/Discrete/L20.lean:33
+#: Game/Levels/Discrete/L20.lean:36
+#: Game/Levels/Discrete/L20.lean:39
+#: Game/Levels/Discrete/L20.lean:42
+#: Game/Levels/Discrete/L20.lean:45
+#: Game/Levels/Discrete/L20.lean:48
+#: Game/Levels/Discrete/L22.lean:23
+#: Game/Levels/Discrete/L23.lean:25
+#: Game/Levels/Discrete/L24.lean:25
+#: Game/Levels/UnitInterval/L01.lean:25
+#: Game/Levels/UnitInterval/L02.lean:21
+#: Game/Levels/UnitInterval/L04.lean:21
+#: Game/Levels/UnitInterval/L05.lean:21
+#: Game/Levels/UnitInterval/L05.lean:24
+#: Game/Levels/UnitInterval/L06.lean:21
+#: Game/Levels/UnitInterval/L07.lean:21
+#: Game/Levels/UnitInterval/L07.lean:24
+#: Game/Levels/Bernoulli/L02.lean:24
+#: Game/Levels/Bernoulli/L02.lean:27
+#: Game/Levels/Bernoulli/L02.lean:30
+#: Game/Levels/Bernoulli/L02.lean:33
+#: Game/Levels/Bernoulli/L02.lean:36
+#: Game/Levels/Bernoulli/L02.lean:39
+#: Game/Levels/Bernoulli/L03.lean:21
+#: Game/Levels/Bernoulli/L04.lean:24
+#: Game/Levels/Bernoulli/L05.lean:24
+#: Game/Levels/Bernoulli/L06.lean:24
+#: Game/Levels/Bernoulli/L06.lean:30
+#: Game/Levels/Bernoulli/L08.lean:23
+#: Game/Levels/Bernoulli/L08.lean:26
+#: Game/Levels/Bernoulli/L09.lean:20
+#: Game/Levels/Bernoulli/L10.lean:32
+#: Game/Levels/Bernoulli/L10.lean:35
+#: Game/Levels/Bernoulli/L10.lean:38
+#: Game/Levels/Bernoulli/L10.lean:41
+#: Game/Levels/Binomial/L03.lean:21
+#: Game/Levels/Binomial/L03.lean:27
+#: Game/Levels/Binomial/L04.lean:23
+#: Game/Levels/Binomial/L05.lean:27
+#: Game/Levels/Binomial/L05.lean:33
+#: Game/Levels/Binomial/L05.lean:36
+#: Game/Levels/Binomial/L06.lean:21
+#: Game/Levels/Binomial/L07.lean:24
+#: Game/Levels/Binomial/L07.lean:30
+#: Game/Levels/Binomial/L08.lean:21
+#: Game/Levels/Binomial/L08.lean:27
+#: Game/Levels/Binomial/L08.lean:33
+#: Game/Levels/Binomial/L09.lean:27
+#: Game/Levels/Binomial/L09.lean:33
+#: Game/Levels/Binomial/L09.lean:39
+#: Game/Levels/Binomial/L10.lean:21
+#: Game/Levels/Binomial/L11.lean:24
+#: Game/Levels/Binomial/L11.lean:27
+#: Game/Levels/Binomial/L11.lean:33
+#: Game/Levels/Binomial/L13.lean:27
+#: Game/Levels/Binomial/L13.lean:30
+#: Game/Levels/Binomial/L13.lean:36
+#: Game/Levels/Binomial/L13.lean:39
+#: Game/Levels/Binomial/L13.lean:42
+#: Game/Levels/Binomial/L14.lean:21
+#: Game/Levels/Binomial/L14.lean:24
+#: Game/Levels/Binomial/L15.lean:21
+#: Game/Levels/Binomial/L15.lean:30
+#: Game/Levels/Binomial/L16.lean:28
+#: Game/Levels/Binomial/L16.lean:31
+#: Game/Levels/Binomial/L16.lean:34
+#: Game/Levels/Binomial/L16.lean:37
+#: Game/Levels/Binomial/L16.lean:43
+#: Game/Levels/Binomial/L16.lean:46
+#: Game/Levels/Binomial/L16.lean:52
+#: Game/Levels/Binomial/L16.lean:55
+#: Game/Levels/Binomial/L17.lean:21
+#: Game/Levels/Binomial/L17.lean:24
+#: Game/Levels/Uniform/L01.lean:23
+#: Game/Levels/Uniform/L02.lean:21
+#: Game/Levels/Uniform/L03.lean:21
+#: Game/Levels/Uniform/L03.lean:27
+#: Game/Levels/Uniform/L04.lean:21
+#: Game/Levels/Uniform/L04.lean:24
+#: Game/Levels/Uniform/L05.lean:21
+#: Game/Levels/Uniform/L05.lean:24
+#: Game/Levels/Uniform/L05.lean:27
+#: Game/Levels/Uniform/L06.lean:21
+#: Game/Levels/Uniform/L07.lean:22
+#: Game/Levels/Uniform/L07.lean:25
+#: Game/Levels/Uniform/L07.lean:28
+#: Game/Levels/Uniform/L08.lean:21
+#: Game/Levels/Uniform/L08.lean:24
+#: Game/Levels/Hypergeometric/L01.lean:21
+#: Game/Levels/Hypergeometric/L01.lean:24
+#: Game/Levels/Hypergeometric/L02.lean:21
+#: Game/Levels/Hypergeometric/L03.lean:24
+#: Game/Levels/Hypergeometric/L03.lean:27
+#: Game/Levels/Hypergeometric/L04.lean:24
+#: Game/Levels/Hypergeometric/L04.lean:30
+#: Game/Levels/Hypergeometric/L04.lean:39
+#: Game/Levels/Hypergeometric/L04.lean:48
+#: Game/Levels/Hypergeometric/L05.lean:21
+#: Game/Levels/Hypergeometric/L06.lean:24
+#: Game/Levels/Hypergeometric/L06.lean:27
+#: Game/Levels/Hypergeometric/L06.lean:36
+#: Game/Levels/Hypergeometric/L07.lean:24
+#: Game/Levels/Hypergeometric/L07.lean:27
+#: Game/Levels/Hypergeometric/L07.lean:30
+#: Game/Levels/Hypergeometric/L07.lean:36
+#: Game/Levels/Hypergeometric/L07.lean:42
+#: Game/Levels/Hypergeometric/L09.lean:24
+#: Game/Levels/Hypergeometric/L09.lean:27
+#: Game/Levels/Hypergeometric/L09.lean:36
+#: Game/Levels/Hypergeometric/L09.lean:42
+#: Game/Levels/Hypergeometric/L09.lean:48
+#: Game/Levels/Hypergeometric/L10.lean:24
+#: Game/Levels/Hypergeometric/L10.lean:27
+#: Game/Levels/Hypergeometric/L10.lean:33
+#: Game/Levels/Hypergeometric/L10.lean:39
+#: Game/Levels/Hypergeometric/L10.lean:45
+#: Game/Levels/Hypergeometric/L11.lean:21
+#: Game/Levels/Hypergeometric/L11.lean:24
+#: Game/Levels/Hypergeometric/L12.lean:21
+#: Game/Levels/Hypergeometric/L13.lean:27
+#: Game/Levels/Hypergeometric/L13.lean:30
+#: Game/Levels/Hypergeometric/L13.lean:33
+#: Game/Levels/Hypergeometric/L13.lean:39
+#: Game/Levels/Hypergeometric/L14.lean:21
+#: Game/Levels/Hypergeometric/L14.lean:24
+#: Game/Levels/Hypergeometric/L15.lean:21
+#: Game/Levels/Hypergeometric/L15.lean:27
+#: Game/Levels/Hypergeometric/L16.lean:23
+#: Game/Levels/Hypergeometric/L16.lean:29
+#: Game/Levels/Hypergeometric/L16.lean:38
+#: Game/Levels/Hypergeometric/L16.lean:47
+#: Game/Levels/Hypergeometric/L17.lean:21
+#: Game/Levels/Hypergeometric/L17.lean:36
+#: Game/Levels/Hypergeometric/L18.lean:21
+#: Game/Levels/Hypergeometric/L19.lean:24
+#: Game/Levels/Hypergeometric/L19.lean:27
+#: Game/Levels/Hypergeometric/L19.lean:30
+#: Game/Levels/Hypergeometric/L19.lean:36
+#: Game/Levels/Hypergeometric/L19.lean:39
+#: Game/Levels/Hypergeometric/L19.lean:42
+#: Game/Levels/Hypergeometric/L19.lean:45
+#: Game/Levels/Hypergeometric/L19.lean:48
+#: Game/Levels/Hypergeometric/L19.lean:51
+#: Game/Levels/Hypergeometric/L20.lean:21
+#: Game/Levels/Hypergeometric/L21.lean:27
+#: Game/Levels/Hypergeometric/L22.lean:21
+#: Game/Levels/Hypergeometric/L22.lean:30
+#: Game/Levels/Hypergeometric/L23.lean:21
+#: Game/Levels/Hypergeometric/L24.lean:21
+#: Game/Levels/Hypergeometric/L24.lean:24
+#: Game/Levels/Hypergeometric/L25.lean:24
+#: Game/Levels/Hypergeometric/L25.lean:27
+#: Game/Levels/Hypergeometric/L26.lean:23
+#: Game/Levels/Hypergeometric/L26.lean:26
+#: Game/Levels/Hypergeometric/L26.lean:29
+#: Game/Levels/Hypergeometric/L26.lean:32
+#: Game/Levels/Hypergeometric/L26.lean:35
+#: Game/Levels/Hypergeometric/L26.lean:38
+#: Game/Levels/Hypergeometric/L26.lean:41
+msgid "Look for a matching side of an equality. A left arrow rewrites in the reverse direction."
+msgstr "寻找一个相匹配的平等方面. 左边的箭头转写向后面."
+
+#: Game/Inventory.lean:762
+msgid "Mapped: the entry in front, then the rest."
+msgstr "面部的入口,然后剩下的."
+
+#: Game/Levels/ENNReal/L10.lean:21
+#: Game/Levels/Discrete/L04.lean:21
+#: Game/Levels/Discrete/L10.lean:21
+#: Game/Levels/Discrete/L14.lean:21
+#: Game/Levels/Discrete/L15.lean:21
+#: Game/Levels/Discrete/L16.lean:21
+#: Game/Levels/Discrete/L19.lean:21
+#: Game/Levels/Discrete/L20.lean:21
+#: Game/Levels/Discrete/L22.lean:20
+#: Game/Levels/Discrete/L23.lean:22
+#: Game/Levels/Discrete/L24.lean:22
+#: Game/Levels/Discrete/L25.lean:22
+#: Game/Levels/UnitInterval/L02.lean:24
+#: Game/Levels/Bernoulli/L04.lean:21
+#: Game/Levels/Bernoulli/L06.lean:21
+#: Game/Levels/Hypergeometric/L04.lean:45
+#: Game/Levels/Hypergeometric/L05.lean:24
+#: Game/Levels/Hypergeometric/L05.lean:30
+#: Game/Levels/Hypergeometric/L06.lean:30
+#: Game/Levels/Hypergeometric/L10.lean:54
+#: Game/Levels/Hypergeometric/L14.lean:27
+#: Game/Levels/Hypergeometric/L16.lean:44
+#: Game/Levels/Hypergeometric/L17.lean:24
+#: Game/Levels/Hypergeometric/L17.lean:30
+#: Game/Levels/Hypergeometric/L18.lean:24
+#: Game/Levels/Hypergeometric/L21.lean:21
+#: Game/Levels/Hypergeometric/L21.lean:30
+#: Game/Levels/Hypergeometric/L22.lean:24
+msgid "Match the conclusion of a rule with the goal, then prove its premises."
+msgstr "结论与目标相匹配,然后证明其前提."
+
+#: Game/Levels/Binomial/L07.lean:14
+msgid "Mid-boss: binomial counts"
+msgstr "中部:二项数"
+
+#: Game/Levels/Hypergeometric/L19.lean:14
+msgid "Mid-boss: count the numbered lists"
+msgstr "中部:计算数列表"
+
+#: Game/Levels/Hypergeometric/L11.lean:14
+msgid "Mid-boss: counting"
+msgstr "中间老板:计算"
+
+#: Game/Levels/Binomial/L11.lean:14
+msgid "Mid-boss: the mass of a list"
+msgstr "中部:列表的质量"
+
+#: Game/Levels/Hypergeometric/L25.lean:16
+msgid "Move casts through products before cancelling. The common natural factor is nonzero and has finite mass."
+msgstr "约分前，先把乘积的类型转换分配到各因子。公共自然数因子非零，且其质量有限。"
+
+#: Game/Levels/UnitInterval/L01.lean:22
+#: Game/Levels/Hypergeometric/L25.lean:21
+msgid "Move the conversion through products and powers."
+msgstr "通过乘积和权力转换."
+
+#: Game/Inventory.lean:322
+msgid "Multiplied and divided away: for b neither 0 nor ∞."
+msgstr "乘以和分开:为 b 没有0 ∞."
+
+#: Game/Levels/ENNReal/L06.lean:14
+msgid "Multiplying out"
+msgstr "乘以出"
+
+#: Game/Inventory.lean:122
+msgid "Multiplying out a sum."
+msgstr "乘以一个金额."
+
+#: Game/Inventory.lean:125
+msgid "Multiplying out, from the left."
+msgstr "乘以左边."
+
+#: Game/Levels/Bool/L10.lean:16
+msgid "Negating the switch swaps the branches. Check each position of the switch."
+msgstr "拒绝开关会改变分支. 检查每一个开关的位置."
+
+#: Game/Levels/Bool/L07.lean:14
+msgid "Never both"
+msgstr "永远都不会"
+
+#: Game/Inventory.lean:747
+msgid "No Bools, one list, the empty one."
+msgstr "没有布尔斯,一个名单,一个空的."
+
+#: Game/Inventory.lean:679
+msgid "No ball drawn: one way."
+msgstr "没有球,只有一条路."
+
+#: Game/Levels/Hypergeometric/L10.lean:14
+msgid "No ball twice"
+msgstr "没有球两次"
+
+#: Game/Inventory.lean:729
+msgid "No ball twice."
+msgstr "没有球两次."
+
+#: Game/Levels/Hypergeometric/L12.lean:14
+msgid "No draw, no colours"
+msgstr "没有抽象,没有颜色"
+
+#: Game/Inventory.lean:676
+msgid "No draw, one list, the empty one."
+msgstr "没有抽奖,只有一个名单,一个空的名单."
+
+#: Game/Inventory.lean:402
+msgid "No draw: the empty list."
+msgstr "没有抽奖:空的列表."
+
+#: Game/Inventory.lean:753
+msgid "No point has the property False."
+msgstr "没有任何意义的财产是假的."
+
+#: Game/Inventory.lean:641
+msgid "No point in common: what is in s is not in t."
+msgstr "没有共同点:在s中所写的不是在 t中."
+
+#: Game/Inventory.lean:774
+msgid "No point of s has p exactly when the points of s with p form the empty set."
+msgstr "没有一个s点的p是当s的p点形成空集合时的确切."
+
+#: Game/Inventory.lean:726
+msgid "No repetition in a :: l: a is not in l, and no repetition in l."
+msgstr "没有重复在 a :: l: a 不在 l,没有重复于 l."
+
+#: Game/Inventory.lean:382
+msgid "No throw, surely 0."
+msgstr "没有投球,肯定是0."
+
+#: Game/Levels/Binomial/L01.lean:14
+msgid "No trial"
+msgstr "零次试验"
+
+#: Game/Inventory.lean:486
+msgid "No trial has k + 1 times true: an empty sum."
+msgstr "没有一个试验的 k + 1 乘以 true:是空的总和."
+
+#: Game/Inventory.lean:453
+msgid "No trial: no list with a true."
+msgstr "没有试验:没有名单 true."
+
+#: Game/Inventory.lean:450
+msgid "No trial: one list, the empty one."
+msgstr "没有试验:一个名单,一个空的."
+
+#: Game/Inventory.lean:483
+msgid "No trial: only the empty list."
+msgstr "没有试验,只有空白名单."
+
+#: Game/Inventory.lean:456
+msgid "No true: false in front."
+msgstr "没有 true: false 前面."
+
+#: Game/Inventory.lean:462
+msgid "None of n: one way."
+msgstr "没有任何 n只有一个方式."
+
+#: Game/Levels/Bool/L02.lean:14
+msgid "Not"
+msgstr "没有"
+
+#: Game/Inventory.lean:240
+msgid "Not brings the mass at false to true."
+msgstr "没有带来质量 false 转移到 true."
+
+#: Game/Inventory.lean:16
+msgid "Not false is true."
+msgstr "没有 false 是 true."
+
+#: Game/Inventory.lean:13
+msgid "Not true is false."
+msgstr "没有 true 是 false."
+
+#: Game/Levels/Hypergeometric/L08.lean:14
+msgid "Nothing in the empty list"
+msgstr "没有什么在空名单上"
+
+#: Game/Inventory.lean:708
+msgid "Nothing is in the empty list."
+msgstr "没有什么在空名单上."
+
+#: Game/Inventory.lean:411
+msgid "Nothing to count in the empty list."
+msgstr "没有什么值得在空清单中计算."
+
+#: Game/Inventory.lean:756
+msgid "Nothing: no points."
+msgstr "没有点."
+
+#: Game/Inventory.lean:738
+msgid "Of one point, those with the property p."
+msgstr "首先,拥有财产的人 p."
+
+#: Game/Levels/Bernoulli/L04.lean:16
+msgid "On two outcomes a normalized measure is determined by the success probability alone."
+msgstr "在两个结果上,一个正常化措施仅仅是成功概率决定的."
+
+#: Game/Levels/Hypergeometric/L17.lean:14
+msgid "One Bool more in front, counted"
+msgstr "额外的1个 Bool,数量"
+
+#: Game/Inventory.lean:807
+msgid "One Bool more in front, counted: a ball with that Bool, not yet in the list."
+msgstr "另一个 Bool 前面,数:一个球,那个 Bool,尚未在列表中."
+
+#: Game/Levels/Hypergeometric/L18.lean:14
+msgid "One ball more"
+msgstr "剩下一个球"
+
+#: Game/Inventory.lean:813
+msgid "One ball more."
+msgstr "剩下一个球."
+
+#: Game/Levels/Discrete/L06.lean:14
+msgid "One bar is enough"
+msgstr "一条酒吧就足够了"
+
+#: Game/Inventory.lean:405
+msgid "One draw in front, then n more."
+msgstr "一个领先的平局,然后 n 更多的."
+
+#: Game/Inventory.lean:673
+msgid "One draw more, counted: for each ball a in front, the lists from the urn without it."
+msgstr "更多的抽象,数:每球前面的A,"
+
+#: Game/Inventory.lean:819
+msgid "One draw more: one factor more."
+msgstr "更多的:一个因素."
+
+#: Game/Inventory.lean:426
+msgid "One entry in front: one longer."
+msgstr "一个进口前面,一个更长."
+
+#: Game/Inventory.lean:172
+msgid "One is finite."
+msgstr "一个是有限的."
+
+#: Game/Levels/ENNReal/L10.lean:16
+msgid "One is finite. A mass bounded above by one therefore cannot be infinite."
+msgstr "一个是有限的. 因此,一个由一个界限的质量不能无限."
+
+#: Game/Levels/Binomial/L08.lean:14
+msgid "One more in front"
+msgstr "另一个在前面"
+
+#: Game/Inventory.lean:420
+msgid "One more in front, one more factor."
+msgstr "另一个因素,另一个因素."
+
+#: Game/Inventory.lean:477
+msgid "One more: after the move 1 + f, the mass at k + 1 is the mass of f at k."
+msgstr "另一个:在移动后1+ f,在 k 总数为 f 在 k."
+
+#: Game/Levels/Uniform/L05.lean:14
+msgid "One point"
+msgstr "一个问题"
+
+#: Game/Inventory.lean:570
+msgid "One point of S."
+msgstr "关于 S."
+
+#: Game/Inventory.lean:685
+msgid "One point taken out of s."
+msgstr "取出s的一个点."
+
+#: Game/Inventory.lean:558
+msgid "One point: as a Finset made a set, or as a set."
+msgstr "一个点:作为一个 Finset 制成一个集合,或者作为一个集合."
+
+#: Game/Inventory.lean:385
+msgid "One throw more."
+msgstr "再抛一次。"
+
+#: Game/Levels/ENNReal/L05.lean:14
+msgid "One times, zero times"
+msgstr "一次,零次"
+
+#: Game/Inventory.lean:131
+msgid "One times."
+msgstr "一次."
+
+#: Game/Levels/Binomial/L02.lean:14
+#: Game/Levels/Binomial/L15.lean:14
+msgid "One trial more"
+msgstr "再做一次试验"
+
+#: Game/Inventory.lean:489
+msgid "One trial more, no true: false in front."
+msgstr "另一个试验,没有 true: false 在前面."
+
+#: Game/Inventory.lean:501
+msgid "One trial more, no true: the first is false (as the level before, with 0)."
+msgstr "另一个试验,没有 true:第一个是 false (像之前的水平一样,有0)."
+
+#: Game/Inventory.lean:459
+#: Game/Inventory.lean:492
+msgid "One trial more: true in front, or false in front."
+msgstr "另一个试验: true 在前面,或 false 在前面."
+
+#: Game/Levels/Binomial/L06.lean:14
+msgid "One trial, as a list"
+msgstr "一次试验,作为一项列表"
+
+#: Game/Levels/Binomial/L03.lean:14
+msgid "One trial, counted"
+msgstr "一场试验,数量"
+
+#: Game/Inventory.lean:388
+msgid "One trial, counted."
+msgstr "一场试验,数了."
+
+#: Game/Inventory.lean:567
+msgid "One, as a mass."
+msgstr "一个,作为一个群众."
+
+#. §0: `S`
+#: Game/Levels/Hypergeometric/L09.lean:14
+msgid "Only points of §0"
+msgstr "只有 §0"
+
+#: Game/Inventory.lean:876
+msgid "Ordered: k! orders of each choice."
+msgstr "每一种选法对应 k! 种排列顺序。"
+
+#: Game/Levels/Hypergeometric/L05.lean:16
+msgid "Partition by the first label. Adding the sizes works because different first labels give disjoint collections."
+msgstr "根据第一标签进行分区. 增加尺寸是有效的,因为不同的标签会产生不同组合."
+
+#: Game/Levels/Binomial/L15.lean:16
+msgid "Partition by the first toss. A success leaves one fewer success to find in the tail."
+msgstr "通过第一投注进行分离. 一个成功的结果,就会让一个人更少的成功."
+
+#: Game/Levels/Hypergeometric/L20.lean:16
+msgid "Partition numbered lists by their colour patterns. Distinct patterns cannot describe the same list."
+msgstr "按颜色模式编号列表进行分区. 不同的模式不能描述相同的列表."
+
+#: Game/Levels/Discrete/L18.lean:21
+msgid "Partition the paths by the first Boolean result. Each path contributes a product of two masses."
+msgstr "通过第一个布尔结果来分割路径. 每个路径都为两个质量产生了乘积."
+
+#: Game/Inventory.lean:468
+msgid "Pascal's triangle."
+msgstr "帕斯卡的三角形."
+
+#: Game/Levels/ENNReal/L09.lean:16
+msgid "Place the smaller term first in the sum, then use that adding nonnegative mass can only increase it."
+msgstr "首先把较小的术语放在总数中,然后使用添加非负质量只能增加它."
+
+#. §0: `revert f b; decide`
+#. §1: `(f : Bool → Bool) (b : Bool) : f (f b) = b`
+#. §2: `(f : Bool → Bool) (b : Bool) : f (f (f (f b))) = f (f b)`
+#. §3: `(f : Bool → Bool) (b : Bool) : f (f b) = f b`
+#. §4: `(f : Bool → Bool) (b : Bool) : (f b && !f b) = false`
+#. §5: `(f : Bool → Bool) (b : Bool) : (f b || f (!b)) = true`
+#: Game/Levels/Bool/L14.lean:16
+#: Game/Levels/Discrete/L02.lean:16
+msgid "Predict which of these statements the single tactic sequence §0 proves. A true statement may still need a different proof. Then prove the conjunction of the matching conclusions.\n"
+"\n"
+"1. §1\n"
+"2. §2\n"
+"3. §3\n"
+"4. §4\n"
+"5. §5"
+msgstr "预测这些说法中的哪个单一战术数列 §0 证明了. 根据 true 声明,可能还需要其他证据. 然后证明相匹配的结论是相连的.\n"
+"\n"
+"1. §1\n"
+"2. §2\n"
+"3. §3\n"
+"4. §4\n"
+"5. §5"
+
+#. §0: `rw [add_comm]`
+#. §1: `(a b : ℝ≥0∞) : a + b = b + a`
+#. §2: `(a b c : ℝ≥0∞) : a + b + c = c + (a + b)`
+#. §3: `(a b c : ℝ≥0∞) : a + (b + c) = a + (c + b)`
+#. §4: `(a : ℝ≥0∞) : 0 + a = a + 0`
+#. §5: `(a b : ℝ≥0∞) : a * b = b * a`
+#: Game/Levels/ENNReal/L04.lean:16
+msgid "Predict which of these statements the single tactic sequence §0 proves. A true statement may still need a different proof. Then prove the conjunction of the matching conclusions.\n"
+"\n"
+"1. §1\n"
+"2. §2\n"
+"3. §3\n"
+"4. §4\n"
+"5. §5\n"
+"\n"
+"A rewrite uses the first matching sum. Changing the order of the outer summands can be enough."
+msgstr "预测这些说法中的哪个单一战术数列 §0 证明了. 根据 true 声明,可能还需要其他证据. 然后证明相匹配的结论是相连的.\n"
+"\n"
+"1. §1\n"
+"2. §2\n"
+"3. §3\n"
+"4. §4\n"
+"5. §5\n"
+"\n"
+"转写使用第一个相匹配的数量. 换取外层调整的顺序可能足够."
+
+#. §0: `cases x <;> rfl`
+#. §1: `(x : Bool) : (x && x) = x`
+#. §2: `(x : Bool) : x = true`
+#. §3: `(x : Bool) : (x || !x) = true`
+#. §4: `(x y : Bool) : (x && y) = (y && x)`
+#. §5: `(x : Bool) : (!x) = x`
+#. §6: `(x : Bool) : (true && x) = x`
+#: Game/Levels/Bool/L15.lean:16
+msgid "Predict which of these statements the single tactic sequence §0 proves. A true statement may still need a different proof. Then prove the conjunction of the matching conclusions.\n"
+"\n"
+"1. §1\n"
+"2. §2\n"
+"3. §3\n"
+"4. §4\n"
+"5. §5\n"
+"6. §6"
+msgstr "预测这些说法中的哪个单一战术数列 §0 证明了. 根据 true 声明,可能还需要其他证据. 然后证明相匹配的结论是相连的.\n"
+"\n"
+"1. §1\n"
+"2. §2\n"
+"3. §3\n"
+"4. §4\n"
+"5. §5\n"
+"6. §6"
+
+#: Game/Levels/UnitInterval/L01.lean:14
+msgid "Probabilities as masses"
+msgstr "概率作为质量"
+
+#: Game/Levels/UnitInterval.lean:10
+msgid "Probabilities from zero to one"
+msgstr "从零到一的概率"
+
+#. §0: `1/4`
+#. §1: `1/2`
+#. §2: `3/4`
+#. §3: `ℝ≥0∞`
+#. §4: `∞`
+#. §5: `2 - 3 = 0`
+#: Game/Levels/ENNReal.lean:16
+msgid "Probabilities of disjoint events add. If their probabilities are §0 and §1, their union has probability §2. A general measure can also have infinite total mass. Lean uses §3 for the nonnegative reals together with infinity §4. Subtraction stops at zero, so §5 in this type. In particular, cancellation needs care. Adding finite mass to infinity still gives infinity."
+msgstr "随着这些事件的发生, 如果他们的概率是 §0 和 §1,他们的结合有概率 §2. 一个一般的量也可以有无限的总量. 利恩使用 §3用于非负实与无限 §4. 减值停止在零,所以 §5 这种类型. 特别需要注意取消. 增加有限质量给无限,仍然给出无限."
+
+#: Game/Levels/Bool/L02.lean:28
+msgid "Prove both rows of the truth table. Negation swaps the two values."
+msgstr "证明真相表的两行. 否定是交换两个值的."
+
+#: Game/Levels/Binomial/L05.lean:24
+#: Game/Levels/Binomial/L07.lean:21
+#: Game/Levels/Binomial/L09.lean:21
+#: Game/Levels/Binomial/L11.lean:21
+#: Game/Levels/Binomial/L13.lean:21
+#: Game/Levels/Binomial/L13.lean:24
+#: Game/Levels/Binomial/L13.lean:33
+#: Game/Levels/Binomial/L16.lean:22
+#: Game/Levels/Binomial/L16.lean:25
+#: Game/Levels/Binomial/L16.lean:40
+#: Game/Levels/Hypergeometric/L06.lean:21
+#: Game/Levels/Hypergeometric/L07.lean:21
+#: Game/Levels/Hypergeometric/L09.lean:21
+#: Game/Levels/Hypergeometric/L10.lean:21
+#: Game/Levels/Hypergeometric/L13.lean:21
+#: Game/Levels/Hypergeometric/L19.lean:21
+msgid "Prove the base case, then use the result for the smaller input."
+msgstr "证明基因,然后使用结果来进行较小的输入."
+
+#: Game/Levels/Bool/L13.lean:22
+#: Game/Levels/Bool/L14.lean:31
+#: Game/Levels/Bool/L14.lean:37
+msgid "Put the variables back under a universal quantifier."
+msgstr "放变量回去,以一个普遍的定量表."
+
+#: Game/Levels/Discrete/L17.lean:21
+msgid "Read the first draw as binding its result to a name. What does the rest of the block do with that name?"
+msgstr "读取第一张抽象,将结果绑定到一个名称. 区别的其他地区用这个名字做什么?"
+
+#: Game/Levels/Hypergeometric/L08.lean:24
+#: Game/Levels/Hypergeometric/L09.lean:30
+msgid "Reduce this impossible case to a contradiction."
+msgstr "简化这个不可能的案子为矛盾."
+
+#: Game/Levels/ENNReal/L03.lean:16
+msgid "Regroup the three terms so the last one can move to the front in a single swap."
+msgstr "让最后一个可以在单个交换中移动到前面."
+
+#: Game/Levels/ENNReal/L11.lean:16
+msgid "Remove the neutral factors and regroup the sum. The bound by one then lets you cancel the finite mass."
+msgstr "取消中性因素,并重新组合总数. 结合一个,让你取消有限质量."
+
+#: Game/Levels/ENNReal/L01.lean:16
+msgid "Remove the zero term before changing the order of the summands."
+msgstr "在改变调整序列之前,删除零期."
+
+#: Game/Inventory.lean:46
+msgid "Repeating the same Boolean input does not change its conjunction with itself."
+msgstr "重复相同的布尔输入不会改变它与自己的连接."
+
+#: Game/Levels/Discrete/L03.lean:16
+msgid "Replace one with the total mass and check which summand is the mass of the chosen outcome."
+msgstr "取代一个为总量,检查选择结果的质量是什么总数."
+
+#: Game/Levels/Hypergeometric/L24.lean:16
+msgid "Replace the binomial coefficient times the two factorials by the factorial of the total number of draws."
+msgstr "取代二项系数乘以两个因数的因数,"
+
+#: Game/Levels/Discrete/L11.lean:22
+#: Game/Levels/Discrete/L24.lean:28
+#: Game/Levels/Discrete/L25.lean:25
+#: Game/Levels/Binomial/L03.lean:24
+#: Game/Levels/Binomial/L04.lean:26
+#: Game/Levels/Binomial/L05.lean:30
+#: Game/Levels/Binomial/L05.lean:39
+#: Game/Levels/Binomial/L06.lean:24
+#: Game/Levels/Binomial/L07.lean:33
+#: Game/Levels/Binomial/L15.lean:24
+#: Game/Levels/Binomial/L15.lean:27
+#: Game/Levels/Binomial/L16.lean:49
+#: Game/Levels/Binomial/L16.lean:58
+#: Game/Levels/Uniform/L02.lean:24
+#: Game/Levels/Uniform/L03.lean:24
+#: Game/Levels/Uniform/L07.lean:31
+#: Game/Levels/Hypergeometric/L13.lean:24
+#: Game/Levels/Hypergeometric/L13.lean:42
+msgid "Rewrite repeated occurrences, including those inside functions."
+msgstr "重写重复发生,包括内部函数."
+
+#: Game/Levels/Hypergeometric.lean:29
+msgid "Sampling without replacement"
+msgstr "不放回抽样"
+
+#: Game/Levels/Bool/L02.lean:29
+#: Game/Levels/Bool/L05.lean:22
+#: Game/Levels/Bool/L08.lean:22
+#: Game/Levels/Bool/L08.lean:28
+#: Game/Levels/Bool/L08.lean:34
+#: Game/Levels/Bool/L11.lean:22
+#: Game/Levels/Bool/L11.lean:28
+#: Game/Levels/Bool/L11.lean:34
+#: Game/Levels/Bool/L11.lean:40
+#: Game/Levels/Bool/L14.lean:28
+#: Game/Levels/Bool/L15.lean:28
+#: Game/Levels/Bool/L15.lean:34
+#: Game/Levels/ENNReal/L04.lean:28
+#: Game/Levels/ENNReal/L04.lean:34
+#: Game/Levels/ENNReal/L05.lean:20
+#: Game/Levels/Discrete/L02.lean:28
+#: Game/Levels/Discrete/L07.lean:21
+#: Game/Levels/Bernoulli/L02.lean:21
+#: Game/Levels/Hypergeometric/L10.lean:48
+msgid "Separate the conjunction into two goals."
+msgstr "分开两个目标."
+
+#: Game/Levels/Bool/L03.lean:30
+#: Game/Levels/Bool/L04.lean:27
+#: Game/Levels/Bool/L06.lean:28
+#: Game/Levels/Bool/L07.lean:27
+#: Game/Levels/Bool/L09.lean:22
+#: Game/Levels/Bool/L10.lean:21
+#: Game/Levels/Bool/L11.lean:25
+#: Game/Levels/Bool/L11.lean:31
+#: Game/Levels/Bool/L11.lean:37
+#: Game/Levels/Bool/L11.lean:43
+#: Game/Levels/Bool/L11.lean:46
+#: Game/Levels/Bool/L15.lean:31
+#: Game/Levels/Bool/L15.lean:37
+#: Game/Levels/Bool/L15.lean:40
+#: Game/Levels/Bool/L16.lean:28
+#: Game/Levels/Bool/L17.lean:29
+#: Game/Levels/Discrete/L03.lean:23
+#: Game/Levels/Discrete/L05.lean:21
+#: Game/Levels/Discrete/L06.lean:25
+#: Game/Levels/Discrete/L07.lean:30
+#: Game/Levels/Discrete/L14.lean:27
+#: Game/Levels/Discrete/L15.lean:27
+#: Game/Levels/Discrete/L16.lean:27
+#: Game/Levels/Discrete/L20.lean:27
+#: Game/Levels/Discrete/L22.lean:26
+#: Game/Levels/Discrete/L23.lean:28
+#: Game/Levels/Discrete/L24.lean:31
+#: Game/Levels/Binomial/L08.lean:24
+#: Game/Levels/Binomial/L09.lean:30
+#: Game/Levels/Hypergeometric/L03.lean:21
+#: Game/Levels/Hypergeometric/L19.lean:33
+msgid "Separate the possible values and check each branch."
+msgstr "分开可能的值,并检查每个分支."
+
+#: Game/Levels/Discrete/L12.lean:16
+msgid "Simplify the switches first. Zero contributions disappear and multiplication by one preserves the mass."
+msgstr "首先简化开关. 零贡献消失,乘以一个保存质量."
+
+#: Game/Inventory.lean:465
+msgid "Something out of nothing: no way."
+msgstr "没有什么可能."
+
+#. §0: `p`
+#. §1: `p`
+#. §2: `p`
+#. §3: `p(p²+1-p)`
+#: Game/Levels/Discrete/L25.lean:16
+msgid "Start with a success probability §0. In stage two, success leads to a fresh toss with probability §1, while failure leads to certain success. In stage three, success leads to a fresh toss with success probability §2 and failure returns failure. The final success mass is §3. Group the three stages in two ways."
+msgstr "从成功概率开始 §0. 在第二阶段,成功带来了新的投篮, §1失败会带来一定成功. 在第三阶段,成功带来了新的投篮,成功的概率 §2 失败是回报失败的. 最终成功量为 §3. 两种方式分组三个阶段."
+
+#: Game.lean:12
+msgid "Start with the two outcomes of a coin toss. Follow the mass through a sequence of experiments and learn when the probabilities along a path multiply. Then count successes with and without replacement.\n"
+"\n"
+"Begin with **Boolean experiments**. Each world introduces its notation. Open an inventory item for its mathematical statement or ask for a hint during a proof."
+msgstr "先从抛硬币的两种结果开始。观察概率质量如何在一系列试验中分配，了解何时可以把一条路径上的概率相乘。然后分别计算放回抽样和不放回抽样中的成功次数。\n"
+"\n"
+"请从**布尔实验**开始。每个世界都会介绍用到的记号。可以打开工具栏中的条目查看数学陈述，也可以在证明时请求提示。"
+
+#: Game/Levels/Discrete/L22.lean:16
+msgid "Starting from a fixed point leaves just one possible branch of the second draw."
+msgstr "开始从一个固定点,只剩下第二次抽奖的一个可能的分支."
+
+#: Game/Levels/Hypergeometric/L23.lean:16
+msgid "Substitute the favourable count in the ratio of favourable to possible ordered draws."
+msgstr "取代有利数量以有利数与可能有序抽奖的比例."
+
+#: Game/Levels/UnitInterval/L07.lean:16
+msgid "Subtract the complement from one. The original probability was bounded by one."
+msgstr "减去一个补集. 基本上,概率只有一个."
+
+#: Game/Levels/ENNReal/L07.lean:16
+msgid "Subtracting a mass from itself leaves zero, even in the extended nonnegative reals."
+msgstr "减去一个质量,即使在扩展的非负实数中,也会留下零."
+
+#: Game/Levels/ENNReal/L07.lean:14
+msgid "Subtracting masses"
+msgstr "减小质量"
+
+#: Game/Inventory.lean:543
+msgid "Summing ones counts."
+msgstr "总结一个是重要的."
+
+#: Game/Inventory.lean:664
+msgid "Sums with the same terms are equal."
+msgstr "总数和相同的条件是等等."
+
+#. §0: `3/4`
+#. §1: `1/4`
+#. §2: `(1/2)(3/4) + (1/2)(1/4) = 1/2`
+#: Game/Levels/Discrete/L18.lean:16
+msgid "Suppose the first toss is fair. A second toss succeeds with probability §0 after success and §1 after failure. The final chance of success is §2."
+msgstr "假设第一投是公平的. 第二次投球是成功的. §0 在成功之后, §1 在失败之后. 最终成功的机会是 §2."
+
+#. §0: `b`
+#: Game/Levels/Discrete/L07.lean:14
+msgid "Surely §0"
+msgstr "肯定是这样. §0"
+
+#: Game/Levels/ENNReal/L02.lean:16
+msgid "Swap the summands so the known identity for zero on the left applies."
+msgstr "交换两个加数，就可以应用零在左边的加法恒等式。"
+
+#. §0: `p`
+#. §1: `1-p²`
+#: Game/Levels/Discrete/L24.lean:16
+msgid "Take two independent tosses with the same success probability §0. If we negate the event that both succeed, its new probability is §1. Compare applying the final transformation after the whole experiment with applying it inside each branch."
+msgstr "拿两个独立投球,成功概率相同. §0. 如果我们否定两者都成功的事件,它的新概率是 §1. 对于每一个分支的应用,比较了整个实验后的最终转换."
+
+#: Game/Levels/UnitInterval/L05.lean:14
+msgid "Taken and divided away"
+msgstr "被拿走和分开"
+
+#: Game/Inventory.lean:140
+msgid "Taking 0 away changes nothing."
+msgstr "取出0没有什么改变."
+
+#: Game/Inventory.lean:137
+msgid "Taking a away from itself leaves 0, for every a in [0, ∞], also ∞."
+msgstr "取出一个从自己留下0,为每一个 a 在 [0, ∞],也 ∞."
+
+#: Game/Inventory.lean:149
+msgid "Taking away and adding back: when a ≤ b, since taking away stops at 0."
+msgstr "取消和加回:当一个 ≤ b,从取消停止在 0."
+
+#: Game/Levels/ENNReal/L08.lean:14
+msgid "Taking back"
+msgstr "收回"
+
+#: Game/Inventory.lean:84
+msgid "Testing false against b gives !b."
+msgstr "测试 false 与 b 给出 !b."
+
+#: Game/Inventory.lean:87
+msgid "Testing for false gives !c."
+msgstr "测试 false 给出 !c."
+
+#: Game/Inventory.lean:78
+msgid "Testing for true gives c itself."
+msgstr "测试 true 给出 c 它们本身."
+
+#: Game/Inventory.lean:81
+msgid "Testing true against b gives b itself."
+msgstr "检测 true 与 b 给出 b本身."
+
+#: Game/Levels/Bool/L11.lean:14
+msgid "Tests"
+msgstr "测试"
+
+#. §0: `a == b`
+#. §1: `a = b`
+#: Game/Inventory.lean:768
+msgid "The Boolean test §0 returns true exactly when §1."
+msgstr "布尔测试 §0 返回 true 什么时候 §1."
+
+#. §0: `a == b`
+#. §1: `true`
+#. §2: `a = b`
+#: Game/Levels/Bool/L11.lean:16
+msgid "The Boolean test §0 returns §1 when its inputs agree. The proposition §2 instead asks for a proof of equality."
+msgstr "布尔测试 §0 返回 §1 当其输入一致时. 提议 §2 而是要求证明平等."
+
+#: Game.lean:10
+msgid "The Probability Game"
+msgstr "概率游戏"
+
+#: Game/Inventory.lean:798
+msgid "The balls left with Bool b."
+msgstr "剩下的球 Bool b."
+
+#. §0: `b`
+#: Game/Levels/Hypergeometric/L15.lean:14
+msgid "The balls left with Bool §0"
+msgstr "剩下的球 Bool §0"
+
+#: Game/Inventory.lean:717
+msgid "The balls of the list are in S."
+msgstr "列表的球是 S."
+
+#: Game/Inventory.lean:777
+msgid "The balls with Bool b in a list without repeats: as many as b among its Bools."
+msgstr "那些有 Bool b 在没有重复的列表中: b 在它的盆中."
+
+#: Game/Inventory.lean:759
+msgid "The balls with Bool b in x :: l: those in l, and x if it has Bool b."
+msgstr "那些有 Bool b 在 x 五,五,五 x 如果有 Bool b."
+
+#: Game/Inventory.lean:795
+msgid "The balls with Bool b not in l: those with Bool b, but those in l."
+msgstr "那些有 Bool b 没有l:有 Bool b现在,我在"
+
+#. §0: `b`
+#: Game/Levels/Hypergeometric/L14.lean:14
+msgid "The balls with Bool §0 not in a list"
+msgstr "那些有 Bool §0 没有列表"
+
+#: Game/Levels/Binomial.lean:20
+msgid "The binomial distribution"
+msgstr "二项分布"
+
+#. §0: `binomial p n`
+#. §1: `n`
+#. §2: `p`
+#. §3: `2/4`
+#. §4: `iidSequence n P`
+#. §5: `P`
+#. §6: `[true, false]`
+#. §7: `[]`
+#. §8: `y :: l`
+#. §9: `y`
+#. §10: `l`
+#. §11: `l`
+#. §12: `l.count true`
+#. §13: `lists n k`
+#. §14: `n`
+#. §15: `k`
+#. §16: `n.choose k`
+#: Game/Levels/Binomial.lean:22
+msgid "The binomial distribution §0 counts successes in §1 independent trials with the same success probability §2. For two fair tosses the four sequences are equally likely, and exactly two contain one success. The probability of exactly one success is therefore §3.\n"
+"\n"
+"The law §4 records the entire list of independent draws from §5. A list such as §6 records a success followed by a failure. The empty list §7 records zero draws. The expression §8 places the draw §9 before the list §10. For a list §11, the number §12 counts successes. The finite set §13 consists of the Boolean lists of length §14 with exactly §15 successes. Its size will give the binomial coefficient §16."
+msgstr "双字母分布 §0 计算在 §1 具有相同成功概率的独立试验 §2. 对于两个公平投球,四个数列同样可能, 因此,一个成功的概率是 §3.\n"
+"\n"
+"法律 §4 记录独立抽取的全部列表 §5. 列表如 §6 记录成功后的失败. 没有任何东西 §7 记录零抽奖. 术语 §8 将抽奖 §9 置于列表 §10 之前. 为了列表 §11号码 §12 对于成功, 有限集合 §13由长度的布尔列表 §14组成,与准确的 §15 成功. 它的尺寸将给出二项系数 §16."
+
+#: Game/Inventory.lean:510
+msgid "The binomial formula."
+msgstr "两项式公式."
+
+#: Game/Levels/Hypergeometric/L15.lean:16
+msgid "The colour list fixes how many labels of each colour have already been used. Subtract that count from the total."
+msgstr "颜色清单确定了每个颜色的标签已经使用了多少. 减去总数的数量."
+
+#: Game/Levels/UnitInterval/L06.lean:16
+msgid "The complement is the remainder after removing the probability from one."
+msgstr "补集是从一个中删除概率后剩下的."
+
+#. §0: `p`
+#. §1: `σ p`
+#: Game/Inventory.lean:328
+msgid "The complementary probabilities §0 and §1 have masses adding to one."
+msgstr "互补概率 §0 和 §1 对应的质量之和为一。"
+
+#: Game/Levels/Discrete/L15.lean:16
+msgid "The constant map sends both input masses to the same point. Their sum is the total mass."
+msgstr "常数地图将两个输入量送到同一点. 它们的总数是总质量."
+
+#: Game/Inventory.lean:519
+msgid "The counting measure on a finite set S is a dirac at each point of S."
+msgstr "在有限集合上计数量量 S 是 dirac 在 S 每个点."
+
+#: Game/Inventory.lean:252
+msgid "The definition of a bind: the mass at b is the sum over the first steps a of the mass of a times the mass of κ a at b."
+msgstr "定义一个 bind: 质量在 b 是 a 的质量乘以 a 的质量的数量 κ 起 b."
+
+#: Game/Inventory.lean:218
+msgid "The definition of a move: the mass at b is the sum of the masses of the points a with f a = b."
+msgstr "移动的定义:在 b 的质量是 a 点的质量和 f a = b 的总和."
+
+#: Game/Inventory.lean:206
+msgid "The definition of a point mass: one at its point, zero elsewhere."
+msgstr "点质量的定义:一个在点,其他地方是零."
+
+#: Game/Inventory.lean:732
+msgid "The definition of hypergeometric."
+msgstr "超几何分布的定义。"
+
+#: Game/Inventory.lean:658
+msgid "The definition of nodupLists, one draw more: a ball a of S in front, then a list from the urn without it."
+msgstr "定义 nodupLists另一个比分:一球 S 在前面,然后是没有它的乌尔纳列表."
+
+#: Game/Inventory.lean:603
+msgid "The definition of urn: all balls."
+msgstr "抽样箱的定义是所有球组成的集合。"
+
+#: Game/Levels/Discrete/L11.lean:16
+msgid "The double flip is hidden inside a function. Rewrite under the binder before using the identity map."
+msgstr "双翻是隐藏在函数内部的. 在使用身份地图之前,请在绑定器下重新写."
+
+#: Game/Inventory.lean:423
+msgid "The empty list has length 0."
+msgstr "清单的长度为0."
+
+#: Game/Inventory.lean:723
+msgid "The empty list has nothing twice."
+msgstr "没有什么东西."
+
+#: Game/Inventory.lean:741
+msgid "The empty list mapped: empty."
+msgstr "没有任何信息."
+
+#: Game/Inventory.lean:438
+msgid "The empty list, surely."
+msgstr "清单是空的,当然."
+
+#. §0: `bif`
+#: Game/Levels/Bool/L05.lean:21
+msgid "The first argument of §0 is a Boolean switch. Each side of the conjunction selects a different branch."
+msgstr "第一个论点 §0 是一个布尔的开关. 连接的每个侧面都选择不同的分支."
+
+#: Game/Levels/Hypergeometric/L05.lean:14
+msgid "The first ball"
+msgstr "第一个球"
+
+#: Game/Inventory.lean:627
+msgid "The first draw out of n + 1, then k more out of n."
+msgstr "首次抽出 n 接下来, k 更多的 n."
+
+#: Game/Levels/Hypergeometric/L03.lean:14
+msgid "The first factor"
+msgstr "第一个因素"
+
+#: Game/Inventory.lean:633
+msgid "The first factor of the falling factorial."
+msgstr "实际上,我们在这个过程中"
+
+#: Game/Inventory.lean:822
+msgid "The first two factors swap."
+msgstr "两个因素的交换."
+
+#: Game/Inventory.lean:531
+msgid "The function 1, at a point: 1."
+msgstr "在一个点上函数1, 1."
+
+#: Game/Inventory.lean:528
+msgid "The indicator: f on s, zero elsewhere."
+msgstr "标志: f 在其他地方,在s上是零."
+
+#: Game/Levels/Discrete/L14.lean:16
+msgid "The input is fixed at one point. Distinguish its two possible values and follow it through the map."
+msgstr "输入在一个点固定. 区分其两个可能的值,然后通过地图跟踪它."
+
+#: Game/Levels/Uniform/L05.lean:16
+msgid "The intersection with a singleton whose point belongs to the sample space has exactly one element."
+msgstr "交集与一个单体,其点属于样本空间,具有一个元素."
+
+#: Game/Levels/Hypergeometric/L14.lean:16
+msgid "The labels of a fixed colour split into those already used and those still available."
+msgstr "固定颜色的标签分为已使用的标签和仍可用的标签."
+
+#: Game/Inventory.lean:396
+msgid "The last two summands swapped."
+msgstr "两次最后的召唤交换了."
+
+#: Game/Inventory.lean:843
+msgid "The lists of lists n k: of length n, with k times true."
+msgstr "列表列表 n k:长度 n,有 k乘以 true."
+
+#: Game/Inventory.lean:834
+msgid "The lists with k times true, by their Bools c."
+msgstr "列表 k 时间 true他们的碗, c."
+
+#: Game/Inventory.lean:840
+msgid "The lists with k times true, counted by their Bools c."
+msgstr "列表 k 时间 true按他们的碗数, c."
+
+#: Game/Inventory.lean:849
+msgid "The lists with k times true."
+msgstr "列表 k 时间 true."
+
+#: Game/Inventory.lean:804
+msgid "The lists with the Bools b :: c: in front of each list l with the Bools c a ball with Bool b, not yet in l."
+msgstr "列表与Bools b :: c:在每列表前面,有Bools c一个球,有 Bool b,还没有在l."
+
+#: Game/Levels/Bernoulli/L07.lean:14
+msgid "The majority of three"
+msgstr "多数3个"
+
+#: Game/Inventory.lean:349
+msgid "The mass of Ber p at false."
+msgstr "质量 Ber p 在 false."
+
+#: Game/Inventory.lean:346
+msgid "The mass of Ber p at true."
+msgstr "质量 Ber p 在 true."
+
+#: Game/Inventory.lean:255
+msgid "The mass of a bind at true, the way through true (mass P {true}, then κ true {true}) and the way through false."
+msgstr "按数量 bind 在 true通过 true (质量 P {true}现在, κ true {true}) 和通道 false."
+
+#: Game/Inventory.lean:447
+msgid "The mass of a list."
+msgstr "列表的质量."
+
+#: Game/Inventory.lean:444
+msgid "The mass of a list: a product."
+msgstr "一个乘积的质量:"
+
+#: Game/Inventory.lean:212
+msgid "The mass of a point mass at false."
+msgstr "按点质量在 false."
+
+#: Game/Inventory.lean:209
+msgid "The mass of a point mass at true."
+msgstr "按点质量在 true."
+
+#: Game/Inventory.lean:295
+msgid "The mass of a power."
+msgstr "幂的概率质量。"
+
+#: Game/Inventory.lean:504
+msgid "The mass of k times true is the sum over the lists with k times true."
+msgstr "k乘以 true 的质量是列表的总和,其中 k乘以 true."
+
+#: Game/Levels/Bernoulli/L02.lean:14
+msgid "The masses at true and at false"
+msgstr "群众在 true 在 false"
+
+#: Game/Levels/ENNReal/L04.lean:44
+msgid "The matching statements were 1, 2, 4. Check what changes if you alter the order of the terms or the variables you split."
+msgstr "结果是1,2,4. 检查如果您改变条款或分类变量的顺序,"
+
+#: Game/Levels/Bool/L15.lean:44
+msgid "The matching statements were 1, 3, 6. Check what changes if you alter the order of the terms or the variables you split."
+msgstr "结果是1,3,6. 检查如果您改变条款或分类变量的顺序,"
+
+#: Game/Levels/Discrete/L02.lean:38
+msgid "The matching statements were 1, 4. Check what changes if you alter the order of the terms or the variables you split."
+msgstr "结果是1,4. 检查如果您改变条款或分类变量的顺序,"
+
+#: Game/Levels/Bool/L14.lean:44
+msgid "The matching statements were 2, 4. Check what changes if you alter the order of the terms or the variables you split."
+msgstr "结果是2,4. 检查如果您改变条款或分类变量的顺序,"
+
+#: Game/Inventory.lean:289
+msgid "The number 0, as a mass."
+msgstr "作为一个质量."
+
+#: Game/Inventory.lean:292
+msgid "The number 1, as a mass."
+msgstr "作为一个质量."
+
+#: Game/Inventory.lean:688
+msgid "The number of lists."
+msgstr "列表的数量."
+
+#. §0: `true`
+#: Game/Levels/Binomial/L04.lean:14
+msgid "The number of §0"
+msgstr "§0 的个数"
+
+#: Game/Inventory.lean:831
+msgid "The numbered lists with the Bools c."
+msgstr "随着布尔的编号列表 c."
+
+#: Game/Inventory.lean:107
+msgid "The order of a sum does not matter."
+msgstr "总数的顺序并不重要."
+
+#: Game/Inventory.lean:498
+msgid "The point mass at 0 has nothing at k + 1."
+msgstr "在 0 的点质量没有任何在 k + 1."
+
+#: Game/Inventory.lean:579
+msgid "The points of S with the property p lie in S."
+msgstr "关于 S 财产 p 躺在里面 S."
+
+#: Game/Inventory.lean:576
+msgid "The points of s and of s: those of s."
+msgstr "集合 s 与自身的交集恰好是 s。"
+
+#: Game/Inventory.lean:546
+msgid "The points of s that lie in t: s ∩ t."
+msgstr "位于 t: s ∩ t."
+
+#: Game/Inventory.lean:789
+msgid "The points of s with p are part of s."
+msgstr "参数 s 的点与 p 是 s 的部分."
+
+#: Game/Inventory.lean:591
+msgid "The points of s with the property p."
+msgstr "具有的s点 p."
+
+#: Game/Inventory.lean:786
+msgid "The points of t without those of s, counted."
+msgstr "关于 t 没有s,数量."
+
+#: Game/Inventory.lean:609
+msgid "The points of α ⊕ β: those of α and those of β."
+msgstr "关于 α ⊕ β其他: α 其他 β."
+
+#: Game/Inventory.lean:837
+msgid "The points where g is c and those where g is c' are apart, for c ≠ c'."
+msgstr "它们的点是 c 并且在g 的位置 c\"是因为 c ≠ c'."
+
+#: Game/Inventory.lean:783
+msgid "The points without p: all, but those with p."
+msgstr "没有 p其他:所有,但有 p."
+
+#: Game/Inventory.lean:585
+msgid "The preimage of b: the points that g sends to b."
+msgstr "预示 b: g 发送到的点 b."
+
+#: Game/Levels/Discrete/L01.lean:21
+msgid "The probability assumption fixes the sum of the two singleton masses. Rewrite that assumption as a finite sum."
+msgstr "概率假设是确定两个单元质量的总和. 写出这个假设为有限的数量."
+
+#: Game/Inventory.lean:573
+msgid "The property after ∩, or before it: the same."
+msgstr "后的财产 ∩它们是相同的."
+
+#: Game/Levels/Bool/L13.lean:25
+#: Game/Levels/Bool/L14.lean:34
+#: Game/Levels/Bool/L14.lean:40
+msgid "The remaining statement ranges over finitely many cases. Let Lean check them."
+msgstr "其他陈述涉及许多案件. 让莱恩检查他们."
+
+#: Game/Inventory.lean:435
+msgid "The rest is false."
+msgstr "其余的都是 false."
+
+#. §0: `false`
+#: Game/Levels/Binomial/L10.lean:14
+msgid "The rest is §0"
+msgstr "其余的都是 §0"
+
+#: Game/Inventory.lean:307
+msgid "The rest of p to one, as a mass."
+msgstr "其他 p 作为一个群体."
+
+#: Game/Levels/Discrete/L05.lean:14
+msgid "The rest of the mass"
+msgstr "其他部分"
+
+#: Game/Inventory.lean:310
+msgid "The rest of the rest, 1 - (1 - p) = p."
+msgstr "其他部分, 1 - (1 - p) = p."
+
+#: Game/Inventory.lean:331
+msgid "The rest of the rest, as a mass."
+msgstr "其余的,作为一个群体."
+
+#: Game/Inventory.lean:152
+msgid "The rest of the rest: for a finite b and a ≤ b."
+msgstr "其他部分:为有限的b和≤b."
+
+#: Game/Levels/Hypergeometric/L07.lean:14
+msgid "The right length"
+msgstr "长度是正确的"
+
+#: Game/Inventory.lean:697
+msgid "The same added on both sides: away."
+msgstr "两侧都一样:远方."
+
+#: Game/Inventory.lean:670
+msgid "The same entry in front of two lists: equal only when the lists are."
+msgstr "在两个列表前面的相同条目:只有列表在列表前时才等."
+
+#: Game/Levels/Discrete/L21.lean:14
+msgid "The same product twice"
+msgstr "两次相同的乘积"
+
+#. §0: `S`
+#. §1: `T`
+#: Game/Levels/Uniform/L04.lean:14
+msgid "The share of §0 in §1"
+msgstr "§0在 §1中的份额"
+
+#: Game/Levels/Discrete/L12.lean:14
+msgid "The simplifier"
+msgstr "简化器"
+
+#. §0: `[hP : IsProbabilityMeasure P]`
+#. §1: `rw [prob_iff] at hP`
+#: Game/Levels/Discrete/L01.lean:16
+msgid "The square brackets in §0 let Lean supply the normalization assumption automatically. The command §1 rewrites that hypothesis, leaving the goal unchanged."
+msgstr "在中方括号 §0 让利恩自动提供正常化假设. 命令 §1 让目标保持不变."
+
+#: Game/Levels/Bool/L12.lean:22
+msgid "The sum ranges over both possible Booleans. Evaluate the summand once at each value."
+msgstr "总数在两个可能的布尔人之间. 在每一个值上一次评估总数."
+
+#. §0: `&&`
+#. §1: `||`
+#: Game/Levels/Bool/L08.lean:14
+msgid "The tables of §0 and §1, as rules"
+msgstr "这些表 §0 和 §1作为规则"
+
+#: Game/Levels/Hypergeometric/L10.lean:16
+msgid "The tail is drawn from the set with the head removed. It cannot contain the head again."
+msgstr "尾巴从集中取出,头部被移除. 它不能再包含头."
+
+#: Game/Inventory.lean:352
+msgid "The total mass of Ber p is one."
+msgstr "总量 Ber p 是一个."
+
+#: Game/Levels/Hypergeometric/L01.lean:16
+msgid "The two colours are disjoint collections of individually labelled balls. Add their sizes."
+msgstr "两种颜色是单独标记的球的分离集合. 加入它们的尺寸."
+
+#: Game/Levels/Binomial/L10.lean:16
+msgid "The two counts sum to the length. Subtract the number of successes."
+msgstr "两者都是长度的总和. 减去成功数量."
+
+#: Game/Levels/Bool/L07.lean:26
+msgid "The two inputs of the AND gate can never be true together."
+msgstr "AND 门的两个输入永远不能是 true 合在一起."
+
+#: Game/Levels/Bool/L01.lean:29
+#: Game/Levels/Bool/L02.lean:32
+#: Game/Levels/Bool/L02.lean:35
+#: Game/Levels/Bool/L03.lean:33
+#: Game/Levels/Bool/L03.lean:36
+#: Game/Levels/Bool/L04.lean:30
+#: Game/Levels/Bool/L04.lean:33
+#: Game/Levels/Bool/L05.lean:25
+#: Game/Levels/Bool/L05.lean:28
+#: Game/Levels/Bool/L08.lean:25
+#: Game/Levels/Bool/L08.lean:31
+#: Game/Levels/Bool/L08.lean:37
+#: Game/Levels/Bool/L08.lean:40
+#: Game/Levels/Discrete/L17.lean:22
+#: Game/Levels/Bernoulli/L01.lean:23
+#: Game/Levels/Binomial/L01.lean:20
+#: Game/Levels/Binomial/L02.lean:21
+#: Game/Levels/Binomial/L07.lean:27
+#: Game/Levels/Binomial/L09.lean:24
+#: Game/Levels/Binomial/L12.lean:21
+#: Game/Levels/Hypergeometric/L12.lean:24
+msgid "The two sides have the same value after reducing definitions."
+msgstr "两侧定义缩小后的值相同."
+
+#: Game/Levels/Discrete/L21.lean:16
+msgid "The two terms differ only in factor order. Collect them as two copies of a product."
+msgstr "这两个术语仅因数顺序而异. 收集它们作为乘积的两个副本."
+
+#. §0: `ℕ`
+#. §1: `∑ a, g a`
+#. §2: `g true + g false`
+#: Game/Levels/Bool/L12.lean:16
+msgid "The type §0 contains the natural numbers starting at zero. The notation §1 adds the values of a function over all possible inputs. For a Boolean input this gives §2."
+msgstr "类型 §0 包含从零开始的自然数. 符号 §1 将函数的值加在所有可能的输入上. 对于布尔输入,这给出了 §2."
+
+#: Game/Inventory.lean:588
+msgid "The uniform distribution on S sees only the part of T in S."
+msgstr "均匀分布 S 只有T的部分 S."
+
+#: Game/Inventory.lean:555
+msgid "The uniform distribution on a finite set S, at T: the share of S in T."
+msgstr "在有限集合上均等分布 S,在T:T中的 S的份额."
+
+#: Game/Inventory.lean:615
+msgid "The urn has t + f balls."
+msgstr "乌尔纳有 t + f 没有什么可怕的东西."
+
+#: Game/Levels/Hypergeometric/L02.lean:16
+msgid "The urn is the full finite set of labels. Every label of the indicated type belongs to it."
+msgstr "抽样箱是由所有标签组成的有限集。指定类型的每个标签都在其中。"
+
+#: Game/Inventory.lean:441
+msgid "The zeroth power."
+msgstr "零的力量."
+
+#: Game/Levels/Discrete/L05.lean:16
+msgid "There are exactly two outcomes. Subtract the other outcome from the total and justify cancellation."
+msgstr "结果是两种. 减去其他结果的总数,并证明取消是合理的."
+
+#: Game/Levels/Bool/L13.lean:21
+msgid "There are four functions from two values to two values. Quantify over the function and its input so Lean can check them all."
+msgstr "两个值到两个值有四个函数. 量化函数及其输入,以便Len可以检查它们."
+
+#: Game/Levels/Hypergeometric/L12.lean:16
+msgid "There is exactly one list of length zero. Its colour list is also empty."
+msgstr "长度零的列表是完全相同的. 它们的颜色列表也空白."
+
+#. §0: `3p²(1-p)+p³`
+#. §1: `p²`
+#. §2: `2p²(1-p)`
+#: Game/Levels/Bernoulli/L07.lean:16
+msgid "Three independent tosses have a majority of successes if any pair succeeds. Three paths have exactly two successes, and one has three. The mass is §0. To see the form in the goal, the first two tosses both succeed with mass §1. Exactly one success among the first two followed by a success on the last toss adds §2.\n"
+"\n"
+"Count paths to a majority by conditioning on the first two tosses. Two successes already guarantee a majority."
+msgstr "如果任何对成功,三个独立投球会获得多数成功. 三条路径都有两个成功,一个路径有三个. 质量是 §0. 为了看到进球的形状,前两次投球都成功, §1. 在前两场中,就有一个成功, §2.\n"
+"\n"
+"通过在前两次投球上调节,数出多数的路径. 两次成功已经保证了多数."
+
+#: Game/Levels/Bool/L13.lean:14
+msgid "Three times"
+msgstr "两次"
+
+#: Game/Inventory.lean:269
+msgid "Throwing a point mass is no throw."
+msgstr "从点质量分布中抽样时，结果是确定的。"
+
+#: Game/Inventory.lean:113
+msgid "Times one."
+msgstr "时间一."
+
+#: Game/Inventory.lean:116
+msgid "Times zero."
+msgstr "时间是零."
+
+#: Game/Inventory.lean:582
+msgid "To b goes the mass of the preimage of b."
+msgstr "为了 b 通过前图像的质量 b."
+
+#. §0: `p`
+#. §1: `(1-p)²`
+#. §2: `2p(1-p)`
+#. §3: `p²`
+#: Game/Levels/Binomial/L04.lean:16
+msgid "Toss two independent coins with the same success probability §0. The masses at counts zero, one and two are §1, §2 and §3.\n"
+"\n"
+"Unfold the recursive formula twice and remove the certain zero at the end."
+msgstr "抛出两个具有相同成功概率的独立硬币 §0. 零,一和二的质量是 §1, §2 和 §3.\n"
+"\n"
+"两次打开复习式,最后取出一定零."
+
+#. §0: `x || !x`
+#. §1: `x`
+#. §2: `false`
+#. §3: `true`
+#. §4: `true`
+#. §5: `true`
+#: Game/Levels/Bool/L04.lean:16
+#: Game/Levels/Bool/L06.lean:16
+#: Game/Levels/Bool/L07.lean:16
+msgid "Trace the circuit §0 once for each input. Check the output column, then justify the identity in Lean.\n"
+"\n"
+"| §1 | Output |\n"
+"|---|---|\n"
+"| §2 | §3 |\n"
+"| §4 | §5 |"
+msgstr "追踪电路 §0 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+"\n"
+"| §1 | 产量 |\n"
+"|---|---|\n"
+"| §2 | §3 |\n"
+"| §4 | §5 |"
+
+#. §0: `!x || !y`
+#. §1: `x`
+#. §2: `y`
+#. §3: `false`
+#. §4: `false`
+#. §5: `true`
+#. §6: `false`
+#. §7: `true`
+#. §8: `true`
+#. §9: `true`
+#. §10: `false`
+#. §11: `true`
+#. §12: `true`
+#. §13: `true`
+#. §14: `false`
+#: Game/Levels/Bool/L16.lean:16
+#: Game/Levels/Bool/L17.lean:16
+msgid "Trace the circuit §0 once for each input. Check the output column, then justify the identity in Lean.\n"
+"\n"
+"| §1 | §2 | Output |\n"
+"|---|---|---|\n"
+"| §3 | §4 | §5 |\n"
+"| §6 | §7 | §8 |\n"
+"| §9 | §10 | §11 |\n"
+"| §12 | §13 | §14 |"
+msgstr "追踪电路 §0 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+"\n"
+"| §1 | §2 | 产量 |\n"
+"|---|---|---|\n"
+"| §3 | §4 | §5 |\n"
+"| §6 | §7 | §8 |\n"
+"| §9 | §10 | §11 |\n"
+"| §12 | §13 | §14 |"
+
+#: Game/Levels/Hypergeometric/L03.lean:16
+msgid "Treat an empty urn separately. Otherwise the first draw leaves one fewer label for each later draw."
+msgstr "先单独处理空箱的情况。箱子非空时，第一次抽取后，每次重新抽取都少一个可用标签。"
+
+#: Game/Levels/ENNReal/L05.lean:16
+msgid "Treat the two multiplication identities separately. Move the known factor to the right."
+msgstr "处理两个乘法身份分别. 移动已知因素到右边."
+
+#: Game/Inventory.lean:57
+msgid "True and x is x."
+msgstr "确实和 x 是 x."
+
+#: Game/Inventory.lean:367
+msgid "True counts 1."
+msgstr "真正的数量是1."
+
+#: Game/Levels/Binomial/L09.lean:14
+msgid "True or false"
+msgstr "确实或 false"
+
+#: Game/Inventory.lean:63
+msgid "True or x is true."
+msgstr "确实或 x 是 true."
+
+#. §0: `rfl`
+#: Game/Levels/Bool/L01.lean:30
+#: Game/Levels/Bool/L02.lean:30
+#: Game/Levels/Bool/L02.lean:33
+#: Game/Levels/Bool/L02.lean:36
+#: Game/Levels/Bool/L03.lean:31
+#: Game/Levels/Bool/L03.lean:34
+#: Game/Levels/Bool/L03.lean:37
+#: Game/Levels/Bool/L04.lean:28
+#: Game/Levels/Bool/L04.lean:31
+#: Game/Levels/Bool/L04.lean:34
+#: Game/Levels/Bool/L05.lean:23
+#: Game/Levels/Bool/L05.lean:26
+#: Game/Levels/Bool/L05.lean:29
+#: Game/Levels/Bool/L06.lean:29
+#: Game/Levels/Bool/L07.lean:28
+#: Game/Levels/Bool/L08.lean:23
+#: Game/Levels/Bool/L08.lean:26
+#: Game/Levels/Bool/L08.lean:29
+#: Game/Levels/Bool/L08.lean:32
+#: Game/Levels/Bool/L08.lean:35
+#: Game/Levels/Bool/L08.lean:38
+#: Game/Levels/Bool/L08.lean:41
+#: Game/Levels/Bool/L09.lean:23
+#: Game/Levels/Bool/L09.lean:26
+#: Game/Levels/Bool/L09.lean:29
+#: Game/Levels/Bool/L10.lean:22
+#: Game/Levels/Bool/L10.lean:25
+#: Game/Levels/Bool/L10.lean:28
+#: Game/Levels/Bool/L11.lean:23
+#: Game/Levels/Bool/L11.lean:26
+#: Game/Levels/Bool/L11.lean:29
+#: Game/Levels/Bool/L11.lean:32
+#: Game/Levels/Bool/L11.lean:35
+#: Game/Levels/Bool/L11.lean:38
+#: Game/Levels/Bool/L11.lean:41
+#: Game/Levels/Bool/L11.lean:44
+#: Game/Levels/Bool/L11.lean:47
+#: Game/Levels/Bool/L12.lean:24
+#: Game/Levels/Bool/L13.lean:23
+#: Game/Levels/Bool/L13.lean:26
+#: Game/Levels/Bool/L14.lean:29
+#: Game/Levels/Bool/L14.lean:32
+#: Game/Levels/Bool/L14.lean:35
+#: Game/Levels/Bool/L14.lean:38
+#: Game/Levels/Bool/L14.lean:41
+#: Game/Levels/Bool/L15.lean:29
+#: Game/Levels/Bool/L15.lean:32
+#: Game/Levels/Bool/L15.lean:35
+#: Game/Levels/Bool/L15.lean:38
+#: Game/Levels/Bool/L15.lean:41
+#: Game/Levels/Bool/L16.lean:29
+#: Game/Levels/Bool/L17.lean:30
+#: Game/Levels/ENNReal/L01.lean:22
+#: Game/Levels/ENNReal/L02.lean:21
+#: Game/Levels/ENNReal/L03.lean:22
+#: Game/Levels/ENNReal/L04.lean:29
+#: Game/Levels/ENNReal/L04.lean:32
+#: Game/Levels/ENNReal/L04.lean:35
+#: Game/Levels/ENNReal/L04.lean:38
+#: Game/Levels/ENNReal/L04.lean:41
+#: Game/Levels/ENNReal/L05.lean:21
+#: Game/Levels/ENNReal/L05.lean:24
+#: Game/Levels/ENNReal/L05.lean:27
+#: Game/Levels/ENNReal/L06.lean:22
+#: Game/Levels/ENNReal/L07.lean:22
+#: Game/Levels/ENNReal/L08.lean:22
+#: Game/Levels/ENNReal/L09.lean:22
+#: Game/Levels/ENNReal/L09.lean:25
+#: Game/Levels/ENNReal/L10.lean:22
+#: Game/Levels/ENNReal/L10.lean:25
+#: Game/Levels/ENNReal/L11.lean:22
+#: Game/Levels/ENNReal/L11.lean:25
+#: Game/Levels/ENNReal/L11.lean:28
+#: Game/Levels/Discrete/L01.lean:23
+#: Game/Levels/Discrete/L01.lean:26
+#: Game/Levels/Discrete/L02.lean:29
+#: Game/Levels/Discrete/L02.lean:32
+#: Game/Levels/Discrete/L02.lean:35
+#: Game/Levels/Discrete/L03.lean:21
+#: Game/Levels/Discrete/L03.lean:24
+#: Game/Levels/Discrete/L03.lean:27
+#: Game/Levels/Discrete/L03.lean:30
+#: Game/Levels/Discrete/L03.lean:33
+#: Game/Levels/Discrete/L04.lean:22
+#: Game/Levels/Discrete/L04.lean:25
+#: Game/Levels/Discrete/L05.lean:22
+#: Game/Levels/Discrete/L05.lean:25
+#: Game/Levels/Discrete/L05.lean:28
+#: Game/Levels/Discrete/L05.lean:31
+#: Game/Levels/Discrete/L05.lean:34
+#: Game/Levels/Discrete/L05.lean:37
+#: Game/Levels/Discrete/L06.lean:23
+#: Game/Levels/Discrete/L06.lean:26
+#: Game/Levels/Discrete/L06.lean:29
+#: Game/Levels/Discrete/L06.lean:32
+#: Game/Levels/Discrete/L07.lean:22
+#: Game/Levels/Discrete/L07.lean:25
+#: Game/Levels/Discrete/L07.lean:28
+#: Game/Levels/Discrete/L07.lean:31
+#: Game/Levels/Discrete/L08.lean:22
+#: Game/Levels/Discrete/L09.lean:23
+#: Game/Levels/Discrete/L10.lean:22
+#: Game/Levels/Discrete/L10.lean:25
+#: Game/Levels/Discrete/L10.lean:28
+#: Game/Levels/Discrete/L11.lean:23
+#: Game/Levels/Discrete/L12.lean:22
+#: Game/Levels/Discrete/L13.lean:21
+#: Game/Levels/Discrete/L13.lean:24
+#: Game/Levels/Discrete/L13.lean:27
+#: Game/Levels/Discrete/L14.lean:22
+#: Game/Levels/Discrete/L14.lean:25
+#: Game/Levels/Discrete/L14.lean:28
+#: Game/Levels/Discrete/L14.lean:31
+#: Game/Levels/Discrete/L14.lean:34
+#: Game/Levels/Discrete/L15.lean:22
+#: Game/Levels/Discrete/L15.lean:25
+#: Game/Levels/Discrete/L15.lean:28
+#: Game/Levels/Discrete/L15.lean:31
+#: Game/Levels/Discrete/L15.lean:34
+#: Game/Levels/Discrete/L16.lean:22
+#: Game/Levels/Discrete/L16.lean:25
+#: Game/Levels/Discrete/L16.lean:28
+#: Game/Levels/Discrete/L17.lean:23
+#: Game/Levels/Discrete/L18.lean:23
+#: Game/Levels/Discrete/L19.lean:22
+#: Game/Levels/Discrete/L19.lean:25
+#: Game/Levels/Discrete/L19.lean:28
+#: Game/Levels/Discrete/L20.lean:22
+#: Game/Levels/Discrete/L20.lean:25
+#: Game/Levels/Discrete/L20.lean:28
+#: Game/Levels/Discrete/L20.lean:31
+#: Game/Levels/Discrete/L20.lean:34
+#: Game/Levels/Discrete/L20.lean:37
+#: Game/Levels/Discrete/L20.lean:40
+#: Game/Levels/Discrete/L20.lean:43
+#: Game/Levels/Discrete/L20.lean:46
+#: Game/Levels/Discrete/L20.lean:49
+#: Game/Levels/Discrete/L21.lean:23
+#: Game/Levels/Discrete/L22.lean:21
+#: Game/Levels/Discrete/L22.lean:24
+#: Game/Levels/Discrete/L22.lean:27
+#: Game/Levels/Discrete/L23.lean:23
+#: Game/Levels/Discrete/L23.lean:26
+#: Game/Levels/Discrete/L23.lean:29
+#: Game/Levels/Discrete/L24.lean:23
+#: Game/Levels/Discrete/L24.lean:26
+#: Game/Levels/Discrete/L24.lean:29
+#: Game/Levels/Discrete/L24.lean:32
+#: Game/Levels/Discrete/L25.lean:23
+#: Game/Levels/Discrete/L25.lean:26
+#: Game/Levels/Discrete/L25.lean:29
+#: Game/Levels/UnitInterval/L01.lean:23
+#: Game/Levels/UnitInterval/L01.lean:26
+#: Game/Levels/UnitInterval/L02.lean:22
+#: Game/Levels/UnitInterval/L02.lean:25
+#: Game/Levels/UnitInterval/L02.lean:28
+#: Game/Levels/UnitInterval/L03.lean:22
+#: Game/Levels/UnitInterval/L04.lean:22
+#: Game/Levels/UnitInterval/L05.lean:22
+#: Game/Levels/UnitInterval/L05.lean:25
+#: Game/Levels/UnitInterval/L06.lean:22
+#: Game/Levels/UnitInterval/L07.lean:22
+#: Game/Levels/UnitInterval/L07.lean:25
+#: Game/Levels/Bernoulli/L01.lean:24
+#: Game/Levels/Bernoulli/L02.lean:22
+#: Game/Levels/Bernoulli/L02.lean:25
+#: Game/Levels/Bernoulli/L02.lean:28
+#: Game/Levels/Bernoulli/L02.lean:31
+#: Game/Levels/Bernoulli/L02.lean:34
+#: Game/Levels/Bernoulli/L02.lean:37
+#: Game/Levels/Bernoulli/L02.lean:40
+#: Game/Levels/Bernoulli/L03.lean:22
+#: Game/Levels/Bernoulli/L04.lean:22
+#: Game/Levels/Bernoulli/L04.lean:25
+#: Game/Levels/Bernoulli/L05.lean:22
+#: Game/Levels/Bernoulli/L05.lean:25
+#: Game/Levels/Bernoulli/L05.lean:28
+#: Game/Levels/Bernoulli/L06.lean:22
+#: Game/Levels/Bernoulli/L06.lean:25
+#: Game/Levels/Bernoulli/L06.lean:28
+#: Game/Levels/Bernoulli/L06.lean:31
+#: Game/Levels/Bernoulli/L07.lean:24
+#: Game/Levels/Bernoulli/L07.lean:27
+#: Game/Levels/Bernoulli/L08.lean:24
+#: Game/Levels/Bernoulli/L08.lean:27
+#: Game/Levels/Bernoulli/L09.lean:21
+#: Game/Levels/Bernoulli/L10.lean:30
+#: Game/Levels/Bernoulli/L10.lean:33
+#: Game/Levels/Bernoulli/L10.lean:36
+#: Game/Levels/Bernoulli/L10.lean:39
+#: Game/Levels/Bernoulli/L10.lean:42
+#: Game/Levels/Bernoulli/L10.lean:45
+#: Game/Levels/Binomial/L01.lean:21
+#: Game/Levels/Binomial/L02.lean:22
+#: Game/Levels/Binomial/L03.lean:22
+#: Game/Levels/Binomial/L03.lean:25
+#: Game/Levels/Binomial/L03.lean:28
+#: Game/Levels/Binomial/L04.lean:24
+#: Game/Levels/Binomial/L04.lean:27
+#: Game/Levels/Binomial/L05.lean:25
+#: Game/Levels/Binomial/L05.lean:28
+#: Game/Levels/Binomial/L05.lean:31
+#: Game/Levels/Binomial/L05.lean:34
+#: Game/Levels/Binomial/L05.lean:37
+#: Game/Levels/Binomial/L05.lean:40
+#: Game/Levels/Binomial/L06.lean:22
+#: Game/Levels/Binomial/L06.lean:25
+#: Game/Levels/Binomial/L07.lean:22
+#: Game/Levels/Binomial/L07.lean:25
+#: Game/Levels/Binomial/L07.lean:28
+#: Game/Levels/Binomial/L07.lean:31
+#: Game/Levels/Binomial/L07.lean:34
+#: Game/Levels/Binomial/L08.lean:22
+#: Game/Levels/Binomial/L08.lean:25
+#: Game/Levels/Binomial/L08.lean:28
+#: Game/Levels/Binomial/L08.lean:31
+#: Game/Levels/Binomial/L08.lean:34
+#: Game/Levels/Binomial/L08.lean:37
+#: Game/Levels/Binomial/L09.lean:22
+#: Game/Levels/Binomial/L09.lean:25
+#: Game/Levels/Binomial/L09.lean:28
+#: Game/Levels/Binomial/L09.lean:31
+#: Game/Levels/Binomial/L09.lean:34
+#: Game/Levels/Binomial/L09.lean:37
+#: Game/Levels/Binomial/L09.lean:40
+#: Game/Levels/Binomial/L09.lean:43
+#: Game/Levels/Binomial/L10.lean:22
+#: Game/Levels/Binomial/L11.lean:22
+#: Game/Levels/Binomial/L11.lean:25
+#: Game/Levels/Binomial/L11.lean:28
+#: Game/Levels/Binomial/L11.lean:31
+#: Game/Levels/Binomial/L11.lean:34
+#: Game/Levels/Binomial/L12.lean:22
+#: Game/Levels/Binomial/L13.lean:22
+#: Game/Levels/Binomial/L13.lean:25
+#: Game/Levels/Binomial/L13.lean:28
+#: Game/Levels/Binomial/L13.lean:31
+#: Game/Levels/Binomial/L13.lean:34
+#: Game/Levels/Binomial/L13.lean:37
+#: Game/Levels/Binomial/L13.lean:40
+#: Game/Levels/Binomial/L13.lean:43
+#: Game/Levels/Binomial/L14.lean:22
+#: Game/Levels/Binomial/L14.lean:25
+#: Game/Levels/Binomial/L15.lean:22
+#: Game/Levels/Binomial/L15.lean:25
+#: Game/Levels/Binomial/L15.lean:28
+#: Game/Levels/Binomial/L15.lean:31
+#: Game/Levels/Binomial/L16.lean:23
+#: Game/Levels/Binomial/L16.lean:26
+#: Game/Levels/Binomial/L16.lean:29
+#: Game/Levels/Binomial/L16.lean:32
+#: Game/Levels/Binomial/L16.lean:35
+#: Game/Levels/Binomial/L16.lean:38
+#: Game/Levels/Binomial/L16.lean:41
+#: Game/Levels/Binomial/L16.lean:44
+#: Game/Levels/Binomial/L16.lean:47
+#: Game/Levels/Binomial/L16.lean:50
+#: Game/Levels/Binomial/L16.lean:53
+#: Game/Levels/Binomial/L16.lean:56
+#: Game/Levels/Binomial/L16.lean:59
+#: Game/Levels/Binomial/L17.lean:22
+#: Game/Levels/Binomial/L17.lean:25
+#: Game/Levels/Binomial/L17.lean:28
+#: Game/Levels/Uniform/L01.lean:24
+#: Game/Levels/Uniform/L02.lean:22
+#: Game/Levels/Uniform/L02.lean:25
+#: Game/Levels/Uniform/L03.lean:22
+#: Game/Levels/Uniform/L03.lean:25
+#: Game/Levels/Uniform/L03.lean:28
+#: Game/Levels/Uniform/L04.lean:22
+#: Game/Levels/Uniform/L04.lean:25
+#: Game/Levels/Uniform/L05.lean:22
+#: Game/Levels/Uniform/L05.lean:25
+#: Game/Levels/Uniform/L05.lean:28
+#: Game/Levels/Uniform/L06.lean:22
+#: Game/Levels/Uniform/L07.lean:23
+#: Game/Levels/Uniform/L07.lean:26
+#: Game/Levels/Uniform/L07.lean:29
+#: Game/Levels/Uniform/L07.lean:32
+#: Game/Levels/Uniform/L08.lean:22
+#: Game/Levels/Uniform/L08.lean:25
+#: Game/Levels/Hypergeometric/L01.lean:22
+#: Game/Levels/Hypergeometric/L01.lean:25
+#: Game/Levels/Hypergeometric/L02.lean:22
+#: Game/Levels/Hypergeometric/L02.lean:25
+#: Game/Levels/Hypergeometric/L03.lean:22
+#: Game/Levels/Hypergeometric/L03.lean:25
+#: Game/Levels/Hypergeometric/L03.lean:28
+#: Game/Levels/Hypergeometric/L04.lean:25
+#: Game/Levels/Hypergeometric/L04.lean:28
+#: Game/Levels/Hypergeometric/L04.lean:31
+#: Game/Levels/Hypergeometric/L04.lean:34
+#: Game/Levels/Hypergeometric/L04.lean:37
+#: Game/Levels/Hypergeometric/L04.lean:40
+#: Game/Levels/Hypergeometric/L04.lean:43
+#: Game/Levels/Hypergeometric/L04.lean:46
+#: Game/Levels/Hypergeometric/L04.lean:49
+#: Game/Levels/Hypergeometric/L05.lean:22
+#: Game/Levels/Hypergeometric/L05.lean:25
+#: Game/Levels/Hypergeometric/L05.lean:28
+#: Game/Levels/Hypergeometric/L05.lean:31
+#: Game/Levels/Hypergeometric/L05.lean:34
+#: Game/Levels/Hypergeometric/L05.lean:37
+#: Game/Levels/Hypergeometric/L05.lean:40
+#: Game/Levels/Hypergeometric/L06.lean:22
+#: Game/Levels/Hypergeometric/L06.lean:25
+#: Game/Levels/Hypergeometric/L06.lean:28
+#: Game/Levels/Hypergeometric/L06.lean:31
+#: Game/Levels/Hypergeometric/L06.lean:34
+#: Game/Levels/Hypergeometric/L06.lean:37
+#: Game/Levels/Hypergeometric/L07.lean:22
+#: Game/Levels/Hypergeometric/L07.lean:25
+#: Game/Levels/Hypergeometric/L07.lean:28
+#: Game/Levels/Hypergeometric/L07.lean:31
+#: Game/Levels/Hypergeometric/L07.lean:34
+#: Game/Levels/Hypergeometric/L07.lean:37
+#: Game/Levels/Hypergeometric/L07.lean:40
+#: Game/Levels/Hypergeometric/L07.lean:43
+#: Game/Levels/Hypergeometric/L08.lean:25
+#: Game/Levels/Hypergeometric/L08.lean:28
+#: Game/Levels/Hypergeometric/L09.lean:22
+#: Game/Levels/Hypergeometric/L09.lean:25
+#: Game/Levels/Hypergeometric/L09.lean:28
+#: Game/Levels/Hypergeometric/L09.lean:31
+#: Game/Levels/Hypergeometric/L09.lean:34
+#: Game/Levels/Hypergeometric/L09.lean:37
+#: Game/Levels/Hypergeometric/L09.lean:40
+#: Game/Levels/Hypergeometric/L09.lean:43
+#: Game/Levels/Hypergeometric/L09.lean:46
+#: Game/Levels/Hypergeometric/L09.lean:49
+#: Game/Levels/Hypergeometric/L09.lean:52
+#: Game/Levels/Hypergeometric/L09.lean:55
+#: Game/Levels/Hypergeometric/L09.lean:58
+#: Game/Levels/Hypergeometric/L10.lean:22
+#: Game/Levels/Hypergeometric/L10.lean:25
+#: Game/Levels/Hypergeometric/L10.lean:28
+#: Game/Levels/Hypergeometric/L10.lean:31
+#: Game/Levels/Hypergeometric/L10.lean:34
+#: Game/Levels/Hypergeometric/L10.lean:37
+#: Game/Levels/Hypergeometric/L10.lean:40
+#: Game/Levels/Hypergeometric/L10.lean:43
+#: Game/Levels/Hypergeometric/L10.lean:46
+#: Game/Levels/Hypergeometric/L10.lean:49
+#: Game/Levels/Hypergeometric/L10.lean:52
+#: Game/Levels/Hypergeometric/L10.lean:55
+#: Game/Levels/Hypergeometric/L10.lean:58
+#: Game/Levels/Hypergeometric/L10.lean:61
+#: Game/Levels/Hypergeometric/L11.lean:22
+#: Game/Levels/Hypergeometric/L11.lean:25
+#: Game/Levels/Hypergeometric/L12.lean:22
+#: Game/Levels/Hypergeometric/L12.lean:25
+#: Game/Levels/Hypergeometric/L13.lean:22
+#: Game/Levels/Hypergeometric/L13.lean:25
+#: Game/Levels/Hypergeometric/L13.lean:28
+#: Game/Levels/Hypergeometric/L13.lean:31
+#: Game/Levels/Hypergeometric/L13.lean:34
+#: Game/Levels/Hypergeometric/L13.lean:37
+#: Game/Levels/Hypergeometric/L13.lean:40
+#: Game/Levels/Hypergeometric/L13.lean:43
+#: Game/Levels/Hypergeometric/L14.lean:22
+#: Game/Levels/Hypergeometric/L14.lean:25
+#: Game/Levels/Hypergeometric/L14.lean:28
+#: Game/Levels/Hypergeometric/L15.lean:22
+#: Game/Levels/Hypergeometric/L15.lean:25
+#: Game/Levels/Hypergeometric/L15.lean:28
+#: Game/Levels/Hypergeometric/L16.lean:24
+#: Game/Levels/Hypergeometric/L16.lean:27
+#: Game/Levels/Hypergeometric/L16.lean:30
+#: Game/Levels/Hypergeometric/L16.lean:33
+#: Game/Levels/Hypergeometric/L16.lean:36
+#: Game/Levels/Hypergeometric/L16.lean:39
+#: Game/Levels/Hypergeometric/L16.lean:42
+#: Game/Levels/Hypergeometric/L16.lean:45
+#: Game/Levels/Hypergeometric/L16.lean:48
+#: Game/Levels/Hypergeometric/L17.lean:22
+#: Game/Levels/Hypergeometric/L17.lean:25
+#: Game/Levels/Hypergeometric/L17.lean:28
+#: Game/Levels/Hypergeometric/L17.lean:31
+#: Game/Levels/Hypergeometric/L17.lean:34
+#: Game/Levels/Hypergeometric/L17.lean:37
+#: Game/Levels/Hypergeometric/L17.lean:40
+#: Game/Levels/Hypergeometric/L17.lean:43
+#: Game/Levels/Hypergeometric/L17.lean:46
+#: Game/Levels/Hypergeometric/L18.lean:22
+#: Game/Levels/Hypergeometric/L18.lean:25
+#: Game/Levels/Hypergeometric/L18.lean:28
+#: Game/Levels/Hypergeometric/L18.lean:31
+#: Game/Levels/Hypergeometric/L19.lean:22
+#: Game/Levels/Hypergeometric/L19.lean:25
+#: Game/Levels/Hypergeometric/L19.lean:28
+#: Game/Levels/Hypergeometric/L19.lean:31
+#: Game/Levels/Hypergeometric/L19.lean:34
+#: Game/Levels/Hypergeometric/L19.lean:37
+#: Game/Levels/Hypergeometric/L19.lean:40
+#: Game/Levels/Hypergeometric/L19.lean:43
+#: Game/Levels/Hypergeometric/L19.lean:46
+#: Game/Levels/Hypergeometric/L19.lean:49
+#: Game/Levels/Hypergeometric/L19.lean:52
+#: Game/Levels/Hypergeometric/L20.lean:22
+#: Game/Levels/Hypergeometric/L20.lean:25
+#: Game/Levels/Hypergeometric/L20.lean:28
+#: Game/Levels/Hypergeometric/L21.lean:22
+#: Game/Levels/Hypergeometric/L21.lean:25
+#: Game/Levels/Hypergeometric/L21.lean:28
+#: Game/Levels/Hypergeometric/L21.lean:31
+#: Game/Levels/Hypergeometric/L21.lean:34
+#: Game/Levels/Hypergeometric/L21.lean:37
+#: Game/Levels/Hypergeometric/L22.lean:22
+#: Game/Levels/Hypergeometric/L22.lean:25
+#: Game/Levels/Hypergeometric/L22.lean:28
+#: Game/Levels/Hypergeometric/L22.lean:31
+#: Game/Levels/Hypergeometric/L23.lean:22
+#: Game/Levels/Hypergeometric/L24.lean:22
+#: Game/Levels/Hypergeometric/L24.lean:25
+#: Game/Levels/Hypergeometric/L24.lean:28
+#: Game/Levels/Hypergeometric/L25.lean:22
+#: Game/Levels/Hypergeometric/L25.lean:25
+#: Game/Levels/Hypergeometric/L25.lean:28
+#: Game/Levels/Hypergeometric/L25.lean:31
+#: Game/Levels/Hypergeometric/L25.lean:34
+#: Game/Levels/Hypergeometric/L26.lean:24
+#: Game/Levels/Hypergeometric/L26.lean:27
+#: Game/Levels/Hypergeometric/L26.lean:30
+#: Game/Levels/Hypergeometric/L26.lean:33
+#: Game/Levels/Hypergeometric/L26.lean:36
+#: Game/Levels/Hypergeometric/L26.lean:39
+#: Game/Levels/Hypergeometric/L26.lean:42
+msgid "Try §0."
+msgstr "试试 §0。"
+
+#: Game/Levels/Discrete/L11.lean:14
+msgid "Turned over twice, in one move"
+msgstr "转过两次,一次动作"
+
+#: Game/Inventory.lean:119
+msgid "Turning a product round."
+msgstr "转换一个乘积."
+
+#: Game/Levels/Bool/L06.lean:14
+msgid "Twice the same"
+msgstr "两次相同"
+
+#: Game/Inventory.lean:69
+msgid "Twice the same, whatever the condition. Lean's name: self = the same term twice (here a), as in ite_self, and_self."
+msgstr "两次相同,无论情况如何. 利恩的名称:自己 =相同的术语两次 (这里是a),如在 ite_self, and_self."
+
+#: Game/Inventory.lean:203
+msgid "Two distributions on Bool (total mass one, [IsProbabilityMeasure P]) are the same when they have the same mass at true. Not for any measure on Bool: there the mass at false is free."
+msgstr "在 Bool (总量一, [IsProbabilityMeasure P]) 上的两个分布在 true 上的相同质量时是相同的. 没有任何措施 Bool: 在 false 没有任何东西."
+
+#: Game/Inventory.lean:652
+msgid "Two lists with an entry in front are equal: the entries in front and the rest are."
+msgstr "两个前面有条目的列表是相同的:前面的条目和其余的条目."
+
+#: Game/Inventory.lean:334
+msgid "Two measures added: their masses add up (from Mathlib)."
+msgstr "两个措施增加了:它们的质量加起来 (来自马特利布)."
+
+#: Game/Levels/Discrete/L16.lean:14
+msgid "Two moves are one"
+msgstr "两个动作是一个"
+
+#: Game/Inventory.lean:249
+msgid "Two moves are one move."
+msgstr "两次行动是一次行动."
+
+#: Game/Levels/Bernoulli/L01.lean:14
+msgid "Two point masses"
+msgstr "两点质量"
+
+#: Game/Inventory.lean:780
+msgid "Two properties one after the other: both at once."
+msgstr "两种特性,一排接着:"
+
+#. §0: `bind`
+#: Game/Levels/Discrete/L17.lean:14
+msgid "Two steps: §0"
+msgstr "两步: §0"
+
+#: Game/Levels/Discrete/L18.lean:14
+msgid "Two ways to true"
+msgstr "两种方法 true"
+
+#: Game/Levels/Binomial/L03.lean:16
+msgid "Unfold one trial. The remaining count is certainly zero, so this is a map of a single toss."
+msgstr "展开一次试验的定义。 剩下的数量肯定是零,所以这是一个投篮的地图."
+
+#: Game/Levels/Uniform.lean:11
+msgid "Uniform sampling"
+msgstr "均匀抽样"
+
+#: Game/Levels/Hypergeometric/L04.lean:33
+#: Game/Levels/Hypergeometric/L04.lean:36
+#: Game/Levels/Hypergeometric/L04.lean:42
+#: Game/Levels/Hypergeometric/L07.lean:33
+#: Game/Levels/Hypergeometric/L07.lean:39
+#: Game/Levels/Hypergeometric/L09.lean:39
+#: Game/Levels/Hypergeometric/L09.lean:45
+#: Game/Levels/Hypergeometric/L09.lean:51
+#: Game/Levels/Hypergeometric/L10.lean:36
+#: Game/Levels/Hypergeometric/L10.lean:42
+#: Game/Levels/Hypergeometric/L13.lean:36
+#: Game/Levels/Hypergeometric/L15.lean:24
+#: Game/Levels/Hypergeometric/L16.lean:32
+#: Game/Levels/Hypergeometric/L16.lean:35
+#: Game/Levels/Hypergeometric/L16.lean:41
+msgid "Unpack the witnesses or the parts of the hypothesis."
+msgstr "解开证人或假设部分."
+
+#: Game/Inventory.lean:852
+msgid "Use falling factorials to count ordered samples without replacement. Choose the positions of the successes and fill the success and failure positions separately."
+msgstr "使用下降的工厂来计算订单的样本,而不需要更换. 选择成功的位置,并单独填写成功和失败的位置."
+
+#: Game/Levels/Discrete/L04.lean:16
+msgid "Use the bound by one, together with the fact that one is finite."
+msgstr "结合一个的结局,以及一个是有限的."
+
+#: Game/Levels/Binomial/L14.lean:16
+msgid "Use the product formula for the given list. Its length and success count determine its failure count."
+msgstr "使用乘积公式来说明所给出的列表. 长度和成功数量决定了失败数量."
+
+#. §0: `S : Finset α`
+#. §1: `α`
+#. §2: `#S`
+#. §3: `⁻¹`
+#. §4: `MeasurableSpace α`
+#. §5: `DiscreteMeasurableSpace α`
+#. §6: `DecidableEq α`
+#: Game/Levels/Uniform/L01.lean:16
+msgid "Use §0 for a finite set of outcomes of type §1. Its size is §2 and the superscript §3 means reciprocal. The assumptions §4 and §5 let every subset be an event. The assumption §6 lets Lean compare outcomes. For three equally likely outcomes each point mass receives a weight of one third.\n"
+"\n"
+"A uniform measure is counting measure restricted to the sample space and divided by its size."
+msgstr "用 §0 为类型 §1 的有限结果集. 它的尺寸是 §2 和超标的字体 §3 意思是相互. 假设 §4 其他 §5 让每个子集都是一次事件. 假设 §6 简化可以比较结果. 对于三种同样可能的结果,每个点质量都得到了三分之一的重量.\n"
+"\n"
+"一种一致措施是仅限于样本空间和按其尺寸划分的计数措施."
+
+#. §0: `revert f b`
+#. §1: `decide`
+#: Game/Levels/Bool/L13.lean:16
+msgid "Use §0 to move the variables back into the goal. Now §1 can check the finite collection of functions and inputs by computation."
+msgstr "运用 §0 将变量转移到目标中. 现在 §1 可以通过计算检查函数和输入的有限集合."
+
+#: Game/Inventory.lean:183
+msgid "What IsProbabilityMeasure P says, on a finite space (Bool, Fin n): the masses of P, summed over all points (∑), give one."
+msgstr "根据 IsProbabilityMeasure P 的说法,在有限的空间上 (Bool, Fin n): P 的质量,总和在所有点上 (∑),给出一个."
+
+#: Game/Levels/Discrete/L01.lean:14
+msgid "What a distribution is"
+msgstr "什么是分布"
+
+#: Game/Inventory.lean:180
+msgid "What is at most one is finite."
+msgstr "小于等于一的值是有限的。"
+
+#: Game/Levels/UnitInterval/L04.lean:14
+msgid "What is left to one"
+msgstr "剩下的东西"
+
+#: Game/Inventory.lean:316
+msgid "What is left to one."
+msgstr "剩下的东西."
+
+#: Game/Inventory.lean:195
+msgid "What is not at b lies at !b."
+msgstr "没有什么 b 假的 !b."
+
+#: Game/Levels/Bool/L09.lean:21
+msgid "When both branches agree, it does not matter which branch the switch selects."
+msgstr "如果两个分支都同意, 切换器选择哪个分支就不重要."
+
+#. §0: `cases x`
+#. §1: `rw [h]`
+#. §2: `h`
+#. §3: `!(!x)`
+#. §4: `x`
+#. §5: `false`
+#. §6: `false`
+#. §7: `true`
+#. §8: `true`
+#: Game/Levels/Bool/L03.lean:16
+msgid "When the answer depends on the input, §0 checks the two Boolean values separately. The other new tactic, §1, replaces the left side of an equality §2 by its right side.\n"
+"\n"
+"Trace the circuit §3 once for each input. Check the output column, then justify the identity in Lean.\n"
+"\n"
+"| §4 | Output |\n"
+"|---|---|\n"
+"| §5 | §6 |\n"
+"| §7 | §8 |"
+msgstr "当答案取决于输入时, §0 单独检查两个布尔值. 另一种新策略, §1,将平等的左侧 §2取代于右侧.\n"
+"\n"
+"追踪电路 §3 每次输入一次. 检查输出列,然后在 Lean 中证明身份.\n"
+"\n"
+"| §4 | 产量 |\n"
+"|---|---|\n"
+"| §5 | §6 |\n"
+"| §7 | §8 |"
+
+#: Game/Levels/Discrete/L13.lean:14
+msgid "Where does the mass go?"
+msgstr "圣仪式到底是什么?"
+
+#: Game/Levels/Discrete/L09.lean:14
+msgid "Where the mass goes"
+msgstr "弥撒的行程"
+
+#: Game/Levels/Uniform/L07.lean:14
+msgid "Where the points go"
+msgstr "它们的位置"
+
+#. §0: `revert f b; decide`
+#: Game/Levels/Bool/L14.lean:14
+#: Game/Levels/Bool/L15.lean:14
+#: Game/Levels/ENNReal/L04.lean:14
+#: Game/Levels/Discrete/L02.lean:14
+msgid "Which goals does §0 solve?"
+msgstr "§0 能解决哪些目标？"
+
+#: Game/Levels/Binomial/L12.lean:14
+msgid "Which lists?"
+msgstr "哪些名单?"
+
+#: Game/Levels/ENNReal/L08.lean:16
+msgid "Why is the finiteness assumption needed? Infinite mass can absorb any additional finite mass."
+msgstr "为什么需要这样的假设? 无限质量可以吸收任何额外的有限质量."
+
+#: Game/Levels/Uniform/L06.lean:14
+msgid "With a property"
+msgstr "拥有财产"
+
+#: Game/Levels/Binomial/L01.lean:16
+msgid "With no trials, the number of successes is certainly zero."
+msgstr "没有试验,成功数量肯定是零."
+
+#: Game/Levels/Binomial/L12.lean:16
+msgid "With two trials, a single success can occur in the first or second position. Compare the concrete finite sets."
+msgstr "两次试验,在第一或第二位中只能取得成功. 比较混凝土有限的集合."
+
+#: Game/Levels/Bool/L08.lean:16
+msgid "Work down the conjunction one pair of gates at a time. Each first input is a known Boolean."
+msgstr "按一下两组门. 每个第一条输入都是已知的布尔."
+
+#: Game/Levels/ENNReal/L02.lean:14
+msgid "Zero on the right"
+msgstr "右边的零"
+
+#: Game/Inventory.lean:134
+msgid "Zero times."
+msgstr "没有一次."
+
+#: Game/Levels/Bool/L10.lean:14
+msgid "bif with !c"
+msgstr "bif 随着 !c"
+
+#: Game/Levels/Bool/L05.lean:14
+msgid "bif with true and with false"
+msgstr "bif 随着 true 和 false"
+
+#. §0: `constructor`
+#: Game/Inventory.lean:8
+msgid "§0\n"
+"\n"
+"A proof of a conjunction needs proofs of both parts. Use this tactic to create the two corresponding goals."
+msgstr "§0\n"
+"\n"
+"结合的证据需要两部分的证据. 通过这个策略,建立两个相应的目标."
+
+#. §0: `t₁ <;> t₂`
+#: Game/Inventory.lean:41
+msgid "§0\n"
+"\n"
+"Apply the tactic on the right to every goal produced by the tactic on the left."
+msgstr "§0\n"
+"\n"
+"应用右边的策略到左边的策术产生的每一个目标."
+
+#. §0: `exact h`
+#: Game/Inventory.lean:155
+msgid "§0\n"
+"\n"
+"Closes the goal with h, when h says exactly what the goal says."
+msgstr "§0\n"
+"\n"
+"关闭目标 h在哪里 h 目标的确表示."
+
+#. §0: `decide`
+#: Game/Inventory.lean:52
+msgid "§0\n"
+"\n"
+"Decides a statement about Bool by computing it: (!true) = false, ∀ b, (!(!b)) = b. The statement must not have free variables."
+msgstr "§0\n"
+"\n"
+"通过计算 Bool 的声明决定: (!true) = false, ∀ b, (!(!b)) = b. 声明不应包含自由变量."
+
+#. §0: `intro x h`
+#: Game/Inventory.lean:636
+msgid "§0\n"
+"\n"
+"For a goal ∀ x, A x → B x (or Set.MapsTo g A B, which says this): takes a point x and the assumption h : A x, and leaves the goal B x."
+msgstr "§0\n"
+"\n"
+"为了一个目标 ∀ x, A x → B x (或 Set.MapsTo g A B根据\" 报告\"的内容, x 假设 h : A x离开了目标 B x."
+
+#. §0: `apply h`
+#: Game/Inventory.lean:175
+msgid "§0\n"
+"\n"
+"If h : P → Q and ⊢ Q, then apply h leaves you with ⊢ P. The end of h, Q, has to match your goal exactly; the assumptions of h, here P, then appear as new goals. For example ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞: with ⊢ a ≠ ∞, apply ne_top_of_le_ne_top leaves you with ⊢ b ≠ ∞ and ⊢ a ≤ b."
+msgstr "§0\n"
+"\n"
+"如果 h : P → Q 和 ⊢ Q,则 apply h 让你留下 ⊢ P. h, Q 的结尾必须与你的目标完全一致; h 的假设,在这里 P,然后出现为新的目标. 例如, ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞:与 ⊢ a ≠ ∞, apply ne_top_of_le_ne_top 让你与 ⊢ b ≠ ∞ 和 ⊢ a ≤ b."
+
+#. §0: `induction' n with n ih`
+#: Game/Inventory.lean:391
+msgid "§0\n"
+"\n"
+"Induction on the natural number n: first the goal for 0, then the goal for n + 1, with the hypothesis ih for n. On a list l: induction' l with y l ih, first the goal for [], then for y :: l. With generalizing S: ih for every S, not only for this one (Binomial)."
+msgstr "§0\n"
+"\n"
+"在自然数上引入 n:首先是为 0,然后是为 n + 1 的目标,假设 ih 为 n. 在列表中, y 首先是为了 [],然后是为了 y 关于 总体化 S: ih为每一个 S,不仅仅是这个 (二项)."
+
+#. §0: `simp_rw [h₁, h₂, …]`
+#: Game/Inventory.lean:230
+msgid "§0\n"
+"\n"
+"Like rw, but also under bound names (the x in fun x => …, ∑ x, …, let x ← P): rewrites with each rule in turn, as often as it can. For when the order of the rules matters."
+msgstr "§0\n"
+"\n"
+"像是 rw其他国家也将以\" x 在 fun x => …, ∑ x, …, let x ← P):每一个规则都按次序重写,尽可能多次. 因为规则的顺序是重要的."
+
+#. §0: `push_cast`
+#: Game/Inventory.lean:281
+msgid "§0\n"
+"\n"
+"Moves the arrows ↑ inward, from a cast of a computation to a computation with casts: (↑(p * q) : ℝ≥0∞) (compute in I, then make a mass) becomes ↑p * ↑q (make masses, then compute in ℝ≥0∞); (↑(n + 1) : ℝ) becomes ↑n + 1. Afterwards the rules of the target type apply."
+msgstr "§0\n"
+"\n"
+"移动箭头 ↑向内,从一个计算的抛物线到一个计算的投射线: (↑(p * q) : ℝ≥0∞) (计算在I,然后做一个质量) 变成 ↑p * ↑q (制造质量,然后计算在 ℝ≥0∞); (↑( n + 1) : ℝ) 变成 ↑ n + 1. 随后,目标类型规则 apply."
+
+#. §0: `ext x`
+#: Game/Inventory.lean:198
+msgid "§0\n"
+"\n"
+"On a countable discrete sample space, measures are equal if they agree on the mass of every singleton. For functions, compare their values at each input."
+msgstr "§0\n"
+"\n"
+"在可计的分离样本空间上,如果它们同意每个单元的质量,尺度是相同的. 对于函数,在每个输入时比较它们的值."
+
+#. §0: `ring`
+#: Game/Inventory.lean:264
+msgid "§0\n"
+"\n"
+"Proves an equation that holds by computing with + and * alone (commutative, associative, distributive, powers), whatever the letters are."
+msgstr "§0\n"
+"\n"
+"通过计算+和* (交换式,关联式,分布式,权力) 证明一个方程,无论字母是什么."
+
+#. §0: `rw [h]   rw [← h]   rw [h₁, h₂]`
+#. §1: `rw [h]`
+#. §2: `rw [← h]`
+#: Game/Inventory.lean:24
+msgid "§0\n"
+"\n"
+"Rewrite using an equality or equivalence. Use §1 from left to right or §2 in reverse."
+msgstr "§0\n"
+"\n"
+"用等式或等价重写. 使用从左到右的 §1 或反向的 §2."
+
+#. §0: `simp   simp [h₁, h₂, …]   simp at h`
+#. §1: `simp [h]`
+#. §2: `simp only [h]`
+#: Game/Inventory.lean:235
+msgid "§0\n"
+"\n"
+"Simplify with the standard Lean simplifier. Supply extra rules with §1, or limit the rules with §2."
+msgstr "§0\n"
+"\n"
+"通过标准的\" Lean \"简化器来简化. 提供额外的规则 §1或极限规则 §2."
+
+#. §0: `cases x`
+#: Game/Inventory.lean:19
+msgid "§0\n"
+"\n"
+"Splits into the cases of x: for x : Bool, the goals for false and for true, one after the other."
+msgstr "§0\n"
+"\n"
+"分为: x对于: x : Bool为了实现 false 对于 true一个接一个."
+
+#. §0: `obtain ⟨x, hx, h⟩ := h`
+#: Game/Inventory.lean:647
+msgid "§0\n"
+"\n"
+"Takes an assumption apart: h : ∃ x ∈ s, P x gives a point x, hx : x ∈ s and P x; h : A ∧ B gives A and B. rfl in place of a name for an equation x = e puts e for x everywhere."
+msgstr "§0\n"
+"\n"
+"根据 h : ∃ x ∈ s, P x 给出了 x, hx : x ∈ s 和 P x 的点; h : A ∧ B 给出 A 和 B. rfl 取代了方程的名称. x = e 给 x 给出 e 的名称."
+
+#. §0: `revert x y`
+#: Game/Inventory.lean:93
+msgid "§0\n"
+"\n"
+"Takes variables back into the statement: from x : Bool and ⊢ P x it makes ⊢ ∀ x, P x."
+msgstr "§0\n"
+"\n"
+"从x : Bool和⊢ P x起,它制成⊢ ∀ x, P x."
+
+#. §0: `exfalso`
+#: Game/Inventory.lean:703
+msgid "§0\n"
+"\n"
+"Turns the goal into False: from a contradiction everything follows."
+msgstr "§0\n"
+"\n"
+"目标变成了虚假,从矛盾中,一切都会发生."
+
+#. §0: `rfl`
+#: Game/Inventory.lean:3
+msgid "§0\n"
+"\n"
+"Two expressions that reduce to the same term are equal. Variables may occur on both sides."
+msgstr "§0\n"
+"\n"
+"缩小到同一词的两个表达式是等等. 两侧可能出现变量."
+
+#. §0: `Ber p`
+#: Game/Levels/Bernoulli/L09.lean:14
+msgid "§0 first"
+msgstr "§0 首先"
+
+#. §0: `Ber p`
+#: Game/Levels/Bernoulli/L03.lean:14
+msgid "§0 is a distribution"
+msgstr "§0 是分布"
+
+#. §0: $k$
+#. §1: `true`
+#: Game/Levels/Hypergeometric/L22.lean:14
+msgid "§0 times §1"
+msgstr "§0 时间 §1"
+
+#: Game/Inventory.lean:163
+msgid "∞ swallows what is added to it."
+msgstr "∞ 吞下了加上了它."
+
+#: Game/Inventory.lean:166
+msgid "∞ swallows, also from the right."
+msgstr "∞ 吞下,也从右边."

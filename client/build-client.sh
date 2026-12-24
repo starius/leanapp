@@ -3,11 +3,12 @@
 # Build the lean4game client for the app: lean4game at the pinned revision with the patches
 # of this directory applied.
 #
-#   client/build-client.sh DIR
+#   client/build-client.sh DIR [--desktop]
 #
 # DIR is a lean4game source tree at that revision: a git checkout, or `client/lean4game` of a
 # release's source archive. If DIR does not exist, lean4game is cloned there. The client is
-# written to DIR/client/dist (CLIENT_DIST of scripts/build-apk.sh).
+# written to DIR/client/dist (CLIENT_DIST of scripts/build-apk.sh). The desktop
+# wrapper applies its additional source changes before the same final build.
 #
 # wide-math.patch: display math wider than the text, like Knights and Knaves' truth tables on
 # a phone, scrolls sideways as code blocks do, instead of being cut off. Long table
@@ -66,7 +67,11 @@ set -euo pipefail
 
 REV=558cbc336809fe0e95a8382e67440fbe23420cbc
 HERE="$(cd "$(dirname "$0")" && pwd)"
-DIR="${1:?usage: client/build-client.sh DIR}"
+DIR="${1:?usage: client/build-client.sh DIR [--desktop]}"
+if [[ $# -gt 2 || -n "${2:-}" && "${2:-}" != --desktop ]]; then
+  echo "usage: client/build-client.sh DIR [--desktop]" >&2
+  exit 2
+fi
 
 if [ ! -e "$DIR" ]; then
   git clone -q https://github.com/leanprover-community/lean4game "$DIR"
@@ -76,6 +81,9 @@ if [ -d "$DIR/.git" ] && [ "$(git -C "$DIR" rev-parse HEAD)" != "$REV" ]; then
   echo "error: $DIR is not at $REV" >&2
   exit 1
 fi
+# A release source archive can be unpacked inside another checkout. Otherwise
+# git apply uses that parent checkout and silently skips paths outside DIR.
+export GIT_CEILING_DIRECTORIES="$(cd "$DIR/.." && pwd -P)"
 for p in "$HERE"/*.patch; do
   if git -C "$DIR" apply --check "$p" 2>/dev/null; then
     git -C "$DIR" apply "$p"
@@ -84,6 +92,10 @@ for p in "$HERE"/*.patch; do
     exit 1
   fi
 done
+if [[ "${2:-}" == --desktop ]]; then
+  python3 "$HERE/../web/patch-client.py" "$DIR"
+fi
 cd "$DIR"
 npm ci --no-audit --no-fund
 npm run build:client
+python3 "$HERE/../reading/build.py" --out client/dist/reading

@@ -4,8 +4,21 @@ This is a browser-only port. A static HTTP server serves files; Lean runs in a W
 Worker on the user's computer. There is no Lean process, Node API, Android bridge,
 CDN or remote proof-checking service at runtime.
 
-This port is experimental. The default `web` target includes **19 games and
-1,354 levels**. The smaller `web-nng4` target contains the Natural Number Game.
+This port is experimental. The default `web` target includes **22 games and
+1,772 levels**. The smaller `web-nng4` target contains the Natural Number Game.
+
+The [Lean reading course](../reading/README.md) appears before the games. Its
+44 core lessons, four optional proof-reading lessons and 93 exercises use the
+same offline content as Android. They introduce the language through reading,
+code choices and small completions, with explanations and progressive hints.
+This part opens without starting the WebAssembly engine. The games check proofs
+with Lean; the reader grades its bundled questions and accepted fragments.
+
+The additions from the December HHU catalog comparison are Probability Game,
+Real Analysis and the Verbose Lean edition of Reintroduction to Proofs. See
+[the source and adaptation report](../research/hhu-catalog-2026-12-24.md).
+The probability boards are worked examples in this edition; their original
+drag-and-drop interface is not included.
 
 The two courses authored for Lean Offline share their lessons and proof goals
 across Android and the web.
@@ -73,7 +86,7 @@ nested-URL checks and course checks at the root URL.
 - Unit tests cover UTF-8 transport, thread rings, API paths, result normalization,
   packing, engine/library compatibility and saved-console replay.
 
-Full parity across all 1,354 levels and other browsers has not been verified.
+Full parity across all 1,772 levels and other browsers has not been verified.
 
 ### Memory and library storage
 

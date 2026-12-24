@@ -8,12 +8,28 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.9.2. The app has the games and a Lean console. Offline books and importing Lean
-projects are planned ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
+Version 0.10.0. The app has a Lean reading course, games and a Lean console.
+Offline books and importing Lean projects are planned
+([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
+
+## Read Lean before the games
+
+The reading course appears above the game groups. Its 44 core lessons and four
+optional proof-reading lessons introduce Lean through examples, interpretation
+questions, meaning-to-code choices and small completions. All 93 exercises have
+three progressive hints and feedback for incorrect interpretations. The 56-entry
+Inventory, personal notes, review queue and progress export/import follow the
+reading style of AnTT Reader. No earlier Lean game is required.
+
+The course teaches how to read definitions, types, binders, assumptions and
+conclusions. It grades bundled reading answers and fragments. Arbitrary proof
+submissions are checked in the games and console. Android and desktop receive
+the same reader assets. See [the reader guide](reading/README.md) and
+[its content review](research/lean-reading-course-2026-12-24.md).
 
 ## Games
 
-Nineteen games, 1,354 levels. The app lists them in three groups, easiest first
+Twenty-two games, 1,772 levels. The app lists them in three groups, easiest first
 ([why](IMPLEMENTATION.md#the-order-of-the-games-v044)):
 
 | Group | Game | Levels | Translated by the game |
@@ -25,14 +41,17 @@ Nineteen games, 1,354 levels. The app lists them in three groups, easiest first
 | Proofs and foundations of mathematics | [Number Theory Game](https://github.com/k88-b/NumberTheoryGame) | 64 | en, ru |
 |  | [Hilbert Geometry Game](https://github.com/mmasdeu/geometry) | 36 | en |
 |  | [Reintroduction to Proofs](https://github.com/emilyriehl/ReintroductionToProofs) | 158 | en, ru |
+|  | [Reintroduction to Proofs, Verbose Lean edition](https://github.com/emilyriehl/VerboseReintroductionToProofs) | 158 | en |
 | University courses | [Robo](https://github.com/hhu-adam/Robo) | 157 | de, en, es, ru, zh |
 |  | [Three-Valued Semantics](https://github.com/linglib-community/heim-kratzer-lean4) | 24 | en |
 |  | [Linear Algebra Game](https://github.com/ZRTMRH/LinearAlgebraGame) | 43 | en |
 |  | [The Abstract Algebra Game](https://github.com/PeterQJD/AbstractAlgebraGame) | 46 | en |
 |  | [Microeconomics Game](https://github.com/artdol/MicroeconomicsGame) | 20 | en |
+|  | [Probability Game, offline proof edition](https://github.com/pfaffelh/probability-game) | 121 | en, de |
 |  | [Game Theory](courses/game-theory.md) | 83 | en |
 |  | [Introduction to Program Verification](https://github.com/GitHubAvailable/ProgramVerificationGame) | 48 | en, zh |
 |  | [Bitcoin Consensus](courses/bitcoin-consensus.md) | 82 | en |
+|  | [Real Analysis, The Game](https://github.com/AlexKontorovich/RealAnalysisGame) | 139 | en |
 |  | [Vector Calculus in Lean](https://github.com/andrewpringle/LEAN-Server-Vector-Calculus-Game) | 96 | en |
 |  | [Exploring Physlib](https://github.com/tachyonicbytes/lean4physics-game) | 33 | en |
 |  | [The Quantum Computing Game](https://github.com/tachyonicbytes/lean4quantum-game) | 74 | en |

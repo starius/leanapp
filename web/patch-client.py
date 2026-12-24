@@ -24,6 +24,8 @@ def patch(path, old, new):
 
 patch('state/preferences-atoms.ts', "layout: 'mobile',", "layout: 'desktop',")
 patch('Navigation/AppBar.tsx', "window.location.assign('/console')", "window.location.assign(new URL('console/index.html', document.baseURI).href)")
+patch('LandingPage/LandingPage.tsx', "'/reading/index.html?lang='", "new URL('reading/index.html', document.baseURI).href + '?lang='")
+patch('ErrorPage/ErrorMessage.tsx', 'src="/RoboSurprised.png"', 'src="./RoboSurprised.png"')
 patch('state/location-atoms.ts', 'atomWithLocation()', """atomWithLocation({
   getLocation: () => ({ pathname: window.location.hash.slice(1) || '/', hash: '', searchParams: new URLSearchParams() }),
   applyLocation: (location, options) => {

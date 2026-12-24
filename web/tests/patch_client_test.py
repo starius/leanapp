@@ -29,6 +29,8 @@ def translation_blocks():
 FIXTURE = {
     'state/preferences-atoms.ts': "  layout: 'mobile',\n",
     'Navigation/AppBar.tsx': "window.location.assign('/console')\n",
+    'LandingPage/LandingPage.tsx': "href={'/reading/index.html?lang=' + encodeURIComponent(language)}\n",
+    'ErrorPage/ErrorMessage.tsx': '<img src="/RoboSurprised.png" />\n',
     'state/location-atoms.ts': 'export const locationAtom = atomWithLocation()\n',
     'components/Link.tsx': '<a href={href} onClick={handleClick}>\n',
     'Masks/Typewriter/CommandInput.tsx': '  disabled,\n}: {\n  disabled: boolean\n}\n        value={value}\n        disabled={disabled}\n        disabled={disabled}\n',
@@ -64,6 +66,9 @@ class PatchClientTest(unittest.TestCase):
         self.assertEqual(twice.returncode, 0, twice.stderr)
         self.assertEqual(again, patched)
         self.assertIn("layout: 'desktop'", patched['state/preferences-atoms.ts'])
+        self.assertIn("new URL('reading/index.html', document.baseURI).href + '?lang='",
+                      patched['LandingPage/LandingPage.tsx'])
+        self.assertIn('src="./RoboSurprised.png"', patched['ErrorPage/ErrorMessage.tsx'])
         self.assertIn('disabled={inputDisabled}\n        disabled={disabled}', patched['Masks/Typewriter/CommandInput.tsx'])
         self.assertNotIn('sendBeacon', patched['state/proof-atoms.ts'])
         self.assertIn('in your browser', patched['translations/en.ts'])

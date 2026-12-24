@@ -332,7 +332,8 @@ changed, see "The order of the games").
   `8d7bd73afb67`. All Mathlib games share one Mathlib (`fc4f59e577fe`), so their libraries
   overlap in bundles.
 - Not included:
-  - Real Analysis, The Game (open PR #131), until its port is fixed upstream. In 25
+  - Real Analysis, The Game (open PR #131). [A later offline edition](research/hhu-catalog-2026-12-24.md)
+    fixes these issues locally. At the time of v0.4.0, in 25
     levels the author's solution uses tactics or theorems the level does not allow. In 4
     levels the intended `push_neg` is deprecated in this Mathlib: its warning keeps the
     level from completing. L24Pset level 2 ("Open Balls are Open") has no `Statement`, on

@@ -55,3 +55,11 @@ Saved as `bitcoin.png`, generated with the built-in image_gen tool on 2026-12-20
 ```text
 Use case: stylized-concept. Asset type: original cover illustration for a Bitcoin Consensus learning game in Lean Offline. Create polished wide landscape cover art approximately 2.5:1, readable as a 500 by 200 pixel banner, matching a contemporary academic puzzle-book collection. A beautifully crafted sequence of translucent amber and warm orange rectangular blocks linked by fine luminous connections, with small orderly input and output tiles flowing through a sculptural stack-shaped gateway toward the linked blocks. A subtle fork in the sequence resolves into one softly illuminated path. Convey transaction structure, script evaluation and agreement on an ordered history. Elegant tactile paper-sculpture, glass and ceramic depth on deep teal and warm cream, softly lit. Keep important forms in the central horizontal band. Conceptual art, not a labeled protocol diagram. No physical coin, speculative price chart, investment imagery, Bitcoin logo, letters, numerals, equations, borders or watermark. Opaque background.
 ```
+
+### The Probability Game
+
+The unmodified Galton board in `probability.webp` is the course's own
+[landing-page art](https://github.com/pfaffelh/probability-game/blob/a2d7427fa50479c4537e157672bdca14cf921034/ProbGame/img/pg-image.webp).
+Peter Pfaffelhuber's Apache-2.0 project identifies the drawing as original
+work in [its image credits](https://github.com/pfaffelh/probability-game/blob/a2d7427fa50479c4537e157672bdca14cf921034/ProbGame/img/CREDITS.md).
+The upstream drawing source is in `tools/pg-image/`.

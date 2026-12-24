@@ -46,7 +46,17 @@ let
     lean = lake.lean;
     engineScripts = dir ../engine;
   };
+  reading = callPackage ./reading.nix {
+    readingSrc = dir ../reading;
+    lean = lake.lean;
+    translationTools = lib.fileset.toSource {
+      root = ../.;
+      fileset = lib.fileset.unions [ ../tools/translate_catalog.py
+        ../tools/i18n_tool.py ../content/i18n_po.py ];
+    };
+  };
   client = callPackage ./client.nix {
+    inherit reading;
     inherit sources clientPatches;
     npmDepsHash = orFake hashes.clientNpmDeps;
   };
@@ -162,7 +172,7 @@ let
   };
 in
 {
-  inherit ndk aapt2 androidSdk mathlibCache engine client console contentMerged content docs credits apk;
+  inherit ndk aapt2 androidSdk mathlibCache engine client console reading contentMerged content docs credits apk;
   inherit web;
   web-nng4 = webNNG;
   catalog-tests = let
@@ -170,6 +180,7 @@ in
       root = ../.;
       fileset = lib.fileset.unions [ ../tools/catalog_test.py ../tools/source_pins_test.py
         ../tools/build_game_test.py ../tools/local_source_test.py
+        ../tools/check_package_parity.py ../tools/check_package_parity_test.py
         ../tools/i18n_tool.py ../tools/i18n_test.py
         ../tools/localize_hint_cases.py ../tools/localize_hint_cases_test.py
         ../tools/translate_catalog.py ../tools/translate_catalog_test.py

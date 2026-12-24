@@ -1,0 +1,26 @@
+# Reader translation provenance
+
+The course and interface are authored together in English and Russian in
+`../course.py` and `../ui.json`. All eight additional dictionaries map the
+same English source strings to translations. Lean snippets and inline code
+are preserved literally; names are not translated inside code.
+
+German started from the local NLLB developer pipeline. Astra 6.3 Ultra then
+reviewed its complete dictionary against the course context and rewrote
+misleading terminology, including binders, claims and proof assumptions.
+Spanish, French, Korean, Ukrainian and Simplified Chinese were written
+directly from the course context by Astra 6.3 Ultra. Italian and Brazilian
+Portuguese were written directly by Codex. Russian and the reader's
+mathematical explanations received a separate Astra review. Short interface
+actions have explicit contextual translations in `../ui.json`.
+
+The build fails on missing text or changed inline Lean code. It checks that
+multiple-choice answers remain distinct and that all lessons have three
+hints. Browser tests exercise answer grading, hints and rendered layouts.
+The source examples, code completions, glossary examples and displayed proof
+states have separate native Lean checks.
+
+This is model-assisted authorship and review. It is not independent
+native-speaker certification, classroom testing or a claim that structural
+checks establish translation quality. The local translation model is a
+developer tool and is not part of either offline application.

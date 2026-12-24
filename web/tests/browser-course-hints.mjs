@@ -48,7 +48,8 @@ const report = { cases: [], status: 'running' }
 const labels = cases[0]?.ui_labels ?? { next: 'Next hint', failed: 'Failed command', completed: 'Level completed!' }
 const nextButton = `[...document.querySelectorAll("button")].find(el => el.innerText.trim() === ${JSON.stringify(labels.next)} && el.offsetWidth > 0)`
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms))
-const normalize = s => s.replaceAll('`', '').replaceAll('**', '').normalize('NFKC').replace(/\s+/g, '')
+const normalize = s => s.replaceAll('`', '').replaceAll('**', '').normalize('NFKC')
+  .replace(/&[lr]dquo;|[“”]/g, '"').replaceAll('&mdash;', '—').replace(/\s+/g, '')
 const count = (doc, text) => normalize(doc).split(normalize(text)).length - 1
 
 async function waitFor(test, label, timeout = 60000) {
@@ -128,14 +129,20 @@ async function checkLevel(row) {
   report.cases.push(entry)
   await evaluate('location.hash=' + JSON.stringify('/g/' + label.toLowerCase()))
   for (const [i, step] of row.steps.entries()) {
+    // Some lessons teach the step in the introduction or offer only optional hints.
+    // Confirm the submitted prefix so an unchanged goal cannot advance the test early.
+    const prefix = row.steps.slice(0, i).map(s => s.entered)
     let state = await waitFor(async () => {
       const current = await ui()
-      return current.button && current.ready && count(current.text, step.visible[0]) > 0 && current
+      if (!current.ready || current.button !== (step.hidden.length > 0)) return false
+      if (!step.visible.every(hint => count(current.text, hint) > 0)) return false
+      const proof = (await progress(row))?.proof ?? []
+      return proof.length === i && prefix.every((line, index) => line === proof[index]) && current
     }, label + ' concept ' + i, i === 0 ? 360000 : 60000)
-    if (i === 0 && row.level === 1 && ['Profiles', 'Bytes'].includes(row.world)) {
+    if (i === 0 && (row.expected_table || (row.level === 1 && ['Profiles', 'Bytes'].includes(row.world)))) {
       entry.table = await checkTable(row)
     }
-    const mark = { i, visible: step.visible[0], entered: step.entered, hidden: [], goals: step.goal_count }
+    const mark = { i, visible: step.visible[0] ?? null, entered: step.entered, hidden: [], goals: step.goal_count }
     const prior = entry.steps.flatMap(s => s.hidden)
     entry.steps.push(mark)
     for (const hint of step.hidden) {
@@ -167,7 +174,7 @@ async function checkLevel(row) {
     return p?.completed && p
   }, label + ' saved progress')
   assert.deepEqual(saved.proof, row.steps.map(s => s.entered))
-  assert.deepEqual(saved.help, row.steps.flatMap((s, i) => s.hidden.map(() => i)))
+  assert.deepEqual(saved.help ?? [], row.steps.flatMap((s, i) => s.hidden.map(() => i)))
   entry.completed = true
   entry.persistedHelp = saved.help
   console.log(label + ' passed ' + row.steps.length + ' hint sequences')
@@ -189,11 +196,13 @@ try {
     await checkLevel(row)
   }
   const first = cases[0]
+  const firstHint = first.steps.find(step => step.hidden.length)?.hidden[0]
   const path = '/g/' + first.game + '/' + first.world.toLowerCase() + '/' + first.level
   await evaluate('location.hash=' + JSON.stringify(path))
   await waitFor(async () => {
     const state = await ui()
-    return state.text.includes(labels.completed) && count(state.text, first.steps[0].hidden[0]) > 0
+    return state.text.includes(labels.completed) &&
+      (firstHint ? count(state.text, firstHint) > 0 : first.steps.every(s => count(state.text, s.entered) > 0))
   }, 'first level and saved hints on revisit', 360000)
   report.revisit = true
   // first every worker's setup, whose requests may still arrive

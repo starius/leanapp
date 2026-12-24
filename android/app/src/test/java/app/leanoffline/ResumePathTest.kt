@@ -8,6 +8,16 @@ import java.nio.file.Files
 
 class ResumePathTest {
     @Test
+    fun readingCourseResumesWithoutInstallingAGame() {
+        assertEquals(ResumePath.READING, ResumePath.toSave("/reading/index.html"))
+        assertEquals(ResumePath.READING, ResumePath.resolve(ResumePath.READING) { _, _ ->
+            error("The reading course needs no game directory")
+        })
+        assertNull(ResumePath.toSave("/reading/../index.html"))
+        assertNull(ResumePath.toSave("/reading/course.json"))
+    }
+
+    @Test
     fun theClientsRoutesAreKept() {
         for (p in listOf("/", "/g/hhu-adam/robo", "/g/hhu-adam/robo/babylon", "/g/hhu-adam/robo/babylon/5",
             "/g/hhu-adam/robo/babylon/conclusion", "/g/leanprover-community/nng4/tutorial/0")) {

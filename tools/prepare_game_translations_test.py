@@ -16,6 +16,18 @@ from prepare_game_translations import (i18n_po, machine_draft, neutral_progress,
 
 
 class SharedWordingTest(unittest.TestCase):
+    def test_nonzero_in_analysis_hints(self):
+        for language, nonzero, zero in (
+            ('es', 'el incremento no es nulo', 'el incremento es nulo'),
+            ('ko', '분모가 0이 아님을', '분모가 0임을'),
+            ('ko', '극한값이 0이 아닐 때', '극한값이 0일 때'),
+            ('ru', 'приращение не равно нулю', 'приращение равно нулю'),
+            ('uk', 'приріст не дорівнює нулю', 'приріст дорівнює нулю'),
+        ):
+            with self.subTest(language=language, expression=nonzero):
+                self.assertRegex(nonzero, NONZERO[language])
+                self.assertNotRegex(zero, NONZERO[language])
+
     def test_corrupted_symbols_and_missing_unquoted_code_are_reported(self):
         self.assertTrue(translation_quality_issues('Unfold bases_unbiased.', 'Раскройте основы.'))
         self.assertTrue(translation_quality_issues('photon ⊗ chip', '光子 ⁇ 芯片'))
@@ -133,6 +145,20 @@ class MixedRunTest(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertIn('nothing written', log)
             self.assertFalse(game.exists())
+
+    def test_distinct_fractions_with_a_common_prefix(self):
+        self.INFO = 'Hello. Change the tolerance from 1/100 to 1/1000.'
+        with tempfile.TemporaryDirectory() as d:
+            drafts = Path(d, 'drafts')
+            drafts.mkdir()
+            uk = drafts / 'translations-uk.json'
+            uk.write_text(json.dumps({self.INFO: 'Змініть допуск з 1/100 на 1/1000.'}))
+            rc, log, game = self.run_tool(d)
+            self.assertEqual(rc, 0, log)
+            self.assertTrue((game / 'uk/Game.po').exists())
+            uk.write_text(json.dumps({self.INFO: 'Змініть допуск з 1/1000 на 1/1000.'}))
+            rc, log, _ = self.run_tool(d)
+            self.assertEqual(rc, 1, log)
 
     def test_a_reviewed_catalog_protects_the_whole_game(self):
         with tempfile.TemporaryDirectory() as d:

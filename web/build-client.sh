@@ -3,6 +3,6 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 CLIENT="${1:?usage: web/build-client.sh NEW_CLIENT_DIR}"
-"$HERE/client/build-client.sh" "$CLIENT"
-python3 "$HERE/web/patch-client.py" "$CLIENT"
-(cd "$CLIENT" && npm run build:client)
+# Vite empties client/dist. Apply both sets of patches before it runs, then
+# install the reader just once, exactly as for the Android client.
+"$HERE/client/build-client.sh" "$CLIENT" --desktop

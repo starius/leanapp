@@ -34,13 +34,13 @@ from translate_catalog import IMMUTABLE, RAW_NOTATION, BARE_IDENTIFIERS, parts, 
 LANGUAGES = ['de', 'es', 'fr', 'it', 'ko', 'pt-BR', 'ru', 'uk', 'zh']
 NONZERO = dict(zip(LANGUAGES, [
     r'nicht.?null|nicht.?nullem|ungleich\s+null|von\s+null\s+verschieden|nicht\w*\s+verschwind',
-    r'no\s+nul|distint\w*\s+de\s+cero|diferent\w*\s+de\s+cero',
+    r'no\s+(?:(?:es|son)\s+)?nul|distint\w*\s+de\s+cero|diferent\w*\s+de\s+cero',
     r'non.?nul|pas\s+nul|différent\w*\s+de\s+zéro',
     r'non\s+nul|divers\w*\s+da\s+zero',
-    r'(?:0|영|제로).*(?:아니|아닌|아닙|않)|비.?제로|비.?영|비\s*0',
+    r'(?:0|영|제로).*(?:아니|아닌|아닙|아님|아닐|않)|비.?제로|비.?영|비\s*0',
     r'não\s+nul|diferent\w*\s+de\s+zero|distint\w*\s+de\s+zero',
-    r'не.?нул|отлич\w*\s+от\s+нуля',
-    r'не.?нул|не є нул|відмін\w*\s+від\s+нуля',
+    r'не.?нул|не\s+рав(?:ен|на|ны|но)\s+нулю|отлич\w*\s+от\s+нуля',
+    r'не.?нул|не є нул|не\s+дорівню(?:є|ють)\s+нулю|відмін\w*\s+від\s+нуля',
     r'非零|不[为為等于於]+[零0]|不[是为為][零0]',
 ]))
 
@@ -366,7 +366,9 @@ def main():
                 notation = Counter(re.findall(RAW_NOTATION, entry.msgid))
                 def occurrences(token):
                     pattern = re.escape(token)
-                    if re.fullmatch(r'[A-Za-z0-9_]+', token):
+                    # A shorter fraction may be a prefix of another one in the
+                    # same paragraph (e.g. 1/100 and 1/1000 in Real Analysis).
+                    if re.fullmatch(r'[A-Za-z0-9_]+(?:/[A-Za-z0-9_]+)?', token):
                         pattern = r'(?<![A-Za-z0-9_])' + pattern + r'(?![A-Za-z0-9_])'
                     return len(re.findall(pattern, translated))
                 if any(occurrences(token) != count for token, count in notation.items()):

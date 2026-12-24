@@ -46,3 +46,23 @@ Entries with introduced replacement glyphs or missing protected Lean identifiers
 use the client's English fallback (an empty PO value is omitted from Game.json).
 Coverage reports count those fallbacks separately. All other prose still needs
 subject-aware native-speaker review; passing a structure check does not certify it.
+
+## HHU and Freiburg additions
+
+Real Analysis, The Game and the Freiburg Probability Game use the same static
+catalog format for de, es, fr, it, ko, pt-BR, ru, uk and zh. Their pinned
+English texts come from GameServer. The Probability Game also reuses German
+material from Peter Pfaffelhuber’s course and credits the additional work on
+gaps separately. The Verbose edition of Reintroduction to Proofs has its own
+catalogs, including the controlled-English Lean commands used in its proofs.
+
+The new drafts used the local CTranslate2 model
+`JustFrederik/nllb-200-distilled-600M-ct2-int8` at
+`302d78f00e6fdb50a1064059df7c392b735e9d05`. Only the resulting text is
+distributed. Edits include mathematical terminology, display titles, selected
+proof hints and the interpretation of probability mass and sampling.
+Russian and Ukrainian use «произведение» and «добуток» for mathematical
+products. The runtime keeps proof commands and interpolated variables separate
+from the translated text. Automated checks compare protected spans, markup,
+tables and links. These checks and targeted editorial review provide no
+native-speaker certification of the catalogs.

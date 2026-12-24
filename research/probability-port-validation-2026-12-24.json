@@ -1,0 +1,159 @@
+{
+  "source": {
+    "models": {
+      "probability_grid": [
+        "0",
+        "1/4",
+        "1/2",
+        "3/4",
+        "1"
+      ],
+      "ordered_urn_probabilities": 180
+    },
+    "axioms": {
+      "none": 14,
+      "propext, Classical.choice, Quot.sound": 106,
+      "propext": 1
+    },
+    "original_signatures": 117,
+    "boards": 20,
+    "boolean_rows": 20,
+    "quiz_options": 21,
+    "quiz_successes": 10,
+    "lint_warnings": [
+      "Unused tactic linter: `<;>` can be replaced with `;`.",
+      "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+    ]
+  },
+  "api": {
+    "renamed": [
+      {
+        "world": "Discrete",
+        "level": 6,
+        "partial": [
+          "ext value"
+        ],
+        "expected": "cases value",
+        "actual": [
+          "Try `cases value`."
+        ],
+        "matched": true
+      },
+      {
+        "world": "Binomial",
+        "level": 5,
+        "partial": [
+          "induction' n with steps previous",
+          "rw [binomial_zero]",
+          "simp_rw [dirac_bind, zero_add]",
+          "rw [bind_dirac]"
+        ],
+        "expected": "rw [add_right_comm, binomial_succ p steps, binomial_succ p (steps + m), ← previous]",
+        "actual": [
+          "Try `rw [add_right_comm, binomial_succ p steps, binomial_succ p (steps + m), ← previous]`."
+        ],
+        "matched": true
+      },
+      {
+        "world": "Binomial",
+        "level": 9,
+        "partial": [
+          "induction' l with item tail ih",
+          "rfl",
+          "rw [count_true_cons, count_false_cons, List.length_cons, ← ih]"
+        ],
+        "expected": "cases item",
+        "actual": [
+          "Try `cases item`."
+        ],
+        "matched": true
+      },
+      {
+        "world": "Hypergeometric",
+        "level": 10,
+        "partial": [
+          "induction' n with n ih generalizing S l",
+          "rw [nodupLists_zero, Finset.mem_singleton] at h",
+          "rw [h]",
+          "exact List.nodup_nil",
+          "rw [nodupLists_succ, Finset.mem_biUnion] at h",
+          "obtain ⟨item, ha, h⟩ := h",
+          "rw [Finset.mem_image] at h",
+          "obtain ⟨l', hl', rfl⟩ := h",
+          "rw [List.nodup_cons]",
+          "constructor",
+          "intro h"
+        ],
+        "expected": "apply Finset.notMem_erase item S",
+        "actual": [
+          "Try `apply Finset.notMem_erase item S`."
+        ],
+        "matched": true
+      },
+      {
+        "world": "Hypergeometric",
+        "level": 13,
+        "partial": [
+          "induction' l with x l ih",
+          "simp_rw [List.not_mem_nil, and_false]",
+          "rw [Finset.filter_false, Finset.card_empty, List.map_nil]",
+          "rw [List.count_nil]",
+          "rw [List.nodup_cons] at hn",
+          "obtain ⟨fresh, rest⟩ := hn"
+        ],
+        "expected": "rw [card_isLeft_mem_cons fresh, ih rest, List.map_cons, List.count_cons]",
+        "actual": [
+          "Try `rw [card_isLeft_mem_cons fresh, ih rest, List.map_cons, List.count_cons]`."
+        ],
+        "matched": true
+      },
+      {
+        "world": "Hypergeometric",
+        "level": 15,
+        "partial": [
+          "rw [Finset.mem_filter] at hl",
+          "obtain ⟨valid, rfl⟩ := hl"
+        ],
+        "expected": "rw [card_isLeft_notMem, card_isLeft_mem (nodup_of_mem_nodupLists valid) b]",
+        "actual": [
+          "Try `rw [card_isLeft_notMem, card_isLeft_mem (nodup_of_mem_nodupLists valid) b]`."
+        ],
+        "matched": true
+      },
+      {
+        "world": "Hypergeometric",
+        "level": 19,
+        "partial": [
+          "induction' c with colour tail ih",
+          "rw [List.length_nil, map_isLeft_eq_nil, Finset.card_singleton]",
+          "rw [List.count_nil, List.count_nil, Nat.descFactorial_zero]",
+          "rw [Nat.descFactorial_zero]"
+        ],
+        "expected": "cases colour",
+        "actual": [
+          "Try `cases colour`."
+        ],
+        "matched": true
+      },
+      {
+        "world": "Hypergeometric",
+        "level": 20,
+        "partial": [
+          "rw [filter_count_eq_biUnion, Finset.card_biUnion]",
+          "intro c hc c' hc' distinct"
+        ],
+        "expected": "exact disjoint_filter_eq distinct",
+        "actual": [
+          "Try `exact disjoint_filter_eq distinct`."
+        ],
+        "matched": true
+      }
+    ],
+    "totals": {
+      "levels": 121,
+      "steps": 427,
+      "multiple_goals": 101
+    },
+    "mismatches": []
+  }
+}

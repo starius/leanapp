@@ -436,6 +436,12 @@ class MainActivity : Activity() {
 
     private fun staticFile(path: String): WebResourceResponse {
         val rel = path.trimStart('/')
+        if (rel == "reading/index.html") {
+            // The reader shares the app's clipboard and file dialogs, but not game progress.
+            val html = assets.open("client/reading/index.html").use { it.readBytes().decodeToString() }
+            val out = html.replaceFirst("<head>", "<head><script src=\"/__app/bridge.js\"></script>")
+            return response(200, "text/html", out.toByteArray(Charsets.UTF_8))
+        }
         if (rel.isNotEmpty() && !rel.contains("..")) {
             val name = rel.substringAfterLast('/')
             if (name.contains('.')) {
