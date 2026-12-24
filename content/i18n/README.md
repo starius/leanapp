@@ -51,18 +51,23 @@ subject-aware native-speaker review; passing a structure check does not certify 
 
 Real Analysis, The Game and the Freiburg Probability Game use the same static
 catalog format for de, es, fr, it, ko, pt-BR, ru, uk and zh. Their pinned
-English texts come from GameServer. The Probability Game also reuses German
-material from Peter Pfaffelhuber’s course and credits the additional work on
-gaps separately. The Verbose edition of Reintroduction to Proofs has its own
-catalogs, including the controlled-English Lean commands used in its proofs.
+English texts come from GameServer. The Verbose edition of Reintroduction to
+Proofs has its own catalogs, including the controlled-English Lean commands
+used in its proofs.
 
-The new drafts used the local CTranslate2 model
+The first versions, in 0.10.0, were drafts of the local CTranslate2 model
 `JustFrederik/nllb-200-distilled-600M-ct2-int8` at
-`302d78f00e6fdb50a1064059df7c392b735e9d05`. Only the resulting text is
-distributed. Edits include mathematical terminology, display titles, selected
-proof hints and the interpretation of probability mass and sampling.
+`302d78f00e6fdb50a1064059df7c392b735e9d05` with selected corrections. Many
+sentences were wrong or meaningless. Claude then translated the Probability
+Game anew into all nine languages and Real Analysis into seven, from the
+English in context and with a glossary. In Russian and Ukrainian Real
+Analysis, and in the texts that the Verbose edition does not share with
+Reintroduction to Proofs, it compared each entry with the English, rewrote
+the faulty ones and kept the others. The review is recorded in
+`research/translation-review-2026-12-24.md`.
+
 Russian and Ukrainian use «произведение» and «добуток» for mathematical
 products. The runtime keeps proof commands and interpolated variables separate
 from the translated text. Automated checks compare protected spans, markup,
-tables and links. These checks and targeted editorial review provide no
-native-speaker certification of the catalogs.
+tables and links. They cannot show that a sentence has the right meaning, and
+no native speaker has certified the catalogs.

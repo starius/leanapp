@@ -67,10 +67,11 @@ Astra 6.3, with Lean identifier and markup checks and technical review with Code
 Native-speaker review of these translations is still pending.
 The authored Game Theory and Bitcoin Consensus courses use contextual translations
 by Codex and Astra 6.3, with technical review; native-speaker review remains pending.
-The new Probability, Real Analysis and Verbose Lean editions combine upstream
-translations, local translation drafts and contextual editing, with technical
-checks of Lean code, placeholders and mathematical terms. Native-speaker review
-remains pending. The reader is also available in all ten languages.
+The Probability and Real Analysis courses are translated by Claude in context; the
+Russian and Ukrainian Real Analysis catalogs also keep earlier passages by Codex and
+Astra 6.3. The Verbose Lean edition combines upstream translations with texts that
+Claude reviewed and corrected. Code, placeholders and markup are checked. Native-speaker
+review remains pending. The reader is also available in all ten languages.
 The app's own texts are in the same ten languages.
 
 This is a curated catalog. More current-engine courses, older ports and translation variants

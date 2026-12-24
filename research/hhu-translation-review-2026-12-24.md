@@ -6,6 +6,10 @@ concerns the additional translations in Lean Offline, particularly Real
 Analysis. It is a technical review by Codex and Astra 6.3 Ultra, not an
 independent native-speaker or classroom certification.
 
+This note describes the catalogs of release 0.10.0. A later review found
+many remaining errors in them and replaced most of these texts. See
+[translation-review-2026-12-24.md](translation-review-2026-12-24.md).
+
 ## Material corrections
 
 A late reading of the generated catalogs found domain errors that passed
