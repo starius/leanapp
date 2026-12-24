@@ -202,8 +202,8 @@ depend on fontTools.
 
 | Subset | Code points | Bytes | SHA-256 |
 | --- | ---: | ---: | --- |
-| Lean Reader KR | 478 | 51,848 | `4473f2bc64d8812ef6e6f8148231d9940bc3c508ff644a50c53a9f8641556836` |
-| Lean Reader SC | 647 | 158,052 | `9b77f6c62c7d13d4ef781becfbfb120df29236867f6dd6e95dea8797ef84ac84` |
+| Lean Reader KR | 479 | 52,068 | `aa659b8177b738ed01fd8d7204ced80aa5c1c906192b4df2629073548180c91c` |
+| Lean Reader SC | 648 | 158,204 | `087f06caf2cff051abb97e1b51bb8845561aef7f303cd7230cca0d134c74fc54` |
 
 To regenerate from the checked-out sources, use the following commands.
 The regular Python unit tests check that both output hashes still match
@@ -232,7 +232,7 @@ READER_MOBILE_LANGUAGES=ko,zh \
 ```
 
 Chromium reported the two custom fonts for every one of the 478 Korean
-and 647 Chinese characters in the decoded font maps. It also reported
+and 647 Chinese characters that the decoded font maps had at that time. It also reported
 them on lesson headings, body text, the selected language and all four
 navigation labels. The code pane used the bundled monospace font. The
 report and screenshots are under

@@ -193,7 +193,7 @@ chapter('functions', t('Follow a function call', 'Следим за вызово
 
 term('binder', '(x : A)', t('Binder', 'Связывание имени'),
      t('A binder introduces a name for use within a particular region, its scope. Check where that region ends.',
-       'Связка вводит имя для некоторой части кода — области видимости. Найдите её конец.'),
+       'Связывание вводит имя для некоторой части кода — области видимости. Проверьте, где она заканчивается.'),
      'def twice (x : Nat) := x + x', t('Both uses of `x` refer to the same input.', 'Оба вхождения `x` обозначают один вход.'))
 term('application', 'f x', t('Function application', 'Применение функции'),
      t('The function comes first. Put a space before each argument. A grouped expression can supply one argument.',
@@ -365,7 +365,7 @@ lesson('proposition', t('A statement can be false', 'Утверждение мо
             option(t('The equality has type `Prop`.', 'Равенство имеет тип `Prop`.'), t('The claim is meaningful, but three and four differ.', 'Утверждение осмысленно, однако три и четыре различны.')),
             option(t('The equality is proved.', 'Равенство доказано.'), t('Computing the left side gives three, so this equality is false.', 'Вычисление слева даёт три, поэтому равенство ложно.')),
             option(t('The whole expression has type `Nat`.', 'Всё выражение имеет тип `Nat`.'), t('Each side is a number. The entire equality is a claim.', 'С каждой стороны стоит число. Всё равенство — утверждение.'))),
-       choose(t('State that applying `bump` to eight gives nine.', 'Утвердите, что применение `bump` к восьми даёт девять.'),
+       choose(t('State that applying `bump` to eight gives nine.', 'Запишите утверждение: применение `bump` к восьми даёт девять.'),
               t('Make a claim relating two values.', 'Составьте утверждение о связи двух значений.'),
               t('Place the input immediately after the function name.', 'Поставьте аргумент сразу за именем функции.'),
               option('bump 8 = 9', t('The call uses eight and the equality specifies nine as the result.', 'Функция получает восемь, а равенство задаёт результат девять.')),
@@ -373,7 +373,7 @@ lesson('proposition', t('A statement can be false', 'Утверждение мо
               option('bump 8 + 9', t('This computes a sum. There is no equality.', 'Здесь вычисляется сумма. Равенства нет.'))),
        check='example : Prop := 2 + 1 = 4\nexample : 2 + 1 ≠ 4 := by decide')
 
-term('beq', '==', t('Boolean comparison', 'Сравнение со значением типа Bool'),
+term('beq', '==', t('Boolean comparison', 'Сравнение с результатом типа Bool'),
      t('The operator `==` runs a Boolean comparison for the type in use. For natural numbers it tests equality. A custom comparison needs its own justification.',
        'Оператор `==` выполняет сравнение для данного типа и возвращает логическое значение. Для натуральных чисел он проверяет равенство. Корректность собственного сравнения требует обоснования.'),
      '#eval 3 == 4', t('The comparison returns `false`.', 'Сравнение возвращает `false`.'))
@@ -401,7 +401,7 @@ term('theorem', 'theorem', t('Named theorem', 'Именованная теоре
 term('rfl', 'rfl', t('Reflexivity', 'Рефлексивность'),
      t('This proof works when the two sides of an equality are the same up to the computation and unfolding allowed by Lean.',
        'Это доказательство подходит, когда обе стороны равенства совпадают с точностью до разрешённых в Lean вычислений и раскрытия определений.'),
-     'example : 2 + 2 = 4 := rfl', t('The left side reduces to four.', 'Левая часть вычисляется в четыре.'))
+     'example : 2 + 2 = 4 := rfl', t('The left side reduces to four.', 'После вычисления левая часть равна четырём.'))
 lesson('proof', t('Where is the proof?', 'Где доказательство?'), 'theorem rfl equality',
        t('A theorem gives a proof a name. Read `theorem one : 0 + 1 = 1 := rfl` in three parts. The name is `one`. Its type is the proposition `0 + 1 = 1`. The body `rfl` proves it because the two sides agree by computation.\n\nAn equality can be true yet require more reasoning than this. In the example below, remember that `bump` adds one.',
          'Теорема даёт имя доказательству. Разберём `theorem one : 0 + 1 = 1 := rfl` по частям. Имя — `one`. Его тип — высказывание `0 + 1 = 1`. Тело `rfl` доказывает его, поскольку после вычисления стороны совпадают.\n\nДаже истинное равенство может требовать более сложных рассуждений. В примере ниже вспомните, что `bump` прибавляет единицу.'),
@@ -506,7 +506,7 @@ lesson('predicate', t('Give a property a name', 'Даём имя свойств�
             t('Keep the comparison symbol unchanged.', 'Сохраните знак сравнения.'),
             option('8 ≤ 8', t('Both sides are eight, which the inclusive comparison allows.', 'С обеих сторон восемь. Нестрогое сравнение допускает равенство.')),
             option('8 < 8', t('This strict comparison would exclude the endpoint.', 'Строгое сравнение исключило бы границу.')),
-            option('8 == 8', t('That is a Boolean equality test.', 'Это проверка равенства со значением типа Bool.'))),
+            option('8 == 8', t('That is a Boolean equality test.', 'Это проверка равенства с результатом типа Bool.'))),
        choose(t('Define a property saying that a natural number is strictly below five.', 'Определите свойство натурального числа быть строго меньше пяти.'),
               t('A property has a proposition as its result.', 'Результат предиката — высказывание.'),
               t('Use a comparison excluding the endpoint.', 'Используйте сравнение, исключающее границу.'),
@@ -538,7 +538,7 @@ lesson('both', t('Two bounds on one number', 'Две границы для од�
 
 term('or', '∨', t('Disjunction', 'Дизъюнкция'),
      t('Read `P ∨ Q` as inclusive “or”. Evidence for either side suffices. Both can hold.',
-       'Читайте `P ∨ Q` как нестрогое «или». Достаточно доказательства любой стороны. Могут выполняться обе.'),
+       'Читайте `P ∨ Q` как неисключающее «или». Достаточно доказательства любой стороны. Могут выполняться обе.'),
      'n = 2 ∨ n = 5', t('The number may equal two or five.', 'Число может быть равно двум или пяти.'))
 lesson('either', t('One side is enough', 'Достаточно одной стороны'), 'or and',
        t('Read `∨` as “or”. To prove a disjunction, you may prove either side. If both hold, the disjunction still holds. For example, four satisfies both parts of `4 = 4 ∨ 4 < 7`.',
@@ -547,7 +547,7 @@ lesson('either', t('One side is enough', 'Достаточно одной сто
        read(t('For `Admitted 3`, which parts hold?', 'Какие части истинны для `Admitted 3`?'),
             t('Check each side independently.', 'Проверьте каждую сторону отдельно.'),
             t('Compare three with three, then with five.', 'Сравните три с тремя, затем с пятью.'),
-            option(t('Both parts', 'Обе части'), t('Three equals three and is below five. Inclusive “or” permits this.', 'Три равно трём и меньше пяти. Нестрогое «или» это допускает.')),
+            option(t('Both parts', 'Обе части'), t('Three equals three and is below five. Inclusive “or” permits this.', 'Три равно трём и меньше пяти. Неисключающее «или» это допускает.')),
             option(t('Only the left part', 'Только левая часть'), t('The strict inequality also holds.', 'Строгое неравенство тоже верно.')),
             option(t('Neither part', 'Ни одна часть'), t('Even the equality alone would suffice.', 'Хватило бы даже одного равенства.'))),
        choose(t('State that `n` is either zero or seven.', 'Запишите, что `n` равно нулю или семи.'),
@@ -613,7 +613,7 @@ lesson('witness', t('Find a witness', 'Находим свидетеля'), 'exi
             'example : ∃ n : Nat, bump n = 7 :=\n  ⟨___, rfl⟩', '6',
             t('Work backwards from the target value.', 'Начните с требуемого результата и идите назад.'),
             t('Adding one to your digit must give seven.', 'Прибавив к цифре единицу, вы должны получить семь.'),
-            t('Six is a witness because `bump 6` reduces to seven.', 'Шесть — свидетель, так как `bump 6` вычисляется в семь.')),
+            t('Six is a witness because `bump 6` reduces to seven.', 'Шесть — свидетель, так как `bump 6` после вычисления равно семи.')),
        visual='package', check='example : ∃ n : Nat, bump n = 7 := ⟨6, rfl⟩')
 
 lesson('quantifier-order', t('Who chooses first?', 'Кто выбирает первым?'), 'forall exists binder',
@@ -626,7 +626,7 @@ lesson('quantifier-order', t('Who chooses first?', 'Кто выбирает пе
             option(t('The first claim', 'В первом'), t('After receiving `n`, choose `m` equal to `n + 1`.', 'Получив `n`, выберите `m`, равное `n + 1`.')),
             option(t('The second claim', 'Во втором'), t('It would require the same number to equal both one and two.', 'Тут одно число должно равняться и единице, и двум.')),
             option(t('Both claims', 'В обоих'), t('Moving the witness outside the universal quantifier removes its dependence on the input.', 'При выносе свидетеля за квантор всеобщности исчезает его зависимость от аргумента.'))),
-       choose(t('State that one fixed natural number is at most every natural number.', 'Утвердите, что одно фиксированное натуральное число не превосходит любого натурального числа.'),
+       choose(t('State that one fixed natural number is at most every natural number.', 'Запишите утверждение: некоторое фиксированное натуральное число не больше любого натурального числа.'),
               t('Decide which choice must remain fixed.', 'Определите, какой выбор должен остаться неизменным.'),
               t('Choose the witness first and place it to the left of `≤`.', 'Сначала выберите свидетеля и поставьте его слева от `≤`.'),
               option('∃ m : Nat, ∀ n : Nat, m ≤ n', t('Choose zero once. It works for every input.', 'Выберем ноль один раз. Он подходит для всех аргументов.')),
@@ -702,7 +702,7 @@ lesson('absence', t('Zero or no answer?', 'Ноль или отсутствие 
        fill(t('Use the one-word constructor for absence.', 'Вставьте одно слово, обозначающее отсутствие значения.'),
             'def vacant : Option Bool := ___', 'none',
             t('No flag should be stored here.', 'Флага здесь быть не должно.'),
-            t('Use the same absence marker as for the missing ticket.', 'Используйте тот же знак отсутствия, что и для пропущенного билета.'),
+            t('Use the same absence marker as for the missing ticket.', 'Используйте то же обозначение отсутствия, что и для отсутствующего билета.'),
             t('The absent case works for any element type.', 'Случай отсутствия возможен при любом типе элемента.')),
        check='example : ticket ≠ missing := by decide')
 
@@ -735,7 +735,7 @@ lesson('first-entry', t('What if the list is empty?', 'Что делать с п
        t('A list has two possible shapes, empty or one head followed by a tail. Match them using `[]` and `x :: xs`. Write `_` for a part you will ignore. Here we keep only the head. A final `?` is part of the function name and often suggests a possible missing result. The type tells us for sure.\n\nAn empty list returns `none`. Try a list whose first element is zero.',
          'Список либо пуст, либо состоит из головы и хвоста. Их образцы — `[]` и `x :: xs`. Для ненужной части напишите `_`. Здесь нам нужна только голова. Знак `?` в конце входит в имя функции и часто намекает, что результат может отсутствовать. Точный ответ даёт тип.\n\nПустой список даёт `none`. Попробуем список с нулём в начале.'),
        'def firstEntry? (xs : List Nat) : Option Nat :=\n  match xs with\n  | [] => none\n  | x :: _ => some x\n#eval firstEntry? [0, 6]',
-       read(t('Which result includes exactly the information this function returns?', 'Какой результат в точности передаёт ответ функции?'),
+       read(t('What exactly does this call return?', 'Что именно вернёт этот вызов?'),
             t('Check whether the list has a head.', 'Проверьте, есть ли у списка голова.'),
             t('Substitute the first entry for `x` without dropping the wrapper.', 'Подставьте первый элемент вместо `x`, сохранив оболочку.'),
             option('some 0', t('The nonempty pattern finds zero and returns it as a present result.', 'Образец непустого списка находит ноль и возвращает его как имеющееся значение.')),
@@ -787,7 +787,7 @@ lesson('type-argument', t('Pass a type first', 'Сначала передаём 
        t('Numbers have types, and types themselves have types. Both `Nat` and `Bool` belong to the universe `Type`. Lean places `Type` in `Type 1`, the next universe up. In larger examples you may see a variable level in `Type u`.\n\nA function can take a type as an argument. In `keep Nat 3`, first replace `α` with `Nat`. Then the input and result both have type `Nat`.',
          'У чисел есть типы, и у самих типов тоже есть типы. И `Nat`, и `Bool` принадлежат универсуму `Type`. Сам `Type` Lean помещает в следующий универсум `Type 1`. В более сложных примерах встречается переменный уровень в `Type u`.\n\nФункция может принимать тип как аргумент. В `keep Nat 3` сначала замените `α` на `Nat`. Тогда и у аргумента, и у результата тип `Nat`.'),
        '#check Nat\n#check Type\ndef keep (α : Type) (x : α) : α := x\n#check keep Bool false',
-       read(t('What type does the last call return a value of?', 'Каков тип значения, возвращаемого последним вызовом?'),
+       read(t('What is the type of the value returned by the last call?', 'Каков тип значения, возвращаемого последним вызовом?'),
             t('Find the type supplied before the value.', 'Найдите тип, переданный перед значением.'),
             t('Substitute it for the final `α`.', 'Подставьте его вместо последней `α`.'),
             option('Bool', t('The returned value is `false`, of type `Bool`.', 'Возвращается значение `false` типа `Bool`.')),
@@ -941,7 +941,7 @@ lesson('qualified', t('Find the longer name', 'Находим полное им�
 term('section', 'variable', t('Section variable', 'Переменная раздела'),
      t('A section lets several declarations share local parameters. A definition can acquire parameters from its surrounding context. Inspect the resulting type after `end`.',
        'В разделе несколько объявлений могут использовать общие локальные параметры. Определение может получить параметры из окружения. Проверьте итоговый тип после `end`.'),
-     'section\nvariable (a : Nat)\ndef addTo (n : Nat) := n + a\nend', t('Outside this section, `addTo 2 3` computes five.', 'Вне раздела `addTo 2 3` вычисляется в пять.'))
+     'section\nvariable (a : Nat)\ndef addTo (n : Nat) := n + a\nend', t('Outside this section, `addTo 2 3` computes five.', 'Вне раздела вычисление `addTo 2 3` даёт пять.'))
 lesson('variables', t('A parameter from earlier lines', 'Параметр из предыдущих строк'), 'section binder predicate',
        t('The command `section` starts a local region. A `variable` line introduces parameters shared by declarations there. For a definition like this one, Lean includes the section variables it needs. After `end`, inspect the full type with `#check`.\n\nThe body below mentions `limit`, so the resulting predicate takes the limit first. The unrelated flag is unused.',
          'Команда `section` открывает локальную область. Строка `variable` вводит общие параметры объявлений этой области. Для такого определения Lean включает нужные ему переменные раздела. После `end` проверьте полный тип через `#check`.\n\nТело ниже использует `limit`, поэтому получившийся предикат сначала принимает границу. Посторонний флаг не используется.'),
@@ -963,7 +963,7 @@ lesson('variables', t('A parameter from earlier lines', 'Параметр из �
 term('opaque', 'opaque', t('Opaque declaration', 'Непрозрачное объявление'),
      t('An opaque declaration can have executable code while keeping the body closed to definitional reduction in proofs.',
        'У непрозрачного объявления может быть исполняемый код, хотя при проверке определительного равенства в доказательствах его тело не раскрывается.'),
-     'opaque feeCode : Nat := 4', t('Evaluation can run the code. A proof cannot simply unfold this name as an ordinary definition.', 'Код можно вычислить. В доказательстве это имя нельзя просто раскрыть как обычное определение.'))
+     'opaque feeCode : Nat := 4', t('Evaluation can run the code. A proof cannot simply unfold this name as an ordinary definition.', 'Код можно выполнить. В доказательстве это имя нельзя просто раскрыть как обычное определение.'))
 lesson('opacity', t('Running code and proving an equality', 'Вычисление и доказательство равенства'), 'opaque eval rfl',
        t('For an ordinary definition such as `def openCode := 4`, the proof `rfl` can establish `openCode = 4`. With `opaque`, Lean checks the body against the declared type but keeps it closed during the comparison used by `rfl`. Executable code can still run.\n\nWhen reading an interface, look for accompanying theorems that describe the behavior you need.',
          'Для обычного определения вроде `def openCode := 4` доказательство `rfl` устанавливает `openCode = 4`. С `opaque` Lean проверяет соответствие тела объявленному типу, но не раскрывает его при сравнении, используемом в `rfl`. Исполняемый код по-прежнему может работать.\n\nЧитая интерфейс, ищите сопутствующие теоремы, описывающие нужное поведение.'),
@@ -999,7 +999,7 @@ lesson('assumptions', t('What does the proof rely on?', 'На что опира�
        independent=True, check='#print axioms bumpRule')
 
 
-chapter('project', t('Read a small payment system', 'Читаем небольшой пример оплаты'),
+chapter('project', t('Read a small payment system', 'Разбираем небольшую платёжную систему'),
         t('Trace a purchase, then audit what its theorems cover. Try explaining each claim before opening the questions.',
           'Проследим за покупкой и проверим, что гарантируют теоремы. Перед вопросами попробуйте объяснить каждое утверждение своими словами.'), 'project')
 
@@ -1089,7 +1089,7 @@ lesson('goal-view', t('Read the proof window', 'Читаем окно доказ
        t('A proof can begin with `by` followed by tactics, instructions that build a proof. Games show the current proof state. Above `⊢` is the context of available names. To its right is the goal. The display below is a snapshot, not a command to type.\n\nFor example, with `h : n = 2` and goal `n = 2`, the tactic `exact h` supplies the required proof. Match the entire goal, including the comparison sign.',
          'Доказательство может начинаться с `by`, за которым идут тактики — инструкции для построения доказательства. В играх показано текущее состояние доказательства. Над `⊢` находится контекст доступных имён. Справа от знака стоит цель. Ниже показано такое состояние. Вводить его как команду не нужно.\n\nНапример, при `h : n = 2` и цели `n = 2` тактика `exact h` даёт нужное доказательство. Сопоставляйте цель целиком, включая знак сравнения.'),
        'n : Nat\nlo : 1 ≤ n\nhi : n < 8\n⊢ n < 8',
-       read(t('Which fact must still be supplied as the goal?', 'Какой факт требуется предъявить для закрытия цели?'),
+       read(t('Which statement still has to be proved?', 'Какое утверждение осталось доказать?'),
             t('Find the turnstile.', 'Найдите знак цели.'),
             t('Read the comparison to the right of `⊢`.', 'Прочитайте сравнение справа от `⊢`.'),
             option('n < 8', t('This is the target, and a matching proof is already available.', 'Это цель, и подходящее доказательство уже есть.')),
@@ -1106,7 +1106,7 @@ lesson('goal-view', t('Read the proof window', 'Читаем окно доказ
 
 term('intro', 'intro', t('Introduce an input', 'Введение аргумента'),
      t('For a universal statement, name the arbitrary input. For an implication, name a proof of the premise. Continue with the remaining goal.',
-       'Для всеобщего утверждения дайте имя произвольному аргументу. Для импликации дайте имя доказательству посылки. Затем продолжайте с оставшейся целью.'),
+       'Для утверждения с квантором всеобщности дайте имя произвольному аргументу. Для импликации дайте имя доказательству посылки. Затем продолжайте с оставшейся целью.'),
      'example (P : Prop) : P → P := by\n  intro h\n  exact h', t('After `intro h`, the context contains `h : P`.', 'После `intro h` в контексте есть `h : P`.'))
 lesson('introduce', t('Watch a premise move into context', 'Следим за переходом посылки в контекст'), 'intro exact implies forall',
        t('The tactic `intro` names the next input of the goal. For `∀ n : Nat, n = n`, using `intro n` gives a number and leaves `n = n`. For `P → Q`, using `intro h` gives a proof `h : P` and leaves `Q`.\n\nPause immediately after the first tactic below and describe what remains.',
@@ -1152,8 +1152,8 @@ term('rw', 'rw', t('Rewrite by equality', 'Переписывание по ра�
        'Если `h : a = b`, тактика `rw [h]` использует равенство слева направо в цели. Для обратного направления пишут `rw [← h]`.'),
      'example (a b : Nat) (h : a = b) : a + 1 = b + 1 := by\n  rw [h]', t('The two sides agree after rewriting, so this tactic closes the goal.', 'После переписывания стороны совпадают, и тактика закрывает цель.'))
 lesson('rewrite', t('Use an equality in a goal', 'Применяем равенство в цели'), 'rw equality exact',
-       t('If `h : a = b`, then `rw [h]` can replace `a` by `b` in the goal. The square brackets here list rewrite rules. To use the equality backwards, write `rw [← h]`. Rewriting can close a goal if the two sides then agree by computation.\n\nHere the target is an inequality. Predict the intermediate goal before reading the final line. This habit carries over to the games.',
-         'Если `h : a = b`, то `rw [h]` может заменить `a` на `b` в цели. Квадратные скобки здесь содержат список правил переписывания. Для обратного направления пишут `rw [← h]`. Тактика может закрыть цель, если после замены стороны совпадут при вычислении.\n\nЗдесь цель — неравенство. Предскажите промежуточную цель до чтения последней строки. Это пригодится в играх.'),
+       t('If `h : a = b`, then `rw [h]` can replace `a` by `b` in the goal. The square brackets here list rewrite rules. To use the equality backwards, write `rw [← h]`. After rewriting, `rw` also tries `rfl`, which can close the goal.\n\nHere the target is an inequality. Predict the intermediate goal before reading the final line. This habit carries over to the games.',
+         'Если `h : a = b`, то `rw [h]` может заменить `a` на `b` в цели. Квадратные скобки здесь содержат список правил переписывания. Для обратного направления пишут `rw [← h]`. После замены `rw` пробует применить `rfl` и так может сразу закрыть цель.\n\nЗдесь цель — неравенство. Предскажите промежуточную цель до чтения последней строки. Это пригодится в играх.'),
        'example (a b : Nat) (h : a = b) (hb : b < 9) :\n    a < 9 := by\n  rw [h]\n  exact hb',
        read(t('What does the goal become just before `exact hb`?', 'Какой станет цель перед `exact hb`?'),
             t('Start with the comparison in the conclusion.', 'Начните со сравнения в заключении.'),

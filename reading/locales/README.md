@@ -14,6 +14,10 @@ Portuguese were written directly by Codex. Russian and the reader's
 mathematical explanations received a separate Astra review. Short interface
 actions have explicit contextual translations in `../ui.json`.
 
+Claude later compared all eight dictionaries with the English, corrected
+unnatural or inconsistent wording and changed the German forms of address
+from “Sie” to the “du” that the games use.
+
 The build fails on missing text or changed inline Lean code. It checks that
 multiple-choice answers remain distinct and that all lessons have three
 hints. Browser tests exercise answer grading, hints and rendered layouts.
