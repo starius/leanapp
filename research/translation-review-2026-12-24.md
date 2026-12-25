@@ -55,3 +55,10 @@ The two CJK font subsets were regenerated for the new characters.
 The texts were read, not tried in the app: no APK or web bundle was built
 for this review, and no browser or Android check was made. No native speaker
 has reviewed the translations.
+
+## Follow-up
+
+Codex and Astra subsequently checked these changes and corrected remaining
+mathematical explanations. See the
+[follow-up review](translation-followup-2026-12-25.md) for findings, checks
+and review limits.
