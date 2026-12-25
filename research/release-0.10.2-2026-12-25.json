@@ -1,0 +1,966 @@
+{
+  "version": "0.10.2",
+  "versionCode": 25,
+  "sourceCommit": "77e0d6cc7b4191b31154e4db7a0c599ffb03e2e5",
+  "sourceChanges": [
+    "9fa2ad8",
+    "c71f0bd"
+  ],
+  "build": {
+    "command": [
+      "nix",
+      "build",
+      ".#web",
+      ".#apk",
+      ".#sign",
+      ".#catalog-tests",
+      ".#web-tests",
+      "--max-jobs",
+      "2",
+      "--cores",
+      "3",
+      "-L",
+      "--out-link",
+      "/home/user/leanapp/build/release-0.10.2/result"
+    ],
+    "exit_code": 0,
+    "seconds": 3728.75
+  },
+  "delivery": {
+    "sourceCommit": "77e0d6c",
+    "web": "/nix/store/32wn99f4kmp21ikk2ynslgllqd0911lg-lean-offline-web",
+    "apk": "/nix/store/nxbivll6yd2zxiql1c0w7wismhba9d51-lean-offline-0.10.2",
+    "artifacts": [
+      {
+        "path": "/home/user/leanapp/build/lean-offline-0.10.2-unsigned.apk",
+        "bytes": 622432339,
+        "sha256": "503c50a4201b8c5e4bac9b1b15f12a4b84376de3b2ca16657173114163b62ee0"
+      },
+      {
+        "path": "/home/user/leanapp/build/lean-offline-0.10.2.apk",
+        "bytes": 622439995,
+        "sha256": "ced8c71d13f5576708aaf2b55e81dafa711616ccc9b6181c0f21629e0187bdf8"
+      },
+      {
+        "path": "/home/user/leanapp/build/lean-offline-0.10.2-notices.txt",
+        "bytes": 827098,
+        "sha256": "aa56a9955b7541684fc228e7e4968467fab04369457476a7eff906a02dff632a"
+      },
+      {
+        "path": "/home/user/leanapp/build/lean-offline-desktop-0.10.2.zip",
+        "bytes": 1200123479,
+        "sha256": "8fd5ec9c2a75a72f85d772343bebf723ba05661ed1a72b36edb5c3635feadc48"
+      }
+    ],
+    "certificateSHA256": "99ae6eb4ce37628d8eb8cf07ef1962bba41b5deb36da082d2a1297ede2ab2b31",
+    "signatureAlignmentAndUnsignedComparison": "passed",
+    "metadata": [
+      "package: name='app.leanoffline' versionCode='25' versionName='0.10.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+      "minSdkVersion:'29'",
+      "targetSdkVersion:'36'",
+      "native-code: 'arm64-v8a'"
+    ],
+    "parity": "22 catalog entries match in order, groups, pins, options, libraries and credits; 7677 JSON/source/image files match across 22 games.\n13 shared reader assets match byte-for-byte, including course and locales.",
+    "zipCRC": "passed",
+    "zipFiles": 8030,
+    "readyDesktopDirectory": "/home/user/leanapp/build/lean-offline-desktop-0.10.2"
+  },
+  "migration": {
+    "oldWeb": "/nix/store/x517r6b61w12qyqgykjnrd75jd2mrlyc-lean-offline-web",
+    "web": "/nix/store/32wn99f4kmp21ikk2ynslgllqd0911lg-lean-offline-web",
+    "entriesCompared": 20,
+    "unchanged": 18,
+    "intentionalWordingChanges": [
+      {
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "language": "fr",
+        "before": "Pour compter les boules distinctes de couleur `b` dans `x :: l`, pars de leur nombre dans `l`. La règle suppose que `x` ne figure pas dans la liste initiale. Ajoute un si la nouvelle boule est de couleur `b` et zéro sinon.",
+        "after": "Pour compter les boules distinctes de couleur `b` dans `x :: l`, partez de leur nombre dans `l`. La règle suppose que `x` ne figure pas dans la liste initiale. Ajoutez un si la nouvelle boule est de couleur `b` et zéro sinon."
+      },
+      {
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "language": "ko",
+        "before": "색이 `b`인 서로 다른 공이 `x :: l`에 몇 개 있는지 세려면 먼저 `l`에서 그 개수를 구하세요. 이 규칙은 원래 목록에 `x`이 없을 때 적용됩니다. 새 공의 색이 `b`이면 1을 더하고, 아니면 0을 더하세요.",
+        "after": "색이 `b`인 서로 다른 공이 `x :: l`에 몇 개 있는지 세려면 먼저 `l`에서 그 개수를 구하세요. 이 규칙은 원래 목록에 `x`가 없을 때 적용됩니다. 새 공의 색이 `b`이면 1을 더하고, 아니면 0을 더하세요."
+      }
+    ],
+    "passed": true
+  },
+  "native": {
+    "game": "pfaffelh/probability-game",
+    "revision": "a2d7427fa50479c4537e157672bdca14cf921034",
+    "levels": [
+      {
+        "level": "Discrete/1",
+        "completed": true,
+        "seconds": 4.555
+      },
+      {
+        "level": "Hypergeometric/13",
+        "completed": true,
+        "seconds": 2.927
+      },
+      {
+        "level": "Discrete/1",
+        "completed": true,
+        "seconds": 0.339
+      },
+      {
+        "level": "Hypergeometric/13",
+        "completed": true,
+        "seconds": 1.988
+      }
+    ],
+    "world_negative_cases": 2,
+    "level_negative_cases": 2,
+    "revisit_passed": true,
+    "passed": true,
+    "engine": "native Lean v4.36.0",
+    "game_pack": "/nix/store/pl2xsjxbc810v0s1mrvl1mncmdambsc9-game-probability-game-a2d7427fa504",
+    "lean": "/nix/store/psavqc9nbz7vgb8rrskj97h1013n7dl3-lean-toolchain-4.36.0/bin/lean",
+    "hashes": {
+      ".lake/gamedata/level__Discrete__1.json": "efa3aee7c02bb012690496872715c73c49f1dcac04ea5f3172825c2175afaf89",
+      "Game/Levels/Discrete/L01.lean": "8bc031afd3dd70abfea1a61bfa1e50d3b71399760a348eea5c716639be315f2a",
+      ".lake/gamedata/level__Hypergeometric__13.json": "d7449a69da8604a9e9911221b545967cfd9eb3f4e3f161a176905af2c5c15549",
+      "Game/Levels/Hypergeometric/L13.lean": "aa09a08e8e66917411a02f187d28324dfa11f8ba1212d8df559b375897e543ad",
+      ".lake/gamedata/doc__theorem__ProbGame.prob_iff.json": "d3a55aabd6889eb540eeaffa2ee7f2327cc2bc2ccdd040b17fdadb47f85d73b7",
+      ".lake/gamedata/doc__theorem__ProbGame.card_isLeft_mem_cons.json": "ea44882bde764af3a61411d1f4ee5e5b0babf2f95ca322a3df0fbee6c413720f"
+    },
+    "scope": "One shared GameServer instance. Empty, invalid and reference at each of two affected levels, revisit both then the standard additional first-level revisit."
+  },
+  "translationCatalogs": {
+    "template": "/nix/store/pl2xsjxbc810v0s1mrvl1mncmdambsc9-game-probability-game-a2d7427fa504/templates/pfaffelh/probability-game/Game.pot",
+    "languages": [
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ko",
+      "pt-BR",
+      "ru",
+      "uk",
+      "zh"
+    ],
+    "complete": true,
+    "passed": true
+  },
+  "inventory": {
+    "game": "pfaffelh/probability-game",
+    "bundle": "/nix/store/32wn99f4kmp21ikk2ynslgllqd0911lg-lean-offline-web",
+    "metadata": [
+      {
+        "lang": "en",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "Suppose the set of outcomes is finite and each individual outcome is measurable, as in `Bool` or `Fin n`. Then `IsProbabilityMeasure P` means that the masses of all points add up to one."
+      },
+      {
+        "lang": "ru",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "Пусть множество исходов конечно и каждый отдельный исход образует измеримое множество, как в `Bool` или `Fin n`. Тогда условие `IsProbabilityMeasure P` означает, что сумма масс всех точек равна единице."
+      },
+      {
+        "lang": "uk",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "Нехай множина результатів скінченна й кожен окремий результат утворює вимірну множину, як у `Bool` або `Fin n`. Тоді умова `IsProbabilityMeasure P` означає, що сума мас усіх точок дорівнює одиниці."
+      },
+      {
+        "lang": "de",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "Es gebe nur endlich viele Ergebnisse, und jedes einzelne sei messbar, wie bei `Bool` oder `Fin n`. Dann bedeutet `IsProbabilityMeasure P`, dass die Summe der Massen aller Punkte eins ist."
+      },
+      {
+        "lang": "es",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "Supón que hay un número finito de resultados y que cada uno es medible, como en `Bool` o `Fin n`. Entonces `IsProbabilityMeasure P` significa que las masas de todos los puntos suman uno."
+      },
+      {
+        "lang": "fr",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "Supposons que les issues soient en nombre fini et que chacune soit mesurable, comme dans `Bool` ou `Fin n`. Alors `IsProbabilityMeasure P` signifie que la somme des masses de tous les points vaut un."
+      },
+      {
+        "lang": "it",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "Supponi che gli esiti siano in numero finito e che ciascuno sia misurabile, come in `Bool` o `Fin n`. Allora `IsProbabilityMeasure P` significa che la somma delle masse di tutti i punti è uno."
+      },
+      {
+        "lang": "ko",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "`Bool`이나 `Fin n`처럼 가능한 결과가 유한 개이고 각 결과 하나만으로 이루어진 집합이 가측이라고 합시다. 이때 `IsProbabilityMeasure P`는 모든 점의 질량을 더하면 1이 된다는 뜻입니다."
+      },
+      {
+        "lang": "pt-BR",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "Suponha que haja um número finito de resultados e que cada um seja mensurável, como em `Bool` ou `Fin n`. Então `IsProbabilityMeasure P` significa que a soma das massas de todos os pontos é um."
+      },
+      {
+        "lang": "zh",
+        "name": "ProbGame.prob_iff",
+        "world": "Discrete",
+        "level": 1,
+        "text": "假设结果只有有限个，并且每个结果构成的单点集都是可测的，例如 `Bool` 或 `Fin n` 就满足这些条件。这时，`IsProbabilityMeasure P` 表示所有点的质量之和为一。"
+      },
+      {
+        "lang": "en",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "To count distinct balls of colour `b` in `x :: l`, start with the count in `l`. The rule assumes that `x` is absent from the original list. Add one if the new ball has colour `b` and zero otherwise."
+      },
+      {
+        "lang": "ru",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "Чтобы подсчитать разные шары цвета `b` в списке `x :: l`, возьмите число таких шаров в `l`. Правило предполагает, что шара `x` в исходном списке нет. Если цвет нового шара — `b`, прибавьте единицу, иначе оставьте число без изменения."
+      },
+      {
+        "lang": "uk",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "Щоб порахувати різні кулі кольору `b` у списку `x :: l`, візьміть кількість таких куль у `l`. Правило передбачає, що кулі `x` у початковому списку немає. Якщо колір нової кулі — `b`, додайте одиницю, інакше залиште кількість без змін."
+      },
+      {
+        "lang": "de",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "Um die verschiedenen Kugeln der Farbe `b` in `x :: l` zu zählen, gehe von ihrer Anzahl in `l` aus. Die Regel setzt voraus, dass `x` in der ursprünglichen Liste nicht vorkommt. Hat die neue Kugel die Farbe `b`, addiere eins, sonst null."
+      },
+      {
+        "lang": "es",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "Para contar las bolas distintas de color `b` en `x :: l`, parte de su número en `l`. La regla supone que `x` no aparece en la lista original. Suma uno si la nueva bola es de color `b` y cero en caso contrario."
+      },
+      {
+        "lang": "fr",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "Pour compter les boules distinctes de couleur `b` dans `x :: l`, partez de leur nombre dans `l`. La règle suppose que `x` ne figure pas dans la liste initiale. Ajoutez un si la nouvelle boule est de couleur `b` et zéro sinon."
+      },
+      {
+        "lang": "it",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "Per contare le palline distinte di colore `b` in `x :: l`, parti dal loro numero in `l`. La regola presuppone che `x` non compaia nella lista iniziale. Aggiungi uno se la nuova pallina è di colore `b` e zero altrimenti."
+      },
+      {
+        "lang": "ko",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "색이 `b`인 서로 다른 공이 `x :: l`에 몇 개 있는지 세려면 먼저 `l`에서 그 개수를 구하세요. 이 규칙은 원래 목록에 `x`가 없을 때 적용됩니다. 새 공의 색이 `b`이면 1을 더하고, 아니면 0을 더하세요."
+      },
+      {
+        "lang": "pt-BR",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "Para contar as bolas distintas de cor `b` em `x :: l`, comece pela quantidade dessas bolas em `l`. A regra pressupõe que `x` não aparece na lista original. Some um se a nova bola for de cor `b` e zero caso contrário."
+      },
+      {
+        "lang": "zh",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "world": "Hypergeometric",
+        "level": 13,
+        "text": "要计算颜色为 `b` 的不同球在 `x :: l` 中有多少个，先数出 `l` 中这样的球有多少个。这条规则的前提是原列表中没有 `x`。如果新球的颜色为 `b`，就加一，否则数量不变。"
+      }
+    ],
+    "rendered": [
+      {
+        "lang": "en",
+        "name": "ProbGame.prob_iff",
+        "text": "Suppose the set of outcomes is finite and each individual outcome is measurable, as in Bool or Fin n. Then IsProbabilityMeasure P means that the masses of all points add up to one.",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "en",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "To count distinct balls of colour b in x :: l, start with the count in l. The rule assumes that x is absent from the original list. Add one if the new ball has colour b and zero otherwise.",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      },
+      {
+        "lang": "ru",
+        "name": "ProbGame.prob_iff",
+        "text": "Пусть множество исходов конечно и каждый отдельный исход образует измеримое множество, как в Bool или Fin n. Тогда условие IsProbabilityMeasure P означает, что сумма масс всех точек равна единице.",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "ru",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "Чтобы подсчитать разные шары цвета b в списке x :: l, возьмите число таких шаров в l. Правило предполагает, что шара x в исходном списке нет. Если цвет нового шара — b, прибавьте единицу, иначе оставьте число без изменения.",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      },
+      {
+        "lang": "uk",
+        "name": "ProbGame.prob_iff",
+        "text": "Нехай множина результатів скінченна й кожен окремий результат утворює вимірну множину, як у Bool або Fin n. Тоді умова IsProbabilityMeasure P означає, що сума мас усіх точок дорівнює одиниці.",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "uk",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "Щоб порахувати різні кулі кольору b у списку x :: l, візьміть кількість таких куль у l. Правило передбачає, що кулі x у початковому списку немає. Якщо колір нової кулі — b, додайте одиницю, інакше залиште кількість без змін.",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      },
+      {
+        "lang": "de",
+        "name": "ProbGame.prob_iff",
+        "text": "Es gebe nur endlich viele Ergebnisse, und jedes einzelne sei messbar, wie bei Bool oder Fin n. Dann bedeutet IsProbabilityMeasure P, dass die Summe der Massen aller Punkte eins ist.",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "de",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "Um die verschiedenen Kugeln der Farbe b in x :: l zu zählen, gehe von ihrer Anzahl in l aus. Die Regel setzt voraus, dass x in der ursprünglichen Liste nicht vorkommt. Hat die neue Kugel die Farbe b, addiere eins, sonst null.",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      },
+      {
+        "lang": "es",
+        "name": "ProbGame.prob_iff",
+        "text": "Supón que hay un número finito de resultados y que cada uno es medible, como en Bool o Fin n. Entonces IsProbabilityMeasure P significa que las masas de todos los puntos suman uno.",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "es",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "Para contar las bolas distintas de color b en x :: l, parte de su número en l. La regla supone que x no aparece en la lista original. Suma uno si la nueva bola es de color b y cero en caso contrario.",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      },
+      {
+        "lang": "fr",
+        "name": "ProbGame.prob_iff",
+        "text": "Supposons que les issues soient en nombre fini et que chacune soit mesurable, comme dans Bool ou Fin n. Alors IsProbabilityMeasure P signifie que la somme des masses de tous les points vaut un.",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "fr",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "Pour compter les boules distinctes de couleur b dans x :: l, partez de leur nombre dans l. La règle suppose que x ne figure pas dans la liste initiale. Ajoutez un si la nouvelle boule est de couleur b et zéro sinon.",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      },
+      {
+        "lang": "it",
+        "name": "ProbGame.prob_iff",
+        "text": "Supponi che gli esiti siano in numero finito e che ciascuno sia misurabile, come in Bool o Fin n. Allora IsProbabilityMeasure P significa che la somma delle masse di tutti i punti è uno.",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "it",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "Per contare le palline distinte di colore b in x :: l, parti dal loro numero in l. La regola presuppone che x non compaia nella lista iniziale. Aggiungi uno se la nuova pallina è di colore b e zero altrimenti.",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      },
+      {
+        "lang": "ko",
+        "name": "ProbGame.prob_iff",
+        "text": "Bool이나 Fin n처럼 가능한 결과가 유한 개이고 각 결과 하나만으로 이루어진 집합이 가측이라고 합시다. 이때 IsProbabilityMeasure P는 모든 점의 질량을 더하면 1이 된다는 뜻입니다.",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "ko",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "색이 b인 서로 다른 공이 x :: l에 몇 개 있는지 세려면 먼저 l에서 그 개수를 구하세요. 이 규칙은 원래 목록에 x가 없을 때 적용됩니다. 새 공의 색이 b이면 1을 더하고, 아니면 0을 더하세요.",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      },
+      {
+        "lang": "pt-BR",
+        "name": "ProbGame.prob_iff",
+        "text": "Suponha que haja um número finito de resultados e que cada um seja mensurável, como em Bool ou Fin n. Então IsProbabilityMeasure P significa que a soma das massas de todos os pontos é um.",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "pt-BR",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "Para contar as bolas distintas de cor b em x :: l, comece pela quantidade dessas bolas em l. A regra pressupõe que x não aparece na lista original. Some um se a nova bola for de cor b e zero caso contrário.",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      },
+      {
+        "lang": "zh",
+        "name": "ProbGame.prob_iff",
+        "text": "假设结果只有有限个，并且每个结果构成的单点集都是可测的，例如 Bool 或 Fin n 就满足这些条件。这时，IsProbabilityMeasure P 表示所有点的质量之和为一。",
+        "code": [
+          "Bool",
+          "Fin n",
+          "IsProbabilityMeasure P"
+        ],
+        "statement": " {α} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] (P : MeasureTheory.Measure α) :\n  MeasureTheory.IsProbabilityMeasure P ↔ ∑ a, P {a} = 1"
+      },
+      {
+        "lang": "zh",
+        "name": "ProbGame.card_isLeft_mem_cons",
+        "text": "要计算颜色为 b 的不同球在 x :: l 中有多少个，先数出 l 中这样的球有多少个。这条规则的前提是原列表中没有 x。如果新球的颜色为 b，就加一，否则数量不变。",
+        "code": [
+          "b",
+          "x :: l",
+          "l",
+          "x",
+          "b"
+        ],
+        "statement": " {t f} {x} {l} (hx : x ∉ l) (b : Bool) :\n  {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ x :: l}.card =\n    {a ∈ ProbGame.urn t f | a.isLeft = b ∧ a ∈ l}.card + if x.isLeft = b then 1 else 0"
+      }
+    ],
+    "offOrigin": [],
+    "contentVersion": "4feea3d8680c56c5",
+    "passed": true
+  },
+  "initialBrowserAPIProbe": {
+    "web": "/nix/store/32wn99f4kmp21ikk2ynslgllqd0911lg-lean-offline-web",
+    "contentVersion": "4feea3d8680c56c5",
+    "chromium": "Chrome/159.0.8154.58",
+    "fixture_only": false,
+    "source_metadata_hashes_equal": true,
+    "results": [
+      {
+        "key": "references",
+        "seconds": 179.247,
+        "exit_code": 1,
+        "command": [
+          "node",
+          "/home/user/leanapp/web/tests/browser-catalog.mjs",
+          "http://localhost:8791/?lang=en",
+          "/home/user/leanapp/build/release-0.10.2/probability/browser-cases.json",
+          "--game=pfaffelh/probability-game"
+        ]
+      },
+      {
+        "key": "inventory",
+        "seconds": 28.223,
+        "exit_code": 0,
+        "command": [
+          "node",
+          "/home/user/leanapp/build/release-0.10.2/probability/inventory.mjs",
+          "http://localhost:8791/",
+          "/nix/store/32wn99f4kmp21ikk2ynslgllqd0911lg-lean-offline-web"
+        ]
+      }
+    ],
+    "passed": false
+  },
+  "freshBrowserUI": {
+    "cases": [
+      {
+        "label": "pfaffelh/probability-game/Bool/1",
+        "steps": [
+          {
+            "i": 0,
+            "visible": "A wire transmits its input unchanged. Compare the two sides before doing any case analysis.",
+            "entered": "rfl",
+            "hidden": [
+              "The two sides have the same value after reducing definitions.",
+              "Try `rfl`."
+            ],
+            "goals": 1
+          }
+        ],
+        "source_sha256": "87394ab7061bfeca8b63f2f6e0224d9853e1e068357d792a3f640e97e80d9b02",
+        "table": {
+          "cells": [
+            [
+              "x",
+              "Output"
+            ],
+            [
+              "false",
+              "false"
+            ],
+            [
+              "true",
+              "true"
+            ]
+          ],
+          "tableRight": 341.5,
+          "parentRight": 341.5
+        },
+        "completed": true,
+        "persistedHelp": [
+          0,
+          0
+        ]
+      },
+      {
+        "label": "pfaffelh/probability-game/Discrete/6",
+        "steps": [
+          {
+            "i": 0,
+            "visible": "Compare the two measures at an arbitrary single point.",
+            "entered": "ext b",
+            "hidden": [
+              "Try `ext x`."
+            ],
+            "goals": 1
+          },
+          {
+            "i": 1,
+            "visible": "Separate the possible values and check each branch.",
+            "entered": "cases b",
+            "hidden": [
+              "Try `cases b`."
+            ],
+            "goals": 1
+          },
+          {
+            "i": 2,
+            "visible": "Look for a matching side of an equality. A left arrow rewrites in the reverse direction.",
+            "entered": "rw [mass_not P false, mass_not Q false, Bool.not_false, h]",
+            "hidden": [
+              "Try `rw [mass_not P false, mass_not Q false, Bool.not_false, h]`."
+            ],
+            "goals": 2
+          },
+          {
+            "i": 3,
+            "visible": "Find a fact whose conclusion matches the current goal.",
+            "entered": "exact h",
+            "hidden": [
+              "Try `exact h`."
+            ],
+            "goals": 1
+          }
+        ],
+        "source_sha256": "5cc0ac00b19ef7fc6e730c843e6f2d1c5f035a44c0a08bdce73e9d6ecdd55f8f",
+        "completed": true,
+        "persistedHelp": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "status": "passed",
+    "revisit": true,
+    "unobservedWorkers": [],
+    "external": []
+  },
+  "freshBrowserUIRun": {
+    "exit_code": 0,
+    "seconds": 220.708,
+    "web": "/nix/store/32wn99f4kmp21ikk2ynslgllqd0911lg-lean-offline-web"
+  },
+  "reader": {
+    "start": "2026-12-25T03:59:52+00:00",
+    "webStore": "/nix/store/32wn99f4kmp21ikk2ynslgllqd0911lg-lean-offline-web",
+    "drv": "/nix/store/mck77wcwm7i7vy3l25bh5fafmgzdkg1x-lean-offline-web.drv",
+    "preview": "/home/user/leanapp/build/reading/review-adf9b45/dist",
+    "nixReader": "/nix/store/bahlzmgcy7k9954lpws45h9myh90q9jp-lean-offline-reading-course",
+    "readerSource": "adf9b45c04f1f326246031bccdb37cf67c3a5ad5",
+    "checkout": "77e0d6cc7b4191b31154e4db7a0c599ffb03e2e5",
+    "runtimeSHA256": "2f43f0c228beb787306998d51c8b41a8d01104e387896194c2978b6a88960578",
+    "readerAssetsSHA256": {
+      "APACHE-LICENSE.txt": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "Examples.lean": "883404132462c921d1632f887bdfc4b3b150e0756f2a36943a40bc95eb94087d",
+      "NOTICES.txt": "59557bcd196c322adcb7da0894514167e5802dc00c5986aaf6efab9ca1e7c940",
+      "ORIGINAL-MIT-LICENSE.txt": "401fccc98b8ffbce2cd7b2ff6620db2649ffc2addff205a9ebeb43a6ee74916b",
+      "app.js": "f4b74e8341232ce0e7be548d9a6957178fb031d8a3b21edbb6582b6b32830a0e",
+      "course.json": "752e4a5ab2b59381780dde0772e7c0aa87f3c29a51a284fbe4433cd9580bb427",
+      "fonts/DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+      "fonts/LICENSE.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "fonts/NOTO-OFL.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "fonts/reader-ko.woff2": "aa659b8177b738ed01fd8d7204ced80aa5c1c906192b4df2629073548180c91c",
+      "fonts/reader-zh.woff2": "087f06caf2cff051abb97e1b51bb8845561aef7f303cd7230cca0d134c74fc54",
+      "index.html": "1932bf0350ff6077a5be103b8c3d437e0c4985ed7065ccbcc3b23e3fd387503c",
+      "style.css": "6dc08de0661694720e2afdac306072264ea17e460d189c2be999cc4f38ddcaaf"
+    },
+    "course": {
+      "lessons": 48,
+      "questions": 93,
+      "terms": 56,
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ko",
+        "pt-BR",
+        "ru",
+        "uk",
+        "zh"
+      ]
+    },
+    "chromium": "Chromium 159.0.8154.58",
+    "previewAcceptedGrades": 930,
+    "root": {
+      "script": "/home/user/leanapp/reading/tests/integration.mjs",
+      "scriptSHA256": "80c74dda550163c339684d9e2c7a204e98a0e1962d083dd461d329ffb840125d",
+      "log": "/home/user/leanapp/build/release-0.10.2/reader-final/root.log",
+      "elapsedSeconds": 12.57,
+      "base": "http://127.0.0.1:8785/",
+      "pageRequests": 227,
+      "readerPageRequests": 9,
+      "behavior": {
+        "errors": [],
+        "language": "ru",
+        "returnLanguage": "pt-BR",
+        "notebookRoundTrip": true,
+        "copy": true,
+        "readerBeforeGameGroups": true,
+        "readerStartsLean": false,
+        "status": "passed"
+      },
+      "staticRequests": 246,
+      "statusCounts": {
+        "200": 213,
+        "404": 33
+      },
+      "readerStaticPaths": {
+        "/reading/index.html": 2,
+        "/reading/app.js": 2,
+        "/reading/style.css": 2,
+        "/reading/course.json": 2,
+        "/reading/fonts/DejaVuSansMono.ttf": 1
+      },
+      "httpErrorsByPath": {
+        "/content/games/jadabouhawili/knightsandknaves-lean4game/.i18n/en/Game.json": 2,
+        "/content/games/k88-b/numbertheorygame/.i18n/en/Game.json": 2,
+        "/content/games/emilyriehl/reintroductiontoproofs/.i18n/en/Game.json": 2,
+        "/content/games/linglib-community/heim-kratzer-lean4/.i18n/en/Game.json": 2,
+        "/content/games/artdol/microeconomicsgame/.i18n/en/Game.json": 2,
+        "/content/games/pfaffelh/probability-game/.i18n/en/Game.json": 2,
+        "/content/games/leanoffline/gametheorygame/.i18n/en/Game.json": 2,
+        "/content/games/leanoffline/bitcoingame/.i18n/en/Game.json": 1,
+        "/content/games/andrewpringle/lean-server-vector-calculus-game/.i18n/en/Game.json": 1,
+        "/content/games/tachyonicbytes/lean4physics-game/.i18n/en/Game.json": 1,
+        "/content/games/tachyonicbytes/lean4quantum-game/.i18n/en/Game.json": 1,
+        "/content/games/leanprover-community/nng4/.i18n/pt/Game.json": 1,
+        "/content/games/trequetrum/lean4game-logic/.i18n/pt/Game.json": 1,
+        "/content/games/djvelleman/stg4/.i18n/pt/Game.json": 1,
+        "/content/games/jadabouhawili/knightsandknaves-lean4game/.i18n/pt/Game.json": 1,
+        "/content/games/k88-b/numbertheorygame/.i18n/pt/Game.json": 1,
+        "/content/games/mmasdeu/geometry/.i18n/pt/Game.json": 1,
+        "/content/games/emilyriehl/reintroductiontoproofs/.i18n/pt/Game.json": 1,
+        "/content/games/emilyriehl/verbosereintroductiontoproofs/.i18n/pt/Game.json": 1,
+        "/content/games/hhu-adam/robo/.i18n/pt/Game.json": 1,
+        "/content/games/linglib-community/heim-kratzer-lean4/.i18n/pt/Game.json": 1,
+        "/content/games/zrtmrh/linearalgebragame/.i18n/pt/Game.json": 1,
+        "/content/games/peterqjd/abstractalgebragame/.i18n/pt/Game.json": 1,
+        "/content/games/artdol/microeconomicsgame/.i18n/pt/Game.json": 1,
+        "/content/games/pfaffelh/probability-game/.i18n/pt/Game.json": 1,
+        "/content/games/leanoffline/gametheorygame/.i18n/pt/Game.json": 1
+      },
+      "engineAndLibraryRequests": 0
+    },
+    "prefix": {
+      "script": "/home/user/leanapp/reading/tests/integration.mjs",
+      "scriptSHA256": "80c74dda550163c339684d9e2c7a204e98a0e1962d083dd461d329ffb840125d",
+      "log": "/home/user/leanapp/build/release-0.10.2/reader-final/prefix.log",
+      "elapsedSeconds": 8.15,
+      "base": "http://127.0.0.1:8786/lean-offline/",
+      "pageRequests": 228,
+      "readerPageRequests": 10,
+      "behavior": {
+        "errors": [],
+        "language": "ru",
+        "returnLanguage": "pt-BR",
+        "notebookRoundTrip": true,
+        "copy": true,
+        "readerBeforeGameGroups": true,
+        "readerStartsLean": false,
+        "status": "passed"
+      },
+      "staticRequests": 158,
+      "statusCounts": {
+        "200": 116,
+        "304": 11,
+        "404": 31
+      },
+      "readerStaticPaths": {
+        "/lean-offline/reading/index.html": 2,
+        "/lean-offline/reading/app.js": 1,
+        "/lean-offline/reading/style.css": 1,
+        "/lean-offline/reading/course.json": 1,
+        "/lean-offline/reading/fonts/DejaVuSansMono.ttf": 1
+      },
+      "httpErrorsByPath": {
+        "/lean-offline/content/games/jadabouhawili/knightsandknaves-lean4game/.i18n/en/Game.json": 2,
+        "/lean-offline/content/games/k88-b/numbertheorygame/.i18n/en/Game.json": 2,
+        "/lean-offline/content/games/emilyriehl/reintroductiontoproofs/.i18n/en/Game.json": 2,
+        "/lean-offline/content/games/linglib-community/heim-kratzer-lean4/.i18n/en/Game.json": 2,
+        "/lean-offline/content/games/artdol/microeconomicsgame/.i18n/en/Game.json": 2,
+        "/lean-offline/content/games/pfaffelh/probability-game/.i18n/en/Game.json": 2,
+        "/lean-offline/content/games/leanoffline/gametheorygame/.i18n/en/Game.json": 1,
+        "/lean-offline/content/games/leanoffline/bitcoingame/.i18n/en/Game.json": 1,
+        "/lean-offline/content/games/andrewpringle/lean-server-vector-calculus-game/.i18n/en/Game.json": 1,
+        "/lean-offline/content/games/tachyonicbytes/lean4physics-game/.i18n/en/Game.json": 1,
+        "/lean-offline/content/games/tachyonicbytes/lean4quantum-game/.i18n/en/Game.json": 1,
+        "/lean-offline/content/games/leanprover-community/nng4/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/trequetrum/lean4game-logic/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/djvelleman/stg4/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/jadabouhawili/knightsandknaves-lean4game/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/k88-b/numbertheorygame/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/mmasdeu/geometry/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/emilyriehl/reintroductiontoproofs/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/emilyriehl/verbosereintroductiontoproofs/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/hhu-adam/robo/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/linglib-community/heim-kratzer-lean4/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/zrtmrh/linearalgebragame/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/peterqjd/abstractalgebragame/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/pfaffelh/probability-game/.i18n/pt/Game.json": 1,
+        "/lean-offline/content/games/artdol/microeconomicsgame/.i18n/pt/Game.json": 1
+      },
+      "engineAndLibraryRequests": 0
+    },
+    "bridge": {
+      "script": "/home/user/leanapp/reading/tests/bridge.mjs",
+      "scriptSHA256": "e6f2a797bc15ffe9801fcb3c4bf56967e7832735280ae5917ffee2c7de9d1d45",
+      "log": "/home/user/leanapp/build/release-0.10.2/reader-final/bridge.log",
+      "elapsedSeconds": 5.81,
+      "scriptUnderTestSHA256": "25d884cdc82d1cb3ccbab0dda692ce781e12928f0010020effb4e88889b084cd"
+    },
+    "fonts": {
+      "script": "/home/user/leanapp/research/check_reader_fonts.mjs",
+      "scriptSHA256": "e96d184cab5c7939d4204d5b3f2d2c9af2788c2d66c14746a754e2093742d7b8",
+      "log": "/home/user/leanapp/build/release-0.10.2/reader-final/fonts.log",
+      "elapsedSeconds": 2.83
+    },
+    "grading": {
+      "script": "/home/user/leanapp/build/release-0.10.2/reader-final/grade-edits.mjs",
+      "scriptSHA256": "4c4ce5b8c97828b0443153fe0d6e984c57ed69b51bd2d509c383af1c69f3910c",
+      "log": "/home/user/leanapp/build/release-0.10.2/reader-final/mobile.log",
+      "elapsedSeconds": 16.42,
+      "locales": 10,
+      "lessons": [
+        "first-entry",
+        "type-argument",
+        "goal-view",
+        "rewrite"
+      ],
+      "wrong": 40,
+      "correct": 40,
+      "hints": 120,
+      "stored": 40
+    },
+    "allRootRequests": {
+      "staticRequests": 331,
+      "statusCounts": {
+        "200": 298,
+        "404": 33
+      },
+      "readerStaticPaths": {
+        "/reading/index.html": 18,
+        "/reading/app.js": 18,
+        "/reading/style.css": 20,
+        "/reading/course.json": 18,
+        "/reading/fonts/DejaVuSansMono.ttf": 16,
+        "/reading/fonts/reader-zh.woff2": 2,
+        "/reading/fonts/reader-ko.woff2": 2
+      },
+      "httpErrorsByPath": {
+        "/content/games/jadabouhawili/knightsandknaves-lean4game/.i18n/en/Game.json": 2,
+        "/content/games/k88-b/numbertheorygame/.i18n/en/Game.json": 2,
+        "/content/games/emilyriehl/reintroductiontoproofs/.i18n/en/Game.json": 2,
+        "/content/games/linglib-community/heim-kratzer-lean4/.i18n/en/Game.json": 2,
+        "/content/games/artdol/microeconomicsgame/.i18n/en/Game.json": 2,
+        "/content/games/pfaffelh/probability-game/.i18n/en/Game.json": 2,
+        "/content/games/leanoffline/gametheorygame/.i18n/en/Game.json": 2,
+        "/content/games/leanoffline/bitcoingame/.i18n/en/Game.json": 1,
+        "/content/games/andrewpringle/lean-server-vector-calculus-game/.i18n/en/Game.json": 1,
+        "/content/games/tachyonicbytes/lean4physics-game/.i18n/en/Game.json": 1,
+        "/content/games/tachyonicbytes/lean4quantum-game/.i18n/en/Game.json": 1,
+        "/content/games/leanprover-community/nng4/.i18n/pt/Game.json": 1,
+        "/content/games/trequetrum/lean4game-logic/.i18n/pt/Game.json": 1,
+        "/content/games/djvelleman/stg4/.i18n/pt/Game.json": 1,
+        "/content/games/jadabouhawili/knightsandknaves-lean4game/.i18n/pt/Game.json": 1,
+        "/content/games/k88-b/numbertheorygame/.i18n/pt/Game.json": 1,
+        "/content/games/mmasdeu/geometry/.i18n/pt/Game.json": 1,
+        "/content/games/emilyriehl/reintroductiontoproofs/.i18n/pt/Game.json": 1,
+        "/content/games/emilyriehl/verbosereintroductiontoproofs/.i18n/pt/Game.json": 1,
+        "/content/games/hhu-adam/robo/.i18n/pt/Game.json": 1,
+        "/content/games/linglib-community/heim-kratzer-lean4/.i18n/pt/Game.json": 1,
+        "/content/games/zrtmrh/linearalgebragame/.i18n/pt/Game.json": 1,
+        "/content/games/peterqjd/abstractalgebragame/.i18n/pt/Game.json": 1,
+        "/content/games/artdol/microeconomicsgame/.i18n/pt/Game.json": 1,
+        "/content/games/pfaffelh/probability-game/.i18n/pt/Game.json": 1,
+        "/content/games/leanoffline/gametheorygame/.i18n/pt/Game.json": 1
+      },
+      "engineAndLibraryRequests": 0
+    },
+    "status": "passed",
+    "finished": "2026-12-25T04:00:40+00:00",
+    "scope": "Shared static production site viewed in Chromium, root and headerless prefix. The injected Android bridge uses a mock host. Four changed prompts per language checked using DOM actions at 360 x 760. All 930 accepted responses exercised separately on a source preview with identical files. No Android device, proof engine or native speaker testing."
+  },
+  "evidence": [
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/build-result.json",
+      "sha256": "909b81d6812c71ae87a0f321cce842f8bac7ecb66a0ae17d94c1ce10d76aab86"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/artifacts.json",
+      "sha256": "21e2219fb215b123558196d6efcc798efc7ee20d59d9d8a9a055eda8ec88ff96"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/migration-comparison.json",
+      "sha256": "2a300a750a8c244fe1244ff452049db55e8f6253d6a2829b762a780192695595"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/probability/native-results.json",
+      "sha256": "cc45cab0148048822707167388437bc37f5196fd2d24f5b4c26066c0776f4660"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/probability/catalog-checks.json",
+      "sha256": "e74052179fdf293acecb77f72717d56eabc7e46fecafa977b2fe5bd4942a0dd9"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/probability/inventory-results.json",
+      "sha256": "6e47742d3dd409dc7a63a0a8b8e12cfe8652ff4b0b9edad23a653621042ec6f6"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/probability/browser-results.json",
+      "sha256": "d0ad0d95a052aa3d0df5d20cc45b9b555f2a54f75b30b147d626684b34abb4a3"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/probability/ui-smoke/results.json",
+      "sha256": "5b98ccdb31c2638d7c19ab2632fdfcfd41df20d8fbe5f9d04f6230b245c7f0ae"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/probability/ui-smoke/run.json",
+      "sha256": "647e967cb8c4c5fccf2a82e1180e1266b3698ff2a85bbad462cb803bb40eb5df"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/reader-final/summary.json",
+      "sha256": "8bea4f4aa31ac000477ff0b73db451cad24a795f2cad29ee800e9ef3193dfdc8"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.2/reader-final/production-link.json",
+      "sha256": "fe3ac0b8def285c0b5db8c451f4ba6f385600912a766f6749d5d081ab0711d71"
+    }
+  ],
+  "limits": [
+    "Initial cold browser API proof probe failed with missing Game.checkProof RPC method; cause not established. Fresh UI result is recorded separately.",
+    "Selective browser proof testing, no Android device or emulator run, no native-speaker certification.",
+    "No memory or startup improvements claimed; existing 0.10.0 runtime limitations remain.",
+    "No push or deployment."
+  ]
+}
