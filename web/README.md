@@ -8,7 +8,7 @@ This port is experimental. The default `web` target includes **22 games and
 1,772 levels**. The smaller `web-nng4` target contains the Natural Number Game.
 
 The [Lean reading course](../reading/README.md) appears before the games. Its
-44 core lessons, four optional proof-reading lessons and 93 exercises use the
+105 core lessons, four optional proof-reading lessons and 252 exercises use the
 same offline content as Android. They introduce the language through reading,
 code choices and small completions, with explanations and progressive hints.
 This part opens without starting the WebAssembly engine. The games check proofs
