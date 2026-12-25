@@ -33,6 +33,11 @@ No additional change to the Verbose translations was required. The reader
 changes preserve every nonlocalized field: lesson and term identities,
 order, code, graded answer indices and accepted fragments.
 
+After release 0.10.1 the two Probability corrections were moved from the
+overrides into the English text of
+`content/patches/probability-game/offline-game.patch` and into the nine
+catalogs. Overrides remain for mistakes in upstream texts.
+
 ## Verification and scope
 
 Probability's changed patch contains exactly 245 inventory descriptions
