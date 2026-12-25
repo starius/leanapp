@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-25",
+  "version": "0.10.1",
+  "versionCode": 24,
+  "sourceCommit": "50d35a2",
+  "reviewedClaudeCommits": [
+    "adf9b45",
+    "f4f760d",
+    "4db3c24",
+    "46fa16f"
+  ],
+  "build": {
+    "command": [
+      "nix",
+      "build",
+      ".#web",
+      ".#apk",
+      ".#sign",
+      ".#catalog-tests",
+      ".#web-tests",
+      "--max-jobs",
+      "2",
+      "--cores",
+      "3",
+      "-L",
+      "--out-link",
+      "/home/user/leanapp/build/release-0.10.1/result"
+    ],
+    "exit_code": 0,
+    "seconds": 1425.53
+  },
+  "delivery": {
+    "sourceCommit": "50d35a2",
+    "web": "/nix/store/x517r6b61w12qyqgykjnrd75jd2mrlyc-lean-offline-web",
+    "apk": "/nix/store/sr918p5vfyq0v5bpi00jp7byns657271-lean-offline-0.10.1",
+    "artifacts": [
+      {
+        "path": "/home/user/leanapp/build/lean-offline-0.10.1-unsigned.apk",
+        "bytes": 622431003,
+        "sha256": "12e39cc30a013fa72c7e444ed22a77aa61af7d0f7073195405ac85cfedc4919b"
+      },
+      {
+        "path": "/home/user/leanapp/build/lean-offline-0.10.1.apk",
+        "bytes": 622435899,
+        "sha256": "b786f338af239afc52767097da40f607a99f8b3a2586db3ce6d0b4a78bfae8d4"
+      },
+      {
+        "path": "/home/user/leanapp/build/lean-offline-0.10.1-notices.txt",
+        "bytes": 827098,
+        "sha256": "aa56a9955b7541684fc228e7e4968467fab04369457476a7eff906a02dff632a"
+      }
+    ],
+    "certificateSHA256": "99ae6eb4ce37628d8eb8cf07ef1962bba41b5deb36da082d2a1297ede2ab2b31",
+    "signatureAlignmentAndUnsignedComparison": "passed",
+    "metadata": [
+      "package: name='app.leanoffline' versionCode='24' versionName='0.10.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+      "minSdkVersion:'29'",
+      "targetSdkVersion:'36'",
+      "native-code: 'arm64-v8a'"
+    ],
+    "parity": "22 catalog entries match in order, groups, pins, options, libraries and credits; 7678 JSON/source/image files match across 22 games.\n13 shared reader assets match byte-for-byte, including course and locales."
+  },
+  "checks": {
+    "nixCatalogTests": 93,
+    "nixWebJavaScriptTests": 45,
+    "nixWebPythonTests": 30,
+    "androidReleaseAssembly": "passed",
+    "androidReleaseUnitTests": "passed",
+    "readerNativeAndFontReproduction": "passed",
+    "readerSourcePreviewGradedPairs": 930,
+    "readerPackagedChangedPassageLanguagePairs": 40,
+    "readerPackagedWrongAndCorrectSubmissions": 80,
+    "readerPackagedIndividualHints": 120,
+    "readerSharedAssets": 13,
+    "probabilityNativeAndWasmDistinctLevels": 2,
+    "probabilityEmptyInvalidReferenceAndRevisit": "passed in both engines",
+    "probabilityLocalizedInventoryDomAndApiExpansions": 20,
+    "probabilityProtectedCatalogEntries": 5148,
+    "analysisAndVerboseProtectedCatalogEntries": 16965,
+    "analysisAndVerboseRenderedOverrideVariants": 520
+  },
+  "probabilitySmoke": {
+    "version": "0.10.1",
+    "commit": "50d35a2",
+    "catalog_game": "pfaffelh/probability-game",
+    "revision": "a2d7427fa50479c4537e157672bdca14cf921034",
+    "game_pack": "/nix/store/y3yz6m3f395znmn3ivwp16z9wz9rg9wa-game-probability-game-a2d7427fa504",
+    "web": "/nix/store/x517r6b61w12qyqgykjnrd75jd2mrlyc-lean-offline-web",
+    "web_content_version": "8909006da0453cee",
+    "levels": [
+      "Discrete/1",
+      "Hypergeometric/13"
+    ],
+    "native": "SharedSession via Game.checkProof on Lean 4.36.0 Nix game pack",
+    "browser": "WebAssembly on Chrome/159.0.8154.58, packaged release served by web/serve.py on loopback",
+    "checks_each_engine": {
+      "empty_leaves_goals": 2,
+      "invalid_rejected": 2,
+      "first_reference": 2,
+      "successful_revisits": [
+        "Discrete/1",
+        "Hypergeometric/13",
+        "Discrete/1"
+      ]
+    },
+    "browser_results": {
+      "catalog_tiles_and_cover_urls": 22,
+      "proof_requests_local": true,
+      "theorems": [
+        "ProbGame.card_isLeft_mem_cons",
+        "ProbGame.prob_iff"
+      ],
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ko",
+        "pt-BR",
+        "ru",
+        "uk",
+        "zh"
+      ],
+      "localized_browser_API_entries": 20,
+      "rendered_inventory_entries": 20,
+      "verified": [
+        "rendered explanatory text",
+        "each literal code token",
+        "displayed Lean statement",
+        "source world and level in API"
+      ],
+      "native_game_staged_web_hashes_equal": {
+        ".lake/gamedata/level__Discrete__1.json": "efa3aee7c02bb012690496872715c73c49f1dcac04ea5f3172825c2175afaf89",
+        "Game/Levels/Discrete/L01.lean": "8bc031afd3dd70abfea1a61bfa1e50d3b71399760a348eea5c716639be315f2a",
+        ".lake/gamedata/level__Hypergeometric__13.json": "d7449a69da8604a9e9911221b545967cfd9eb3f4e3f161a176905af2c5c15549",
+        "Game/Levels/Hypergeometric/L13.lean": "aa09a08e8e66917411a02f187d28324dfa11f8ba1212d8df559b375897e543ad",
+        ".lake/gamedata/doc__theorem__ProbGame.prob_iff.json": "ef4310ea8ca7c900bef5a2aeaba5d8db75d7c9e9764aa3e4d98a7857216ccd3b",
+        ".lake/gamedata/doc__theorem__ProbGame.card_isLeft_mem_cons.json": "a88c8fe05d079f63a60782f608c82a9742c25e407e6b16be889347e7efbae1ea"
+      }
+    },
+    "seconds": {
+      "references": 338.516,
+      "inventory": 33.211
+    },
+    "scope": "Two distinct levels. One browser references run with a cold profile and simultaneous APK packaging. Inventory clicked through the game overview. No Android device or native-speaker checks.",
+    "record_sha256": {
+      "native-results.json": "2b36d0a943fb3b92eef292a6cf8e52f9c4392360eb52d31e5a7d238161692992",
+      "browser-results.json": "45055f191cdc28c729f4187c10bbd5d46aeeca9f86ff5e7ca318ccda5f695e79",
+      "inventory-results.json": "5774b37b572e4eafa1cd7cf203c12349261ec97fe540a801088f6b224ed15d69",
+      "references.log": "57730d5901574e1f3fdca24729e01144353c9df91747f69a8270e377a5b588b2",
+      "inventory.log": "b4273ba87eeedb322c49ee97527c7ef6198ea4fabb7bdab3e95c819466e5af48",
+      "browser-cases.json": "f2bf630a5493f2c8d4bf632b27d7a9955cfc907dc6a45aaf497054dce7471cd7"
+    },
+    "passed": true
+  },
+  "limits": [
+    "No physical Android device or emulator execution.",
+    "The Android bridge was simulated using its actual JavaScript.",
+    "No independent native-speaker or classroom certification; contextual translation review is targeted.",
+    "Lean statements, reference proofs and hints are unchanged. This release does not repeat every previous kernel/browser proof check.",
+    "Existing browser memory and coverage limitations from release 0.10.0 remain; this is not a runtime or performance fix.",
+    "Only the requested APK is delivered; the Nix web output was used for shared-content parity. No new desktop ZIP generated.",
+    "No push, deployment or publication."
+  ],
+  "evidence": [
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/build-result.json",
+      "bytes": 301,
+      "sha256": "ff57f7ff84519065d3bb347246722bbb43926972937beb99ab11cd50275f04fd"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/artifacts.json",
+      "bytes": 1448,
+      "sha256": "de8601638d2da5957f71945d7714282a35cfb3de2115939d10ced0eb04800aec"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/parity.log",
+      "bytes": 208,
+      "sha256": "8cc7a38117f729570096ccbb76fb007ca2fdebee6956fc138c9d2fefb5af3e2f"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/analysis-verbose-review.json",
+      "bytes": 4769,
+      "sha256": "fcc478fb2df0495b65c92a69998a941b53fac2242c691c5c576cc3e5c11e6bd0"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/probability/smoke-summary.json",
+      "bytes": 3069,
+      "sha256": "15b1bb73a8247980ba7e845ae4ed9fd23e4e4a7c5881b5e9255a37ef567461fa"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/probability/native-results.json",
+      "bytes": 1719,
+      "sha256": "2b36d0a943fb3b92eef292a6cf8e52f9c4392360eb52d31e5a7d238161692992"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/reader-final/summary.json",
+      "bytes": 12012,
+      "sha256": "979ef05ecb756cd6a4f59298f5d9db46bc1543f7cf6451506afff88beae88117"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/reader-final/production-link.json",
+      "bytes": 453,
+      "sha256": "e7c39b7eafe9d787d86363729e91e34130710fc6b9780a99cc5b9c5d5cb0dce9"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/reader-final/unsigned_apk_reader.json",
+      "bytes": 1380,
+      "sha256": "c52386e8f96b881fa76bd4423d0576a3e6dc3108674e1b8c74fda28d1fd39d86"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/reader-final/mobile/results.json",
+      "bytes": 10013,
+      "sha256": "02fa0899fa6ff5cc1aff59152f5427c9b1cc944597164bfcf9cd183ff81a6de0"
+    },
+    {
+      "path": "/home/user/leanapp/build/release-0.10.1/reader-final/fonts/platform.json",
+      "bytes": 4957,
+      "sha256": "76ab993a0a12a51ccc1618a63505319b1ff2528226ba7c4473e48db261ba5040"
+    }
+  ]
+}
