@@ -8,24 +8,29 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.10.2. The app has a Lean reading course, games and a Lean console.
+Version 0.11.0. The app has a Lean reading course, games and a Lean console.
 Offline books and importing Lean projects are planned
 ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Read Lean before the games
 
-The reading course appears above the game groups. Its 44 core lessons and four
-optional proof-reading lessons introduce Lean through examples, interpretation
-questions, meaning-to-code choices and small completions. All 93 exercises have
-three progressive hints and feedback for incorrect interpretations. The 56-entry
-Inventory, personal notes, review queue and progress export/import follow the
-reading style of AnTT Reader. No earlier Lean game is required.
+The reading course appears above the game groups. It has five worlds. "Lean
+basics" is the original course of 44 lessons. "Read a specification", "Systems
+that change and fail" and "Audit a contract" add 61 lessons and lead to the
+contract of a small message outbox, which learners read on their own. "First
+proofs" has four optional lessons. All 252 exercises have three progressive
+hints and feedback. The 111-entry Inventory, personal notes, review queue and
+progress export/import follow the reading style of AnTT Reader. No earlier Lean
+game is required, and notebooks from earlier versions keep their place.
 
 The course teaches how to read definitions, types, binders, assumptions and
-conclusions. It grades bundled reading answers and fragments. Arbitrary proof
-submissions are checked in the games and console. Android and desktop receive
-the same reader assets. See [the reader guide](reading/README.md) and
-[its content review](research/lean-reading-course-2026-12-24.md).
+conclusions, then laws inside records, claims about lists, possible histories,
+calls that can fail, machine numbers and what a proof leaves open. It grades
+bundled reading answers and fragments. Arbitrary proof submissions are checked
+in the games and console. Android and desktop receive the same reader assets.
+See [the reader guide](reading/README.md) and the reviews of its
+[first](research/lean-reading-course-2026-12-24.md) and
+[later worlds](research/lean-reading-worlds-2026-12-25.md).
 
 ## Games
 

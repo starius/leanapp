@@ -5,11 +5,13 @@ import { mkdir, writeFile } from 'node:fs/promises'
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || '/tmp/antt-reader-testing/node_modules/playwright-core/index.mjs')
 const base = process.env.READER_URL || 'http://localhost:8783/reading/index.html'
 const out = process.env.READER_MOBILE_REPORT || '/home/user/leanapp/build/reading/mobile'
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/nix/var/nix/profiles/default/bin/chromium', headless: true })
 const report = {}
-try {
-  await mkdir(out, { recursive: true })
-  for (const language of (process.env.READER_MOBILE_LANGUAGES || 'en,ru').split(',')) {
+await mkdir(out, { recursive: true })
+
+// A browser for each language: pages in the same browser share its clipboard.
+async function check(language) {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/nix/var/nix/profiles/default/bin/chromium', headless: true })
+  try {
     const context = await browser.newContext({
       viewport: { width: 360, height: 760 }, isMobile: true, hasTouch: true,
       permissions: ['clipboard-read', 'clipboard-write'], reducedMotion: 'reduce',
@@ -41,6 +43,8 @@ try {
             const input = document.querySelector('[data-fragment]')
             input.value = exercise.accepted[0]
             input.dispatchEvent(new Event('input'))
+          } else if (exercise.kind === 'sort') {
+            for (const [item, { group }] of exercise.items.entries()) document.querySelector(`[data-item="${item}"][data-group="${group}"]`).click()
           } else {
             document.querySelector('[data-option="' + exercise.correct + '"]').click()
           }
@@ -89,8 +93,11 @@ try {
     assert.deepEqual(errors, [])
     await context.close()
     console.log(language, report[language])
+  } finally {
+    await browser.close()
   }
-  await writeFile(out + '/results.json', JSON.stringify(report, null, 2) + '\n')
-} finally {
-  await browser.close()
 }
+
+const waiting = (process.env.READER_MOBILE_LANGUAGES || 'en,ru').split(',')
+await Promise.all(Array.from({ length: Number(process.env.READER_WORKERS || 5) }, async () => { while (waiting.length) await check(waiting.shift()) }))
+await writeFile(out + '/results.json', JSON.stringify(report, null, 2) + '\n')

@@ -1,4 +1,5 @@
-import importlib.util
+import copy
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -30,6 +31,47 @@ class ContentTests(unittest.TestCase):
         node = dict(en='fun n => n + 1', ru='fun n => n + 1')
         self.assertEqual(build.localize(node, ['de', 'zh'], {'de': {}, 'zh': {}}),
                          dict(de=node['en'], zh=node['en']))
+
+    def test_published_lessons_keep_their_identifiers_and_order(self):
+        # Notebooks from released versions refer to these identifiers.
+        published = json.loads((ROOT / 'tests/published-0.10.2.json').read_text())
+        lessons = {l['id']: [e['id'] for e in l['exercises']]
+                   for c in build.course.CHAPTERS for l in c['lessons']}
+        self.assertEqual({k: v for k, v in lessons.items() if k in published}, published)
+        self.assertEqual([k for k in lessons if k in published], list(published))
+
+    def test_new_lessons_follow_the_published_core(self):
+        ids = [l['id'] for c in build.course.CHAPTERS for l in c['lessons']]
+        self.assertEqual(ids[ids.index('audit') + 1], 'record-update')
+        self.assertEqual(ids[ids.index('outbox-cases') + 1], 'goal-view')
+
+    def test_broken_sorting_questions_and_tables_are_rejected(self):
+        data = build.localize(build.source(), ['en', 'ru'], {})
+        data['locales'] = ['en', 'ru']
+        build.validate(data)
+        lessons = lambda d: {l['id']: l for c in d['chapters'] for l in c['lessons']}
+        for damage in (
+            lambda d: lessons(d)['nobody']['exercises'][0]['items'][0].update(group=2),
+            lambda d: [i.update(group=0) for i in lessons(d)['nobody']['exercises'][0]['items']],
+            lambda d: lessons(d)['slices']['table']['rows'][0].pop(),
+            lambda d: d['chapters'][-1].pop('optional'),
+            lambda d: d['chapters'].insert(0, d['chapters'].pop()),
+        ):
+            broken = copy.deepcopy(data)
+            damage(broken)
+            with self.assertRaises(AssertionError):
+                build.validate(broken)
+
+    def test_graduation_hints_do_not_reveal_the_answer(self):
+        chapter = next(c for c in build.course.CHAPTERS if c['id'] == 'outbox')
+        for lesson in chapter['lessons']:
+            for e in lesson['exercises']:
+                if e['kind'] != 'sort':
+                    right = e['options'][e['correct']]
+                    for lang in ('en', 'ru'):
+                        last = e['hints'][-1][lang]
+                        self.assertNotEqual(last, right['feedback'][lang])
+                        self.assertNotIn(right['text'][lang], last)
 
 
 if __name__ == '__main__':

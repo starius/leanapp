@@ -74,16 +74,33 @@ def validate(data):
     assert len({l['id'] for l in lessons}) == len(lessons)
     assert len({c['id'] for c in data['chapters']}) == len(data['chapters'])
     assert all(c['lessons'] for c in data['chapters'])
+    # Chapters of a world stand together, so the reading order follows the worlds.
+    worlds = [w['id'] for w in data['worlds']]
+    assert list(dict.fromkeys(c['world'] for c in data['chapters'])) == worlds
+    assert len(worlds) == 1 + sum(a['world'] != b['world'] for a, b in zip(data['chapters'], data['chapters'][1:]))
+    optional = {w['id'] for w in data['worlds'] if w.get('optional')}
+    assert all((c['world'] in optional) == bool(c.get('optional')) for c in data['chapters'])
     for lesson in lessons:
         assert lesson['code'].strip() and lesson['exercises'], lesson['id']
         assert set(lesson['terms']) <= terms, lesson['id']
         assert len({e['id'] for e in lesson['exercises']}) == len(lesson['exercises'])
+        if 'table' in lesson:
+            assert lesson['table']['rows'], lesson['id']
+            assert {len(row) for row in lesson['table']['rows']} == {len(lesson['table']['head'])}, lesson['id']
         for exercise in lesson['exercises']:
             assert len(exercise['hints']) == 3, (lesson['id'], exercise['id'])
             assert set(exercise['question']) == locales
             if exercise['kind'] == 'fill':
                 assert exercise['template'].count('___') == 1
                 assert exercise['accepted'] and all(a.strip() for a in exercise['accepted'])
+            elif exercise['kind'] == 'sort':
+                # The notebook stores one digit for each item.
+                assert 2 <= len(exercise['groups']) <= 3 and 3 <= len(exercise['items']) <= 6
+                used = {item['group'] for item in exercise['items']}
+                assert used == set(range(len(exercise['groups']))), (lesson['id'], exercise['id'])
+                for lang in locales:
+                    for part in ([g[lang] for g in exercise['groups']], [i['text'][lang] for i in exercise['items']]):
+                        assert len(set(part)) == len(part), (lesson['id'], exercise['id'], lang)
             else:
                 assert len(exercise['options']) == 3 and exercise['correct'] in range(3)
                 for lang in locales:

@@ -8,62 +8,12 @@ import argparse
 import copy
 import json
 
+from authoring import *
+from authoring import CHAPTERS, COMPANION, EXTERNAL, INVENTORY, WORLDS
 
-CHAPTERS = []
-INVENTORY = []
-COMPANION = []
-
-
-def t(en, ru):
-    return dict(en=en, ru=ru)
-
-
-def chapter(key, title, summary, icon, optional=False):
-    row = dict(id=key, title=title, summary=summary, icon=icon, lessons=[])
-    if optional:
-        row['optional'] = True
-    CHAPTERS.append(row)
-
-
-def term(key, symbol, title, meaning, example, explanation):
-    INVENTORY.append(dict(id=key, symbol=symbol, title=title, short=meaning,
-                          body=meaning, example=example, explanation=explanation))
-
-
-def option(label, feedback):
-    return dict(text=t(label, label) if isinstance(label, str) else label, feedback=feedback)
-
-
-def read(question, idea, step, right, wrong, other):
-    return dict(id='read', kind='choice', direction='interpret', question=question,
-                options=[right, wrong, other], correct=0, hints=[idea, step, right['feedback']])
-
-
-def choose(question, idea, step, right, wrong, other):
-    answer = right['text']['en']
-    return dict(id='choose-code', kind='code-choice', direction='compose', question=question,
-                options=[right, wrong, other], correct=0,
-                hints=[idea, step, t(f'Choose this form.\n`{answer}`', f'Подходит такая запись.\n`{answer}`')])
-
-
-def fill(question, template, answer, idea, step, feedback, palette=()):
-    return dict(id='fill', kind='fill', direction='complete', question=question,
-                template=template, accepted=[answer], palette=list(palette), feedback=feedback,
-                incorrect=step, hints=[idea, step, t(f'Enter `{answer}`.', f'Впишите `{answer}`.')])
-
-
-def lesson(key, title, terms, body, code, *exercises, visual=None, check='',
-           independent=False, goal=False):
-    row = dict(id=key, title=title, terms=terms.split(), body=body, code=code,
-               exercises=list(exercises), visual=visual)
-    if independent:
-        row['independent'] = True
-    CHAPTERS[-1]['lessons'].append(row)
-    source = code if not goal else '\n'.join('-- ' + line for line in code.splitlines())
-    # Module imports must precede the namespace. The showcase uses the same import.
-    source = source.removeprefix('import Std\n')
-    COMPANION.append(f'-- {key}\n{source}\n{check}'.strip())
-
+world('basics', t('Lean basics', 'Основы Lean'),
+      t('Values, functions, claims and data. A small payment system brings them together.',
+        'Значения, функции, утверждения и данные. Всё это собирает вместе небольшая система платежей.'))
 
 chapter('first', t('Values and types', 'Значения и типы'),
         t('Start with arithmetic. Learn to distinguish a value, its type and its name.',
@@ -1073,6 +1023,14 @@ lesson('audit', t('Audit the two branches', 'Проверяем обе ветв�
 
 
 
+# The course continues in these files. Each adds one world as it is imported.
+import specifications  # noqa: E402,F401
+import systems  # noqa: E402,F401
+import audits  # noqa: E402,F401
+
+world('first-proofs', t('First proofs', 'Первые доказательства'),
+      t('A side path before the games. Read goals and a few small tactics.',
+        'Дополнительный путь перед играми. Учимся читать цели и несколько простых тактик.'), optional=True)
 chapter('proofs', t('A first look at game proofs', 'Первый взгляд на доказательства в играх'),
         t('Optional practice reading proof states, small tactics and the goals they leave behind.',
           'Дополнительная практика чтения состояний доказательства, простых тактик и возникающих целей.'), 'proof', optional=True)
@@ -1174,16 +1132,18 @@ lesson('rewrite', t('Use an equality in a goal', 'Применяем равен�
 def build():
     """Return an independent copy so language merging cannot mutate the source."""
     return copy.deepcopy(dict(
-        version=1, courseRevision=1, revision='Lean 4.36.0 · 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9',
-        locales=['en', 'ru'], chapters=CHAPTERS, inventory=INVENTORY,
+        version=1, courseRevision=2, revision='Lean 4.36.0 · 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9',
+        locales=['en', 'ru'], worlds=WORLDS, chapters=CHAPTERS, inventory=INVENTORY,
         checkingNotes=t(
-            'The examples use Lean 4.36.0. The source includes a companion for checking the excerpts with Lean. A goal display shows the state of a proof. The exercises compare your answers with written choices and short fragments. Try the games to have Lean check your own proofs.',
-            'В примерах используется Lean 4.36.0. В исходных материалах есть файл для проверки примеров в Lean. Окно цели показывает состояние доказательства. В упражнениях ответы сверяются с подготовленными вариантами и короткими фрагментами. В играх Lean проверит ваши собственные доказательства.')))
+            'The examples use Lean 4.36.0. The source includes a companion for checking the excerpts with Lean. A goal display shows the state of a proof. The exercises compare your answers with written choices and short fragments. Try the games to have Lean check your own proofs. Three lessons show excerpts for Mathlib, hax and Aeneas. These were checked separately with those libraries.',
+            'В примерах используется Lean 4.36.0. В исходных материалах есть файл для проверки примеров в Lean. Окно цели показывает состояние доказательства. В упражнениях ответы сверяются с подготовленными вариантами и короткими фрагментами. В играх Lean проверит ваши собственные доказательства. В трёх уроках есть отрывки для Mathlib, hax и Aeneas. Они проверены отдельно с этими библиотеками.')))
+
+
+HEADER = 'import Std\n\nnamespace ReadingLean\n\n'
 
 
 def companion():
-    return ('import Std\n\nnamespace ReadingLean\n\n' +
-            '\n\n'.join(COMPANION) + '\n\nend ReadingLean\n')
+    return HEADER + '\n\n'.join(COMPANION) + '\n\nend ReadingLean\n'
 
 
 if __name__ == '__main__':
