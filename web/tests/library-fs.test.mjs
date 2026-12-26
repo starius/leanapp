@@ -3,6 +3,14 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import vm from 'node:vm'
 
+/** As in browsers, which refuse to decode shared memory (Node does not) */
+class BrowserTextDecoder extends TextDecoder {
+  decode(bytes, options) {
+    if (bytes?.buffer instanceof SharedArrayBuffer) throw new TypeError('The provided ArrayBufferView value must not be shared.')
+    return super.decode(bytes, options)
+  }
+}
+
 test('library filesystem keeps no file bodies and bounds read-ahead across seeks and EOF', async () => {
   const body = Uint8Array.from({ length: 2500000 }, (_, i) => i % 251)
   const packed = new Uint8Array(body.length + 47); packed.set(body, 47)
@@ -30,7 +38,7 @@ test('library filesystem keeps no file bodies and bounds read-ahead across seeks
     },
     lookupPath(path) { return { node: nodes.get(path) } },
   }
-  const context = vm.createContext({ URL, Worker, SharedArrayBuffer, Int32Array, Uint8Array, Atomics, TextDecoder,
+  const context = vm.createContext({ URL, Worker, SharedArrayBuffer, Int32Array, Uint8Array, Atomics, TextDecoder: BrowserTextDecoder,
     fetch: async () => ({ ok: true, json: async () => ({ version: 1, packs: { p: {} }, files: { 'lib/世界.olean': ['p', 47, body.length], 'other/game.olean': ['unused', 0, 100] } }) }), self: {},
   })
   vm.runInContext(await readFile(new URL('../runtime/library-fs.js', import.meta.url), 'utf8'), context)
@@ -76,7 +84,7 @@ test('library read errors are EIO and never leave error text in the read-ahead c
     lookupPath(path) { return { node: nodes.get(path) } },
   }
   const errors = []
-  const context = vm.createContext({ URL, Worker, SharedArrayBuffer, Int32Array, Uint8Array, Atomics, TextDecoder, TextEncoder,
+  const context = vm.createContext({ URL, Worker, SharedArrayBuffer, Int32Array, Uint8Array, Atomics, TextDecoder: BrowserTextDecoder, TextEncoder,
     console: { error: (...args) => errors.push(args.join(' ')) },
     fetch: async () => ({ ok: true, json: async () => ({ version: 1, packs: { p: {} }, files: { 'a.olean': ['p', 0, 2048], 'b.olean': ['p', 2048, 2048] } }) }), self: {},
   })
@@ -126,7 +134,7 @@ test('after a timed-out read, a late answer cannot serve a later read', async ()
   }
   // the 120 s wait without waiting: this worker only answers when the test says so
   const atomics = { load: Atomics.load, store: Atomics.store, notify: Atomics.notify, wait: () => 'timed-out' }
-  const context = vm.createContext({ URL, Worker, SharedArrayBuffer, Int32Array, Uint8Array, Atomics: atomics, TextDecoder, TextEncoder,
+  const context = vm.createContext({ URL, Worker, SharedArrayBuffer, Int32Array, Uint8Array, Atomics: atomics, TextDecoder: BrowserTextDecoder, TextEncoder,
     console: { error() {} },
     fetch: async () => ({ ok: true, json: async () => ({ version: 1, packs: { p: {}, q: {} }, files: { 'a.olean': ['p', 0, 2048], 'b.olean': ['q', 0, 2048] } }) }), self: {},
   })

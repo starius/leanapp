@@ -62,7 +62,8 @@ async function leanInstallLibraries(FS, base, packs, indexPath, childWorker) {
         }
       }
       const size = Atomics.load(control, 1)
-      if (Atomics.load(control, 0) === 3) fail(decoder.decode(bytes.subarray(0, size)))
+      // (a copy: decoders refuse shared memory)
+      if (Atomics.load(control, 0) === 3) fail(decoder.decode(bytes.slice(0, size)))
       cachedPack = pack; cachedOffset = position; cachedSize = size
       if (!size) break
     }
