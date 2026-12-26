@@ -5,16 +5,23 @@
 // edition does not use, is put into the client's script. `NAVIGATION_LEAN=skip` leaves out the
 // test that waits for Lean, which takes about a minute.
 import assert from 'node:assert/strict'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
 const base = process.env.BUNDLE_URL || 'http://127.0.0.1:8000/'
 const shots = process.env.NAVIGATION_SHOTS
 if (shots) await mkdir(shots, { recursive: true })
 const NNG = '/g/leanprover-community/nng4'
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/nix/var/nix/profiles/default/bin/chromium', headless: true })
+const options = { executablePath: process.env.CHROMIUM || '/nix/var/nix/profiles/default/bin/chromium', headless: true }
+const browser = await chromium.launch(options)
 
-async function device({ phone = false, games, lang = 'en', dark = false } = {}) {
-  const context = await browser.newContext({ viewport: phone ? { width: 390, height: 800 } : { width: 1280, height: 850 }, hasTouch: phone, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' })
+async function device({ phone = false, games, lang = 'en', dark = false, normal = false } = {}) {
+  const look = { viewport: phone ? { width: 390, height: 800 } : { width: 1280, height: 850 }, hasTouch: phone, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' }
+  // A context of `browser` is a private window, whose storage is in memory and can be too small for
+  // Lean's libraries ("exceed its storage quota"). A normal window has them on disk.
+  const profile = normal && await mkdtemp(join(tmpdir(), 'lean-navigation-'))
+  const context = normal ? await chromium.launchPersistentContext(profile, { ...options, ...look }) : await browser.newContext(look)
   await context.addInitScript(([games, lang]) => {
     if (localStorage.getItem('prepared')) return
     localStorage.setItem('prepared', '1'); localStorage.setItem('i18nextLng', lang)
@@ -28,11 +35,12 @@ async function device({ phone = false, games, lang = 'en', dark = false } = {}) 
     await route.fulfill({ response, body: changed })
   })
   context.setDefaultTimeout(15000)
-  const page = await context.newPage(), errors = []
+  const page = await context.newPage(), errors = [], log = []
   page.on('pageerror', e => errors.push(String(e)))
+  page.on('console', m => { if (m.type() === 'error') log.push(m.text()) })
   const settle = () => page.waitForTimeout(400)
   return {
-    context, page, settle,
+    context, page, log, settle,
     go: async path => { await page.goto(base + '#' + path); await page.locator('#boot-status').waitFor({ state: 'hidden' }); if (path === '/') await page.locator('[data-game]').first().waitFor(); await settle() },
     at: () => new URL(page.url()).hash.slice(1),
     /** The phone's Back: whether the page did something, and where it is then */
@@ -46,7 +54,7 @@ async function device({ phone = false, games, lang = 'en', dark = false } = {}) 
       return [tile.dataset.game, Math.round(top - tile.getBoundingClientRect().top)]
     }),
     shot: name => shots && page.screenshot({ path: `${shots}/${name}.png` }),
-    close: async () => { assert.deepEqual(errors, []); if (phone) assert.ok(phoneLayout, 'no phone layout'); await context.close() },
+    close: async () => { assert.deepEqual(errors, []); if (phone) assert.ok(phoneLayout, 'no phone layout'); await context.close(); if (profile) await rm(profile, { recursive: true }) },
   }
 }
 const near = (got, wanted, message) => assert.ok(got[0] === wanted[0] && Math.abs(got[1] - wanted[1]) <= 2, `${message}: ${got} instead of ${wanted}`)
@@ -151,9 +159,12 @@ const tests = {
     assert.equal(labels.size, 10); assert.ok(![...labels].some(l => /appBar/.test(l)))
   },
   async 'Lean checks the code of a level in the console'() {
-    const d = await device({ games: progress({ 3: level(['rw [two_eq_succ_one]', 'rw [one_eq_succ_zero]', 'rfl']) }) })
+    const d = await device({ normal: true, games: progress({ 3: level(['rw [two_eq_succ_one]', 'rw [one_eq_succ_zero]', 'rfl']) }) })
     await d.go(NNG + '/tutorial/3'); await d.page.locator('[data-open-console]').click(); await inConsole(d.page)
-    await d.page.locator('#log .command').last().locator('.ok, .answer').waitFor({ timeout: 240000 })
+    // the level's Lean was still loading its libraries when the console's started
+    const state = () => d.page.evaluate(() => JSON.parse(localStorage.getItem('lean-offline-desktop-console-v1')))
+    await d.page.waitForFunction(() => { const s = JSON.parse(localStorage.getItem('lean-offline-desktop-console-v1')); return s && (s.error || s.commands.length && !s.busy) }, null, { timeout: 240000 })
+    const { error, headerAnswer } = await state(); assert.equal(error, null, JSON.stringify([error, headerAnswer, d.log]))
     const last = await d.page.locator('#log .command').last().innerText()
     assert.match(last, /✓/); assert.equal(await d.page.locator('#log .sev1').count(), 0, last); await d.shot('console-checked')
     await d.close()
