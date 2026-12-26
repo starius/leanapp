@@ -390,7 +390,8 @@ Release checks must use the real packaged engine in a desktop browser: load a
 world, inspect its empty goals/hints, submit a wrong proof, complete a level, move
 to another level, change language, reload, and export/import progress
 (`BUNDLE_URL=http://localhost:8000/ node web/tests/browser-progress.mjs` covers the
-dialogs, with Playwright). Exercise
+dialogs, with Playwright, and `web/tests/browser-navigation.mjs` the way from a level to
+the console and back, Back, and the place in the list of games). Exercise
 the console's `#eval`, `#check`, definitions across commands, Undo, Stop, saved
 session Continue and file export. Test again from a nested URL on a plain static
 server with no configured isolation headers, and with external requests blocked.

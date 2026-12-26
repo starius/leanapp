@@ -2076,6 +2076,61 @@ deletion). At the end it puts the device's progress back as it was.
 `web/tests/browser-progress.mjs` tests this in a packaged web bundle, with Android's bridge
 simulated; `tools/progress_files_test.py merge` tests it on a device.
 
+### Lessons and levels in the console, past sessions, and Back (v0.13.0)
+
+**Opening code.** A page asks the console for a session with `askToOpen`
+(`console/src/sessions.js`): where it was opened from (address and title) and the code (imports,
+commands, the game whose libraries it needs), in local storage, which all pages of the app share.
+Then it goes to the console, which takes the request once. The console page bundles the module;
+the client and the reading course import it as `/console-sessions.js` (`scripts/apk-inputs.sh`,
+`web/package.py`). The console keeps the session it had, opens the new one with the request
+`open`, and Lean checks its commands at once. Commands marked `setup` are the code before the
+lesson's or level's own: they are folded, and only their errors are shown.
+
+**A level's code** is made at build time by `content/console_levels.py`, for all levels of a game
+in one file, `/console-levels/OWNER/REPO.json`: the imports of the level's file, its code before
+the `Statement` without the game's own commands and hints, and the statement as a theorem (an
+`example` if it has no name, or one that a library has already). The client adds the steps of
+the proof, and a command that was typed but not run as a comment. So the finished proof of a
+level is accepted in the console as in the game. `tools/check_console_levels.py` checks that with
+Lean for the games' own solutions. What the game alone does stays in the game: the console does
+not restrict tactics and theorems to the inventory.
+
+The games' modules are all named `Game…`, so a session keeps the game it needs
+(`session.game`), and its Lean has that game's libraries instead of the console's own.
+Changing the imports in the dialog can go back to those.
+
+**Sessions.** The engine has the current session, as before. The page keeps the ones before it
+in local storage (`lean-console-history-v1`): at most 200, and at most a million characters, the
+newest first, each with its times, its origin and Lean's answers (shortened). Opening one puts
+the current one into the history. If storage is full the oldest go first, so that progress in the
+games has space. A session opened from the history waits for Continue, as a restored one does.
+
+In a progress file they are the entry `lean-console` of `games`, `{format, version, sessions}`; an
+app before 0.13.0 lists it as a game that it does not have. The client reads the current session
+with `GET /api/console`. Merging joins both lists, sorted by time: of a session on both sides the
+newer version stays. The session that is open stays open. Without merging, the file's sessions
+replace all here, the current one included (`POST /api/console/clear`).
+
+**Back.** Android's Back asked the WebView's history, and closed the app where there was none,
+which was nearly everywhere: the client replaces its address instead of adding to the history. Now
+the activity calls `window.leanOfflineBack()` (`Back.kt`), which each page defines: it closes what
+is open over the page, or goes one level up, and returns false if there is no such level. Then the
+console and the documentation close, the main activity shows the list of games, and from there
+the app goes to the background (`moveTaskToBack`). A page that does not answer within three
+seconds counts as false, so that Back works on a page that hangs. From Android 13 on this is an
+`OnBackInvokedCallback`, before that `onBackPressed`.
+
+**Places.** The list of games keeps the game at its top and how far it is scrolled, not the
+scroll position alone, as covers that load later move the games below them
+(`useLandingScroll.ts`). The reading course keeps the position and the open chapters of its main
+page (`lean-reader-view`). In a browser, the console is a page of its own: a lesson and a level
+restore their place, and a level its typed command, from session storage.
+
+`web/tests/browser-navigation.mjs` tests these ways in a packaged web bundle, with the phone's
+layout and calls of `leanOfflineBack` as Android makes them. The activities themselves need a
+device.
+
 ## Checking a published APK (v0.6.1)
 
 The unsigned APK is reproducible ("Building with Nix"), but a signature cannot be: only the key's

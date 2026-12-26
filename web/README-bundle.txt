@@ -20,8 +20,8 @@ lessons and 252 guided reading exercises. The complete catalog has 22 games and
 original draggable circuit boards.
 
 Progress is stored in this browser for this hostname and port. Use Export
-progress in the menu to keep a backup: one file holds the reading course and
-the games. Import progress merges a file with your progress or replaces it.
+progress in the menu to keep a backup: one file holds the reading course, the
+games and the console's sessions. Import progress merges a file with your progress or replaces it.
 Clearing site data deletes local progress and the library cache. The cache is
 recreated from the bundled files when needed.
 

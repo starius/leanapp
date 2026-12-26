@@ -122,11 +122,17 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
   hypotheses as in the games (`variable`). Tap one to put it into the input. A command that is
   not a command, such as `x : B` or a tactic on its own, gets a hint on what to write instead.
 - Edit (the last command goes back into the input, to change it and run it again), Undo (the
-  last command), Reset (all of them), Stop (a command that takes too long; it goes back into
+  last command), New session, Stop (a command that takes too long; it goes back into
   the input), history, Lean's Unicode abbreviations (`\to` becomes `→`), and export as a
   `.lean` file. Tap a command or an answer to copy it.
-- The session is kept. After the app was closed, the commands show their saved answers, and
-  Lean checks them again only when you tap Continue: a command can run code.
+- From a lesson of the Tutorial and from a level of a game: "Run in the console" on a piece of
+  code, and "Console" above a level, open it there with the imports and the code it needs. A
+  level brings your proof so far. "Back to the lesson" or "Back to the level" returns with one
+  tap to where you were.
+- Each time the console opens it starts with an empty session, or with the code of the lesson or
+  level. "Past sessions" in its menu has the 200 most recent ones with their times. Open one to
+  go on with it: its commands show their saved answers, and Lean checks them again only when you
+  tap Continue, as a command can run code. The sessions are part of the exported progress.
 
 ## Using the app
 
@@ -142,12 +148,17 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
   the prebuilt Android libraries and the NDK's C++ runtime, whose source is not in the
   archive.
 - Progress is kept on the phone. From the menu you can export the progress of the reading
-  course and of the games you choose to one file and import it again (Export progress, Import
-  progress), here or on another device. An import is merged with your existing progress, or
+  course and of the games you choose, and the console's sessions, to one file and import it again
+  (Export progress, Import progress), here or on another device. An import is merged with your existing progress, or
   replaces it if you turn that off. Each game's progress is in the website's format, and a
   game's file from the website can be imported too. Where a game's levels differ between the website and the version in the app,
   progress may not line up.
-- The app opens where you were: the level, world or game you last had open.
+- The app opens where you were: the level, world or game you last had open. The list of games and
+  the Tutorial's list of lessons keep their place when you return to them.
+- The phone's Back closes what is open (a menu, a dialog, the inventory) or goes one level up:
+  from a level or a world to the game's map, from there to the list of games, from a lesson to
+  the Tutorial's main page, and from the console to where you opened it. Only on the list of
+  games it leaves the app, which stays as it is in the background.
 - The inventory's links to the Mathlib documentation open in the app: it has doc-gen4's pages
   of the declarations and tactics the games link to, with their modules (searchable, with
   their math). Other pages of the documentation open online.
