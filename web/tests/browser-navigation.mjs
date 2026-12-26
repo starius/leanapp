@@ -189,6 +189,8 @@ const tests = {
     await d.go(NNG + '/tutorial/3')
     await page.evaluate(() => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'lean-console-open') throw new Error('storage is full'); return set.call(this, k, v) } })
     await page.getByTitle('Open menu').click(); await page.getByRole('button', { name: 'Lean console', exact: true }).click(); await inConsole(page)
+    // the buttons work once the console's script is there
+    await page.locator('#log > *').first().waitFor({ state: 'attached' })
     await page.locator('#back').click(); await page.locator('[data-open-console]').waitFor(); assert.equal(d.at(), NNG + '/tutorial/3')
     await d.close()
   },
