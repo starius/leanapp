@@ -40,6 +40,8 @@ function takeStored(){
  try{theirs=text&&validate(JSON.parse(text));}catch(e){}
  if(theirs)progress=merge(progress,theirs);
  stored=text;stale=false;
+ // The open note continues from the merged text: typing on must not drop the other half.
+ const open=$('.reflection'),note=progress.notes[active?.id]??'';if(open&&open.value!==note)open.value=note;
 }
 // A backup while storage is full: the app's export dialog would not know the unsaved changes.
 // The file is like the dialog's (client/zzzz-progress-whole-app.patch), with all games.

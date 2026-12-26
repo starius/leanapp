@@ -228,6 +228,21 @@ const tests = {
     assert.equal((await d.stored()).reader.notes[note], 'did not fit')
     await d.close()
   },
+  async 'an unsaved note and an import from another tab are both kept while typing on'() {
+    const d = await device({ reader: notebook([0], { last: { id: note, stage: 'solve', exerciseId: lessons[0].exercises[0].id } }) })
+    await d.page.goto(base + 'reading/index.html?lang=en'); await d.page.waitForFunction(() => window.readerReady)
+    const editor = d.page.locator('.reflection'); await editor.waitFor()
+    await d.page.evaluate(() => { const set = Storage.prototype.setItem; window.free = () => { Storage.prototype.setItem = set }; Storage.prototype.setItem = () => { throw new Error('storage is full') } })
+    await editor.fill('mine')
+    const other = await d.context.newPage(); await other.goto(base + '?lang=en')
+    await other.evaluate(([id]) => { const n = JSON.parse(localStorage.getItem('lean-reader-v1')); n.notes[id] = 'theirs'; localStorage.setItem('lean-reader-v1', JSON.stringify(n)) }, [note])
+    await d.page.waitForFunction(() => localStorage.getItem('lean-reader-v1').includes('theirs'))
+    await d.page.evaluate(() => { stale = true; dispatchEvent(new Event('focus')) })
+    assert.equal(await editor.inputValue(), 'mine\n\ntheirs')
+    await d.page.evaluate(() => window.free()); await editor.press('Control+End'); await editor.pressSequentially('!')
+    assert.equal((await d.stored()).reader.notes[note], 'mine\n\ntheirs!')
+    await d.close()
+  },
   async 'the import dialog starts anew after another dialog replaced it'() {
     const d = await device({ ...mine, reader: notebook([0]), android: true })
     await d.open('export'); await d.submit('Export')

@@ -175,11 +175,18 @@ test('work that storage refuses is kept, exported and saved later', () => {
   assert.match(files[0][0], /^lean-progress-\d{4}-\d\d-\d\d\.json$/)
   assert.deepEqual([file.format, file.version, file.games['g/a/b'], file.games['lean-reader'].notes[lessonIds[0]]], ['lean-offline-progress', 1, { inventory: ['x'] }, 'unsaved'])
   // Another page stores something meanwhile: neither side is lost, and nothing is reloaded.
-  r.storage.set('lean-reader-v1', JSON.stringify({ ...JSON.parse(r.storage.get('lean-reader-v1')), notes: { [lessonIds[1]]: 'imported' } }))
+  const editor = { value: 'unsaved' }
+  r.context.document.querySelector = selector => selector === '.reflection' ? editor : null
+  r.run('active=lessons[0]')
+  r.storage.set('lean-reader-v1', JSON.stringify({ ...JSON.parse(r.storage.get('lean-reader-v1')), notes: { [lessonIds[0]]: 'theirs', [lessonIds[1]]: 'imported' } }))
   r.run('stale=true;readAgain()')
+  assert.equal(editor.value, 'unsaved\n\ntheirs', 'the open note shows the merged text')
+  editor.value += ', more'
+  r.context.editor = editor
+  r.run('progress.notes[active.id]=editor.value') // as its input handler does
   r.context.localStorage.setItem = set
   r.run('save()')
-  assert.deepEqual(JSON.parse(r.storage.get('lean-reader-v1')).notes, { [lessonIds[0]]: 'unsaved', [lessonIds[1]]: 'imported' })
+  assert.deepEqual(JSON.parse(r.storage.get('lean-reader-v1')).notes, { [lessonIds[0]]: 'unsaved\n\ntheirs, more', [lessonIds[1]]: 'imported' })
   assert.deepEqual([reloads, r.evaluate('unsaved||!!window.onbeforeunload')], [0, false])
 })
 
