@@ -5,7 +5,11 @@ import * as sessions from '../src/sessions.js'
 const { allSessions, isSession, mergeSessions, readSession, readHistory, writeHistory, keepSession, newSession } = sessions
 
 let store, limit
+/** the page that asks; the console covers it */
+const page = (globalThis.document = new EventTarget())
+const covered = () => page.dispatchEvent(new Event('visibilitychange'))
 beforeEach(() => {
+  covered()
   store = new Map()
   limit = Infinity
   globalThis.localStorage = {
@@ -99,6 +103,20 @@ test('a page asks the console once to open its code', () => {
   assert.deepEqual(sessions.openedFrom(), from)
 })
 
+test('a second tap before the console covers the page asks for nothing', () => {
+  const [first, second] = [{ kind: 'course', url: '/a', title: 'A' }, { kind: 'course', url: '/b', title: 'B' }]
+  sessions.askToOpen(first, { commands: [{ text: '#eval 1' }] })
+  sessions.askToOpen(first, { commands: [{ text: '#eval 1' }] })
+  assert.deepEqual(sessions.takeOpenRequest().from, first)
+  // the console has the request already: a later one would replace its session when it is loaded again
+  sessions.askToOpen(first, { commands: [{ text: '#eval 1' }] })
+  assert.equal(sessions.takeOpenRequest(), null)
+  assert.deepEqual(sessions.openedFrom(), first)
+  covered()
+  sessions.askToOpen(second)
+  assert.deepEqual(sessions.takeOpenRequest().from, second)
+})
+
 test('an import joins the histories, and the current session stays the current one', () => {
   const current = session('now', 50)
   writeHistory([session('b', 30), session('a', 10)])
@@ -120,6 +138,7 @@ test('an import joins the histories, and the current session stays the current o
 test('without space for a request, the console does not lead back to an older page', () => {
   sessions.askToOpen({ kind: 'game', url: '/#/g/a/b/w/1', title: 'Level 1' })
   sessions.takeOpenRequest()
+  covered()
   limit = 10
   assert.throws(() => sessions.askToOpen({ kind: 'app', url: '/', title: '' }), /Quota/)
   assert.equal(sessions.takeOpenRequest(), null)

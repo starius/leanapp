@@ -206,11 +206,21 @@ export function takeOpenRequest() {
   return { from, code: isObject(value.code) ? value.code : null }
 }
 
-/** Asks the console, which the page opens next, for a session with `code`; see takeOpenRequest */
+/** when this page asked last, until the console covers it */
+let askedAt = 0
+
+/**
+ * Asks the console, which the page opens next, for a session with `code`; see takeOpenRequest. A
+ * second tap before the console covers the page asks for nothing: the console can have taken the
+ * first request already, and would find the second one much later.
+ */
 export function askToOpen(from, code = null) {
+  if (Date.now() - askedAt < 1000) return
   // if there is no space for the request, the console does not lead back to an older page
   localStorage.removeItem(FROM_KEY)
   localStorage.setItem(OPEN_KEY, JSON.stringify({ from, code }))
+  askedAt = Date.now()
+  globalThis.document?.addEventListener('visibilitychange', () => { askedAt = 0 }, { once: true })
 }
 
 /** The page the console was opened from, to which its Back returns */
