@@ -129,12 +129,142 @@ index 0000000..9920aad
 +    </>
 +  )
 +}
+diff --git a/client/src/Masks/Typewriter/ProofStep.tsx b/client/src/Masks/Typewriter/ProofStep.tsx
+index cdbea76..a681380 100644
+--- a/client/src/Masks/Typewriter/ProofStep.tsx
++++ b/client/src/Masks/Typewriter/ProofStep.tsx
+@@ -1,7 +1,7 @@
+ import { faDeleteLeft, faXmark } from '@fortawesome/free-solid-svg-icons'
+ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+ import { useAtom, useAtomValue, useSetAtom } from 'jotai'
+-import { useEffect, useRef, useState } from 'react'
++import { useEffect, useRef } from 'react'
+ import { useTranslation } from 'react-i18next'
+ import { twMerge } from 'tailwind-merge'
+ 
+@@ -13,6 +13,7 @@ import { mobileAtom } from '../../state/preferences-atoms'
+ import { proofCheckAtom } from '../../state/proof-atoms'
+ import { CommandInput, focusAtEnd } from './CommandInput'
+ import {
++  editedTextAtom,
+   editingStepAtom,
+   replaceStepAtom,
+   retryFromStepAtom,
+@@ -99,7 +100,7 @@ function Command({
+       </div>
+     )
+   }
+-  if (editingStep === index) return <EditCommand step={step} index={index} />
++  if (editingStep === index) return <EditCommand index={index} />
+   return (
+     <div className="mb-4 flex gap-2 rounded-sm bg-gray-300 p-2 dark:bg-gray-700">
+       <div
+@@ -117,7 +118,9 @@ function Command({
+           'px-2 whitespace-nowrap text-gray-500 hover:text-primary',
+         )}
+         title={t('typewriter.retryTitle')}
+-        onClick={() => (current ? retryFromStep(index) : setEditingStep(index))}
++        onClick={() =>
++          current ? retryFromStep(index) : setEditingStep(index, step.tactic)
++        }
+       >
+         <FontAwesomeIcon icon={faDeleteLeft} />
+         &nbsp;{t('typewriter.retry')}
+@@ -130,9 +133,9 @@ function Command({
+  * An earlier command, edited in place. Only executing it deletes the rest of the proof
+  * and checks it with the new command; while checking, it is disabled.
+  */
+-function EditCommand({ step, index }: { step: ApiProofStep; index: number }) {
++function EditCommand({ index }: { index: number }) {
+   const { t } = useTranslation()
+-  const [text, setText] = useState(step.tactic)
++  const [text, setText] = useAtom(editedTextAtom)
+   const setEditingStep = useSetAtom(editingStepAtom)
+   const replaceStep = useSetAtom(replaceStepAtom)
+   const { isFetching } = useAtomValue(proofCheckAtom)
+diff --git a/client/src/Masks/Typewriter/typewriter-atoms.ts b/client/src/Masks/Typewriter/typewriter-atoms.ts
+index 1493988..4460b71 100644
+--- a/client/src/Masks/Typewriter/typewriter-atoms.ts
++++ b/client/src/Masks/Typewriter/typewriter-atoms.ts
+@@ -1,8 +1,11 @@
+ import { atom } from 'jotai'
+ import { atomEffect } from 'jotai-effect'
+ 
+-import { levelIdAtom, worldIdAtom } from '../../state/location-atoms'
+-import { maskAtom } from '../mask-atoms'
++import {
++  gameIdAtom,
++  levelIdAtom,
++  worldIdAtom,
++} from '../../state/location-atoms'
+ import {
+   hasError,
+   proofAtom,
+@@ -11,6 +14,7 @@ import {
+   proofResultAtom,
+   setProofAtom,
+ } from '../../state/proof-atoms'
++import { maskAtom } from '../mask-atoms'
+ 
+ /** The text in the input line of the typewriter */
+ export const typewriterInputAtom = atom('')
+@@ -61,8 +65,38 @@ export const retryFromStepAtom = atom(null, (get, set, i: number) => {
+   set(editInTypewriterAtom, steps[i]?.tactic ?? '')
+ })
+ 
+-/** The step whose command is edited in place, see `replaceStepAtom` */
+-export const editingStepAtom = atom<number | null>(null)
++/** The level shown, to tell whether a step edited in place is one of its proof */
++const placeAtom = atom(get =>
++  JSON.stringify([get(gameIdAtom), get(worldIdAtom), get(levelIdAtom)]),
++)
++
++const editedStepAtom = atom<{
++  place: string
++  step: number
++  text: string
++} | null>(null)
++
++/** The step whose command is edited in place, see `replaceStepAtom`; set with its text */
++export const editingStepAtom = atom(
++  get => {
++    const edited = get(editedStepAtom)
++    return edited?.place === get(placeAtom) ? edited.step : null
++  },
++  (get, set, step: number | null, text: string = '') =>
++    set(
++      editedStepAtom,
++      step === null ? null : { place: get(placeAtom), step, text },
++    ),
++)
++
++/** The text of the command which is edited in place */
++export const editedTextAtom = atom(
++  get => get(editedStepAtom)?.text ?? '',
++  (get, set, text: string) => {
++    const edited = get(editedStepAtom)
++    if (edited) set(editedStepAtom, { ...edited, text })
++  },
++)
+ 
+ /**
+  * Replaces the command of step `i` by `text` and deletes the proof after it. Returns
+@@ -122,7 +156,6 @@ export const resetSelectedGoalEffect = atomEffect((get, set) => {
+ 
+ /** Stops editing a step when going to another level */
+ export const resetEditingStepEffect = atomEffect((get, set) => {
+-  get(worldIdAtom)
+-  get(levelIdAtom)
+-  set(editingStepAtom, null)
++  const place = get(placeAtom)
++  if (get.peek(editedStepAtom)?.place !== place) set(editingStepAtom, null)
+ })
 diff --git a/client/src/Masks/level-in-console.ts b/client/src/Masks/level-in-console.ts
 new file mode 100644
-index 0000000..b6ffd48
+index 0000000..3901abe
 --- /dev/null
 +++ b/client/src/Masks/level-in-console.ts
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,121 @@
 +import { atom, useAtomValue } from 'jotai'
 +
 +import { levelCode, openConsole } from '../state/console'
@@ -142,7 +272,11 @@ index 0000000..b6ffd48
 +import { proofAtom } from '../state/proof-atoms'
 +import { gameInfoAtom } from '../state/query-atoms'
 +import { useGameTranslation } from '../utils/translation'
-+import { typewriterInputAtom } from './Typewriter/typewriter-atoms'
++import {
++  editedTextAtom,
++  editingStepAtom,
++  typewriterInputAtom,
++} from './Typewriter/typewriter-atoms'
 +
 +/** e.g. `Tutorial World 3 · Natural Number Game`, for the console's way back and its history */
 +export function useLevelTitle() {
@@ -159,10 +293,40 @@ index 0000000..b6ffd48
 +}
 +
 +/**
-+ * The command in the input line is not part of the stored proof. In the app this page stays as it
-+ * is behind the console; a browser loads it again, so the command is kept for that.
++ * What is typed but not entered is not part of the stored proof: the command in the input line,
++ * and the one edited in place. A browser loads this page again after the console, so it is kept
++ * for that. In the app this page stays as it is behind the console, unless Android ends the app
++ * meanwhile: then only local storage is left, and it is forgotten once the page is seen again.
 + */
 +const INPUT_KEY = 'lean-offline-level-input'
++const inputStorage = () =>
++  'LeanBridge' in window ? localStorage : sessionStorage
++
++interface Typed {
++  url: string
++  input: string
++  edited?: { step: number; text: string }
++}
++
++function keepTyped(typed: Typed) {
++  inputStorage().setItem(INPUT_KEY, JSON.stringify(typed))
++  const forget = (event: Event) => {
++    // of a browser, only a page that comes back as it was
++    const back =
++      'LeanBridge' in window
++        ? document.visibilityState === 'visible'
++        : event.type === 'pageshow' && (event as PageTransitionEvent).persisted
++    if (!back) return
++    inputStorage().removeItem(INPUT_KEY)
++    document.removeEventListener('visibilitychange', forget)
++    window.removeEventListener('pageshow', forget)
++  }
++  document.addEventListener('visibilitychange', forget)
++  window.addEventListener('pageshow', forget)
++}
++
++/** Whether a level is being opened: a second click does not open it twice */
++let opening = false
 +
 +/** Opens the current level, called `title`, in the console */
 +export const openLevelInConsoleAtom = atom(
@@ -171,34 +335,53 @@ index 0000000..b6ffd48
 +    const gameId = get(gameIdAtom)
 +    const worldId = get(worldIdAtom)
 +    const levelId = get(levelIdAtom)
-+    if (gameId === undefined || worldId === undefined || !levelId) return
-+    const input = get(typewriterInputAtom)
-+    const code = await levelCode(
-+      gameId,
-+      worldId,
-+      levelId,
-+      get(proofAtom),
-+      input,
-+      title,
-+    )
-+    if (!('LeanBridge' in window))
-+      sessionStorage.setItem(
-+        INPUT_KEY,
-+        JSON.stringify({ url: window.location.href, input }),
++    if (gameId === undefined || worldId === undefined || !levelId || opening)
++      return
++    opening = true
++    try {
++      const url = window.location.href
++      const input = get(typewriterInputAtom)
++      const step = get(editingStepAtom)
++      const edited =
++        step === null ? undefined : { step, text: get(editedTextAtom) }
++      const proof = get(proofAtom)
++      const drafts = [{ after: proof.length, text: input }]
++      if (edited)
++        drafts.push({
++          after: Math.min(edited.step, proof.length),
++          text: edited.text,
++        })
++      const code = await levelCode(
++        gameId,
++        worldId,
++        levelId,
++        proof,
++        drafts,
++        title,
 +      )
-+    await openConsole(title, code)
++      // the player went on to another page meanwhile
++      if (window.location.href !== url) return
++      keepTyped({ url, input, edited })
++      await openConsole(title, code)
++    } finally {
++      // the app's console takes a moment to cover this page
++      setTimeout(() => {
++        opening = false
++      }, 500)
++    }
 +  },
 +)
 +
-+/** The command from before the console, if this is the way back from it to the same level */
++/** What was typed before the console, if this is the way back from it to the same level */
 +export const restoreInputAtom = atom(null, (get, set) => {
 +  try {
-+    const kept = sessionStorage.getItem(INPUT_KEY)
-+    sessionStorage.removeItem(INPUT_KEY)
++    const kept = inputStorage().getItem(INPUT_KEY)
++    inputStorage().removeItem(INPUT_KEY)
 +    if (!kept) return
-+    const { url, input } = JSON.parse(kept) as { url: string; input: string }
-+    if (url === window.location.href && input && !get(typewriterInputAtom))
-+      set(typewriterInputAtom, input)
++    const { url, input, edited } = JSON.parse(kept) as Typed
++    if (url !== window.location.href) return
++    if (input && !get(typewriterInputAtom)) set(typewriterInputAtom, input)
++    if (edited) set(editingStepAtom, edited.step, edited.text)
 +  } catch (error) {
 +    console.warn('The input before the console could not be restored', error)
 +  }
@@ -813,10 +996,11 @@ index 0000000..e47c3ea
 +})
 diff --git a/client/src/state/console.ts b/client/src/state/console.ts
 new file mode 100644
-index 0000000..25fa419
+index 0000000..d7be97b
 --- /dev/null
 +++ b/client/src/state/console.ts
-@@ -0,0 +1,180 @@
+@@ -0,0 +1,193 @@
++import i18n from '../i18n'
 +import { fetchJson, postJson } from '../utils/fetch'
 +
 +/*
@@ -900,14 +1084,22 @@ index 0000000..25fa419
 +    version?: unknown
 +    sessions?: unknown
 +  }
-+  if (version !== 1 || !Array.isArray(sessions))
-+    return { error: `${CONSOLE_ID}: version ${String(version)}: unknown` }
++  if (version !== 1)
++    return {
++      error: i18n.t('progressFiles.unknownVersion', {
++        version: String(version),
++      }),
++    }
++  if (!Array.isArray(sessions))
++    return { error: i18n.t('progressFiles.damagedSessions') }
 +  try {
 +    const { isSession, readSession } = await load()
 +    // a damaged file must not pass for one with less in it, which replaces the sessions here
 +    const damaged = sessions.findIndex(session => !isSession(session))
 +    if (damaged >= 0)
-+      return { error: `${CONSOLE_ID}: session ${damaged + 1}: not valid` }
++      return {
++        error: i18n.t('progressFiles.damagedSession', { n: damaged + 1 }),
++      }
 +    return {
 +      progress: asSessions(
 +        sessions.map(readSession).filter(session => session !== null),
@@ -933,12 +1125,12 @@ index 0000000..25fa419
 +
 +/** Opens the console, with `code` or with an empty session. Its Back returns to this page. */
 +export async function openConsole(title: string, code: ConsoleCode | null) {
++  const url = window.location.href
 +  try {
 +    const { askToOpen } = await load()
-+    askToOpen(
-+      { kind: code ? 'game' : 'app', url: window.location.href, title },
-+      code,
-+    )
++    // the player went on to another page meanwhile
++    if (window.location.href !== url) return
++    askToOpen({ kind: code ? 'game' : 'app', url, title }, code)
 +  } catch (error) {
 +    if (code) throw error
 +    // e.g. the storage is full: the console goes on with its last session
@@ -959,15 +1151,16 @@ index 0000000..25fa419
 +  text.split('\n').map(line => (line.trim() ? start + line : line))
 +
 +/**
-+ * The level `levelId` (from 1) of `worldId` with the steps of its proof so far. A command that is
-+ * only in the input line follows as a comment. Throws if the game has no code for the level.
++ * The level `levelId` (from 1) of `worldId` with the steps of its proof so far. `drafts` are
++ * commands that are typed but not entered: they are comments, each `after` so many steps. Throws
++ * if the game has no code for the level.
 + */
 +export async function levelCode(
 +  gameId: string,
 +  worldId: string,
 +  levelId: number,
 +  proof: string[],
-+  input: string,
++  drafts: { after: number; text: string }[],
 +  title: string,
 +): Promise<ConsoleCode> {
 +  const game = gameId.replace(/^g\//, '').toLowerCase()
@@ -979,13 +1172,16 @@ index 0000000..25fa419
 +  }
 +  const level = worlds[worldId]?.[levelId - 1]
 +  if (!level) throw new Error(`${worldId} ${levelId}`)
-+  const draft = input.trimEnd()
++  const comments = (after: number) =>
++    drafts
++      .filter(draft => draft.after === after)
++      .map(draft => draft.text.trimEnd())
++      .filter(text => text.trim() && text !== proof[after - 1]?.trimEnd())
++      .flatMap(text => indent(text, '  -- '))
 +  const lines = [
 +    level.statement,
-+    ...proof.flatMap(step => indent(step, '  ')),
-+    ...(draft.trim() && draft !== proof.at(-1)?.trimEnd()
-+      ? indent(draft, '  -- ')
-+      : []),
++    ...proof.flatMap((step, i) => [...indent(step, '  '), ...comments(i + 1)]),
++    ...(proof.length ? [] : comments(0)),
 +  ]
 +  return {
 +    header: level.header,
@@ -1050,7 +1246,7 @@ index 16a2a08..e97e360 100644
            if (result.success)
              return { id: id.toLowerCase(), progress: result.data }
 diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
-index 1b127c7..41ef11d 100644
+index 1b127c7..071714d 100644
 --- a/client/src/translations/de.ts
 +++ b/client/src/translations/de.ts
 @@ -60,6 +60,9 @@ export const de: DeepPartialTranslation<typeof en> = {
@@ -1063,7 +1259,7 @@ index 1b127c7..41ef11d 100644
      github: 'Den Lean-Game-Server auf GitHub ansehen',
      openMenu: 'Menü öffnen',
      closeMenu: 'Menü schließen',
-@@ -220,6 +223,11 @@ export const de: DeepPartialTranslation<typeof en> = {
+@@ -220,6 +223,14 @@ export const de: DeepPartialTranslation<typeof en> = {
      exportFailed: "Export fehlgeschlagen, es wurde keine Datei gespeichert: {{error}}",
      notExported: "Diese Spiele wurden nicht exportiert:",
      summary: "Welten {{worlds}}/{{worldsTotal}}, Level {{levels}}/{{levelsTotal}}",
@@ -1072,11 +1268,14 @@ index 1b127c7..41ef11d 100644
 +    importedConsole: "Importiert:",
 +    mergesSessions: "Die Konsole behält die Sitzungen von hier und aus der Datei, nach Zeit sortiert: höchstens die 200 neuesten.",
 +    replacesSessions: "Die Sitzungen der Konsole auf diesem Gerät werden durch die aus der Datei ersetzt.",
++    unknownVersion: "Version {{version}} ist unbekannt",
++    damagedSession: "Sitzung {{n}} der Konsole ist beschädigt",
++    damagedSessions: "die Liste der Konsolensitzungen ist beschädigt",
      lessons: "Lektionen {{lessons}}/{{lessonsTotal}}",
      importDescription: "Wähle eine Spielstand-Datei, die mit dieser App exportiert wurde (oder die Datei eines Spiels von der Website).",
      reading: "Datei wird gelesen …",
 diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
-index d790e53..a3b86ba 100644
+index d790e53..a85a9be 100644
 --- a/client/src/translations/en.ts
 +++ b/client/src/translations/en.ts
 @@ -57,6 +57,9 @@ export const en = {
@@ -1089,7 +1288,7 @@ index d790e53..a3b86ba 100644
      github: 'View the Lean Game Server on GitHub',
      openMenu: 'Open menu',
      closeMenu: 'Close menu',
-@@ -216,6 +219,11 @@ export const en = {
+@@ -216,6 +219,14 @@ export const en = {
      exportFailed: "Export failed, no file was saved: {{error}}",
      notExported: "These games were not exported:",
      summary: "{{worlds}}/{{worldsTotal}} worlds, {{levels}}/{{levelsTotal}} levels",
@@ -1098,11 +1297,14 @@ index d790e53..a3b86ba 100644
 +    importedConsole: "Imported:",
 +    mergesSessions: "The console keeps the sessions from here and from the file, sorted by time: at most the 200 most recent ones.",
 +    replacesSessions: "The console's sessions on this device will be replaced by those in the file.",
++    unknownVersion: "version {{version}} is not known",
++    damagedSession: "session {{n}} of the console is damaged",
++    damagedSessions: "the list of the console's sessions is damaged",
      lessons: "{{lessons}}/{{lessonsTotal}} lessons",
      importDescription: "Choose a progress file exported from this app (or a game's file from the website).",
      reading: "Reading the file…",
 diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
-index ac8faa4..49d5374 100644
+index ac8faa4..4e7181b 100644
 --- a/client/src/translations/es.ts
 +++ b/client/src/translations/es.ts
 @@ -60,6 +60,9 @@ export const es: DeepPartialTranslation<typeof en> = {
@@ -1115,7 +1317,7 @@ index ac8faa4..49d5374 100644
      github: 'Ver el servidor de juegos de Lean en GitHub',
      openMenu: 'Abrir menú',
      closeMenu: 'Cerrar menú',
-@@ -206,6 +209,11 @@ export const es: DeepPartialTranslation<typeof en> = {
+@@ -206,6 +209,14 @@ export const es: DeepPartialTranslation<typeof en> = {
      exportFailed: "La exportación falló, no se guardó ningún archivo: {{error}}",
      notExported: "Estos juegos no se exportaron:",
      summary: "mundos {{worlds}}/{{worldsTotal}}, niveles {{levels}}/{{levelsTotal}}",
@@ -1124,11 +1326,14 @@ index ac8faa4..49d5374 100644
 +    importedConsole: "Se importó:",
 +    mergesSessions: "La consola conserva las sesiones de aquí y las del archivo, ordenadas por fecha: como máximo, las 200 más recientes.",
 +    replacesSessions: "Las sesiones de la consola en este dispositivo se sustituirán por las del archivo.",
++    unknownVersion: "la versión {{version}} es desconocida",
++    damagedSession: "la sesión {{n}} de la consola está dañada",
++    damagedSessions: "la lista de sesiones de la consola está dañada",
      lessons: "lecciones {{lessons}}/{{lessonsTotal}}",
      importDescription: "Elige un archivo de progreso exportado desde esta app (o el archivo de un juego del sitio web).",
      reading: "Leyendo el archivo…",
 diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
-index 274f94d..e4ecf2f 100644
+index 274f94d..4818a06 100644
 --- a/client/src/translations/fr.ts
 +++ b/client/src/translations/fr.ts
 @@ -60,6 +60,9 @@ export const fr: DeepPartialTranslation<typeof en> = {
@@ -1141,7 +1346,7 @@ index 274f94d..e4ecf2f 100644
      github: 'Voir le serveur de jeux Lean sur GitHub',
      openMenu: 'Ouvrir le menu',
      closeMenu: 'Fermer le menu',
-@@ -206,6 +209,11 @@ export const fr: DeepPartialTranslation<typeof en> = {
+@@ -206,6 +209,14 @@ export const fr: DeepPartialTranslation<typeof en> = {
      exportFailed: "L'export a échoué, aucun fichier n'a été enregistré : {{error}}",
      notExported: "Ces jeux n'ont pas été exportés :",
      summary: "mondes {{worlds}}/{{worldsTotal}}, niveaux {{levels}}/{{levelsTotal}}",
@@ -1150,11 +1355,14 @@ index 274f94d..e4ecf2f 100644
 +    importedConsole: "Importé :",
 +    mergesSessions: "La console garde les sessions d'ici et celles du fichier, triées par date : au plus les 200 plus récentes.",
 +    replacesSessions: "Les sessions de la console sur cet appareil seront remplacées par celles du fichier.",
++    unknownVersion: "version {{version}} inconnue",
++    damagedSession: "la session {{n}} de la console est endommagée",
++    damagedSessions: "la liste des sessions de la console est endommagée",
      lessons: "leçons {{lessons}}/{{lessonsTotal}}",
      importDescription: "Choisissez un fichier de progression exporté depuis cette application (ou le fichier d'un jeu du site web).",
      reading: "Lecture du fichier…",
 diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
-index f172e5e..1b57e45 100644
+index f172e5e..d9ca6d5 100644
 --- a/client/src/translations/it.ts
 +++ b/client/src/translations/it.ts
 @@ -59,6 +59,9 @@ export const it: DeepPartialTranslation<typeof en> = {
@@ -1167,7 +1375,7 @@ index f172e5e..1b57e45 100644
      github: 'Vedi il Lean Game Server su GitHub',
      openMenu: 'Apri menu',
      closeMenu: 'Chiudi menu',
-@@ -205,6 +208,11 @@ export const it: DeepPartialTranslation<typeof en> = {
+@@ -205,6 +208,14 @@ export const it: DeepPartialTranslation<typeof en> = {
      exportFailed: "Esportazione non riuscita, nessun file è stato salvato: {{error}}",
      notExported: "Questi giochi non sono stati esportati:",
      summary: "mondi {{worlds}}/{{worldsTotal}}, livelli {{levels}}/{{levelsTotal}}",
@@ -1176,11 +1384,14 @@ index f172e5e..1b57e45 100644
 +    importedConsole: "Importato:",
 +    mergesSessions: "La console conserva le sessioni di qui e quelle del file, ordinate per data: al massimo le 200 più recenti.",
 +    replacesSessions: "Le sessioni della console su questo dispositivo saranno sostituite da quelle del file.",
++    unknownVersion: "versione {{version}} sconosciuta",
++    damagedSession: "la sessione {{n}} della console è danneggiata",
++    damagedSessions: "l'elenco delle sessioni della console è danneggiato",
      lessons: "lezioni {{lessons}}/{{lessonsTotal}}",
      importDescription: "Scegli un file di progresso esportato da questa app (o il file di un gioco dal sito web).",
      reading: "Lettura del file…",
 diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
-index 071718c..de9037a 100644
+index 071718c..b70f858 100644
 --- a/client/src/translations/ko.ts
 +++ b/client/src/translations/ko.ts
 @@ -57,6 +57,9 @@ export const ko: DeepPartialTranslation<typeof en> = {
@@ -1193,7 +1404,7 @@ index 071718c..de9037a 100644
      github: '깃허브에서 린 게임 서버 보기',
      openMenu: '메뉴 열기',
      closeMenu: '메뉴 닫기',
-@@ -203,6 +206,11 @@ export const ko: DeepPartialTranslation<typeof en> = {
+@@ -203,6 +206,14 @@ export const ko: DeepPartialTranslation<typeof en> = {
      exportFailed: "내보내기에 실패하여 파일이 저장되지 않았습니다: {{error}}",
      notExported: "다음 게임은 내보내지 못했습니다:",
      summary: "세계 {{worlds}}/{{worldsTotal}}, 단계 {{levels}}/{{levelsTotal}}",
@@ -1202,11 +1413,14 @@ index 071718c..de9037a 100644
 +    importedConsole: "가져왔습니다:",
 +    mergesSessions: "콘솔에는 이 기기와 파일의 세션이 시간순으로 함께 남습니다. 최근 세션 200개까지 보관합니다.",
 +    replacesSessions: "이 기기의 콘솔 세션은 파일의 세션으로 바뀝니다.",
++    unknownVersion: "알 수 없는 버전: {{version}}",
++    damagedSession: "콘솔의 {{n}}번째 세션이 손상되었습니다",
++    damagedSessions: "콘솔의 세션 목록이 손상되었습니다",
      lessons: "수업 {{lessons}}/{{lessonsTotal}}",
      importDescription: "이 앱에서 내보낸 진도 파일(또는 웹사이트에서 받은 게임 파일)을 선택하세요.",
      reading: "파일을 읽는 중…",
 diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
-index 93d87c4..7ecf85c 100644
+index 93d87c4..3a25f47 100644
 --- a/client/src/translations/pt-BR.ts
 +++ b/client/src/translations/pt-BR.ts
 @@ -60,6 +60,9 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
@@ -1219,7 +1433,7 @@ index 93d87c4..7ecf85c 100644
      github: 'Ver o servidor de jogos Lean no GitHub',
      openMenu: 'Abrir menu',
      closeMenu: 'Fechar menu',
-@@ -206,6 +209,11 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
+@@ -206,6 +209,14 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
      exportFailed: "A exportação falhou, nenhum arquivo foi salvo: {{error}}",
      notExported: "Estes jogos não foram exportados:",
      summary: "mundos {{worlds}}/{{worldsTotal}}, níveis {{levels}}/{{levelsTotal}}",
@@ -1228,11 +1442,14 @@ index 93d87c4..7ecf85c 100644
 +    importedConsole: "Importado:",
 +    mergesSessions: "O console mantém as sessões daqui e as do arquivo, ordenadas por data: no máximo, as 200 mais recentes.",
 +    replacesSessions: "As sessões do console neste dispositivo serão substituídas pelas do arquivo.",
++    unknownVersion: "versão {{version}} desconhecida",
++    damagedSession: "a sessão {{n}} do console está danificada",
++    damagedSessions: "a lista de sessões do console está danificada",
      lessons: "lições {{lessons}}/{{lessonsTotal}}",
      importDescription: "Escolha um arquivo de progresso exportado deste app (ou o arquivo de um jogo do site).",
      reading: "Lendo o arquivo…",
 diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
-index dfd1e75..4d8e409 100644
+index dfd1e75..86b2591 100644
 --- a/client/src/translations/ru.ts
 +++ b/client/src/translations/ru.ts
 @@ -60,6 +60,9 @@ export const ru: DeepPartialTranslation<typeof en> = {
@@ -1245,7 +1462,7 @@ index dfd1e75..4d8e409 100644
      github: 'Посмотреть Lean Game Server на GitHub',
      openMenu: 'Открыть меню',
      closeMenu: 'Закрыть меню',
-@@ -206,6 +209,11 @@ export const ru: DeepPartialTranslation<typeof en> = {
+@@ -206,6 +209,14 @@ export const ru: DeepPartialTranslation<typeof en> = {
      exportFailed: "Экспорт не удался, файл не сохранён: {{error}}",
      notExported: "Эти игры не экспортированы:",
      summary: "миры {{worlds}}/{{worldsTotal}}, уровни {{levels}}/{{levelsTotal}}",
@@ -1254,11 +1471,14 @@ index dfd1e75..4d8e409 100644
 +    importedConsole: "Импортировано:",
 +    mergesSessions: "В консоли останутся сеансы и с этого устройства, и из файла, по порядку времени: не больше 200 последних.",
 +    replacesSessions: "Сеансы консоли на этом устройстве будут заменены сеансами из файла.",
++    unknownVersion: "неизвестная версия {{version}}",
++    damagedSession: "сеанс консоли {{n}} повреждён",
++    damagedSessions: "список сеансов консоли повреждён",
      lessons: "уроки {{lessons}}/{{lessonsTotal}}",
      importDescription: "Выберите файл прогресса, экспортированный из этого приложения (или файл игры с сайта).",
      reading: "Читаем файл…",
 diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
-index 60ad161..e70e0ca 100644
+index 60ad161..3d7f8c9 100644
 --- a/client/src/translations/uk.ts
 +++ b/client/src/translations/uk.ts
 @@ -60,6 +60,9 @@ export const uk: DeepPartialTranslation<typeof en> = {
@@ -1271,7 +1491,7 @@ index 60ad161..e70e0ca 100644
      github: 'Переглянути Lean Game Server на GitHub',
      openMenu: 'Відкрити меню',
      closeMenu: 'Закрити меню',
-@@ -206,6 +209,11 @@ export const uk: DeepPartialTranslation<typeof en> = {
+@@ -206,6 +209,14 @@ export const uk: DeepPartialTranslation<typeof en> = {
      exportFailed: "Експорт не вдався, файл не збережено: {{error}}",
      notExported: "Ці ігри не експортовано:",
      summary: "світи {{worlds}}/{{worldsTotal}}, рівні {{levels}}/{{levelsTotal}}",
@@ -1280,11 +1500,14 @@ index 60ad161..e70e0ca 100644
 +    importedConsole: "Імпортовано:",
 +    mergesSessions: "У консолі залишаться сеанси і з цього пристрою, і з файлу, за порядком часу: щонайбільше 200 останніх.",
 +    replacesSessions: "Сеанси консолі на цьому пристрої буде замінено сеансами з файлу.",
++    unknownVersion: "невідома версія {{version}}",
++    damagedSession: "сеанс консолі {{n}} пошкоджено",
++    damagedSessions: "список сеансів консолі пошкоджено",
      lessons: "уроки {{lessons}}/{{lessonsTotal}}",
      importDescription: "Виберіть файл прогресу, експортований із цього застосунку (або файл гри із сайту).",
      reading: "Читаємо файл…",
 diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
-index 64e47df..72f338e 100644
+index 64e47df..c91225c 100644
 --- a/client/src/translations/zh.ts
 +++ b/client/src/translations/zh.ts
 @@ -57,6 +57,9 @@ export const zh: DeepPartialTranslation<typeof en> = {
@@ -1297,7 +1520,7 @@ index 64e47df..72f338e 100644
      github: '在 GitHub 上查看 Lean 游戏服务器',
      openMenu: '打开菜单',
      closeMenu: '关闭菜单',
-@@ -201,6 +204,11 @@ export const zh: DeepPartialTranslation<typeof en> = {
+@@ -201,6 +204,14 @@ export const zh: DeepPartialTranslation<typeof en> = {
      exportFailed: "导出失败，没有保存任何文件：{{error}}",
      notExported: "以下游戏未导出：",
      summary: "世界 {{worlds}}/{{worldsTotal}}，关卡 {{levels}}/{{levelsTotal}}",
@@ -1306,6 +1529,9 @@ index 64e47df..72f338e 100644
 +    importedConsole: "已导入：",
 +    mergesSessions: "控制台会保留本设备和文件中的会话，并按时间排序，最多保留最近的 200 个。",
 +    replacesSessions: "本设备上的控制台会话将被文件中的会话替换。",
++    unknownVersion: "未知版本 {{version}}",
++    damagedSession: "控制台的第 {{n}} 个会话已损坏",
++    damagedSessions: "控制台的会话列表已损坏",
      lessons: "课 {{lessons}}/{{lessonsTotal}}",
      importDescription: "请选择从本应用导出的进度文件（或从网站下载的单个游戏文件）。",
      reading: "正在读取文件…",

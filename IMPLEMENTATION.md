@@ -2127,7 +2127,10 @@ seconds counts as false, so that Back works on a page that hangs. From Android 1
 scroll position alone, as covers that load later move the games below them
 (`useLandingScroll.ts`). The reading course keeps the position and the open chapters of its main
 page (`lean-reader-view`). In a browser, the console is a page of its own: a lesson and a level
-restore their place, and a level its typed command, from session storage.
+restore their place, and a level what is typed but not entered (the input line and a step edited
+in place), from session storage. In the app these pages stay behind the console. Android can end
+the app meanwhile, which only local storage outlives: there it is kept until the page is seen
+again.
 
 `web/tests/browser-navigation.mjs` tests these ways in a packaged web bundle, with the phone's
 layout and calls of `leanOfflineBack` as Android makes them. The activities themselves need a

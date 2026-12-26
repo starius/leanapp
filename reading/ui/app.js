@@ -26,16 +26,20 @@ function exerciseRecord(){return record(active.id).exercises[currentExercise().i
 function remember(){const r=exerciseRecord();r.selected=selected;r.answer=typedAnswer;r.checked=feedback?.correct??null;progress.last={id:active.id,stage,exerciseId:currentExercise().id};save();}
 // Where the reader was: the course's main page keeps its place and its open worlds and chapters, also
 // when the app shows something else in between. A browser loads this page again after the console:
-// then the page itself comes back as it was.
+// then the page itself comes back as it was. In the app this page stays behind the console, unless
+// Android ends the app meanwhile: only local storage is left then, forgotten once the page is seen.
 const VIEW='lean-reader-view', RETURN='lean-reader-return';
-let homeScroll=null;
+const returnStorage=()=>window.LeanBridge?localStorage:sessionStorage;
+let homeScroll=null,viewRead=false;
 function onHome(){return route==='learn'&&!active&&!!$('.course-grid');}
 function pageScroll(){return modalScroll?.y??scrollY;}
 function keepView(){
+ if(!viewRead)return; // still loading: the place from before is not known here yet
  if(onHome())homeScroll=pageScroll();
  try{localStorage.setItem(VIEW,JSON.stringify({scroll:homeScroll,opened:[...opened],openWorlds:[...openWorlds]}));}catch{}
 }
 function readView(){
+ viewRead=true;
  try{
   const view=JSON.parse(localStorage.getItem(VIEW))||{},names=list=>new Set(Array.isArray(list)?list.filter(x=>typeof x==='string'):[]);
   homeScroll=Number.isFinite(view.scroll)?view.scroll:null;opened=names(view.opened);openWorlds=names(view.openWorlds);
@@ -49,7 +53,7 @@ function homePlace(lesson){
  if(box.top<0||box.bottom>innerHeight-bar)instantScroll(0,scrollY+box.top-(innerHeight-box.height)/2);
 }
 window.addEventListener('pagehide',keepView);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')keepView();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')keepView();else if(window.LeanBridge&&viewRead)takeReturn();});
 function instantScroll(x,y){const root=document.documentElement,previous=root.style.scrollBehavior;root.style.scrollBehavior='auto';window.scrollTo(x,y);root.style.scrollBehavior=previous;}
 // Never writes this page's older copy over what another page has stored: it reads that instead.
 // Changes that could not be saved exist only here, so they are merged with it.
@@ -119,10 +123,13 @@ async function openConsole(what){
  const exercise=kind==='exercise'?active.exercises.find(e=>e.id===id):null;
  const run=exercise?exercise.run:term?term.run:active[kind],title=text(source.title);
  const commands=run.needs.map(key=>({text:data.setups[key],setup:true}));commands.push({text:run.code??(term?term.example:active.code)});
+ const place={route:active?'lesson':route,lesson:active?.id,term:term?.id,scroll:pageScroll()},here=active;
  try{
   const {askToOpen}=await import('../console-sessions.js');
+  // the reader went on to another page meanwhile
+  if(active!==here||(!here&&route!==place.route)||(term&&!$(`[data-run="${CSS.escape(what)}"]`)))return;
   const from={kind:term?'term':'course',title};askToOpen({...from,url:location.href},{header:run.header||'',commands,origin:from});
-  if(!window.LeanBridge)sessionStorage.setItem(RETURN,JSON.stringify({route:active?'lesson':route,lesson:active?.id,term:term?.id,scroll:pageScroll()}));
+  returnStorage().setItem(RETURN,JSON.stringify(place));
  }catch(e){console.error(e);return toast(tr('storageFail'));}
  keepView();
  // The app opens its console over this page; a browser goes to the console's page.
@@ -130,7 +137,7 @@ async function openConsole(what){
 }
 // The page as it was before the console, if this is the way back from there.
 function takeReturn(){
- try{const value=sessionStorage.getItem(RETURN);sessionStorage.removeItem(RETURN);return JSON.parse(value);}catch{return null;}
+ try{const value=returnStorage().getItem(RETURN);returnStorage().removeItem(RETURN);return JSON.parse(value);}catch{return null;}
 }
 function lessonTable(t){return t?`<div class="table-scroll" tabindex="0"><table class="info-table lesson-table"><thead><tr>${t.head.map(c=>`<th scope="col">${rich(text(c))}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr>${row.map(c=>`<td>${rich(text(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';}
 // The model reading and a hidden proof open with the last answered question. In a completed lesson they can be opened again.

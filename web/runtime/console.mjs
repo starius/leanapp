@@ -130,8 +130,10 @@ export function installConsole(base, manifest) {
     if (message.type === 'attach') { push(); return }
     if (message.type === 'close') {
       // back to the page that opened the console, as the browser's own Back if it is the page before
+      // (without an address, as storage was full, it is still in the browser's history)
       const url = new URL(message.url || 'index.html', base)
-      if (message.url && history.length > 1 && document.referrer === url.href.replace(url.hash, '')) history.back()
+      const before = message.url ? document.referrer === url.href.replace(url.hash, '') : document.referrer.startsWith(new URL('.', base).href)
+      if (before && history.length > 1) history.back()
       else location.replace(url)
       return
     }

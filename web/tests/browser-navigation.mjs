@@ -161,6 +161,57 @@ const tests = {
     assert.deepEqual([kept.id, kept.commands.map(c => c.text), kept.draft], ['old', ['#eval 1'], 'theorem t : 1 = 1 := by'])
     await d.close()
   },
+  async 'what is typed is there again after Android ended the app behind the console'() {
+    const d = await device({ games: progress({ 3: level([]) }) }), { page } = d
+    await page.addInitScript(() => { window.LeanBridge ??= { postMessage() {} } })
+    const kept = () => page.evaluate(() => localStorage.getItem('lean-offline-level-input'))
+    const typed = page.locator('textarea').first()
+    await d.go(NNG + '/tutorial/3'); await typed.fill('rw [two'); await page.locator('[data-open-console]').click(); await inConsole(page)
+    assert.ok(await kept()); await d.go(NNG + '/tutorial/3')
+    await page.waitForFunction(() => document.querySelector('textarea')?.value === 'rw [two'); assert.equal(await kept(), null)
+    // if it did not, this page is seen again as it was: what was kept must not come back later
+    await page.evaluate(() => navigation.addEventListener('navigate', event => { if (/console/.test(event.destination.url)) event.preventDefault() }))
+    await page.locator('[data-open-console]').click(); await page.waitForFunction(() => localStorage.getItem('lean-offline-level-input'))
+    assert.equal(d.at(), NNG + '/tutorial/3'); await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); assert.equal(await kept(), null)
+    await d.close()
+  },
+  async 'a level left before its code is loaded does not open the console'() {
+    const d = await device({ games: progress({ 3: level([]) }) }), { page } = d
+    await d.go(NNG + '/tutorial/3'); await page.locator('textarea').first().fill('rw [two')
+    await page.evaluate(() => { const get = window.fetch, held = new Promise(resolve => { window.release = resolve }); window.fetch = async (...request) => { if (/console-levels/.test(request[0])) { window.asked = true; await held; window.answered = true } return get(...request) } })
+    await page.locator('[data-open-console]').click(); await page.waitForFunction(() => window.asked); assert.deepEqual(await d.back(), [true, NNG])
+    await page.evaluate(() => window.release()); await page.waitForFunction(() => window.answered); await page.waitForTimeout(1500)
+    assert.equal(d.at(), NNG); assert.equal(await page.evaluate(() => localStorage.getItem('lean-console-open') ?? sessionStorage.getItem('lean-offline-level-input')), null)
+    await d.close()
+  },
+  async 'with full storage the console still leads back to the level'() {
+    const d = await device({ games: progress({ 3: level([]) }) }), { page } = d
+    await d.go(NNG + '/tutorial/3')
+    await page.evaluate(() => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'lean-console-open') throw new Error('storage is full'); return set.call(this, k, v) } })
+    await page.getByTitle('Open menu').click(); await page.getByRole('button', { name: 'Lean console', exact: true }).click(); await inConsole(page)
+    await page.locator('#back').click(); await page.locator('[data-open-console]').waitFor(); assert.equal(d.at(), NNG + '/tutorial/3')
+    await d.close()
+  },
+  async 'the menu fits a short screen, and sessions have the times that are known'() {
+    const d = await device(), { page } = d
+    const session = (id, updated) => ({ id, started: updated, updated, header: '', commands: [{ text: '#eval ' + id }], draft: '' })
+    await page.addInitScript(list => { if (!localStorage.getItem('lean-console-history-v1')) localStorage.setItem('lean-console-history-v1', JSON.stringify({ version: 1, sessions: list })) }, [session('1', 5e12), session('2', 0)])
+    await page.setViewportSize({ width: 740, height: 330 }); await page.goto(base + 'console/index.html'); await page.locator('.previous-card').waitFor()
+    await page.locator('#menu-button').click(); const last = page.locator('#menu .menu-item').last()
+    await last.scrollIntoViewIfNeeded(); const box = await last.boundingBox(); assert.ok(box.y >= 0 && box.y + box.height <= 330, JSON.stringify(box)); await d.shot('menu-short')
+    await page.locator('#menu-sessions').scrollIntoViewIfNeeded(); await page.locator('#menu-sessions').click()
+    const times = await page.locator('#sessions .time').allInnerTexts(); assert.match(times[0], /2128/); assert.equal(times[1], 'Unknown date')
+    const asked = page.waitForEvent('dialog'), pressed = page.locator('#sessions li').nth(1).getByRole('button', { name: 'Delete' }).click()
+    const dialog = await asked; assert.equal(dialog.message(), 'Delete this session?'); await dialog.accept(); await pressed
+    assert.equal(await page.locator('#sessions li').count(), 1); await page.keyboard.press('Escape')
+    // the app does not tell the page when it saved a draft: the page knows when it was typed
+    await page.evaluate(() => { const post = LeanBridge.postMessage.bind(LeanBridge); LeanBridge.postMessage = raw => { if (JSON.parse(raw).action !== 'draft') post(raw) } })
+    await page.locator('#input').fill('#eval 3'); await page.waitForTimeout(1200); const before = await page.evaluate(() => JSON.parse(localStorage.getItem('lean-offline-desktop-console-v1')).updated)
+    await page.locator('#menu-button').click(); await page.locator('#menu-reset').click(); await d.settle()
+    const history = await page.evaluate(() => JSON.parse(localStorage.getItem('lean-console-history-v1')).sessions), kept = history.find(s => s.draft === '#eval 3')
+    assert.ok(kept.updated > before && kept.updated <= Date.now(), `${before} ${kept.updated}`)
+    await d.close()
+  },
   async "every language has the console button's texts"() {
     const labels = new Set()
     for (const lang of ['de', 'en', 'es', 'fr', 'it', 'ko', 'pt-BR', 'ru', 'uk', 'zh']) {
@@ -171,6 +222,19 @@ const tests = {
       assert.ok(fits, lang + ': too wide'); await d.close()
     }
     assert.equal(labels.size, 10); assert.ok(![...labels].some(l => /appBar/.test(l)))
+  },
+  async 'Lean: a step edited in place goes to the console and is edited again afterwards'() {
+    const proof = ['rw [two_eq_succ_one]', 'rw [one_eq_succ_zero]']
+    const d = await device({ normal: true, games: progress({ 3: level(proof) }) }), { page } = d, edit = page.locator('textarea').filter({ visible: true }).first()
+    const editing = text => page.waitForFunction(text => [...document.querySelectorAll('textarea')].some(e => e.value === text), text, { timeout: 200000 })
+    await d.go(NNG + '/tutorial/3'); await page.getByRole('button', { name: 'Retry' }).first().click({ timeout: 200000 }); await editing(proof[0])
+    await edit.fill('rw [two_eq_succ_one,'); await editing('rw [two_eq_succ_one,'); await d.shot('step-edited')
+    await page.locator('[data-open-console]').click(); await inConsole(page); await page.waitForFunction(() => document.querySelectorAll('#log .source').length === 3)
+    assert.equal((await sources(page))[2], ['example : 2 = succ (succ 0) := by', '  ' + proof[0], '  -- rw [two_eq_succ_one,', '  ' + proof[1]].join('\n'))
+    await page.locator('#return').click(); await page.locator('[data-open-console]').waitFor(); await editing('rw [two_eq_succ_one,')
+    // the proof itself is as it was; another level has nothing of it
+    const stored = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('game_progress')).games['g/leanprover-community/nng4'].data)[0][3].proof); assert.deepEqual(stored, proof)
+    await d.close()
   },
   async 'Lean checks the code of a level in the console'() {
     const d = await device({ normal: true, games: progress({ 3: level(['rw [two_eq_succ_one]', 'rw [one_eq_succ_zero]', 'rfl']) }) })
@@ -185,8 +249,10 @@ const tests = {
   },
 }
 if (process.env.NAVIGATION_LEAN === 'skip') {
-  delete tests['Lean checks the code of a level in the console']
-  console.log('skipped: Lean checks the code of a level in the console')
+  for (const name of Object.keys(tests).filter(name => name.startsWith('Lean'))) {
+    delete tests[name]
+    console.log('skipped:', name)
+  }
 }
 const wanted = process.argv.slice(2), failed = []
 await Promise.all(Object.entries(tests).filter(([name]) => !wanted.length || wanted.some(w => name.includes(w))).map(async ([name, run]) => {

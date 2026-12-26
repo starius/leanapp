@@ -59,8 +59,39 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
   assert.equal(await page.locator('.reflection').inputValue(), 'test • заметка')
   assert.equal(await page.evaluate(() => feedback?.correct), true)
+
+  // The console covers this page. If Android ends the app meanwhile, the page comes back as it was.
+  await page.route('**/console', route => route.abort('aborted'))
+  const kept = () => page.evaluate(() => localStorage.getItem('lean-reader-return'))
+  const openTermInConsole = async () => {
+    await page.evaluate(() => { document.querySelector('#overlay').children.length && closeModal(); navigate('inventory'); instantScroll(0, 400) })
+    const place = await page.evaluate(() => scrollY)
+    assert.ok(place > 0)
+    await page.locator('[data-term="function"], [data-term]').nth(4).evaluate(e => e.click())
+    const term = await page.locator('#modal-title').innerText()
+    await page.locator('#overlay [data-run]').tap()
+    await page.waitForFunction(() => localStorage.getItem('lean-reader-return'))
+    return { term, place }
+  }
+  const before = await openTermInConsole()
+  await page.goto(reader.href); await page.waitForFunction(() => window.readerReady)
+  assert.equal(await page.locator('#modal-title').innerText(), before.term)
+  assert.ok(Math.abs(await page.evaluate(() => pageScroll()) - before.place) < 3)
+  assert.equal(await kept(), null)
+  await openTermInConsole()
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  assert.equal(await kept(), null, 'the page is seen again as it was')
+
+  // Leaving while the course still loads keeps the place in its list.
+  let release; const held = new Promise(resolve => { release = resolve })
+  await page.addInitScript(() => localStorage.setItem('lean-reader-view', JSON.stringify({ scroll: 321, opened: ['a'], openWorlds: ['b'] })))
+  await page.route('**/course.json', async route => { await held; await route.continue() })
+  await page.goto(reader.href, { waitUntil: 'domcontentloaded' })
+  await page.evaluate(() => dispatchEvent(new Event('pagehide')))
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('lean-reader-view'))), { scroll: 321, opened: ['a'], openWorlds: ['b'] })
+  release(); await page.waitForFunction(() => window.readerReady)
   assert.deepEqual(errors, [])
-  console.log('Chromium bridge contract passed: two copy paths, links to the progress dialogs, bookmark and language.')
+  console.log('Chromium bridge contract passed: two copy paths, links to the progress dialogs, bookmark, language, the way back from the console and the place in the list.')
 } finally {
   await browser.close()
 }

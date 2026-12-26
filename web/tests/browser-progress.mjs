@@ -356,11 +356,13 @@ Object.assign(tests, {
     const d = await device({ ...mine, sessions: [session('now', 50)] })
     await d.open('import'); await d.choose(appFile({ [CONSOLE]: { format: CONSOLE, version: 2, sessions: [] }, [NNG]: theirs })); await d.row('Lean console').waitFor()
     assert.equal(await d.row('Lean console').locator('input').isDisabled(), true)
+    await d.dialog.getByText('version 2 is not known').waitFor()
+    await d.choose(appFile({ [CONSOLE]: { format: CONSOLE, version: 1, sessions: {} }, [NNG]: theirs })); await d.dialog.getByText("the list of the console's sessions is damaged").waitFor()
     // a damaged session must not pass for a file without it, which would replace the ones here
-    await d.choose(appFile({ [CONSOLE]: sessionsFile([session('x', 3), {}]), [NNG]: theirs })); await d.dialog.getByText('session 2: not valid').waitFor()
+    await d.choose(appFile({ [CONSOLE]: sessionsFile([session('x', 3), {}]), [NNG]: theirs })); await d.dialog.getByText('session 2 of the console is damaged').waitFor()
     assert.equal(await d.row('Lean console').locator('input').isDisabled(), true)
     // nor one whose commands are damaged
-    await d.choose(appFile({ [CONSOLE]: sessionsFile([{ commands: [{}] }]), [NNG]: theirs })); await d.dialog.getByText('session 1: not valid').waitFor()
+    await d.choose(appFile({ [CONSOLE]: sessionsFile([{ commands: [{}] }]), [NNG]: theirs })); await d.dialog.getByText('session 1 of the console is damaged').waitFor()
     assert.equal(await d.row('Lean console').locator('input').isDisabled(), true); assert.equal((await d.sessions()).current, 'now')
     await d.page.evaluate(() => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'lean-console-history-v1') throw new Error('storage is full'); return set.call(this, k, v) } })
     await d.choose(appFile({ [CONSOLE]: sessionsFile([session('x', 3)]), [NNG]: theirs })); await d.row('Lean console').waitFor(); await d.merge.uncheck()

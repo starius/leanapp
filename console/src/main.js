@@ -154,7 +154,10 @@ function update(s) {
   if (first) {
     // what happened before the page was loaded is in the session already
     first = false
-    if (!input.value && s.draft) abbr.set(s.draft)
+    if (!input.value && s.draft) {
+      draftSent = s.draft
+      abbr.set(s.draft)
+    }
     seenReturned = s.returned ? s.returned.id : 0
     seenNote = s.note ? s.note.id : 0
     if (!before) request('ready')
@@ -163,6 +166,7 @@ function update(s) {
     historyPos = null
     note = null
     draftSent = s.draft
+    typedAt = 0
     abbr.set(s.draft)
   } else {
     if (s.returned && s.returned.id > seenReturned) {
@@ -191,7 +195,7 @@ function update(s) {
 async function openSession(session, run = false) {
   clearTimeout(draftTimer)
   // before the first session is shown, the input does not have its text yet
-  if (!keepSession(first ? state : { ...state, draft: currentDraft() }) && !confirm(t('historyFull'))) {
+  if (!keepSession(first ? state : { ...state, draft: currentDraft(), updated: Math.max(state.updated, typedAt) }) && !confirm(t('historyFull'))) {
     render(null)
     return
   }
@@ -465,7 +469,10 @@ let draftSent = null
  * meanwhile (Stop, a crash, the imports)}. The input still has the command, which is not a draft.
  */
 let sending = null
+/** when the player last changed the input in this session: the app may not tell a draft's time */
+let typedAt = 0
 function saveDraftSoon() {
+  if (input.value !== draftSent) typedAt = Date.now()
   clearTimeout(draftTimer)
   draftTimer = setTimeout(saveDraft, 500)
 }
@@ -705,7 +712,7 @@ function openHistory() {
       x.setAttribute('aria-label', t('deleteSession'))
       x.title = t('deleteSession')
       x.addEventListener('click', () => {
-        if (!confirm(t('deleteConfirm', { time: time(session.updated) }))) return
+        if (!confirm(session.updated ? t('deleteConfirm', { time: time(session.updated) }) : t('deleteUnknown'))) return
         writeHistory(readHistory().filter(s => s.id !== session.id))
         past = null
         if (pastSessions().length) fill()
