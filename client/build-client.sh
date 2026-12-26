@@ -18,7 +18,8 @@
 # goal-tabs-input.patch: the command input is disabled while another goal than the first is
 # shown (a command applies to the first goal), as in the official server's client.
 # console-link.patch: the menu's "Lean console" opens the app's Lean console (/console, a screen
-# of the app's own, see IMPLEMENTATION.md).
+# of the app's own, see IMPLEMENTATION.md), since zzzzz-console-back-places.patch with an empty
+# session.
 # display-intermediate-goals.patch: lean4game's later commit d49ed9a3 (the message after a
 # command that solves a goal).
 # inventory-same-names.patch: inventory items that share a display name are shown by their
@@ -66,6 +67,10 @@
 # Import progress (its settings open them with ?progress=export or import), and an import is
 # merged with the progress on the device unless the player turns that off. After
 # zz-progress-games.patch, whose popups it changes.
+# zzzzz-console-back-places.patch: a level opens in the Lean console with its imports, the code
+# before it and the proof so far (/console-levels, content/console_levels.py); the console's
+# sessions are part of Export progress and Import progress; the phone's Back closes what is open
+# or goes one level up (window.leanOfflineBack, Back.kt); the list of games keeps its place.
 # The patches apply in the order of their names.
 set -euo pipefail
 

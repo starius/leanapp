@@ -23,7 +23,9 @@ def patch(path, old, new):
     p.write_text(s.replace(old, new))
 
 patch('state/preferences-atoms.ts', "layout: 'mobile',", "layout: 'desktop',")
-patch('Navigation/AppBar.tsx', "window.location.assign('/console')", "window.location.assign(new URL('console/index.html', document.baseURI).href)")
+patch('state/console.ts', "window.location.assign('/console')", "window.location.assign(new URL('console/index.html', document.baseURI).href)")
+patch('state/console.ts', "const SESSIONS_URL = '/console-sessions.js'", "const SESSIONS_URL = new URL('console-sessions.js', document.baseURI).href")
+patch('state/console.ts', "const LEVELS_URL = '/console-levels/'", "const LEVELS_URL = new URL('console-levels/', document.baseURI).href")
 patch('LandingPage/LandingPage.tsx', "'/reading/index.html?lang='", "new URL('reading/index.html', document.baseURI).href + '?lang='")
 patch('state/reader-progress.ts', "const READER_URL = '/reading/'", "const READER_URL = new URL('reading/', document.baseURI).href")
 patch('ErrorPage/ErrorMessage.tsx', 'src="/RoboSurprised.png"', 'src="./RoboSurprised.png"')

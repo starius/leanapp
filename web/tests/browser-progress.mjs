@@ -24,19 +24,32 @@ const notebook = (done, more = {}) => ({
     exercises: Object.fromEntries(lessons[n].exercises.map(e => [e.id, { complete: true, attempts: 1, hints: 0, sessionHints: 0, sessionWrong: false, selected: null, answer: '', checked: null }])),
   }])),
 })
+// A session of the console that was last used at minute `n`
+const session = (id, n, text = '#eval ' + n) => ({
+  id, started: Date.UTC(2026, 11, 26, 9), updated: Date.UTC(2026, 11, 26, 9, n), origin: { kind: 'game', title: 'Level ' + n }, game: null,
+  header: '', headerAnswer: null, commands: [{ text, answer: [{ severity: 3, line: 0, character: 0, endLine: 0, endCharacter: 5, text: String(n) }] }], draft: '',
+})
+const CONSOLE = 'lean-console'
+const sessionsFile = sessions => ({ format: CONSOLE, version: 1, sessions })
 const appFile = games => JSON.stringify({ format: 'lean-offline-progress', version: 1, exported: '2026-12-26T10:00:00.000Z', games })
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/nix/var/nix/profiles/default/bin/chromium', headless: true })
 
 /** A page on a device with this progress */
-async function device({ games, reader, android = false, width = 1280, lang = 'en' } = {}) {
+async function device({ games, reader, sessions, android = false, width = 1280, lang = 'en' } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true, reducedMotion: 'reduce' })
-  await context.addInitScript(([games, reader]) => {
+  await context.addInitScript(([games, reader, sessions]) => {
     if (sessionStorage.getItem('prepared') || localStorage.getItem('prepared')) return
     localStorage.setItem('prepared', '1')
     if (games) localStorage.setItem('game_progress', JSON.stringify({ games }))
     if (reader) localStorage.setItem('lean-reader-v1', JSON.stringify(reader))
-  }, [games, reader])
+    // the console's current session is with its engine, the ones before it in the history
+    if (sessions) {
+      const [current, ...before] = sessions
+      localStorage.setItem('lean-offline-desktop-console-v1', JSON.stringify(current))
+      localStorage.setItem('lean-console-history-v1', JSON.stringify({ version: 1, sessions: before }))
+    }
+  }, [games, reader, sessions])
   // The app puts the bridge script at the start of <head>: it needs the document's element.
   if (android) await context.addInitScript(`window.messages=[];window.LeanBridge={postMessage:m=>window.messages.push(JSON.parse(m))};
     new MutationObserver((_,o)=>{o.disconnect();${bridge}\n}).observe(document,{childList:true})`)
@@ -51,6 +64,11 @@ async function device({ games, reader, android = false, width = 1280, lang = 'en
       await dialog.locator('input[type=file]:enabled').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(text) })
     },
     stored: () => page.evaluate(() => ({ games: JSON.parse(localStorage.getItem('game_progress') ?? '{}').games, reader: JSON.parse(localStorage.getItem('lean-reader-v1')) })),
+    // the console's sessions: the current one, and the history with the newest first
+    sessions: () => page.evaluate(() => {
+      const ids = value => (value?.sessions ?? []).map(s => s.id), read = key => JSON.parse(localStorage.getItem(key))
+      return { current: read('lean-offline-desktop-console-v1')?.id, history: ids(read('lean-console-history-v1')) }
+    }),
     row: title => dialog.locator('li', { hasText: title }),
     merge: dialog.getByLabel('Merge with my existing progress'),
     submit: name => dialog.getByRole('button', { name, exact: true }).click(),
@@ -209,7 +227,7 @@ const tests = {
     await d.close()
   },
   async 'Export in the reading course saves work that did not fit in storage'() {
-    const d = await device({ ...mine, reader: notebook([0]) })
+    const d = await device({ ...mine, reader: notebook([0]), sessions: [session('now', 50), session('a', 10)] })
     await d.page.goto(base + 'reading/index.html?lang=en'); await d.page.waitForFunction(() => window.readerReady)
     await d.page.evaluate(() => { const set = Storage.prototype.setItem; window.free = () => { Storage.prototype.setItem = set }; Storage.prototype.setItem = () => { throw new Error('storage is full') } })
     await d.page.locator('[data-lesson]').first().click()
@@ -219,6 +237,7 @@ const tests = {
     const [download] = await Promise.all([d.page.waitForEvent('download'), d.page.locator('[data-export]').click()])
     const file = JSON.parse(await readFile(await download.path(), 'utf8'))
     assert.equal(file.games[READER].notes[note], 'did not fit'); assert.deepEqual(file.games[NNG], (await d.stored()).games[NNG])
+    assert.deepEqual(file.games[CONSOLE].sessions.map(s => s.id), ['now', 'a'])
     assert.match(d.page.url(), /reading\/index/)
     const other = await device()
     await other.open('import'); await other.choose(JSON.stringify(file)); await other.submit('Import'); await other.done()
@@ -302,6 +321,47 @@ const tests = {
     assert.equal(labels.size, 2 * course.locales.length)
   },
 }
+Object.assign(tests, {
+  async "the console's sessions are in the file and are merged by time"() {
+    const d = await device({ ...mine, sessions: [session('now', 50), session('b', 30), session('a', 10)] })
+    await d.open('export'); await d.row('Lean console').waitFor()
+    const rows = await d.dialog.locator('li').allInnerTexts()
+    assert.equal(rows.length, 3); assert.match(rows[2], /^Lean console \(sessions: 3\)/); await d.shot('console-export')
+    const [download] = await Promise.all([d.page.waitForEvent('download'), d.submit('Export')])
+    const file = JSON.parse(await readFile(await download.path(), 'utf8'))
+    assert.deepEqual([file.games[CONSOLE].format, file.games[CONSOLE].version, file.games[CONSOLE].sessions.map(s => s.id)], [CONSOLE, 1, ['now', 'b', 'a']])
+    assert.deepEqual(file.games[CONSOLE].sessions[1], session('b', 30))
+    // the console is not counted as a game
+    await d.done(); assert.match(await d.dialog.innerText(), /Exported 2 games[^]*Lean console \(sessions: 3\)/)
+    // sessions that both have are kept once, the newer version of each; the current one stays the current one
+    const theirs = [session('c', 40), session('b', 35, '#eval "newer"'), session('a', 5, '#eval "older"'), session('d', 1)]
+    await d.open('import'); await d.choose(appFile({ [CONSOLE]: sessionsFile(theirs) }))
+    assert.match(await d.row('Lean console').innerText(), /In the file: sessions: 4\s+On this device now: sessions: 3/)
+    assert.doesNotMatch(await d.dialog.innerText(), /Games in the file/)
+    assert.match(await d.dialog.innerText(), /keeps the sessions from here and from the file/); await d.shot('console-import')
+    await d.submit('Import'); await d.done(); assert.match(await d.dialog.innerText(), /Imported:\s+Lean console \(sessions: 5\)/)
+    assert.deepEqual(await d.sessions(), { current: 'now', history: ['c', 'b', 'a', 'd'] })
+    const history = await d.page.evaluate(() => JSON.parse(localStorage.getItem('lean-console-history-v1')).sessions.map(s => s.commands[0].text))
+    assert.deepEqual(history, ['#eval 40', '#eval "newer"', '#eval 10', '#eval 1'])
+    // without merging: the ones of the file instead of all here
+    await d.open('import'); await d.choose(appFile({ [CONSOLE]: sessionsFile([session('x', 3)]), [NNG]: theirs.length ? game({ 1: level(['rfl'], true) }) : null }))
+    await d.row('Lean console').waitFor(); await d.merge.uncheck()
+    assert.match(await d.dialog.innerText(), /will be replaced by the one in the file\.\s+The console's sessions on this device will be replaced/)
+    await d.submit('Import'); await d.done(); assert.match(await d.dialog.innerText(), /Imported 1 game:[^]*Lean console \(sessions: 1\)/)
+    assert.deepEqual(await d.sessions(), { current: undefined, history: ['x'] })
+    await d.close()
+  },
+  async "console sessions that cannot be read or stored are named"() {
+    const d = await device({ ...mine, sessions: [session('now', 50)] })
+    await d.open('import'); await d.choose(appFile({ [CONSOLE]: { format: CONSOLE, version: 2, sessions: [] }, [NNG]: theirs })); await d.row('Lean console').waitFor()
+    assert.equal(await d.row('Lean console').locator('input').isDisabled(), true)
+    await d.page.evaluate(() => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'lean-console-history-v1') throw new Error('storage is full'); return set.call(this, k, v) } })
+    await d.choose(appFile({ [CONSOLE]: sessionsFile([session('x', 3)]), [NNG]: theirs })); await d.row('Lean console').waitFor(); await d.merge.uncheck()
+    await d.submit('Import'); await d.done()
+    assert.match(await d.dialog.innerText(), /Imported 1 game:[^]*Lean console/); assert.equal((await d.sessions()).current, 'now')
+    await d.close()
+  },
+})
 const wanted = process.argv.slice(2), failed = []
 await Promise.all(Object.entries(tests).filter(([name]) => !wanted.length || wanted.some(w => name.includes(w))).map(async ([name, run]) => {
   try { await run(); console.log('passed:', name) } catch (e) { failed.push(name); console.log('FAILED:', name, '\n', e.stack?.split('\n').slice(0, 14).join('\n')) }

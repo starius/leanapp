@@ -28,7 +28,7 @@ def translation_blocks():
 # that zz-app-texts.patch adds
 FIXTURE = {
     'state/preferences-atoms.ts': "  layout: 'mobile',\n",
-    'Navigation/AppBar.tsx': "window.location.assign('/console')\n",
+    'state/console.ts': "const SESSIONS_URL = '/console-sessions.js'\nconst LEVELS_URL = '/console-levels/'\n  window.location.assign('/console')\n",
     'LandingPage/LandingPage.tsx': "href={'/reading/index.html?lang=' + encodeURIComponent(language)}\n",
     'state/reader-progress.ts': "const READER_URL = '/reading/'\n",
     'ErrorPage/ErrorMessage.tsx': '<img src="/RoboSurprised.png" />\n',
