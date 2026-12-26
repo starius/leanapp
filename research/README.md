@@ -67,3 +67,7 @@ are planning/source-inspection results, not new builds or implemented games.
 The subsequent [Game Theory and Bitcoin Consensus implementation report](game-theory-bitcoin-implementation-2026-12-20.md)
 describes the 165 exercises across 35 worlds, the scope of the proofs,
 shared local source builds, translations and validation results.
+
+The [iPhone feasibility note](ios-feasibility-2026-12-26.md) records existing iOS
+ports of Lean, the limits of iOS that matter here, the licence question for the
+App Store and a first experiment. Nothing was built for iOS.
