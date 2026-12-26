@@ -62,6 +62,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        onBack(::back)
         setupSystemBars()
         content = ContentStore.get(this)
         // the blue strip under the status bar, whose icons are white
@@ -116,7 +117,7 @@ class MainActivity : Activity() {
         val games = content.games
         router = ApiRouter({ games }, server, prefetch = { g -> content.ensureGame(g) }, asset = { name ->
             try { assets.open(name).use { it.readBytes() } } catch (_: IOException) { null }
-        })
+        }, console = { ConsoleEngine.get(this) })
 
         if (0 != (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) || BuildConfig.WEBVIEW_DEBUG) {
             WebView.setWebContentsDebuggingEnabled(true)
@@ -488,9 +489,24 @@ class MainActivity : Activity() {
     }
 
     @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
+    override fun onBackPressed() = back()
+
+    /**
+     * One level up: the page's own Back, up to the list of games. From there the app goes to the
+     * background as it is. A page that cannot tell (it still loads) leads to the list as well.
+     */
+    private fun back() {
         val wv = webView
-        if (wv != null && wv.canGoBack()) wv.goBack() else super.onBackPressed()
+        if (wv == null) {
+            moveTaskToBack(true)
+            return
+        }
+        wv.pageBack {
+            val path = Uri.parse(wv.url ?: "").path
+            if (isDestroyed) return@pageBack
+            if (path == null || path == "" || path == ResumePath.HOME) moveTaskToBack(true)
+            else wv.loadUrl("$ORIGIN${ResumePath.HOME}")
+        }
     }
 
     /**

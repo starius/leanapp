@@ -31,6 +31,7 @@ class DocsActivity : Activity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        onBack(::back)
         setupSystemBars()
         val start = intent.getStringExtra(EXTRA_URL)?.takeIf { isLocal(Uri.parse(it)) }
         if (start == null) {
@@ -137,9 +138,12 @@ document.getElementById('online').href = notFound
     }
 
     @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
+    override fun onBackPressed() = back()
+
+    /** The page before this one, or the level that is behind the documentation */
+    private fun back() {
         val wv = webView
-        if (wv != null && wv.canGoBack()) wv.goBack() else super.onBackPressed()
+        if (wv != null && wv.canGoBack()) wv.goBack() else finish()
     }
 
     override fun onDestroy() {

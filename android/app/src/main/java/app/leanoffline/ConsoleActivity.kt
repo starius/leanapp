@@ -31,7 +31,9 @@ import java.util.concurrent.Executors
  * https://appassets.androidplatform.net/__app/console/, connected to the process's
  * [ConsoleEngine] through the `LeanBridge` message channel. The page asks (`console` messages:
  * run, undo, …) and gets the state after every change. A screen of its own, opened from the
- * client's menu: the game behind it, and its Lean, stay as they are.
+ * client's menu, a level or a lesson of the course: the page behind it, and its Lean, stay as they
+ * are, and closing the console returns to it. What to open is in the page's local storage, which
+ * the app's pages share (console/src/sessions.js).
  */
 class ConsoleActivity : Activity() {
     private var webView: WebView? = null
@@ -47,6 +49,7 @@ class ConsoleActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        onBack(::back)
         setupSystemBars(dark)
         setContentView(View(this).apply { setBackgroundColor(background()) })
         // a process that Android restores into the console recovers and installs first
@@ -106,19 +109,30 @@ class ConsoleActivity : Activity() {
         e.setListener(l)
         if (!started && !isFinishing) {
             started = true
-            if (visible) io.execute { e.shown() }
+            // Lean starts once the page says with which session (`ready`, `open`)
+            if (visible) io.execute { e.shown(start = false) }
         }
         wv.loadUrl("${MainActivity.ORIGIN}$PAGE")
     }
 
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() = back()
+
+    /** Closes what is open in the page, or the console: the lesson, level or page before it is behind it */
+    private fun back() {
+        webView?.pageBack { finish() } ?: finish()
+    }
+
     private var visible = false
+    /** the page has said which session it goes on with */
+    @Volatile private var pageReady = false
 
     override fun onStart() {
         super.onStart()
         visible = true
         if (started) engine?.let { e ->
             listener?.let { e.setListener(it) }
-            io.execute { e.shown() }
+            io.execute { e.shown(start = pageReady) }
         }
     }
 
@@ -148,6 +162,8 @@ class ConsoleActivity : Activity() {
                     val out = JSONObject().put("type", "reply").put("id", id)
                     try {
                         when (val action = msg.optString("action")) {
+                            "ready" -> { pageReady = true; e.ready() }
+                            "open" -> { pageReady = true; e.open(msg.getJSONObject("session"), msg.optBoolean("run")) }
                             "run" -> e.run(msg.optString("text"))
                             "continue" -> e.continueSession()
                             "stop" -> e.stop()
@@ -155,7 +171,7 @@ class ConsoleActivity : Activity() {
                             "undo" -> e.undo()
                             "edit" -> out.put("text", e.edit())
                             "reset" -> e.reset()
-                            "header" -> e.setHeader(msg.optString("text"))
+                            "header" -> e.setHeader(msg.optString("text"), msg.optBoolean("keepGame", true))
                             "draft" -> e.setDraft(msg.optString("text"))
                             else -> throw ApiError(404, "unknown action $action")
                         }
