@@ -81,6 +81,20 @@ uses Chromium with the actual injected Android bridge script. It simulates the
 activity's copy messages.
 It does not test WebView or Android's clipboard and document providers.
 
+## Code in the console
+
+Code, proofs, solved exercises and glossary examples have a button that runs them in the app's
+Lean console. Most examples use definitions of earlier lessons. `console_code.py` works out at
+build time which ones each piece needs, and adds them to `course.json`: `setups` has the code of
+each lesson that others use, and `run` names the needed ones in order. A statement whose proof
+the lesson leaves out runs with `sorry`. Two lessons show code of hax and Aeneas, which the app
+does not have, and say so instead. `tests/native.py` checks each of these programs with Lean as
+the console would run it; the one that imports Mathlib needs `--library` with the folders of the
+games' libraries.
+
+The button puts the program into local storage with `console-sessions.js` (the app's
+`console/src/sessions.js`), and the console returns to the lesson.
+
 ## Languages and provenance
 
 The source course and interface are authored in English and Russian, with

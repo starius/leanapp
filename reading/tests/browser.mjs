@@ -98,13 +98,109 @@ async function checkLessons(lang, selected, part, pointer) {
   await page.setViewportSize({ width: 390, height: 844 })
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
   assert.equal(await page.locator('.lesson-layout').evaluate(n => getComputedStyle(n).gridTemplateColumns.split(' ').length), 1)
+  assert.equal(await page.locator('[data-games]').count(), 0, 'a lesson leads up to the course, not out of it')
+  await page.locator('.lesson-top [data-route=learn]').click()
   assert.equal(await page.locator('[data-games]').count(), 1)
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
   const total = report.languages[lang] ||= { lessons: 0, questions: 0 }
   total.lessons += selected.length; total.questions += questions
   console.log(`${lang}${part}: ${selected.length} lessons, ${questions} questions, hints, inventory, saved notes and desktop/mobile layout passed`)
   await context.close()
 }
+// The ways through the course, the phone's Back, and what a lesson asks the console to run. The
+// console itself is checked with Lean (native.py) and in the packaged app (integration.mjs).
+async function checkNavigation() {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+  const page = await context.newPage()
+  page.on('pageerror', e => report.errors.push(String(e)))
+  const root = new URL('../', base).href
+  await page.route(url => url.href.startsWith(root + 'console/') || url.href.split('?')[0] === root, route => route.fulfill({ contentType: 'text/html', body: '<h1>Another page</h1>' }))
+  const open = async () => { await page.goto(base + '?lang=en'); await page.waitForFunction(() => window.readerReady) }
+  const title = () => page.locator('h1').innerText(), back = () => page.evaluate(() => leanOfflineBack())
+  const place = () => page.evaluate(() => scrollY)
+  await open()
+  // the list of lessons keeps its place and what is open in it
+  const world = data.worlds[2].id, chapter = data.chapters.filter(c => c.world === world)[1], [first, second] = chapter.lessons
+  await page.locator(`[data-world="${world}"]`).click()
+  await page.locator(`[data-chapter="${chapter.id}"]`).click()
+  await page.locator(`.lesson-list [data-lesson="${first.id}"]`).scrollIntoViewIfNeeded()
+  const there = await place()
+  assert.ok(there > 500)
+  await page.locator(`.lesson-list [data-lesson="${first.id}"]`).click()
+  assert.equal(await place(), 0)
+  const inSight = id => page.locator(`.lesson-list [data-lesson="${id}"]`).evaluate(n => { const r = n.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight })
+  await page.locator('.lesson-top [data-route=learn]').click()
+  assert.ok(await inSight(first.id), 'back to the lesson in the list')
+  const kept = await place()
+  await page.locator('nav [data-route=settings]').click()
+  assert.equal(await back(), true)
+  assert.equal(await place(), kept)
+  await Promise.all([page.waitForURL(url => url.href.split('?')[0] === root), page.evaluate(() => { leanOfflineBack() })])
+  assert.equal(await title(), 'Another page')
+  await open()
+  assert.equal(await title(), first.title.en, 'the course goes on with the last lesson')
+  await back()
+  assert.ok(await page.locator(`[data-chapter="${chapter.id}"]`).isVisible())
+  assert.ok(await inSight(first.id))
+  // the arrows, at the top and with titles at the end; an unfinished answer is still there afterwards
+  await page.locator(`.lesson-list [data-lesson="${first.id}"]`).click()
+  await page.locator('.lesson-arrows [data-lesson]').nth(1).click()
+  assert.equal(await title(), second.title.en)
+  await page.locator('[data-ready]').click()
+  const exercise = second.exercises[0]
+  await answer(page, exercise, false, press)
+  const entered = await page.evaluate(() => [selected, typedAnswer])
+  await page.locator('.lesson-neighbours [data-lesson]').nth(0).click()
+  assert.equal(await title(), first.title.en)
+  assert.equal(await place(), 0)
+  await page.locator('.lesson-arrows [data-lesson]').nth(1).click()
+  assert.deepEqual(await page.evaluate(() => [selected, typedAnswer]), entered)
+  await page.evaluate(id => openLesson(id), all[0].id)
+  assert.deepEqual([await page.locator('.lesson-arrows button').nth(0).isDisabled(), await page.locator('.lesson-neighbours button').count()], [true, 1])
+  await page.evaluate(id => openLesson(id), all.at(-1).id)
+  assert.deepEqual([await page.locator('.lesson-arrows button').nth(1).isDisabled(), await page.locator('.lesson-neighbours button').count()], [true, 1])
+  // Back: a term, the inventory around it, the lesson, the course
+  await page.locator('.lesson-footer [data-open-inventory]').click()
+  await page.locator('#overlay [data-term]').first().click()
+  await back(); assert.equal(await page.locator('#overlay [data-search]').count(), 1)
+  await back(); assert.equal(await page.locator('#overlay .modal').count(), 0)
+  assert.equal(await title(), all.at(-1).title.en)
+  await back(); assert.equal(await page.locator('.course-grid').count(), data.worlds.length)
+  // the console gets the code of earlier lessons too, and comes back to the same place
+  const asked = async button => {
+    await page.locator(button).scrollIntoViewIfNeeded()
+    const y = await place()
+    await page.locator(button).click()
+    await page.waitForURL('**/console/**')
+    const request = await page.evaluate(() => { const value = JSON.parse(localStorage.getItem('lean-console-open')); localStorage.removeItem('lean-console-open'); return value })
+    return { ...request, y }
+  }
+  const nested = all.find(l => l.id === 'nested')
+  await page.evaluate(() => openLesson('nested'))
+  const request = await asked('.codebox [data-run=run]')
+  assert.deepEqual(request.code.commands, [{ text: data.setups.parameter, setup: true }, { text: nested.code }])
+  assert.equal(data.setups.parameter, 'def bump (n : Nat) : Nat := n + 1')
+  assert.deepEqual(request.code.origin, { kind: 'course', title: nested.title.en })
+  assert.deepEqual([request.from.kind, request.from.title], ['course', nested.title.en])
+  await page.goto(request.from.url); await page.waitForFunction(() => window.readerReady)
+  assert.equal(await title(), nested.title.en)
+  assert.ok(Math.abs(await place() - request.y) < 3)
+  await page.locator('[data-term]').first().click()
+  const term = await page.locator('#modal-title').innerText()
+  const example = await asked('#overlay [data-run]')
+  assert.equal(example.from.title, term)
+  await page.goto(example.from.url); await page.waitForFunction(() => window.readerReady)
+  assert.equal(await page.locator('#modal-title').innerText(), term)
+  for (const lesson of all) {
+    await page.evaluate(id => openLesson(id), lesson.id)
+    assert.equal(await page.locator('.codebox [data-run=run]').count(), lesson.run ? 1 : 0)
+  }
+  assert.deepEqual(all.filter(l => !l.run).map(l => l.id), ['imported-scalars', 'imported-results'])
+  report.navigation = 'passed'
+  await context.close()
+}
 try {
+  if (process.env.READER_NAVIGATION !== 'skip') await checkNavigation()
   // Independent parts run side by side. Every part has its own storage.
   const samples = [() => true, l => l.exercises.some(e => e.kind === 'fill'), l => l.table && l.exercises.some(e => e.kind === 'sort'), l => l.after && l.proof]
   const full = (process.env.READER_FULL_LANGUAGES || 'en,ru').split(','), size = Number(process.env.READER_PART || 18)

@@ -65,6 +65,7 @@ try {
   assert.ok(!report.requests.slice(beforeReader).some(u => /\/(?:engine|packs)\//.test(new URL(u).pathname)), 'The reader does not load the Lean engine or libraries')
   await page.locator('[data-language]').first().selectOption('pt-BR')
   assert.equal(await page.locator('html').getAttribute('lang'), 'pt-BR')
+  await page.locator('nav [data-route="learn"]').click()
   await page.locator('[data-games]').click()
   await page.locator('[data-reading-course]').waitFor()
   assert.equal(new URL(page.url()).pathname, new URL(base).pathname)

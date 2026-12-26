@@ -12,6 +12,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import course
+from console_code import add_code
 
 LOCALES = ['de', 'en', 'es', 'fr', 'it', 'ko', 'pt-BR', 'ru', 'uk', 'zh']
 LANGUAGE_NAMES = dict(zip(LOCALES, ['Deutsch', 'English', 'Español', 'Français', 'Italiano', '한국어', 'Português (Brasil)', 'Русский', 'Українська', '简体中文']))
@@ -20,6 +21,7 @@ INLINE = re.compile(r'`([^`]+)`')
 
 def source():
     data = course.build()
+    add_code(data)
     ui = json.loads((HERE / 'ui.json').read_text())
     assert ui['en'].keys() == ui['ru'].keys()
     data['ui'] = {k: {'en': v, 'ru': ui['ru'][k]} for k, v in ui['en'].items()}

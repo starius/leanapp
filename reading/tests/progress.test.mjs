@@ -157,7 +157,7 @@ test('a notebook that another page changed is not overwritten', () => {
   }
 })
 
-test('work that storage refuses is kept, exported and saved later', () => {
+test('work that storage refuses is kept, exported and saved later', async () => {
   const r = reader(), set = r.context.localStorage.setItem, files = []; let reloads = 0
   r.context.location.reload = () => reloads++
   r.context.document.visibilityState = 'visible'
@@ -170,10 +170,13 @@ test('work that storage refuses is kept, exported and saved later', () => {
   r.context.localStorage.setItem = () => { throw new Error('full') }
   r.run('progress.notes[lessons[0].id]="unsaved";save()')
   assert.equal(r.evaluate('unsaved&&!!window.onbeforeunload'), true)
-  r.run('exportUnsaved()')
+  // the console's sessions are read by a module, which a vm context cannot import
+  r.run('consoleSessions=async()=>[{id:"s"}]')
+  await r.run('exportUnsaved()')
   const file = JSON.parse(files[0][1])
   assert.match(files[0][0], /^lean-progress-\d{4}-\d\d-\d\d\.json$/)
   assert.deepEqual([file.format, file.version, file.games['g/a/b'], file.games['lean-reader'].notes[lessonIds[0]]], ['lean-offline-progress', 1, { inventory: ['x'] }, 'unsaved'])
+  assert.deepEqual(file.games['lean-console'], { format: 'lean-console', version: 1, sessions: [{ id: 's' }] })
   // Another page stores something meanwhile: neither side is lost, and nothing is reloaded.
   const editor = { value: 'unsaved' }
   r.context.document.querySelector = selector => selector === '.reflection' ? editor : null

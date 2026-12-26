@@ -8,23 +8,25 @@ accepted answers are checked at their place in the companion. Answers.lean
 proves the statements graded there. Rejected examples must fail on the
 expected lines. Excerpts for other libraries are only listed here; see
 README.md for their separate check.
+
+What the app's console runs for each excerpt (console_code.py) is checked as a
+program of its own. The one that imports Mathlib needs --library: the folders
+of the packages, separated by colons.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from textwrap import indent
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import course
+from console_code import (FRAGMENTS, LESSONS, SEQUENTIAL, TERMS, UNAVAILABLE, WORLD_OF, add_code,
+                          in_context, inventory_example, placed)
 
-SEQUENTIAL = {'specifications', 'systems', 'audits'}
-LESSONS = {l['id']: l for c in course.CHAPTERS for l in c['lessons']}
-WORLD_OF = {l['id']: c['world'] for c in course.CHAPTERS for l in c['lessons']}
-TERMS = {t['id']: t['example'] for t in course.INVENTORY}
 DEPENDENCIES = {
     'nested': ['parameter'],
     'higher-order': ['parameter', 'nested'],
@@ -66,47 +68,6 @@ WRONG = [
     ('example (P Q : Prop) (hp : P) : Q ∧ P := by exact hp', 'Q ∧ P'),
 ]
 
-# Accepted code answers of the sequential worlds, in a context that fixes
-# their meaning. A long form must be the same claim as the short one.
-FRAGMENTS = {
-    'record-update/fill': 'example : ({}).lit = false ∧ ({}).reading = 7 := ⟨rfl, rfl⟩',
-    'binder-kinds/choose-code': 'example (ok : Nat → Prop) {} : ok 3 := h',
-    'signature/choose-code': '{}',
-    'names/two-witnesses': 'example : {} := ⟨fun _ => 0, 1, fun _ => Nat.one_pos⟩',
-    'grouping/choose-code': 'example (P Q R S T : Prop) : ({}) = (P ∧ Q ∨ R → S → T) := rfl',
-    'conditional-witness/choose-code': 'example {} : ∃ a b : Nat, a < 6 ∧ b < 6 ∧ a + b = 6 := splitLarge 6 h',
-    'pairs/choose-code': 'example : {} = 5 := rfl',
-    'dot-calls/choose-code': 'example : {} = [3, 1].map bump := rfl',
-    'nested-update/choose-code': 'example (d : Dial) (lit : Bool) : {} = setLight d lit := rfl',
-    'law-field/fill': 'example (c : Catalogue) (h : c.allows 4) : 4 ∈ c.entries := {}',
-    'build-record/choose-code': 'example : ({{ firstThree with {}, sound := firstThree.sound }} : Catalogue) = firstThree := rfl',
-    'build-record/look-inside': '{}',
-    'hidden-restriction/fill': 'example (b : Booking) : b.seat.val ∈ b.book.entries := {}',
-    'bounded/choose-code': 'example (xs : List Nat) : ({}) = (∃ x ∈ xs, x < 10) := rfl',
-    'nobody/choose-code': 'example : ({}) = (12 ∉ [4, 7]) := rfl',
-    'option-member/choose-code': 'example (xs : List Nat) (h : {}) : xs ≠ [] ∧ FirstSmall xs := by\n'
-                                 '  obtain ⟨x, hx, small⟩ := h\n  cases xs <;> simp_all [FirstSmall]',
-    'indexing/fill': 'example : {} := rfl',
-    'prefix/growth': 'example (old now : List Nat) (h : {}) : old.length < now.length :=\n'
-                     '  Nat.lt_of_le_of_ne h.1.length_le fun e => h.2 (h.1.eq_of_length e)',
-    'predicate-cases/choose-code': 'example : ({}) = Permitted 4 (.dot 3) := rfl',
-    'bind-cases/choose-code': 'example (xs : List Nat) (i : Nat) (h : {}) : safeGet xs i = 0 := dite_eq_right h',
-    'short-functions/choose-code': 'example : ({}) = (fun n : Nat => (· ≥ 5) n) := rfl',
-    'transform/fill': 'example : {} = [6, 8] := rfl',
-    'slices/fill': 'example (xs : List Nat) : {} := List.take_append_drop 2 xs',
-    'windows/choose-code': '#check fun part : List Nat => {}',
-    'reachability/safety': 'example : {} := by\n  intro b h\n  induction h with\n  | refl => decide\n'
-                           '  | tail _ last ih => unfold Step at last; omega',
-    'partial-promise/choose-code': 'example (look : Lookup) (P : Nat → Prop) (h : {}) : WhenOk look P ∧ AlwaysOk look :=\n'
-                                   '  ⟨fun i n e => by obtain ⟨m, ok, p⟩ := h i; simp_all,\n'
-                                   '    fun i => (h i).elim fun n p => ⟨some n, p.1⟩⟩',
-    'byte-value/choose-code': 'example (n : UInt8) {} : n.toNat < 255 := by\n'
-                              '  have := UInt8.lt_iff_toNat_lt.mp h; have := limit.toNat_lt; omega',
-    'checked-add/choose-code': 'example (x y : U8) {} : ∃ z, addChecked x y = .ok z := ⟨_, dite_eq_left h⟩',
-    'arithmetic/fill': 'example : {} := rfl',
-    'navigation/one-rule': '{}',
-    'outbox-cases/choose-code': '#check fun (queue : List Nat) (log : List Attempt) => {}',
-}
 # The text says that Lean refuses these.
 REFUSED = [
     '#check (visit 4).3',
@@ -118,72 +79,6 @@ REFUSED = [
     'def noProof : Catalogue where entries := [8, 8]; allows _ := False',
     'def noField : Catalogue where entries := []; allows := n < 3; sound _ h := h',
 ]
-
-
-def as_command(code):
-    if code.startswith(('#', 'example ', 'def ', 'theorem ', 'structure ', 'inductive ',
-                        'opaque ', 'axiom ', 'section\n', 'namespace ', 'abbrev ', '@[')):
-        return code
-    return '#check (' + code + ')'
-
-
-def in_context(key, code):
-    """Turn short learner fragments into declarations without changing them."""
-    if key == 'hypothesis':
-        return f'example (n : Nat) {code} : n < 4 := h'
-    if key in {'implication', 'both', 'either', 'negation'}:
-        return f'#check (fun (n : Nat) => {code})'
-    if key == 'matching':
-        return 'def unwrap (a : Option Nat) := match a with\n| none => 0\n' + code
-    if key == 'first-entry':
-        return 'def dropOne (a : List Nat) := match a with\n| [] => []\n' + code
-    if key == 'instances':
-        return f'def defaultOf (α : Type) {code} : α := default'
-    if key == 'covered':
-        return f'example (w : Wallet) (cost : Nat) {code} : ¬ (cost ≤ w.credit) := h'
-    if key == 'goal-view':
-        return ('set_option linter.unusedVariables false in\n'
-                'example (n : Nat) (lo : 1 ≤ n) (hi : n < 8) : n < 8 := by\n'
-                '  trace_state\n  ' + code)
-    if key == 'split-goals':
-        return 'example (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n' + indent(code, '  ')
-    if key == 'rewrite':
-        return ('example (a b : Nat) (h : a = b) (ha : a < 9) : b < 9 := by\n'
-                '  ' + code + '\n  exact ha')
-    return as_command(code)
-
-
-def inventory_example(key, code):
-    if key == 'import':
-        assert code == 'import Std'
-        return '-- This import appears at the top of this file.'
-    if key == 'let':
-        return '#check (\n' + indent(code, '  ') + ')'
-    if key == 'equality':
-        return LESSONS['parameter']['code'] + '\n' + as_command(code)
-    if key == 'hypothesis':
-        return f'example {code} : n = 3 := h'
-    if key == 'implies':
-        return f'#check (fun (a b c : Nat) => {code})'
-    if key in {'and', 'or', 'not', 'iff'}:
-        return f'#check (fun (n : Nat) => {code})'
-    if key == 'match':
-        return 'def unwrap (item : Option Nat) : Nat :=\n' + indent(code, '  ')
-    if key == 'wildcard':
-        return 'def first (a : List Nat) : Option Nat := match a with\n| [] => none\n' + code
-    if key == 'recursion':
-        return 'def countItems (a : List Nat) : Nat := match a with\n| [] => 0\n' + code
-    if key == 'field':
-        return TERMS['structure'] + '\n' + f'#check (fun (p : Point) => {code})'
-    if key == 'axiom':
-        return TERMS['opaque'] + '\n' + code
-    if key == 'if-proof':
-        return f'example (P : Prop) [Decidable P] (h : P) : (if P then 1 else 0) = 1 := {code}'
-    if key == 'goal':
-        return 'example (n : Nat) (h : n = 2) : n = 2 := by\n  trace_state\n  exact h'
-    if key == 'constructor':
-        return 'example (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n' + indent(code, '  ')
-    return as_command(code)
 
 
 def isolated_program():
@@ -238,10 +133,8 @@ def sequential_program():
                 fragments = [ex['options'][ex['correct']]['text']['en']]
             else:
                 continue
-            context = FRAGMENTS[f"{key}/{ex['id']}"]
             for fragment in fragments:
-                blocks.append(context.replace('{{', '\0').replace('{}', fragment)
-                              .replace('\0', '{').replace('}}', '}'))
+                blocks.append(placed(key, ex['id'], fragment))
                 answers += 1
     assert answers == len(FRAGMENTS), 'Remove contexts of deleted exercises'
     proofs = (Path(__file__).parent / 'Answers.lean').read_text(encoding='utf-8')
@@ -260,6 +153,56 @@ def refused(lean, directory):
     lines = {row['pos']['line'] - first for row in map(json.loads, p.stdout.splitlines())
              if row['severity'] == 'error'}
     assert lines == set(range(len(REFUSED))), lines
+
+
+def console_programs():
+    """{name: program}, as the console puts them together from course.json"""
+    data = course.build()
+    add_code(data)
+    programs = {}
+
+    def add(name, row, field='run', excerpt=''):
+        if field in row:
+            code = row[field]
+            programs[name] = '\n\n'.join([
+                code.get('header', ''), *(data['setups'][key] for key in code['needs']),
+                code.get('code', excerpt)]).lstrip('\n') + '\n'
+
+    for chapter in data['chapters']:
+        for lesson in chapter['lessons']:
+            assert ('run' in lesson) == (lesson['id'] not in UNAVAILABLE), lesson['id']
+            add(lesson['id'], lesson, excerpt=lesson['code'])
+            add(lesson['id'] + '-proof', lesson, 'runProof')
+            for ex in lesson['exercises']:
+                assert ('run' in ex) == (ex['kind'] in ('fill', 'code-choice')), ex['id']
+                add(f"{lesson['id']}-{ex['id']}", ex)
+    for entry in data['inventory']:
+        add('term-' + entry['id'], entry, excerpt=entry['example'])
+    return programs
+
+
+def console(lean, directory, library, jobs):
+    folder = directory / 'console'
+    folder.mkdir(exist_ok=True)
+    programs = console_programs()
+    skipped = [name for name, code in programs.items() if 'import Mathlib' in code and not library]
+
+    def check_one(item):
+        name, code = item
+        path = folder / f'{name}.lean'
+        path.write_text(code, encoding='utf-8')
+        env = {**os.environ, 'LEAN_PATH': library} if 'import Mathlib' in code else None
+        p = subprocess.run([lean, '--json', str(path)], text=True, stdout=subprocess.PIPE, env=env)
+        rows = [json.loads(line) for line in p.stdout.splitlines()]
+        return [f"{path}:{r['pos']['line']}: {r['data']}" for r in rows if r['severity'] == 'error'] or (
+            [f'{path}: exit code {p.returncode}'] if p.returncode else [])
+
+    with ThreadPoolExecutor(jobs) as pool:
+        errors = sum(pool.map(check_one, [i for i in programs.items() if i[0] not in skipped]), [])
+    if errors:
+        raise SystemExit('\n'.join(errors))
+    print(f'{len(programs) - len(skipped)} programs for the console passed.'
+          + (f' Not checked without --library: {", ".join(skipped)}' if skipped else ''))
 
 
 def run(lean, directory, filename, source, negative=False):
@@ -315,10 +258,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lean', default='lean', help='path to the native Lean 4.36.0 executable')
     parser.add_argument('--out', type=Path, help='retain generated Lean files in this folder')
+    parser.add_argument('--library', default='', help='package folders with Mathlib, for the console')
+    parser.add_argument('--jobs', type=int, default=min(8, os.cpu_count() or 1))
     args = parser.parse_args()
-    if args.out:
-        args.out.mkdir(parents=True, exist_ok=True)
-        check(args.lean, args.out)
-    else:
-        with tempfile.TemporaryDirectory() as root:
-            check(args.lean, Path(root))
+    with tempfile.TemporaryDirectory() as root:
+        out = args.out or Path(root)
+        out.mkdir(parents=True, exist_ok=True)
+        check(args.lean, out)
+        console(args.lean, out, args.library, args.jobs)
