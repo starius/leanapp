@@ -144,8 +144,10 @@ async function checkNavigation() {
   assert.ok(await inSight(first.id))
   // the arrows, at the top and with titles at the end; an unfinished answer is still there afterwards
   await page.locator(`.lesson-list [data-lesson="${first.id}"]`).click()
-  await page.locator('.lesson-arrows [data-lesson]').nth(1).click()
+  await page.locator('.lesson-arrow').nth(1).click()
   assert.equal(await title(), second.title.en)
+  // the previous lesson left of Up, the next one at the right end
+  assert.deepEqual(await page.locator('.lesson-top button').evaluateAll(all => all.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(b => b.dataset.lesson || b.dataset.route)), [first.id, 'learn', await page.locator('.lesson-arrow').nth(1).getAttribute('data-lesson')])
   await page.locator('[data-ready]').click()
   const exercise = second.exercises[0]
   await answer(page, exercise, false, press)
@@ -153,12 +155,12 @@ async function checkNavigation() {
   await page.locator('.lesson-neighbours [data-lesson]').nth(0).click()
   assert.equal(await title(), first.title.en)
   assert.equal(await place(), 0)
-  await page.locator('.lesson-arrows [data-lesson]').nth(1).click()
+  await page.locator('.lesson-arrow').nth(1).click()
   assert.deepEqual(await page.evaluate(() => [selected, typedAnswer]), entered)
   await page.evaluate(id => openLesson(id), all[0].id)
-  assert.deepEqual([await page.locator('.lesson-arrows button').nth(0).isDisabled(), await page.locator('.lesson-neighbours button').count()], [true, 1])
+  assert.deepEqual([await page.locator('.lesson-arrow').nth(0).isDisabled(), await page.locator('.lesson-neighbours button').count()], [true, 1])
   await page.evaluate(id => openLesson(id), all.at(-1).id)
-  assert.deepEqual([await page.locator('.lesson-arrows button').nth(1).isDisabled(), await page.locator('.lesson-neighbours button').count()], [true, 1])
+  assert.deepEqual([await page.locator('.lesson-arrow').nth(1).isDisabled(), await page.locator('.lesson-neighbours button').count()], [true, 1])
   // Back: a term, the inventory around it, the lesson, the course
   await page.locator('.lesson-footer [data-open-inventory]').click()
   await page.locator('#overlay [data-term]').first().click()
