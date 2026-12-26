@@ -2,7 +2,7 @@ import test, { beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
 import * as sessions from '../src/sessions.js'
 
-const { mergeSessions, readSession, readHistory, writeHistory, keepSession, newSession } = sessions
+const { allSessions, isSession, mergeSessions, readSession, readHistory, writeHistory, keepSession, newSession } = sessions
 
 let store, limit
 beforeEach(() => {
@@ -148,4 +148,12 @@ test('a time that no date can have is taken as unknown', () => {
   assert.equal(last.updated, 0)
   assert.deepEqual(ids(mergeSessions([last, first])), ['y', 'x'])
   assert.doesNotThrow(() => new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(readSession({ commands: [], updated: 8.64e15 }).updated))
+})
+
+test('a file with damaged sessions is told from one with whole sessions', () => {
+  // everything an export writes is whole: a session with commands, and one with only a draft
+  for (const whole of allSessions(session('a', 40)).concat(session('b', 30, '', { commands: [], draft: 'x' }))) assert.equal(isSession(JSON.parse(JSON.stringify(whole))), true)
+  const good = { text: '#eval 1' }
+  for (const damaged of [null, [], {}, { commands: {} }, { commands: [] }, { commands: [{}] }, { commands: [good, null] }, { commands: [good, { text: 5 }] }, { commands: [good, { text: ' ' }] }, { commands: [good], header: 1 }, { commands: [good], draft: [] }, { commands: [], draft: ' ' }])
+    assert.equal(isSession(damaged), false, JSON.stringify(damaged))
 })

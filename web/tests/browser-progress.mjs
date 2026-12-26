@@ -359,6 +359,9 @@ Object.assign(tests, {
     // a damaged session must not pass for a file without it, which would replace the ones here
     await d.choose(appFile({ [CONSOLE]: sessionsFile([session('x', 3), {}]), [NNG]: theirs })); await d.dialog.getByText('session 2: not valid').waitFor()
     assert.equal(await d.row('Lean console').locator('input').isDisabled(), true)
+    // nor one whose commands are damaged
+    await d.choose(appFile({ [CONSOLE]: sessionsFile([{ commands: [{}] }]), [NNG]: theirs })); await d.dialog.getByText('session 1: not valid').waitFor()
+    assert.equal(await d.row('Lean console').locator('input').isDisabled(), true); assert.equal((await d.sessions()).current, 'now')
     await d.page.evaluate(() => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'lean-console-history-v1') throw new Error('storage is full'); return set.call(this, k, v) } })
     await d.choose(appFile({ [CONSOLE]: sessionsFile([session('x', 3)]), [NNG]: theirs })); await d.row('Lean console').waitFor(); await d.merge.uncheck()
     await d.submit('Import'); await d.done()

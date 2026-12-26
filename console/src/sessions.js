@@ -73,6 +73,19 @@ export function readSession(value) {
   }
 }
 
+/**
+ * Whether `value` is a whole session, as an export writes it. `readSession` leaves out what it
+ * cannot read, which is right for this device's own history; of a file it would hide that the
+ * code is damaged, and an import can replace the sessions here with it.
+ */
+export function isSession(value) {
+  const optional = v => v === undefined || typeof v === 'string'
+  return isObject(value) && Array.isArray(value.commands) &&
+    value.commands.every(c => isObject(c) && text(c.text).trim() !== '') &&
+    optional(value.header) && optional(value.draft) &&
+    (value.commands.length > 0 || text(value.draft).trim() !== '')
+}
+
 /** Whether anything was done in a session: it has commands, or text in the input */
 export function hasContent(session) {
   return session.commands.length > 0 || session.draft.trim() !== ''

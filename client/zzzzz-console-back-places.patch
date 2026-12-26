@@ -813,10 +813,10 @@ index 0000000..e47c3ea
 +})
 diff --git a/client/src/state/console.ts b/client/src/state/console.ts
 new file mode 100644
-index 0000000..d02505d
+index 0000000..25fa419
 --- /dev/null
 +++ b/client/src/state/console.ts
-@@ -0,0 +1,176 @@
+@@ -0,0 +1,180 @@
 +import { fetchJson, postJson } from '../utils/fetch'
 +
 +/*
@@ -856,6 +856,7 @@ index 0000000..d02505d
 +}
 +
 +interface SessionsModule {
++  isSession: (value: unknown) => boolean
 +  readSession: (value: unknown) => ConsoleSession | null
 +  allSessions: (current: unknown) => ConsoleSession[]
 +  importSessions: (
@@ -902,13 +903,16 @@ index 0000000..d02505d
 +  if (version !== 1 || !Array.isArray(sessions))
 +    return { error: `${CONSOLE_ID}: version ${String(version)}: unknown` }
 +  try {
-+    const { readSession } = await load()
-+    const read = sessions.map(readSession)
-+    // a damaged file must not pass for one with fewer sessions, which replaces the ones here
-+    const damaged = read.indexOf(null)
++    const { isSession, readSession } = await load()
++    // a damaged file must not pass for one with less in it, which replaces the sessions here
++    const damaged = sessions.findIndex(session => !isSession(session))
 +    if (damaged >= 0)
 +      return { error: `${CONSOLE_ID}: session ${damaged + 1}: not valid` }
-+    return { progress: asSessions(read.filter(session => session !== null)) }
++    return {
++      progress: asSessions(
++        sessions.map(readSession).filter(session => session !== null),
++      ),
++    }
 +  } catch (error) {
 +    return { error: `${CONSOLE_ID}: ${(error as Error).message}` }
 +  }

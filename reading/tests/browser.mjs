@@ -188,7 +188,7 @@ async function checkNavigation() {
   await page.locator('[data-term]').first().click()
   const term = await page.locator('#modal-title').innerText()
   const example = await asked('#overlay [data-run]')
-  assert.equal(example.from.title, term)
+  assert.deepEqual([example.from.kind, example.from.title], ['term', term])
   await page.goto(example.from.url); await page.waitForFunction(() => window.readerReady)
   assert.equal(await page.locator('#modal-title').innerText(), term)
   for (const lesson of all) {
