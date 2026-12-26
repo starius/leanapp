@@ -2049,7 +2049,7 @@ deletion). At the end it puts the device's progress back as it was.
 `client/zzzz-progress-whole-app.patch` makes this the one progress file of the whole app:
 
 - The reading course's notebook is in the file as the game `lean-reader`, in the reader's own
-  format. The popups list it first, under the name of its button on the landing page
+  format. The popups list it first, under its name on the landing page
   (`readingCourse.name`: "Tutorial"), with its completed lessons. The format's version stays 1;
   an app before 0.12.0 lists the course in such a file as a game it does not have, and imports
   the others. The reader's own files (format `lean-reader`) are imported as well.

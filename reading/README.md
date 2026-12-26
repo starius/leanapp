@@ -1,6 +1,8 @@
 # Lean Reader
 
 A reading-first introduction to Lean 4, placed above the games in Lean Offline.
+The app calls it "Tutorial" («Обучение»; `courseName` in `ui.json`) everywhere.
+Lean Reader is the name of this component in the sources, notices and files.
 It follows the explanation/example/question style of AnTT Reader, with a separate
 notebook and a course written for Lean. No prior Lean knowledge is assumed.
 

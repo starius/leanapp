@@ -14,7 +14,7 @@ diff --git a/client/src/LandingPage/LandingPage.tsx b/client/src/LandingPage/Lan
        {/* the sections span the whole width, every second one has a background */}
        <div className="flex-col text-left [&>section:nth-of-type(odd)]:bg-(--section-bg)">
          <Announcements />
-+        <Section title={t('readingCourse.title')}>
++        <Section title={t('readingCourse.name')}>
 +          <p>{t('readingCourse.description')}</p>
 +          <a
 +            data-reading-course
@@ -30,12 +30,11 @@ diff --git a/client/src/LandingPage/LandingPage.tsx b/client/src/LandingPage/Lan
 diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
 --- a/client/src/translations/de.ts
 +++ b/client/src/translations/de.ts
-@@ -344,4 +344,9 @@
+@@ -344,4 +344,8 @@
      appGaps:
        'fehlende Texte: maschinelle Übersetzung von {{translator}}, geprüft von {{reviewer}}',
    },
 +  readingCourse: {
-+    title: "Lean 4 vor den Spielen lesen lernen",
 +    description: "Kurze Erklärungen, Beispiele, Verständnisfragen und schrittweise Hinweise. Lean-Vorkenntnisse sind nicht nötig.",
 +    name: "Tutorial",
 +  },
@@ -43,12 +42,11 @@ diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
 diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
 --- a/client/src/translations/en.ts
 +++ b/client/src/translations/en.ts
-@@ -338,4 +338,9 @@
+@@ -338,4 +338,8 @@
      appTranslation: 'machine translation by {{translator}}, reviewed by {{reviewer}}',
      appGaps: 'missing texts: machine translation by {{translator}}, reviewed by {{reviewer}}',
    },
 +  readingCourse: {
-+    title: "Read Lean 4 before the games",
 +    description: "Short explanations, examples, reading questions and progressive hints. No Lean experience is needed.",
 +    name: "Tutorial",
 +  },
@@ -56,12 +54,11 @@ diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
 diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
 --- a/client/src/translations/es.ts
 +++ b/client/src/translations/es.ts
-@@ -329,4 +329,9 @@
+@@ -329,4 +329,8 @@
      appGaps:
        'textos que faltaban: traducción automática de {{translator}}, revisada por {{reviewer}}',
    },
 +  readingCourse: {
-+    title: "Aprende a leer Lean 4 antes de los juegos",
 +    description: "Explicaciones breves, ejemplos, preguntas de comprensión y pistas graduales. No necesitas conocimientos de Lean.",
 +    name: "Tutorial",
 +  },
@@ -69,12 +66,11 @@ diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
 diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
 --- a/client/src/translations/fr.ts
 +++ b/client/src/translations/fr.ts
-@@ -331,4 +331,9 @@
+@@ -331,4 +331,8 @@
      appGaps:
        'textes manquants : traduction automatique par {{translator}}, relue par {{reviewer}}',
    },
 +  readingCourse: {
-+    title: "Lire Lean 4 avant les jeux",
 +    description: "De courtes explications, des exemples, des questions de compréhension et des indices progressifs. Aucune connaissance de Lean requise.",
 +    name: "Tutoriel",
 +  },
@@ -82,12 +78,11 @@ diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
 diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
 --- a/client/src/translations/it.ts
 +++ b/client/src/translations/it.ts
-@@ -329,4 +329,9 @@
+@@ -329,4 +329,8 @@
      appTranslation: 'traduzione automatica di {{translator}}, rivista da {{reviewer}}',
      appGaps: 'testi mancanti: traduzione automatica di {{translator}}, rivista da {{reviewer}}',
    },
 +  readingCourse: {
-+    title: "Impara a leggere Lean 4 prima dei giochi",
 +    description: "Brevi spiegazioni, esempi, domande di comprensione e suggerimenti progressivi. Non serve conoscere Lean.",
 +    name: "Tutorial",
 +  },
@@ -95,12 +90,11 @@ diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
 diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
 --- a/client/src/translations/ko.ts
 +++ b/client/src/translations/ko.ts
-@@ -324,4 +324,9 @@
+@@ -324,4 +324,8 @@
      appTranslation: '{{translator}}의 기계 번역, {{reviewer}} 검토',
      appGaps: '누락된 텍스트: {{translator}}의 기계 번역, {{reviewer}} 검토',
    },
 +  readingCourse: {
-+    title: "게임 전에 Lean 4 읽기 배우기",
 +    description: "짧은 설명, 예제, 이해를 확인하는 질문과 단계별 힌트로 시작하세요. Lean을 몰라도 괜찮습니다.",
 +    name: "튜토리얼",
 +  },
@@ -108,12 +102,11 @@ diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
 diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
 --- a/client/src/translations/pt-BR.ts
 +++ b/client/src/translations/pt-BR.ts
-@@ -330,4 +330,9 @@
+@@ -330,4 +330,8 @@
      appGaps:
        'textos que faltavam: tradução automática de {{translator}}, revisada por {{reviewer}}',
    },
 +  readingCourse: {
-+    title: "Aprenda a ler Lean 4 antes dos jogos",
 +    description: "Explicações curtas, exemplos, perguntas de compreensão e dicas graduais. Não é preciso conhecer Lean.",
 +    name: "Tutorial",
 +  },
@@ -121,12 +114,11 @@ diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
 diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
 --- a/client/src/translations/ru.ts
 +++ b/client/src/translations/ru.ts
-@@ -328,4 +328,9 @@
+@@ -328,4 +328,8 @@
      appTranslation: 'машинный перевод {{translator}}, проверка: {{reviewer}}',
      appGaps: 'недостающие тексты: машинный перевод {{translator}}, проверка: {{reviewer}}',
    },
 +  readingCourse: {
-+    title: "Читаем Lean 4 перед играми",
 +    description: "Короткие объяснения, примеры, вопросы о смысле кода и постепенные подсказки. Знание Lean не требуется.",
 +    name: "Обучение",
 +  },
@@ -134,12 +126,11 @@ diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
 diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
 --- a/client/src/translations/uk.ts
 +++ b/client/src/translations/uk.ts
-@@ -328,4 +328,9 @@
+@@ -328,4 +328,8 @@
      appTranslation: 'машинний переклад {{translator}}, перевірка: {{reviewer}}',
      appGaps: 'відсутні тексти: машинний переклад {{translator}}, перевірка: {{reviewer}}',
    },
 +  readingCourse: {
-+    title: "Читаємо Lean 4 перед іграми",
 +    description: "Короткі пояснення, приклади, запитання про зміст коду та поступові підказки. Знання Lean не потрібні.",
 +    name: "Навчання",
 +  },
@@ -147,12 +138,11 @@ diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
 diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
 --- a/client/src/translations/zh.ts
 +++ b/client/src/translations/zh.ts
-@@ -321,4 +321,9 @@
+@@ -321,4 +321,8 @@
      appTranslation: '{{translator}} 机器翻译，{{reviewer}} 审校',
      appGaps: '缺失的文本：{{translator}} 机器翻译，{{reviewer}} 审校',
    },
 +  readingCourse: {
-+    title: "在游戏前学习阅读 Lean 4",
 +    description: "从简短讲解、示例、理解题和循序渐进的提示开始，无需 Lean 基础。",
 +    name: "教程",
 +  },

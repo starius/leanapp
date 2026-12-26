@@ -72,6 +72,28 @@ try {
   assert.equal(new URL(await entry.getAttribute('href'), page.url()).searchParams.get('lang'), 'pt-BR')
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('game_progress'))), games)
   await page.screenshot({ path: output + '/catalog.png', fullPage: true })
+  // One name in the catalog's heading and button and everywhere in the course, in each language.
+  report.names = {}
+  const wanted = { fr: 'Tutoriel', ko: '튜토리얼', ru: 'Обучение', uk: 'Навчання', zh: '教程' }
+  for (const lang of data.locales) {
+    const name = wanted[lang] ?? 'Tutorial'
+    await page.goto(base + '?lang=' + lang)
+    const section = page.locator('section', { has: page.locator('[data-reading-course]') })
+    await section.waitFor()
+    assert.equal(await section.getByRole('heading').innerText(), name)
+    assert.equal(await entry.innerText(), name)
+    if (lang === 'ru') await section.screenshot({ path: output + '/catalog-section.png' })
+    await entry.click(); await page.waitForFunction(() => window.readerReady)
+    for (const route of ['learn', 'inventory', 'settings']) {
+      await page.locator(`nav [data-route="${route}"]`).click()
+      assert.equal(await page.title(), name)
+      assert.equal(await page.locator('.brand').innerText(), 'L\n' + name)
+      if (route !== 'learn') assert.equal(await page.locator('main .eyebrow').first().textContent(), name)
+      assert.doesNotMatch(await page.locator('body').innerText(), /Lean Reader/)
+      if (lang === 'ru') await page.screenshot({ path: output + `/${route}.png` })
+    }
+    report.names[lang] = name
+  }
   report.language = language
   report.returnLanguage = 'pt-BR'
   report.notebookKept = true
