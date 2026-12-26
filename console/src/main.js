@@ -109,8 +109,9 @@ function goBack() {
 }
 $('back').addEventListener('click', goBack)
 $('return').addEventListener('click', goBack)
-if (from && ['course', 'game'].includes(from.kind)) {
-  $('return').textContent = '← ' + t(from.kind === 'course' ? 'backToLesson' : 'backToLevel', { title: from.title })
+const BACK_TO = { course: 'backToLesson', term: 'backToTerm', game: 'backToLevel' }
+if (from && BACK_TO[from.kind]) {
+  $('return').textContent = '← ' + t(BACK_TO[from.kind], { title: from.title })
   $('return').hidden = false
 }
 
@@ -190,7 +191,7 @@ function update(s) {
 async function openSession(session, run = false) {
   clearTimeout(draftTimer)
   // before the first session is shown, the input does not have its text yet
-  if (!keepSession(first ? state : { ...state, draft: input.value }) && !confirm(t('historyFull'))) {
+  if (!keepSession(first ? state : { ...state, draft: currentDraft() }) && !confirm(t('historyFull'))) {
     render(null)
     return
   }
@@ -202,6 +203,17 @@ async function openSession(session, run = false) {
   if (first) request('ready')
   render(null)
   showError(reply)
+}
+
+/** What is typed and not yet run, also while the app has not yet answered Run or Edit */
+function currentDraft() {
+  const typed = input.value
+  // Run: the input keeps the command until the app has it
+  if (sending && typed === sending.text && state.commands.at(-1)?.text === typed.trim()) return ''
+  // Edit: the app has taken the command out of the session as its draft, not yet in the input
+  if (editing && state.commands.length < editing.commands)
+    return [state.draft, typed === editing.typed ? '' : typed].filter(s => s.trim()).join('\n\n')
+  return typed
 }
 
 function showNote(text) {
@@ -525,7 +537,8 @@ async function edit() {
   if (typed && typed !== text && !confirm(t('editReplace'))) return
   // the app saves the command as the draft: no draft of the page's meanwhile
   clearTimeout(draftTimer)
-  editing = { typed: input.value }
+  editing = { typed: input.value, commands: state.commands.length }
+  const { id } = state
   render(state)
   let reply
   try {
@@ -533,7 +546,9 @@ async function edit() {
   } finally {
     const changed = input.value !== editing.typed
     editing = null
-    if (reply && reply.ok && (!changed || !input.value.trim() || input.value === reply.text || confirm(t('editReplace')))) {
+    // another session was opened meanwhile: the command is in the history, with its own
+    if (state.id !== id) reply = null
+    else if (reply && reply.ok && (!changed || !input.value.trim() || input.value === reply.text || confirm(t('editReplace')))) {
       historyPos = null
       draftSent = reply.text
       abbr.set(reply.text)
@@ -547,7 +562,7 @@ async function edit() {
     }
     render(state)
   }
-  if (!reply.ok) showError(reply)
+  if (reply && !reply.ok) showError(reply)
 }
 
 async function run() {
@@ -567,6 +582,7 @@ async function run() {
     return
   }
   const sent = { text: input.value, returned: false }
+  const { id } = state
   sending = sent
   clearTimeout(draftTimer)
   let reply
@@ -574,6 +590,11 @@ async function run() {
     reply = await request('run', { text })
   } finally {
     sending = null
+  }
+  // another session was opened meanwhile
+  if (state.id !== id) {
+    render(state)
+    return
   }
   if (reply.ok) {
     historyPos = null

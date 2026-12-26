@@ -6,7 +6,8 @@
 //
 // A session, as the engine saves it:
 //   {id, started, updated,          times in milliseconds since 1970
-//    origin: {kind, title},         the lesson (`course`) or level (`game`) its code is from, or null
+//    origin: {kind, title},         the lesson (`course`), Inventory entry (`term`) or level (`game`)
+//                                   its code is from, or null
 //    game: 'owner/repo',            whose libraries it has, or null for the console's own
 //    header, headerAnswer,          the import lines and Lean's messages about them
 //    commands: [{text, answer, setup}], draft}
@@ -24,6 +25,8 @@ const MAX_MESSAGE = 4000
 const isObject = value => typeof value === 'object' && value !== null && !Array.isArray(value)
 const text = value => (typeof value === 'string' ? value : '')
 const number = value => (Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0)
+/** A time, 0 if it is none that a date can have (a session of a file can have anything) */
+const time = value => (number(value) <= 8.64e15 ? number(value) : 0)
 
 export function newId() {
   // randomUUID needs a secure context, which a page on http://localhost or https:// is
@@ -47,18 +50,18 @@ function messages(value) {
 
 /** Where a session's code is from */
 function origin(value) {
-  if (!isObject(value) || !['course', 'game'].includes(value.kind)) return null
+  if (!isObject(value) || !['course', 'term', 'game'].includes(value.kind)) return null
   return { kind: value.kind, title: text(value.title) }
 }
 
 /** The session in `value` with what the history keeps of it; null if it is not a session */
 export function readSession(value) {
   if (!isObject(value) || !Array.isArray(value.commands)) return null
-  const started = number(value.started)
+  const started = time(value.started)
   return {
     id: text(value.id) || newId(),
     started,
-    updated: Math.max(started, number(value.updated)),
+    updated: Math.max(started, time(value.updated)),
     origin: origin(value.origin),
     game: text(value.game) || null,
     header: text(value.header),
@@ -75,9 +78,9 @@ export function hasContent(session) {
   return session.commands.length > 0 || session.draft.trim() !== ''
 }
 
-/** What tells sessions with other ids apart: the same code twice is kept once */
+/** All but the times and the id: the same code with the same answers is kept once */
 function content(session) {
-  return JSON.stringify([session.game, session.header, session.commands.map(c => c.text), session.draft.trim()])
+  return JSON.stringify([session.origin, session.game, session.header, session.headerAnswer, session.commands, session.draft.trim()])
 }
 
 /**
@@ -128,21 +131,23 @@ export function readHistory() {
 
 /**
  * Keeps `sessions` as the history. With too little space the oldest go: the progress of the
- * games and the course is in the same storage. Whether anything could be kept.
+ * games and the course is in the same storage. If not even the newest fits, the history stays as
+ * it was, and the result is false.
  */
 export function writeHistory(sessions) {
   let list = mergeSessions(sessions)
-  for (;;) {
+  if (!list.length) localStorage.removeItem(HISTORY_KEY)
+  while (list.length) {
     try {
-      if (list.length) localStorage.setItem(HISTORY_KEY, JSON.stringify({ version: 1, sessions: list }))
-      else localStorage.removeItem(HISTORY_KEY)
-      return list.length > 0 || sessions.length === 0
+      localStorage.setItem(HISTORY_KEY, JSON.stringify({ version: 1, sessions: list }))
+      return true
     } catch (error) {
       console.warn('The console history does not fit', error)
-      if (!list.length) return false
-      list = list.slice(0, Math.floor(list.length / 2))
+      if (list.length === 1) return false
+      list = list.slice(0, Math.floor(list.length * 0.8))
     }
   }
+  return true
 }
 
 /** Puts a session into the history: the current one, before another is opened instead of it */

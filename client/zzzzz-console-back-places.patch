@@ -813,10 +813,10 @@ index 0000000..e47c3ea
 +})
 diff --git a/client/src/state/console.ts b/client/src/state/console.ts
 new file mode 100644
-index 0000000..eb24184
+index 0000000..d02505d
 --- /dev/null
 +++ b/client/src/state/console.ts
-@@ -0,0 +1,175 @@
+@@ -0,0 +1,176 @@
 +import { fetchJson, postJson } from '../utils/fetch'
 +
 +/*
@@ -903,11 +903,12 @@ index 0000000..eb24184
 +    return { error: `${CONSOLE_ID}: version ${String(version)}: unknown` }
 +  try {
 +    const { readSession } = await load()
-+    return {
-+      progress: asSessions(
-+        sessions.map(readSession).filter(session => session !== null),
-+      ),
-+    }
++    const read = sessions.map(readSession)
++    // a damaged file must not pass for one with fewer sessions, which replaces the ones here
++    const damaged = read.indexOf(null)
++    if (damaged >= 0)
++      return { error: `${CONSOLE_ID}: session ${damaged + 1}: not valid` }
++    return { progress: asSessions(read.filter(session => session !== null)) }
 +  } catch (error) {
 +    return { error: `${CONSOLE_ID}: ${(error as Error).message}` }
 +  }
@@ -1045,7 +1046,7 @@ index 16a2a08..e97e360 100644
            if (result.success)
              return { id: id.toLowerCase(), progress: result.data }
 diff --git a/client/src/translations/de.ts b/client/src/translations/de.ts
-index 1b127c7..1ba709c 100644
+index 1b127c7..41ef11d 100644
 --- a/client/src/translations/de.ts
 +++ b/client/src/translations/de.ts
 @@ -60,6 +60,9 @@ export const de: DeepPartialTranslation<typeof en> = {
@@ -1065,13 +1066,13 @@ index 1b127c7..1ba709c 100644
 +    sessions: "Sitzungen: {{n}}",
 +    exportedConsole: "In die Datei „{{file}}“ exportiert:",
 +    importedConsole: "Importiert:",
-+    mergesSessions: "Die Konsole behält die Sitzungen von hier und aus der Datei, nach Zeit sortiert.",
++    mergesSessions: "Die Konsole behält die Sitzungen von hier und aus der Datei, nach Zeit sortiert: höchstens die 200 neuesten.",
 +    replacesSessions: "Die Sitzungen der Konsole auf diesem Gerät werden durch die aus der Datei ersetzt.",
      lessons: "Lektionen {{lessons}}/{{lessonsTotal}}",
      importDescription: "Wähle eine Spielstand-Datei, die mit dieser App exportiert wurde (oder die Datei eines Spiels von der Website).",
      reading: "Datei wird gelesen …",
 diff --git a/client/src/translations/en.ts b/client/src/translations/en.ts
-index d790e53..bfe39a1 100644
+index d790e53..a3b86ba 100644
 --- a/client/src/translations/en.ts
 +++ b/client/src/translations/en.ts
 @@ -57,6 +57,9 @@ export const en = {
@@ -1091,13 +1092,13 @@ index d790e53..bfe39a1 100644
 +    sessions: "sessions: {{n}}",
 +    exportedConsole: "Exported to the file “{{file}}”:",
 +    importedConsole: "Imported:",
-+    mergesSessions: "The console keeps the sessions from here and from the file, sorted by time.",
++    mergesSessions: "The console keeps the sessions from here and from the file, sorted by time: at most the 200 most recent ones.",
 +    replacesSessions: "The console's sessions on this device will be replaced by those in the file.",
      lessons: "{{lessons}}/{{lessonsTotal}} lessons",
      importDescription: "Choose a progress file exported from this app (or a game's file from the website).",
      reading: "Reading the file…",
 diff --git a/client/src/translations/es.ts b/client/src/translations/es.ts
-index ac8faa4..215cfcb 100644
+index ac8faa4..49d5374 100644
 --- a/client/src/translations/es.ts
 +++ b/client/src/translations/es.ts
 @@ -60,6 +60,9 @@ export const es: DeepPartialTranslation<typeof en> = {
@@ -1117,13 +1118,13 @@ index ac8faa4..215cfcb 100644
 +    sessions: "sesiones: {{n}}",
 +    exportedConsole: "Se exportó al archivo «{{file}}»:",
 +    importedConsole: "Se importó:",
-+    mergesSessions: "La consola conserva las sesiones de aquí y las del archivo, ordenadas por fecha.",
++    mergesSessions: "La consola conserva las sesiones de aquí y las del archivo, ordenadas por fecha: como máximo, las 200 más recientes.",
 +    replacesSessions: "Las sesiones de la consola en este dispositivo se sustituirán por las del archivo.",
      lessons: "lecciones {{lessons}}/{{lessonsTotal}}",
      importDescription: "Elige un archivo de progreso exportado desde esta app (o el archivo de un juego del sitio web).",
      reading: "Leyendo el archivo…",
 diff --git a/client/src/translations/fr.ts b/client/src/translations/fr.ts
-index 274f94d..dc9183b 100644
+index 274f94d..e4ecf2f 100644
 --- a/client/src/translations/fr.ts
 +++ b/client/src/translations/fr.ts
 @@ -60,6 +60,9 @@ export const fr: DeepPartialTranslation<typeof en> = {
@@ -1143,13 +1144,13 @@ index 274f94d..dc9183b 100644
 +    sessions: "sessions : {{n}}",
 +    exportedConsole: "Exporté dans le fichier « {{file}} » :",
 +    importedConsole: "Importé :",
-+    mergesSessions: "La console garde les sessions d'ici et celles du fichier, triées par date.",
++    mergesSessions: "La console garde les sessions d'ici et celles du fichier, triées par date : au plus les 200 plus récentes.",
 +    replacesSessions: "Les sessions de la console sur cet appareil seront remplacées par celles du fichier.",
      lessons: "leçons {{lessons}}/{{lessonsTotal}}",
      importDescription: "Choisissez un fichier de progression exporté depuis cette application (ou le fichier d'un jeu du site web).",
      reading: "Lecture du fichier…",
 diff --git a/client/src/translations/it.ts b/client/src/translations/it.ts
-index f172e5e..73fed2a 100644
+index f172e5e..1b57e45 100644
 --- a/client/src/translations/it.ts
 +++ b/client/src/translations/it.ts
 @@ -59,6 +59,9 @@ export const it: DeepPartialTranslation<typeof en> = {
@@ -1169,13 +1170,13 @@ index f172e5e..73fed2a 100644
 +    sessions: "sessioni: {{n}}",
 +    exportedConsole: "Esportato nel file «{{file}}»:",
 +    importedConsole: "Importato:",
-+    mergesSessions: "La console conserva le sessioni di qui e quelle del file, ordinate per data.",
++    mergesSessions: "La console conserva le sessioni di qui e quelle del file, ordinate per data: al massimo le 200 più recenti.",
 +    replacesSessions: "Le sessioni della console su questo dispositivo saranno sostituite da quelle del file.",
      lessons: "lezioni {{lessons}}/{{lessonsTotal}}",
      importDescription: "Scegli un file di progresso esportato da questa app (o il file di un gioco dal sito web).",
      reading: "Lettura del file…",
 diff --git a/client/src/translations/ko.ts b/client/src/translations/ko.ts
-index 071718c..f56f4f2 100644
+index 071718c..de9037a 100644
 --- a/client/src/translations/ko.ts
 +++ b/client/src/translations/ko.ts
 @@ -57,6 +57,9 @@ export const ko: DeepPartialTranslation<typeof en> = {
@@ -1195,13 +1196,13 @@ index 071718c..f56f4f2 100644
 +    sessions: "세션 {{n}}개",
 +    exportedConsole: "파일 “{{file}}”(으)로 내보냈습니다:",
 +    importedConsole: "가져왔습니다:",
-+    mergesSessions: "콘솔에는 이 기기와 파일의 세션이 모두 시간순으로 남습니다.",
++    mergesSessions: "콘솔에는 이 기기와 파일의 세션이 시간순으로 함께 남습니다. 최근 세션 200개까지 보관합니다.",
 +    replacesSessions: "이 기기의 콘솔 세션은 파일의 세션으로 바뀝니다.",
      lessons: "수업 {{lessons}}/{{lessonsTotal}}",
      importDescription: "이 앱에서 내보낸 진도 파일(또는 웹사이트에서 받은 게임 파일)을 선택하세요.",
      reading: "파일을 읽는 중…",
 diff --git a/client/src/translations/pt-BR.ts b/client/src/translations/pt-BR.ts
-index 93d87c4..2b64d06 100644
+index 93d87c4..7ecf85c 100644
 --- a/client/src/translations/pt-BR.ts
 +++ b/client/src/translations/pt-BR.ts
 @@ -60,6 +60,9 @@ export const ptBR: DeepPartialTranslation<typeof en> = {
@@ -1221,13 +1222,13 @@ index 93d87c4..2b64d06 100644
 +    sessions: "sessões: {{n}}",
 +    exportedConsole: "Exportado para o arquivo “{{file}}”:",
 +    importedConsole: "Importado:",
-+    mergesSessions: "O console mantém as sessões daqui e as do arquivo, ordenadas por data.",
++    mergesSessions: "O console mantém as sessões daqui e as do arquivo, ordenadas por data: no máximo, as 200 mais recentes.",
 +    replacesSessions: "As sessões do console neste dispositivo serão substituídas pelas do arquivo.",
      lessons: "lições {{lessons}}/{{lessonsTotal}}",
      importDescription: "Escolha um arquivo de progresso exportado deste app (ou o arquivo de um jogo do site).",
      reading: "Lendo o arquivo…",
 diff --git a/client/src/translations/ru.ts b/client/src/translations/ru.ts
-index dfd1e75..3b06514 100644
+index dfd1e75..4d8e409 100644
 --- a/client/src/translations/ru.ts
 +++ b/client/src/translations/ru.ts
 @@ -60,6 +60,9 @@ export const ru: DeepPartialTranslation<typeof en> = {
@@ -1247,13 +1248,13 @@ index dfd1e75..3b06514 100644
 +    sessions: "сеансов: {{n}}",
 +    exportedConsole: "Экспортировано в файл «{{file}}»:",
 +    importedConsole: "Импортировано:",
-+    mergesSessions: "В консоли останутся сеансы и с этого устройства, и из файла, по порядку времени.",
++    mergesSessions: "В консоли останутся сеансы и с этого устройства, и из файла, по порядку времени: не больше 200 последних.",
 +    replacesSessions: "Сеансы консоли на этом устройстве будут заменены сеансами из файла.",
      lessons: "уроки {{lessons}}/{{lessonsTotal}}",
      importDescription: "Выберите файл прогресса, экспортированный из этого приложения (или файл игры с сайта).",
      reading: "Читаем файл…",
 diff --git a/client/src/translations/uk.ts b/client/src/translations/uk.ts
-index 60ad161..0a317eb 100644
+index 60ad161..e70e0ca 100644
 --- a/client/src/translations/uk.ts
 +++ b/client/src/translations/uk.ts
 @@ -60,6 +60,9 @@ export const uk: DeepPartialTranslation<typeof en> = {
@@ -1273,13 +1274,13 @@ index 60ad161..0a317eb 100644
 +    sessions: "сеансів: {{n}}",
 +    exportedConsole: "Експортовано у файл «{{file}}»:",
 +    importedConsole: "Імпортовано:",
-+    mergesSessions: "У консолі залишаться сеанси і з цього пристрою, і з файлу, за порядком часу.",
++    mergesSessions: "У консолі залишаться сеанси і з цього пристрою, і з файлу, за порядком часу: щонайбільше 200 останніх.",
 +    replacesSessions: "Сеанси консолі на цьому пристрої буде замінено сеансами з файлу.",
      lessons: "уроки {{lessons}}/{{lessonsTotal}}",
      importDescription: "Виберіть файл прогресу, експортований із цього застосунку (або файл гри із сайту).",
      reading: "Читаємо файл…",
 diff --git a/client/src/translations/zh.ts b/client/src/translations/zh.ts
-index 64e47df..4383fb5 100644
+index 64e47df..72f338e 100644
 --- a/client/src/translations/zh.ts
 +++ b/client/src/translations/zh.ts
 @@ -57,6 +57,9 @@ export const zh: DeepPartialTranslation<typeof en> = {
@@ -1299,7 +1300,7 @@ index 64e47df..4383fb5 100644
 +    sessions: "{{n}} 个会话",
 +    exportedConsole: "已导出到文件“{{file}}”：",
 +    importedConsole: "已导入：",
-+    mergesSessions: "控制台会保留本设备和文件中的会话，并按时间排序。",
++    mergesSessions: "控制台会保留本设备和文件中的会话，并按时间排序，最多保留最近的 200 个。",
 +    replacesSessions: "本设备上的控制台会话将被文件中的会话替换。",
      lessons: "课 {{lessons}}/{{lessonsTotal}}",
      importDescription: "请选择从本应用导出的进度文件（或从网站下载的单个游戏文件）。",

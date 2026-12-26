@@ -28,16 +28,16 @@ test('restoring a console session requires Continue and Undo never replays saved
 /** A console with `saved` as its session and no Lean, which counts how often Lean is started */
 function consoleWith(saved, manifest = { console: { leanPath: ['core'] }, games: [] }) {
   const storage = new Map(saved ? [['lean-offline-desktop-console-v1', JSON.stringify(saved)]] : [])
-  const messages = [], workers = []
+  const messages = [], workers = [], listeners = {}
   globalThis.window = {}
   globalThis.localStorage = { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k) }
-  globalThis.addEventListener = () => {}
+  globalThis.addEventListener = (type, run) => { listeners[type] = run }
   globalThis.Worker = class { constructor() { workers.push(this); throw new Error('no Lean in this test') } }
   installConsole(new URL('http://localhost/example/'), manifest)
   window.LeanBridge.onmessage = e => messages.push(JSON.parse(e.data))
   let id = 0
   return {
-    workers,
+    workers, listeners,
     state: () => messages.findLast(m => m.type === 'state').state,
     async request(action, args = {}) {
       window.LeanBridge.postMessage(JSON.stringify({ type: 'console', id: ++id, action, ...args }))
@@ -86,6 +86,12 @@ test('the code of a level needs the libraries of its game', async () => {
 test('the session can be cleared from another page', async () => {
   const c = consoleWith(old)
   assert.equal(savedSession().id, 'old'); clearSession(); assert.equal(savedSession(), null)
+  // the console of another tab takes that over, instead of saving its session again
+  c.listeners.storage({ key: 'another', newValue: null }); assert.equal(savedSession(), null)
+  c.listeners.storage({ key: 'lean-offline-desktop-console-v1', newValue: null })
+  assert.notEqual(c.state().id, 'old'); assert.deepEqual([c.state().commands, c.state().draft, c.state().waiting], [[], '', false])
+  await c.request('draft', { text: 'typed' })
+  assert.deepEqual([savedSession().commands, savedSession().draft], [[], 'typed'])
   c.close()
 })
 

@@ -200,4 +200,12 @@ export function installConsole(base, manifest) {
     send({ type: 'reply', id: message.id, ok: !state.error, text, error: state.error?.detail })
   }
   addEventListener('pagehide', () => engine.stop())
+  // an import in another tab replaced the sessions, this one too (clearSession): it must not be
+  // saved again
+  addEventListener('storage', event => {
+    if (event.key !== KEY || event.newValue !== null) return
+    stop()
+    Object.assign(state, sessionState(null), { phase: 'off', error: null, note: null, returned: null })
+    push()
+  })
 }

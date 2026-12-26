@@ -147,6 +147,20 @@ const tests = {
     await page.locator('#back').click(); await page.locator('[data-open-console]').waitFor(); assert.equal(d.at(), NNG + '/tutorial/3')
     await d.close()
   },
+  async 'a command taken back by Edit goes with its session'() {
+    const d = await device(), { page } = d
+    await page.addInitScript(() => localStorage.setItem('lean-offline-desktop-console-v1', localStorage.getItem('lean-offline-desktop-console-v1') ?? JSON.stringify({ id: 'old', header: '', commands: [{ text: '#eval 1' }, { text: 'theorem t : 1 = 1 := by' }] })))
+    await page.goto(base + 'console/index.html'); await page.locator('#edit').waitFor()
+    // Lean checks the rest before the reply, which can take a while: another session is opened meanwhile
+    await page.evaluate(() => { const get = LeanBridge.onmessage; window.held = []; LeanBridge.onmessage = e => { if (window.held && JSON.parse(e.data).type === 'reply') window.held.push(e); else get(e) }; window.release = () => { const held = window.held; window.held = null; held.forEach(get) } })
+    await page.locator('#edit').click(); await page.waitForFunction(() => document.querySelectorAll('#log .command').length === 1)
+    await page.locator('#menu-button').click(); await page.locator('#menu-reset').click()
+    await page.waitForFunction(() => !document.querySelector('#log .command')); await page.evaluate(() => window.release()); await d.settle()
+    assert.equal(await page.locator('#input').inputValue(), '')
+    const [kept] = await page.evaluate(() => JSON.parse(localStorage.getItem('lean-console-history-v1')).sessions)
+    assert.deepEqual([kept.id, kept.commands.map(c => c.text), kept.draft], ['old', ['#eval 1'], 'theorem t : 1 = 1 := by'])
+    await d.close()
+  },
   async "every language has the console button's texts"() {
     const labels = new Set()
     for (const lang of ['de', 'en', 'es', 'fr', 'it', 'ko', 'pt-BR', 'ru', 'uk', 'zh']) {

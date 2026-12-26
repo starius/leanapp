@@ -2104,7 +2104,9 @@ Changing the imports in the dialog can go back to those.
 in local storage (`lean-console-history-v1`): at most 200, and at most a million characters, the
 newest first, each with its times, its origin and Lean's answers (shortened). Opening one puts
 the current one into the history. If storage is full the oldest go first, so that progress in the
-games has space. A session opened from the history waits for Continue, as a restored one does.
+games has space; if not even the newest fits, the history stays as it was and the page asks before
+the current session is lost. The same code with the same answers is kept once. A session opened
+from the history waits for Continue, as a restored one does.
 
 In a progress file they are the entry `lean-console` of `games`, `{format, version, sessions}`; an
 app before 0.13.0 lists it as a game that it does not have. The client reads the current session

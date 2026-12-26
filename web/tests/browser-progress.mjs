@@ -4,6 +4,7 @@
 // Android's part is simulated: the real bridge script, and results as MainActivity gives them.
 import assert from 'node:assert/strict'
 import { mkdir, readFile } from 'node:fs/promises'
+import { MAX_SESSIONS } from '../../console/src/sessions.js'
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
 const base = process.env.BUNDLE_URL || 'http://127.0.0.1:8000/'
 const shots = process.env.PROGRESS_SHOTS
@@ -338,7 +339,7 @@ Object.assign(tests, {
     await d.open('import'); await d.choose(appFile({ [CONSOLE]: sessionsFile(theirs) }))
     assert.match(await d.row('Lean console').innerText(), /In the file: sessions: 4\s+On this device now: sessions: 3/)
     assert.doesNotMatch(await d.dialog.innerText(), /Games in the file/)
-    assert.match(await d.dialog.innerText(), /keeps the sessions from here and from the file/); await d.shot('console-import')
+    assert.match(await d.dialog.innerText(), new RegExp(`keeps the sessions from here and from the file.*${MAX_SESSIONS}`)); await d.shot('console-import')
     await d.submit('Import'); await d.done(); assert.match(await d.dialog.innerText(), /Imported:\s+Lean console \(sessions: 5\)/)
     assert.deepEqual(await d.sessions(), { current: 'now', history: ['c', 'b', 'a', 'd'] })
     const history = await d.page.evaluate(() => JSON.parse(localStorage.getItem('lean-console-history-v1')).sessions.map(s => s.commands[0].text))
@@ -354,6 +355,9 @@ Object.assign(tests, {
   async "console sessions that cannot be read or stored are named"() {
     const d = await device({ ...mine, sessions: [session('now', 50)] })
     await d.open('import'); await d.choose(appFile({ [CONSOLE]: { format: CONSOLE, version: 2, sessions: [] }, [NNG]: theirs })); await d.row('Lean console').waitFor()
+    assert.equal(await d.row('Lean console').locator('input').isDisabled(), true)
+    // a damaged session must not pass for a file without it, which would replace the ones here
+    await d.choose(appFile({ [CONSOLE]: sessionsFile([session('x', 3), {}]), [NNG]: theirs })); await d.dialog.getByText('session 2: not valid').waitFor()
     assert.equal(await d.row('Lean console').locator('input').isDisabled(), true)
     await d.page.evaluate(() => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'lean-console-history-v1') throw new Error('storage is full'); return set.call(this, k, v) } })
     await d.choose(appFile({ [CONSOLE]: sessionsFile([session('x', 3)]), [NNG]: theirs })); await d.row('Lean console').waitFor(); await d.merge.uncheck()

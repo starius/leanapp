@@ -121,7 +121,7 @@ async function openConsole(what){
  const commands=run.needs.map(key=>({text:data.setups[key],setup:true}));commands.push({text:run.code??(term?term.example:active.code)});
  try{
   const {askToOpen}=await import('../console-sessions.js');
-  askToOpen({kind:'course',url:location.href,title},{header:run.header||'',commands,origin:{kind:'course',title}});
+  const from={kind:term?'term':'course',title};askToOpen({...from,url:location.href},{header:run.header||'',commands,origin:from});
   if(!window.LeanBridge)sessionStorage.setItem(RETURN,JSON.stringify({route:active?'lesson':route,lesson:active?.id,term:term?.id,scroll:pageScroll()}));
  }catch(e){console.error(e);return toast(tr('storageFail'));}
  keepView();

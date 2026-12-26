@@ -125,3 +125,27 @@ test('without space for a request, the console does not lead back to an older pa
   assert.equal(sessions.takeOpenRequest(), null)
   assert.equal(sessions.openedFrom(), null)
 })
+
+test('a session that does not fit leaves the history as it was', () => {
+  const kept = [session('a', 40), session('b', 30)]
+  writeHistory(kept)
+  limit = 2000
+  const big = session('big', 50, '#eval ' + 'x'.repeat(3000))
+  assert.equal(keepSession(big), false)
+  assert.deepEqual(readHistory(), kept)
+  // the oldest go for one that fits
+  assert.equal(keepSession(session('c', 60, '#eval ' + 'y'.repeat(1500))), true)
+  assert.equal(readHistory()[0].id, 'c')
+})
+
+test('the same code with other answers is another session', () => {
+  const random = (id, updated, answer) => session(id, updated, '', { commands: [{ text: '#eval IO.rand 0 100', answer: [{ severity: 3, text: answer }] }] })
+  assert.deepEqual(ids(mergeSessions([random('a', 1, '17')], [random('b', 2, '71'), random('c', 3, '17')])), ['c', 'b'])
+})
+
+test('a time that no date can have is taken as unknown', () => {
+  const [last, first] = [session('x', 8640000000000001, '#eval 0', { started: 0 }), session('y', 5)]
+  assert.equal(last.updated, 0)
+  assert.deepEqual(ids(mergeSessions([last, first])), ['y', 'x'])
+  assert.doesNotThrow(() => new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(readSession({ commands: [], updated: 8.64e15 }).updated))
+})
