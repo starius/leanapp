@@ -33,13 +33,14 @@ data class ConsoleMessage(
  * the answer is from the Lean that runs now, which has the command in its document; otherwise
  * it is a saved answer, and the command waits for Continue. [unconfirmed]: in the last check,
  * Lean did not show that it read the command as one of its own (see [ConsoleSession.assign]);
- * not saved.
+ * not saved. [setup]: what the code that a lesson or a level put here needs before it.
  */
 class ConsoleCommand(
     val text: String,
     var answer: List<ConsoleMessage>? = null,
     var checked: Boolean = false,
     var unconfirmed: Boolean = false,
+    val setup: Boolean = false,
 )
 
 /**
@@ -50,13 +51,29 @@ class ConsoleCommand(
  * starts afresh (a command Lean cannot parse does not take the next ones with it). Lean's
  * messages for one version of the document go to the header and to each command by their lines
  * ([assign]).
+ *
+ * The console keeps the sessions before this one too: its page does (console/src/sessions.js),
+ * in the same form as [toJson], without the [history] of what was entered.
  */
 class ConsoleSession(
     header: String = "",
     val commands: MutableList<ConsoleCommand> = mutableListOf(),
     /** what the player entered, the most recent last (at most [HISTORY] entries) */
     val history: MutableList<String> = mutableListOf(),
+    /** tells the session from others, also in another device's progress file */
+    val id: String = newId(),
+    /** when it was started (milliseconds since 1970) */
+    val started: Long = System.currentTimeMillis(),
+    /**
+     * the game (`owner/repo`) whose libraries and Lean options the session has, else the console's:
+     * the games' modules have the same names (`Game.Levels.…`)
+     */
+    var game: String? = null,
+    /** the lesson or level its code is from ({kind, title}), for the page */
+    val origin: JSONObject? = null,
 ) {
+    /** when it was last changed, in milliseconds since 1970 */
+    var updated: Long = started
     var header: String = normalize(header)
         set(value) { field = normalize(value) }
     /** Lean's messages at the header, e.g. a module that is not there */
@@ -150,11 +167,17 @@ class ConsoleSession(
 
     fun toJson(): JSONObject = JSONObject()
         .put("format", FORMAT)
+        .put("id", id)
+        .put("started", started)
+        .put("updated", updated)
+        .put("game", game ?: JSONObject.NULL)
+        .put("origin", origin ?: JSONObject.NULL)
         .put("header", header)
         .put("headerAnswer", headerAnswer?.let { a -> JSONArray(a.map { it.toJson() }) } ?: JSONObject.NULL)
         .put("commands", JSONArray(commands.map { c ->
             JSONObject().put("text", c.text)
                 .put("answer", c.answer?.let { a -> JSONArray(a.map { it.toJson() }) } ?: JSONObject.NULL)
+                .apply { if (c.setup) put("setup", true) }
         }))
         .put("history", JSONArray(history))
         .put("draft", draft)
@@ -193,7 +216,12 @@ class ConsoleSession(
 
         fun lineCount(text: String): Int = if (text.isEmpty()) 0 else text.count { it == '\n' } + 1
 
-        /** A saved session: its answers are saved ones, every command waits for Continue */
+        private fun newId() = java.util.UUID.randomUUID().toString()
+
+        /**
+         * A saved session: its answers are saved ones, every command waits for Continue. One that
+         * was saved before sessions had an id and times gets them.
+         */
         fun fromJson(j: JSONObject): ConsoleSession {
             fun answer(a: JSONArray?) = a?.let { (0 until it.length()).map { i -> ConsoleMessage.fromJson(it.getJSONObject(i)) } }
             val cs = j.optJSONArray("commands") ?: JSONArray()
@@ -201,10 +229,15 @@ class ConsoleSession(
             return ConsoleSession(
                 j.optString("header"),
                 (0 until cs.length()).map { cs.getJSONObject(it) }
-                    .map { ConsoleCommand(normalize(it.optString("text")), answer(it.optJSONArray("answer")), checked = false) }
+                    .map { ConsoleCommand(normalize(it.optString("text")), answer(it.optJSONArray("answer")), setup = it.optBoolean("setup")) }
                     .filter { it.text.isNotEmpty() }.toMutableList(),
                 (0 until hs.length()).map { hs.optString(it) }.filter { it.isNotEmpty() }.takeLast(HISTORY).toMutableList(),
+                id = j.optString("id").ifEmpty { newId() },
+                started = j.optLong("started").takeIf { it > 0 } ?: System.currentTimeMillis(),
+                game = if (j.isNull("game")) null else j.optString("game").ifEmpty { null },
+                origin = j.optJSONObject("origin"),
             ).apply {
+                updated = maxOf(started, j.optLong("updated"))
                 headerAnswer = answer(j.optJSONArray("headerAnswer"))
                 draft = j.optString("draft")
             }

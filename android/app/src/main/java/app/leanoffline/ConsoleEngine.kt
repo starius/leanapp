@@ -39,13 +39,16 @@ class ConsoleEngine(
     private val sessionFile: File,
     /** Lean's working directory: the root of the document's module name, no lakefile */
     private val workDir: File,
-    /** starts Lean's file worker for the document URI with the console's libraries in [workDir] */
-    private val startLean: (File, String) -> Process,
+    /**
+     * starts Lean's file worker for the document URI in [workDir], with the libraries of the game
+     * (`owner/repo`), or the console's if it is null; throws an IOException if there is no such game
+     */
+    private val startLean: (File, String, String?) -> Process,
     private val logStderr: (Process) -> Unit = {},
-    /** installs the console's libraries (a header with imports needs them all), (done, total) bytes */
-    private val installLibraries: ((Long, Long) -> Unit) -> CompletableFuture<Unit>,
-    /** (compressed, unpacked) bytes of the console's libraries not installed yet */
-    private val missingLibraries: () -> Pair<Long, Long> = { 0L to 0L },
+    /** installs the libraries of the game or the console's (a header with imports needs them all), (done, total) bytes */
+    private val installLibraries: (String?, (Long, Long) -> Unit) -> CompletableFuture<Unit>,
+    /** (compressed, unpacked) bytes of the libraries of the game or the console's not installed yet */
+    private val missingLibraries: (String?) -> Pair<Long, Long> = { 0L to 0L },
     private val timeoutMs: Long = TIMEOUT_MS,
     private val idleMs: Long = IDLE_MS,
     private val now: () -> Long = System::currentTimeMillis,
@@ -85,7 +88,7 @@ class ConsoleEngine(
     private var visible = 0
     private var hiddenSince = now()
     private var listener: ((JSONObject) -> Unit)? = null
-    /** [missingLibraries], read again after an installation and when the console is shown */
+    /** [missingLibraries] of the console, read again after an installation and when the console is shown */
     private var missing: Pair<Long, Long>? = null
     /** why the session could not be saved the last time, if it could not */
     private var saveError: String? = null
@@ -138,14 +141,19 @@ class ConsoleEngine(
 
     private fun stateLocked(): JSONObject {
         val s = session
-        val (size, unpacked) = missing ?: missingLibraries().also { missing = it }
+        val (size, unpacked) = missing ?: missingLibraries(null).also { missing = it }
         return JSONObject()
             // increases with every state: the page keeps the newest it got
             .put("rev", ++revision)
+            .put("id", s.id)
+            .put("started", s.started)
+            .put("updated", s.updated)
+            .put("game", s.game ?: JSONObject.NULL)
+            .put("origin", s.origin ?: JSONObject.NULL)
             .put("header", s.header)
             .put("headerAnswer", s.headerAnswer?.let { a -> JSONArray(a.map { it.toJson() }) } ?: JSONObject.NULL)
             .put("commands", JSONArray(s.commands.map { c ->
-                JSONObject().put("text", c.text).put("checked", c.checked).put("unconfirmed", c.unconfirmed)
+                JSONObject().put("text", c.text).put("checked", c.checked).put("unconfirmed", c.unconfirmed).put("setup", c.setup)
                     .put("answer", c.answer?.let { a -> JSONArray(a.map { it.toJson() }) } ?: JSONObject.NULL)
             }))
             .put("history", JSONArray(s.history))
@@ -162,10 +170,18 @@ class ConsoleEngine(
             .put("saveError", saveError ?: JSONObject.NULL)
     }
 
-    /** The console is shown: Lean is started with the header, unless it was stopped */
-    fun shown() = synchronized(lock) {
+    /**
+     * The console is shown: Lean is started with the header, unless it was stopped. While the
+     * page still loads ([start] false) Lean waits for it: the page may open another session.
+     */
+    fun shown(start: Boolean = true) = synchronized(lock) {
         visible++
         missing = null
+        if (start) ready() else pushLocked()
+    }
+
+    /** The page goes on with the session: Lean is started with its header, unless it was stopped */
+    fun ready() = synchronized(lock) {
         if (lean == null && phase == "off" && busy == null) startHeaderLocked()
         pushLocked()
     }
@@ -179,11 +195,61 @@ class ConsoleEngine(
     fun setDraft(text: String) = synchronized(lock) {
         if (session.draft != text) {
             session.draft = text
+            changedLocked()
             saveLocked()
         }
     }
 
+    /** The session as saved, for the progress file */
+    fun saved(): JSONObject = synchronized(lock) { session.toJson() }
+
     // ---- the player's requests ----
+
+    /**
+     * Another session instead of this one, which the page has put into its history: a new one, with
+     * the code of a lesson or a level, which is checked at once with [run], or an old one, whose
+     * commands wait for Continue. What was entered (▲) stays. If it cannot be saved, nothing
+     * changes (507).
+     */
+    fun open(json: JSONObject, run: Boolean, start: Boolean = true) = synchronized(lock) {
+        val old = session
+        val s = ConsoleSession.fromJson(json)
+        ConsoleSession.headerProblem(s.header)?.let { throw ApiError(400, it) }
+        s.history.clear()
+        s.history += old.history
+        loaded = s
+        if (!saveLocked()) {
+            loaded = old
+            pushLocked()
+            throw ApiError(507, "Could not save the session: $saveError")
+        }
+        note = null
+        returned = null
+        error = null
+        // the running Lean stays if it has the same imports and libraries and does nothing
+        if (busy == null && s.header == old.header && s.game == old.game && lean?.headerLoaded == true) {
+            s.headerAnswer = old.headerAnswer
+        } else {
+            finishLocked()
+            op++
+            endLeanLocked()
+            install = null
+            phase = "off"
+        }
+        if (run && s.commands.isNotEmpty()) {
+            val id = beginLocked("continue")
+            val n = s.commands.size
+            worker.execute { check(id, n) }
+        } else if (lean == null && start) startHeaderLocked()
+        pushLocked()
+    }
+
+    /** Forgets the session (an import that replaces the progress): an empty one instead of it */
+    fun clear() = open(ConsoleSession().toJson(), run = false, start = false)
+
+    private fun changedLocked() {
+        session.updated = maxOf(now(), session.started)
+    }
 
     fun run(text: String) = synchronized(lock) {
         val t = ConsoleSession.normalize(text)
@@ -196,6 +262,7 @@ class ConsoleEngine(
         session.remember(t)
         session.commands += ConsoleCommand(t)
         session.draft = ""
+        changedLocked()
         // a command runs only once it is saved
         if (!saveLocked()) {
             session.commands.removeAt(session.commands.size - 1)
@@ -263,6 +330,7 @@ class ConsoleEngine(
                 worker.execute { check(id, n) }
             }
         }
+        changedLocked()
         saveLocked()
         pushLocked()
     }
@@ -280,6 +348,7 @@ class ConsoleEngine(
         val draft = s.draft
         s.commands.removeAt(s.commands.size - 1)
         s.draft = c.text
+        changedLocked()
         if (!saveLocked()) {
             s.commands += c
             s.draft = draft
@@ -311,21 +380,28 @@ class ConsoleEngine(
             }
             else -> s.commands.clear()
         }
+        changedLocked()
         saveLocked()
         pushLocked()
     }
 
-    /** A new header: Lean starts anew with it; the commands wait for Continue */
-    fun setHeader(text: String) = synchronized(lock) {
+    /**
+     * A new header: Lean starts anew with it; the commands wait for Continue. Without [keepGame]
+     * the session has the console's libraries from now on, not a game's.
+     */
+    fun setHeader(text: String, keepGame: Boolean = true) = synchronized(lock) {
         if (busy != null) throw ApiError(409, "Lean is busy")
         ConsoleSession.headerProblem(text)?.let { throw ApiError(400, it) }
         val s = session
         val h = ConsoleSession.normalize(text)
-        if (h != s.header || lean == null) {
+        val game = if (keepGame) s.game else null
+        if (h != s.header || game != s.game || lean == null) {
             op++
             endLeanLocked()
             s.header = h
             s.headerAnswer = null
+            s.game = game
+            changedLocked()
             saveLocked()
             startHeaderLocked()
         }
@@ -471,20 +547,22 @@ class ConsoleEngine(
     private fun leanFor(id: Int, installed: Boolean = false, then: (Lean) -> Unit) {
         val ready: Lean?
         val header: String
+        val game: String?
         synchronized(lock) {
             if (op != id) return
             ready = lean?.takeIf { it.headerLoaded }
             header = session.header
+            game = session.game
         }
         if (ready != null) return then(ready)
-        if (!installed && ConsoleSession.imports(header) && missingLibraries().first > 0) {
+        if (!installed && ConsoleSession.imports(header) && missingLibraries(game).first > 0) {
             synchronized(lock) {
                 if (op != id) return
                 phase = "installing"
                 install = 0L to 0L
                 pushLocked()
             }
-            installLibraries { done, total ->
+            installLibraries(game) { done, total ->
                 synchronized(lock) { if (op == id && phase == "installing") { install = done to total; pushLocked() } }
             }.whenComplete { _, e ->
                 val cause = (e as? java.util.concurrent.CompletionException)?.cause ?: (e as? ExecutionException)?.cause ?: e
@@ -518,7 +596,7 @@ class ConsoleEngine(
         pushLocked()
         val process = try {
             workDir.mkdirs()
-            startLean(workDir, uri())
+            startLean(workDir, uri(), session.game)
         } catch (e: IOException) {
             Log.e(TAG, "could not start Lean", e)
             failLocked(id, JSONObject().put("kind", "start").put("detail", e.message ?: ""))
@@ -684,6 +762,10 @@ class ConsoleEngine(
 
         @Volatile private var instance: ConsoleEngine? = null
 
+        /** What a session's imports need: the bundles of its game, or the console's */
+        private fun bundles(content: ContentStore, game: String?): List<String> =
+            if (game == null) content.consoleBundles else content.game(game)?.bundles ?: emptyList()
+
         /** The process's console if it was opened (the app's low-memory handling) */
         fun peek(): ConsoleEngine? = instance
 
@@ -697,11 +779,21 @@ class ConsoleEngine(
                 ConsoleEngine(
                     sessionFile = File(dir, "session.json"),
                     workDir = File(dir, "work"),
-                    startLean = { wd, uri -> launcher.start(wd, content.consoleLeanPath, worker = uri) },
+                    startLean = { wd, uri, id ->
+                        if (id == null) launcher.start(wd, content.consoleLeanPath, worker = uri)
+                        else {
+                            val game = content.game(id) ?: throw IOException("the game $id is not in this app")
+                            launcher.start(wd, game.leanPath, game.options, worker = uri)
+                        }
+                    },
                     logStderr = { p -> launcher.logStderr("console-${System.currentTimeMillis()}", p) },
-                    // one key, always with the same list of bundles
-                    installLibraries = { progress -> content.ensureBundles("console", content.consoleBundles, progress) },
-                    missingLibraries = { content.missing(content.consoleBundles).let { m -> m.sumOf { it.size } to m.sumOf { it.unpacked } } },
+                    // a key always comes with the same list of bundles
+                    installLibraries = { id, progress ->
+                        content.ensureBundles(if (id == null) "console" else "console $id", bundles(content, id), progress)
+                    },
+                    missingLibraries = { id ->
+                        content.missing(bundles(content, id)).let { m -> m.sumOf { it.size } to m.sumOf { it.unpacked } }
+                    },
                     timeoutMs = content.testHook("consoleTimeoutMs")?.toLongOrNull() ?: TIMEOUT_MS,
                 )
             }.also { instance = it }

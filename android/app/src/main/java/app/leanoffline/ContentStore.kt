@@ -120,6 +120,9 @@ class ContentStore private constructor(private val context: Context) {
         }
     }
 
+    /** The game `owner/repo`, null if the app does not have it */
+    fun game(id: String): GameEntry? = games.firstOrNull { it.id == id.lowercase() }
+
     /** The Lean console's `LEAN_PATH` entries (core first) and its bundles, see make_bundles.py */
     val consoleLeanPath: List<File> by lazy {
         index.optJSONObject("console")?.optJSONArray("leanPath")?.let { a -> strings(a).map { File(root, it) } } ?: emptyList()

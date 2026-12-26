@@ -1,5 +1,8 @@
 import { BrowserEngine } from './engine.mjs'
+import { clearSession, savedSession } from './console.mjs'
 import { bundleUrl, gameFor, staticPath, safePath } from './paths.mjs'
+
+const NO_SESSION = { commands: [] }
 
 export function installApi(base, manifest) {
   const fetchFile = window.fetch.bind(window)
@@ -30,8 +33,14 @@ export function installApi(base, manifest) {
           if (!game) return json({ error: 'Game not found' }, 404)
           return json({ ...await readJSON(`${game.dir}/.lake/gamedata/game.json`), credits: game.credits && { ...game.credits, title: game.title } })
         }
+        // the console's session, for the progress file (as Android's ApiRouter)
+        if (p[1] === 'console' && p.length === 2) return json(savedSession() ?? NO_SESSION)
         const path = staticPath(manifest, url.pathname)
         if (path) return fetchFile(bundleUrl(manifest, base, path))
+      }
+      if (request.method === 'POST' && p[1] === 'console' && p[2] === 'clear') {
+        clearSession()
+        return json(NO_SESSION)
       }
       if (p[1] === 'lean') {
         if (p[2] === 'start' && request.method === 'POST') {

@@ -156,6 +156,25 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
+/* back to the lesson or level that the console was opened from */
+#return {
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--info-bg);
+  color: var(--accent);
+  font-weight: 600;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#return[hidden] {
+  display: none;
+}
+
 /* ---- status ---- */
 
 #status {
@@ -231,6 +250,12 @@ h1 {
   border-bottom: 1px solid var(--line);
 }
 
+.entry summary {
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .entry.header .source {
   color: var(--muted);
 }
@@ -253,7 +278,7 @@ pre {
   border-left-color: var(--line);
 }
 
-.unchecked > .source {
+.unchecked .source {
   border-left-color: var(--line);
   opacity: 0.75;
 }
@@ -500,8 +525,63 @@ dialog .buttons button:not(.primary) {
   padding: 8px 14px;
 }
 
+/* ---- the sessions before this one ---- */
+
+.previous-card h2 {
+  margin: 4px 0 6px;
+  font-size: 17px;
+}
+
+.sessions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sessions li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+.session {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+}
+
+.session-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.session-info .time {
+  font-weight: 600;
+}
+
+.session-info .origin {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.session-info code {
+  font: 13px var(--mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ---- examples and hints ---- */
 
+#sessions,
 #examples {
   max-height: 85vh;
   overflow-y: auto;

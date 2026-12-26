@@ -1,10 +1,11 @@
 // The Lean console's page (IMPLEMENTATION.md, "Lean console"). The app's ConsoleEngine keeps
 // the session and talks to Lean; this page shows its state, which the app sends after every
 // change, and sends the player's requests (`console` messages) through the `LeanBridge` channel
-// of ConsoleActivity.
+// of ConsoleActivity. The sessions before the current one are this page's (sessions.js).
 
 import { AbbreviationInput, candidates } from './input.js'
-import { lang, seconds, size, t } from './i18n.js'
+import { lang, seconds, size, t, time } from './i18n.js'
+import { keepSession, MAX_SESSIONS, newSession, openedFrom, readHistory, takeOpenRequest, writeHistory } from './sessions.js'
 
 const $ = id => document.getElementById(id)
 const bridge = window.LeanBridge
@@ -67,9 +68,9 @@ input.placeholder = t('placeholder')
 const MENU = [
   ['undo', () => request('undo').then(showError)],
   ['stop', () => request('stop').then(showError)],
-  ['reset', () => {
-    if (confirm(t('resetConfirm'))) request('reset').then(showError)
-  }],
+  // the imports stay; the commands are in the history
+  ['reset', () => openSession(newSession({ header: state.header, game: state.game }))],
+  ['sessions', () => openHistory()],
   ['examples', () => openExamples()],
   ['imports', () => openImports()],
   ['export', () => send({ type: 'export', name: 'Console.lean' })],
@@ -95,7 +96,32 @@ $('menu-button').addEventListener('click', event => {
 document.addEventListener('click', event => {
   if (!$('menu').hidden && !$('menu').contains(event.target)) closeMenu()
 })
-$('back').addEventListener('click', () => send({ type: 'close' }))
+
+// ---- the page before the console ----
+
+/** What the page before the console asks it to open, until the app's first state is here */
+let openRequest = takeOpenRequest()
+/** the lesson, level or page to which Back returns; in a browser its address is needed */
+const from = openedFrom()
+
+function goBack() {
+  send({ type: 'close', url: from?.url })
+}
+$('back').addEventListener('click', goBack)
+$('return').addEventListener('click', goBack)
+if (from && ['course', 'game'].includes(from.kind)) {
+  $('return').textContent = '← ' + t(from.kind === 'course' ? 'backToLesson' : 'backToLevel', { title: from.title })
+  $('return').hidden = false
+}
+
+/** The phone's Back: closes what is open; false if nothing was, and the console itself closes */
+window.leanOfflineBack = () => {
+  const dialog = document.querySelector('dialog[open]')
+  if (dialog) dialog.close()
+  else if (!$('menu').hidden) closeMenu()
+  else return false
+  return true
+}
 $('header-chip').addEventListener('click', () => openImports())
 $('continue').addEventListener('click', () => request('continue').then(showError))
 
@@ -116,6 +142,13 @@ function update(s) {
   const before = state
   state = s
   receivedAt = Date.now()
+  if (openRequest) {
+    // the page before asked for another session: this one goes to the history, unseen
+    const { code } = openRequest
+    openRequest = null
+    openSession(newSession({ ...code, origin: from }), !!code)
+    return
+  }
   let returnedTo = null
   if (first) {
     // what happened before the page was loaded is in the session already
@@ -123,6 +156,13 @@ function update(s) {
     if (!input.value && s.draft) abbr.set(s.draft)
     seenReturned = s.returned ? s.returned.id : 0
     seenNote = s.note ? s.note.id : 0
+    if (!before) request('ready')
+  } else if (s.id !== before.id) {
+    // another session: its text instead of the input's, which is in the history with the old one
+    historyPos = null
+    note = null
+    draftSent = s.draft
+    abbr.set(s.draft)
   } else {
     if (s.returned && s.returned.id > seenReturned) {
       seenReturned = s.returned.id
@@ -141,6 +181,27 @@ function update(s) {
     }
   }
   render(before)
+}
+
+/**
+ * Opens `session` instead of the current one, which goes to the history with what is typed; with
+ * `run`, Lean checks its commands at once
+ */
+async function openSession(session, run = false) {
+  clearTimeout(draftTimer)
+  // before the first session is shown, the input does not have its text yet
+  if (!keepSession(first ? state : { ...state, draft: input.value }) && !confirm(t('historyFull'))) {
+    render(null)
+    return
+  }
+  past = null
+  setupOpen = false
+  const reply = await request('open', { session, run })
+  if (reply.ok || state.id === session.id) return
+  // the session before it goes on
+  if (first) request('ready')
+  render(null)
+  showError(reply)
 }
 
 function showNote(text) {
@@ -182,9 +243,20 @@ function answer(messages, multiline) {
   return box
 }
 
+/** Whether the code before a lesson's or a level's own is shown */
+let setupOpen = false
+
 function entry(cls, source, messages, opts = {}) {
   const e = el('section', 'entry ' + cls)
-  if (source !== null) e.append(el('pre', 'source', source))
+  if (opts.setup) {
+    const details = el('details')
+    details.open = setupOpen || (messages || []).some(m => m.severity === 1)
+    details.addEventListener('toggle', () => {
+      setupOpen = details.open
+    })
+    details.append(el('summary', null, t('setup')), el('pre', 'source', source))
+    e.append(details)
+  } else if (source !== null) e.append(el('pre', 'source', source))
   else e.append(el('p', 'source none', t('leanOnly')))
   if (opts.edit) {
     const b = el('button', 'edit', t('edit'))
@@ -217,9 +289,11 @@ function render(before) {
     const running = s.busy === 'run' && i === s.commands.length - 1 && !c.checked
     const saved = !c.checked && c.answer && !running
     log.append(entry('command' + (c.checked ? '' : ' unchecked') + (running ? ' is-running' : ''), c.text,
-      running ? null : c.answer, {
+      // of the code before it only errors matter
+      running ? null : c.setup ? (c.answer || []).filter(m => m.severity === 1) : c.answer, {
+        setup: c.setup,
         multiline: c.text.includes('\n'),
-        checked: c.checked,
+        checked: c.checked && !c.setup,
         unconfirmed: c.checked && c.unconfirmed && !running,
         last: i === s.commands.length - 1,
         // the last command can be taken back into the input, to change it and run it again
@@ -229,8 +303,12 @@ function render(before) {
         label: saved ? t('saved') : undefined,
       }))
   })
-  // a new session: what to type
-  if (!s.commands.length) log.append(examplesCard())
+  // a new session: the one before it, and what to type
+  if (!s.commands.length) {
+    const [last] = pastSessions()
+    if (last) log.append(previousCard(last))
+    log.append(examplesCard())
+  }
   const grew = !before || s.commands.length !== before.commands.length
   const headerError = !!s.error && s.error.kind === 'header'
   // Lean's message about the imports is at the top
@@ -241,7 +319,7 @@ function render(before) {
   } else if (atBottom || grew) log.scrollTop = log.scrollHeight
   $('header-chip').textContent = shortHeader(s.header)
   // with imports Lean cannot load, Continue would fail again: the status offers Imports
-  $('continue-bar').hidden = !s.waiting || headerError
+  $('continue-bar').hidden = !s.waiting || !!s.busy || headerError
   $('continue').disabled = !!s.busy
   renderStatus()
   renderButtons()
@@ -318,7 +396,8 @@ function renderButtons() {
   }
   enable('undo', has && s.busy !== 'edit')
   enable('stop', !!s.busy || ['installing', 'starting', 'loading'].includes(s.phase))
-  enable('reset', has && s.busy !== 'edit')
+  enable('reset', has || typed)
+  enable('sessions', pastSessions().length > 0)
   enable('imports', !s.busy)
   enable('export', has || !!s.header)
   enable('start', !s.busy && ['off', 'stopped'].includes(s.phase))
@@ -344,7 +423,8 @@ const abbr = new AbbreviationInput(input, () => {
 function grow() {
   input.style.height = 'auto'
   const line = parseFloat(getComputedStyle(input).lineHeight) || 20
-  input.style.height = Math.min(input.scrollHeight + 2, line * 6 + 16) + 'px'
+  // a longer text, e.g. a proof taken back to change it, gets up to two fifths of the screen
+  input.style.height = Math.min(input.scrollHeight + 2, Math.max(line * 6 + 16, window.innerHeight * 0.4)) + 'px'
 }
 // the width can change (rotation, a new window size when the screen is recreated)
 window.addEventListener('resize', grow)
@@ -547,6 +627,90 @@ $('log').addEventListener('click', async event => {
   setTimeout(() => pre.classList.remove('copied'), 400)
 })
 
+// ---- the sessions before this one ----
+
+let past = null
+/** The history without the current session, which is there if it was opened from it */
+function pastSessions() {
+  past ??= readHistory()
+  return past.filter(session => session.id !== state?.id)
+}
+// kept or imported in another page of the app
+window.addEventListener('storage', () => {
+  past = null
+})
+
+/** The first line of a session's own code */
+function firstLine(session) {
+  const own = session.commands.filter(c => !c.setup)
+  return (own[0]?.text ?? session.draft).trim().split('\n')[0]
+}
+
+function sessionInfo(session) {
+  const box = el('span', 'session-info')
+  box.append(el('span', 'time', time(session.updated)))
+  if (session.origin?.title) box.append(el('span', 'origin', session.origin.title))
+  box.append(el('code', null, firstLine(session)))
+  return box
+}
+
+/** An old session, to go on with it: its commands wait for Continue */
+function sessionButton(session, then) {
+  const b = el('button', 'session')
+  b.type = 'button'
+  b.append(sessionInfo(session))
+  b.addEventListener('click', () => {
+    if (then) then()
+    openSession(session)
+  })
+  return b
+}
+
+function previousCard(session) {
+  const card = el('section', 'entry previous-card')
+  card.append(el('h2', null, t('previousSession')), sessionButton(session))
+  return card
+}
+
+function openHistory() {
+  const dialog = $('sessions')
+  const close = () => dialog.close()
+  const fill = () => {
+    const list = el('ul', 'sessions')
+    for (const session of pastSessions()) {
+      const item = el('li')
+      const x = el('button', 'icon', '✕')
+      x.type = 'button'
+      x.setAttribute('aria-label', t('deleteSession'))
+      x.title = t('deleteSession')
+      x.addEventListener('click', () => {
+        if (!confirm(t('deleteConfirm', { time: time(session.updated) }))) return
+        writeHistory(readHistory().filter(s => s.id !== session.id))
+        past = null
+        if (pastSessions().length) fill()
+        else close()
+        render(state)
+      })
+      item.append(sessionButton(session, close), x)
+      list.append(item)
+    }
+    dialog.replaceChildren(dialogHead(t('sessions'), close), el('p', 'intro', t('sessionsIntro', { n: MAX_SESSIONS })), list)
+  }
+  fill()
+  dialog.showModal()
+}
+
+/** A dialog's title with a button to close it */
+function dialogHead(title, close) {
+  const head = el('div', 'dialog-head')
+  const x = el('button', 'icon', '✕')
+  x.type = 'button'
+  x.setAttribute('aria-label', t('close'))
+  x.addEventListener('click', close)
+  head.append(el('h2', null, title), x)
+  return head
+}
+
 // ---- examples and hints ----
 
 /** The examples: [title, text, commands] (one command may have several lines) */
@@ -605,13 +769,7 @@ function examplesCard() {
 function openExamples() {
   const dialog = $('examples')
   const close = () => dialog.close()
-  const head = el('div', 'dialog-head')
-  const x = el('button', 'icon', '✕')
-  x.type = 'button'
-  x.setAttribute('aria-label', t('close'))
-  x.addEventListener('click', close)
-  head.append(el('h2', null, t('examples')), x)
-  dialog.replaceChildren(head, examplesContent(close))
+  dialog.replaceChildren(dialogHead(t('examples'), close), examplesContent(close))
   dialog.showModal()
 }
 
@@ -694,7 +852,8 @@ function openImports(proposed, applied) {
   form.append(el('h2', null, t('importsTitle')))
   const header = proposed ?? state.header
   const current = header.trim()
-  let chosen = CHOICES.find(c => c[1] !== null && c[1] === current)
+  // a level's session has the libraries of its game; the other two choices are the console's own
+  let chosen = state.game ? null : CHOICES.find(c => c[1] !== null && c[1] === current)
   if (!chosen) chosen = CHOICES.find(c => c[0] === 'other')
   const other = el('textarea', 'other')
   other.rows = 3
@@ -712,8 +871,10 @@ function openImports(proposed, applied) {
   const refresh = () => {
     const v = value()
     const imports = /^\s*import\b/m.test(v)
-    installNote.textContent = imports && state.missing.size > 0 ? t('installNote', { unpacked: size(state.missing.unpacked) }) : ''
-    other.disabled = form.querySelector('input[name=imports]:checked').value !== 'other'
+    const isOther = form.querySelector('input[name=imports]:checked').value === 'other'
+    installNote.textContent = imports && !(isOther && state.game) && state.missing.size > 0
+      ? t('installNote', { unpacked: size(state.missing.unpacked) }) : ''
+    other.disabled = !isOther
   }
   for (const [key, , label] of CHOICES) {
     const l = el('label', 'choice')
@@ -741,7 +902,8 @@ function openImports(proposed, applied) {
   form.append(buttons)
   form.addEventListener('submit', async event => {
     event.preventDefault()
-    const reply = await request('header', { text: value() })
+    const keepGame = form.querySelector('input[name=imports]:checked').value === 'other'
+    const reply = await request('header', { text: value(), keepGame })
     if (reply.ok) {
       dialog.close()
       if (applied) applied()

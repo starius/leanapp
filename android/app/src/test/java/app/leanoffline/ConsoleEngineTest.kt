@@ -181,6 +181,9 @@ class ConsoleEngineTest {
     private val leans = CopyOnWriteArrayList<FakeLean>()
     private var missing = 0L
     private var installs = 0
+    /** the games (null: the console's own libraries) that Lean was started and libraries were installed for */
+    private val games = CopyOnWriteArrayList<String?>()
+    private val installed = CopyOnWriteArrayList<String?>()
     private var installResult: () -> CompletableFuture<Unit> = { CompletableFuture.completedFuture(Unit) }
 
     private val engines = CopyOnWriteArrayList<ConsoleEngine>()
@@ -188,8 +191,8 @@ class ConsoleEngineTest {
     private fun engine(timeoutMs: Long = 60_000) = ConsoleEngine(
         sessionFile = sessionFile,
         workDir = File(dir, "work"),
-        startLean = { _, _ -> FakeLean().also { leans += it } },
-        installLibraries = { progress -> installs++; progress(1, 2); installResult().thenApply { missing = 0; Unit } },
+        startLean = { _, _, game -> games += game; FakeLean().also { leans += it } },
+        installLibraries = { game, progress -> installs++; installed += game; progress(1, 2); installResult().thenApply { missing = 0; Unit } },
         missingLibraries = { missing to missing * 3 },
         timeoutMs = timeoutMs,
     ).also { engines += it }
@@ -664,5 +667,123 @@ class ConsoleEngineTest {
         assertEquals(0, s.getJSONArray("commands").length())
         assertFalse(s.isNull("saveError"))
         assertEquals(listOf(""), leans[0].texts)
+    }
+
+    /** A session as the page makes it (console/src/sessions.js) */
+    private fun session(vararg commands: String, header: String = "", game: String? = null) = JSONObject()
+        .put("id", "new").put("started", 1000).put("updated", 1000).put("game", game ?: JSONObject.NULL)
+        .put("origin", JSONObject().put("kind", "course").put("title", "A lesson"))
+        .put("header", header).put("headerAnswer", JSONObject.NULL).put("draft", "")
+        .put("commands", JSONArray(commands.mapIndexed { i, c -> JSONObject().put("text", c).put("setup", i < commands.size - 1) }))
+
+    @Test
+    fun aLessonsCodeIsRunInstead() {
+        val e = engine()
+        e.shown(); e.idle()
+        e.run("#eval 1"); e.idle()
+        val before = e.saved()
+        assertEquals("#eval 1", before.getJSONArray("commands").getJSONObject(0).getString("text"))
+        e.open(session("def a := 2", "#eval 2"), run = true)
+        var s = e.idle()
+        // the running Lean goes on: it has the same imports
+        assertEquals(1, leans.size)
+        assertEquals("def a := 2\n\n${ConsoleSession.SEPARATOR}\n\n#eval 2\n", leans[0].texts.last())
+        assertEquals(listOf(emptyList(), listOf("2")), answers(s))
+        assertEquals("new", s.getString("id"))
+        assertEquals("A lesson", s.getJSONObject("origin").getString("title"))
+        assertEquals(listOf(true, false), s.getJSONArray("commands").let { cs -> (0 until cs.length()).map { cs.getJSONObject(it).getBoolean("setup") } })
+        // what was entered stays for the arrows; the code of the lesson was not entered
+        assertEquals("#eval 1", s.getJSONArray("history").let { it.getString(it.length() - 1) })
+        val updated = s.getLong("updated")
+        e.run("#eval 3")
+        s = e.idle()
+        assertTrue(s.getLong("updated") > updated)
+        // the app ends: the session is there again with all that belongs to it
+        kill(e)
+        val again = engine().saved()
+        assertEquals("new", again.getString("id"))
+        assertEquals(1000L, again.getLong("started"))
+        assertEquals(s.getLong("updated"), again.getLong("updated"))
+        assertEquals("course", again.getJSONObject("origin").getString("kind"))
+        assertTrue(again.getJSONArray("commands").getJSONObject(0).getBoolean("setup"))
+        assertEquals(3, again.getJSONArray("commands").length())
+    }
+
+    @Test
+    fun aLevelsCodeHasTheLibrariesOfItsGame() {
+        val e = engine()
+        e.shown(); e.idle()
+        missing = 1000
+        e.open(session("#eval 1", header = "import Game.Metadata", game = "owner/repo"), run = true)
+        var s = e.idle()
+        assertFalse(leans[0].isAlive)
+        assertEquals(listOf(null, "owner/repo"), games)
+        assertEquals(listOf<String?>("owner/repo"), installed)
+        assertEquals("import Game.Metadata\n\n#eval 1\n", leans[1].texts.last())
+        assertEquals("owner/repo", s.getString("game"))
+        // another header keeps the game, unless the player wants the console's libraries
+        e.setHeader("import Game.Levels")
+        assertEquals("owner/repo", e.idle().getString("game"))
+        e.setHeader("import Game.Levels", keepGame = false)
+        s = e.idle()
+        assertTrue(s.isNull("game"))
+        assertEquals(listOf(null, "owner/repo", "owner/repo", null), games)
+    }
+
+    @Test
+    fun anOldSessionWaitsForContinueAndLeanForThePage() {
+        val e = engine()
+        // the page has not said yet which session it goes on with
+        e.shown(start = false)
+        assertEquals(0, leans.size)
+        e.open(session("#eval 1"), run = false)
+        var s = e.idle()
+        assertEquals(listOf(""), leans[0].texts)
+        assertTrue(s.getBoolean("waiting"))
+        e.continueSession()
+        s = e.idle()
+        assertEquals(listOf(listOf("1")), answers(s))
+        e.clear()
+        s = e.state()
+        assertEquals(0, s.getJSONArray("commands").length())
+        assertEquals(0, JSONObject(sessionFile.readText()).getJSONArray("commands").length())
+        // a page that goes on with the session
+        e.hidden()
+        kill(e)
+        val next = engine()
+        next.shown(start = false)
+        assertEquals(0, leans.size)
+        next.ready()
+        next.idle()
+        assertEquals(1, leans.size)
+    }
+
+    @Test
+    fun aSessionThatCannotBeSavedOrIsNotValidIsNotOpened() {
+        val e = engine()
+        e.shown(); e.idle()
+        e.run("#eval 1"); e.idle()
+        try { e.open(session("#eval 2", header = "#eval 3"), run = true); fail("a command in the header") } catch (x: ApiError) { assertEquals(400, x.status) }
+        // the session's file cannot be written: a folder is in its place
+        sessionFile.delete()
+        File(sessionFile, "in the way").mkdirs()
+        try { e.open(session("#eval 2"), run = true); fail("opened without saving") } catch (x: ApiError) { assertEquals(507, x.status) }
+        val s = e.idle()
+        assertEquals(listOf(listOf("1")), answers(s))
+        assertEquals(1, leans.size)
+    }
+
+    @Test
+    fun aLoopEndsWhenAnotherSessionIsOpened() {
+        val e = engine()
+        e.shown(); e.idle()
+        e.run("loop")
+        e.waitFor("running") { it.optString("busy") == "run" && leans[0].texts.last() == "loop\n" }
+        e.open(session("#eval 2"), run = true)
+        val s = e.idle()
+        assertFalse(leans[0].isAlive)
+        assertEquals(listOf(listOf("2")), answers(s))
+        assertTrue(s.isNull("error"))
+        assertTrue(s.isNull("returned"))
     }
 }

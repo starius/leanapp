@@ -1,5 +1,6 @@
 import { BrowserEngine } from './engine.mjs'
 import { copyText, showCopied } from './clipboard.mjs'
+import { gameFor } from './paths.mjs'
 const KEY = 'lean-offline-desktop-console-v1'
 const MARKER = '«console»'
 const SEPARATOR = `#print "${MARKER}"\n#print "${MARKER}"`
@@ -12,20 +13,42 @@ export function headerProblem(header) {
   return null
 }
 
+/** The current session as saved, for the progress file (runtime/api.mjs) */
+export function savedSession() {
+  try { return JSON.parse(localStorage.getItem(KEY)) } catch { return null }
+}
+export function clearSession() { localStorage.removeItem(KEY) }
+
+/** What the state has of a session (ConsoleSession.kt); its commands wait for Continue */
+function sessionState(saved) {
+  const list = value => Array.isArray(value) ? value : []
+  const started = saved?.started || Date.now()
+  const commands = list(saved?.commands).filter(c => typeof c?.text === 'string' && c.text.trim())
+  return {
+    id: saved?.id || crypto.randomUUID(), started, updated: Math.max(started, saved?.updated || 0),
+    origin: saved?.origin || null, game: saved?.game || null,
+    header: saved?.header || '', headerAnswer: saved?.headerAnswer || [],
+    commands: commands.map(c => ({ text: c.text, answer: c.answer || null, checked: false, setup: c.setup === true })),
+    draft: saved?.draft || '', waiting: commands.length > 0,
+  }
+}
+
 export function installConsole(base, manifest) {
   const engine = new BrowserEngine(base, manifest)
-  let saved = {}
-  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') } catch {}
-  if (!Array.isArray(saved.commands)) saved.commands = []
-  saved.commands = saved.commands.filter(c => typeof c?.text === 'string')
-  if (!Array.isArray(saved.history)) saved.history = []
+  const saved = savedSession()
   const state = {
-    rev: 0, header: saved.header || '', headerAnswer: saved.headerAnswer || [],
-    commands: (saved.commands || []).map(c => ({ ...c, checked: false })),
-    history: saved.history || [], draft: saved.draft || '', busy: null,
-    phase: 'off', error: null, waiting: !!saved.commands?.length,
+    ...sessionState(saved), rev: 0, history: Array.isArray(saved?.history) ? saved.history : [],
+    busy: null, phase: 'off', error: null,
     busyFor: 0, missing: { size: 0, unpacked: 0 }, install: null,
   }
+  /** The console's libraries, or those of the session's game: all games' modules are `Game.…` */
+  function libraries() {
+    if (!state.game) return manifest.console
+    const game = gameFor(manifest, ...state.game.split('/', 2))
+    if (!game) throw new Error(`the game ${state.game} is not in this app`)
+    return game
+  }
+  const changed = () => { state.updated = Date.now() }
   let generation = 0, started = 0, noteId = 0
   const bridge = window.LeanBridge = {
     onmessage: null,
@@ -81,7 +104,7 @@ export function installConsole(base, manifest) {
     state.busy = kind; state.phase = 'starting'; state.error = null; started = Date.now(); push()
     try {
       const uri = 'file:///content/console/Console.lean'
-      await engine.open(manifest.console, uri)
+      await engine.open(libraries(), uri)
       if (generation !== token) return
       const version = ++engine.version
       state.phase = 'loading'; push()
@@ -105,7 +128,13 @@ export function installConsole(base, manifest) {
   }
   async function dispatch(message) {
     if (message.type === 'attach') { push(); return }
-    if (message.type === 'close') { location.href = new URL('index.html', base); return }
+    if (message.type === 'close') {
+      // back to the page that opened the console, as the browser's own Back if it is the page before
+      const url = new URL(message.url || 'index.html', base)
+      if (message.url && history.length > 1 && document.referrer === url.href.replace(url.hash, '')) history.back()
+      else location.replace(url)
+      return
+    }
     if (message.type === 'copy') {
       // as the games' tap-to-copy (and Android's console): with the browser's copy command as a
       // fallback, and the brief notice; a copy that failed is no error of Lean
@@ -128,12 +157,26 @@ export function installConsole(base, manifest) {
     let text
     const action = message.action
     if (action === 'stop') { stop(); push() }
-    else if (action === 'draft') { state.draft = message.text; push() }
-    else if (state.busy && !['undo', 'reset'].includes(action)) {
+    else if (action === 'draft') { state.draft = message.text; changed(); push() }
+    // the page goes on with the session: Lean starts with the first command
+    else if (action === 'ready') push()
+    else if (action === 'open') {
+      const problem = headerProblem(message.session.header || '')
+      if (problem) { send({ type: 'reply', id: message.id, ok: false, status: 400, error: problem }); return }
+      const next = sessionState(message.session)
+      // the running Lean stays if it has the same imports and libraries and does nothing
+      const keep = !state.busy && !state.error && next.header === state.header && next.game === state.game && engine.worker
+      if (!keep) stop()
+      Object.assign(state, next, { busy: null, error: null, note: null, returned: null },
+        keep ? { headerAnswer: state.headerAnswer } : { phase: 'off' })
+      if (message.run && state.commands.length) await check('continue')
+      else push()
+    } else if (state.busy && !['undo', 'reset'].includes(action)) {
       send({ type: 'reply', id: message.id, ok: false, error: 'Lean is busy' }); return
     } else if (action === 'run') {
       if (state.waiting) { send({ type: 'reply', id: message.id, ok: false, error: 'Continue the saved session first' }); return }
-      state.commands.push({ text: message.text, checked: false, answer: null })
+      state.commands.push({ text: message.text, checked: false, answer: null, setup: false })
+      changed()
       if (state.history.at(-1) !== message.text) state.history.push(message.text)
       state.history = state.history.slice(-100); state.draft = ''
       await check('run')
@@ -142,14 +185,16 @@ export function installConsole(base, manifest) {
       if (state.busy) stop()
       text = wasRunning ? state.draft : state.commands.pop()?.text || ''
       if (action === 'edit') state.draft = text
+      changed()
       if (engine.worker) await check('edit')
       else { state.waiting = !!state.commands.length; push() }
     } else if (action === 'reset') {
-      stop(); state.commands = []; state.waiting = false; state.phase = 'off'; push()
+      stop(); state.commands = []; state.waiting = false; state.phase = 'off'; changed(); push()
     } else if (action === 'header') {
       const problem = headerProblem(message.text)
       if (problem) { send({ type: 'reply', id: message.id, ok: false, status: 400, error: problem }); return }
-      stop(); state.header = message.text.trim(); await check('continue', true)
+      stop(); state.header = message.text.trim(); if (message.keepGame === false) state.game = null
+      changed(); await check('continue', true)
     } else if (action === 'start') await check('continue', true)
     else if (action === 'continue') await check('continue')
     send({ type: 'reply', id: message.id, ok: !state.error, text, error: state.error?.detail })

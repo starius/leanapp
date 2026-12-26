@@ -30,6 +30,8 @@ class ApiRouter(
     private val prefetch: (GameEntry) -> Unit,
     /** a file of the APK's assets, null if there is none */
     private val asset: (String) -> ByteArray? = { null },
+    /** the Lean console, whose session the progress file has */
+    private val console: () -> ConsoleEngine? = { null },
 ) {
 
     private fun findGame(owner: String, repo: String): GameEntry? =
@@ -62,6 +64,15 @@ class ApiRouter(
                 val f = LeanServer.safeChild(File(g.dir, ".i18n"), "${p[3]}/Game.json")
                     ?: return ApiResponse.error(404, "Not found")
                 ApiResponse.file(f)
+            }
+            // the console's session, for the progress file (the sessions before it are in the page's
+            // local storage, console/src/sessions.js); an import that replaces it clears it
+            method == "GET" && p == listOf("console") ->
+                ApiResponse.json(200, console()?.saved() ?: return ApiResponse.error(404, "Not found"))
+            method == "POST" && p == listOf("console", "clear") -> {
+                val engine = console() ?: return ApiResponse.error(404, "Not found")
+                engine.clear()
+                ApiResponse.json(200, engine.saved())
             }
             p.firstOrNull() == "lean" -> leanRoute(method, p.drop(1), body)
             p.firstOrNull() == "import" -> ApiResponse.error(404, "Importing games is not available in the offline app")
