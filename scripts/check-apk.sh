@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Check a built APK: every ELF file in it is 16 KiB aligned (16 KiB page-size devices), it has
-# the offline documentation and the Lean console's page, and, with SIGNED set, its signatures
+# the offline documentation and the Lean console's page with the levels' code, and, with SIGNED set, its signatures
 # verify.
 #
 #   scripts/check-apk.sh APK
@@ -19,7 +19,8 @@ for f in "$CHECK"/lib/*/*.so; do
 done
 # the offline Mathlib documentation and the Lean console's page (scripts/apk-inputs.sh)
 for f in assets/docs/index.html assets/docs/offline-docs.json assets/docs/mathjax/es5/tex-mml-chtml.js \
-    assets/console/index.html assets/console/console.js assets/console/LICENSE-unicode-input.txt; do
+    assets/console/index.html assets/console/console.js assets/console/LICENSE-unicode-input.txt \
+    assets/client/console-sessions.js 'assets/client/console-levels/*'; do
   unzip -l "$APK" "$f" > /dev/null || { echo "error: no $f in the APK"; exit 1; }
 done
 ls -la "$APK"

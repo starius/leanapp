@@ -98,6 +98,7 @@ let
     root = ../.;
     fileset = lib.fileset.unions [ ../web ../engine ../LICENSE ../LICENSES.md ../credits/licenses.py
                                    ../content/games.json ../content/console_path.py
+                                   ../content/console_levels.py ../content/level_source.py
                                    ../credits/components.json
                                    # the client's texts, which web/patch-client.py edits
                                    ../client/zz-app-texts.patch
@@ -111,7 +112,8 @@ let
     root = ../.;
     fileset = lib.fileset.unions [ ../web/package.py ../web/runtime ../web/boot.mjs
       ../web/console-boot.mjs ../web/service-worker.mjs ../web/serve.py
-      ../web/README-bundle.txt ../content/games.json ../content/console_path.py ];
+      ../web/README-bundle.txt ../content/games.json ../content/console_path.py
+      ../content/console_levels.py ../content/level_source.py ];
   };
   webNoticeSources = lib.fileset.toSource {
     root = ../.;
@@ -191,7 +193,9 @@ in
         ../tools/make_source_archive.py ../credits/licenses.py
         ../credits/make_credits.py ../content/i18n_po.py ../content/finalize_content.py
         ../content/build_game.py ../content/local_source.py
-        ../content/make_bundles.py ../content/console_path.py ../courses
+        ../content/make_bundles.py ../content/console_path.py
+        ../content/console_levels.py ../content/level_source.py
+        ../tools/console_levels_test.py ../courses
         ../content/games.json ../credits/components.json ./sources.json ./update-sources.py ];
     };
   in pkgs.runCommand "lean-offline-catalog-tests" { nativeBuildInputs = [ pkgs.python3 pkgs.git ]; } ''

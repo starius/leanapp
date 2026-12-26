@@ -3,7 +3,7 @@
 
   check_package_parity.py APK WEB_DIRECTORY [--game OWNER/REPO ...] [--allow-no-reader]
 
-Checks all catalog entries and the shared reader, and byte-compares selected games' JSON data, static
+Checks all catalog entries, the shared reader and the console's code of the levels, and byte-compares selected games' JSON data, static
 translations and Lean sources. Native/Wasm executables and filtered olean files
 have different representations and need separate runtime tests.
 """
@@ -25,7 +25,7 @@ def main():
     parser.add_argument('web', type=Path)
     parser.add_argument('--game', action='append', default=[])
     parser.add_argument('--allow-no-reader', action='store_true',
-                        help='Allow both packages to omit the reader when comparing older releases.')
+                        help="Allow both packages to omit the reader or the console's assets when comparing older releases.")
     args = parser.parse_args()
     web = json.loads((args.web / 'runtime.json').read_text())
     wanted = {g.lower() for g in args.game} or {identity(g) for g in web['games']}
@@ -46,6 +46,17 @@ def main():
         for name in sorted(browser_reader):
             assert apk.read('assets/client/reading/' + name) == (reader / name).read_bytes(), f'Reader differs: {name}'
             reader_compared += 1
+        # what opens a lesson's or a level's code in the console
+        native_console = {name.removeprefix('assets/client/') for name in apk.namelist()
+                          if name.startswith('assets/client/console-') and not name.endswith('/')}
+        browser_console = {p.relative_to(args.web).as_posix() for pattern in ('console-sessions.js', 'console-levels/**/*')
+                           for p in args.web.glob(pattern) if p.is_file()}
+        assert native_console == browser_console, 'Console asset list differs'
+        if browser_console or not args.allow_no_reader:
+            required = {'console-sessions.js', *(f'console-levels/{identity(g)}.json' for g in web['games'])}
+            assert required <= browser_console, f'Missing console assets: {sorted(required - browser_console)}'
+        for name in sorted(browser_console):
+            assert apk.read('assets/client/' + name) == (args.web / name).read_bytes(), f'Console asset differs: {name}'
         index = json.loads(apk.read('assets/content/index.json'))
         assert [identity(g) for g in index['games']] == [identity(g) for g in web['games']], 'Catalog order differs'
         for native, browser in zip(index['games'], web['games']):
@@ -72,6 +83,8 @@ def main():
           f'{compared} JSON/source/image files match across {len(found)} games.')
     if reader_compared:
         print(f'{reader_compared} shared reader assets match byte-for-byte, including course and locales.')
+    if browser_console:
+        print(f"{len(browser_console)} assets for the console match byte-for-byte: its sessions and the levels' code.")
 
 
 if __name__ == '__main__':

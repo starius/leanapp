@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 # The APK's rule for the console's packages, so that both consoles import the same libraries.
 sys.path.insert(0, str(HERE.parent / 'content'))
 from console_path import console_lean_path  # noqa: E402
+import console_levels  # noqa: E402
 PACK_SIZE = 24 * 1024 * 1024
 
 def copy_tree(source, target, **kwargs):
@@ -114,12 +115,15 @@ def main():
     credits['games'] = [dict(g.get('credits') or {}, id=f"{g['owner']}/{g['repo']}", title=g['title']) for g in games]
     (out / 'credits.json').write_text(json.dumps(credits, ensure_ascii=False))
     copy_tree(args.console, out / 'console')
+    # for the course and the levels, as in the APK (scripts/apk-inputs.sh)
+    (out / 'console/sessions.js').rename(out / 'console-sessions.js')
+    console_levels.write(args.content, out / 'console-levels')
     console_index = (out / 'console/index.html').read_text().replace('<script src="console.js"></script>', '<script type="module" src="../console-boot.mjs"></script>')
     (out / 'console/index.html').write_text(console_index)
     font = next((out / 'assets').glob('JuliaMono-Regular*.ttf'))
     shutil.copyfile(font, out / 'console/JuliaMono-Regular.ttf')
     with (out / 'console/console.css').open('a') as css:
-        css.write('\nbody{font-size:16px}\n@media(min-width:1000px){#log{margin-right:420px}#input-area{position:fixed;right:0;top:64px;bottom:0;width:420px;border-left:1px solid var(--line)}#input{min-height:240px}#continue-bar{margin-right:420px}}\n')
+        css.write('\nbody{font-size:16px}\n@media(min-width:1000px){#return,#status,#log,#continue-bar{margin-right:420px}#input-area{position:fixed;right:0;top:48px;bottom:0;width:420px;border-left:1px solid var(--line)}#input{min-height:240px}}\n')
     if args.docs: shutil.copytree(args.docs, out / 'docs')
     tree = args.content / 'tree'
     (out / 'packs').mkdir()

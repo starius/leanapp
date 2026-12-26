@@ -57,6 +57,11 @@ say "Lean console"
 rm -rf "$GEN_DIR/assets/console"
 cp -r "$CONSOLE_DIST" "$GEN_DIR/assets/console"
 chmod -R u+w "$GEN_DIR/assets/console"
+# what the course and the games' levels need to open their code in the console: the module with its
+# sessions, and the code of the levels
+[ -f "$CONSOLE_DIST/sessions.js" ] || { echo "error: no sessions.js in $CONSOLE_DIST"; exit 1; }
+mv "$GEN_DIR/assets/console/sessions.js" "$GEN_DIR/assets/client/console-sessions.js"
+python3 "$HERE/content/console_levels.py" "$CONTENT_OUT" "$GEN_DIR/assets/client/console-levels"
 
 say "Offline Mathlib documentation"
 [ -f "$DOCS_OUT/offline-docs.json" ] || { echo "error: no documentation in $DOCS_OUT (docgen/build_docs.py)"; exit 1; }

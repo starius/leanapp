@@ -54,6 +54,7 @@ class BundleTest(unittest.TestCase):
             for name in ('lean.js', 'lean.wasm'): (engine / name).write_bytes(b'packaging fixture; never executed')
             (console / 'index.html').write_text('<script src="console.js"></script>')
             (console / 'console.css').write_text('body{}')
+            (console / 'sessions.js').write_text('// sessions fixture')
             (credits / 'credits.json').write_text('{"groups":[]}')
             (credits / 'notices.txt').write_text('test notices')
             game_dir = 'games/alice/test'
@@ -64,6 +65,11 @@ class BundleTest(unittest.TestCase):
             for name in (f'{game_dir}/lib/Game.olean', f'{core}/Init.olean', f'{game_dir}/.lake/gamedata/game.json',
                          f'{server}/GameServer.olean', f'{other_server}/GameServer.olean'):
                 path = tree / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(b'fixture')
+            gamedata = tree / game_dir / '.lake/gamedata'
+            (gamedata / 'game.json').write_text('{"worldSize":{"One":1}}')
+            (gamedata / 'level__One__1.json').write_text('{"module":"Game.L1","statementName":""}')
+            (tree / game_dir / 'Game').mkdir()
+            (tree / game_dir / 'Game/L1.lean').write_text('import GameServer\nLevel 1\nopen Nat\nStatement : 1 = 1 := by\n  rfl\n')
             games = [{'owner': 'alice', 'repo': 'test', 'title': 'Test', 'dir': game_dir, 'leanPath': [f'{game_dir}/lib', core, server], 'leanGithash': 'test-revision'}]
             (content / 'games.json').write_text(json.dumps(games))
             # Real Nix inputs have read-only directories and files. Packaging edits
@@ -91,6 +97,11 @@ class BundleTest(unittest.TestCase):
             self.assertTrue((out / '.nojekyll').exists())
             self.assertFalse((out / 'content' / game_dir / 'lib').exists())
             self.assertIn('../console-boot.mjs', (out / 'console/index.html').read_text())
+            # for the course and the levels: the console's sessions and the code of the levels
+            self.assertEqual((out / 'console-sessions.js').read_text(), '// sessions fixture')
+            self.assertFalse((out / 'console/sessions.js').exists())
+            self.assertEqual(json.loads((out / 'console-levels/alice/test.json').read_text()),
+                             {'One': [{'header': 'import GameServer', 'setup': 'open Nat', 'statement': 'example : 1 = 1 := by'}]})
             # A glue-only change must invalidate engine URLs, despite a matching
             # Lean revision and the fixed timestamps of Nix source files.
             (engine / 'lean.js').write_bytes(b'new glue with the same Lean revision')
@@ -99,7 +110,7 @@ class BundleTest(unittest.TestCase):
             self.assertNotEqual(json.loads((newer / 'runtime.json').read_text())['enginePath'], engine_path)
             self.assertEqual(json.loads((newer / 'runtime.json').read_text())['contentVersion'], runtime['contentVersion'])
             # a changed level or text must change the URLs of the bundle's mutable files
-            (tree / game_dir / '.lake/gamedata/game.json').write_bytes(b'changed')
+            (gamedata / 'game.json').write_text('{"worldSize":{"One":1},"title":"changed"}')
             changed = root / 'changed'
             subprocess.run([*command, '--out', str(changed)], check=True, capture_output=True)
             self.assertNotEqual(json.loads((changed / 'runtime.json').read_text())['contentVersion'], runtime['contentVersion'])

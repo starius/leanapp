@@ -2,7 +2,8 @@
 #
 # Build the Lean console's page (this directory, the app's own code) into OUT: index.html,
 # console.css, and console.js, which is src/ bundled by esbuild with @leanprover/unicode-input
-# (vscode-lean4's Unicode abbreviations, Apache-2.0), plus that package's license and a NOTICE.
+# (vscode-lean4's Unicode abbreviations, Apache-2.0), sessions.js for the app's other pages, plus
+# that package's license and a NOTICE.
 #
 #   console/build-console.sh CLIENT_DIR OUT
 #
@@ -27,6 +28,8 @@ mkdir -p "$OUT"
   --target=es2020 --minify --legal-comments=eof --charset=utf8 --outfile="$OUT/console.js"
 rm -rf "$WORK"
 cp "$HERE/index.html" "$HERE/console.css" "$OUT/"
+# also a module of its own: the client and the course use it at /console-sessions.js
+cp "$HERE/src/sessions.js" "$OUT/sessions.js"
 cp "$PKG/LICENSE" "$OUT/LICENSE-unicode-input.txt"
 VERSION="$(node -p "require('$PKG/package.json').version")"
 cat > "$OUT/NOTICE.txt" <<NOTICE
