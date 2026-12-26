@@ -48,64 +48,19 @@ try {
   await page.locator('[data-check]').tap()
   await page.locator('.reflection').fill('test • заметка')
   await page.locator('[data-route="settings"]').tap()
-  await page.locator('[data-export]').tap()
-  const message = await page.evaluate(() => window.messages.at(-1))
-  assert.deepEqual([message.type, message.name, message.mime], ['download', 'lean-reader-progress.json', 'application/json'])
-  const exported = JSON.parse(message.data)
-  assert.equal(exported.format, 'lean-reader')
-  assert.equal(exported.notes[first.id], 'test • заметка')
-  assert.equal(exported.lessons[first.id].exercises[first.exercises[0].id].complete, true)
+  // Android serves the client at the root of its host.
+  assert.equal(new URL(await page.locator('[data-export]').getAttribute('href'), 'https://app.invalid/reading/index.html').href, 'https://app.invalid/?lang=ru&progress=export')
+  assert.equal(new URL(await page.locator('[data-import]').getAttribute('href'), 'https://app.invalid/reading/index.html').href, 'https://app.invalid/?lang=ru&progress=import')
 
   // Reopen the path that Android saves, without the URL's query parameters.
   await page.evaluate(() => localStorage.setItem('i18nextLng', 'en'))
   await page.goto(reader.href)
   await page.waitForFunction(() => window.readerReady)
   assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
-  assert.equal(await page.locator('.reflection').inputValue(), exported.notes[first.id])
-  assert.equal(await page.evaluate(() => feedback?.correct), true)
-  const deliver = (kind, payload) => page.evaluate(([kind, payload]) => {
-    window['leanOffline' + kind] = payload
-    dispatchEvent(new Event('leanoffline-' + kind.toLowerCase()))
-  }, [kind, payload])
-  const notice = async key => assert.equal(await page.locator('#toast').textContent(), await page.evaluate(k => tr(k), key))
-  for (const [status, key] of [['saved', 'exported'], ['failed', 'exportFailed'], ['cancelled', 'exportCancelled']]) {
-    await deliver('Export', { status, text: message.data })
-    await notice(key)
-    assert.equal(await page.evaluate(() => 'leanOfflineExport' in window), false)
-  }
-  // A game's export result is unrelated to this notebook.
-  await deliver('Export', { status: 'saved', text: '{"format":"other"}' })
-  await notice('exportCancelled')
-  await deliver('Import', { name: 'read-error.json', error: 'unavailable' })
-  await notice('fileReadWriteError')
-  await deliver('Import', { name: 'wrong-game.json', text: '{"format":"other"}' })
-  await notice('badImport')
-  assert.equal(await page.locator('[data-merge]').count(), 0)
-
-  // A restarted process may deliver both results while course.json is still loading.
-  await page.evaluate(() => localStorage.removeItem('lean-reader-v1'))
-  let release
-  const gate = new Promise(resolve => { release = resolve })
-  await page.route(new URL('course.json', reader).href, async route => {
-    await gate
-    await route.continue()
-  }, { times: 1 })
-  await page.goto(reader.href, { waitUntil: 'domcontentloaded' })
-  assert.equal(await page.evaluate(() => !!window.readerReady), false)
-  await deliver('Import', { name: message.name, text: message.data })
-  await deliver('Export', { status: 'saved', text: message.data })
-  release()
-  await page.waitForFunction(() => window.readerReady)
-  await notice('exported')
-  await page.locator('[data-merge]').tap()
-  assert.equal(await page.evaluate(id => progress.notes[id], first.id), exported.notes[first.id])
-  assert.equal(await page.evaluate(() => 'leanOfflineImport' in window || 'leanOfflineExport' in window), false)
-  await page.reload()
-  await page.waitForFunction(() => window.readerReady)
-  assert.equal(await page.locator('.reflection').inputValue(), exported.notes[first.id])
+  assert.equal(await page.locator('.reflection').inputValue(), 'test • заметка')
   assert.equal(await page.evaluate(() => feedback?.correct), true)
   assert.deepEqual(errors, [])
-  console.log('Chromium bridge contract passed: two copy paths, bookmark, language, export outcomes, rejected imports, early restart events, merge and reload.')
+  console.log('Chromium bridge contract passed: two copy paths, links to the progress dialogs, bookmark and language.')
 } finally {
   await browser.close()
 }

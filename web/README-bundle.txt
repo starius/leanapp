@@ -13,15 +13,17 @@ The first proof check loads the engine and caches required libraries in browser
 storage. Later checks reuse this disk cache. Lean still uses several GB of RAM;
 use a normal browser window with enough free disk space for the library cache.
 
-The reading course appears before the games and opens without starting Lean.
-It contains 105 core lessons, four optional proof-reading lessons and 252 guided
-reading exercises. Its notebook and progress export are separate from games.
-The complete catalog has 22 games and 1,772 levels. The Probability Game uses
-worked examples in place of the original draggable circuit boards.
+The reading course (Tutorial) appears before the games and opens without
+starting Lean. It contains 105 core lessons, four optional proof-reading
+lessons and 252 guided reading exercises. The complete catalog has 22 games and
+1,772 levels. The Probability Game uses worked examples in place of the
+original draggable circuit boards.
 
-Progress is stored in this browser for this hostname and port. Use the app's
-export function to keep a backup. Clearing site data deletes local progress and
-the library cache. The cache is recreated from the bundled files when needed.
+Progress is stored in this browser for this hostname and port. Use Export
+progress in the menu to keep a backup: one file holds the reading course and
+the games. Import progress merges a file with your progress or replaces it.
+Clearing site data deletes local progress and the library cache. The cache is
+recreated from the bundled files when needed.
 
 Sources, build instructions and license information:
 https://github.com/starius/leanapp

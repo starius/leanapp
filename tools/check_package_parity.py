@@ -40,7 +40,7 @@ def main():
         browser_reader = {p.relative_to(reader).as_posix() for p in reader.rglob('*') if p.is_file()}
         assert native_reader == browser_reader, 'Reader asset list differs'
         if browser_reader or not args.allow_no_reader:
-            required = {'index.html', 'app.js', 'style.css', 'course.json', 'Examples.lean',
+            required = {'index.html', 'app.js', 'notebook.js', 'style.css', 'course.json', 'Examples.lean',
                         'fonts/DejaVuSansMono.ttf', 'fonts/reader-ko.woff2', 'fonts/reader-zh.woff2'}
             assert required <= browser_reader, f'Missing reader assets: {sorted(required - browser_reader)}'
         for name in sorted(browser_reader):

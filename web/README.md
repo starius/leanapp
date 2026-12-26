@@ -7,12 +7,13 @@ CDN or remote proof-checking service at runtime.
 This port is experimental. The default `web` target includes **22 games and
 1,772 levels**. The smaller `web-nng4` target contains the Natural Number Game.
 
-The [Lean reading course](../reading/README.md) appears before the games. Its
-105 core lessons, four optional proof-reading lessons and 252 exercises use the
-same offline content as Android. They introduce the language through reading,
-code choices and small completions, with explanations and progressive hints.
-This part opens without starting the WebAssembly engine. The games check proofs
-with Lean; the reader grades its bundled questions and accepted fragments.
+The [Lean reading course](../reading/README.md) ("Tutorial") appears before the
+games. Its 105 core lessons, four optional proof-reading lessons and 252
+exercises use the same offline content as Android. They introduce the language
+through reading, code choices and small completions, with explanations and
+progressive hints. This part opens without starting the WebAssembly engine. The
+games check proofs with Lean; the reader grades its bundled questions and
+accepted fragments.
 
 The additions from the December HHU catalog comparison are Probability Game,
 Real Analysis and the Verbose Lean edition of Reintroduction to Proofs. See
@@ -274,9 +275,9 @@ serving the complete directory from localhost.
 
 Progress and console history are stored in the browser's storage for that origin.
 Keep the same hostname and port to keep using that progress, or export it before
-switching origins. The library disk cache belongs to the same origin; clearing site
-data deletes both progress and cached libraries. The cache is rebuilt from the
-bundle when needed.
+switching origins: one file holds the reading course and the games. The library
+disk cache belongs to the same origin; clearing site data deletes both progress and
+cached libraries. The cache is rebuilt from the bundle when needed.
 
 Known limitation: this release does not prune old library packs. The disk cache
 (`lean-library-cache-v1` in the origin's private file system) keeps every
@@ -387,7 +388,9 @@ DevTools port. Browser tests require Node with a built-in `WebSocket` (Node 22+)
 
 Release checks must use the real packaged engine in a desktop browser: load a
 world, inspect its empty goals/hints, submit a wrong proof, complete a level, move
-to another level, change language, reload, and export/import progress. Exercise
+to another level, change language, reload, and export/import progress
+(`BUNDLE_URL=http://localhost:8000/ node web/tests/browser-progress.mjs` covers the
+dialogs, with Playwright). Exercise
 the console's `#eval`, `#check`, definitions across commands, Undo, Stop, saved
 session Continue and file export. Test again from a nested URL on a plain static
 server with no configured isolation headers, and with external requests blocked.

@@ -30,6 +30,7 @@ FIXTURE = {
     'state/preferences-atoms.ts': "  layout: 'mobile',\n",
     'Navigation/AppBar.tsx': "window.location.assign('/console')\n",
     'LandingPage/LandingPage.tsx': "href={'/reading/index.html?lang=' + encodeURIComponent(language)}\n",
+    'state/reader-progress.ts': "const READER_URL = '/reading/'\n",
     'ErrorPage/ErrorMessage.tsx': '<img src="/RoboSurprised.png" />\n',
     'state/location-atoms.ts': 'export const locationAtom = atomWithLocation()\n',
     'components/Link.tsx': '<a href={href} onClick={handleClick}>\n',
@@ -68,6 +69,8 @@ class PatchClientTest(unittest.TestCase):
         self.assertIn("layout: 'desktop'", patched['state/preferences-atoms.ts'])
         self.assertIn("new URL('reading/index.html', document.baseURI).href + '?lang='",
                       patched['LandingPage/LandingPage.tsx'])
+        self.assertIn("const READER_URL = new URL('reading/', document.baseURI).href\n",
+                      patched['state/reader-progress.ts'])
         self.assertIn('src="./RoboSurprised.png"', patched['ErrorPage/ErrorMessage.tsx'])
         self.assertIn('disabled={inputDisabled}\n        disabled={disabled}', patched['Masks/Typewriter/CommandInput.tsx'])
         self.assertNotIn('sendBeacon', patched['state/proof-atoms.ts'])

@@ -1,8 +1,13 @@
 'use strict';
-const KEY='lean-reader-v1', DAY=86400000, COURSE_REVISION=2, MAX_NOTEBOOK=16*1024*1024; // The Android app accepts files of the same size.
+const KEY='lean-reader-v1', DAY=86400000;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let data, lessons, lang, progress, route='learn', active=null, stage='read', selected=null, feedback=null, opened=new Set(), openWorlds=new Set(), inventoryFilter='all', overlayReturn=null, lastFocus=null, modalScroll=null, exerciseIndex=0, typedAnswer='';
+// The notebook's rules, from notebook.js.
+let COURSE_REVISION, lessons, validate, merge, freshRecord, validPlacement, isAnswered, isCorrect, blankNotebook, completedLessons;
+// The stored notebook as this page last read or wrote it. The import dialog or another tab may
+// change it: then this page is stale. `unsaved`: storage refused the last changes (it is full).
+let stored=null, stale=false, unsaved=false;
+let data, lang, progress, route='learn', active=null, stage='read', selected=null, feedback=null, opened=new Set(), openWorlds=new Set(), inventoryFilter='all', overlayReturn=null, lastFocus=null, modalScroll=null, exerciseIndex=0, typedAnswer='';
 function requestedLanguage(){
  const desired=new URL(location.href).searchParams.get('lang');
  return data.locales.includes(desired)?desired:null;
@@ -10,78 +15,56 @@ function requestedLanguage(){
 function catalogLanguage(){
  try{const saved=localStorage.getItem('i18nextLng');return data.locales.includes(saved)?saved:null;}catch{return null;}
 }
-function blank(){return {format:'lean-reader',version:1,courseRevision:COURSE_REVISION,language:requestedLanguage()||catalogLanguage()||data.locales.find(l=>navigator.language.toLowerCase()===l.toLowerCase()||navigator.language.toLowerCase().startsWith(l.toLowerCase()+'-'))||'en',lessons:{},seen:[],notes:{},size:'normal',last:null};}
-function freshExercise(){return {complete:false,attempts:0,hints:0,sessionHints:0,sessionWrong:false,selected:null,answer:'',checked:null};}
-function count(v,max=1000000){return Number.isInteger(v)?Math.max(0,Math.min(max,v)):0;}
-function normalizeRecord(l,r){
- if(!r||typeof r!=='object'||typeof r.complete!=='boolean'||!Number.isInteger(r.attempts)||r.attempts<0||r.attempts>1000000)throw Error('record');
- const out={complete:false,attempts:r.attempts,hints:count(r.hints),due:Number.isFinite(r.due)?Math.max(0,r.due):0,reviews:count(r.reviews),read:!!r.read,sessionHints:count(r.sessionHints),sessionWrong:!!r.sessionWrong,exercises:{}};
- if(r.exercises!==undefined&&(!r.exercises||typeof r.exercises!=='object'||Array.isArray(r.exercises)))throw Error('exercises');
- for(const e of l.exercises){
-  const old=r.exercises?.[e.id];let result=freshExercise();
-  if(old){
-   if(typeof old.complete!=='boolean'||!Number.isInteger(old.attempts)||old.attempts<0||old.attempts>1000000)throw Error('exercise');
-   const selected=Number.isInteger(old.selected)&&old.selected>=0&&old.selected<3?old.selected:null;
-   let answer=typeof old.answer==='string'?old.answer.slice(0,200):'';
-   if(e.kind==='sort'&&!validPlacement(e,answer))answer='';
-   const validChecked=old.checked===true?isCorrect(e,selected,answer):old.checked===false&&isAnswered(e,selected,answer);
-   result={complete:old.complete,attempts:old.attempts,hints:count(old.hints),sessionHints:count(old.sessionHints,3),sessionWrong:!!old.sessionWrong,selected,answer,checked:validChecked?old.checked:null};
-  }else if(!r.exercises&&e.id==='read'){
-   // Keep the answered reading question from the original one-question course.
-   result={...result,complete:r.complete,attempts:r.attempts,hints:count(r.hints),sessionHints:count(r.sessionHints,3),sessionWrong:!!r.sessionWrong};
-  }
-  out.exercises[e.id]=result;
- }
- // A course update must never revoke an earned lesson completion.
- out.complete=r.complete||l.exercises.every(e=>out.exercises[e.id].complete);return out;
+function useCourse(course){
+ data=course;const rules=leanReaderNotebook(course);
+ ({COURSE_REVISION,lessons,validate,merge,freshRecord,validPlacement,isAnswered,isCorrect}=rules);blankNotebook=rules.blank;completedLessons=rules.summary;
 }
-function validate(value){
- if(!value||value.format!=='lean-reader'||value.version!==1||!value.lessons||typeof value.lessons!=='object'||Array.isArray(value.lessons)||!value.notes||typeof value.notes!=='object'||Array.isArray(value.notes)||!Array.isArray(value.seen))throw Error('format');
- const out=blank();out.language=data.locales.includes(value.language)?value.language:'en';out.size=value.size==='large'?'large':'normal';
- for(const [id,r] of Object.entries(value.lessons)){const l=lessons.find(l=>l.id===id);if(l)out.lessons[id]=normalizeRecord(l,r);}
- for(const [id,note] of Object.entries(value.notes)){if(lessons.some(l=>l.id===id)&&typeof note==='string')out.notes[id]=note.slice(0,5000);}
- out.seen=[...new Set(value.seen.filter(id=>data.inventory.some(t=>t.id===id)))];
- const last=lessons.find(l=>l.id===value.last?.id);if(last)out.last={id:last.id,stage:value.last.stage==='solve'?'solve':'read',exerciseId:last.exercises.some(e=>e.id===value.last.exerciseId)?value.last.exerciseId:'read'};
- if(!out.last&&(!Number.isInteger(value.courseRevision)||value.courseRevision<COURSE_REVISION))out.last=inferLegacyPosition(out);
- return out;
-}
-function inferLegacyPosition(notebook){
- // v2 cleared its bookmark on returning home. Recover the furthest studied
- // lesson without marking any missing answers as completed.
- const core=lessons.filter(l=>!l.optional);
- const engaged=l=>{const r=notebook.lessons[l.id];return r&&(r.read||r.complete||r.attempts>0||Object.values(r.exercises).some(e=>e.complete||e.attempts>0));};
- let index=-1;for(let i=0;i<core.length;i++)if(engaged(core[i]))index=i;
- if(index<0)return null;
- let lesson=core[index];
- if(notebook.lessons[lesson.id].complete){lesson=core.slice(index+1).find(l=>!notebook.lessons[l.id]?.complete);if(!lesson)return null;}
- const r=notebook.lessons[lesson.id],exercise=lesson.exercises.find(e=>!r?.exercises[e.id]?.complete)||lesson.exercises[0];
- return {id:lesson.id,stage:r?.read?'solve':'read',exerciseId:exercise.id};
-}
-// A sorting answer has one character per item: its group number or a dash.
-function validPlacement(e,answer){return answer.length===e.items.length&&[...answer].every(c=>c==='-'||(c>='0'&&c<String(e.groups.length)));}
+function blank(){return blankNotebook(requestedLanguage()||catalogLanguage()||data.locales.find(l=>navigator.language.toLowerCase()===l.toLowerCase()||navigator.language.toLowerCase().startsWith(l.toLowerCase()+'-'))||'en');}
 function placement(e){return typedAnswer||'-'.repeat(e.items.length);}
-function isAnswered(e,choice,answer){return e.kind==='fill'?!!answer.trim():e.kind==='sort'?!!answer&&!answer.includes('-'):choice!==null;}
-function isCorrect(e,choice,answer){return e.kind==='fill'?e.accepted.some(a=>normalizeFragment(a)===normalizeFragment(answer)):e.kind==='sort'?answer===e.items.map(i=>i.group).join(''):choice===e.correct;}
-function normalizeFragment(value){return value.trim().replace(/[ \t]+/g,' ');}
 function currentExercise(){return active.exercises[exerciseIndex];}
 function exerciseRecord(){return record(active.id).exercises[currentExercise().id];}
 function remember(){const r=exerciseRecord();r.selected=selected;r.answer=typedAnswer;r.checked=feedback?.correct??null;progress.last={id:active.id,stage,exerciseId:currentExercise().id};save();}
 function instantScroll(x,y){const root=document.documentElement,previous=root.style.scrollBehavior;root.style.scrollBehavior='auto';window.scrollTo(x,y);root.style.scrollBehavior=previous;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(progress));}catch(e){toast(tr('storageFail'));}}
+// Never writes this page's older copy over what another page has stored: it reads that instead.
+// Changes that could not be saved exist only here, so they are merged with it.
+function save(){
+ try{
+  if(stale||(localStorage.getItem(KEY)??null)!==stored){stale=true;if(!unsaved)return readAgain();takeStored();}
+  const text=JSON.stringify(progress);localStorage.setItem(KEY,text);stored=text;unsaved=false;
+ }catch(e){unsaved=true;toast(tr('storageFail'));}
+ window.onbeforeunload=unsaved?event=>event.preventDefault():null;
+}
+function readAgain(){if(stale&&document.visibilityState==='visible'){if(unsaved)save();else location.reload();}}
+function takeStored(){
+ const text=localStorage.getItem(KEY)??null;let theirs=null;
+ try{theirs=text&&validate(JSON.parse(text));}catch(e){}
+ if(theirs)progress=merge(progress,theirs);
+ stored=text;stale=false;
+}
+// A backup while storage is full: the app's export dialog would not know the unsaved changes.
+// The file is like the dialog's (client/zzzz-progress-whole-app.patch), with all games.
+function exportUnsaved(){
+ let games={};try{games=JSON.parse(localStorage.getItem('game_progress'))?.games??{};}catch(e){}
+ const now=new Date().toISOString(),file={format:'lean-offline-progress',version:1,exported:now,games:{...games,'lean-reader':progress}};
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(file)],{type:'application/json'}));
+ a.href=url;a.download=`lean-progress-${now.slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
 function tr(k){return data.ui[lang][k]??data.ui.en[k]??k;}
 function text(v){return typeof v==='string'?v:(v?.[lang]??v?.en??'');}
-function record(id){if(!progress.lessons[id]){const l=lessons.find(l=>l.id===id);progress.lessons[id]={complete:false,attempts:0,hints:0,sessionHints:0,sessionWrong:false,due:0,reviews:0,read:false,exercises:Object.fromEntries(l.exercises.map(e=>[e.id,freshExercise()]))};}return progress.lessons[id];}
+function record(id){return progress.lessons[id]||=freshRecord(lessons.find(l=>l.id===id));}
 function toast(message){const node=$('#toast');node.textContent=message;node.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.classList.remove('visible'),3800);}
 function icon(name){const paths={learn:'M3 4h6q3 0 3 3v14q-2-3-5-3H3zM21 4h-6q-3 0-3 3v14q2-3 5-3h4z',inventory:'M4 7h16v14H4zM3 3h18v4H3zM9 11h6',review:'M3 10a9 9 0 1 1 2 8M3 3v7h7M12 7v5l3 2',settings:'M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.learn}"/></svg>`;}
 function art(){return `<svg class="hero-art" viewBox="0 0 400 260" aria-hidden="true"><ellipse cx="213" cy="231" rx="157" ry="13" fill="#dfe6d5"/><path d="M70 50L251 25l30 194-181 22z" fill="#d9e9d0" stroke="#94b497" stroke-width="2"/><path d="M106 33l180 14-15 187-180-14z" fill="#fffcf0" stroke="#789c83" stroke-width="2"/><path d="M122 68l125 10M120 97l96 8M117 126l81 7M113 180l90 7" stroke="#d6ddc9" stroke-width="4" stroke-linecap="round"/><text x="129" y="157" font-family="Georgia,serif" font-size="35" fill="#296c58">P → Q</text><circle cx="278" cy="137" r="42" fill="#e6ae7e" stroke="#b67c52" stroke-width="2"/><path d="M260 137l13 12 23-27" fill="none" stroke="#fff9e8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M315 53l16-8 11 23-16 8z" fill="#daae72"/><path d="M326 76l16-8-63 126-15 7z" fill="#cf865b"/><path d="M264 201l4-19 11 12z" fill="#264f46"/><path d="M54 139l6 10 11 2-8 8 1 12-10-6-10 5 2-11-8-9 12-1z" fill="#e6b87a"/><path d="M335 185l4 7 9 2-7 6 1 8-7-4-8 4 2-8-6-7 8-1z" fill="#94b996"/></svg>`;}
 function languageSelect(){return `<select class="language" aria-label="${esc(tr('language'))}" data-language>${data.locales.map(l=>`<option value="${l}" ${l===lang?'selected':''}>${esc(data.ui[l].languageName)}</option>`).join('')}</select>`;}
+// The app's start page. Its dialogs export and import the notebook together with the games.
+function appLink(dialog){return `../?lang=${encodeURIComponent(lang)}${dialog?'&amp;progress='+dialog:''}`;}
 function frame(content, tab=route){
  document.documentElement.lang=lang;document.body.classList.toggle('font-large',progress.size==='large');
- $('#app').innerHTML=`<a class="skip" href="#main">${tr('skip')}</a><div class="shell"><header class="topbar"><button class="brand" data-route="learn" aria-label="Lean Reader"><span class="mark">L</span>Lean Reader</button><div class="top-actions">${active?`<button class="quiet" data-open-inventory>${tr('inventory')}</button>`:''}${languageSelect()}</div></header><main id="main"><p class="reader-games"><a class="quiet" data-games href="../?lang=${encodeURIComponent(lang)}">← ${esc(tr('games'))}</a></p>${content}</main></div><nav class="bottom-nav" aria-label="Lean Reader">${['learn','inventory','review','settings'].map(t=>`<button class="nav-item ${tab===t?'active':''}" data-route="${t}" ${tab===t?'aria-current="page"':''}>${icon(t)}<span>${tr(t)}</span></button>`).join('')}</nav>`;
+ $('#app').innerHTML=`<a class="skip" href="#main">${tr('skip')}</a><div class="shell"><header class="topbar"><button class="brand" data-route="learn" aria-label="Lean Reader"><span class="mark">L</span>Lean Reader</button><div class="top-actions">${active?`<button class="quiet" data-open-inventory>${tr('inventory')}</button>`:''}${languageSelect()}</div></header><main id="main"><p class="reader-games"><a class="quiet" data-games href="${appLink()}">← ${esc(tr('games'))}</a></p>${content}</main></div><nav class="bottom-nav" aria-label="Lean Reader">${['learn','inventory','review','settings'].map(t=>`<button class="nav-item ${tab===t?'active':''}" data-route="${t}" ${tab===t?'aria-current="page"':''}>${icon(t)}<span>${tr(t)}</span></button>`).join('')}</nav>`;
  bind();
 }
 function nextLesson(){return lessons.find(l=>l.id===progress.last?.id)||lessons.find(l=>!l.optional&&!progress.lessons[l.id]?.complete)||lessons.find(l=>!l.optional);}
-function completed(){return lessons.filter(l=>!l.optional&&progress.lessons[l.id]?.complete).length;}
+function completed(){return completedLessons(progress).lessons;}
 function showHome(){active=null;route='learn';save();let next=nextLesson();
  frame(`<section class="hero"><div><div class="eyebrow">${tr('tagline')}</div><h1>${esc(tr('hero')).replace(/\n/g,'<br>')}</h1><p>${tr('intro')}</p><div class="button-row"><button class="primary" data-lesson="${next.id}" ${progress.last?.id===next.id?'data-resume':''}>${progress.last||completed()?tr('continue'):tr('start')} <span aria-hidden="true">→</span></button><button class="secondary" data-route="inventory">${tr('inventory')}</button></div></div>${art()}</section><div class="stats"><div><strong>${completed()} <small>/ ${lessons.filter(l=>!l.optional).length}</small></strong><span>${tr('completed')}</span></div><div><strong>${progress.seen.length}</strong><span>${tr('termsSeen')}</span></div><div><strong>100%</strong><span>${tr('offline')}</span></div></div><div class="section-title"><h2>${tr('course')}</h2><p class="muted">${tr('courseSub')}</p></div>${completed()===lessons.filter(l=>!l.optional).length?`<p class="feedback">${tr('courseEnd')}</p>`:''}${data.worlds.map((w,i)=>worldSection(w,i,next)).join('')}<p class="small-note">${tr('outcome')}</p>`);
 }
@@ -165,21 +148,8 @@ function openTerm(id){const t=data.inventory.find(t=>t.id===id);if(!t)return;con
 function showReview(){active=null;route='review';const due=lessons.filter(l=>{const r=progress.lessons[l.id];return r&&r.attempts>0&&r.due<=Date.now();});const done=lessons.filter(l=>progress.lessons[l.id]?.complete&&!due.includes(l));function cards(xs){return xs.map(l=>`<article class="review-card"><div><div class="review-count">${tr(l.optional?'optional':'checkpoint')}</div><h3>${esc(text(l.title))}</h3><p>${esc(text(data.chapters.find(c=>c.lessons.some(x=>x.id===l.id)).title))}</p></div><button class="quiet" data-lesson="${l.id}">${tr('practice')} →</button></article>`).join('');}
  frame(`<div class="page-heading"><div class="eyebrow">${tr('review')}</div><h1>${tr('reviewTitle')}</h1><p>${tr('reviewIntro')}</p></div><h2 class="section-title">${tr('due')} · ${due.length}</h2>${due.length?cards(due):`<p class="empty">${tr('reviewEmpty')}</p>`}<p class="small-note">${tr('reviewHint')}</p><h2 class="section-title">${tr('completedReview')}</h2>${done.length?cards(done):`<p class="muted">${tr('noCompleted')}</p>`}`);
 }
-function showSettings(){active=null;route='settings';frame(`<div class="page-heading"><div class="eyebrow">Lean Reader</div><h1>${tr('settingsTitle')}</h1><p>${tr('settingsIntro')}</p></div><section class="settings-card"><h2>${tr('language')}</h2>${languageSelect()}<h2 style="margin-top:22px">${tr('readingSize')}</h2><div class="button-row">${['normal','large'].map(s=>`<button class="${progress.size===s?'primary':'quiet'}" data-size="${s}" aria-pressed="${progress.size===s}">${tr(s)}</button>`).join('')}</div></section><section class="settings-card"><h2>${tr('progress')}</h2><p>${tr('progressText')}</p><div class="button-row"><button class="primary" data-export>${tr('export')}</button><button class="quiet" data-import>${tr('import')}</button><input type="file" accept="application/json,.json" hidden data-import-file></div></section><section class="settings-card"><h2>${tr('limits')}</h2><p>${tr('limitsText')}</p></section><section class="settings-card"><h2>${tr('about')}</h2><p>${tr('aboutText')}</p><p>${tr('license')}</p><div class="button-row"><button class="quiet" data-source>${tr('source')}</button></div></section><section class="settings-card"><h2>${tr('reset')}</h2><p>${tr('resetText')}</p><div class="button-row"><button class="quiet danger" data-reset>${tr('reset')}</button></div></section>`);}
+function showSettings(){active=null;route='settings';frame(`<div class="page-heading"><div class="eyebrow">Lean Reader</div><h1>${tr('settingsTitle')}</h1><p>${tr('settingsIntro')}</p></div><section class="settings-card"><h2>${tr('language')}</h2>${languageSelect()}<h2 style="margin-top:22px">${tr('readingSize')}</h2><div class="button-row">${['normal','large'].map(s=>`<button class="${progress.size===s?'primary':'quiet'}" data-size="${s}" aria-pressed="${progress.size===s}">${tr(s)}</button>`).join('')}</div></section><section class="settings-card"><h2>${tr('progress')}</h2><p>${tr('progressText')}</p><div class="button-row"><a class="primary" data-export href="${appLink('export')}">${tr('export')}</a><a class="quiet" data-import href="${appLink('import')}">${tr('import')}</a></div></section><section class="settings-card"><h2>${tr('limits')}</h2><p>${tr('limitsText')}</p></section><section class="settings-card"><h2>${tr('about')}</h2><p>${tr('aboutText')}</p><p>${tr('license')}</p><div class="button-row"><button class="quiet" data-source>${tr('source')}</button></div></section><section class="settings-card"><h2>${tr('reset')}</h2><p>${tr('resetText')}</p><div class="button-row"><button class="quiet danger" data-reset>${tr('reset')}</button></div></section>`);}
 function navigate(to){dismissModal(false);({learn:showHome,inventory:showInventory,review:showReview,settings:showSettings}[to]||showHome)();window.scrollTo(0,0);}
-function exportProgress(){const json=JSON.stringify(progress,null,2);if(window.LeanBridge){window.LeanBridge.postMessage(JSON.stringify({type:'download',name:'lean-reader-progress.json',mime:'application/json',data:json}));return;}if(window.ReaderAndroid){window.ReaderAndroid.exportProgress(json);return;}try{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.href=url;a.download='lean-reader-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);toast(tr('exported'));}catch(e){toast(tr('exportFailed'));}}
-window.importProgressText=function(json){try{
- if(json.length>MAX_NOTEBOOK)throw Error('large');const incoming=validate(JSON.parse(json));
- modal(`<h2>${tr('importConfirm')}</h2><p>${tr('importDetails')}</p><div class="button-row"><button class="primary" data-merge>${tr('merge')}</button><button class="quiet" data-close>${tr('cancel')}</button></div>`);
- $('[data-merge]').onclick=()=>{
-  for(const [id,r] of Object.entries(incoming.lessons)){
-   const old=progress.lessons[id];if(!old){progress.lessons[id]=r;continue;}
-   for(const [eid,er] of Object.entries(r.exercises)){const previous=old.exercises[eid];old.exercises[eid]={...previous,complete:previous.complete||er.complete,attempts:Math.max(previous.attempts,er.attempts),hints:Math.max(previous.hints,er.hints)};}
-   old.complete=old.complete||r.complete||Object.values(old.exercises).every(e=>e.complete);old.attempts=Math.max(old.attempts,r.attempts);old.hints=Math.max(old.hints,r.hints);old.due=Math.min(old.due,r.due);old.reviews=Math.max(old.reviews,r.reviews);old.read=old.read||r.read;
-  }
-  for(const [id,n] of Object.entries(incoming.notes))if(!progress.notes[id])progress.notes[id]=n;progress.seen=[...new Set([...progress.seen,...incoming.seen])];if(!progress.last&&incoming.last)progress.last=incoming.last;save();dismissModal(false);showSettings();toast(tr('progressImported'));
- };
-}catch(e){toast(tr('badImport'));}};
 window.nativeNotice=messageKey=>toast(tr(messageKey));
 window.readerBack=function(){if($('#overlay').children.length){overlayReturn=null;closeModal();return;}if(route!=='learn')navigate('learn');else if(window.ReaderAndroid?.closeApp)window.ReaderAndroid.closeApp();};
 async function copyReaderCode(code,button){
@@ -224,27 +194,18 @@ function bind(root=document){
  const checkButton=$('[data-check]',root);if(checkButton)checkButton.onclick=check;
  const hint=$('[data-hint]',root);if(hint)hint.onclick=()=>{const r=record(active.id),er=exerciseRecord();er.sessionHints=Math.min(3,er.sessionHints+1);er.hints++;r.hints++;r.sessionHints++;remember();renderLesson();};
  const next=$('[data-next]',root);if(next)next.onclick=()=>{if(exerciseIndex<active.exercises.length-1){exerciseIndex++;resetAttempt();remember();renderLesson();$('#exercise').scrollIntoView({block:'start',behavior:'smooth'});}else{const n=nextAfter(active);if(n)openLesson(n.id);else{progress.last=null;save();navigate('learn');}}};
- const notes=$('.reflection',root);if(notes)notes.oninput=()=>{progress.notes[active.id]=notes.value.slice(0,5000);save();};
+ const notes=$('.reflection',root);if(notes)notes.oninput=()=>{progress.notes[active.id]=notes.value;save();};
  const search=$('[data-search]',root);if(search)search.oninput=()=>{const terms=$('[data-terms]',root);terms.innerHTML=termCards(filteredTerms(search.value));$$('[data-term]',terms).forEach(b=>b.onclick=()=>openTerm(b.dataset.term));};
  $$('[data-filter]',root).forEach(b=>b.onclick=()=>{inventoryFilter=b.dataset.filter;$$('[data-filter]',root).forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});const terms=$('[data-terms]',root);terms.innerHTML=termCards(filteredTerms(search?.value||''));$$('[data-term]',terms).forEach(x=>x.onclick=()=>openTerm(x.dataset.term));});
  $$('[data-size]',root).forEach(b=>b.onclick=()=>{progress.size=b.dataset.size;save();showSettings();});
- const exp=$('[data-export]',root);if(exp)exp.onclick=exportProgress;
- const imp=$('[data-import]',root);if(imp)imp.onclick=()=>{if(window.ReaderAndroid)window.ReaderAndroid.importProgress();else $('[data-import-file]').click();};
- const file=$('[data-import-file]',root);if(file)file.onchange=async()=>{
-  const picked=file.files[0];if(!picked)return;
-  file.value=''; // Allow another attempt with the same file after an error or cancellation.
-  if(picked.size>MAX_NOTEBOOK)return toast(tr('badImport'));
-  try{window.importProgressText(await picked.text());}catch{toast(tr('fileReadWriteError'));}
- };
+ const exp=$('[data-export]',root);if(exp)exp.onclick=event=>{if(unsaved)save();if(unsaved){event.preventDefault();exportUnsaved();}};
  const reset=$('[data-reset]',root);if(reset)reset.onclick=()=>{modal(`<h2>${tr('resetConfirm')}</h2><p>${tr('resetText')}</p><div class="button-row"><button class="quiet" data-close>${tr('cancel')}</button><button class="primary" data-clear>${tr('clear')}</button></div>`);$('[data-clear]').onclick=()=>{const oldlang=lang;progress=blank();progress.language=oldlang;save();dismissModal(false);navigate('learn');toast(tr('resetDone'));};};
  const source=$('[data-source]',root);if(source)source.onclick=()=>modal(`<h2>${tr('source')}</h2>${prose(text(data.checkingNotes))}<p class="small-note">${esc(data.revision)}</p>`);
 }
 document.addEventListener('keydown',e=>{if(!$('#overlay').children.length)return;if(e.key==='Escape'){overlayReturn=null;closeModal();}if(e.key==='Tab'){const nodes=$$('button,input,select,textarea,[tabindex="0"]',$('.modal')).filter(n=>!n.disabled);const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('.modal'))){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
-window.addEventListener('leanoffline-export',()=>{
- const r=window.leanOfflineExport;if(!window.readerReady||!r)return;
- delete window.leanOfflineExport;
- try{if(JSON.parse(r.text||'{}').format!=='lean-reader')return;}catch{return;}
- toast(tr(r.status==='saved'?'exported':r.status==='cancelled'?'exportCancelled':'exportFailed'));
-});
-window.addEventListener('leanoffline-import',()=>{const r=window.leanOfflineImport;if(!window.readerReady||!r)return;delete window.leanOfflineImport;if(r.error)toast(tr('fileReadWriteError'));else if(typeof r.text==='string')window.importProgressText(r.text);});
-(async()=>{try{data=await fetch('course.json').then(r=>{if(!r.ok)throw Error('content');return r.json();});lessons=data.chapters.flatMap(c=>c.lessons.map(l=>({...l,optional:!!c.optional})));let updated=false;try{const raw=localStorage.getItem(KEY),parsed=raw?JSON.parse(raw):null;updated=!!parsed&&parsed.courseRevision!==COURSE_REVISION;progress=parsed?validate(parsed):blank();}catch(e){progress=blank();}lang=requestedLanguage()||progress.language;progress.language=lang;const last=progress.last;if(last)openLesson(last.id,true);else showHome();if(updated)toast(tr('updatedCourse'));window.readerReady=true;if(window.leanOfflineImport)dispatchEvent(new Event('leanoffline-import'));if(window.leanOfflineExport)dispatchEvent(new Event('leanoffline-export'));}catch(e){$('#boot-message').textContent='Could not open the course. Please reinstall the complete APK. / Не удалось открыть курс. Установите полный APK заново.';console.error(e);}})();
+// See save.
+window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null)stale=true;});
+window.addEventListener('focus',readAgain);
+document.addEventListener('visibilitychange',readAgain);
+window.addEventListener('pageshow',event=>{if(event.persisted){stale=true;readAgain();}});
+(async()=>{try{useCourse(await fetch('course.json').then(r=>{if(!r.ok)throw Error('content');return r.json();}));let updated=false;try{const raw=stored=localStorage.getItem(KEY),parsed=raw?JSON.parse(raw):null;updated=!!parsed&&parsed.courseRevision!==COURSE_REVISION;progress=parsed?validate(parsed):blank();}catch(e){progress=blank();}lang=requestedLanguage()||progress.language;progress.language=lang;const last=progress.last;if(last)openLesson(last.id,true);else showHome();if(updated)toast(tr('updatedCourse'));window.readerReady=true;}catch(e){$('#boot-message').textContent='Could not open the course. Please reinstall the complete APK. / Не удалось открыть курс. Установите полный APK заново.';console.error(e);}})();

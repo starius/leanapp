@@ -53,26 +53,14 @@ try {
   assert.equal(language, 'ru')
   assert.equal(await page.locator('[data-copy]').textContent(), data.ui[language].copied)
   await page.locator('[data-route="settings"]').click()
-  const downloadEvent = page.waitForEvent('download')
-  await page.locator('[data-export]').click()
-  const download = await downloadEvent
-  const backup = await download.path()
-  const exported = JSON.parse(await (await import('node:fs/promises')).readFile(backup, 'utf8'))
-  assert.equal(exported.format, 'lean-reader')
-  assert.equal(exported.notes[first.id], 'Packaged reader notebook check.')
-  assert.equal(exported.lessons[first.id].exercises[exercise.id].complete, true)
-  await page.evaluate(() => localStorage.removeItem('lean-reader-v1'))
+  // The app's dialogs export and import the notebook; web/tests/browser-progress.mjs tests them.
+  for (const [button, progress] of [['[data-export]', 'export'], ['[data-import]', 'import']]) {
+    const link = new URL(await page.locator(button).getAttribute('href'), page.url())
+    assert.deepEqual([link.pathname, link.search], [new URL(base).pathname, `?lang=${language}&progress=${progress}`])
+  }
   await page.reload(); await page.waitForFunction(() => window.readerReady)
-  await page.locator('[data-route="settings"]').click()
-  const fileInput = page.locator('[data-import-file]')
-  await fileInput.setInputFiles(backup)
-  await page.locator('[data-merge]').waitFor()
-  await page.locator('[data-close]').last().click()
-  assert.equal(await fileInput.inputValue(), '', 'It must be possible to reselect the same file')
-  await fileInput.setInputFiles(backup)
-  await page.locator('[data-merge]').click()
   assert.equal(await page.evaluate(([id, eid]) => progress.lessons[id].exercises[eid].complete, [first.id, exercise.id]), true)
-  assert.equal(await page.evaluate(id => progress.notes[id], first.id), exported.notes[first.id])
+  assert.equal(await page.evaluate(id => progress.notes[id], first.id), 'Packaged reader notebook check.')
   assert.equal(await page.evaluate(() => localStorage.getItem('game_progress')), JSON.stringify(games))
   assert.ok(!report.requests.slice(beforeReader).some(u => /\/(?:engine|packs)\//.test(new URL(u).pathname)), 'The reader does not load the Lean engine or libraries')
   await page.locator('[data-language]').first().selectOption('pt-BR')
@@ -86,7 +74,7 @@ try {
   await page.screenshot({ path: output + '/catalog.png', fullPage: true })
   report.language = language
   report.returnLanguage = 'pt-BR'
-  report.notebookRoundTrip = true
+  report.notebookKept = true
   report.copy = true
   report.readerBeforeGameGroups = true
   report.readerStartsLean = false

@@ -60,8 +60,12 @@
 # zz-single-katex.patch: rehype-katex renders math with the client's KaTeX (0.19.1, an npm
 # override), whose stylesheet the client loads; with its own KaTeX 0.16 the classes that 0.19
 # renamed (`hline`, now `katex-hline`, and the over- and underlines) had no style, and the
-# horizontal lines of tables were missing. Named to apply last, after zz-mobile-only.patch
-# also changed package-lock.json.
+# horizontal lines of tables were missing. Named to apply after zz-mobile-only.patch, which
+# also changes package-lock.json.
+# zzzz-progress-whole-app.patch: the reading course is one of the games in Export progress and
+# Import progress (its settings open them with ?progress=export or import), and an import is
+# merged with the progress on the device unless the player turns that off. After
+# zz-progress-games.patch, whose popups it changes.
 # The patches apply in the order of their names.
 set -euo pipefail
 

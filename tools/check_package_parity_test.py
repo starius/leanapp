@@ -8,7 +8,7 @@ import unittest
 from zipfile import ZipFile
 
 CHECK = Path(__file__).with_name('check_package_parity.py')
-ASSETS = {'index.html', 'app.js', 'style.css', 'course.json', 'Examples.lean',
+ASSETS = {'index.html', 'app.js', 'notebook.js', 'style.css', 'course.json', 'Examples.lean',
           'fonts/DejaVuSansMono.ttf', 'fonts/reader-ko.woff2', 'fonts/reader-zh.woff2'}
 
 

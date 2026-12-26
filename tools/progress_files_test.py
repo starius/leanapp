@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exporting and importing the progress of several games, through the game UI and Android's
-document dialogs (client/zz-progress-games.patch).
+document dialogs (client/zz-progress-games.patch, zzzz-progress-whole-app.patch).
 
   progress_files_test.py [SCENARIO ...] [--website FILE]   (default: all scenarios)
 
@@ -12,7 +12,10 @@ a fourth game has only read its introduction, which is no progress), then:
   export-kill    Android ends the app while the save dialog is shown: the file is saved anyway
                  and the restarted app says what was exported
   import         the progress is wiped; the file's two games are listed with what the file and
-                 the device have; both are imported, as exported, and the popup says so
+                 the device have, and merging is on; both are imported, as exported, and the
+                 popup says so
+  merge          the device and the file each have a level the other lacks, and the reading
+                 course: merged, both stay; with merging off, the file's replace them
   import-some    one of the two is unchecked: only the other one is imported
   import-kill    Android ends the app while the open dialog is shown: the restarted app lists
                  the file's games and imports them
@@ -56,7 +59,7 @@ if "--website" in args:
     i = args.index("--website")
     WEBSITE = args[i + 1]
     del args[i:i + 2]
-SCENARIOS = args or ["export", "export-cancel", "export-kill", "import", "import-some",
+SCENARIOS = args or ["export", "export-cancel", "export-kill", "import", "merge", "import-some",
                      "import-kill", "invalid", "unknown", "ambiguous", "storage-full", "erase",
                      "erase-switch", "erase-changed", "erase-refused", "slow"] + (["website", "website-levels"] if WEBSITE else [])
 failures = []
@@ -156,7 +159,9 @@ def menu(dt, entry):
 POPUP = """(() => { const d = [...document.querySelectorAll('dialog')].find(d => d.open); if (!d) return null;
   const inputs = type => [...d.querySelectorAll(`input[type=${type}]`)].map(b =>
     ({label: b.labels[0].innerText, checked: b.checked, disabled: b.disabled}))
-  return {text: d.innerText, boxes: inputs('checkbox'), radios: inputs('radio')} })()"""
+  const merge = d.querySelector('input[type=checkbox][aria-describedby]')
+  return {text: d.innerText, boxes: inputs('checkbox').slice(0, merge ? -1 : undefined), radios: inputs('radio'),
+    merge: merge && merge.checked} })()"""
 
 
 def popup(dt):
@@ -255,6 +260,7 @@ def exported_name(text):
 dt = page(f"/g/{GAMES[0]}")
 # the device's progress, put back at the end: the tests after this one expect it
 ORIGINAL = dt.eval("localStorage.getItem('game_progress')")
+NOTEBOOK = dt.eval("localStorage.getItem('lean-reader-v1')")  # the reading course's
 
 
 @atexit.register
@@ -262,19 +268,20 @@ def restore():
     """Puts the device's progress back, also when a scenario stops the test, and removes the
     files the test made in Downloads (the exports stay, for a look)"""
     set_hooks(None)
-    made = ["broken.json", "strange.json", "two.json", "ambiguous.json", "levels.json", "full.json"]
+    made = ["broken.json", "strange.json", "two.json", "ambiguous.json", "levels.json", "full.json", "merge.json"]
     if WEBSITE:
         made.append(WEBSITE.rsplit("/", 1)[-1])
     adb(S, "shell", "rm -f " + " ".join(f"'{DL}/{n}'" for n in made))
     dt = page()
-    if ORIGINAL is None:
-        dt.eval("localStorage.removeItem('game_progress'); location.reload(); true")
-    else:
-        dt.eval(f"localStorage.setItem('game_progress', {json.dumps(ORIGINAL)}); location.reload(); true")
+    for key, value in (("game_progress", ORIGINAL), ("lean-reader-v1", NOTEBOOK)):
+        dt.eval(f"localStorage.removeItem('{key}'); true" if value is None else
+                f"localStorage.setItem('{key}', {json.dumps(value)}); true")
+    dt.eval("location.reload(); true")
     time.sleep(5)
     print("restored the device's progress")
 
 
+dt.eval("localStorage.removeItem('lean-reader-v1'); true")
 GAMESTORE, EXPECT = setup(dt)
 dt = set_stored(dt, GAMESTORE)
 check(stored(dt) == GAMESTORE, "set up the progress of four games")
@@ -366,6 +373,7 @@ if exported and "import" in SCENARIOS:
     print("  popup:", p)
     check(bool(p) and len(p["boxes"]) == 2 and all(b["checked"] and not b["disabled"] for b in p["boxes"]),
           "the file's two games are listed and checked")
+    check(bool(p) and p["merge"] is True, "merging is on by default")
     check(bool(p) and all(EXPECT[g][1] in p["text"] for g in exported[1]) and p["text"].count("No progress on this device yet.") == 2,
           "with what the file has and that the device has nothing")
     shot("23-import-list")
@@ -377,6 +385,36 @@ if exported and "import" in SCENARIOS:
     check(stored(dt) == {g: GAMESTORE[g] for g in exported[1]}, "the progress is as exported")
     shot("24-imported")
     close(dt)
+
+if "merge" in SCENARIOS:
+    print("== merge")
+    g, lesson = f"g/{GAMES[0]}", page().eval("fetch('/reading/course.json').then(r => r.json()).then(c => c.chapters[0].lessons[0].id)")
+    world = sorted(GAMESTORE[g]["data"])[0]
+
+    def progress(level, note):
+        done = {"proof": [note], "selections": [], "completed": True, "help": []}
+        return ({"inventory": [], "difficulty": 2, "readIntro": True, "data": {world: {"readIntro": True, level: done}}},
+                {"format": "lean-reader", "version": 1, "courseRevision": 2, "language": "en", "size": "normal",
+                 "seen": [], "last": None, "lessons": {}, "notes": {lesson: note}})
+
+    mine, theirs = progress("1", "device"), progress("2", "file")
+    put_file("merge.json", json.dumps({"format": "lean-offline-progress", "version": 1, "games": {g: theirs[0], "lean-reader": theirs[1]}}))
+    for merge in (True, False):
+        dt = page()
+        dt.eval(f"localStorage.setItem('lean-reader-v1', {json.dumps(json.dumps(mine[1]))}); true")
+        dt = import_file(set_stored(dt, {g: mine[0]}), "merge.json")
+        if not merge:
+            dt.eval("document.querySelector('dialog[open] input[aria-describedby]').click(); true")
+        p = popup(dt)
+        check(bool(p) and p["merge"] is merge and any(b["label"].startswith("Tutorial") for b in p["boxes"]),
+              f"the game and the reading course are listed, merging {'on' if merge else 'off'}")
+        print("  import:", press(dt, "Import"))
+        levels = {k for k in stored(dt)[g]["data"][world] if k != "readIntro"}
+        note = json.loads(dt.eval("localStorage.getItem('lean-reader-v1')"))["notes"][lesson]
+        check((levels, note) == (({"1", "2"}, "device\n\nfile") if merge else ({"2"}, "file")),
+              "both levels and notes stay" if merge else "the file's progress replaces the device's")
+        close(dt)
+    dt.eval("localStorage.removeItem('lean-reader-v1'); true")
 
 if exported and "import-some" in SCENARIOS:
     print("== import-some")

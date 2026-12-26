@@ -72,10 +72,11 @@ independent mobile-layout sweep is in `tests/mobile.mjs`.
 Run `BUNDLE_URL=http://localhost:8784/ node reading/tests/integration.mjs`
 against a static desktop bundle. A URL prefix is supported and must end in
 `/`. This checks catalog placement, the language round trip, browser
-clipboard, export and import, and preservation of game progress.
+clipboard, the links to the app's progress dialogs, and preservation of game
+progress. `web/tests/browser-progress.mjs` tests the dialogs themselves.
 `READER_URL=http://localhost:8784/reading/index.html node reading/tests/bridge.mjs`
 uses Chromium with the actual injected Android bridge script. It simulates the
-activity's messages, including results delivered before the reader is ready.
+activity's copy messages.
 It does not test WebView or Android's clipboard and document providers.
 
 ## Languages and provenance
@@ -96,7 +97,20 @@ Korean and Chinese also include small local Noto CJK font subsets, with OFL
 notices. Their pinned developer regeneration target is `fonts.nix`; a normal
 build uses the committed files and checks their character coverage.
 
-The reader's notebook uses `lean-reader-v1`, separate from game progress and AnTT
-Reader data. Exports have the `lean-reader` format. They preserve notes, answered
-questions, hint use, review dates and the study bookmark. Imports merge rather
-than replacing existing notes or revoking earned completions.
+The reader's notebook is stored under `lean-reader-v1`, apart from game progress
+and AnTT Reader data. It holds notes, answered questions, hint use, review dates
+and the study bookmark. The app's Export progress and Import progress, which the
+reader's settings open, save it in the same file as the games, as the game
+`lean-reader`. Files that earlier readers exported (format `lean-reader`) can be
+imported there too.
+
+`ui/notebook.js` defines what a valid notebook is and how two of them merge; the
+reader and the app's dialogs both use it. Merging keeps every lesson and question
+finished on either side and never replaces a right answer by a wrong one. Where
+both sides are equally far, this device's answers stay. Differing notes are
+joined, never cut; an import whose joined notes would pass 100,000 characters
+is refused as a whole.
+
+If local storage refuses to save (it is full), the reader says so and keeps the
+work in the open page. Its Export progress then writes the file itself, with the
+unsaved work and the stored games, and leaving the page asks for confirmation.

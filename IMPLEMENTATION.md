@@ -2044,6 +2044,38 @@ refuses the write), and "Export & Delete everything" (cancelled, saved, another 
 the file is written, the progress changed meanwhile, local storage refusing the record or the
 deletion). At the end it puts the device's progress back as it was.
 
+### The reading course and merging (v0.12.0)
+
+`client/zzzz-progress-whole-app.patch` makes this the one progress file of the whole app:
+
+- The reading course's notebook is in the file as the game `lean-reader`, in the reader's own
+  format. The popups list it first, under the name of its button on the landing page
+  (`readingCourse.name`: "Tutorial"), with its completed lessons. The format's version stays 1;
+  an app before 0.12.0 lists the course in such a file as a game it does not have, and imports
+  the others. The reader's own files (format `lean-reader`) are imported as well.
+- The reader has no export or import dialogs of its own any more. Its settings link to the landing page
+  with `?progress=export` or `?progress=import`, which opens the popup
+  (`state/requested-popup.ts` removes the parameter before the client reads the URL).
+- The notebook's rules (validation, merging, counting) are in `reading/ui/notebook.js`, which
+  the reader loads as a script and the client imports together with `course.json` when a popup
+  or file needs them, so that there is one definition of them (`state/reader-progress.ts`).
+- Import has the checkbox "Merge with my existing progress", on each time the popup opens. A
+  merged game has the levels of both sides; of two versions of a level, a completed one is kept
+  before a started one before an empty one, and this device's if they are equal
+  (`mergeGameProgress`). Inventories are united, settings stay this device's. Importing the
+  same file twice changes nothing more. Without merging, the file's progress replaces that of
+  the checked games, as before; the course keeps this device's language.
+- The notebook and the games are stored one after the other, so the popup reports them apart if
+  local storage refuses one. A reader page that is open in another tab meanwhile compares the
+  stored notebook with the one it knows before it saves, and reads it again if it changed,
+  instead of undoing the import. (Browsers may run two tabs in separate processes, where a
+  change takes a moment to arrive; within that moment the later write wins.)
+- If local storage is full, the reader's unsaved work is only in its page. Its Export progress
+  then writes a file of the same format itself, with this work and the stored games.
+
+`web/tests/browser-progress.mjs` tests this in a packaged web bundle, with Android's bridge
+simulated; `tools/progress_files_test.py merge` tests it on a device.
+
 ## Checking a published APK (v0.6.1)
 
 The unsigned APK is reproducible ("Building with Nix"), but a signature cannot be: only the key's

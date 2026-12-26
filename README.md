@@ -8,20 +8,21 @@ The app runs the interface of the games' website, the
 [lean4game](https://github.com/leanprover-community/lean4game) client. Lean checks your
 proof as the game server does: goals, errors, hints and completed levels.
 
-Version 0.11.0. The app has a Lean reading course, games and a Lean console.
+Version 0.12.0. The app has a Lean reading course, games and a Lean console.
 Offline books and importing Lean projects are planned
 ([IMPLEMENTATION.md](IMPLEMENTATION.md#milestones)).
 
 ## Read Lean before the games
 
-The reading course appears above the game groups. It has five worlds. "Lean
-basics" is the original course of 44 lessons. "Read a specification", "Systems
-that change and fail" and "Audit a contract" add 61 lessons and lead to the
-contract of a small message outbox, which learners read on their own. "First
-proofs" has four optional lessons. All 252 exercises have three progressive
-hints and feedback. The 111-entry Inventory, personal notes, review queue and
-progress export/import follow the reading style of AnTT Reader. No earlier Lean
-game is required, and notebooks from earlier versions keep their place.
+The reading course, "Tutorial" in the app, appears above the game groups. It
+has five worlds. "Lean basics" is the original course of 44 lessons. "Read a
+specification", "Systems that change and fail" and "Audit a contract" add 61
+lessons and lead to the contract of a small message outbox, which learners
+read on their own. "First proofs" has four optional lessons. All 252 exercises
+have three progressive hints and feedback. The 111-entry Inventory, personal
+notes and review queue follow the reading style of AnTT Reader. No earlier
+Lean game is required, and notebooks from earlier versions keep their place.
+The course's progress is exported and imported together with the games'.
 
 The course teaches how to read definitions, types, binders, assumptions and
 conclusions, then laws inside records, claims about lists, possible histories,
@@ -140,10 +141,11 @@ defines, the next can use, and each gets Lean's answer: the output of `#eval`, `
   at the revisions built. The notices file has the license texts of every part, including
   the prebuilt Android libraries and the NDK's C++ runtime, whose source is not in the
   archive.
-- Progress is kept on the phone. From the menu you can export the progress of the games you
-  choose to one file and import it again (Export progress, Import progress), here or on
-  another phone; each game's progress is in the website's format, and a game's file from the
-  website can be imported too. Where a game's levels differ between the website and the version in the app,
+- Progress is kept on the phone. From the menu you can export the progress of the reading
+  course and of the games you choose to one file and import it again (Export progress, Import
+  progress), here or on another device. An import is merged with your existing progress, or
+  replaces it if you turn that off. Each game's progress is in the website's format, and a
+  game's file from the website can be imported too. Where a game's levels differ between the website and the version in the app,
   progress may not line up.
 - The app opens where you were: the level, world or game you last had open.
 - The inventory's links to the Mathlib documentation open in the app: it has doc-gen4's pages

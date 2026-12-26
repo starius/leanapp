@@ -7,6 +7,7 @@ const dist = process.env.LEAN_READER_DIST || new URL('../../build/reading/previe
 const course = JSON.parse(await readFile(dist + '/course.json', 'utf8'))
 const published = JSON.parse(await readFile(new URL('./published-0.10.2.json', import.meta.url), 'utf8'))
 const source = await readFile(new URL('../ui/app.js', import.meta.url), 'utf8')
+const rules = await readFile(new URL('../ui/notebook.js', import.meta.url), 'utf8')
 
 const key = e => e.items.map(i => i.group).join('')
 const misplaced = e => String((e.items[0].group + 1) % e.groups.length) + key(e).slice(1)
@@ -22,9 +23,10 @@ function reader() {
     localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) },
     URL, console, innerWidth: 1200,
   })
+  vm.runInContext(rules, context)
   vm.runInContext(source.slice(0, source.lastIndexOf('(async()=>')), context)
   context.input = course
-  vm.runInContext('data=input;lessons=data.chapters.flatMap(c=>c.lessons.map(l=>({...l,optional:!!c.optional})));lang="en";progress=blank();renderLesson=()=>{};toast=()=>{};', context)
+  vm.runInContext('useCourse(input);lang="en";progress=blank();renderLesson=()=>{};toast=()=>{};', context)
   const evaluate = text => JSON.parse(vm.runInContext('JSON.stringify(' + text + ')', context))
   return { context, evaluate, storage, run: text => vm.runInContext(text, context) }
 }
@@ -88,16 +90,102 @@ function oldNotebook(done, last = null) {
       exercises: Object.fromEntries(published[id].map(e => [e, exercise(true)])) }])) }
 }
 
-test('a notebook full of long notes can be imported again', () => {
+test('merging keeps everything that is finished on either side', () => {
+  const r = reader(), [a, b, c, d] = course.chapters.flatMap(x => x.lessons)
+  // Answers the first `n` questions of a lesson correctly, and the next one wrongly.
+  const answer = (lesson, n, wrong) => {
+    r.context.lessonId = lesson.id
+    r.run('active=lessons.find(l=>l.id===lessonId);record(active.id).read=true')
+    lesson.exercises.slice(0, n + (wrong ? 1 : 0)).forEach((e, i) => {
+      const [variable, bad, good] = attempts(e)
+      Object.assign(r.context, { index: i, value: i < n ? good : bad })
+      r.run(`exerciseIndex=index;selected=null;typedAnswer="";${variable}=value;check()`)
+    })
+  }
+  const notebook = work => { r.run('progress=blank()'); work(); return r.evaluate('progress') }
+  const mine = notebook(() => {
+    answer(a, a.exercises.length); answer(b, 0, true)
+    r.context.ids = [a.id, b.id, c.id]
+    r.run('progress.notes={[ids[0]]:"mine",[ids[1]]:"same",[ids[2]]:"start"};progress.seen=["type"];progress.size="large";record(ids[2])')
+  })
+  const theirs = notebook(() => {
+    answer(a, 0, true); answer(b, b.exercises.length); answer(c, 0, true); answer(d, 1)
+    r.context.ids = [a.id, b.id, c.id, d.id]
+    r.run('progress.notes={[ids[0]]:"theirs",[ids[1]]:"same",[ids[2]]:"start and more",[ids[3]]:"new"};progress.seen=["type",data.inventory[5].id];progress.language="ru";progress.last={id:ids[3],stage:"read",exerciseId:"read"}')
+  })
+  Object.assign(r.context, { mine, theirs })
+  const merged = r.evaluate('leanReaderNotebook(data).merge(validate(mine),validate(theirs))')
+  const first = l => l.exercises[0].id
+  assert.ok(merged.lessons[a.id].complete && merged.lessons[b.id].complete && !merged.lessons[c.id].complete)
+  assert.deepEqual(merged.lessons[a.id].exercises[first(a)].checked, true, 'a wrong answer never replaces a right one')
+  assert.deepEqual(merged.lessons[b.id].exercises, theirs.lessons[b.id].exercises, 'a right answer replaces a wrong one')
+  assert.deepEqual(merged.lessons[c.id].exercises, theirs.lessons[c.id].exercises, 'an answer fills an untouched question')
+  assert.equal(merged.lessons[c.id].due, theirs.lessons[c.id].due)
+  assert.deepEqual(merged.lessons[d.id], theirs.lessons[d.id])
+  assert.deepEqual(merged.notes, { [a.id]: 'mine\n\ntheirs', [b.id]: 'same', [c.id]: 'start and more', [d.id]: 'new' })
+  assert.deepEqual([merged.seen.length, merged.size, merged.language, merged.last.id], [theirs.seen.length, 'large', mine.language, mine.last.id])
+  r.context.merged = merged
+  assert.deepEqual(r.evaluate('leanReaderNotebook(data).merge(merged,validate(theirs))'), merged, 'the same file again changes nothing')
+  assert.deepEqual(r.evaluate('leanReaderNotebook(data).merge(merged,merged)'), merged)
+  // A device where the course was only opened continues where the file does.
+  assert.equal(r.evaluate('leanReaderNotebook(data).merge({...blank(),last:{id:mine.last.id,stage:"read",exerciseId:"read"}},validate(theirs))').last.id, d.id)
+})
+
+test('long notes for every lesson survive validation and merging', () => {
   const r = reader(), notes = course.chapters.flatMap(c => c.lessons).map(l => l.id)
-  r.context.saved = JSON.stringify({ ...r.evaluate('progress'), notes: Object.fromEntries(notes.map(id => [id, 'ж'.repeat(5000)])) }, null, 2)
-  assert.ok(Buffer.byteLength(r.context.saved) > 1000000)
-  const messages = [], button = {}
-  Object.assign(r.context, { messages, button })
-  r.run('document.querySelector=()=>button;modal=()=>messages.push("ask");toast=m=>messages.push(m);dismissModal=showSettings=()=>{};window.importProgressText(saved)')
-  assert.deepEqual([...messages], ['ask'])
-  button.onclick()
-  assert.equal(r.evaluate('Object.values(progress.notes).join("").length'), 5000 * notes.length)
+  r.context.saved = { ...r.evaluate('progress'), notes: Object.fromEntries(notes.map(id => [id, 'ж'.repeat(5000)])) }
+  for (const text of ['validate(saved)', 'leanReaderNotebook(data).merge(blank(),validate(saved))', 'leanReaderNotebook(data).merge(validate(saved),validate(saved))'])
+    assert.equal(Object.values(r.evaluate(text).notes).join('').length, 5000 * notes.length)
+  r.context.other = { ...r.context.saved, notes: { [notes[0]]: 'theirs' } }
+  assert.equal(r.evaluate('validate(leanReaderNotebook(data).merge(validate(saved),validate(other)))').notes[notes[0]], 'ж'.repeat(5000) + '\n\ntheirs', 'a full note is joined, not cut')
+  r.context.other.notes[notes[0]] = 'x'.repeat(99999)
+  assert.throws(() => r.run('leanReaderNotebook(data).merge(validate(saved),validate(other))'), /note length/, 'nothing is dropped silently')
+})
+
+test('a notebook that another page changed is not overwritten', () => {
+  for (const event of [true, false]) {
+    const r = reader(); let reloads = 0
+    r.context.location.reload = () => reloads++
+    r.context.document.visibilityState = 'visible'
+    r.run('save()'); assert.equal(reloads, 0)
+    // The other page's change may be stored before this page gets the storage event.
+    const imported = JSON.stringify({ ...r.evaluate('progress'), notes: { [lessonIds[0]]: 'imported' } })
+    r.storage.set('lean-reader-v1', imported)
+    if (event) r.run('stale=true')
+    r.run('progress.notes[lessons[0].id]="old copy";save()')
+    assert.equal(r.storage.get('lean-reader-v1'), imported); assert.equal(reloads, 1)
+  }
+})
+
+test('work that storage refuses is kept, exported and saved later', () => {
+  const r = reader(), set = r.context.localStorage.setItem, files = []; let reloads = 0
+  r.context.location.reload = () => reloads++
+  r.context.document.visibilityState = 'visible'
+  r.context.document.createElement = () => ({ click() { files.push([this.download, this.href]) } })
+  r.context.Blob = function (parts) { this.text = parts.join('') }
+  r.context.URL = { createObjectURL: blob => blob.text, revokeObjectURL() {} }
+  r.context.setTimeout = () => {}
+  r.storage.set('game_progress', JSON.stringify({ games: { 'g/a/b': { inventory: ['x'] } } }))
+  r.run('save()')
+  r.context.localStorage.setItem = () => { throw new Error('full') }
+  r.run('progress.notes[lessons[0].id]="unsaved";save()')
+  assert.equal(r.evaluate('unsaved&&!!window.onbeforeunload'), true)
+  r.run('exportUnsaved()')
+  const file = JSON.parse(files[0][1])
+  assert.match(files[0][0], /^lean-progress-\d{4}-\d\d-\d\d\.json$/)
+  assert.deepEqual([file.format, file.version, file.games['g/a/b'], file.games['lean-reader'].notes[lessonIds[0]]], ['lean-offline-progress', 1, { inventory: ['x'] }, 'unsaved'])
+  // Another page stores something meanwhile: neither side is lost, and nothing is reloaded.
+  r.storage.set('lean-reader-v1', JSON.stringify({ ...JSON.parse(r.storage.get('lean-reader-v1')), notes: { [lessonIds[1]]: 'imported' } }))
+  r.run('stale=true;readAgain()')
+  r.context.localStorage.setItem = set
+  r.run('save()')
+  assert.deepEqual(JSON.parse(r.storage.get('lean-reader-v1')).notes, { [lessonIds[0]]: 'unsaved', [lessonIds[1]]: 'imported' })
+  assert.deepEqual([reloads, r.evaluate('unsaved||!!window.onbeforeunload')], [0, false])
+})
+
+test('a bookmark or discovered terms are worth exporting, an untouched course is not', () => {
+  const r = reader(), has = change => r.evaluate(`(()=>{const n={...blank(),${change}};return leanReaderNotebook(data).hasProgress(n)})()`)
+  assert.deepEqual([has(''), has('size:"large"'), has('seen:[data.inventory[0].id]'), has('last:{id:lessons[0].id,stage:"read",exerciseId:"read"}')], [false, false, true, true])
 })
 
 test('a notebook from 0.10.2 keeps its place in the middle of the course', () => {
