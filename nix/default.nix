@@ -172,8 +172,30 @@ let
     inherit androidSdk aapt2 ndk appSrc;
     inputs = { inherit engine client console content docs credits; };
   };
+  # The iPhone version. Everything that is the same on every machine is made here,
+  # on Linux; the Mac compiles the engine and the app from it.
+  leanC = callPackage ./lean-c.nix {
+    inherit sources;
+    lean = lake.lean;
+    engineScripts = lib.fileset.toSource {
+      root = ../engine;
+      fileset = ../engine/patch-lean-sources.py;
+    };
+  };
+  # the app's own entry point to Lean's file worker, as C code
+  iosWorkerC = pkgs.runCommand "lean-offline-ios-worker-c" { nativeBuildInputs = [ lake.lean ]; } ''
+    mkdir $out
+    lean --root=${dir ../ios/lean} -c $out/LeanOfflineWorker.c ${dir ../ios/lean}/LeanOfflineWorker.lean
+  '';
+  iosEngineSources = callPackage ./ios-engine-sources.nix {
+    inherit sources leanC;
+    iosSources = lib.importJSON ./ios-sources.json;
+    workerC = iosWorkerC;
+  };
 in
 {
+  lean-c = leanC;
+  ios-engine-sources = iosEngineSources;
   inherit ndk aapt2 androidSdk mathlibCache engine client console reading contentMerged content docs credits apk;
   inherit web;
   web-nng4 = webNNG;
