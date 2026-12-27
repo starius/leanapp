@@ -135,7 +135,8 @@ def main():
         # The tools that sign the app for its owner replace the empty signature.
         link = [*cxx, *target, "-Wl,-export_dynamic", "-Wl,-dead_strip_dylibs", "-Wl,-headerpad,0x4000",
                 "-Wl,-adhoc_codesign", "-fobjc-link-runtime",
-                "-framework", "UIKit", "-framework", "WebKit", "-framework", "Foundation"]
+                "-framework", "UIKit", "-framework", "WebKit", "-framework", "Foundation",
+                "-framework", "CoreGraphics"]
     # first what is written for this app or adapted, as problems are likeliest there: Lean's C code
     # takes most of the time
     order = sorted(objects, key=lambda o: (not o.startswith((f"{out}/obj/app/", f"{out}/obj/engine/")), o.startswith(f"{out}/obj/stdlib/")))
