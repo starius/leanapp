@@ -120,6 +120,25 @@ class BundleTest(unittest.TestCase):
             self.assertNotEqual(bad.returncode, 0)
             self.assertIn('Engine/library commit mismatch', bad.stderr)
 
+class NativeBundlesTest(unittest.TestCase):
+    """The iPhone version: the page names the APK's bundles to the app"""
+    INDEX = {'bundles': [{'file': 'a.tar.xz', 'sha256': '0a', 'unpacked': 7}, {'file': 'b.tar.xz', 'sha256': '0b', 'unpacked': 9}],
+             'games': [{'owner': 'alice', 'repo': 'test', 'leanPath': ['x'], 'bundles': ['a.tar.xz', 'b.tar.xz']}],
+             'console': {'leanPath': ['y'], 'bundles': ['b.tar.xz']}}
+
+    def test_games_and_console_get_their_bundles(self):
+        games, console = [{'owner': 'Alice', 'repo': 'Test', 'leanPath': ['x']}], {'leanPath': ['y']}
+        self.assertEqual(package_web.native_bundles(self.INDEX, games, console),
+                         {'a.tar.xz': 'a.tar.xz 0a 7', 'b.tar.xz': 'b.tar.xz 0b 9'})
+        self.assertEqual(games[0]['bundles'], ['a.tar.xz', 'b.tar.xz'])
+        self.assertEqual(console['bundles'], ['b.tar.xz'])
+
+    def test_bundles_of_other_content_fail(self):
+        with self.assertRaisesRegex(SystemExit, 'test: the bundles are of other content'):
+            package_web.native_bundles(self.INDEX, [{'owner': 'alice', 'repo': 'test', 'leanPath': ['z']}], {'leanPath': ['y']})
+        with self.assertRaisesRegex(SystemExit, "console's bundles"):
+            package_web.native_bundles(self.INDEX, [], {'leanPath': ['z']})
+
 class ConsolePathTest(unittest.TestCase):
     """The APK's rule (content/console_path.py), which the web console shares."""
     def tree(self, tmp, units):

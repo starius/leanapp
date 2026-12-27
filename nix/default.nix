@@ -96,7 +96,7 @@ let
   '';
   webApp = lib.fileset.toSource {
     root = ../.;
-    fileset = lib.fileset.unions [ ../web ../engine ../LICENSE ../LICENSES.md ../credits/licenses.py
+    fileset = lib.fileset.unions [ ../web ../ios/pages ../ios/tests ../engine ../LICENSE ../LICENSES.md ../credits/licenses.py
                                    ../content/games.json ../content/console_path.py
                                    ../content/console_levels.py ../content/level_source.py
                                    ../credits/components.json
@@ -192,10 +192,32 @@ let
     iosSources = lib.importJSON ./ios-sources.json;
     workerC = iosWorkerC;
   };
+  # the web edition's pages for the app's web view, with the phone's layout
+  iosPages = callPackage ./ios-pages.nix {
+    inherit console content;
+    bundles = iosBundles;
+    client = webClient.override { ios = true; };
+    credits = webCredits.override { inherit iosEngineSources; };
+    appSources = lib.fileset.toSource {
+      root = ../.;
+      fileset = lib.fileset.unions [ ../web/package.py ../web/runtime ../web/boot.mjs
+        ../web/console-boot.mjs ../ios/pages ../content/games.json ../content/console_path.py
+        ../content/console_levels.py ../content/level_source.py ];
+    };
+  };
+  # the libraries as in the APK
+  iosBundles = pkgs.runCommand "lean-offline-ios-bundles" {
+    nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.numpy ])) ];
+  } ''
+    python3 ${dir ../content}/make_bundles.py --out ${content} --assets $out --jobs $NIX_BUILD_CORES
+    rm $out/*.src
+  '';
 in
 {
   lean-c = leanC;
   ios-engine-sources = iosEngineSources;
+  ios-bundles = iosBundles;
+  ios-pages = iosPages;
   inherit ndk aapt2 androidSdk mathlibCache engine client console reading contentMerged content docs credits apk;
   inherit web;
   web-nng4 = webNNG;

@@ -5,7 +5,8 @@ notices.txt is LICENSES.md, after a note on what the browser bundle has instead 
 native and Android parts, followed by the license texts of every part (as the APK's
 credits/make_credits.py writes it). credits.json lists the parts by the groups of
 credits/components.json, with that table's names, links, licenses and authors where it has an
-entry for the part; web/package.py adds the games. With --docgen (a bundle with the offline
+entry for the part; web/package.py adds the games. With --ios-sources instead of --engine-build and
+--emscripten: for the iPhone version, from what its engine is compiled from. With --docgen (a bundle with the offline
 documentation), doc-gen4 and MathJax are among the parts.
 """
 import argparse
@@ -24,17 +25,28 @@ of the APK's native libraries; it has no Android libraries. See the source repos
 and relinking instructions.
 '''
 
+IOS_NOTE = '''Lean Offline for iPhone
+
+The app has the client, the console, the games and their libraries of the APK described below, and
+Lean compiled for iOS into the app itself, with mini-gmp (part of GMP) and XZ Embedded instead of
+the APK's native libraries; it has no Android libraries. See ios/README.md in the source
+repository for building it, also with a changed mini-gmp.
+'''
+
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument('--client', type=Path, required=True)
-parser.add_argument('--engine-build', type=Path, required=True)
+parser.add_argument('--engine-build', type=Path)
 parser.add_argument('--games-src', type=Path, required=True)
 parser.add_argument('--games-config', type=Path,
                     default=Path(__file__).resolve().parents[1] / 'content/games.json')
-parser.add_argument('--emscripten', type=Path, required=True, help='Emscripten source/SDK directory containing LICENSE')
+parser.add_argument('--ios-sources', type=Path, help='nix/ios-engine-sources.nix')
+parser.add_argument('--emscripten', type=Path, help='Emscripten source/SDK directory containing LICENSE')
 parser.add_argument('--docgen', type=Path,
                     help='directory with doc-gen4 (its source) and mathjax-VERSION.tgz, for a bundle with the documentation')
 parser.add_argument('--out', type=Path, required=True)
 a = parser.parse_args()
+if bool(a.ios_sources) == bool(a.engine_build and a.emscripten):
+    parser.error('either --ios-sources or both --engine-build and --emscripten')
 root = Path(__file__).resolve().parents[1]
 table = json.loads((root / 'credits/components.json').read_text())
 comps = {c['id']: c for c in table['components']}
@@ -73,14 +85,19 @@ for f in sorted((a.client / 'client/src/assets/fonts').glob('LICENSE*')):
     notices.add(f'Font {f.name}', f.read_text())
     if c := by_key.get(('font', f.name.removeprefix('LICENSE-'))):
         component(c)
-tree('Lean 4.36.0', a.engine_build / 'lean4', comp=comps['lean'], version='4.36.0')
-tree('GMP 6.3.0', a.engine_build / 'gmp-6.3.0', comp=comps['gmp'], version='6.3.0')
-tree('Emscripten and its runtime', a.emscripten, 'https://emscripten.org', 'MIT and others')
-for f in sorted((a.emscripten / 'system/lib').rglob('*')):
-    if f.is_file() and f.name.upper().startswith(('LICENSE', 'COPYING', 'COPYRIGHT', 'NOTICE')):
-        notices.add('Emscripten runtime: ' + str(f.relative_to(a.emscripten)), f.read_text(errors='replace'))
-for directory in sorted((a.engine_build / 'stage').glob('**/libuv/src/libuv')):
-    tree('libuv', directory, comp=comps['libuv'])
+if a.ios_sources:
+    tree('Lean 4.36.0', a.ios_sources / 'lean-c', comp=comps['lean'], version='4.36.0')
+    tree('mini-gmp (GMP 6.3.0)', a.ios_sources / 'mini-gmp', comp=comps['gmp'], version='6.3.0')
+    tree('XZ Embedded', a.ios_sources / 'xz', 'https://github.com/tukaani-project/xz-embedded', '0BSD')
+else:
+    tree('Lean 4.36.0', a.engine_build / 'lean4', comp=comps['lean'], version='4.36.0')
+    tree('GMP 6.3.0', a.engine_build / 'gmp-6.3.0', comp=comps['gmp'], version='6.3.0')
+    tree('Emscripten and its runtime', a.emscripten, 'https://emscripten.org', 'MIT and others')
+    for f in sorted((a.emscripten / 'system/lib').rglob('*')):
+        if f.is_file() and f.name.upper().startswith(('LICENSE', 'COPYING', 'COPYRIGHT', 'NOTICE')):
+            notices.add('Emscripten runtime: ' + str(f.relative_to(a.emscripten)), f.read_text(errors='replace'))
+    for directory in sorted((a.engine_build / 'stage').glob('**/libuv/src/libuv')):
+        tree('libuv', directory, comp=comps['libuv'])
 for game in json.loads(a.games_config.read_text())['games']:
     candidates = [a.games_src / f"{game['owner']}__{game['repo']}",
                   a.games_src / f"{game['repo']}-{game['commit'][:12]}"]
@@ -132,7 +149,8 @@ groups['npm'] = npm
 order = [g for g in table['groups'] if g != 'games']  # web/package.py adds the games
 order += sorted(set(groups) - set(order))
 a.out.mkdir(parents=True, exist_ok=True)
-note = BROWSER_NOTE if a.docgen else BROWSER_NOTE + 'This bundle has no offline documentation (doc-gen4, MathJax).\n'
+note = IOS_NOTE if a.ios_sources else BROWSER_NOTE
+if not a.docgen: note += 'This bundle has no offline documentation (doc-gen4, MathJax).\n'
 (a.out / 'notices.txt').write_text(notices.render(note + '\n' + (root / 'LICENSES.md').read_text()))
 (a.out / 'credits.json').write_text(json.dumps(
     {'groups': [{'id': g, 'entries': list(groups[g].values())} for g in order if groups.get(g)]},

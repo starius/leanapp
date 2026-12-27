@@ -49,7 +49,7 @@ FIXTURE = {
 
 
 class PatchClientTest(unittest.TestCase):
-    def run_on(self, files, runs=1):
+    def run_on(self, files, runs=1, options=()):
         """Runs the script `runs` times on `files`: the last result and the files after it"""
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / 'client/src'
@@ -57,7 +57,7 @@ class PatchClientTest(unittest.TestCase):
                 (src / name).parent.mkdir(parents=True, exist_ok=True)
                 (src / name).write_text(text)
             for _ in range(runs):
-                result = subprocess.run([sys.executable, str(PATCH), tmp], capture_output=True, text=True)
+                result = subprocess.run([sys.executable, str(PATCH), tmp, *options], capture_output=True, text=True)
             return result, {name: (src / name).read_text() for name in files}
 
     def test_a_second_run_succeeds_and_changes_nothing(self):
@@ -98,6 +98,19 @@ class PatchClientTest(unittest.TestCase):
             self.assertEqual(text.count('WebAssembly'), 1, language)  # no other group changed
         self.assertEqual(titles['en'], '"WebAssembly runtime and libraries"')
         self.assertEqual(len(set(titles.values())), len(LANGUAGES))
+
+    def test_the_iphone_keeps_the_phone_s_layout_and_texts(self):
+        result, patched = self.run_on(FIXTURE, options=['--ios'])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(patched['state/preferences-atoms.ts'], FIXTURE['state/preferences-atoms.ts'])
+        self.assertIn("new URL('reading/index.html', document.baseURI)", patched['LandingPage/LandingPage.tsx'])
+        self.assertIn('on this device', patched['translations/en.ts'])
+        for language in LANGUAGES:
+            text = patched[f'translations/{language}.ts']
+            self.assertNotIn('WebAssembly', text, language)
+            # only the title of the APK's libraries, a group that the iPhone's credits do not have
+            named = [line.strip() for line in text.split('\n') if re.search('Android|안드로이드', line)]
+            self.assertEqual([line.split(':')[0] for line in named], ['android'], language)
 
     def test_missing_and_repeated_targets_fail(self):
         for text, matches in [("  layout: 'auto',\n", 0), ("  layout: 'mobile',\n  layout: 'mobile',\n", 2)]:

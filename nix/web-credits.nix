@@ -4,11 +4,15 @@
 # from the sources nix/credits.nix links for the APK.
 { lib, runCommand, buildNpmPackage, fetchFromGitHub, fetchurl, nodejs, python3
 , client, clientPatches, sources, webSources, emscripten, lake, appSources
-, games ? sources.games, withDocs ? false }:
+, games ? sources.games, withDocs ? false
+  # for the iPhone version: what its engine is compiled from, instead of the browser's engine
+, iosEngineSources ? null }:
 let
   gh = import ./source.nix { inherit lib fetchFromGitHub; };
   layout = runCommand "lean-offline-web-notices-sources" { } (''
-    mkdir -p $out/engine/stage/libuv/src $out/games
+    mkdir -p $out/games
+  '' + lib.optionalString (iosEngineSources == null) ''
+    mkdir -p $out/engine/stage/libuv/src
     ln -s ${gh sources.lean.src} $out/engine/lean4
     tar xf ${fetchurl { inherit (sources.gmp) url hash; }} -C $out/engine
     ln -s ${gh webSources.libuv} $out/engine/stage/libuv/src/libuv
@@ -40,8 +44,9 @@ buildNpmPackage {
   buildPhase = ''
     runHook preBuild
     python3 ${appSources}/web/make-notices.py --client . \
-      --engine-build ${layout}/engine --games-src ${layout}/games \
-      --emscripten ${emscripten}/share/emscripten \
+      --games-src ${layout}/games ${if iosEngineSources != null
+        then "--ios-sources ${iosEngineSources}"
+        else "--engine-build ${layout}/engine --emscripten ${emscripten}/share/emscripten"} \
       ${lib.optionalString withDocs "--docgen ${layout}/docgen"} --out $out
     runHook postBuild
   '';

@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-KEYS = {'check_stopped': 'checkStopped', 'copied': 'copied'}
+KEYS = {'check_stopped': 'checkStopped', 'copied': 'copied', 'preparing_title': 'preparing'}
 
 
 def android(lang):

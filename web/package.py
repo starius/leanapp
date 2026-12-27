@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Assemble a static directory with the desktop client, wasm64 Lean and game libraries."""
+"""Assemble a static directory with the desktop client, wasm64 Lean and game libraries.
+
+With --bundles instead of --engine: the pages of the iPhone version (ios/), where the app runs Lean
+and has the libraries as the APK's bundles.
+"""
 import argparse
 import gzip
 import hashlib
@@ -67,18 +71,35 @@ def content_version(out):
             digest.update(hashlib.file_digest(source, 'sha256').digest())
     return digest.hexdigest()[:16]
 
+# parts of the web runtime that only the browser's engine needs
+BROWSER_RUNTIME = ('lean-worker.js', 'library-fs.js', 'library-worker.mjs', 'transport-worker.mjs', 'ring.mjs', 'browser-support.mjs')
+
+def native_bundles(index, games, console):
+    """Adds the names of their bundles to the games and the console; returns {name: 'FILE SHA256
+    UNPACKED_BYTES'}, as ios/engine/lean-offline.h takes them"""
+    entries = {f"{g['owner']}/{g['repo']}".lower(): g for g in index['games']}
+    for game in games:
+        entry = entries[f"{game['owner']}/{game['repo']}".lower()]
+        if entry['leanPath'] != game['leanPath']: sys.exit(f"{entry['repo']}: the bundles are of other content")
+        game['bundles'] = entry['bundles']
+    if index['console']['leanPath'] != console['leanPath']: sys.exit("The console's bundles are of other content")
+    console['bundles'] = index['console']['bundles']
+    return {b['file']: f"{b['file']} {b['sha256']} {b['unpacked']}" for b in index['bundles']}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--client', type=Path, required=True, help='built desktop client/dist')
-    parser.add_argument('--engine', type=Path, required=True, help='engine/build-lean-web.sh output')
+    engines = parser.add_mutually_exclusive_group(required=True)
+    engines.add_argument('--engine', type=Path, help='engine/build-lean-web.sh output')
+    engines.add_argument('--bundles', type=Path, help="the index.json of the APK's bundles (content/make_bundles.py)")
     parser.add_argument('--content', type=Path, required=True, help='content/build_game.py output (unpacked tree)')
     parser.add_argument('--credits', type=Path, required=True, help='credits/make_credits.py output')
     parser.add_argument('--docs', type=Path)
     parser.add_argument('--console', type=Path, required=True, help='console/build-console.sh output')
     parser.add_argument('--out', type=Path, required=True, help='new, empty output directory')
     args = parser.parse_args()
-    engine = json.loads((args.engine / 'engine.json').read_text())
-    if engine.get('pointerBits') != 64 or not engine.get('gmp'):
+    engine = json.loads((args.engine / 'engine.json').read_text()) if args.engine else None
+    if engine and (engine.get('pointerBits') != 64 or not engine.get('gmp')):
         parser.error('The packaged libraries require a 64-bit GMP engine.')
     games = json.loads((args.content / 'games.json').read_text())
     catalog_spec = json.loads((HERE.parent / 'content/games.json').read_text())
@@ -88,29 +109,34 @@ def main():
         game['credits'] = dict(spec['credits'], url=spec['url']) if spec.get('credits') else None
     if not games: parser.error('No games built')
     for game in games:
-        if game['leanGithash'] != engine['leanGithash']:
+        if engine and game['leanGithash'] != engine['leanGithash']:
             parser.error(f"Engine/library commit mismatch: {game['owner']}/{game['repo']}")
     for f in ('lean.js', 'lean.wasm'):
-        if not (args.engine / f).is_file(): parser.error(f'Missing engine: {f}')
+        if engine and not (args.engine / f).is_file(): parser.error(f'Missing engine: {f}')
     if args.out.exists() and any(args.out.iterdir()): parser.error('--out must be empty (to avoid stale engine/library files)')
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     copy_tree(args.client, out, dirs_exist_ok=True)
     copy_tree(HERE / 'runtime', out / 'runtime')
-    # Stable content URLs let the browser cache the large engine across worker
-    # restarts/reloads. Hash both files: a glue-only fix must change the URL too.
-    engine_hash = hashlib.sha256()
-    for name in ('lean.js', 'lean.wasm'):
-        engine_hash.update(name.encode() + b'\0')
-        with (args.engine / name).open('rb') as source:
-            while chunk := source.read(1024 * 1024): engine_hash.update(chunk)
-    engine_path = f'engine/{engine_hash.hexdigest()}/'
-    copy_tree(args.engine, out / engine_path)
-    for f in ('boot.mjs', 'console-boot.mjs', 'service-worker.mjs', 'serve.py'):
-        shutil.copyfile(HERE / f, out / f)
+    engine_path = None
+    for f in ('boot.mjs', 'console-boot.mjs'): shutil.copyfile(HERE / f, out / f)
+    if engine:
+        # Stable content URLs let the browser cache the large engine across worker
+        # restarts/reloads. Hash both files: a glue-only fix must change the URL too.
+        engine_hash = hashlib.sha256()
+        for name in ('lean.js', 'lean.wasm'):
+            engine_hash.update(name.encode() + b'\0')
+            with (args.engine / name).open('rb') as source:
+                while chunk := source.read(1024 * 1024): engine_hash.update(chunk)
+        engine_path = f'engine/{engine_hash.hexdigest()}/'
+        copy_tree(args.engine, out / engine_path)
+        for f in ('service-worker.mjs', 'serve.py'): shutil.copyfile(HERE / f, out / f)
+        shutil.copyfile(HERE / 'README-bundle.txt', out / 'README.txt')
+    else:
+        for f in BROWSER_RUNTIME: (out / 'runtime' / f).unlink()
+        for path in (HERE.parent / 'ios/pages').glob('*.mjs'): shutil.copyfile(path, out / 'runtime' / path.name)
     for f in ('credits.json', 'notices.txt'):
         shutil.copyfile(args.credits / f, out / f)
-    shutil.copyfile(HERE / 'README-bundle.txt', out / 'README.txt')
     credits = json.loads((out / 'credits.json').read_text())
     credits['games'] = [dict(g.get('credits') or {}, id=f"{g['owner']}/{g['repo']}", title=g['title']) for g in games]
     (out / 'credits.json').write_text(json.dumps(credits, ensure_ascii=False))
@@ -122,11 +148,11 @@ def main():
     (out / 'console/index.html').write_text(console_index)
     font = next((out / 'assets').glob('JuliaMono-Regular*.ttf'))
     shutil.copyfile(font, out / 'console/JuliaMono-Regular.ttf')
-    with (out / 'console/console.css').open('a') as css:
-        css.write('\nbody{font-size:16px}\n@media(min-width:1000px){#return,#status,#log,#continue-bar{margin-right:420px}#input-area{position:fixed;right:0;top:48px;bottom:0;width:420px;border-left:1px solid var(--line)}#input{min-height:240px}}\n')
+    if engine:
+        with (out / 'console/console.css').open('a') as css: css.write('\nbody{font-size:16px}\n@media(min-width:1000px){#return,#status,#log,#continue-bar{margin-right:420px}#input-area{position:fixed;right:0;top:48px;bottom:0;width:420px;border-left:1px solid var(--line)}#input{min-height:240px}}\n')
     if args.docs: shutil.copytree(args.docs, out / 'docs')
     tree = args.content / 'tree'
-    (out / 'packs').mkdir()
+    if engine: (out / 'packs').mkdir()
     units = {}
     library_index = {'version': 1, 'packs': {}, 'files': {}}
     def pack_unit(unit, game_dir=None):
@@ -142,7 +168,7 @@ def main():
     for game in games:
         game['group'] = order.get(f"{game['owner']}/{game['repo']}".lower(), (999, 999, None))[2]
         game['packs'] = []
-        for unit in [*game['leanPath'], game['dir']]:
+        for unit in [*game['leanPath'], game['dir']] if engine else []:
             game['packs'].extend(pack_unit(unit, game['dir']))
         # Static API files and sources, outside the compressed engine filesystem.
         shutil.copytree(tree / game['dir'], out / 'content' / game['dir'],
@@ -160,17 +186,28 @@ def main():
     console_path = console_lean_path(tree)
     console = {
         'dir': 'console', 'options': {}, 'leanPath': console_path,
-        'packs': sorted({pack for unit in console_path for pack in pack_unit(unit)}),
+        'packs': sorted({pack for unit in console_path if engine for pack in pack_unit(unit)}),
     }
-    (out / 'library-index.json').write_text(json.dumps(library_index, separators=(',', ':')))
+    if engine: (out / 'library-index.json').write_text(json.dumps(library_index, separators=(',', ':')))
     manifest = {'engine': engine, 'enginePath': engine_path, 'clientEntry': client_entry, 'games': games, 'console': console, 'hasDocs': bool(args.docs), 'libraryIndex': 'library-index.json',
                 'contentVersion': content_version(out)}
+    if not engine:
+        manifest['bundles'] = native_bundles(json.loads(args.bundles.read_text()), games, console)
+        for page in ('index.html', 'console/index.html', 'reading/index.html'):
+            if not (out / page).is_file(): continue
+            html = (out / page).read_text()
+            # iOS would zoom in on each text field with small text
+            html, count = re.subn(r'(<meta\s+name="viewport"\s+content=")[^"]*"', r'\1width=device-width, initial-scale=1, maximum-scale=1"', html)
+            if count != 1: parser.error(f'{page}: {count} viewports')
+            if page == 'reading/index.html':
+                html = html.replace('<head>', '<head><script type="module" src="../runtime/page.mjs"></script>', 1)
+            (out / page).write_text(html)
     (out / 'runtime.json').write_text(json.dumps(manifest, indent=1))
     pwa = json.loads((out / 'manifest.json').read_text())
     pwa.update(name='Lean Offline', short_name='Lean Offline', start_url='./', scope='./', id='./')
     for icon in pwa.get('icons', []): icon['src'] = icon['src'].lstrip('/')
     (out / 'manifest.json').write_text(json.dumps(pwa, indent=1))
     print(f'Static bundle: {out.resolve()}')
-    print(f'Run: python3 {out / "serve.py"} {out}')
+    if engine: print(f'Run: python3 {out / "serve.py"} {out}')
 
 if __name__ == '__main__': main()

@@ -70,7 +70,7 @@ export function installConsole(base, manifest) {
         state.note = { id: noteId, kind: 'stopped' }
       }
     }
-    generation++; engine.stop()
+    generation++; engine.stop(); state.install = null
     state.commands.forEach(c => { c.checked = false })
     state.waiting = !!state.commands.length; state.busy = null; state.phase = 'stopped'
   }
@@ -104,10 +104,14 @@ export function installConsole(base, manifest) {
     state.busy = kind; state.phase = 'starting'; state.error = null; started = Date.now(); push()
     try {
       const uri = 'file:///content/console/Console.lean'
+      engine.onInstall = progress => {
+        if (generation !== token) return
+        state.phase = 'installing'; state.install = progress; push()
+      }
       await engine.open(libraries(), uri)
       if (generation !== token) return
       const version = ++engine.version
-      state.phase = 'loading'; push()
+      state.phase = 'loading'; state.install = null; push()
       const text = headerOnly ? state.header + '\n' : sourceDocument()
       if (version === 1) engine.lsp.notify('textDocument/didOpen', { textDocument: { uri, languageId: 'lean4', version, text }, dependencyBuildMode: 'never' })
       else engine.lsp.notify('textDocument/didChange', { textDocument: { uri, version }, contentChanges: [{ text }] })

@@ -18,7 +18,8 @@ export function installApi(base, manifest) {
   window.fetch = async (resource, init) => {
     const request = new Request(resource, init)
     const url = new URL(request.url)
-    if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return fetchFile(request)
+    // not by the origin, which is "null" for the iPhone app's own addresses
+    if (url.protocol !== location.protocol || url.host !== location.host || !url.pathname.startsWith('/api/')) return fetchFile(request)
     try {
       const p = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
       if (request.method === 'GET') {

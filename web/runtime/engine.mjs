@@ -72,7 +72,7 @@ export class BrowserEngine {
     await this.stopping
     if (this.opening !== token) throw new SupersededError('Lean startup was superseded')
     this.opening = null
-    const worker = this.worker = new Worker(new URL('runtime/lean-worker.js', this.base))
+    const worker = this.worker = this.createWorker()
     this.game = game; this.uri = uri; this.version = 0
     await new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -85,6 +85,7 @@ export class BrowserEngine {
         if (this.worker !== worker) return
         if (data.type === 'error') this.fail(new Error(data.error))
         else if (data.type === 'log') console.debug('[Lean]', data.text)
+        else if (data.type === 'install') this.onInstall({ done: data.done, total: data.total })
         else if (data.type === 'ready') {
           const port = this.port = data.port
           const decoder = new TextDecoder()
@@ -113,12 +114,18 @@ export class BrowserEngine {
           resolve()
         }
       }
-      const packs = [...new Set(game.packs)]
+      const packs = [...new Set(game.packs ?? [])]
       try {
         worker.postMessage({ type: 'start', base: this.base.href, game, uri, packs, libraryIndex: this.manifest.libraryIndex, enginePath: this.manifest.enginePath })
       } catch (error) { this.fail(error) }
     })
   }
+  /** The iPhone version runs Lean outside of the page (ios/pages/native-worker.mjs) */
+  createWorker() {
+    return globalThis.leanOfflineCreateWorker?.(this.manifest) ?? new Worker(new URL('runtime/lean-worker.js', this.base))
+  }
+  /** The libraries are being unpacked, once after installing the app (iPhone) */
+  onInstall = () => {}
   fail(error) { this.stop(error) }
   /**
    * Stops Lean. With `cancelQueued` the waiting check fails with `error` too: a deliberate stop
