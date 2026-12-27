@@ -2,6 +2,7 @@
 // on Linux and the app itself in the simulator (ios/tests/simulator.sh): it is the body of an async
 // function that each page runs anew until `result` is there. `state` lasts over the pages; `saved`
 // has the files that the pages saved, `copied` the texts that they copied.
+// The app's data must be new: a level that is solved already has no input field.
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 const screenshot = async name => { webkit.messageHandlers.leanOffline.postMessage({ type: 'screenshot', name }); await sleep(2000) }
 const until = async (what, f, seconds = 60) => {
@@ -93,7 +94,7 @@ if (step === 'back') {
 }
 
 if (step === 'end') {
-  equal(JSON.stringify(saved), JSON.stringify([{ name: 'file.json', text: 'content' }]), 'saved files')
+  equal(saved.map(file => `${file.name}: ${file.text}`).join(), 'file.json: content', 'saved files')
   equal(copied.at(-1), 'copied text', 'clipboard')
   return { state, result: 'all pages work' }
 }

@@ -52,7 +52,9 @@ while true; do
     if grep -q 'SELF-TEST PASSED' "$log"; then result=0; break; fi
     if grep -q 'SELF-TEST FAILED' "$log"; then break; fi
   fi
-  if ! xcrun simctl spawn "$device" launchctl list | grep -q $id; then echo "the app has ended"; sleep 10; break; fi
+  # not through a pipe: grep -q ends at the first match, and the broken pipe would count as a failure
+  running=$(xcrun simctl spawn "$device" launchctl list || true)
+  if [[ $running != *"$id"* ]]; then echo "the app has ended"; sleep 10; break; fi
   if [ $(($(date +%s) - begin)) -gt 1200 ]; then echo "no result in 20 minutes"; break; fi
 done
 xcrun simctl io "$device" screenshot "$out/last.png" 2>/dev/null || true

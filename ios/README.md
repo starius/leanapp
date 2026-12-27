@@ -8,9 +8,10 @@ account.
 It needs iOS 17 or later. Unpacked libraries take 1.1 GB for the first game and up to 3.3 GB
 once all games were opened, beside the app's own 0.8 GB.
 
-**State:** new. The engine and the pages were tested on Linux ([Tests](#tests)). Until a run of
-the GitHub workflow is green, the build on a Mac is untested, and so is everything on a real
-iPhone.
+**State:** new. The engine and the pages were tested on Linux ([Tests](#tests)). On 2026-12-27
+GitHub's Mac built the app with Xcode 26.6, and in the simulator (iOS 26.5) it solved a level,
+answered in the console, went back to a level and opened the course. It has not run on a real
+iPhone yet.
 
 ## Get the app file from GitHub
 

@@ -2353,7 +2353,9 @@ open risks. [ios/README.md](ios/README.md) describes the result; these are the r
 
 Checked on Linux: the engine with the levels' reference proofs, the console, endless loops, 9000
 starts and stops, moved and interrupted unpacking, and a walk through the pages in WebKitGTK.
-Apple's compiler, the simulator and a real iPhone were not available here.
+The first complete build on GitHub's Mac (Xcode 26.6, 2026-12-27) took 10 minutes. The same walk
+worked in the simulator (iOS 26.5) up to its last check, which failed by a mistake of the test.
+A real iPhone has not been tried.
 
 ## Milestones
 
