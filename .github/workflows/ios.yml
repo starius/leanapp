@@ -29,7 +29,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
-      - run: nix build .#ios --print-build-logs
+      - run: nix build .#ios --print-build-logs 2>&1 | tee build.log
+        shell: bash  # with pipefail
+      - run: ios/tests/annotate.sh "Build of the app" build.log
+        if: failure()
       - run: mkdir out && cp result/*.ipa out/ && ls -l out
       - uses: actions/upload-artifact@v7
         with:
@@ -46,8 +49,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
-      - run: nix build .#ios-simulator --print-build-logs
-      - run: ios/tests/simulator.sh result/LeanOffline.app out
+      - run: nix build .#ios-simulator --print-build-logs 2>&1 | tee build.log
+        shell: bash  # with pipefail
+      - run: ios/tests/simulator.sh result/LeanOffline.app out 2>&1 | tee test.log
+        shell: bash
+      - run: |
+          if [ -f test.log ]; then ios/tests/annotate.sh "Test in the simulator" test.log
+          else ios/tests/annotate.sh "Build for the simulator" build.log; fi
+        if: failure()
       - uses: actions/upload-artifact@v7
         if: always()
         with:

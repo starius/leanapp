@@ -136,11 +136,14 @@ def main():
         link = [*cxx, *target, "-Wl,-export_dynamic", "-Wl,-dead_strip_dylibs", "-Wl,-headerpad,0x4000",
                 "-Wl,-adhoc_codesign", "-fobjc-link-runtime",
                 "-framework", "UIKit", "-framework", "WebKit", "-framework", "Foundation"]
+    # first what is written for this app or adapted, as problems are likeliest there: Lean's C code
+    # takes most of the time
+    order = sorted(objects, key=lambda o: (not o.startswith((f"{out}/obj/app/", f"{out}/obj/engine/")), o.startswith(f"{out}/obj/stdlib/")))
     lines += ["rule link", f"  command = {quote(link)} -o $out @$out.rsp", "  rspfile = $out.rsp",
               "  rspfile_content = $in", "  description = LINK $out",
-              f"build {path(result)}: link {' '.join(map(path, objects))}", f"default {path(result)}", ""]
+              f"build {path(result)}: link {' '.join(map(path, order))}", f"default {path(result)}", ""]
     (out / "build.ninja").write_text("\n".join(lines))
-    subprocess.run(["ninja", "-f", out / "build.ninja", f"-j{args.jobs}"], check=True)
+    subprocess.run(["ninja", "-f", out / "build.ninja", f"-j{args.jobs}", "-k20"], check=True)  # several problems at once
     print(f"{result}: {result.stat().st_size / 1e6:.0f} MB")
 
 
