@@ -70,11 +70,20 @@ test('silent tactic failure is an error; comments and quoted names do not count 
   assert.equal(result.steps[1].diagnostics[0].severity, 1)
 })
 
-const { levelImports } = await import('../runtime/engine.mjs')
+const { levelHeader, levelImports } = await import('../runtime/engine.mjs')
 test('levels with equal plain imports reuse a document; richer headers stay separate', () => {
   assert.deepEqual(levelImports('import Game.Metadata\nimport Game.MyNat\nWorld "Tutorial"\nLevel 1'), ['Game.Metadata', 'Game.MyNat'])
   assert.deepEqual(levelImports('-- comment\nimport Game.Metadata -- note\nimport Game.MyNat\nLevel 2'), ['Game.Metadata', 'Game.MyNat'])
   for (const header of ['module\nimport X', '/- comment -/\nimport X', 'import X Y\nLevel 1', 'public import X\nLevel 1']) assert.equal(levelImports(header), null)
+})
+test('levels share a document only with the same text up to the last import', () => {
+  assert.equal(levelHeader('import A\nimport B -- note\n\nLevel 1\nimport C'), 'import A\nimport B')
+  assert.equal(levelHeader('import A\nimport B\nWorld "W"\nLevel 2'), 'import A\nimport B')
+  // Lean's worker would end at the change from one of these to another
+  assert.equal(levelHeader('\nimport A\nLevel 3'), '\nimport A')
+  assert.equal(levelHeader('-- comment\nimport A\nLevel 4'), '-- comment\nimport A')
+  assert.equal(levelHeader('World "W"\nLevel 1'), '')
+  assert.equal(levelHeader('public import X\nLevel 1'), null)
 })
 
 test('start errors give the same browser advice', async () => {

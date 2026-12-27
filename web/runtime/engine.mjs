@@ -24,6 +24,22 @@ export function levelImports(source) {
   return null
 }
 
+/**
+ * The source up to its last import, null as `levelImports`. Lean's worker ends when a new text of
+ * its document differs there, be it only by a blank line: levels share one if this is the same.
+ */
+export function levelHeader(source) {
+  if (levelImports(source) === null) return null
+  let start = 0, end = 0
+  for (const line of source.split('\n')) {
+    const imported = /^\s*import[ \t]+\S+/.exec(line)
+    if (imported) end = start + imported[0].length
+    else if (line.trim() && !line.trim().startsWith('--')) break
+    start += line.length + 1
+  }
+  return source.slice(0, end)
+}
+
 // Give the owner a chance to terminate its pthreads and I/O workers first.
 // A blocked or crashed owner may never service the stop message.
 function shutdownWorker(worker) {
@@ -155,8 +171,7 @@ export class BrowserEngine {
     const source = await readText(`${game.dir}/${module}`)
     checkCurrent()
     const sourceUri = `file:///content/${game.dir}/${module}`
-    const imports = levelImports(source)
-    const key = JSON.stringify([game.dir, imports === null ? module : imports])
+    const key = JSON.stringify([game.dir, levelHeader(source) ?? { module }])
     if (!this.documentUris.has(key)) this.documentUris.set(key, sourceUri)
     const uri = this.documentUris.get(key)
     const steps = tactics.map(t => t.trimEnd().split('\n')).filter(lines => lines.some(l => l.trim()))
