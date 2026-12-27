@@ -1,0 +1,56 @@
+# Builds the iPhone app and keeps it with the run: the run's page has it under "Artifacts".
+# See ios/README.md, also for installing it.
+name: iPhone app
+
+on:
+  push:
+    branches: ["**"]  # not for tags, such as that of the archives' release
+    paths:
+      - ios/**
+      - nix/ios.nix
+      - nix/ios-inputs.json
+      - flake.*
+      - android/version.properties
+      - .github/workflows/ios.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: App for iPhones
+    runs-on: macos-26
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix build .#ios --print-build-logs
+      - run: mkdir out && cp result/*.ipa out/ && ls -l out
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/*.ipa
+          # the .ipa itself, not a zip file around it
+          archive: false
+          if-no-files-found: error
+
+  # Whether the app starts and Lean answers in it, as far as the simulator shows that
+  simulator:
+    name: Test in the simulator
+    runs-on: macos-26
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix build .#ios-simulator --print-build-logs
+      - run: ios/tests/simulator.sh result/LeanOffline.app out
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: simulator-test
+          path: out
+          if-no-files-found: ignore

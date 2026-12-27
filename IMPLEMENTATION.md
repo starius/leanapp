@@ -2330,6 +2330,31 @@ Choice 4 induction returned errors and no inner hints for the incomplete branche
 revised commands were checked through the native proof API. No client, browser or device was
 run.
 
+## The iPhone version (December 2026)
+
+The [feasibility note](research/ios-feasibility-2026-12-26.md) left memory and addresses as the
+open risks. [ios/README.md](ios/README.md) describes the result; these are the reasons behind it.
+
+- **Lean in the app's process.** iOS lets no app start a program. `ios/lean/LeanOfflineWorker.lean`
+  calls Lean's file worker with streams of the app. Between two workers the app waits until no
+  task is left, resets the interpreter and ends Lean's task manager. Deleting the task manager
+  while tasks were waiting had crashed (`deactivate_promise` after `del_task_manager`) and leaked
+  95 MB at every second or third stop.
+- **C code instead of a cross-built Lean.** `nix/lean-c.nix` takes the C code that Lean's own
+  compiler writes for the pinned version, so that the Mac needs only Xcode, Ninja and Python.
+- **Images of the libraries.** An `.olean` file records the address it is mapped at. The app
+  joins the files of each bundle, corrects their pointers for a free address and maps the result
+  read-only. After a game, 28 to 80 MB remained in use in the tests on Linux.
+- **Inputs from a release.** The games and Mathlib take hours to build and gigabytes of disk,
+  more than a hosted Mac has. Linux packs them (`nix build .#ios-inputs`), and the Mac's build
+  downloads them by hash.
+- **One language for the shell.** `ios/app/main.mm` is Objective-C++, compiled by the same script
+  as the engine, so there is no Xcode project.
+
+Checked on Linux: the engine with the levels' reference proofs, the console, endless loops, 9000
+starts and stops, moved and interrupted unpacking, and a walk through the pages in WebKitGTK.
+Apple's compiler, the simulator and a real iPhone were not available here.
+
 ## Milestones
 
 - **M0 — plan approved** by both reviewers (this document).
@@ -2359,6 +2384,7 @@ engine/    scripts + patches: cross-compile Lean for Android
 content/   scripts: build games, collect olean closures, pack assets, catalog
 client/    build-client.sh and the patch for the lean4game client
 console/   the Lean console's page and build-console.sh
+ios/       the iPhone version: engine, app, its pages' scripts, tests
 scripts/   build-apk.sh: assemble the APK (apk-inputs.sh, Gradle, check-apk.sh)
 tools/     tests and gates (device, differential checks), source archive
 flake.nix  the Nix build (`nix build .`) for x86_64 and aarch64 Linux hosts

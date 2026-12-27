@@ -18,7 +18,8 @@ The APK is assembled from six parts, each built from pinned sources:
 
 The standalone desktop browser targets are described in [web/README.md](web/README.md#with-nix):
 `nix build .#web` builds the full catalog and `nix build .#web-nng4` builds a smaller
-Natural Number Game bundle. The default target below remains the Android APK.
+Natural Number Game bundle. The iPhone app, whose last step runs on a Mac, is described in
+[ios/README.md](ios/README.md). The default target below remains the Android APK.
 The local server started by `nix run .#web-nng4` disables HTTP caching so rebuilt
 files are refreshed even though Nix gives outputs fixed timestamps.
 

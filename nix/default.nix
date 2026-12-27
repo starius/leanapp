@@ -172,8 +172,8 @@ let
     inherit androidSdk aapt2 ndk appSrc;
     inputs = { inherit engine client console content docs credits; };
   };
-  # The iPhone version. Everything that is the same on every machine is made here,
-  # on Linux; the Mac compiles the engine and the app from it.
+  # The iPhone version (ios/README.md). Everything that is the same on every machine is made here,
+  # on Linux; the Mac compiles the engine and the app from it (nix/ios.nix).
   leanC = callPackage ./lean-c.nix {
     inherit sources;
     lean = lake.lean;
@@ -212,12 +212,14 @@ let
     python3 ${dir ../content}/make_bundles.py --out ${content} --assets $out --jobs $NIX_BUILD_CORES
     rm $out/*.src
   '';
+  iosInputs = callPackage ./ios-inputs.nix { inherit iosBundles iosPages iosEngineSources; };
 in
 {
   lean-c = leanC;
   ios-engine-sources = iosEngineSources;
   ios-bundles = iosBundles;
   ios-pages = iosPages;
+  ios-inputs = iosInputs;
   inherit ndk aapt2 androidSdk mathlibCache engine client console reading contentMerged content docs credits apk;
   inherit web;
   web-nng4 = webNNG;

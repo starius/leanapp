@@ -193,6 +193,12 @@ its README for build instructions and the current verification requirements.
 Libraries use a browser disk cache to reduce RAM use; the engine runs entirely
 inside the browser and needs no external proof-checking backend.
 
+## iPhone version
+
+[`ios/`](ios/README.md) builds an app for your own iPhone or iPad, on GitHub or on any Mac with
+Nix and Xcode. It is not in the App Store: you sign and install the file with your own Apple
+account. It is new, and has not run on an iPhone yet.
+
 ## Building
 
 On Linux (x86_64 or aarch64) with Nix and flakes:
